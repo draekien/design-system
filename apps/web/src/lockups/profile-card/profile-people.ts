@@ -10,7 +10,7 @@ export type ProfilePerson = Readonly<{
   photo: string | null
 }>
 
-const pictureBase = `${
+export const pictureBase = `${
   // biome-ignore lint/suspicious/noUndeclaredEnvVars: Vite derives BASE_URL from base, which turbo hashes through SITE_BASE_PATH
   import.meta.env.BASE_URL
 }lockups/profile-card/`

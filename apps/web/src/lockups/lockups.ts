@@ -4,6 +4,7 @@ import type { FileRoutesByTo } from "../routeTree.gen.ts"
 import { avatarStory } from "./avatar/avatar-story.ts"
 import { bulletStory } from "./bullet/bullet-story.ts"
 import { chipStory } from "./chip/chip-story.ts"
+import { entityStory } from "./entity/entity-story.ts"
 import { componentModule } from "./list/component-module.ts"
 import { listStory } from "./list/list-story.ts"
 import { metricCardStory } from "./metric-card/metric-card-story.ts"
@@ -82,6 +83,19 @@ export const chipLockup: Lockup = {
   components: ["chip", "list", "card", "preview-card"].map(requireRegistryItem),
 }
 
+export const entityLockup: Lockup = {
+  name: "entity",
+  title: "Entity",
+  group: null,
+  description:
+    "A person and a team named in a list row, a record card, a table, a summary card and a sentence, each opening the same hover card.",
+  page: "/playground/lockups/entity",
+  story: entityStory,
+  components: ["entity", "avatar", "chip", "preview-card", "card", "list", "table"].map(
+    requireRegistryItem
+  ),
+}
+
 export const recordCardLockup: Lockup = {
   name: "record-card",
   title: "Record card",
@@ -132,6 +146,7 @@ export const lockups: ReadonlyArray<Lockup> = [
   avatarLockup,
   bulletLockup,
   chipLockup,
+  entityLockup,
   recordCardLockup,
   summaryCardLockup,
   metricCardLockup,
