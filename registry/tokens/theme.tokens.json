@@ -25,6 +25,10 @@
         "$type": "color",
         "$value": "{semantic.color.input}"
       },
+      "control-border": {
+        "$type": "color",
+        "$value": "{semantic.color.control-border}"
+      },
       "border": {
         "$type": "color",
         "$value": "{semantic.color.border}"

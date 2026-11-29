@@ -1,9 +1,8 @@
-import { Checkbox } from "@base-ui/react/checkbox"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { Tooltip } from "@base-ui/react/tooltip"
 import { useRender } from "@base-ui/react/use-render"
 import * as React from "react"
-// biome-ignore lint/correctness/useImportExtensions: shadcn add copies this import into consumer projects, which may not allow .ts extensions
+import { Checkbox, type CheckboxProps } from "@/components/checkbox"
 import { cn } from "@/lib/cn"
 
 /** The order of a sorted column. */
@@ -1108,8 +1107,8 @@ const controlClass = "flex size-6 shrink-0 items-center justify-center pointer-c
 
 /** Props for {@link TableRowSelect}. */
 export type TableRowSelectProps = Omit<
-  Checkbox.Root.Props,
-  "checked" | "defaultChecked" | "indeterminate" | "onCheckedChange" | "children"
+  CheckboxProps,
+  "checked" | "defaultChecked" | "indeterminate" | "onCheckedChange"
 >
 
 /**
@@ -1135,38 +1134,40 @@ export function TableRowSelect({ className, ...props }: TableRowSelectProps): Re
 
   const { selectedCount } = row
   return (
-    <Checkbox.Root
+    <span
       data-slot="table-row-select"
-      tabIndex={-1}
-      checked={row.values.length > 0 && selectedCount === row.values.length}
-      indeterminate={selectedCount > 0 && selectedCount < row.values.length}
-      onCheckedChange={() => store.getState().onToggleSelected(row.values)}
-      aria-labelledby={`${labelId} ${row.nameId}`}
       className={cn(
         controlClass,
-        "group/select invisible cursor-pointer rounded-sm outline-none data-checked:visible data-indeterminate:visible pointer-coarse:visible group-hover/table-row:visible group-focus-visible/table-row:visible",
-        className
+        "invisible has-data-checked:visible has-data-indeterminate:visible pointer-coarse:visible group-hover/table-row:visible group-focus-visible/table-row:visible"
       )}
-      {...props}
     >
       <span id={labelId} className="sr-only">
         Select
       </span>
-      <span className="flex size-4 items-center justify-center rounded-checkbox border border-input bg-background text-primary-foreground shadow-xs transition-colors group-hover/select:border-muted-foreground group-data-checked/select:border-primary group-data-checked/select:bg-primary group-data-indeterminate/select:border-primary group-data-indeterminate/select:bg-primary">
-        <Checkbox.Indicator>
-          <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3">
-            <path
-              d={selectedCount < row.values.length ? "M4 8h8" : "M3.5 8.5 6.5 11.5 12.5 4.5"}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+      <Tooltip.Root>
+        <Tooltip.Trigger
+          delay={300}
+          render={
+            <Checkbox
+              tabIndex={-1}
+              checked={row.values.length > 0 && selectedCount === row.values.length}
+              indeterminate={selectedCount > 0 && selectedCount < row.values.length}
+              onCheckedChange={() => store.getState().onToggleSelected(row.values)}
+              aria-labelledby={`${labelId} ${row.nameId}`}
+              className={className}
+              {...props}
             />
-          </svg>
-        </Checkbox.Indicator>
-      </span>
-    </Checkbox.Root>
+          }
+        />
+        <Tooltip.Portal>
+          <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
+            <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
+              {row.kind === "group" ? "Select group · X" : "Select · X"}
+            </Tooltip.Popup>
+          </Tooltip.Positioner>
+        </Tooltip.Portal>
+      </Tooltip.Root>
+    </span>
   )
 }
 

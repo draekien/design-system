@@ -29,7 +29,9 @@ export const listLockup: Lockup = {
     "Rows for any data: rank each value, and the row decides where it goes, how it reads and what it does when the list is narrow.",
   page: "/playground/lockups/list",
   story: listStory,
-  components: [...new Set(["list", ...Object.values(componentModule)])].map(requireRegistryItem),
+  components: [...new Set(["list", "checkbox", ...Object.values(componentModule)])].map(
+    requireRegistryItem
+  ),
 }
 
 export const tableLockup: Lockup = {
@@ -40,7 +42,9 @@ export const tableLockup: Lockup = {
     "Rows for comparing values down a column: group, sort, expand and select them, and the table decides which columns stay when it is narrow.",
   page: "/playground/lockups/table",
   story: tableStory,
-  components: ["table", "status", "meter", "card", "preview-card"].map(requireRegistryItem),
+  components: ["table", "checkbox", "status", "meter", "card", "preview-card"].map(
+    requireRegistryItem
+  ),
 }
 
 export const avatarLockup: Lockup = {

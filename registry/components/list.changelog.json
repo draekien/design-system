@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-11-29",
+    "description": "ListRowSelect draws the checkbox item: an unchecked edge at 3:1, no shadow, a tick that draws in, a dash that turns into the tick, and a squircle corner where the browser supports corner-shape. Install checkbox with list. className now lands on the 16px box, not the 24px slot around it."
+  },
+  {
     "date": "2026-11-26",
     "description": "Takes its radius from rounded-sm and rounded-2xl in place of rounded-floor and rounded-card, which the tokens item removes. Every radius renders at the same size."
   },

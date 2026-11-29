@@ -21,6 +21,7 @@
           "color-border": "var(--border)",
           "color-card": "var(--card)",
           "color-card-foreground": "var(--card-foreground)",
+          "color-control-border": "var(--control-border)",
           "color-destructive": "var(--destructive)",
           "color-foreground": "var(--foreground)",
           "color-input": "var(--input)",
@@ -104,6 +105,7 @@
           "border": "oklch(0.925 0.003 286)",
           "card": "oklch(1 0 0)",
           "card-foreground": "oklch(0.145 0 0)",
+          "control-border": "oklch(0.64 0.012 286)",
           "destructive": "oklch(0.577 0.245 27.325)",
           "foreground": "oklch(0.145 0 0)",
           "input": "oklch(0.925 0.003 286)",
@@ -124,6 +126,7 @@
           "border": "oklch(1 0 0 / 10%)",
           "card": "oklch(0.21 0.006 285.885)",
           "card-foreground": "oklch(0.985 0 0)",
+          "control-border": "oklch(0.49 0.012 286)",
           "destructive": "oklch(0.704 0.191 22.216)",
           "foreground": "oklch(0.985 0 0)",
           "input": "oklch(1 0 0 / 15%)",
@@ -177,7 +180,8 @@
       "registryDependencies": [
         "draekien/design-system/tokens",
         "draekien/design-system/cn",
-        "draekien/design-system/card"
+        "draekien/design-system/card",
+        "draekien/design-system/checkbox"
       ],
       "files": [
         {
@@ -203,7 +207,8 @@
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
-        "draekien/design-system/cn"
+        "draekien/design-system/cn",
+        "draekien/design-system/checkbox"
       ],
       "files": [
         {
@@ -445,6 +450,32 @@
         "status": "beta",
         "a11yReviewed": null,
         "critiqued": "2026-11-11"
+      }
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A 16px checkbox on Base UI Checkbox with checked, mixed, invalid, disabled and read-only states, a tick that draws in, and a squircle corner where the browser supports corner-shape.",
+      "dependencies": [
+        "@base-ui/react@1.8.0"
+      ],
+      "registryDependencies": [
+        "draekien/design-system/tokens",
+        "draekien/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "@components/checkbox.tsx"
+        }
+      ],
+      "docs": "Name every Checkbox: wrap it in a <label>, give it an aria-label, or render it in a Base UI Field.Root beside a Field.Label, with a Field.Error that states the problem in words when the field is invalid; the box shows invalid with a red edge only. Pass checked and onCheckedChange to control it, indeterminate for a group that is partly selected, and disabled or readOnly when the caller cannot change it: a checked box the caller cannot change fills grey, not orange. Its hit area is 24×24px, 44×44px on a coarse pointer, so keep checkboxes in a run 20px apart on a coarse pointer. The tick draws in over 150ms; with reduced motion it fades in. To select rows in a list or table, use ListRowSelect or TableRowSelect, which compose it. Playground: https://design-system.wpei.me/playground/components/checkbox",
+      "meta": {
+        "status": "beta",
+        "a11yReviewed": null,
+        "critiqued": null
       }
     }
   ]

@@ -210,6 +210,16 @@
   },
   "overrides": [
     {
+      "includes": ["registry/**", "!**/*.test.{ts,tsx}"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "useImportExtensions": "off"
+          }
+        }
+      }
+    },
+    {
       "includes": ["registry/**"],
       "linter": {
         "rules": {

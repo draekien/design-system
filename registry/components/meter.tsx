@@ -1,6 +1,5 @@
 import { Meter as BaseMeter } from "@base-ui/react/meter"
 import type * as React from "react"
-// biome-ignore lint/correctness/useImportExtensions: shadcn add copies this import into consumer projects, which may not allow .ts extensions
 import { cn } from "@/lib/cn"
 
 /** Props for {@link Meter}. */

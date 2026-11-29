@@ -1,6 +1,7 @@
 import { avatarDocs } from "./avatar/avatar.docs.ts"
 import { bulletDocs } from "./bullet/bullet.docs.ts"
 import { cardDocs } from "./card/card.docs.ts"
+import { checkboxDocs } from "./checkbox/checkbox.docs.ts"
 import { cnDocs } from "./cn/cn.docs.ts"
 import { entityDocs } from "./entity/entity.docs.ts"
 import { figureDocs } from "./figure/figure.docs.ts"
@@ -16,6 +17,7 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   avatar: avatarDocs,
   bullet: bulletDocs,
   card: cardDocs,
+  checkbox: checkboxDocs,
   cn: cnDocs,
   entity: entityDocs,
   figure: figureDocs,

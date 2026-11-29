@@ -143,7 +143,7 @@ Stories: every story.
 
 A radius builds outward from the leaf control: a leaf control (button, input) takes `--radius-sm` (6px), and a container's radius is its content's radius plus its padding. This is this design system's own decision.
 
-The selection checkbox is the one leaf control below `--radius-sm`: it takes `--radius-checkbox` (5px). This is this design system's own decision.
+The selection checkbox is the one leaf control below `--radius-sm`: it takes `--radius-checkbox` (5px) with a squircle corner where the browser supports `corner-shape`, and a round corner elsewhere. This is this design system's own decision.
 
 A table row is square. A list row's tint is a leaf shape and takes `--radius-sm`. A card that clips a table with no padding is the one container whose corners its content follows.
 
