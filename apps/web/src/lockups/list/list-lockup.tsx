@@ -282,11 +282,6 @@ export function RowParts<TItem>({
         }}
       >
         <ListRowSubject data-anchor={anchors?.get("subject")}>
-          {!hidden.has("key") && (
-            <ListRowId narrow={dataset.keyNarrow} data-anchor={anchors?.get("key")}>
-              {dataset.key(item)}
-            </ListRowId>
-          )}
           {dataset.media !== undefined && !hidden.has(dataset.media.part) && (
             <ListRowMedia data-anchor={anchors?.get(dataset.media.part)}>
               {dataset.media.render(item, {
@@ -294,6 +289,11 @@ export function RowParts<TItem>({
                 withCard: hasCard(dataset.media, hidden),
               })}
             </ListRowMedia>
+          )}
+          {!hidden.has("key") && (
+            <ListRowId narrow={dataset.keyNarrow} data-anchor={anchors?.get("key")}>
+              {dataset.key(item)}
+            </ListRowId>
           )}
           <ListRowName data-anchor={anchors?.get("name")}>{dataset.name(item)}</ListRowName>
           {!hidden.has("description") && (

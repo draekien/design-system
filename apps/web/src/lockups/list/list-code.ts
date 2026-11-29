@@ -92,8 +92,8 @@ function rowCode<TItem>(
     ...(hidden.has("select") ? [] : ["  <ListRowSelect />"]),
     `  <ListRowLink render={<Link to="/${dataset.noun}/$id" params={{ id: ${item}.id }} />}>`,
     "    <ListRowSubject>",
-    ...indent(keyLine, 2),
     ...indent(mediaLines, 3),
+    ...indent(keyLine, 2),
     `      <ListRowName>{${item}.${dataset.nameField}}</ListRowName>`,
     ...(hidden.has("description")
       ? []
@@ -109,8 +109,8 @@ function rowCode<TItem>(
     ...(hidden.has("select") ? [] : ["  <ListRowSelect />"]),
     "  <ListRowLink>",
     "    <ListRowSubject>",
-    ...(hidden.has("key") ? [] : [`      <ListRowId narrow="${dataset.keyNarrow}" />`]),
     ...(media === undefined ? [] : ["      <ListRowMedia />"]),
+    ...(hidden.has("key") ? [] : [`      <ListRowId narrow="${dataset.keyNarrow}" />`]),
     "      <ListRowName />",
     ...(hidden.has("description") ? [] : ["      <ListRowDescription />"]),
     "    </ListRowSubject>",

@@ -10,7 +10,7 @@ export const ranks: ReadonlyArray<Rank> = [
   {
     rank: 1,
     name: "Subject",
-    holds: "What the row is about: its ID, media, name and a one-line description.",
+    holds: "What the row is about: its media, ID, name and a one-line description.",
     shows: "Always, at the start of the row or head.",
     drawnAs: "Text, an icon, a status or entity, a muted description",
   },

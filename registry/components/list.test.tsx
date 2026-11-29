@@ -402,13 +402,13 @@ describe("ListRow", () => {
     renderRow(
       <ListRowLink href="/records/REC-104">
         <ListRowSubject>
-          <ListRowId>REC-104</ListRowId>
           <ListRowMedia>
             <Status>
               <StatusMedia fill="half" />
               <StatusName>In review</StatusName>
             </Status>
           </ListRowMedia>
+          <ListRowId>REC-104</ListRowId>
           <ListRowName>Quarterly access review</ListRowName>
           <ListRowDescription>Confirm who can open finance records</ListRowDescription>
         </ListRowSubject>
@@ -417,7 +417,7 @@ describe("ListRow", () => {
     )
 
     const expected = withoutSpaces(
-      "REC-104 In review Quarterly access review Confirm who can open finance records Mara Okafor"
+      "In review REC-104 Quarterly access review Confirm who can open finance records Mara Okafor"
     )
     expect(
       screen.getByRole("link", { name: (name) => withoutSpaces(name) === expected })

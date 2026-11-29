@@ -22,6 +22,18 @@ describe("listCode", () => {
     expect(code).toContain('from "@/components/status"')
   })
 
+  it("puts the row's status before its ID", () => {
+    const code = listCode(recordsDataset, new Set())
+
+    expect(code.indexOf("<ListRowMedia>")).toBeLessThan(code.indexOf("<ListRowId"))
+  })
+
+  it("puts the loading row's status before its ID", () => {
+    const code = listStatesCode(recordsDataset, new Set(), "loading")
+
+    expect(code.indexOf("<ListRowMedia />")).toBeLessThan(code.indexOf("<ListRowId"))
+  })
+
   it("drops the header checkbox when selection is hidden", () => {
     expect(listCode(recordsDataset, new Set(["select"]))).not.toContain("ListRowSelect")
   })

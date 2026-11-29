@@ -1,4 +1,5 @@
 import * as React from "react"
+import { CardName, CardSubject } from "@/components/card.tsx"
 import {
   List,
   ListGroup,
@@ -11,10 +12,12 @@ import {
   ListRow,
   ListRowId,
   ListRowLink,
+  ListRowMedia,
   ListRowName,
   ListRowSelect,
   ListRowSubject,
 } from "@/components/list.tsx"
+import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
 import { Status, StatusMedia, StatusName } from "@/components/status.tsx"
 
 const groups = [
@@ -69,6 +72,21 @@ export function ListGroups(): React.ReactElement {
                   <ListRowSelect />
                   <ListRowLink href={`#${record.id}`}>
                     <ListRowSubject>
+                      <ListRowMedia>
+                        <PreviewCard>
+                          <PreviewCardTrigger>
+                            <Status>
+                              <StatusMedia fill={group.fill} />
+                              <StatusName>{group.name}</StatusName>
+                            </Status>
+                          </PreviewCardTrigger>
+                          <PreviewCardContent>
+                            <CardSubject>
+                              <CardName>{group.name}</CardName>
+                            </CardSubject>
+                          </PreviewCardContent>
+                        </PreviewCard>
+                      </ListRowMedia>
                       <ListRowId>{record.id}</ListRowId>
                       <ListRowName>{record.name}</ListRowName>
                     </ListRowSubject>

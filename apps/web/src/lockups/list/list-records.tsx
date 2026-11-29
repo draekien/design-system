@@ -60,7 +60,6 @@ export function ListRecords(): React.ReactElement {
             <ListRowSelect />
             <ListRowLink href={`#${record.id}`}>
               <ListRowSubject>
-                <ListRowId narrow="hide">{record.id}</ListRowId>
                 <ListRowMedia>
                   <PreviewCard>
                     <PreviewCardTrigger>
@@ -78,6 +77,7 @@ export function ListRecords(): React.ReactElement {
                     </PreviewCardContent>
                   </PreviewCard>
                 </ListRowMedia>
+                <ListRowId narrow="hide">{record.id}</ListRowId>
                 <ListRowName>{record.name}</ListRowName>
                 <ListRowDescription>{record.description}</ListRowDescription>
               </ListRowSubject>
