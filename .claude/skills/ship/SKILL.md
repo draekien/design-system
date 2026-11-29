@@ -49,6 +49,8 @@ The brief shows the change instead of describing it: a before-and-after table, t
 
 When the `module-design` skill is installed, run it on the code shape before it goes in the brief, and fold its refinements in. When it is missing, write the code shape directly, and tell the user it can be installed with `/plugin install software-design-skills@draekien-skills` or `npx skills add draekien/skills --skill "module-design"`.
 
+After shape's brief is confirmed, run the `design-scrutiny` repository skill (no install needed) on each component or lockup the change designs. When its size check splits the change, this issue continues with the first smaller design only.
+
 Recommend one option for each open decision and proceed on it. Ask only the decisions `AGENTS.md` reserves for the user, each with its options and a recommendation. End on the decision summary table `AGENTS.md` specifies.
 
 Done when the user has given approval, or in auto mode when the decision summary is shown and holds no reserved decision. If they ask for changes, revise the table and wait for approval again.
