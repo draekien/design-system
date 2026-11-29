@@ -142,7 +142,7 @@ export function MetricCard({
         </CardFacts>
       </CardAside>
       <CardSubject data-anchor={anchors?.subject}>
-        <CardName data-anchor={anchors?.name}>
+        <CardName data-anchor={anchors?.name} className="font-medium text-sm">
           {anchors === undefined ? (
             <CardLink href={`#${metric.name.toLowerCase().replaceAll(" ", "-")}`}>
               {metric.name}

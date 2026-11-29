@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-11-29",
+    "description": "Card takes a 10px radius (--radius-lg) in place of 18px (--radius-2xl), and so do its hover tint and CardLink's hit area. CardMedia runs to the card's top and side edges inside its border, with 9px top corners and a 1px line under it, in place of sitting 12px in with a 6px corner. Under a picture, CardAside lines up with CardId; on a card with neither a picture nor an ID, it sits on the first part's baseline. CardName is 16px semibold in place of 14px medium, and CardId is medium weight. Removes CardExplain: pass its content to CardDescription's new more prop, which draws the word more after the line, opens the content in place under it and reads less while open; the card's name describes that button, so each card's more is told apart. A CardDescription with more throws inside a hover card, as CardExplain did."
+  },
+  {
     "date": "2026-11-26",
     "description": "Takes its radius from rounded-sm and rounded-2xl in place of rounded-floor and rounded-card, which the tokens item removes. Every radius renders at the same size."
   },

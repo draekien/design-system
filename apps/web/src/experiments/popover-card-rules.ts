@@ -8,7 +8,7 @@ export const popoverCardRules: ReadonlyArray<Rule<StoryGoal<typeof popoverCardSt
     serves: "all",
   },
   {
-    rule: "A popover card is a Card with the popover shadow, 4px below its trigger and aligned to its start edge, and holds any Card part: CardAside actions, a CardMenu, facts, CardExplain and CardFooter.",
+    rule: "A popover card is a Card with the popover shadow, 4px below its trigger and aligned to its start edge, and holds any Card part: CardAside actions, a CardMenu, facts, a CardDescription with more and CardFooter.",
     source:
       "Design rules: menus and hover cards open 4px below their trigger; Card's ranks and spacing",
     serves: "See who the person is and how busy they are",

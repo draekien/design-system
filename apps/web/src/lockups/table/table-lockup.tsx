@@ -298,7 +298,7 @@ function Invoices({
           <aside
             id={panelPeekId}
             aria-label="Peek"
-            className="hidden rounded-2xl border bg-card p-3 text-card-foreground text-sm lg:sticky lg:top-section lg:block"
+            className="hidden rounded-lg border bg-card p-3 text-card-foreground text-sm lg:sticky lg:top-section lg:block"
           >
             <PeekContent invoice={peeked} onOpen={handleOpen} onClose={handleClosePeek} />
           </aside>
@@ -1207,7 +1207,7 @@ function VoidDialog({
         <AlertDialog.Backdrop className="fixed inset-0 z-popover bg-foreground/20" />
         <AlertDialog.Popup
           initialFocus={cancelRef}
-          className="fixed top-1/2 left-1/2 z-popover flex w-80 max-w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-related rounded-2xl border bg-background p-3 shadow-popover outline-hidden"
+          className="fixed top-1/2 left-1/2 z-popover flex w-80 max-w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-related rounded-lg border bg-background p-3 shadow-popover outline-hidden"
         >
           <AlertDialog.Title className="font-semibold text-sm">
             Void {invoiceCount(count)}?

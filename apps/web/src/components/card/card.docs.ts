@@ -3,7 +3,6 @@ import type {
   CardAction,
   CardAside,
   CardDescription,
-  CardExplain,
   CardFact,
   CardFacts,
   CardFooter,
@@ -94,7 +93,6 @@ export const cardDocs: ComponentDocs = {
           },
         ],
       },
-      { name: "CardExplain", item: null, children: [] },
       { name: "CardFooter", item: null, children: [] },
     ],
   },
@@ -103,7 +101,7 @@ export const cardDocs: ComponentDocs = {
       name: "card-record",
       title: "Record",
       description:
-        "A picture box, the ID, the linked name, a status in the aside, the facts in a row and a summary one click away.",
+        "A picture box, the ID, the linked name, a description whose more opens a summary, a status in the aside and the facts in a row.",
       Preview: CardRecord,
       source: requireSource(cardSources, "./card-record.tsx"),
     },
@@ -129,7 +127,7 @@ export const cardDocs: ComponentDocs = {
       kind: "part",
       name: "Card",
       description:
-        "The container: 12px padding, an 18px radius (--radius-2xl) and a hairline border.",
+        "The container: 12px padding, a 10px radius (--radius-lg) and a hairline border.",
       spreads: { label: "<div>", href: null },
       props: {
         render: {
@@ -151,7 +149,7 @@ export const cardDocs: ComponentDocs = {
       kind: "part",
       name: "CardMedia",
       description:
-        "The 16:9 picture. Without one, the box names why: No picture, Hidden, or Unavailable when it fails to load.",
+        "The 16:9 picture, run to the card's top and side edges. Without one, the box names why: No picture, Hidden, or Unavailable when it fails to load.",
       spreads: { label: "<img> or <div>", href: null },
       props: {
         kind: {
@@ -184,14 +182,14 @@ export const cardDocs: ComponentDocs = {
     {
       kind: "part",
       name: "CardId",
-      description: "The record's ID, in muted tabular figures.",
+      description: "The record's ID, in muted, medium-weight tabular figures.",
       spreads: { label: "<span>", href: null },
       props: {} satisfies ApiTable<typeof CardId, "span">,
     },
     {
       kind: "part",
       name: "CardName",
-      description: "The record's name, a heading clamped to two lines.",
+      description: "The record's name, a 16px semibold heading clamped to two lines.",
       spreads: { label: "<h3>", href: null },
       props: {} satisfies ApiTable<typeof CardName, "h3">,
     },
@@ -207,7 +205,15 @@ export const cardDocs: ComponentDocs = {
       name: "CardDescription",
       description: "One line about the record, under the name.",
       spreads: { label: "<p>", href: null },
-      props: {} satisfies ApiTable<typeof CardDescription, "p">,
+      props: {
+        more: {
+          type: "ReactNode",
+          required: false,
+          default: null,
+          description:
+            "Rank 3, such as a summary. A more button after the line opens it in place and reads less while open. Throws inside a hover card.",
+        },
+      } satisfies ApiTable<typeof CardDescription, "p">,
     },
     {
       kind: "part",
@@ -284,24 +290,6 @@ export const cardDocs: ComponentDocs = {
           description: "Unavailable or Hidden.",
         },
       } satisfies ApiTable<typeof CardMissing, "span">,
-    },
-    {
-      kind: "part",
-      name: "CardExplain",
-      description: "Rank 3: content read on some visits, one click away.",
-      spreads: {
-        label: "Base UI Collapsible.Root",
-        href: "https://base-ui.com/react/components/collapsible#api-reference",
-      },
-      props: {
-        trigger: {
-          type: "string",
-          required: true,
-          default: null,
-          description: "Names the content, such as Summary.",
-        },
-        icon: { ...icon, description: "Replaces the chevron. Point it to the inline end." },
-      } satisfies ApiTable<typeof CardExplain, "div">,
     },
     {
       kind: "part",

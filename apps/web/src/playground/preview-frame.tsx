@@ -57,7 +57,7 @@ export function PreviewFrame({
       ) : (
         <div
           className={cn(
-            "flex items-center justify-center overflow-auto bg-muted/50 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[16px_16px] p-6",
+            "flex items-center-safe justify-center-safe overflow-auto bg-muted/50 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[16px_16px] p-6",
             className
           )}
         >

@@ -5,7 +5,7 @@ import type { recordCardStory } from "./record-card-story.ts"
 
 const rules = {
   ranks: {
-    rule: "A card holds one record's ranks and names its parts for them: CardSubject is rank 1, CardFacts rank 2, CardExplain rank 3, a hover card on a fact rank 4 and CardLink rank 5.",
+    rule: "A card holds one record's ranks and names its parts for them: CardSubject is rank 1, CardFacts rank 2, CardDescription's more rank 3, a hover card on a fact rank 4 and CardLink rank 5.",
     source: "Design rules: Ranking information (name a component's parts for the rank they hold)",
   },
   subject: {
@@ -18,9 +18,9 @@ const rules = {
       "Design rules: the rank 1 Subject holds media; Goals. Passing it only for that goal is this design system's own decision",
   },
   mediaCrop: {
-    rule: "CardMedia sits inside the card's 12px padding with --radius-sm, 6px, so the card's 18px follows from it, and is cropped to 16:9, so every card in a grid row starts its ID on the same line.",
+    rule: "CardMedia runs to the card's top and side edges inside its border, so no corner nests inside the card's 10px, and is cropped to 16:9, so every card in a grid row starts its ID on the same line.",
     source:
-      "Design rules: Outward Radius Rule; Precise principle. The 16:9 ratio is this design system's own decision",
+      "Design rules: Radius (media in a container bleeds to its edges); Precise principle. The 16:9 ratio is this design system's own decision",
   },
   missingPicture: {
     rule: "in a run of cards with pictures, a record with none, a picture the caller may not see and a picture that fails to load each draw an empty 16:9 box with an image icon and No picture, Hidden or Unavailable; the picture's alt text is empty unless it says something the name does not.",
@@ -33,7 +33,7 @@ const rules = {
       "Linear Display options (properties on the board); the fixed order is this design system's own decision",
   },
   factLimit: {
-    rule: "A record card holds at most four facts; a goal fewer visits bring goes to CardExplain, a hover card or the record's page, never to a fifth fact.",
+    rule: "A record card holds at most four facts; a goal fewer visits bring goes to CardDescription's more, a hover card or the record's page, never to a fifth fact.",
     source: "Design rules: Goals (a goal fewer visits bring is served at rank 3, 4 or 5)",
   },
   labelledFacts: {
@@ -71,7 +71,7 @@ const rules = {
       "Design rules: a narrow surface truncates, then abbreviates, then hides; a hidden value stays reachable at rank 5",
   },
   explain: {
-    rule: "CardExplain's trigger names what it opens and stays on screen at rest; its panel opens in place under the facts.",
+    rule: "CardDescription's more is the word more at the end of the description, on screen at rest; it opens the summary in place under the description, shows the description in full and reads less while open.",
     source:
       "Design rules: Goals (every lower goal shows its trigger on screen at rest); rank 3 is one click away",
   },
@@ -85,9 +85,9 @@ const rules = {
       "Design rules: rank 5 (link); the tint and ring match the list row, this design system's own decision",
   },
   surface: {
-    rule: "A card is Sheet with one hairline border, 12px padding and an 18px radius (--radius-2xl), and casts no shadow; hover tints it with Ink at 4% only when it holds a CardLink.",
+    rule: "A card is Sheet with one hairline border, 12px padding and a 10px radius (--radius-lg), and casts no shadow; hover tints it with Ink at 4% only when it holds a CardLink.",
     source:
-      "Design rules: Radius (a container of content takes 12px and --radius-2xl); Flat-At-Rest Rule",
+      "Design rules: Radius (a container of content takes 12px and --radius-lg); Flat-At-Rest Rule",
   },
   grid: {
     rule: "cards in a grid are 8px apart (gap-related), since bordered cards with no gap would draw doubled borders.",
