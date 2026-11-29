@@ -89,13 +89,12 @@ function cardDrawing(state: FixtureState): Drawing {
 
 function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
   const hasOwner = state === "loaded"
-  const explain = hasOwner ? 10 : 9
   const parts: ReadonlyArray<ConstellationPart> = [
     {
       n: 1,
       name: "Card",
       depth: 0,
-      note: "12px padding, an 18px radius (--radius-2xl), a hairline border",
+      note: "12px padding, a 10px radius (--radius-lg), a hairline border",
     },
     {
       n: 2,
@@ -103,13 +102,13 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       depth: 1,
       note: "Rank 1: ID, name, description; a picture only where callers recognise records by it",
     },
-    { n: 3, name: "CardId", depth: 2, note: "Muted, tabular figures" },
+    { n: 3, name: "CardId", depth: 2, note: "Muted, medium, tabular figures" },
     {
       n: 4,
       name: "CardName",
       depth: 2,
-      note: "At most two lines",
-      specimen: <span className="font-medium text-sm">{record.title}</span>,
+      note: "16px semibold, at most two lines",
+      specimen: <span className="font-semibold text-base leading-6">{record.title}</span>,
     },
     {
       n: 5,
@@ -120,12 +119,19 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
     { n: 6, name: "CardDescription", depth: 2, note: "One line; truncates" },
     {
       n: 7,
+      name: "more",
+      depth: 3,
+      note: "Rank 3: the summary, in place under the line",
+      specimen: <p className="w-56 text-muted-foreground text-xs">{record.summary}</p>,
+    },
+    {
+      n: 8,
       name: "CardFacts",
       depth: 1,
       note: "Rank 2: at most four facts on one line, in the same order on every card",
     },
     {
-      n: 8,
+      n: 9,
       name: "CardFact",
       depth: 2,
       note: "One status, entity, figure or relative time; its property's name is read by screen readers only",
@@ -134,7 +140,7 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
     ...(hasOwner
       ? [
           {
-            n: 9,
+            n: 10,
             name: "PreviewCard",
             depth: 3,
             note: "The owner's role and team, on hover after 300ms",
@@ -149,13 +155,6 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
           },
         ]
       : []),
-    {
-      n: explain,
-      name: "CardExplain",
-      depth: 1,
-      note: "Rank 3: the summary, in place under the facts",
-      specimen: <p className="w-56 text-muted-foreground text-xs">{record.summary}</p>,
-    },
   ]
 
   const groups: ReadonlyArray<ConstellationGroup> = [
@@ -177,8 +176,8 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       summary: "The facts the caller compares across cards",
       reveal: "always",
       links: [
-        { part: 7, anchor: 7 },
         { part: 8, anchor: 8 },
+        { part: 9, anchor: 9 },
       ],
     },
     {
@@ -186,8 +185,8 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       rank: 3,
       summary: "Read on some visits, in place",
       reveal: "revealed",
-      gesture: "Press Summary",
-      links: [{ part: explain, anchor: explain }],
+      gesture: "Press more",
+      links: [{ part: 7, anchor: 6 }],
     },
     ...(hasOwner
       ? [
@@ -197,7 +196,7 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
             summary: "More about the owner",
             reveal: "revealed" as const,
             gesture: "Hover",
-            links: [{ part: 9, anchor: 9 }],
+            links: [{ part: 10, anchor: 10 }],
           },
         ]
       : []),
@@ -226,10 +225,9 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
             id: 3,
             name: 4,
             description: 6,
-            facts: 7,
-            fact: 8,
-            owner: 9,
-            explain,
+            facts: 8,
+            fact: 9,
+            owner: 10,
           }}
         />
       </div>

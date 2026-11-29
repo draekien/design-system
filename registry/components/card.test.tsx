@@ -5,10 +5,11 @@ import {
   Card,
   CardAction,
   CardAside,
-  CardExplain,
+  CardDescription,
   CardFact,
   CardFacts,
   CardFooter,
+  CardHoverOnly,
   CardLink,
   CardMedia,
   CardName,
@@ -116,17 +117,78 @@ describe("CardFact", () => {
   })
 })
 
-describe("CardExplain", () => {
-  it("shows its content after the trigger is pressed", async () => {
-    render(<CardExplain trigger="Summary">Rotates the audit logs.</CardExplain>)
+describe("CardDescription", () => {
+  it("opens its more content in place after more is pressed, and closes it on less", async () => {
+    render(<CardDescription more="Rotates the audit logs.">Security</CardDescription>)
 
-    const trigger = screen.getByRole("button", { name: "Summary" })
-    expect(trigger.getAttribute("aria-expanded")).toBe("false")
+    const more = screen.getByRole("button", { name: "more" })
+    expect(more.getAttribute("aria-expanded")).toBe("false")
 
-    await userEvent.click(trigger)
+    await userEvent.click(more)
 
-    expect(trigger.getAttribute("aria-expanded")).toBe("true")
     expect(screen.getByText("Rotates the audit logs.")).toBeTruthy()
+    const less = screen.getByRole("button", { name: "less" })
+    expect(less.getAttribute("aria-expanded")).toBe("true")
+
+    await userEvent.click(less)
+
+    expect(screen.getByRole("button", { name: "more" }).getAttribute("aria-expanded")).toBe("false")
+  })
+
+  it("describes more by the card's name, so each card's button says which record it opens", () => {
+    render(
+      <Card>
+        <CardSubject>
+          <CardName>Quarterly access review</CardName>
+          <CardDescription more="Rotates the audit logs.">Security</CardDescription>
+        </CardSubject>
+      </Card>
+    )
+
+    expect(
+      screen.getByRole("button", { name: "more", description: "Quarterly access review" })
+    ).toBeTruthy()
+  })
+
+  it("keeps the name as more's description when the caller gives the name an id", () => {
+    const titleId = "rec-104-title"
+    render(
+      <Card>
+        <CardSubject>
+          <CardName id={titleId}>Quarterly access review</CardName>
+          <CardDescription more="Rotates the audit logs.">Security</CardDescription>
+        </CardSubject>
+      </Card>
+    )
+
+    expect(
+      screen.getByRole("button", { name: "more", description: "Quarterly access review" })
+    ).toBeTruthy()
+    expect(screen.getByRole("heading", { name: "Quarterly access review" }).id).toBe(titleId)
+  })
+
+  it("draws no button when more is an empty string", () => {
+    render(<CardDescription more="">Security</CardDescription>)
+
+    expect(screen.queryByRole("button")).toBeNull()
+  })
+
+  it("draws no button without more content", () => {
+    render(<CardDescription>Security</CardDescription>)
+
+    expect(screen.queryByRole("button")).toBeNull()
+  })
+
+  it("refuses more content inside a hover card", () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined)
+
+    expect(() =>
+      render(
+        <CardHoverOnly>
+          <CardDescription more="Rotates the audit logs.">Security</CardDescription>
+        </CardHoverOnly>
+      )
+    ).toThrow(/hover card/)
   })
 })
 

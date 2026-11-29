@@ -16,7 +16,6 @@ import {
   CardAction,
   CardAside,
   CardDescription,
-  CardExplain,
   CardFact,
   CardFacts,
   CardId,
@@ -36,7 +35,8 @@ import { menuDivider, menuItem, menuSurface } from "../table/table-styles.ts"
 import { belowTrigger, retryClass } from "./card-styles.ts"
 import { worstRecords } from "./card-worst-cases.ts"
 
-const loadingMedia = "aspect-video w-(--card-media-width) max-w-none shrink-0 rounded-sm bg-muted"
+const loadingMedia =
+  "-mx-2.75 -mt-2.75 aspect-video w-(--card-media-bleed) max-w-none shrink-0 rounded-t-(--card-media-radius) border-border border-b bg-muted [--card-media-radius:calc(var(--radius-lg)-1px)] [--card-media-bleed:calc(var(--card-media-width)+--spacing(5.5))]"
 
 /** A muted line above or inside the cards that states what is missing and why. */
 export function Note({ children }: { children: React.ReactNode }) {
@@ -52,7 +52,6 @@ type CardAnchors = Readonly<{
   description: number
   facts: number
   fact: number
-  explain: number
   owner: number
 }>
 
@@ -144,7 +143,9 @@ export function RecordCard({
         <CardName data-anchor={anchors?.name}>
           <CardLink href={`#${record.id}`}>{record.title}</CardLink>
         </CardName>
-        <CardDescription data-anchor={anchors?.description}>{record.team}</CardDescription>
+        <CardDescription data-anchor={anchors?.description} more={record.summary}>
+          {record.team}
+        </CardDescription>
       </CardSubject>
       <CardFacts data-anchor={anchors?.facts}>
         <CardFact label="Status" data-anchor={anchors?.fact}>
@@ -157,9 +158,6 @@ export function RecordCard({
           <RelativeTime dateTime={record.updatedIso} now={fixtureNow} />
         </CardFact>
       </CardFacts>
-      <div data-anchor={anchors?.explain} className="flex">
-        <CardExplain trigger="Summary">{record.summary}</CardExplain>
-      </div>
     </Card>
   )
 }

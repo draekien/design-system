@@ -43,8 +43,8 @@ export type PreviewCardContentProps = BasePreviewCard.Popup.Props &
 
 /**
  * The card drawn below its trigger: a `Card` with the popover shadow, composed of the same parts, such
- * as `CardSubject`, `CardFacts` and `CardFooter`. It may hold links; `CardAction` and `CardExplain`
- * throw inside it. It renders into `<body>` unless `container`
+ * as `CardSubject`, `CardFacts` and `CardFooter`. It may hold links; `CardAction` and a `CardDescription`
+ * with `more` throw inside it. It renders into `<body>` unless `container`
  * names another element, such as a scaled or panned canvas the card must move with. A click inside
  * it does not reach the trigger's ancestors, so it never activates the row link around the trigger.
  */
@@ -72,7 +72,7 @@ export function PreviewCardContent({
           data-slot="preview-card-content"
           render={<Card />}
           className={cn(
-            "w-60 origin-(--transform-origin) bg-popover **:data-[slot=card-description]:whitespace-normal **:data-[slot=card-name]:line-clamp-none text-popover-foreground shadow-popover transition-[opacity,scale] duration-quick ease-out data-ending-style:opacity-0 data-ending-style:duration-0 data-starting-style:scale-(--preview-card-enter-scale) data-starting-style:opacity-0 motion-reduce:transition-none",
+            "w-60 origin-(--transform-origin) bg-popover **:data-[slot=card-description]:whitespace-normal **:data-[slot=card-name]:line-clamp-none **:data-[slot=card-name]:font-medium **:data-[slot=card-name]:text-sm text-popover-foreground shadow-popover transition-[opacity,scale] duration-quick ease-out data-ending-style:opacity-0 data-ending-style:duration-0 data-starting-style:scale-(--preview-card-enter-scale) data-starting-style:opacity-0 motion-reduce:transition-none",
             className
           )}
           onClick={(event) => {

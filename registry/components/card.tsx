@@ -6,19 +6,19 @@ import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet"
 import { cn } from "@/lib/cn"
 
 const cardClass = cn(
-  "group/card @container relative isolate grid min-w-0 grid-cols-1 content-start gap-related rounded-2xl bg-card p-3 inset-ring inset-ring-border text-card-foreground text-sm",
+  "group/card @container relative isolate grid min-w-0 grid-cols-1 content-start gap-related rounded-lg bg-card p-3 inset-ring inset-ring-border text-card-foreground text-sm",
   "*:col-span-full has-data-[slot=card-aside]:grid-cols-[minmax(50%,1fr)_auto]",
   "*:data-[slot=card-aside]:col-[2] *:data-[slot=card-aside]:row-[1]",
-  "has-data-[slot=card-media]:*:data-[slot=card-aside]:mt-(--card-media-height) has-data-[slot=card-media]:*:data-[slot=card-aside]:pt-related",
+  "[--card-aside-offset:calc(var(--card-media-height)+--spacing(5.5)*9/16-(--spacing(2.75)))] has-data-[slot=card-media]:*:data-[slot=card-aside]:mt-(--card-aside-offset) has-data-[slot=card-media]:*:data-[slot=card-aside]:pt-1 not-has-data-[slot=card-id]:not-has-data-[slot=card-media]:*:self-baseline",
   "has-data-[slot=card-aside]:*:not-data-[slot=card-aside]:first:col-[1] [&>[data-slot=card-aside]:first-child+*]:col-[1]",
-  "before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-2xl",
+  "before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-lg",
   "has-data-[slot=card-link]:hover:before:bg-foreground/4",
   "has-[[data-slot=card-link]:focus-visible]:before:bg-foreground/4 has-[[data-slot=card-link]:focus-visible]:inset-ring has-[[data-slot=card-link]:focus-visible]:inset-ring-ring/40"
 )
 
 /**
- * One record or one figure in a container: 12px padding, an 18px radius (--radius-2xl), a hairline border and no
- * shadow. Its parts take ranks: `CardSubject` (rank 1), `CardFacts` (rank 2), `CardExplain` (rank 3),
+ * One record or one figure in a container: 12px padding, a 10px radius (--radius-lg), a hairline border and no
+ * shadow. Its parts take ranks: `CardSubject` (rank 1), `CardFacts` (rank 2), `CardDescription`'s `more` (rank 3),
  * and `CardLink` to the record's page (rank 5). A `CardAside` placed anywhere among the children takes
  * the top right; without one, every part spans the card.
  */
@@ -27,16 +27,20 @@ export function Card({
   className,
   ...props
 }: useRender.ComponentProps<"div">): React.ReactElement {
-  return useRender({
+  const nameId = React.useId()
+  const element = useRender({
     defaultTagName: "div",
     render,
     props: mergeProps<"div">({ className: cn(cardClass, className) }, props),
   })
+  return <NameIdContext value={nameId}>{element}</NameIdContext>
 }
+
+const NameIdContext = React.createContext<string | undefined>(undefined)
 
 /**
  * Rank 1: an optional `CardMedia`, then `CardId`, `CardName` and `CardDescription`, in that order, at
- * the top of the card.
+ * the top of the card. `CardDescription`'s `more` holds rank 3.
  */
 export function CardSubject({
   className,
@@ -54,7 +58,7 @@ export function CardSubject({
 const HoverOnlyContext = React.createContext(false)
 
 /**
- * Holds a hover card's content. Inside it, `CardAction` and `CardExplain` throw, because a hover card
+ * Holds a hover card's content. Inside it, `CardAction` and a `CardDescription` with `more` throw, because a hover card
  * closes as the pointer leaves it and holds no control but a link.
  */
 export function CardHoverOnly({ children }: { children: React.ReactNode }): React.ReactElement {
@@ -186,15 +190,8 @@ function ImageIcon() {
   )
 }
 
-function ChevronIcon() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <path d="M6 3.5 10.5 8 6 12.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-const mediaClass = "aspect-video w-(--card-media-width) max-w-none shrink-0 rounded-sm bg-muted"
+const mediaClass =
+  "-mx-2.75 -mt-2.75 aspect-video w-(--card-media-bleed) max-w-none shrink-0 rounded-t-(--card-media-radius) border-border border-b bg-muted [--card-media-radius:calc(var(--radius-lg)-1px)] [--card-media-bleed:calc(var(--card-media-width)+--spacing(5.5))]"
 
 /** Props for {@link CardMedia}. */
 export type CardMediaProps = Omit<React.HTMLAttributes<HTMLElement>, "children"> & {
@@ -242,8 +239,8 @@ function MediaBox({
 }
 
 /**
- * The picture a caller recognises the record by, first in `CardSubject`: the card's full width at
- * 16:9, cropped to fill, with `--radius-sm`. A record with no picture, a picture the caller may not
+ * The picture a caller recognises the record by, first in `CardSubject`: it runs to the card's top and
+ * side edges inside its border at 16:9, cropped to fill, and the card's corner rounds its top corners. A record with no picture, a picture the caller may not
  * see and a picture that fails to load each draw an empty 16:9 box naming why, so every card in a run
  * starts its ID at the same height.
  */
@@ -274,41 +271,111 @@ export function CardMedia(props: CardMediaProps): React.ReactElement {
   )
 }
 
-/** The record's ID in muted tabular figures. */
+/** The record's ID in muted, medium-weight tabular figures. */
 export function CardId({ className, ...props }: React.ComponentProps<"span">): React.ReactElement {
   return (
     <span
       data-slot="card-id"
-      className={cn("text-muted-foreground text-xs tabular-nums", className)}
+      className={cn("font-medium text-muted-foreground text-xs tabular-nums", className)}
       {...props}
     />
   )
 }
 
-/** The record's name, at most two lines; it holds the `CardLink`. */
-export function CardName({ className, ...props }: React.ComponentProps<"h3">): React.ReactElement {
+/**
+ * The record's name in 16px semibold, at most two lines; it holds the `CardLink`. Its text describes
+ * `CardDescription`'s "more" button.
+ */
+export function CardName({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"h3">): React.ReactElement {
+  const nameId = React.use(NameIdContext)
   return (
     <h3
       data-slot="card-name"
       dir="auto"
-      className={cn("line-clamp-2 wrap-break-word font-medium text-sm", className)}
+      className={cn("line-clamp-2 wrap-break-word font-semibold text-base leading-6", className)}
       {...props}
-    />
+    >
+      <span id={nameId}>{children}</span>
+    </h3>
   )
 }
 
-/** One line after the name; it truncates. */
+/** Props for {@link CardDescription}. */
+export type CardDescriptionProps = React.ComponentProps<"p"> & {
+  /**
+   * Rank 3: content read on some visits, such as a summary. A "more" button after the line opens it
+   * under the line and shows the line in full; the button then reads "less". Find in page opens it
+   * too.
+   */
+  more?: React.ReactNode
+}
+
+const descriptionClass = "text-muted-foreground text-xs"
+
+/** One line after the name; it truncates until `more` opens, then shows in full. */
 export function CardDescription({
+  more,
   className,
   ...props
-}: React.ComponentProps<"p">): React.ReactElement {
+}: CardDescriptionProps): React.ReactElement {
+  if (more == null || more === false || more === true || more === "") {
+    return (
+      <p
+        data-slot="card-description"
+        dir="auto"
+        className={cn("truncate", descriptionClass, className)}
+        {...props}
+      />
+    )
+  }
+  return <DescriptionWithMore more={more} className={className} {...props} />
+}
+
+function DescriptionWithMore({
+  more,
+  className,
+  children,
+  ...props
+}: CardDescriptionProps): React.ReactElement {
+  useRefuseInHoverCard("CardDescription's more")
+  const [open, setOpen] = React.useState(false)
+  const nameId = React.use(NameIdContext)
   return (
-    <p
-      data-slot="card-description"
-      dir="auto"
-      className={cn("truncate text-muted-foreground text-xs", className)}
-      {...props}
-    />
+    <Collapsible.Root
+      open={open}
+      onOpenChange={setOpen}
+      className="group/more flex min-w-0 flex-col"
+    >
+      <p
+        data-slot="card-description"
+        dir="auto"
+        className={cn(
+          "flex min-w-0 items-baseline gap-related group-data-open/more:block",
+          descriptionClass,
+          className
+        )}
+        {...props}
+      >
+        <span className="truncate group-data-open/more:whitespace-normal">{children}</span>
+        <Collapsible.Trigger
+          aria-describedby={nameId}
+          className="relative z-raised -mb-2 inline-flex min-h-hit-min min-w-hit-min shrink-0 cursor-pointer items-start justify-center rounded-sm font-medium text-foreground underline decoration-foreground/25 underline-offset-2 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-ring group-data-open/more:ms-related pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:-top-3.5 pointer-coarse:after:bottom-0"
+        >
+          {open ? "less" : "more"}
+        </Collapsible.Trigger>
+      </p>
+      <Collapsible.Panel
+        dir="auto"
+        hiddenUntilFound
+        className={cn("relative z-raised wrap-break-word pt-1", descriptionClass)}
+      >
+        {more}
+      </Collapsible.Panel>
+    </Collapsible.Root>
   )
 }
 
@@ -321,7 +388,7 @@ export function CardLink({ className, ...props }: React.ComponentProps<"a">): Re
     <a
       data-slot="card-link"
       className={cn(
-        "outline-hidden after:absolute after:inset-0 after:rounded-2xl hover:underline hover:underline-offset-2",
+        "outline-hidden after:absolute after:inset-0 after:rounded-lg hover:underline hover:underline-offset-2",
         className
       )}
       {...props}
@@ -425,53 +492,6 @@ export function CardFact({
       <dt className={layout === "row" ? "sr-only" : "text-muted-foreground text-xs"}>{label}</dt>
       <dd className="flex min-w-0">{value}</dd>
     </div>
-  )
-}
-
-/** Props for {@link CardExplain}. */
-export type CardExplainProps = Omit<React.ComponentProps<"div">, "children"> & {
-  /** Names the content, such as "Summary"; it stays on screen at rest. */
-  trigger: string
-  /** Replaces the chevron; any icon library's 16px icon pointing to the inline end. */
-  icon?: React.ReactNode
-  children: React.ReactNode
-}
-
-/** Rank 3: content read on some visits, one click away behind `trigger`. */
-export function CardExplain({
-  trigger,
-  icon,
-  className,
-  children,
-  ...props
-}: CardExplainProps): React.ReactElement {
-  useRefuseInHoverCard("CardExplain")
-  return (
-    <Collapsible.Root
-      data-slot="card-explain"
-      className={cn("flex flex-col items-start", className)}
-      {...props}
-    >
-      <Collapsible.Trigger className="group/explain relative z-raised -ms-1 inline-flex min-h-hit-min cursor-pointer items-center gap-related rounded-sm px-1 text-muted-foreground text-xs hover:bg-foreground/7 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:min-h-hit-coarse">
-        <span
-          aria-hidden="true"
-          className={cn(
-            iconSlot,
-            "group-data-panel-open/explain:rotate-90 motion-safe:transition-transform rtl:-scale-x-100 rtl:group-data-panel-open/explain:-rotate-90"
-          )}
-        >
-          {icon ?? <ChevronIcon />}
-        </span>
-        {trigger}
-      </Collapsible.Trigger>
-      <Collapsible.Panel
-        dir="auto"
-        hiddenUntilFound
-        className="relative z-raised wrap-break-word pt-1 text-muted-foreground text-xs"
-      >
-        {children}
-      </Collapsible.Panel>
-    </Collapsible.Root>
   )
 }
 

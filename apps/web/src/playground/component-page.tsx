@@ -60,7 +60,7 @@ export function ComponentPage({
             code={specimen.code}
             fileName={specimen.fileName}
             Preview={specimen.Preview}
-            className="h-80"
+            className="min-h-80 max-h-112"
           />
         </PageSection>
       )}

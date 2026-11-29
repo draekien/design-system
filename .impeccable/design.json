@@ -153,7 +153,7 @@
       "refersTo": "list-peek",
       "description": "A floating card under the peeked row, aligned to its end, 22rem wide and capped to the available space; focus stays on the row.",
       "html": "<div class=\"ds-list-peek\" role=\"dialog\" aria-label=\"Peek\"><strong>Harbour Freight Ltd</strong><p>INV-1042, due 14 Dec</p></div>",
-      "css": ".ds-list-peek { width: 22rem; max-width: 100%; padding: 12px; display: grid; gap: 8px; border-radius: calc(var(--radius) * 0.6 + 12px); box-shadow: inset 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / 0.05), 0 10px 28px -8px rgb(0 0 0 / 0.18); background: var(--popover); color: var(--popover-foreground); font: 400 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-list-peek strong { font-weight: 500; } .ds-list-peek p { margin: 0; font-size: 0.75rem; color: var(--muted-foreground); }"
+      "css": ".ds-list-peek { width: 22rem; max-width: 100%; padding: 12px; display: grid; gap: 8px; border-radius: var(--radius-lg, var(--radius)); box-shadow: inset 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / 0.05), 0 10px 28px -8px rgb(0 0 0 / 0.18); background: var(--popover); color: var(--popover-foreground); font: 400 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-list-peek strong { font-weight: 500; } .ds-list-peek p { margin: 0; font-size: 0.75rem; color: var(--muted-foreground); }"
     },
     {
       "name": "Table Row",
@@ -167,9 +167,9 @@
       "name": "Preview Card",
       "kind": "card",
       "refersTo": "preview-card",
-      "description": "Rank 4 hover card on one entity's trigger; its radius is its content's radius plus its padding.",
+      "description": "Rank 4 hover card on one entity's trigger; its radius is --radius-lg, the radius of every container of content.",
       "html": "<div class=\"ds-preview-card\"><strong>Dana Whitfield</strong><p>Accounts payable, Sydney</p><footer>Updated 2 hours ago</footer></div>",
-      "css": ".ds-preview-card { width: 240px; padding: 12px; display: grid; gap: 8px; border-radius: calc(var(--radius) * 0.6 + 12px); box-shadow: inset 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / 0.05), 0 10px 28px -8px rgb(0 0 0 / 0.18); background: var(--popover); color: var(--popover-foreground); font: 400 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-preview-card strong { font-weight: 500; } .ds-preview-card p { margin: 0; font-size: 0.75rem; color: var(--muted-foreground); } .ds-preview-card footer { display: flex; min-height: 24px; align-items: center; font-size: 0.75rem; color: var(--muted-foreground); }"
+      "css": ".ds-preview-card { width: 240px; padding: 12px; display: grid; gap: 8px; border-radius: var(--radius-lg, var(--radius)); box-shadow: inset 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / 0.05), 0 10px 28px -8px rgb(0 0 0 / 0.18); background: var(--popover); color: var(--popover-foreground); font: 400 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-preview-card strong { font-weight: 500; } .ds-preview-card p { margin: 0; font-size: 0.75rem; color: var(--muted-foreground); } .ds-preview-card footer { display: flex; min-height: 24px; align-items: center; font-size: 0.75rem; color: var(--muted-foreground); }"
     },
     {
       "name": "Status",
@@ -231,9 +231,9 @@
       "name": "Card",
       "kind": "card",
       "refersTo": "card",
-      "description": "One record or one figure: Sheet, one hairline border, 12px padding and --radius-2xl (18px), no shadow. The top right holds an aside whose actions show on hover or focus.",
+      "description": "One record or one figure: Sheet, one hairline border, 12px padding and --radius-lg (10px), no shadow. The top right holds an aside whose actions show on hover or focus.",
       "html": "<article class=\"ds-card\"><div class=\"ds-card-subject\"><span class=\"ds-card-id\">REC-104</span><h3 class=\"ds-card-name\"><a href=\"#REC-104\">Quarterly access review</a></h3></div><span class=\"ds-card-aside\">In review</span><dl class=\"ds-card-facts\"><dt>Owner</dt><dd>Mira Okafor</dd></dl></article>",
-      "css": ".ds-card { display: grid; grid-template-columns: minmax(50%, 1fr) auto; gap: 8px; align-content: start; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-2xl); background: var(--card); color: var(--card-foreground); font: 400 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-card-subject { display: flex; flex-direction: column; min-width: 0; } .ds-card-id { color: var(--muted-foreground); font-size: 0.75rem; font-variant-numeric: tabular-nums; } .ds-card-name { margin: 0; font-weight: 500; } .ds-card-name a { color: inherit; text-decoration: none; } .ds-card-aside { max-width: 33cqw; min-height: 24px; color: var(--muted-foreground); font-size: 0.75rem; text-align: end; } .ds-card-facts { grid-column: 1 / -1; display: flex; gap: 12px; margin: 0; font-size: 0.75rem; } .ds-card-facts dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .ds-card-facts dd { margin: 0; }"
+      "css": ".ds-card { display: grid; grid-template-columns: minmax(50%, 1fr) auto; gap: 8px; align-content: start; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); color: var(--card-foreground); font: 400 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-card-subject { display: flex; flex-direction: column; min-width: 0; } .ds-card-id { color: var(--muted-foreground); font-size: 0.75rem; font-weight: 500; font-variant-numeric: tabular-nums; } .ds-card-name { margin: 0; font-size: 1rem; line-height: 1.375; font-weight: 600; } .ds-card-name a { color: inherit; text-decoration: none; } .ds-card-aside { max-width: 33cqw; min-height: 24px; color: var(--muted-foreground); font-size: 0.75rem; text-align: end; } .ds-card-facts { grid-column: 1 / -1; display: flex; gap: 12px; margin: 0; font-size: 0.75rem; } .ds-card-facts dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .ds-card-facts dd { margin: 0; }"
     }
   ],
   "narrative": {
@@ -291,15 +291,15 @@
         "section": "elevation"
       },
       {
-        "name": "The Outward Radius Rule",
-        "body": "A container's radius is its content's radius plus its padding, so a container never picks a radius on its own.",
+        "name": "The One Container Radius Rule",
+        "body": "A container of content takes --radius-lg whatever its padding, and its media runs to its edges, so no corner nests inside it; a container of controls takes its controls' radius plus its padding, which is also --radius-lg.",
         "section": "shapes"
       }
     ],
     "dos": [
       "**Do** take every colour, radius, spacing, type, shadow, motion, layer and breakpoint value from a token; tokens are authored in `registry/tokens` and generated into `registry/styles/tokens.gen.css` and `theme.gen.css`.",
-      "**Do** derive a container's radius from its content's radius plus its padding.",
-      "**Do** pad a container of controls by 4px with `{rounded.lg}`, and a container of content by 12px with `{rounded.2xl}`.",
+      "**Do** give a container of content `{rounded.lg}` and run its media to its edges.",
+      "**Do** pad a container of controls by 4px with `{rounded.lg}`, and a container of content by 12px with `{rounded.lg}`.",
       "**Do** name a figure's unit in its column header, such as Amount (AUD).",
       "**Do** let the container set the gap between its children from `--spacing-run`, `--spacing-related`, `--spacing-section` or `--spacing-page`.",
       "**Do** keep row actions hidden until hover, focus or selection, and always visible on a coarse pointer.",

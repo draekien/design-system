@@ -2,7 +2,7 @@ import type * as React from "react"
 import {
   Card,
   CardAside,
-  CardExplain,
+  CardDescription,
   CardFact,
   CardFacts,
   CardId,
@@ -23,6 +23,9 @@ export function CardRecord(): React.ReactElement {
           <CardName>
             <CardLink href="#REC-104">Quarterly access review</CardLink>
           </CardName>
+          <CardDescription more="Confirms who can reach the billing workspace before the audit closes.">
+            Billing
+          </CardDescription>
         </CardSubject>
         <CardAside>
           <Status>
@@ -36,9 +39,6 @@ export function CardRecord(): React.ReactElement {
             Security
           </CardFact>
         </CardFacts>
-        <CardExplain trigger="Summary">
-          Confirms who can reach the billing workspace before the audit closes.
-        </CardExplain>
       </Card>
     </div>
   )

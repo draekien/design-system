@@ -94,7 +94,7 @@ components:
     backgroundColor: "{colors.sheet}"
     textColor: "{colors.ink}"
     typography: "{typography.body}"
-    rounded: "{rounded.2xl}"
+    rounded: "{rounded.lg}"
     padding: "12px"
     width: "{spacing.peek}"
   table-row:
@@ -116,7 +116,7 @@ components:
   preview-card:
     backgroundColor: "{colors.sheet}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.2xl}"
+    rounded: "{rounded.lg}"
     padding: "12px"
     width: "240px"
   avatar:
@@ -150,12 +150,12 @@ components:
     backgroundColor: "{colors.sheet}"
     textColor: "{colors.ink}"
     typography: "{typography.body}"
-    rounded: "{rounded.2xl}"
+    rounded: "{rounded.lg}"
     padding: "12px"
   card-media:
     backgroundColor: "{colors.quiet-grey}"
     textColor: "{colors.muted-ink}"
-    rounded: "{rounded.sm}"
+    rounded: "0px"
   card-action:
     backgroundColor: "transparent"
     textColor: "{colors.muted-ink}"
@@ -190,7 +190,7 @@ The system is defined by the relationships between components, not by the compon
 | Nesting | Groups do not nest; records nest one level deep | `docs/contexts/design-rules.md`, `List` |
 | Adjacency | A selection bar holds at most two actions, then a ⋯ menu | `docs/contexts/design-rules.md` |
 | Spacing between types | Row after row 0, a dot and its word 8px, two stacked lists 24px, the sections of a docs page 48px | `docs/contexts/design-rules.md`; the `--spacing-run`, `--spacing-related`, `--spacing-section` and `--spacing-page` tokens |
-| Nested radius | A container's radius is its content's radius plus its padding, starting from a 6px leaf control | `docs/contexts/design-rules.md`; the `--radius-sm`, `--radius-lg`, `--radius-2xl` and `--radius-panel` tokens; list rows, table header and footer fills, and the card around a table use `--radius-sm` and `--radius-2xl` |
+| Nested radius | A container of controls takes its controls' 6px plus its padding; a container of content takes 10px and its media runs to its edges | `docs/contexts/design-rules.md`; the `--radius-sm` and `--radius-lg` tokens; list rows, table header and footer fills, and the card around a table use `--radius-sm` and `--radius-lg` |
 
 Every surface is fast to scan: a caller finds the value its top goal needs by reading down the rank 1 edge and across to one rank 2 slot, and opens nothing.
 
@@ -277,22 +277,21 @@ Surfaces are flat and separated by Hairline borders and Paper/Sheet contrast. Sh
 
 ## Shapes
 
-A radius builds outward from the leaf control. A leaf control (button, input) takes `{rounded.sm}` (`--radius-sm`, 6px). The selection checkbox is the one exception: at 16px square it takes `{rounded.checkbox}` (`--radius-checkbox`, 5px). A container's radius is its content's radius plus its padding:
+A leaf control (button, input) takes `{rounded.sm}` (`--radius-sm`, 6px). The selection checkbox is the one exception: at 16px square it takes `{rounded.checkbox}` (`--radius-checkbox`, 5px). A container of controls takes its controls' radius plus its padding; a container of content takes `{rounded.lg}` (10px) whatever its padding, and media in it runs to its edges:
 
 | Container holds | Padding | Radius |
 | --- | --- | --- |
 | only controls: a selection bar, a menu | 4px | `{rounded.lg}` (10px) |
-| content: a peek card or panel, a hover card, a dialog | 12px | `{rounded.2xl}` (18px) |
-| cards | 16px | `{rounded.panel}` (34px) |
+| content: a card, a peek card or panel, a hover card, a dialog | 12px | `{rounded.lg}` (10px) |
 
-A divider between controls in a bar is 16px tall with 4px on each side; a divider in a menu runs its full width with 4px above and below. A list row's tint is a leaf shape and takes `{rounded.sm}`. A table row is square; the header fill's top corners and the footer fill's bottom corners take `{rounded.sm}`. A card that holds a table has no padding, takes `{rounded.2xl}` and clips the header and footer fills to its corners.
+A divider between controls in a bar is 16px tall with 4px on each side; a divider in a menu runs its full width with 4px above and below. A list row's tint is a leaf shape and takes `{rounded.sm}`. A table row is square; the header fill's top corners and the footer fill's bottom corners take `{rounded.sm}`. A card that holds a table has no padding, takes `{rounded.lg}` and clips the header and footer fills to its corners.
 
 Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and turns off nesting. Circles are reserved for status dots and initials.
 
 ### Named Rules
-**The Outward Radius Rule.** A container's radius is its content's radius plus its padding, so a container never picks a radius on its own.
+**The One Container Radius Rule.** A container of content takes `{rounded.lg}` whatever its padding, and its media runs to its edges, so no corner nests inside it; a container of controls takes its controls' radius plus its padding, which is also `{rounded.lg}`.
 
-**Not yet in code.** The default, sm, lg and icon buttons are still `rounded-md` (8px), and the selection checkbox casts a `shadow-xs` at rest; moving them to `{rounded.sm}` and the outward rule is a follow-up lockup change.
+**Not yet in code.** The default, sm, lg and icon buttons are still `rounded-md` (8px), and the selection checkbox casts a `shadow-xs` at rest; moving them to `{rounded.sm}` is a follow-up lockup change.
 
 ## Components
 
@@ -315,7 +314,7 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Revealed controls:** the checkbox is invisible at rest and appears on hover, focus, a coarse pointer or while mixed or checked; mixed draws a dash. The add button appears on hover, focus or a coarse pointer, is 44×44px on a coarse pointer, and its tooltip reads "Add".
 
 ### List peek
-- **Shape:** a floating card (a Base UI Popover rendered as Card) under the peeked row, aligned to its end, `{spacing.peek}` (22rem) wide and capped to the available width and height; `{colors.sheet}` fill, `--shadow-popover`, `{rounded.2xl}`, on the `--z-index-popover` layer.
+- **Shape:** a floating card (a Base UI Popover rendered as Card) under the peeked row, aligned to its end, `{spacing.peek}` (22rem) wide and capped to the available width and height; `{colors.sheet}` fill, `--shadow-popover`, `{rounded.lg}`, on the `--z-index-popover` layer.
 - **Behaviour:** focus stays on the row; nothing is drawn while peek is closed. A table keeps its own peek beside or under the table.
 
 ### Table
@@ -333,7 +332,7 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 
 ### List and table surface
 - **List:** no surface; its rows sit on the page.
-- **Table in a card:** Sheet with one Hairline border, no padding and `{rounded.2xl}` (18px), clipping the header and footer fills to its corners; no shadow.
+- **Table in a card:** Sheet with one Hairline border, no padding and `{rounded.lg}` (10px), clipping the header and footer fills to its corners; no shadow.
 
 ### Selection bar
 - **Shape:** Sheet with one Hairline border, 4px padding around its controls and `{rounded.lg}` (10px); the popover shadow, since it floats.
@@ -342,9 +341,9 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Menu:** the ⋯ menu takes the same 4px padding and `{rounded.lg}`; its items are 32px high with `{rounded.sm}`.
 
 ### Preview card (hover card)
-- **Corner Style:** its content's radius plus its 12px padding (`{rounded.2xl}`).
+- **Corner Style:** `{rounded.lg}` (10px), the radius of every container of content.
 - **Background:** a Card (Sheet, the 1px inset Hairline ring, 12px padding) with the popover shadow.
-- **Content:** the card's own parts: `CardSubject` (the name and description, which do not truncate here), `CardFacts` as bullets or labelled, and `CardFooter`; links are the only thing in it that acts.
+- **Content:** the card's own parts: `CardSubject` (the name in 14px medium and the description, which do not truncate here), `CardFacts` as bullets or labelled, and `CardFooter`; links are the only thing in it that acts.
 - **Size:** 240px wide.
 - **Motion:** opens over `--transition-duration-quick` (150ms) with `--ease-out`, from `--preview-card-enter-scale` (97%), and fades out instantly; no motion under reduced motion.
 
@@ -383,13 +382,13 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Style:** an Avatar at size `lg` (24px), initials or a picture, then the name, then an optional one-line description in Muted Ink that truncates before the name; media alone at narrow widths.
 
 ### Card
-- **Style:** Sheet with one Hairline border, 12px padding and `{rounded.2xl}` (18px); no shadow. The hairline is a 1px inset ring, not a border, so it takes no width: the picture sits exactly 12px in and its `{rounded.sm}` (6px) is concentric with the card's corner. When it holds a `CardLink`, hover tints it with Ink at 4% and the link's hit area covers the card.
-- **Parts and ranks:** `CardSubject` (rank 1: an optional picture, the ID, the name in at most two lines, a one-line description), `CardFacts` (rank 2: in a row in the same order on every card; as lg bullets one per line, a 16px Muted Ink icon then a value that names itself; or labelled one per 24px line when the label is the information), `CardExplain` (rank 3: a trigger that stays on screen and opens its panel in place), a hover card on a fact (rank 4), `CardLink` (rank 5) and `CardFooter` last (one muted 12px line, 24px high, no divider). Every action, a button or a link, goes in `CardAside`, never the footer.
-- **Picture:** `CardMedia` sits inside the padding with `{rounded.sm}` (6px), cropped to 16:9. With no picture, a hidden one or one that fails to load, the 16:9 box is Quiet Grey with an icon and "No picture", "Hidden" or "Unavailable" in Muted Ink. Summary and metric cards have no picture.
+- **Style:** Sheet with one Hairline border, 12px padding and `{rounded.lg}` (10px); no shadow. The hairline is a 1px inset ring, not a border, so it takes no width. The name is 16px semibold (`text-base`), two steps above the 12px ID (medium, tabular, Muted Ink) and description. When it holds a `CardLink`, hover tints it with Ink at 4% and the link's hit area covers the card.
+- **Parts and ranks:** `CardSubject` (rank 1: an optional picture, the ID, the name in at most two lines, a one-line description), `CardFacts` (rank 2: in a row in the same order on every card; as lg bullets one per line, a 16px Muted Ink icon then a value that names itself; or labelled one per 24px line when the label is the information), `CardDescription`'s `more` (rank 3: the word more after the description, underlined at 25% Ink, which opens the content in place under it and reads less while open), a hover card on a fact (rank 4), `CardLink` (rank 5) and `CardFooter` last (one muted 12px line, 24px high, no divider). Every action, a button or a link, goes in `CardAside`, never the footer.
+- **Picture:** `CardMedia` runs to the card's top and side edges inside its 1px ring, with top corners at `{rounded.lg}` minus the 1px ring (9px), square bottom corners and a 1px border-token line under it, cropped to 16:9. With no picture, a hidden one or one that fails to load, the 16:9 box is Quiet Grey with an icon and "No picture", "Hidden" or "Unavailable" in Muted Ink. Summary and metric cards have no picture.
 - **Aside:** `CardAside` takes the top right beside the card's first part, or beside the ID under a picture. Its always-shown items take at most a third of the content width (`--card-aside-max`, 33cqw); the part beside it keeps at least half. Its actions slide in over `--transition-duration-quick` (150ms) with `--ease-out` on hover, focus or while a menu is open, and show always on a coarse pointer; the aside reserves their width, so nothing reflows.
 - **Action:** `CardAction` is 24px in the label type, Muted Ink, `{rounded.sm}`; hover tints it with Ink at 7%. At most two, then a ⋮ menu; menus and hover cards open 4px below their trigger, start-aligned.
 - **Metric:** the figure leads at the top left in the display type (24px, 600) with tabular figures, its change in `CardAside`; a figure longer than 12 characters switches to compact notation, and a change from zero shows a muted dash.
-- **Icons:** `CardMedia` and `CardExplain` take an `icon` from any icon library; inline SVG is the default.
+- **Icons:** `CardMedia` takes an `icon` from any icon library; inline SVG is the default.
 
 ### Missing fact
 - **Style:** the word "Unavailable" or "Hidden" in Muted Ink in place of a rank 2 value; the reason is stated once outside the list. Where the property's name is not on screen, as in a card's row of facts, the word follows the name: "Owner unavailable".
@@ -398,8 +397,8 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 
 ### Do:
 - **Do** take every colour, radius, spacing, type, shadow, motion, layer and breakpoint value from a token; tokens are authored in `registry/tokens` and generated into `registry/styles/tokens.gen.css` and `theme.gen.css`.
-- **Do** derive a container's radius from its content's radius plus its padding.
-- **Do** pad a container of controls by 4px with `{rounded.lg}`, and a container of content by 12px with `{rounded.2xl}`.
+- **Do** give a container of content `{rounded.lg}` and run its media to its edges.
+- **Do** pad a container of controls by 4px with `{rounded.lg}`, and a container of content by 12px with `{rounded.lg}`.
 - **Do** name a figure's unit in its column header, such as Amount (AUD).
 - **Do** let the container set the gap between its children from `--spacing-run`, `--spacing-related`, `--spacing-section` or `--spacing-page`.
 - **Do** keep row actions hidden until hover, focus or selection, and always visible on a coarse pointer.

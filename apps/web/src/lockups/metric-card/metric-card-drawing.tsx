@@ -87,7 +87,7 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       n: 1,
       name: "Card",
       depth: 0,
-      note: "12px padding, an 18px radius (--radius-2xl), a hairline border",
+      note: "12px padding, a 10px radius (--radius-lg), a hairline border",
     },
     {
       n: 2,
