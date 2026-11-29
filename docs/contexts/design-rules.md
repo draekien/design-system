@@ -83,6 +83,8 @@ Name a component's parts for the rank they hold, never for a data field; a part 
 
 A value may draw its media alone, such as a status dot or an entity's initials, only when its word is in the accessible name, a hover card on the media shows the word, and peek or the record's own page reaches it by keyboard, as Linear's status icon opens a card naming the stage. Stories: avatar, list.
 
+A person, team or organisation named as a value, such as an owner fact, is drawn as an `Entity`: their picture or initials, then their name. Inside a sentence it is drawn as a 20px `Chip` holding a 16px `Avatar`, on the text's baseline. Each opens a hover card with their role or member count and their team, and links to their profile unless a row or card link surrounds it. A person card's own `CardName` and a hover card's heading stay text, because they already draw the avatar. This follows Geist Entity; the sentence chip is this design system's own decision. Stories: entity.
+
 A narrow surface truncates rank 1 and 2 values first, then abbreviates them, then hides the ones the caller marks hideable; a hidden value stays reachable at rank 3 or 5. Stories: list, table, record-card.
 
 Peek previews a read-only part of rank 5 without leaving the surface, and holds nothing rank 5 lacks: in a list, a floating card under the peeked row that leaves focus on the row; in a table, beside the table, under the row or in a drawer. Keeping the list in view follows Working Memory. Stories: list, table.

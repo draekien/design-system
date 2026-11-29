@@ -18,3 +18,44 @@ it("crops a person card's cover to 3:1 and draws its 40px avatar half over the c
   expect(avatar.height).toBe(40)
   expect(cover.y + cover.height - avatar.y).toBe(20)
 })
+
+it("draws a name in a sentence as a 20px chip, its avatar inset 2px, whose name shares the text's baseline", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto("/canvas/lockups/entity", { waitUntil: "networkidle" })
+  const sentence = page.getByRole("region", { name: "Sentence" }).locator("p")
+
+  const measured = await sentence.evaluate((paragraph) => {
+    const baselineAfter = (parent: Element, before: Node | null) => {
+      const probe = document.createElement("span")
+      probe.style.display = "inline-block"
+      probe.style.height = "0"
+      parent.insertBefore(probe, before)
+      const y = probe.getBoundingClientRect().bottom
+      probe.remove()
+      return y
+    }
+    const chips = [...paragraph.querySelectorAll("[data-slot=chip]")]
+    const firstName = chips[0]?.querySelector("[data-slot=chip-name]")
+    if (firstName === null || firstName === undefined) {
+      throw new Error("The sentence has no chip name.")
+    }
+    return {
+      chipHeights: chips.map((chip) => chip.getBoundingClientRect().height),
+      avatarInsets: chips.map(
+        (chip) =>
+          (chip.querySelector("[data-slot=avatar]")?.getBoundingClientRect().left ?? Number.NaN) -
+          chip.getBoundingClientRect().left
+      ),
+      paragraphHeight: paragraph.getBoundingClientRect().height,
+      textBaseline: baselineAfter(paragraph, paragraph.childNodes[1] ?? null),
+      nameBaseline: baselineAfter(firstName, null),
+    }
+  })
+
+  expect(measured.chipHeights).toEqual([20, 20])
+  expect(measured.avatarInsets).toEqual([2, 2])
+  expect(measured.paragraphHeight % 20).toBe(0)
+  expect(Math.abs(measured.textBaseline - measured.nameBaseline)).toBeLessThanOrEqual(0.5)
+})
