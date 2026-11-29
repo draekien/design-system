@@ -37,6 +37,8 @@ import { bulletSources } from "../components/bullet/bullet.docs.ts"
 import { BulletSizes } from "../components/bullet/bullet-sizes.tsx"
 import { cardSources } from "../components/card/card.docs.ts"
 import { CardRecord } from "../components/card/card-record.tsx"
+import { checkboxSources } from "../components/checkbox/checkbox.docs.ts"
+import { CheckboxField } from "../components/checkbox/checkbox-field.tsx"
 import { consumerSource, requireSource } from "../components/item-docs.ts"
 import { tableSources } from "../components/table/table.docs.ts"
 import { TableSortable } from "../components/table/table-sortable.tsx"
@@ -374,6 +376,11 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
     fileName: "card-example.tsx",
     code: consumerSource(requireSource(cardSources, "./card-record.tsx")),
     Preview: CardRecord,
+  },
+  checkbox: {
+    fileName: "checkbox-example.tsx",
+    code: consumerSource(requireSource(checkboxSources, "./checkbox-field.tsx")),
+    Preview: CheckboxField,
   },
   list: {
     fileName: "list-example.tsx",

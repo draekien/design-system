@@ -24,6 +24,7 @@ describe("componentItems", () => {
       "relative-time",
       "preview-card",
       "card",
+      "checkbox",
     ])
   })
 })

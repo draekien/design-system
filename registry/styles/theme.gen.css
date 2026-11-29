@@ -11,6 +11,7 @@
   --color-border: var(--border);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-control-border: var(--control-border);
   --color-destructive: var(--destructive);
   --color-foreground: var(--foreground);
   --color-input: var(--input);

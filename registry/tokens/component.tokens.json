@@ -1,6 +1,15 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
   "component": {
+    "checkbox": {
+      "cascade-step": {
+        "$type": "duration",
+        "$value": {
+          "value": 15,
+          "unit": "ms"
+        }
+      }
+    },
     "status-media": {
       "ring": {
         "$type": "dimension",

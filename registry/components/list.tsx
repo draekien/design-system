@@ -1,4 +1,3 @@
-import { Checkbox } from "@base-ui/react/checkbox"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { Popover } from "@base-ui/react/popover"
 import { Tooltip } from "@base-ui/react/tooltip"
@@ -7,12 +6,15 @@ import * as React from "react"
 // biome-ignore lint/correctness/useImportExtensions: shadcn add copies this import into consumer projects, which may not allow .ts extensions
 import { Card } from "@/components/card"
 // biome-ignore lint/correctness/useImportExtensions: shadcn add copies this import into consumer projects, which may not allow .ts extensions
+import { Checkbox, type CheckboxProps, checkboxCascadeClass } from "@/components/checkbox"
+// biome-ignore lint/correctness/useImportExtensions: shadcn add copies this import into consumer projects, which may not allow .ts extensions
 import { cn } from "@/lib/cn"
 
 type ListContextValue = {
   activeValue: string | null
   peekValue: string | null
   selectedValues: ReadonlyArray<string>
+  cascadeValues: ReadonlyArray<string>
   expandedValues: ReadonlyArray<string>
   onLinkFocus: (value: string) => void
   onLinkKeyDown: (event: React.KeyboardEvent<HTMLElement>, value: string) => void
@@ -132,6 +134,7 @@ export function List({
   const rootRef = React.useRef<HTMLUListElement>(null)
   const peekRef = React.useRef<HTMLDivElement>(null)
   const [activeValue, setActiveValue] = React.useState<string | null>(null)
+  const [cascadeValues, setCascadeValues] = React.useState<ReadonlyArray<string>>([])
   const [selectedValues, setSelectedValues] = useControllable(
     selectedValuesProp,
     defaultSelectedValues,
@@ -161,6 +164,11 @@ export function List({
 
   function toggleSelected(values: ReadonlyArray<string>) {
     const isAllSelected = values.every((value) => selectedValues.includes(value))
+    setCascadeValues(
+      isAllSelected || values.length < 2
+        ? []
+        : values.filter((value) => !selectedValues.includes(value))
+    )
     setSelectedValues(
       isAllSelected
         ? selectedValues.filter((selected) => !values.includes(selected))
@@ -306,6 +314,7 @@ export function List({
     activeValue,
     peekValue,
     selectedValues,
+    cascadeValues,
     expandedValues,
     onLinkFocus: setActiveValue,
     onLinkKeyDown: (event, value) => handleKeyDown(event, { kind: "record", value }),
@@ -453,8 +462,8 @@ export function ListRowLoading({
 
 /** Props for {@link ListRowSelect}. */
 export type ListRowSelectProps = Omit<
-  Checkbox.Root.Props,
-  "checked" | "defaultChecked" | "onCheckedChange" | "children"
+  CheckboxProps,
+  "checked" | "defaultChecked" | "onCheckedChange"
 >
 
 const selectClass = "flex size-6 shrink-0 items-center justify-center pointer-coarse:size-11"
@@ -464,6 +473,7 @@ const selectClass = "flex size-6 shrink-0 items-center justify-center pointer-co
  * shows mixed while only some are. It is 24×24px, 44×44px on a coarse pointer, and is drawn only
  * on a hovered, focused or selected row, and always on a coarse pointer. It is not a tab stop: X
  * on the focused row toggles it. Its accessible name is "Select" followed by the row's name.
+ * Checking a group fills its rows' checkboxes top to bottom.
  */
 export function ListRowSelect({ className, ...props }: ListRowSelectProps): React.ReactElement {
   const row = useListRow("ListRowSelect")
@@ -476,59 +486,47 @@ export function ListRowSelect({ className, ...props }: ListRowSelectProps): Reac
 
   const values = row.kind === "group" ? row.values : [row.value]
   const selectedCount = values.filter((value) => list.selectedValues.includes(value)).length
-  const isMixed = selectedCount > 0 && selectedCount < values.length
+  const cascadeIndex = row.kind === "group" ? -1 : list.cascadeValues.indexOf(row.value)
 
   return (
-    <Tooltip.Root>
-      <Tooltip.Trigger
-        delay={300}
-        render={
-          <Checkbox.Root
-            data-slot="list-row-select"
-            tabIndex={-1}
-            checked={values.length > 0 && selectedCount === values.length}
-            onCheckedChange={() =>
-              row.kind === "group"
-                ? list.onToggleGroupSelected(row.values)
-                : list.onToggleSelected(row.value)
-            }
-            aria-labelledby={`${labelId} ${row.nameId}`}
-            className={cn(
-              selectClass,
-              "group/select invisible cursor-pointer rounded-sm outline-none data-checked:visible data-indeterminate:visible pointer-coarse:visible group-hover/list-row:visible group-has-[[data-slot=list-row-link]:focus-visible]/list-row:visible group-has-[[data-slot=list-group-trigger]:focus-visible]/list-row:visible",
-              className
-            )}
-            {...props}
-            indeterminate={isMixed}
-          />
-        }
-      >
-        <span id={labelId} className="sr-only">
-          Select
-        </span>
-        <span className="flex size-4 items-center justify-center rounded-checkbox border border-input bg-background text-primary-foreground shadow-xs transition-colors group-hover/select:border-muted-foreground group-data-checked/select:border-primary group-data-checked/select:bg-primary group-data-indeterminate/select:border-primary group-data-indeterminate/select:bg-primary">
-          <Checkbox.Indicator>
-            <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3">
-              <path
-                d={isMixed ? "M4 8h8" : "M3.5 8.5 6.5 11.5 12.5 4.5"}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Checkbox.Indicator>
-        </span>
-      </Tooltip.Trigger>
-      <Tooltip.Portal>
-        <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
-          <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
-            {row.kind === "group" ? "Select group · X" : "Select · X"}
-          </Tooltip.Popup>
-        </Tooltip.Positioner>
-      </Tooltip.Portal>
-    </Tooltip.Root>
+    <span
+      data-slot="list-row-select"
+      className={cn(
+        selectClass,
+        "invisible has-data-checked:visible has-data-indeterminate:visible pointer-coarse:visible group-hover/list-row:visible group-has-[[data-slot=list-row-link]:focus-visible]/list-row:visible group-has-[[data-slot=list-group-trigger]:focus-visible]/list-row:visible"
+      )}
+    >
+      <span id={labelId} className="sr-only">
+        Select
+      </span>
+      <Tooltip.Root>
+        <Tooltip.Trigger
+          delay={300}
+          render={
+            <Checkbox
+              tabIndex={-1}
+              checked={values.length > 0 && selectedCount === values.length}
+              onCheckedChange={() =>
+                row.kind === "group"
+                  ? list.onToggleGroupSelected(row.values)
+                  : list.onToggleSelected(row.value)
+              }
+              aria-labelledby={`${labelId} ${row.nameId}`}
+              className={cn(checkboxCascadeClass(cascadeIndex), className)}
+              {...props}
+              indeterminate={selectedCount > 0 && selectedCount < values.length}
+            />
+          }
+        />
+        <Tooltip.Portal>
+          <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
+            <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
+              {row.kind === "group" ? "Select group · X" : "Select · X"}
+            </Tooltip.Popup>
+          </Tooltip.Positioner>
+        </Tooltip.Portal>
+      </Tooltip.Root>
+    </span>
   )
 }
 

@@ -70,6 +70,10 @@
         "$type": "color",
         "$value": "{color.zinc.200}"
       },
+      "control-border": {
+        "$type": "color",
+        "$value": "{color.zinc.450}"
+      },
       "ring": {
         "$type": "color",
         "$value": "{color.accent.600}"

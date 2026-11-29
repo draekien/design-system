@@ -1,0 +1,6 @@
+[
+  {
+    "date": "2026-11-29",
+    "description": "Added: a 16px checkbox on Base UI Checkbox with checked, mixed, invalid, disabled and read-only states, a tick that draws in, a squircle corner where the browser supports corner-shape, and checkboxCascadeClass for rows that one action checks together."
+  }
+]
