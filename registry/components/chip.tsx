@@ -1,0 +1,195 @@
+import { mergeProps } from "@base-ui/react/merge-props"
+import { Tooltip } from "@base-ui/react/tooltip"
+import { useRender } from "@base-ui/react/use-render"
+import { cva } from "class-variance-authority"
+import type * as React from "react"
+import { CardName, CardSubject } from "@/components/card"
+import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card"
+import { cn } from "@/lib/cn"
+
+const chipVariants = cva(
+  "inline-flex h-6 min-w-0 max-w-full shrink items-center gap-1 border border-border px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring has-data-[slot=chip-action]:pr-0",
+  {
+    variants: {
+      shape: {
+        pill: "rounded-full has-data-[slot=avatar]:pl-1 *:data-[slot=chip-action]:rounded-full",
+        square: "rounded-sm",
+      },
+    },
+  }
+)
+
+/** Props for {@link Chip}. */
+export type ChipProps = useRender.ComponentProps<"span"> & {
+  /** `"pill"` has round ends; `"square"` has 6px (`--radius-sm`) corners. A `ChipAction` inside follows it. */
+  shape?: "pill" | "square"
+}
+
+/**
+ * One value of a property that holds several, such as one of a record's labels: a 24px pill with a
+ * 1px edge around an optional `ChipMedia`, a `ChipName` and an optional `ChipAction`, 4px apart.
+ * Chips in a run sit `gap-related` apart. Put a chip inside a
+ * `PreviewCardTrigger` to say more about its value, or render it as a trigger with `render`, such
+ * as `render={<Popover.Trigger nativeButton={false} />}`.
+ */
+export function Chip({
+  render,
+  shape = "pill",
+  className,
+  ...props
+}: ChipProps): React.ReactElement {
+  return useRender({
+    defaultTagName: "span",
+    render,
+    state: { slot: "chip", shape },
+    props: mergeProps<"span">({ className: cn(chipVariants({ shape }), className) }, props),
+  })
+}
+
+/** The value in words, such as "Security"; it truncates when the chip is narrower than its text. */
+export function ChipName({
+  className,
+  ...props
+}: React.ComponentProps<"span">): React.ReactElement {
+  return <span data-slot="chip-name" className={cn("min-w-0 truncate", className)} {...props} />
+}
+
+/**
+ * One muted 14px icon, or a 16px `Avatar` for a person, before the `ChipName`. It is hidden from
+ * screen readers: the name says what the value is. Never a colour dot alone.
+ */
+export function ChipMedia({
+  className,
+  ...props
+}: React.ComponentProps<"span">): React.ReactElement {
+  return (
+    <span
+      data-slot="chip-media"
+      aria-hidden="true"
+      className={cn(
+        "flex size-3.5 shrink-0 items-center justify-center text-muted-foreground has-data-[slot=avatar]:size-4 *:data-[slot=avatar]:[--avatar-size:--spacing(4)] [&_svg]:size-full",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/** Props for {@link ChipAction}. */
+export type ChipActionProps = Omit<React.ComponentProps<"button">, "aria-label"> &
+  Readonly<{
+    /** The action and the value it acts on, such as "Remove Security"; read by screen readers and shown in a tooltip. */
+    label: string
+  }>
+
+/**
+ * A 22px icon button after the `ChipName`, such as a remove button; it draws an × unless given
+ * another icon. Its hit area is 24px, and 44px on a touch screen, so a run of chips holding it sets
+ * `pointer-coarse:gap-y-hit-coarse-gap` to keep stacked hit areas apart. Never put it in a chip that is
+ * itself a button or link, and never on a row's chips at rest.
+ */
+export function ChipAction({
+  label,
+  type = "button",
+  className,
+  children,
+  ...props
+}: ChipActionProps): React.ReactElement {
+  return (
+    <Tooltip.Root>
+      <Tooltip.Trigger
+        delay={300}
+        render={
+          <button
+            data-slot="chip-action"
+            type={type}
+            aria-label={label}
+            className={cn(
+              "relative inline-flex size-5.5 shrink-0 items-center justify-center rounded-sm text-muted-foreground enabled:cursor-pointer enabled:hover:bg-foreground/7 enabled:hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:size-3",
+              "focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
+              "after:absolute after:top-1/2 after:left-1/2 after:size-hit-min after:-translate-1/2 pointer-coarse:after:size-hit-coarse",
+              className
+            )}
+            {...props}
+          />
+        }
+      >
+        {children ?? (
+          <svg
+            viewBox="0 0 12 12"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          >
+            <path d="M3 3l6 6M9 3l-6 6" strokeLinecap="round" />
+          </svg>
+        )}
+      </Tooltip.Trigger>
+      <Tooltip.Portal>
+        <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
+          <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
+            {label}
+          </Tooltip.Popup>
+        </Tooltip.Positioner>
+      </Tooltip.Portal>
+    </Tooltip.Root>
+  )
+}
+
+/** Props for {@link ChipMore}. */
+export type ChipMoreProps = Omit<React.ComponentProps<typeof PreviewCardTrigger>, "children"> &
+  Readonly<{
+    /** The values the run does not draw as chips, such as `["Audit", "Compliance"]`. */
+    values: ReadonlyArray<string>
+    /** The property's noun in each plural form, such as `{ one: "label", other: "labels" }`. */
+    noun: Readonly<{ one: string; other: string }>
+    /** The shape of the run it ends, used for its own chip and the chips in its hover card. */
+    shape?: ChipProps["shape"]
+  }>
+
+/**
+ * The chip that ends a run in place of the values it does not draw: `+2`, read by screen readers
+ * as "2 more labels: Audit, Compliance", with a hover card that draws each of them as a chip. Draws nothing when
+ * `values` is empty. Other props go to its `PreviewCardTrigger`.
+ */
+export function ChipMore({
+  values,
+  noun,
+  shape = "pill",
+  className,
+  ...props
+}: ChipMoreProps): React.ReactElement | null {
+  if (values.length === 0) {
+    return null
+  }
+  const count = `${values.length} more ${values.length === 1 ? noun.one : noun.other}`
+  const names = values.join(", ")
+  return (
+    <PreviewCard>
+      <PreviewCardTrigger
+        className={cn(shape === "pill" ? "rounded-full" : "rounded-sm", className)}
+        {...props}
+      >
+        <Chip shape={shape} className="tabular-nums">
+          <span aria-hidden="true">+{values.length}</span>
+          <span className="sr-only">
+            {count}: {names}
+          </span>
+        </Chip>
+      </PreviewCardTrigger>
+      <PreviewCardContent>
+        <CardSubject>
+          <CardName>{count}</CardName>
+        </CardSubject>
+        <span className="flex flex-wrap gap-related">
+          {values.map((value) => (
+            <Chip key={value} shape={shape}>
+              <ChipName>{value}</ChipName>
+            </Chip>
+          ))}
+        </span>
+      </PreviewCardContent>
+    </PreviewCard>
+  )
+}

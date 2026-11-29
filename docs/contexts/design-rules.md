@@ -149,7 +149,7 @@ A table row is square. A list row's tint is a leaf shape and takes `--radius-sm`
 
 Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and turns off nesting.
 
-Circles (`rounded-full`) are exempt: status dots and initials.
+Circles (`rounded-full`) are exempt: status dots, initials and chips, which are pills unless `shape="square"` gives them `--radius-sm`. A chip's `ChipAction` follows its shape. This is this design system's own decision.
 
 A container's radius is a token:
 

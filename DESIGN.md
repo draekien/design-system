@@ -165,6 +165,12 @@ components:
   card-metric-figure:
     textColor: "{colors.ink}"
     typography: "{typography.display}"
+  chip:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    padding: "0 8px"
+    height: "{spacing.hit-min}"
 ---
 
 # Design System: design-system
@@ -366,6 +372,12 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Tint:** a button or link tints Ink at 4% on hover and 7% while its popup is open, on a `{rounded.sm}` layer that extends 4px past each side, so its first icon lines up with a bullet that opens nothing; a hover card trigger draws no tint.
 - **Focus:** a 2px Ink outline on the same extended layer.
 - **Screen readers:** an icon that adds meaning, such as restricted or opens in a new tab, carries that word through `BulletMedia`'s `label`; every other icon is hidden from them.
+
+### Chip
+- **Style:** one value of a property that holds several, such as a record's label: its word in 12px regular Ink in a 24px (`{spacing.hit-min}`) pill with one 1px Hairline border, `{rounded.full}` and 8px side padding (4px on the left when it starts with an Avatar), or `{rounded.sm}` (6px) corners with `shape="square"`; no fill and no colour. The word truncates when the chip is narrower than it.
+- **Parts:** `ChipMedia` before the word is one 14px Muted Ink icon, or a 16px Avatar for a person, hidden from screen readers. `ChipAction` after the word is a 22px icon button, an × by default, round in a pill chip and `{rounded.sm}` (6px) in a square one, Muted Ink that turns Ink on a 7% Ink tint on hover, a 2px focus ring inset, and a 24px hit area (44px on a coarse pointer); it names its action in a tooltip, such as "Remove Security", and the chip drops its right padding. Parts sit 4px apart. On a touch screen, a wrapped run of chips holding a `ChipAction` sits 20px apart between rows, so no two 44px hit areas overlap; a disabled `ChipAction` takes no hover change and draws at 50% opacity. A chip on a row at rest never holds a `ChipAction`, and a chip rendered as a button or link never does.
+- **Run:** chips sit `gap-related` (8px) apart; a run draws at most two, then `ChipMore`, a chip holding +N in tabular figures whose hover card draws the rest as chips under a heading such as "2 more labels"; those chips have no hover cards of their own. Screen readers hear the count and the values in words, such as "2 more labels: Audit, Compliance", and the property's name before the run.
+- **States:** a chip has no hover, focus or pressed style of its own (its `ChipAction` does) and takes no motion; inside a `PreviewCardTrigger` it opens a hover card after 300ms, and the chip does not change.
 
 ### Entity
 - **Style:** an Avatar at size `lg` (24px), initials or a picture, then the name, then an optional one-line description in Muted Ink that truncates before the name; media alone at narrow widths.

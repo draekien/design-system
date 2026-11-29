@@ -43,6 +43,7 @@ describe("lockupNav", () => {
     ).toEqual([
       [null, ["Avatar"]],
       [null, ["Bullet"]],
+      [null, ["Chip"]],
       ["Cards", ["Record card", "Summary card", "Metric card"]],
       [null, ["List"]],
       [null, ["Table"]],

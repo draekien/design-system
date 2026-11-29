@@ -1,0 +1,6 @@
+[
+  {
+    "date": "2026-11-29",
+    "description": "Component introduced: Chip, a pill by default or square with shape=\"square\", with ChipName, ChipMedia, ChipAction and ChipMore, for one value of a property that holds several, such as a record's labels."
+  }
+]

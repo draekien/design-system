@@ -20,6 +20,7 @@ export type CanvasMessageSearch = z.output<typeof canvasMessageSearch>
 export type CanvasRoute =
   | "/canvas/lockups/avatar"
   | "/canvas/lockups/bullet"
+  | "/canvas/lockups/chip"
   | "/canvas/lockups/record-card"
   | "/canvas/lockups/summary-card"
   | "/canvas/lockups/metric-card"

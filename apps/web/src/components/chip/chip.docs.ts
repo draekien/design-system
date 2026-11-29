@@ -1,0 +1,157 @@
+import type { Chip, ChipAction, ChipMedia, ChipMore, ChipName } from "@/components/chip.tsx"
+import type { PreviewCardTrigger } from "@/components/preview-card.tsx"
+import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
+import { ChipLabels } from "./chip-labels.tsx"
+import { ChipMediaExample } from "./chip-media.tsx"
+import { ChipRemovable } from "./chip-removable.tsx"
+import { ChipSquare } from "./chip-square.tsx"
+
+export const chipSources = import.meta.glob<string>("./*.tsx", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+})
+
+export const chipDocs: ComponentDocs = {
+  kind: "component",
+  usage: {
+    imports: `import { Chip, ChipMore, ChipName } from "@/components/chip"
+import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card"`,
+    code: `<span className="flex items-center gap-related">
+  <span className="sr-only">Labels:</span>
+  <PreviewCard>
+    <PreviewCardTrigger className="rounded-full">
+      <Chip>
+        <ChipName>Security</ChipName>
+      </Chip>
+    </PreviewCardTrigger>
+    <PreviewCardContent>…what the label marks…</PreviewCardContent>
+  </PreviewCard>
+  <ChipMore values={["Audit", "Compliance"]} noun={{ one: "label", other: "labels" }} />
+</span>`,
+    description:
+      "One chip per value, gap-related apart. Draw at most two chips, then a ChipMore holding the rest. Every chip shows its word; never a colour alone.",
+  },
+  composition: {
+    name: "Chip",
+    item: null,
+    children: [
+      { name: "ChipMedia", item: null, children: [] },
+      { name: "ChipName", item: null, children: [] },
+      { name: "ChipAction", item: null, children: [] },
+    ],
+  },
+  examples: [
+    {
+      name: "chip-labels",
+      title: "Labels",
+      description: "Two labels, then +2 whose hover card draws the other two as chips.",
+      Preview: ChipLabels,
+      source: requireSource(chipSources, "./chip-labels.tsx"),
+    },
+    {
+      name: "chip-media",
+      title: "Icon and avatar",
+      description: "A muted icon before a label's name, and an avatar before a person's name.",
+      Preview: ChipMediaExample,
+      source: requireSource(chipSources, "./chip-media.tsx"),
+    },
+    {
+      name: "chip-removable",
+      title: "Removable",
+      description:
+        "While relabelling, each chip ends in a remove button; focus moves to the next chip's button. On a touch screen, rows sit 20px apart so remove buttons' hit areas do not overlap.",
+      Preview: ChipRemovable,
+      source: requireSource(chipSources, "./chip-removable.tsx"),
+    },
+    {
+      name: "chip-square",
+      title: "Square",
+      description:
+        'shape="square" gives a chip 6px corners, such as beside square controls in a toolbar; pass the same shape to ChipMore.',
+      Preview: ChipSquare,
+      source: requireSource(chipSources, "./chip-square.tsx"),
+    },
+  ],
+  api: [
+    {
+      kind: "part",
+      name: "Chip",
+      description:
+        "One value of a property that holds several: a 24px pill with a 1px edge. It has no role of its own.",
+      spreads: { label: "<span>", href: null },
+      props: {
+        render: {
+          type: "ReactElement | ((props, state) => ReactElement)",
+          required: false,
+          default: null,
+          description: "The element to render, such as a Popover.Trigger.",
+        },
+        shape: {
+          type: '"pill" | "square"',
+          required: false,
+          default: '"pill"',
+          description: "Round ends, or 6px corners; a ChipAction inside follows it.",
+        },
+      } satisfies ApiTable<typeof Chip, "span">,
+    },
+    {
+      kind: "part",
+      name: "ChipName",
+      description: "The value in words. It truncates when the chip is narrower than its text.",
+      spreads: { label: "<span>", href: null },
+      props: {} satisfies ApiTable<typeof ChipName, "span">,
+    },
+    {
+      kind: "part",
+      name: "ChipMedia",
+      description:
+        "One muted 14px icon, or a 16px Avatar, before the name. Hidden from screen readers.",
+      spreads: { label: "<span>", href: null },
+      props: {} satisfies ApiTable<typeof ChipMedia, "span">,
+    },
+    {
+      kind: "part",
+      name: "ChipAction",
+      description:
+        "A 22px icon button after the name, an × unless given another icon, with a 24px hit area. Never inside a chip that is a button or link.",
+      spreads: { label: "<button>", href: null },
+      props: {
+        label: {
+          type: "string",
+          required: true,
+          default: null,
+          description: "The action and its value, such as 'Remove Security'; its name and tooltip.",
+        },
+      } satisfies ApiTable<typeof ChipAction, "button">,
+    },
+    {
+      kind: "part",
+      name: "ChipMore",
+      description:
+        "The chip that ends a run in place of the values it does not draw: +N, read by screen readers as the count and the values, with a hover card that draws each as a chip. Draws nothing when values is empty.",
+      spreads: { label: "PreviewCardTrigger", href: null },
+      props: {
+        values: {
+          type: "ReadonlyArray<string>",
+          required: true,
+          default: null,
+          description: "The values the run does not draw as chips.",
+        },
+        noun: {
+          type: "{ one: string; other: string }",
+          required: true,
+          default: null,
+          description:
+            "The property's noun in each plural form, such as { one: 'label', other: 'labels' }.",
+        },
+        shape: {
+          type: '"pill" | "square"',
+          required: false,
+          default: '"pill"',
+          description: "The shape of the run it ends; its chips take it.",
+        },
+      } satisfies ApiTable<typeof ChipMore, typeof PreviewCardTrigger>,
+    },
+  ],
+}
