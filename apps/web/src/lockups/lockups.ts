@@ -3,6 +3,7 @@ import type { Story } from "../playground/rule-notes.tsx"
 import type { FileRoutesByTo } from "../routeTree.gen.ts"
 import { avatarStory } from "./avatar/avatar-story.ts"
 import { bulletStory } from "./bullet/bullet-story.ts"
+import { chipStory } from "./chip/chip-story.ts"
 import { componentModule } from "./list/component-module.ts"
 import { listStory } from "./list/list-story.ts"
 import { metricCardStory } from "./metric-card/metric-card-story.ts"
@@ -69,6 +70,17 @@ export const bulletLockup: Lockup = {
   components: ["bullet", "avatar", "card", "preview-card"].map(requireRegistryItem),
 }
 
+export const chipLockup: Lockup = {
+  name: "chip",
+  title: "Chip",
+  group: null,
+  description:
+    "A record's labels on its row: two chips, then +N, each with a hover card saying what its label marks.",
+  page: "/playground/lockups/chip",
+  story: chipStory,
+  components: ["chip", "list", "card", "preview-card"].map(requireRegistryItem),
+}
+
 export const recordCardLockup: Lockup = {
   name: "record-card",
   title: "Record card",
@@ -107,6 +119,7 @@ export const metricCardLockup: Lockup = {
 export const lockups: ReadonlyArray<Lockup> = [
   avatarLockup,
   bulletLockup,
+  chipLockup,
   recordCardLockup,
   summaryCardLockup,
   metricCardLockup,
