@@ -1,10 +1,18 @@
 import type * as React from "react"
 import { requireSource } from "../components/item-docs.ts"
-import { metricCardLockup, recordCardLockup, summaryCardLockup } from "../lockups/lockups.ts"
+import {
+  metricCardLockup,
+  profileCardLockup,
+  recordCardLockup,
+  summaryCardLockup,
+} from "../lockups/lockups.ts"
 import { metricCardDocs } from "../lockups/metric-card/metric-card.docs.ts"
 import { MetricCardConstellation } from "../lockups/metric-card/metric-card-drawing.tsx"
+import { profileCardDocs } from "../lockups/profile-card/profile-card.docs.ts"
+import { ProfileCardConstellation } from "../lockups/profile-card/profile-card-drawing.tsx"
 import {
   metricCardRules,
+  profileCardRules,
   recordCardRules,
   summaryCardRules,
 } from "../lockups/record-card/card-rules.ts"
@@ -21,6 +29,7 @@ const sources = import.meta.glob<string>(
     "../lockups/record-card/record-card.tsx",
     "../lockups/summary-card/summary-card.tsx",
     "../lockups/metric-card/metric-card.tsx",
+    "../lockups/profile-card/profile-card.tsx",
     "./card-canvas.tsx",
   ],
   { query: "?raw", import: "default", eager: true }
@@ -71,6 +80,17 @@ const pages = {
       "How a metric card encodes the rules: each part sits with its information rank and connects to where it shows or is revealed in the card.",
     docs: metricCardDocs,
     rules: metricCardRules,
+  },
+  profile: {
+    lockup: profileCardLockup,
+    intro: null,
+    noun: "profile cards",
+    canvas: "/canvas/lockups/profile-card",
+    Constellation: ProfileCardConstellation,
+    constellationDescription:
+      "How a profile card encodes the rules: each part sits with its information rank and connects to where it shows or is revealed in the card.",
+    docs: profileCardDocs,
+    rules: profileCardRules,
   },
 } as const
 

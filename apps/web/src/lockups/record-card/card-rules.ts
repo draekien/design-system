@@ -1,5 +1,6 @@
 import type { Rule, StoryGoal } from "../../playground/rule-notes.tsx"
 import type { metricCardStory } from "../metric-card/metric-card-story.ts"
+import type { profileCardStory } from "../profile-card/profile-card-story.ts"
 import type { summaryCardStory } from "../summary-card/summary-card-story.ts"
 import type { recordCardStory } from "./record-card-story.ts"
 
@@ -42,7 +43,7 @@ const rules = {
       "Design rules: Precise principle; rank 4 (a truncated value); bullet lockup (the details panel names each fact's property)",
   },
   aside: {
-    rule: "a card reserves its top right for CardAside, which holds a change, an action or a menu beside the card's first part; the first part narrows to make room, neither runs under the other, and every later part spans the card; a picture keeps the card's full width and CardAside moves below it, beside the ID, so it never covers the picture.",
+    rule: "a card reserves its top right for CardAside, which holds a change, an action or a menu beside the card's first part; the first part narrows to make room, neither runs under the other, and every later part spans the card; a picture keeps the card's full width and CardAside moves below it, beside the ID or a person card's avatar, so it never covers the picture.",
     source:
       "This design system's own decision; Precise principle (every part sits on the edge it belongs to)",
   },
@@ -108,6 +109,21 @@ const rules = {
     source:
       "Design rules: error and refusal copy states what went wrong, then how to fix it; dir=auto is this design system's own decision",
   },
+  person: {
+    rule: "A card whose subject is one person leads CardSubject with a 40px Avatar in place of the ID, then their name and their role; the avatar draws their photo, or their initials while there is none.",
+    source:
+      "Design rules: Cards (a person card leads with a 40px avatar), this design system's own decision; avatar lockup (the name beside it names it)",
+  },
+  personFacts: {
+    rule: "A person card draws the person's team and open records as bullets: an icon, then a value that names itself, such as 4 open records, with the property's name read by screen readers.",
+    source:
+      "Design rules: Cards (facts about one entity are bullets), this design system's own decision",
+  },
+  personCover: {
+    rule: "A person card's cover is CardMedia cropped to 3:1, and the avatar sits half over its bottom edge with a 2px ring in the card's colour; a missing cover, one the caller may not see and one that fails to load each draw an empty banner with no icon or words, because the avatar names the person.",
+    source:
+      "Design rules: Cards (CardMedia crops to 3:1 as the cover of a person card), this design system's own decision",
+  },
   hitArea: {
     rule: "Every control's hit area is at least 24×24px, and 44px high on a coarse pointer.",
     source: "Primer designer checklist; Fitts's Law; 44px is this design system's own decision",
@@ -162,5 +178,21 @@ export const metricCardRules: ReadonlyArray<Rule<StoryGoal<typeof metricCardStor
   { ...rules.surface, serves: "all" },
   { ...rules.grid, serves: "all" },
   { ...rules.missingFact, serves: "all" },
+  { ...rules.hitArea, serves: "all" },
+]
+
+/** The rules the profile card lockup follows. */
+export const profileCardRules: ReadonlyArray<Rule<StoryGoal<typeof profileCardStory>>> = [
+  { ...rules.ranks, serves: "See who the person is" },
+  { ...rules.person, serves: "See who the person is" },
+  { ...rules.personCover, serves: "See who the person is" },
+  { ...rules.personFacts, serves: "See how busy they are" },
+  { ...rules.aside, serves: "Contact them" },
+  { ...rules.asideActions, serves: "Contact them" },
+  { ...rules.asideFit, serves: "Contact them" },
+  { ...rules.link, serves: "Open their full profile" },
+  { ...rules.surface, serves: "all" },
+  { ...rules.grid, serves: "all" },
+  { ...rules.missingFact, serves: "See how busy they are" },
   { ...rules.hitArea, serves: "all" },
 ]

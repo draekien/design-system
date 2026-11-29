@@ -48,6 +48,8 @@ jobs:
       - run: pnpm build --filter web
       - run: pnpm --filter web exec playwright install --with-deps chromium
       - run: pnpm --filter web test:a11y --shard=${{ matrix.shard }}
+      - if: ${{ matrix.shard == '1/4' }}
+        run: pnpm --filter web test:layout
 
   verify:
     needs: [checks, a11y]
