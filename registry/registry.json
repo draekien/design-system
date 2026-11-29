@@ -95,7 +95,6 @@
           "card-aside-max": "33cqw",
           "card-media-height": "56.25cqw",
           "card-media-width": "100cqw",
-          "checkbox-cascade-step": "15ms",
           "meter-value-min": "4ch",
           "preview-card-enter-scale": "0.97",
           "status-media-ring": "1.5px",
@@ -472,7 +471,7 @@
           "target": "@components/checkbox.tsx"
         }
       ],
-      "docs": "Name every Checkbox: wrap it in a <label>, give it an aria-label, or render it in a Base UI Field.Root beside a Field.Label, with a Field.Error that states the problem in words when the field is invalid; the box shows invalid with a red edge only. Pass checked and onCheckedChange to control it, indeterminate for a group that is partly selected, and disabled or readOnly when the caller cannot change it: a checked box the caller cannot change fills grey, not orange. Its hit area is 24×24px, 44×44px on a coarse pointer, so keep checkboxes in a run 20px apart on a coarse pointer. The tick draws in over 150ms; with reduced motion it fades in. To select rows in a list or table, use ListRowSelect or TableRowSelect, which compose it; checkboxCascadeClass(index) delays the check of the rows one action selected so they fill top to bottom. Playground: https://design-system.wpei.me/playground/components/checkbox",
+      "docs": "Name every Checkbox: wrap it in a <label>, give it an aria-label, or render it in a Base UI Field.Root beside a Field.Label, with a Field.Error that states the problem in words when the field is invalid; the box shows invalid with a red edge only. Pass checked and onCheckedChange to control it, indeterminate for a group that is partly selected, and disabled or readOnly when the caller cannot change it: a checked box the caller cannot change fills grey, not orange. Its hit area is 24×24px, 44×44px on a coarse pointer, so keep checkboxes in a run 20px apart on a coarse pointer. The tick draws in over 150ms; with reduced motion it fades in. To select rows in a list or table, use ListRowSelect or TableRowSelect, which compose it. Playground: https://design-system.wpei.me/playground/components/checkbox",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,

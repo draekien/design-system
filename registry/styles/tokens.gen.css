@@ -13,7 +13,6 @@
   --card-foreground: oklch(0.145 0 0);
   --card-media-height: 56.25cqw;
   --card-media-width: 100cqw;
-  --checkbox-cascade-step: 15ms;
   --control-border: oklch(0.64 0.012 286);
   --destructive: oklch(0.577 0.245 27.325);
   --foreground: oklch(0.145 0 0);

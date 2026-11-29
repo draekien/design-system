@@ -4,10 +4,6 @@
     "description": "Adds --control-border (border-control-border), the edge of an unchecked control such as a checkbox: zinc 450 in light and zinc 500 in dark, at least 3:1 against the background so the control reads before it is checked."
   },
   {
-    "date": "2026-11-29",
-    "description": "Adds --checkbox-cascade-step (15ms), the delay between rows when a group checkbox selects its rows, so they fill top to bottom."
-  },
-  {
     "date": "2026-11-26",
     "description": "Removes --radius-floor and --radius-card, second names for --radius-sm and --radius-2xl: use rounded-sm for rounded-floor and rounded-2xl for rounded-card."
   },

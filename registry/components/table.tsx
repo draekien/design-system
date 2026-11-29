@@ -3,8 +3,8 @@ import { Tooltip } from "@base-ui/react/tooltip"
 import { useRender } from "@base-ui/react/use-render"
 import * as React from "react"
 // biome-ignore lint/correctness/useImportExtensions: shadcn add copies this import into consumer projects, which may not allow .ts extensions
-import { Checkbox, type CheckboxProps, checkboxCascadeClass } from "@/components/checkbox"
 // biome-ignore lint/correctness/useImportExtensions: shadcn add copies this import into consumer projects, which may not allow .ts extensions
+import { Checkbox, type CheckboxProps } from "@/components/checkbox"
 import { cn } from "@/lib/cn"
 
 /** The order of a sorted column. */
@@ -37,7 +37,6 @@ export type TableValue = {
 type TableState = TableValue & {
   selected: ReadonlySet<string>
   expanded: ReadonlySet<string>
-  cascadeValues: ReadonlyArray<string>
 }
 
 type TableStore = {
@@ -254,7 +253,6 @@ export function Table({
     isPeekable ||
     isSet(expandedValuesProp, defaultExpandedValues, onExpandedValuesChange)
 
-  const [cascadeValues, setCascadeValues] = React.useState<ReadonlyArray<string>>([])
   const selected = React.useMemo(() => new Set(selectedValues), [selectedValues])
   const expanded = React.useMemo(() => new Set(expandedValues), [expandedValues])
 
@@ -287,7 +285,6 @@ export function Table({
       ...actions,
       selected,
       expanded,
-      cascadeValues,
     }),
     [
       isInteractive,
@@ -301,7 +298,6 @@ export function Table({
       actions,
       selected,
       expanded,
-      cascadeValues,
     ]
   )
   const [store] = React.useState(() => createTableStore(state))
@@ -321,9 +317,6 @@ export function Table({
   function toggleSelected(values: ReadonlyArray<string>) {
     const isAllSelected = values.every((value) => selected.has(value))
     const toggled = new Set(values)
-    setCascadeValues(
-      isAllSelected || values.length < 2 ? [] : values.filter((value) => !selected.has(value))
-    )
     setSelectedValues(
       isAllSelected
         ? selectedValues.filter((value) => !toggled.has(value))
@@ -1124,18 +1117,13 @@ export type TableRowSelectProps = Omit<
  * The row's selection checkbox; a row without one cannot be selected. In a `TableGroupRow` it
  * selects every row in the group and shows mixed while only some are. It is 24×24px, 44×44px on
  * a coarse pointer, drawn only on a hovered, focused or selected row and always on a coarse
- * pointer. It is not a tab stop: X or Shift+Space on the focused row toggles it. Checking a group
- * fills its rows' checkboxes top to bottom.
+ * pointer. It is not a tab stop: X or Shift+Space on the focused row toggles it.
  */
 export function TableRowSelect({ className, ...props }: TableRowSelectProps): React.ReactElement {
   const row = useBodyRowPart("TableRowSelect")
   const { store } = useTableConfig()
   const labelId = React.useId()
   const setHasSelect = row.kind === "loading" ? null : row.setHasSelect
-  const recordValue = row.kind === "record" ? row.value : null
-  const cascadeIndex = useTableSelector((state) =>
-    recordValue === null ? -1 : state.cascadeValues.indexOf(recordValue)
-  )
 
   React.useEffect(() => {
     setHasSelect?.(true)
@@ -1168,7 +1156,7 @@ export function TableRowSelect({ className, ...props }: TableRowSelectProps): Re
               indeterminate={selectedCount > 0 && selectedCount < row.values.length}
               onCheckedChange={() => store.getState().onToggleSelected(row.values)}
               aria-labelledby={`${labelId} ${row.nameId}`}
-              className={cn(checkboxCascadeClass(cascadeIndex), className)}
+              className={className}
               {...props}
             />
           }

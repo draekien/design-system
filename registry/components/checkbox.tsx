@@ -16,7 +16,6 @@ const boxClass = cn(
   "not-data-checked:not-data-indeterminate:not-data-disabled:not-data-readonly:not-aria-invalid:hover:border-muted-foreground",
   "aria-invalid:not-data-checked:not-data-indeterminate:border-destructive",
   "data-checked:border-ring data-checked:bg-primary data-indeterminate:border-ring data-indeterminate:bg-primary",
-  "data-checked:delay-(--checkbox-delay) data-indeterminate:delay-(--checkbox-delay) motion-reduce:delay-0",
   "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:transition-none data-readonly:cursor-default data-readonly:transition-none",
   "data-disabled:data-checked:border-muted-foreground data-disabled:data-checked:bg-muted-foreground data-disabled:data-checked:text-background",
   "data-disabled:data-indeterminate:border-muted-foreground data-disabled:data-indeterminate:bg-muted-foreground data-disabled:data-indeterminate:text-background",
@@ -27,9 +26,8 @@ const boxClass = cn(
 const markClass = cn(
   "fill-none stroke-current stroke-2 opacity-0 [stroke-dasharray:1] [stroke-dashoffset:1] [stroke-linecap:round] [stroke-linejoin:round] transition-[stroke-dashoffset,opacity,d] duration-quick ease-out",
   "group-data-checked/checkbox:opacity-100 group-data-checked/checkbox:[stroke-dashoffset:0] group-data-indeterminate/checkbox:opacity-100 group-data-indeterminate/checkbox:[stroke-dashoffset:0]",
-  "group-data-checked/checkbox:delay-(--checkbox-delay) group-data-indeterminate/checkbox:delay-(--checkbox-delay)",
   "group-data-disabled/checkbox:transition-none group-data-readonly/checkbox:transition-none",
-  "motion-reduce:[stroke-dashoffset:0] motion-reduce:transition-opacity motion-reduce:delay-0"
+  "motion-reduce:[stroke-dashoffset:0] motion-reduce:transition-opacity"
 )
 
 /**
@@ -61,26 +59,4 @@ export function Checkbox({
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )
-}
-
-const cascadeClasses = [
-  "[--checkbox-delay:var(--checkbox-cascade-step)]",
-  "[--checkbox-delay:calc(var(--checkbox-cascade-step)*2)]",
-  "[--checkbox-delay:calc(var(--checkbox-cascade-step)*3)]",
-  "[--checkbox-delay:calc(var(--checkbox-cascade-step)*4)]",
-  "[--checkbox-delay:calc(var(--checkbox-cascade-step)*5)]",
-  "[--checkbox-delay:calc(var(--checkbox-cascade-step)*6)]",
-] as const
-
-/**
- * The class that delays the check of the checkbox at `index` among the rows one action checked,
- * so they fill top to bottom, `--checkbox-cascade-step` apart. Rows past the sixth share the sixth
- * delay; an `index` below 0 returns no class.
- */
-// biome-ignore lint/style/useComponentExportOnlyModules: ListRowSelect and TableRowSelect read the cascade delay class from this helper
-export function checkboxCascadeClass(index: number): string | undefined {
-  if (index < 0) {
-    return undefined
-  }
-  return cascadeClasses[Math.min(index, cascadeClasses.length - 1)]
 }

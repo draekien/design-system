@@ -2,7 +2,7 @@ import { Field } from "@base-ui/react/field"
 import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
-import { Checkbox, checkboxCascadeClass } from "@/components/checkbox.tsx"
+import { Checkbox } from "@/components/checkbox.tsx"
 
 describe("Checkbox", () => {
   it("toggles when clicked and reports the next value", async () => {
@@ -43,17 +43,5 @@ describe("Checkbox", () => {
     )
 
     expect(screen.getByRole("checkbox", { name: "Email me a weekly summary" })).toBeDefined()
-  })
-})
-
-describe("checkboxCascadeClass", () => {
-  it("returns no class for a checkbox outside the cascade", () => {
-    expect(checkboxCascadeClass(-1)).toBeUndefined()
-  })
-
-  it("delays each row one step more, up to six steps", () => {
-    expect(checkboxCascadeClass(0)).toBe("[--checkbox-delay:var(--checkbox-cascade-step)]")
-    expect(checkboxCascadeClass(2)).toBe("[--checkbox-delay:calc(var(--checkbox-cascade-step)*3)]")
-    expect(checkboxCascadeClass(40)).toBe(checkboxCascadeClass(5))
   })
 })

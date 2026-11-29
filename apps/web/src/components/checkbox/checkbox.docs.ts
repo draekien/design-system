@@ -48,7 +48,7 @@ import { Checkbox } from "@/components/checkbox"`,
       kind: "part",
       name: "Checkbox",
       description:
-        "A 16px box with a 24×24px hit area, 44×44px on a coarse pointer. Pass indeterminate for a group that is partly selected. checkboxCascadeClass(index) returns the className that delays the check of the row at index among rows one action checked.",
+        "A 16px box with a 24×24px hit area, 44×44px on a coarse pointer. Pass indeterminate for a group that is partly selected.",
       spreads: {
         label: "Base UI Checkbox",
         href: "https://base-ui.com/react/components/checkbox#api-reference",

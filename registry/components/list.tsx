@@ -6,15 +6,14 @@ import * as React from "react"
 // biome-ignore lint/correctness/useImportExtensions: shadcn add copies this import into consumer projects, which may not allow .ts extensions
 import { Card } from "@/components/card"
 // biome-ignore lint/correctness/useImportExtensions: shadcn add copies this import into consumer projects, which may not allow .ts extensions
-import { Checkbox, type CheckboxProps, checkboxCascadeClass } from "@/components/checkbox"
 // biome-ignore lint/correctness/useImportExtensions: shadcn add copies this import into consumer projects, which may not allow .ts extensions
+import { Checkbox, type CheckboxProps } from "@/components/checkbox"
 import { cn } from "@/lib/cn"
 
 type ListContextValue = {
   activeValue: string | null
   peekValue: string | null
   selectedValues: ReadonlyArray<string>
-  cascadeValues: ReadonlyArray<string>
   expandedValues: ReadonlyArray<string>
   onLinkFocus: (value: string) => void
   onLinkKeyDown: (event: React.KeyboardEvent<HTMLElement>, value: string) => void
@@ -134,7 +133,6 @@ export function List({
   const rootRef = React.useRef<HTMLUListElement>(null)
   const peekRef = React.useRef<HTMLDivElement>(null)
   const [activeValue, setActiveValue] = React.useState<string | null>(null)
-  const [cascadeValues, setCascadeValues] = React.useState<ReadonlyArray<string>>([])
   const [selectedValues, setSelectedValues] = useControllable(
     selectedValuesProp,
     defaultSelectedValues,
@@ -164,11 +162,6 @@ export function List({
 
   function toggleSelected(values: ReadonlyArray<string>) {
     const isAllSelected = values.every((value) => selectedValues.includes(value))
-    setCascadeValues(
-      isAllSelected || values.length < 2
-        ? []
-        : values.filter((value) => !selectedValues.includes(value))
-    )
     setSelectedValues(
       isAllSelected
         ? selectedValues.filter((selected) => !values.includes(selected))
@@ -314,7 +307,6 @@ export function List({
     activeValue,
     peekValue,
     selectedValues,
-    cascadeValues,
     expandedValues,
     onLinkFocus: setActiveValue,
     onLinkKeyDown: (event, value) => handleKeyDown(event, { kind: "record", value }),
@@ -473,7 +465,6 @@ const selectClass = "flex size-6 shrink-0 items-center justify-center pointer-co
  * shows mixed while only some are. It is 24×24px, 44×44px on a coarse pointer, and is drawn only
  * on a hovered, focused or selected row, and always on a coarse pointer. It is not a tab stop: X
  * on the focused row toggles it. Its accessible name is "Select" followed by the row's name.
- * Checking a group fills its rows' checkboxes top to bottom.
  */
 export function ListRowSelect({ className, ...props }: ListRowSelectProps): React.ReactElement {
   const row = useListRow("ListRowSelect")
@@ -486,7 +477,6 @@ export function ListRowSelect({ className, ...props }: ListRowSelectProps): Reac
 
   const values = row.kind === "group" ? row.values : [row.value]
   const selectedCount = values.filter((value) => list.selectedValues.includes(value)).length
-  const cascadeIndex = row.kind === "group" ? -1 : list.cascadeValues.indexOf(row.value)
 
   return (
     <span
@@ -512,7 +502,7 @@ export function ListRowSelect({ className, ...props }: ListRowSelectProps): Reac
                   : list.onToggleSelected(row.value)
               }
               aria-labelledby={`${labelId} ${row.nameId}`}
-              className={cn(checkboxCascadeClass(cascadeIndex), className)}
+              className={className}
               {...props}
               indeterminate={selectedCount > 0 && selectedCount < values.length}
             />
