@@ -1,11 +1,11 @@
 ---
-name: ship
-description: "Ships one issue or task from understanding to a merged, cleaned-up PR, pausing for approval before implementation (or, with --auto, only for decisions reserved for the user) and critiquing every UI change."
+name: deliver
+description: "Delivers one issue or task from understanding to a merged, cleaned-up PR, pausing for approval before implementation (or, with --auto, only for decisions reserved for the user) and critiquing every UI change."
 argument-hint: "[--auto] [issue-number-or-task]"
 disable-model-invocation: true
 ---
 
-# Ship
+# Deliver
 
 Take one issue or task through Understand, Design, Implement, Critique, Simplify, Review, Prove, Babysit and Clean up, in that order. Each phase ends on its completion criterion; do not start the next phase until it holds.
 
