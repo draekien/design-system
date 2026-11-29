@@ -296,7 +296,7 @@ export function CardName({
     <h3
       data-slot="card-name"
       dir="auto"
-      className={cn("line-clamp-2 wrap-break-word font-semibold text-base leading-snug", className)}
+      className={cn("line-clamp-2 wrap-break-word font-semibold text-base leading-6", className)}
       {...props}
     >
       <span id={nameId}>{children}</span>
@@ -363,7 +363,7 @@ function DescriptionWithMore({
         <span className="truncate group-data-open/more:whitespace-normal">{children}</span>
         <Collapsible.Trigger
           aria-describedby={nameId}
-          className="relative z-raised shrink-0 cursor-pointer rounded-sm font-medium text-foreground underline decoration-foreground/25 underline-offset-2 after:absolute after:-inset-1 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 group-data-open/more:ms-related pointer-coarse:after:-top-3.5 pointer-coarse:after:-bottom-2"
+          className="relative z-raised -mb-2 inline-flex min-h-hit-min min-w-hit-min shrink-0 cursor-pointer items-start justify-center rounded-sm font-medium text-foreground underline decoration-foreground/25 underline-offset-2 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-ring group-data-open/more:ms-related pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:-top-3.5 pointer-coarse:after:bottom-0"
         >
           {open ? "less" : "more"}
         </Collapsible.Trigger>

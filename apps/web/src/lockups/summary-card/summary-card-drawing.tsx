@@ -89,7 +89,7 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       name: "CardName",
       depth: 2,
       note: "At most two lines; a CardLink to the record",
-      specimen: <span className="font-semibold text-base leading-snug">{summaryRecord.title}</span>,
+      specimen: <span className="font-semibold text-base leading-6">{summaryRecord.title}</span>,
     },
     {
       n: 5,

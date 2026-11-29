@@ -108,7 +108,7 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       name: "CardName",
       depth: 2,
       note: "16px semibold, at most two lines",
-      specimen: <span className="font-semibold text-base leading-snug">{record.title}</span>,
+      specimen: <span className="font-semibold text-base leading-6">{record.title}</span>,
     },
     {
       n: 5,
