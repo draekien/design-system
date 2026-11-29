@@ -7,6 +7,7 @@ import { chipStory } from "./chip/chip-story.ts"
 import { componentModule } from "./list/component-module.ts"
 import { listStory } from "./list/list-story.ts"
 import { metricCardStory } from "./metric-card/metric-card-story.ts"
+import { profileCardStory } from "./profile-card/profile-card-story.ts"
 import { recordCardStory } from "./record-card/record-card-story.ts"
 import { summaryCardStory } from "./summary-card/summary-card-story.ts"
 import { tableStory } from "./table/table-story.ts"
@@ -116,6 +117,17 @@ export const metricCardLockup: Lockup = {
   components: ["card", "figure", "preview-card"].map(requireRegistryItem),
 }
 
+export const profileCardLockup: Lockup = {
+  name: "profile-card",
+  title: "Profile card",
+  group: "Cards",
+  description:
+    "One person: a 3:1 cover with their avatar on its edge, their name and role, then their team and open records.",
+  page: "/playground/lockups/profile-card",
+  story: profileCardStory,
+  components: ["card", "avatar"].map(requireRegistryItem),
+}
+
 export const lockups: ReadonlyArray<Lockup> = [
   avatarLockup,
   bulletLockup,
@@ -123,6 +135,7 @@ export const lockups: ReadonlyArray<Lockup> = [
   recordCardLockup,
   summaryCardLockup,
   metricCardLockup,
+  profileCardLockup,
   listLockup,
   tableLockup,
 ]

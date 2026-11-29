@@ -9,7 +9,7 @@ const cardClass = cn(
   "group/card @container relative isolate grid min-w-0 grid-cols-1 content-start gap-related rounded-lg bg-card p-3 inset-ring inset-ring-border text-card-foreground text-sm",
   "*:col-span-full has-data-[slot=card-aside]:grid-cols-[minmax(50%,1fr)_auto]",
   "*:data-[slot=card-aside]:col-[2] *:data-[slot=card-aside]:row-[1]",
-  "[--card-aside-offset:calc(var(--card-media-height)+--spacing(5.5)*9/16-(--spacing(2.75)))] has-data-[slot=card-media]:*:data-[slot=card-aside]:mt-(--card-aside-offset) has-data-[slot=card-media]:*:data-[slot=card-aside]:pt-1 not-has-data-[slot=card-id]:not-has-data-[slot=card-media]:*:self-baseline",
+  "[--card-aside-offset:calc(var(--card-media-height)+--spacing(5.5)*9/16-(--spacing(2.75)))] has-data-[slot=card-media]:*:data-[slot=card-aside]:mt-(--card-aside-offset) has-data-[slot=card-media]:*:data-[slot=card-aside]:pt-1 [&:has(>[data-slot=card-subject]>[data-slot=avatar])]:[--card-aside-offset:calc(var(--card-media-width)/3+--spacing(5.5)/3-(--spacing(2.75)))] not-has-data-[slot=card-id]:not-has-data-[slot=card-media]:*:self-baseline",
   "has-data-[slot=card-aside]:*:not-data-[slot=card-aside]:first:col-[1] [&>[data-slot=card-aside]:first-child+*]:col-[1]",
   "before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-lg",
   "has-data-[slot=card-link]:hover:before:bg-foreground/4",
@@ -40,7 +40,10 @@ const NameIdContext = React.createContext<string | undefined>(undefined)
 
 /**
  * Rank 1: an optional `CardMedia`, then `CardId`, `CardName` and `CardDescription`, in that order, at
- * the top of the card. `CardDescription`'s `more` holds rank 3.
+ * the top of the card. `CardDescription`'s `more` holds rank 3. On a card whose subject is one
+ * person, an `Avatar` follows `CardMedia` in place of `CardId`: it draws at 40px with a ring in the
+ * card's colour, half over the bottom edge of the media, which crops to a 3:1 cover; a missing cover
+ * draws an empty banner, because the avatar names the person.
  */
 export function CardSubject({
   className,
@@ -49,7 +52,12 @@ export function CardSubject({
   return (
     <div
       data-slot="card-subject"
-      className={cn("flex min-w-0 flex-col *:data-[slot=card-media]:mb-related", className)}
+      className={cn(
+        "flex min-w-0 flex-col *:data-[slot=card-media]:mb-related",
+        "*:data-[slot=avatar]:mb-related *:data-[slot=avatar]:text-xs *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-card *:data-[slot=avatar]:[--avatar-size:--spacing(10)]",
+        "[&>[data-slot=card-media]+[data-slot=avatar]]:-mt-7 [&:has(>[data-slot=avatar])>[data-slot=card-media]]:aspect-3/1 [&:has(>[data-slot=avatar])>[data-slot=card-media]>*]:hidden",
+        className
+      )}
       {...props}
     />
   )
@@ -89,7 +97,8 @@ export type CardAsideProps = React.ComponentProps<"div"> & {
 }
 
 /**
- * The top right of the card, beside its first other part, or beside the ID under a `CardMedia`.
+ * The top right of the card, beside its first other part, or beside the ID under a `CardMedia`, or
+ * beside the `Avatar` on a person card.
  * `children` always show: a change, a status word or an icon, at most a third of the card's width. As
  * `actions` appear, `children` slide toward the card's middle; they slide back as `actions` hide. The
  * slot reserves the width of both, so the part beside it never reflows.

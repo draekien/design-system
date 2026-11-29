@@ -24,6 +24,7 @@ export type CanvasRoute =
   | "/canvas/lockups/record-card"
   | "/canvas/lockups/summary-card"
   | "/canvas/lockups/metric-card"
+  | "/canvas/lockups/profile-card"
   | "/canvas/lockups/list"
   | "/canvas/lockups/table"
 

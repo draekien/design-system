@@ -12,6 +12,7 @@ export default defineConfig({
   use: { baseURL: `http://localhost:${port}`, browserName: "chromium" },
   projects: [
     { name: "a11y", testMatch: "a11y.e2e.ts" },
+    { name: "layout", testMatch: "layout.e2e.ts" },
     { name: "screenshots", testMatch: "screenshots.e2e.ts" },
   ],
   webServer: {

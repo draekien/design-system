@@ -429,7 +429,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "One record or one figure in a bordered container whose parts take ranks: a subject with an optional picture, a top-right aside for a change or actions, facts, and a description whose more opens a summary in place.",
+      "description": "One record or one figure in a bordered container whose parts take ranks: a subject with an optional picture, or a cover and an avatar for one person, a top-right aside for a change or actions, facts, and a description whose more opens a summary in place.",
       "dependencies": [
         "@base-ui/react@1.8.0"
       ],

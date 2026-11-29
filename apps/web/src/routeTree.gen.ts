@@ -22,6 +22,7 @@ import { Route as CanvasLockupsBulletRouteImport } from './routes/canvas/lockups
 import { Route as CanvasLockupsChipRouteImport } from './routes/canvas/lockups/chip'
 import { Route as CanvasLockupsListRouteImport } from './routes/canvas/lockups/list'
 import { Route as CanvasLockupsMetricCardRouteImport } from './routes/canvas/lockups/metric-card'
+import { Route as CanvasLockupsProfileCardRouteImport } from './routes/canvas/lockups/profile-card'
 import { Route as CanvasLockupsRecordCardRouteImport } from './routes/canvas/lockups/record-card'
 import { Route as CanvasLockupsSummaryCardRouteImport } from './routes/canvas/lockups/summary-card'
 import { Route as CanvasLockupsTableRouteImport } from './routes/canvas/lockups/table'
@@ -33,6 +34,7 @@ import { Route as PlaygroundLockupsBulletRouteImport } from './routes/playground
 import { Route as PlaygroundLockupsChipRouteImport } from './routes/playground/lockups/chip'
 import { Route as PlaygroundLockupsListRouteImport } from './routes/playground/lockups/list'
 import { Route as PlaygroundLockupsMetricCardRouteImport } from './routes/playground/lockups/metric-card'
+import { Route as PlaygroundLockupsProfileCardRouteImport } from './routes/playground/lockups/profile-card'
 import { Route as PlaygroundLockupsRecordCardRouteImport } from './routes/playground/lockups/record-card'
 import { Route as PlaygroundLockupsSummaryCardRouteImport } from './routes/playground/lockups/summary-card'
 import { Route as PlaygroundLockupsTableRouteImport } from './routes/playground/lockups/table'
@@ -103,6 +105,12 @@ const CanvasLockupsMetricCardRoute = CanvasLockupsMetricCardRouteImport.update({
   path: '/canvas/lockups/metric-card',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CanvasLockupsProfileCardRoute =
+  CanvasLockupsProfileCardRouteImport.update({
+    id: '/canvas/lockups/profile-card',
+    path: '/canvas/lockups/profile-card',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CanvasLockupsRecordCardRoute = CanvasLockupsRecordCardRouteImport.update({
   id: '/canvas/lockups/record-card',
   path: '/canvas/lockups/record-card',
@@ -162,6 +170,12 @@ const PlaygroundLockupsMetricCardRoute =
     path: '/lockups/metric-card',
     getParentRoute: () => PlaygroundRouteRoute,
   } as any)
+const PlaygroundLockupsProfileCardRoute =
+  PlaygroundLockupsProfileCardRouteImport.update({
+    id: '/lockups/profile-card',
+    path: '/lockups/profile-card',
+    getParentRoute: () => PlaygroundRouteRoute,
+  } as any)
 const PlaygroundLockupsRecordCardRoute =
   PlaygroundLockupsRecordCardRouteImport.update({
     id: '/lockups/record-card',
@@ -194,6 +208,7 @@ export interface FileRoutesByFullPath {
   '/canvas/lockups/chip': typeof CanvasLockupsChipRoute
   '/canvas/lockups/list': typeof CanvasLockupsListRoute
   '/canvas/lockups/metric-card': typeof CanvasLockupsMetricCardRoute
+  '/canvas/lockups/profile-card': typeof CanvasLockupsProfileCardRoute
   '/canvas/lockups/record-card': typeof CanvasLockupsRecordCardRoute
   '/canvas/lockups/summary-card': typeof CanvasLockupsSummaryCardRoute
   '/canvas/lockups/table': typeof CanvasLockupsTableRoute
@@ -205,6 +220,7 @@ export interface FileRoutesByFullPath {
   '/playground/lockups/chip': typeof PlaygroundLockupsChipRoute
   '/playground/lockups/list': typeof PlaygroundLockupsListRoute
   '/playground/lockups/metric-card': typeof PlaygroundLockupsMetricCardRoute
+  '/playground/lockups/profile-card': typeof PlaygroundLockupsProfileCardRoute
   '/playground/lockups/record-card': typeof PlaygroundLockupsRecordCardRoute
   '/playground/lockups/summary-card': typeof PlaygroundLockupsSummaryCardRoute
   '/playground/lockups/table': typeof PlaygroundLockupsTableRoute
@@ -222,6 +238,7 @@ export interface FileRoutesByTo {
   '/canvas/lockups/chip': typeof CanvasLockupsChipRoute
   '/canvas/lockups/list': typeof CanvasLockupsListRoute
   '/canvas/lockups/metric-card': typeof CanvasLockupsMetricCardRoute
+  '/canvas/lockups/profile-card': typeof CanvasLockupsProfileCardRoute
   '/canvas/lockups/record-card': typeof CanvasLockupsRecordCardRoute
   '/canvas/lockups/summary-card': typeof CanvasLockupsSummaryCardRoute
   '/canvas/lockups/table': typeof CanvasLockupsTableRoute
@@ -233,6 +250,7 @@ export interface FileRoutesByTo {
   '/playground/lockups/chip': typeof PlaygroundLockupsChipRoute
   '/playground/lockups/list': typeof PlaygroundLockupsListRoute
   '/playground/lockups/metric-card': typeof PlaygroundLockupsMetricCardRoute
+  '/playground/lockups/profile-card': typeof PlaygroundLockupsProfileCardRoute
   '/playground/lockups/record-card': typeof PlaygroundLockupsRecordCardRoute
   '/playground/lockups/summary-card': typeof PlaygroundLockupsSummaryCardRoute
   '/playground/lockups/table': typeof PlaygroundLockupsTableRoute
@@ -252,6 +270,7 @@ export interface FileRoutesById {
   '/canvas/lockups/chip': typeof CanvasLockupsChipRoute
   '/canvas/lockups/list': typeof CanvasLockupsListRoute
   '/canvas/lockups/metric-card': typeof CanvasLockupsMetricCardRoute
+  '/canvas/lockups/profile-card': typeof CanvasLockupsProfileCardRoute
   '/canvas/lockups/record-card': typeof CanvasLockupsRecordCardRoute
   '/canvas/lockups/summary-card': typeof CanvasLockupsSummaryCardRoute
   '/canvas/lockups/table': typeof CanvasLockupsTableRoute
@@ -263,6 +282,7 @@ export interface FileRoutesById {
   '/playground/lockups/chip': typeof PlaygroundLockupsChipRoute
   '/playground/lockups/list': typeof PlaygroundLockupsListRoute
   '/playground/lockups/metric-card': typeof PlaygroundLockupsMetricCardRoute
+  '/playground/lockups/profile-card': typeof PlaygroundLockupsProfileCardRoute
   '/playground/lockups/record-card': typeof PlaygroundLockupsRecordCardRoute
   '/playground/lockups/summary-card': typeof PlaygroundLockupsSummaryCardRoute
   '/playground/lockups/table': typeof PlaygroundLockupsTableRoute
@@ -283,6 +303,7 @@ export interface FileRouteTypes {
     | '/canvas/lockups/chip'
     | '/canvas/lockups/list'
     | '/canvas/lockups/metric-card'
+    | '/canvas/lockups/profile-card'
     | '/canvas/lockups/record-card'
     | '/canvas/lockups/summary-card'
     | '/canvas/lockups/table'
@@ -294,6 +315,7 @@ export interface FileRouteTypes {
     | '/playground/lockups/chip'
     | '/playground/lockups/list'
     | '/playground/lockups/metric-card'
+    | '/playground/lockups/profile-card'
     | '/playground/lockups/record-card'
     | '/playground/lockups/summary-card'
     | '/playground/lockups/table'
@@ -311,6 +333,7 @@ export interface FileRouteTypes {
     | '/canvas/lockups/chip'
     | '/canvas/lockups/list'
     | '/canvas/lockups/metric-card'
+    | '/canvas/lockups/profile-card'
     | '/canvas/lockups/record-card'
     | '/canvas/lockups/summary-card'
     | '/canvas/lockups/table'
@@ -322,6 +345,7 @@ export interface FileRouteTypes {
     | '/playground/lockups/chip'
     | '/playground/lockups/list'
     | '/playground/lockups/metric-card'
+    | '/playground/lockups/profile-card'
     | '/playground/lockups/record-card'
     | '/playground/lockups/summary-card'
     | '/playground/lockups/table'
@@ -340,6 +364,7 @@ export interface FileRouteTypes {
     | '/canvas/lockups/chip'
     | '/canvas/lockups/list'
     | '/canvas/lockups/metric-card'
+    | '/canvas/lockups/profile-card'
     | '/canvas/lockups/record-card'
     | '/canvas/lockups/summary-card'
     | '/canvas/lockups/table'
@@ -351,6 +376,7 @@ export interface FileRouteTypes {
     | '/playground/lockups/chip'
     | '/playground/lockups/list'
     | '/playground/lockups/metric-card'
+    | '/playground/lockups/profile-card'
     | '/playground/lockups/record-card'
     | '/playground/lockups/summary-card'
     | '/playground/lockups/table'
@@ -365,6 +391,7 @@ export interface RootRouteChildren {
   CanvasLockupsChipRoute: typeof CanvasLockupsChipRoute
   CanvasLockupsListRoute: typeof CanvasLockupsListRoute
   CanvasLockupsMetricCardRoute: typeof CanvasLockupsMetricCardRoute
+  CanvasLockupsProfileCardRoute: typeof CanvasLockupsProfileCardRoute
   CanvasLockupsRecordCardRoute: typeof CanvasLockupsRecordCardRoute
   CanvasLockupsSummaryCardRoute: typeof CanvasLockupsSummaryCardRoute
   CanvasLockupsTableRoute: typeof CanvasLockupsTableRoute
@@ -463,6 +490,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CanvasLockupsMetricCardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/canvas/lockups/profile-card': {
+      id: '/canvas/lockups/profile-card'
+      path: '/canvas/lockups/profile-card'
+      fullPath: '/canvas/lockups/profile-card'
+      preLoaderRoute: typeof CanvasLockupsProfileCardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/canvas/lockups/record-card': {
       id: '/canvas/lockups/record-card'
       path: '/canvas/lockups/record-card'
@@ -540,6 +574,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlaygroundLockupsMetricCardRouteImport
       parentRoute: typeof PlaygroundRouteRoute
     }
+    '/playground/lockups/profile-card': {
+      id: '/playground/lockups/profile-card'
+      path: '/lockups/profile-card'
+      fullPath: '/playground/lockups/profile-card'
+      preLoaderRoute: typeof PlaygroundLockupsProfileCardRouteImport
+      parentRoute: typeof PlaygroundRouteRoute
+    }
     '/playground/lockups/record-card': {
       id: '/playground/lockups/record-card'
       path: '/lockups/record-card'
@@ -577,6 +618,7 @@ interface PlaygroundRouteRouteChildren {
   PlaygroundLockupsChipRoute: typeof PlaygroundLockupsChipRoute
   PlaygroundLockupsListRoute: typeof PlaygroundLockupsListRoute
   PlaygroundLockupsMetricCardRoute: typeof PlaygroundLockupsMetricCardRoute
+  PlaygroundLockupsProfileCardRoute: typeof PlaygroundLockupsProfileCardRoute
   PlaygroundLockupsRecordCardRoute: typeof PlaygroundLockupsRecordCardRoute
   PlaygroundLockupsSummaryCardRoute: typeof PlaygroundLockupsSummaryCardRoute
   PlaygroundLockupsTableRoute: typeof PlaygroundLockupsTableRoute
@@ -595,6 +637,7 @@ const PlaygroundRouteRouteChildren: PlaygroundRouteRouteChildren = {
   PlaygroundLockupsChipRoute: PlaygroundLockupsChipRoute,
   PlaygroundLockupsListRoute: PlaygroundLockupsListRoute,
   PlaygroundLockupsMetricCardRoute: PlaygroundLockupsMetricCardRoute,
+  PlaygroundLockupsProfileCardRoute: PlaygroundLockupsProfileCardRoute,
   PlaygroundLockupsRecordCardRoute: PlaygroundLockupsRecordCardRoute,
   PlaygroundLockupsSummaryCardRoute: PlaygroundLockupsSummaryCardRoute,
   PlaygroundLockupsTableRoute: PlaygroundLockupsTableRoute,
@@ -627,6 +670,7 @@ const rootRouteChildren: RootRouteChildren = {
   CanvasLockupsChipRoute: CanvasLockupsChipRoute,
   CanvasLockupsListRoute: CanvasLockupsListRoute,
   CanvasLockupsMetricCardRoute: CanvasLockupsMetricCardRoute,
+  CanvasLockupsProfileCardRoute: CanvasLockupsProfileCardRoute,
   CanvasLockupsRecordCardRoute: CanvasLockupsRecordCardRoute,
   CanvasLockupsSummaryCardRoute: CanvasLockupsSummaryCardRoute,
   CanvasLockupsTableRoute: CanvasLockupsTableRoute,
