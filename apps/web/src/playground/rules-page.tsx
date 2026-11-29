@@ -165,12 +165,12 @@ function RankedRow() {
           <ListRow value={exampleRecord.id}>
             <ListRowLink href="#rank-5" onClick={(event) => event.preventDefault()}>
               <ListRowSubject>
-                <ListRowId narrow={recordsDataset.keyNarrow}>
-                  {recordsDataset.key(exampleRecord)}
-                </ListRowId>
                 {recordsDataset.media === undefined ? null : (
                   <ListRowMedia>{recordsDataset.media.render(exampleRecord, context)}</ListRowMedia>
                 )}
+                <ListRowId narrow={recordsDataset.keyNarrow}>
+                  {recordsDataset.key(exampleRecord)}
+                </ListRowId>
                 <ListRowName>{recordsDataset.name(exampleRecord)}</ListRowName>
               </ListRowSubject>
               {[owner, updated].map((fact) =>

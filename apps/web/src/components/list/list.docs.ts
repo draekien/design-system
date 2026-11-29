@@ -92,7 +92,6 @@ export const listDocs: ComponentDocs = {
                 name: "ListRowSubject",
                 item: null,
                 children: [
-                  { name: "ListRowId", item: null, children: [] },
                   {
                     name: "ListRowMedia",
                     item: null,
@@ -101,6 +100,7 @@ export const listDocs: ComponentDocs = {
                       { name: "Entity", item: "entity", children: [] },
                     ],
                   },
+                  { name: "ListRowId", item: null, children: [] },
                   { name: "ListRowName", item: null, children: [] },
                   { name: "ListRowDescription", item: null, children: [] },
                 ],

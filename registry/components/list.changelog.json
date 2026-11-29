@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-11-29",
+    "description": "The docs compose ListRowSubject with ListRowMedia before ListRowId, so a row reads its status before its ID. ListGroupTrigger's chevron takes a 24px slot, so it centres on the rows' media and the group name starts where the rows' ID does. ListRowLoading draws ListRowMedia's placeholder as a 10px dot, the size of a status dot, in place of a 24px circle. No part or prop changes."
+  },
+  {
+    "date": "2026-11-29",
     "description": "ListRowSelect draws the checkbox item: an unchecked edge at 3:1, no shadow, a tick that draws in, a dash that turns into the tick, and a squircle corner where the browser supports corner-shape. Install checkbox with list. className now lands on the 16px box, not the 24px slot around it."
   },
   {

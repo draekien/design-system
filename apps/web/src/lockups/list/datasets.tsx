@@ -108,17 +108,20 @@ export type DatasetPart = { part: ListPart; label: string; parent?: ListPart }
 export function datasetParts<TItem>(dataset: Dataset<TItem>): ReadonlyArray<DatasetPart> {
   return [
     { part: "select", label: "ListRowSelect" },
+    ...factParts(dataset.media === undefined ? [] : [dataset.media]),
     { part: "key", label: "ListRowId" },
     { part: "description", label: "ListRowDescription" },
-    ...[...(dataset.media === undefined ? [] : [dataset.media]), ...dataset.facts].flatMap(
-      (fact) => [
-        { part: fact.part, label: `${fact.label} · ${fact.content}` },
-        ...(fact.card === undefined
-          ? []
-          : [{ part: fact.card, label: `${fact.label} hover card`, parent: fact.part }]),
-      ]
-    ),
+    ...factParts(dataset.facts),
   ]
+}
+
+function factParts<TItem>(facts: ReadonlyArray<FactDefinition<TItem>>): ReadonlyArray<DatasetPart> {
+  return facts.flatMap((fact) => [
+    { part: fact.part, label: `${fact.label} · ${fact.content}` },
+    ...(fact.card === undefined
+      ? []
+      : [{ part: fact.card, label: `${fact.label} hover card`, parent: fact.part }]),
+  ])
 }
 
 export function factProps<TItem>(

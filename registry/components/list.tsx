@@ -109,7 +109,7 @@ function focusTargets(
  * and Tab moves to its `ListGroupAdd`; ← on a row in a group moves to the group's header. A
  * `ListRowPeek` toggles peek by pointer. Render a `ListPeek` inside it to draw the peeked row's
  * preview in a floating card.
- * Each row lays out on its own: the checkbox, ID and media line up down the list, and the facts
+ * Each row lays out on its own: the checkbox, media and ID line up down the list, and the facts
  * sit at the row's end, each as wide as its value.
  */
 export function List({
@@ -399,7 +399,7 @@ export type ListRowProps = useRender.ComponentProps<"li"> & {
  * to compare (rank 2), and `ListRowLink` to the item's own page (rank 5). Peek, rendered from
  * `List`'s `peekValue`, previews part of that page read-only; rank 4 is a `preview-card` on a
  * rank 1 or 2 value.
- * Compose every row in a list with the same parts, so the checkbox, ID and media line up.
+ * Compose every row in a list with the same parts, so the checkbox, media and ID line up.
  */
 export function ListRow({ value, render, className, ...props }: ListRowProps): React.ReactElement {
   const list = useList()
@@ -682,7 +682,7 @@ function usePart(
 }
 
 /**
- * Rank 1: what the row is about. Holds an optional `ListRowId` and `ListRowMedia`, then one
+ * Rank 1: what the row is about. Holds an optional `ListRowMedia` and `ListRowId`, then one
  * `ListRowName` and an optional `ListRowDescription`, at the start of the row. It takes the width
  * the facts leave.
  */
@@ -755,7 +755,7 @@ function mediaPartProps(props: ListRowMediaProps): ListRowPartProps {
 }
 
 /**
- * A 24×24px picture of the item drawn between the ID and the name, such as its status dot, its
+ * A 24×24px picture of the item drawn before the ID and the name, such as its status dot, its
  * owner's initials or an icon for its kind.
  */
 export function ListRowMedia(props: ListRowMediaProps): React.ReactElement {
@@ -770,7 +770,9 @@ export function ListRowMedia(props: ListRowMediaProps): React.ReactElement {
     props.variant === "icon" ? (
       <span className="size-4 rounded-sm bg-muted" />
     ) : (
-      <span className="size-2.5 rounded-full bg-muted" />
+      <span>
+        <span className="size-2.5 rounded-full bg-muted" />
+      </span>
     ),
     mediaPartProps(props)
   )
@@ -1020,7 +1022,7 @@ function Chevron({ isExpanded, className }: { isExpanded: boolean; className?: s
       viewBox="0 0 16 16"
       aria-hidden="true"
       className={cn(
-        "size-4 shrink-0 motion-safe:transition-transform",
+        "mx-1 size-4 shrink-0 motion-safe:transition-transform",
         isExpanded && "rotate-90",
         className
       )}

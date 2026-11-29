@@ -438,18 +438,6 @@ function rowDrawing<TItem>({
     specimen: <ItemPageHead dataset={dataset} item={item} />,
   })
   add("subject", { name: "ListRowSubject", depth: 3, note: "Rank 1: what the row is about" })
-  if (!hidden.has("key")) {
-    add("key", {
-      name: "ListRowId",
-      depth: 4,
-      note: narrowNote[dataset.keyNarrow],
-      specimen: (
-        <PartRow dataset={dataset} item={item}>
-          <ListRowId>{dataset.key(item)}</ListRowId>
-        </PartRow>
-      ),
-    })
-  }
   if (media !== undefined) {
     add(media.part, {
       name: "ListRowMedia",
@@ -485,6 +473,18 @@ function rowDrawing<TItem>({
         ),
       })
     }
+  }
+  if (!hidden.has("key")) {
+    add("key", {
+      name: "ListRowId",
+      depth: 4,
+      note: narrowNote[dataset.keyNarrow],
+      specimen: (
+        <PartRow dataset={dataset} item={item}>
+          <ListRowId>{dataset.key(item)}</ListRowId>
+        </PartRow>
+      ),
+    })
   }
   add("name", {
     name: "ListRowName",
@@ -578,8 +578,8 @@ function rowDrawing<TItem>({
       reveal: "always",
       summary: `What the ${dataset.item} is, at the start of every row`,
       links: [
-        ...link("key"),
         ...(media === undefined ? [] : link(media.part)),
+        ...link("key"),
         ...link("name"),
         ...link("description"),
       ],
@@ -659,7 +659,7 @@ function rowDrawing<TItem>({
 function ItemPageHead<TItem>({ dataset, item }: { dataset: Dataset<TItem>; item: TItem }) {
   return (
     <div className="flex flex-col gap-1 py-1">
-      <span className="inline-flex items-center gap-1 font-medium text-[0.6875rem] text-muted-foreground">
+      <span className="inline-flex items-center gap-1 font-medium text-muted-foreground text-xs">
         <HugeiconsIcon icon={ArrowLeft01Icon} size={12} strokeWidth={1.75} aria-hidden="true" />
         Back to {dataset.noun}
       </span>

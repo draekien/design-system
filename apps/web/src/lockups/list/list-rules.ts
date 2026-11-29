@@ -3,7 +3,7 @@ import type { listStory } from "./list-story.ts"
 
 export const listRules: ReadonlyArray<Rule<StoryGoal<typeof listStory>>> = [
   {
-    rule: "Every value takes one of five ranks, decided by what the caller came to decide: 1 Subject (ID, media, name, a one-line description) at the start of the row; 2 Fact (a state, a person or a figure the caller compares) at the end of the row; 4 Enrich in a hover card on a rank 1 or 2 value; 5 Elsewhere on the item's own page, which peek previews read-only.",
+    rule: "Every value takes one of five ranks, decided by what the caller came to decide: 1 Subject (media such as a status, ID, name, a one-line description) at the start of the row; 2 Fact (a state, a person or a figure the caller compares) at the end of the row; 4 Enrich in a hover card on a rank 1 or 2 value; 5 Elsewhere on the item's own page, which peek previews read-only.",
     source:
       "This design system's own decision (Geist Entity leads with the identifier; Saga Lists of objects ranks fields by typography)",
     serves: "Find the records that need action, such as records waiting for review",
@@ -19,7 +19,7 @@ export const listRules: ReadonlyArray<Rule<StoryGoal<typeof listStory>>> = [
     serves: "Find the records that need action, such as records waiting for review",
   },
   {
-    rule: "Only the checkbox, ID and media line up down the list. The name and description follow them, and the facts sit at the end of the row, each as wide as its value between 2rem and 12rem, with Updated last on the row's right edge; a figure uses tabular figures.",
+    rule: "The checkbox, the media, then the ID start each row, and only they line up down the list. The name and description follow them, and the facts sit at the end of the row, each as wide as its value between 2rem and 12rem, with Updated last on the row's right edge; a figure uses tabular figures.",
     source:
       "Linear issue list (screenshots, 2026-10-08); Primer DataTable (tabular-num for numbers); the widths are this design system's own decision",
     serves: "Find the records that need action, such as records waiting for review",

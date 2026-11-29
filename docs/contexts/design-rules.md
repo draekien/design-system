@@ -67,7 +67,7 @@ Information takes one of five ranks, decided by what the caller came to the surf
 
 | Rank | Holds | Shows | Component |
 | --- | --- | --- | --- |
-| 1 Subject | what the row is about: ID, media, name, a one-line description | always, at the start of the row or head | text, icon, status, entity |
+| 1 Subject | what the row is about: media, ID, name, a one-line description | always, at the start of the row or head | text, icon, status, entity |
 | 2 Fact | one fact about the subject that the surface exists to compare, in its own table column or at the end of a list row: a state, a person, a figure | always, in its own slot | status, entity, figure, meter, relative time |
 | 3 Explain | what a caller reads on some visits: purpose, breakdown, history, older entries | in place, one click away | expanded row, `Collapsible`, `Accordion`, "Show N more" |
 | 4 Enrich | more about one named entity or property — a person, a service, an organisation, a stage, a truncated value | an overlay on that entity's or property's own trigger | hover card |

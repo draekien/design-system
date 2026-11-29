@@ -135,7 +135,7 @@
       "name": "List Row",
       "kind": "custom",
       "refersTo": "list-row",
-      "description": "One record: rank 1 subject, then rank 2 facts at the row end; 44px, no line between rows, a --radius-sm tint on hover and focus. Checkbox, ID and media line up down the list; facts do not.",
+      "description": "One record: rank 1 subject, then rank 2 facts at the row end; 44px, no line between rows, a --radius-sm tint on hover and focus. Checkbox, media and ID line up down the list; facts do not.",
       "html": "<div class=\"ds-row\" tabindex=\"0\"><span class=\"ds-row-key\">INV-1042</span><span class=\"ds-row-name\">Harbour Freight Ltd</span><span class=\"ds-row-spacer\"></span><span class=\"ds-row-read\">$12,480.00</span></div>",
       "css": ".ds-row { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; border-radius: calc(var(--radius) * 0.6); color: var(--foreground); font: 400 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-row:hover { background: color-mix(in oklch, var(--foreground) 4%, transparent); } .ds-row:focus-visible { outline: none; background: color-mix(in oklch, var(--foreground) 4%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ring) 40%, transparent); } .ds-row-key { min-width: 4rem; max-width: 6rem; color: var(--muted-foreground); font-size: 0.75rem; } .ds-row-name { min-width: 6rem; max-width: 20rem; font-weight: 500; } .ds-row-spacer { flex: 1; min-width: 0; } .ds-row-read { min-width: 2rem; max-width: 12rem; font-variant-numeric: tabular-nums; text-align: right; }"
     },
@@ -143,7 +143,7 @@
       "name": "List Group Header",
       "kind": "custom",
       "refersTo": "list-group-header",
-      "description": "The row that opens a group in a list: 44px, pinned to the top of the scroll area on the page background, with a checkbox, a chevron, the group name with a status dot, a muted count and a 24px add button; hover and focus tint it like a row, and the checkbox and add button appear on hover, focus or a coarse pointer. Rows under it are not indented; it carries no sums.",
+      "description": "The row that opens a group in a list: 44px, pinned to the top of the scroll area on the page background, with a checkbox, a chevron centred on the rows' media, the group name with a status dot, a muted count and a 24px add button; hover and focus tint it like a row, and the checkbox and add button appear on hover, focus or a coarse pointer. Rows under it are not indented; it carries no sums.",
       "html": "<div class=\"ds-group-header\" tabindex=\"0\"><span class=\"ds-group-chevron\">&#9656;</span><span class=\"ds-group-name\">Overdue</span><span class=\"ds-group-count\">12</span><span class=\"ds-group-spacer\"></span><button class=\"ds-group-add\" aria-label=\"Add to Overdue\">+</button></div>",
       "css": ".ds-group-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; border-radius: calc(var(--radius) * 0.6); background: var(--background); color: var(--foreground); font: 400 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-group-header:hover { background: color-mix(in oklch, var(--foreground) 4%, var(--background)); } .ds-group-header:focus-visible { outline: none; background: color-mix(in oklch, var(--foreground) 4%, var(--background)); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ring) 40%, transparent); } .ds-group-name { font-weight: 500; } .ds-group-count { color: var(--muted-foreground); font-variant-numeric: tabular-nums; } .ds-group-spacer { flex: 1; } .ds-group-add { visibility: hidden; width: 24px; height: 24px; border: 0; border-radius: calc(var(--radius) * 0.6); background: transparent; color: var(--muted-foreground); } .ds-group-header:hover .ds-group-add, .ds-group-header:focus-visible .ds-group-add { visibility: visible; }"
     },
@@ -215,7 +215,7 @@
       "name": "List Row Icon Media",
       "kind": "custom",
       "refersTo": "list-row-media-icon",
-      "description": "One muted icon for the record's kind, with no fill behind it, between the ID and the name; its label names it for screen readers.",
+      "description": "One muted icon for the record's kind, with no fill behind it, before the ID and the name; its label names it for screen readers.",
       "html": "<span class=\"ds-list-row-media-icon\" role=\"img\" aria-label=\"Invoice\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M5 3h10l4 4v14H5z\"/><path d=\"M9 12h6M9 16h4\"/></svg></span>",
       "css": ".ds-list-row-media-icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; color: var(--muted-foreground); } .ds-list-row-media-icon svg { width: 16px; height: 16px; }"
     },

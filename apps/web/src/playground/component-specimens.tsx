@@ -85,7 +85,6 @@ function ListPreview() {
             <ListRowSelect />
             <ListRowLink href={`#${record.id}`}>
               <ListRowSubject>
-                <ListRowId narrow="hide">{record.id}</ListRowId>
                 <ListRowMedia>
                   <PreviewCard>
                     <PreviewCardTrigger>
@@ -101,6 +100,7 @@ function ListPreview() {
                     </PreviewCardContent>
                   </PreviewCard>
                 </ListRowMedia>
+                <ListRowId narrow="hide">{record.id}</ListRowId>
                 <ListRowName>{record.name}</ListRowName>
               </ListRowSubject>
               <ListRowFact narrow="abbreviate">
@@ -171,7 +171,6 @@ export function ListExample() {
             <ListRowSelect />
             <ListRowLink href={\`/records/\${record.id}\`}>
               <ListRowSubject>
-                <ListRowId narrow="hide">{record.id}</ListRowId>
                 <ListRowMedia>
                   <PreviewCard>
                     <PreviewCardTrigger>
@@ -187,6 +186,7 @@ export function ListExample() {
                     </PreviewCardContent>
                   </PreviewCard>
                 </ListRowMedia>
+                <ListRowId narrow="hide">{record.id}</ListRowId>
                 <ListRowName>{record.name}</ListRowName>
               </ListRowSubject>
               <ListRowFact narrow="abbreviate">
