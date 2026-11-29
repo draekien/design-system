@@ -2,7 +2,6 @@ import { Avatar as BaseAvatar } from "@base-ui/react/avatar"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import * as React from "react"
-// biome-ignore lint/correctness/useImportExtensions: shadcn add copies this import into consumer projects, which may not allow .ts extensions
 import { cn } from "@/lib/cn"
 
 /** Props for {@link Avatar}. */
