@@ -9,6 +9,7 @@ import type {
 import type { PreviewCardTrigger } from "@/components/preview-card.tsx"
 import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
 import { ChipFilter } from "./chip-filter.tsx"
+import { ChipInput } from "./chip-input.tsx"
 import { ChipLabels } from "./chip-labels.tsx"
 import { ChipMediaExample } from "./chip-media.tsx"
 import { ChipRemovable } from "./chip-removable.tsx"
@@ -72,6 +73,14 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
         "While relabelling, each chip ends in a remove button; focus moves to the next chip's button. On a touch screen, rows sit 20px apart so remove buttons' hit areas do not overlap.",
       Preview: ChipRemovable,
       source: requireSource(chipSources, "./chip-removable.tsx"),
+    },
+    {
+      name: "chip-input",
+      title: "Input",
+      description:
+        "Square chips in a Base UI Combobox: render each Combobox.Chip as a Chip and each Combobox.ChipRemove as a ChipAction named Remove and the label. Backspace in the empty input removes the last label, and the left arrow moves to the labels; the line under the field says so while it has focus.",
+      Preview: ChipInput,
+      source: requireSource(chipSources, "./chip-input.tsx"),
     },
     {
       name: "chip-filter",

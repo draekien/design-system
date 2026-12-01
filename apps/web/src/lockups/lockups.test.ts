@@ -45,6 +45,7 @@ describe("lockupNav", () => {
       [null, ["Bullet"]],
       [null, ["Chip"]],
       [null, ["Entity"]],
+      [null, ["Label picker"]],
       ["Cards", ["Record card", "Summary card", "Metric card", "Profile card"]],
       [null, ["List"]],
       [null, ["Table"]],

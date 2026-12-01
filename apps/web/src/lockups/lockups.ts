@@ -5,6 +5,7 @@ import { avatarStory } from "./avatar/avatar-story.ts"
 import { bulletStory } from "./bullet/bullet-story.ts"
 import { chipStory } from "./chip/chip-story.ts"
 import { entityStory } from "./entity/entity-story.ts"
+import { labelPickerStory } from "./label-picker/label-picker-story.ts"
 import { componentModule } from "./list/component-module.ts"
 import { listStory } from "./list/list-story.ts"
 import { metricCardStory } from "./metric-card/metric-card-story.ts"
@@ -83,6 +84,17 @@ export const chipLockup: Lockup = {
   components: ["chip", "list", "card", "preview-card"].map(requireRegistryItem),
 }
 
+export const labelPickerLockup: Lockup = {
+  name: "label-picker",
+  title: "Label picker",
+  group: null,
+  description:
+    "A record's Labels field: its labels as square chips in a combobox, where typing adds a label and Backspace removes the last.",
+  page: "/playground/lockups/label-picker",
+  story: labelPickerStory,
+  components: ["chip"].map(requireRegistryItem),
+}
+
 export const entityLockup: Lockup = {
   name: "entity",
   title: "Entity",
@@ -147,6 +159,7 @@ export const lockups: ReadonlyArray<Lockup> = [
   bulletLockup,
   chipLockup,
   entityLockup,
+  labelPickerLockup,
   recordCardLockup,
   summaryCardLockup,
   metricCardLockup,
