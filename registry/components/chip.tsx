@@ -8,7 +8,7 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
 import { cn } from "@/lib/cn"
 
 const chipVariants = cva(
-  "inline-flex h-6 min-w-0 max-w-full shrink items-center gap-1 border border-border px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring has-data-[slot=chip-action]:pr-0",
+  "inline-flex h-6 min-w-0 max-w-full shrink items-center gap-1 border border-border px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring has-data-[slot=chip-action]:pr-0 has-data-[slot=chip-segment]:gap-0 has-data-[slot=chip-segment]:border-control-border has-data-[slot=chip-segment]:pr-0 has-data-[slot=chip-segment]:*:data-[slot=chip-action]:rounded-s-none has-data-[slot=chip-segment]:*:data-[slot=chip-action]:border-s has-data-[slot=chip-segment]:*:data-[slot=chip-action]:border-control-border has-data-[slot=chip-segment]:*:data-[slot=chip-action]:pointer-coarse:w-hit-coarse has-data-[slot=chip-segment]:*:data-[slot=chip-name]:pe-1.5 has-data-[slot=chip-segment]:*:data-[slot=chip-name]:text-muted-foreground",
   {
     variants: {
       shape: {
@@ -75,6 +75,67 @@ export function ChipMedia({
   )
 }
 
+function ChipTooltipPopup({ children }: { children: string }): React.ReactElement {
+  return (
+    <Tooltip.Portal>
+      <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
+        <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
+          {children}
+        </Tooltip.Popup>
+      </Tooltip.Positioner>
+    </Tooltip.Portal>
+  )
+}
+
+/** Props for {@link ChipSegment}. */
+export type ChipSegmentProps = Omit<React.ComponentProps<"button">, "aria-label"> &
+  Readonly<{
+    /** The choice in words, such as "includes any of", when the segment draws a symbol such as ∪; read by screen readers and shown in a tooltip. */
+    label?: string
+  }>
+
+/**
+ * One part of a filter chip that opens a choice, such as its operator or its value: a 22px button
+ * after a 1px divider, muted unless it holds a `ChipName`, with a 24px hit area, and on a touch
+ * screen at least 44px wide and tall, as is the `ChipAction` after it, so no two hit areas overlap.
+ * Render it as a trigger, such as `<Menu.Trigger render={<ChipSegment />}>`. A chip that holds one
+ * draws a 3:1 edge, and its own `ChipName` names the property, such as "Label".
+ * Give that chip `role="group"` and an `aria-label` such as "Label filter".
+ * It draws a child `svg` at 14px. Given a `label`, it shows the label in a tooltip: draw the
+ * symbol as an `svg` with `aria-hidden`, and list each symbol beside its word in the menu it opens.
+ */
+export function ChipSegment({
+  label,
+  type = "button",
+  className,
+  children,
+  ...props
+}: ChipSegmentProps): React.ReactElement {
+  const segment = {
+    "data-slot": "chip-segment",
+    type,
+    "aria-label": label,
+    className: cn(
+      "relative inline-flex h-5.5 min-w-hit-min pointer-coarse:min-w-hit-coarse items-center justify-center gap-1 whitespace-nowrap border-control-border border-s px-1.5 text-muted-foreground last:rounded-e-sm enabled:cursor-pointer enabled:hover:bg-foreground/7 enabled:hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:size-3.5 data-popup-open:bg-foreground/7 data-popup-open:text-foreground [&_[data-slot=chip-name]]:text-foreground",
+      "focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
+      "after:absolute after:inset-x-0 after:top-1/2 after:h-hit-min after:-translate-y-1/2 pointer-coarse:after:h-hit-coarse",
+      className
+    ),
+    ...props,
+  }
+  if (label === undefined) {
+    return <button {...segment}>{children}</button>
+  }
+  return (
+    <Tooltip.Root>
+      <Tooltip.Trigger delay={300} render={<button {...segment} />}>
+        {children}
+      </Tooltip.Trigger>
+      <ChipTooltipPopup>{label}</ChipTooltipPopup>
+    </Tooltip.Root>
+  )
+}
+
 /** Props for {@link ChipAction}. */
 export type ChipActionProps = Omit<React.ComponentProps<"button">, "aria-label"> &
   Readonly<{
@@ -126,13 +187,7 @@ export function ChipAction({
           </svg>
         )}
       </Tooltip.Trigger>
-      <Tooltip.Portal>
-        <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
-          <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
-            {label}
-          </Tooltip.Popup>
-        </Tooltip.Positioner>
-      </Tooltip.Portal>
+      <ChipTooltipPopup>{label}</ChipTooltipPopup>
     </Tooltip.Root>
   )
 }

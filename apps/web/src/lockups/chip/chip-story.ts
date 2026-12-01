@@ -16,6 +16,11 @@ export const chipStory = {
       basis: "Developer's answer, 2026-11-29",
     },
     {
+      goal: "Narrow the list to one person's records, such as Mira Okafor's",
+      visits: "some",
+      basis: "Developer's answer, 2026-12-01",
+    },
+    {
       goal: "Relabel a record in place",
       visits: "few",
       basis: "Developer's answer, 2026-11-29; ux-references.md Linear issue list picker",
