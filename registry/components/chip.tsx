@@ -8,7 +8,7 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
 import { cn } from "@/lib/cn"
 
 const chipVariants = cva(
-  "inline-flex h-6 min-w-0 max-w-full shrink items-center gap-1 border border-border px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring has-data-[slot=chip-action]:pr-0",
+  "inline-flex h-6 min-w-0 max-w-full shrink items-center gap-1 border border-border px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring has-data-[slot=chip-action]:pr-0 has-data-[slot=chip-segment]:gap-0 has-data-[slot=chip-segment]:border-control-border has-data-[slot=chip-segment]:pr-0 has-data-[slot=chip-segment]:*:data-[slot=chip-action]:rounded-s-none has-data-[slot=chip-segment]:*:data-[slot=chip-action]:border-s has-data-[slot=chip-segment]:*:data-[slot=chip-action]:border-control-border has-data-[slot=chip-segment]:*:data-[slot=chip-action]:pointer-coarse:w-hit-coarse has-data-[slot=chip-segment]:*:data-[slot=chip-name]:pe-1.5 has-data-[slot=chip-segment]:*:data-[slot=chip-name]:text-muted-foreground",
   {
     variants: {
       shape: {
@@ -68,6 +68,34 @@ export function ChipMedia({
       aria-hidden="true"
       className={cn(
         "flex size-3.5 shrink-0 items-center justify-center text-muted-foreground has-data-[slot=avatar]:size-4 *:data-[slot=avatar]:[--avatar-size:--spacing(4)] [&_svg]:size-full",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/**
+ * One part of a filter chip that opens a choice, such as its operator or its value: a 22px button
+ * after a 1px divider, muted unless it holds a `ChipName`, with a 24px hit area, and on a touch
+ * screen at least 44px wide and tall, as is the `ChipAction` after it, so no two hit areas overlap.
+ * Render it as a trigger, such as `<Menu.Trigger render={<ChipSegment />}>`. A chip that holds one
+ * draws a 3:1 edge, and its own `ChipName` names the property, such as "Label".
+ * Give that chip `role="group"` and an `aria-label` such as "Label filter".
+ */
+export function ChipSegment({
+  type = "button",
+  className,
+  ...props
+}: React.ComponentProps<"button">): React.ReactElement {
+  return (
+    <button
+      data-slot="chip-segment"
+      type={type}
+      className={cn(
+        "relative inline-flex h-5.5 min-w-hit-min pointer-coarse:min-w-hit-coarse items-center justify-center gap-1 whitespace-nowrap border-control-border border-s px-1.5 text-muted-foreground last:rounded-e-sm enabled:cursor-pointer enabled:hover:bg-foreground/7 enabled:hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 data-popup-open:bg-foreground/7 data-popup-open:text-foreground [&_[data-slot=chip-name]]:text-foreground",
+        "focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
+        "after:absolute after:inset-x-0 after:top-1/2 after:h-hit-min after:-translate-y-1/2 pointer-coarse:after:h-hit-coarse",
         className
       )}
       {...props}

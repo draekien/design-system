@@ -1,6 +1,14 @@
-import type { Chip, ChipAction, ChipMedia, ChipMore, ChipName } from "@/components/chip.tsx"
+import type {
+  Chip,
+  ChipAction,
+  ChipMedia,
+  ChipMore,
+  ChipName,
+  ChipSegment,
+} from "@/components/chip.tsx"
 import type { PreviewCardTrigger } from "@/components/preview-card.tsx"
 import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
+import { ChipFilter } from "./chip-filter.tsx"
 import { ChipLabels } from "./chip-labels.tsx"
 import { ChipMediaExample } from "./chip-media.tsx"
 import { ChipRemovable } from "./chip-removable.tsx"
@@ -38,6 +46,7 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
     children: [
       { name: "ChipMedia", item: null, children: [] },
       { name: "ChipName", item: null, children: [] },
+      { name: "ChipSegment", item: null, children: [] },
       { name: "ChipAction", item: null, children: [] },
     ],
   },
@@ -63,6 +72,14 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
         "While relabelling, each chip ends in a remove button; focus moves to the next chip's button. On a touch screen, rows sit 20px apart so remove buttons' hit areas do not overlap.",
       Preview: ChipRemovable,
       source: requireSource(chipSources, "./chip-removable.tsx"),
+    },
+    {
+      name: "chip-filter",
+      title: "Filter",
+      description:
+        "A square chip naming its property, then a ChipSegment for the operator and one for the value, each opening a menu, then a ChipAction that clears the filter. The chip draws a 3:1 edge and a divider before each part you can press.",
+      Preview: ChipFilter,
+      source: requireSource(chipSources, "./chip-filter.tsx"),
     },
     {
       name: "chip-square",
@@ -124,6 +141,14 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
           description: "The action and its value, such as 'Remove Security'; its name and tooltip.",
         },
       } satisfies ApiTable<typeof ChipAction, "button">,
+    },
+    {
+      kind: "part",
+      name: "ChipSegment",
+      description:
+        'One part of a filter chip that opens a choice, such as its operator or value: a 22px button after a 1px divider with a 24px hit area. Render it as a trigger; give its chip role="group" and an aria-label.',
+      spreads: { label: "<button>", href: null },
+      props: {} satisfies ApiTable<typeof ChipSegment, "button">,
     },
     {
       kind: "part",

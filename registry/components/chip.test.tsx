@@ -1,7 +1,8 @@
+import { Menu } from "@base-ui/react/menu"
 import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
-import { Chip, ChipAction, ChipMedia, ChipMore, ChipName } from "@/components/chip.tsx"
+import { Chip, ChipAction, ChipMedia, ChipMore, ChipName, ChipSegment } from "@/components/chip.tsx"
 
 describe("Chip", () => {
   it("draws its value as text that is not a control", () => {
@@ -122,5 +123,90 @@ describe("ChipMore", () => {
     const { container } = render(<ChipMore values={[]} noun={{ one: "label", other: "labels" }} />)
 
     expect(container.textContent).toBe("")
+  })
+})
+
+function LabelFilter() {
+  return (
+    <Chip shape="square" role="group" aria-label="Label filter">
+      <ChipName>Label</ChipName>
+      <Menu.Root>
+        <Menu.Trigger render={<ChipSegment />}>includes any of</Menu.Trigger>
+        <Menu.Portal>
+          <Menu.Positioner>
+            <Menu.Popup>
+              <Menu.Item>includes all of</Menu.Item>
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
+      </Menu.Root>
+      <ChipSegment>
+        <ChipName>2 labels</ChipName>
+      </ChipSegment>
+      <ChipAction label="Clear Label filter" />
+    </Chip>
+  )
+}
+
+describe("ChipSegment", () => {
+  it("draws each pressable part of a filter as a button in tab order, inside a named group", async () => {
+    render(<LabelFilter />)
+
+    const group = screen.getByRole("group", { name: "Label filter" })
+    await userEvent.tab()
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "includes any of" }))
+    await userEvent.tab()
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "2 labels" }))
+    await userEvent.tab()
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Clear Label filter" }))
+    expect(group.contains(document.activeElement)).toBe(true)
+  })
+
+  it("is not a submit button, so a filter bar inside a form does not submit it", () => {
+    render(<ChipSegment>is</ChipSegment>)
+
+    expect(screen.getByRole("button", { name: "is" }).getAttribute("type")).toBe("button")
+  })
+
+  it("does not run its handler while disabled", async () => {
+    const onClick = vi.fn()
+    render(
+      <ChipSegment disabled onClick={onClick}>
+        is
+      </ChipSegment>
+    )
+
+    await userEvent.click(screen.getByRole("button", { name: "is" }))
+
+    expect(onClick).not.toHaveBeenCalled()
+  })
+
+  it("opens the menu it triggers and marks itself open", async () => {
+    render(<LabelFilter />)
+
+    const operator = screen.getByRole("button", { name: "includes any of" })
+    await userEvent.click(operator)
+
+    expect(await screen.findByRole("menuitem", { name: "includes all of" })).toBeTruthy()
+    expect(operator.hasAttribute("data-popup-open")).toBe(true)
+  })
+
+  it("widens each part to its 44px touch hit area, so a tap near the clear button does not clear the filter", () => {
+    render(<LabelFilter />)
+
+    expect(screen.getByRole("group", { name: "Label filter" }).className).toContain(
+      "has-data-[slot=chip-segment]:*:data-[slot=chip-action]:pointer-coarse:w-hit-coarse"
+    )
+    expect(screen.getByRole("button", { name: "2 labels" }).className).toContain(
+      "pointer-coarse:min-w-hit-coarse"
+    )
+  })
+
+  it("draws the control edge on a chip that holds a segment", () => {
+    render(<LabelFilter />)
+
+    expect(screen.getByRole("group", { name: "Label filter" }).className).toContain(
+      "has-data-[slot=chip-segment]:border-control-border"
+    )
   })
 })
