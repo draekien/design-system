@@ -77,7 +77,7 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
       name: "chip-filter",
       title: "Filter",
       description:
-        "A square chip naming its property, then a ChipSegment for the operator and one for the value, each opening a menu, then a ChipAction that clears the filter. The chip draws a 3:1 edge and a divider before each part you can press.",
+        "A square chip naming its property, then a ChipSegment for the operator, drawn as a symbol named in a tooltip, and one for the value, each opening a menu, then a ChipAction that clears the filter. The chip draws a 3:1 edge and a divider before each part you can press.",
       Preview: ChipFilter,
       source: requireSource(chipSources, "./chip-filter.tsx"),
     },
@@ -146,9 +146,17 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
       kind: "part",
       name: "ChipSegment",
       description:
-        'One part of a filter chip that opens a choice, such as its operator or value: a 22px button after a 1px divider with a 24px hit area. Render it as a trigger; give its chip role="group" and an aria-label.',
+        'One part of a filter chip that opens a choice, such as its operator or value: a 22px button after a 1px divider with a 24px hit area. Render it as a trigger; give its chip role="group" and an aria-label. Given a label, it draws a symbol such as ∪ and shows the label in a tooltip.',
       spreads: { label: "<button>", href: null },
-      props: {} satisfies ApiTable<typeof ChipSegment, "button">,
+      props: {
+        label: {
+          type: "string",
+          required: false,
+          default: null,
+          description:
+            'The choice in words, such as "includes any of", when the segment draws a symbol such as ∪; read by screen readers and shown in a tooltip.',
+        },
+      } satisfies ApiTable<typeof ChipSegment, "button">,
     },
     {
       kind: "part",

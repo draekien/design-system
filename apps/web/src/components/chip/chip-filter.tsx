@@ -5,7 +5,27 @@ import * as React from "react"
 import { flushSync } from "react-dom"
 import { Chip, ChipAction, ChipName, ChipSegment } from "@/components/chip.tsx"
 
-const operators = ["includes any of", "includes all of", "does not include"] as const
+const operators = [
+  { name: "includes any of", path: "M3 2.5V6a3 3 0 0 0 6 0V2.5" },
+  { name: "includes all of", path: "M3 9.5V6a3 3 0 0 1 6 0v3.5" },
+  { name: "does not include", path: "M9.5 3H6.5a3 3 0 0 0 0 6h3M3.5 6h6M8.5 1.5l-4 9" },
+] as const
+
+function OperatorSymbol({ path }: { path: string }) {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      aria-hidden="true"
+      className="size-3.5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    >
+      <path d={path} />
+    </svg>
+  )
+}
 const labels = ["Security", "Audit", "Identity", "Compliance"] as const
 const initialValues = ["Security", "Audit"] as const
 
@@ -29,7 +49,7 @@ function Tick({
 }
 
 export function ChipFilter(): React.ReactElement {
-  const [operator, setOperator] = React.useState<string>(operators[0])
+  const [operator, setOperator] = React.useState<(typeof operators)[number]>(operators[0])
   const [values, setValues] = React.useState<ReadonlyArray<string>>(initialValues)
   const [active, setActive] = React.useState(true)
   const barRef = React.useRef<HTMLDivElement>(null)
@@ -50,6 +70,13 @@ export function ChipFilter(): React.ReactElement {
       return
     }
     setValues(next)
+  }
+
+  function handleOperatorChange(value: unknown) {
+    const next = operators.find((option) => option.name === value)
+    if (next !== undefined) {
+      setOperator(next)
+    }
   }
 
   function handleRestore() {
@@ -77,14 +104,19 @@ export function ChipFilter(): React.ReactElement {
         <Chip shape="square" role="group" aria-label="Label filter">
           <ChipName>Label</ChipName>
           <Menu.Root>
-            <Menu.Trigger render={<ChipSegment />}>{operator}</Menu.Trigger>
+            <Menu.Trigger render={<ChipSegment label={operator.name} />}>
+              <OperatorSymbol path={operator.path} />
+            </Menu.Trigger>
             <Menu.Portal>
               <Menu.Positioner side="bottom" align="start" sideOffset={4} className="z-popover">
                 <Menu.Popup aria-label="Operator" className={popup}>
-                  <Menu.RadioGroup value={operator} onValueChange={setOperator}>
-                    {operators.map((name) => (
+                  <Menu.RadioGroup value={operator.name} onValueChange={handleOperatorChange}>
+                    {operators.map(({ name, path }) => (
                       <Menu.RadioItem key={name} value={name} closeOnClick className={item}>
                         <Tick indicator={Menu.RadioItemIndicator} />
+                        <span className="flex size-4 items-center justify-center text-muted-foreground">
+                          <OperatorSymbol path={path} />
+                        </span>
                         {name}
                       </Menu.RadioItem>
                     ))}
@@ -95,7 +127,16 @@ export function ChipFilter(): React.ReactElement {
           </Menu.Root>
           <Menu.Root>
             <Menu.Trigger render={<ChipSegment />}>
-              <ChipName>{values.length === 1 ? values[0] : `${values.length} labels`}</ChipName>
+              <ChipName>
+                {values.length === 1 ? (
+                  values[0]
+                ) : (
+                  <>
+                    {values.length} labels
+                    <span className="sr-only">: {values.join(", ")}</span>
+                  </>
+                )}
+              </ChipName>
             </Menu.Trigger>
             <Menu.Portal>
               <Menu.Positioner side="bottom" align="start" sideOffset={4} className="z-popover">

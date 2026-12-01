@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-12-01",
-    "description": "Adds ChipSegment, a 22px button after a 1px divider for one part of a filter chip that opens a choice, such as its operator or value; as the chip's last part it rounds its end corners. A chip holding one draws its edge in --control-border (3:1), drops its gap and end padding, mutes its own ChipName as the property's name, and gives a ChipAction a divider. On a touch screen each segment and that ChipAction are at least 44px wide, so their 44px hit areas do not overlap. Chips without a segment are unchanged."
+    "description": "Adds ChipSegment, a 22px button after a 1px divider for one part of a filter chip that opens a choice, such as its operator or value; as the chip's last part it rounds its end corners. It draws a child svg at 14px; given a label, such as \"includes any of\" for ∪, it takes the label as its accessible name and shows it in a tooltip. A chip holding one draws its edge in --control-border (3:1), drops its gap and end padding, mutes its own ChipName as the property's name, and gives a ChipAction a divider. On a touch screen each segment and that ChipAction are at least 44px wide, so their 44px hit areas do not overlap. Chips without a segment are unchanged."
   },
   {
     "date": "2026-11-29",

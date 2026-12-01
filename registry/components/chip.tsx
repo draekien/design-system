@@ -75,6 +75,25 @@ export function ChipMedia({
   )
 }
 
+function ChipTooltipPopup({ children }: { children: string }): React.ReactElement {
+  return (
+    <Tooltip.Portal>
+      <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
+        <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
+          {children}
+        </Tooltip.Popup>
+      </Tooltip.Positioner>
+    </Tooltip.Portal>
+  )
+}
+
+/** Props for {@link ChipSegment}. */
+export type ChipSegmentProps = Omit<React.ComponentProps<"button">, "aria-label"> &
+  Readonly<{
+    /** The choice in words, such as "includes any of", when the segment draws a symbol such as ∪; read by screen readers and shown in a tooltip. */
+    label?: string
+  }>
+
 /**
  * One part of a filter chip that opens a choice, such as its operator or its value: a 22px button
  * after a 1px divider, muted unless it holds a `ChipName`, with a 24px hit area, and on a touch
@@ -82,24 +101,38 @@ export function ChipMedia({
  * Render it as a trigger, such as `<Menu.Trigger render={<ChipSegment />}>`. A chip that holds one
  * draws a 3:1 edge, and its own `ChipName` names the property, such as "Label".
  * Give that chip `role="group"` and an `aria-label` such as "Label filter".
+ * It draws a child `svg` at 14px. Given a `label`, it shows the label in a tooltip: draw the
+ * symbol as an `svg` with `aria-hidden`, and list each symbol beside its word in the menu it opens.
  */
 export function ChipSegment({
+  label,
   type = "button",
   className,
+  children,
   ...props
-}: React.ComponentProps<"button">): React.ReactElement {
+}: ChipSegmentProps): React.ReactElement {
+  const segment = {
+    "data-slot": "chip-segment",
+    type,
+    "aria-label": label,
+    className: cn(
+      "relative inline-flex h-5.5 min-w-hit-min pointer-coarse:min-w-hit-coarse items-center justify-center gap-1 whitespace-nowrap border-control-border border-s px-1.5 text-muted-foreground last:rounded-e-sm enabled:cursor-pointer enabled:hover:bg-foreground/7 enabled:hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:size-3.5 data-popup-open:bg-foreground/7 data-popup-open:text-foreground [&_[data-slot=chip-name]]:text-foreground",
+      "focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
+      "after:absolute after:inset-x-0 after:top-1/2 after:h-hit-min after:-translate-y-1/2 pointer-coarse:after:h-hit-coarse",
+      className
+    ),
+    ...props,
+  }
+  if (label === undefined) {
+    return <button {...segment}>{children}</button>
+  }
   return (
-    <button
-      data-slot="chip-segment"
-      type={type}
-      className={cn(
-        "relative inline-flex h-5.5 min-w-hit-min pointer-coarse:min-w-hit-coarse items-center justify-center gap-1 whitespace-nowrap border-control-border border-s px-1.5 text-muted-foreground last:rounded-e-sm enabled:cursor-pointer enabled:hover:bg-foreground/7 enabled:hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 data-popup-open:bg-foreground/7 data-popup-open:text-foreground [&_[data-slot=chip-name]]:text-foreground",
-        "focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
-        "after:absolute after:inset-x-0 after:top-1/2 after:h-hit-min after:-translate-y-1/2 pointer-coarse:after:h-hit-coarse",
-        className
-      )}
-      {...props}
-    />
+    <Tooltip.Root>
+      <Tooltip.Trigger delay={300} render={<button {...segment} />}>
+        {children}
+      </Tooltip.Trigger>
+      <ChipTooltipPopup>{label}</ChipTooltipPopup>
+    </Tooltip.Root>
   )
 }
 
@@ -154,13 +187,7 @@ export function ChipAction({
           </svg>
         )}
       </Tooltip.Trigger>
-      <Tooltip.Portal>
-        <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
-          <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
-            {label}
-          </Tooltip.Popup>
-        </Tooltip.Positioner>
-      </Tooltip.Portal>
+      <ChipTooltipPopup>{label}</ChipTooltipPopup>
     </Tooltip.Root>
   )
 }

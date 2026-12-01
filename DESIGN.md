@@ -12,6 +12,7 @@ colors:
   slate-ink: "oklch(0.21 0.006 285.885)"
   muted-ink: "oklch(0.49 0.012 286)"
   hairline: "oklch(0.925 0.003 286)"
+  control-edge: "oklch(0.64 0.012 286)"
 typography:
   display:
     fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
@@ -233,6 +234,7 @@ Monochrome neutrals with a faint cool cast, plus one orange accent.
 - **Slate Ink** (`{colors.slate-ink}`): text on Quiet Grey.
 - **Muted Ink** (`{colors.muted-ink}`): secondary text, column headers, timestamps and hints.
 - **Hairline** (`{colors.hairline}`): card and popover borders and input strokes; never a line between rows.
+- **Control Edge** (`{colors.control-edge}`, oklch(0.49 0.012 286) in dark mode): the 3:1 edge and dividers of a control with no fill, such as a filter chip.
 - **Alert Red** (`{colors.alert-red}`): destructive actions and invalid inputs only.
 
 ### Named Rules
@@ -377,6 +379,7 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Parts:** `ChipMedia` before the word is one 14px Muted Ink icon, or a 16px Avatar for a person, hidden from screen readers. `ChipAction` after the word is a 22px icon button, an × by default, round in a pill chip and `{rounded.sm}` (6px) in a square one, Muted Ink that turns Ink on a 7% Ink tint on hover, a 2px focus ring inset, and a 24px hit area (44px on a coarse pointer); it names its action in a tooltip, such as "Remove Security", and the chip drops its right padding. Parts sit 4px apart. On a touch screen, a wrapped run of chips holding a `ChipAction` sits 20px apart between rows, so no two 44px hit areas overlap; a disabled `ChipAction` takes no hover change and draws at 50% opacity. A chip on a row at rest never holds a `ChipAction`, and a chip rendered as a button or link never does.
 - **Run:** chips sit `gap-related` (8px) apart; a run draws at most two, then `ChipMore`, a chip holding +N in tabular figures whose hover card draws the rest as chips under a heading such as "2 more labels"; those chips have no hover cards of their own. Screen readers hear the count and the values in words, such as "2 more labels: Audit, Compliance", and the property's name before the run.
 - **States:** a chip has no hover, focus or pressed style of its own (its `ChipAction` does) and takes no motion; inside a `PreviewCardTrigger` it opens a hover card after 300ms, and the chip does not change.
+- **Filter:** a square chip with `role="group"` holding the property's name in Muted Ink, then a `ChipSegment` for the operator and one for the value, then a `ChipAction` that clears it. The chip's edge and a 1px divider before each part turn Control Edge, and the parts touch. A segment is a 22px button with 6px side padding, Muted Ink that turns Ink on a 7% Ink tint on hover and while its menu is open, a 2px focus ring inset and a 24px hit area; on a coarse pointer each segment and the `ChipAction` are at least 44px wide. The operator draws a 14px stroke symbol (∪ includes any of, ∩ includes all of, ∉ does not include) named in words in its accessible name and a tooltip, and its menu lists each symbol beside its word. The value segment holds the value in Ink, or a count such as "2 labels" after one value.
 
 ### Entity
 - **Style:** an Avatar at size `lg` (24px), initials or a picture, then the name, then an optional one-line description in Muted Ink that truncates before the name; media alone at narrow widths.

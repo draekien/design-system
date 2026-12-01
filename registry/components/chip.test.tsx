@@ -131,7 +131,9 @@ function LabelFilter() {
     <Chip shape="square" role="group" aria-label="Label filter">
       <ChipName>Label</ChipName>
       <Menu.Root>
-        <Menu.Trigger render={<ChipSegment />}>includes any of</Menu.Trigger>
+        <Menu.Trigger render={<ChipSegment label="includes any of" />}>
+          <svg aria-hidden="true" />
+        </Menu.Trigger>
         <Menu.Portal>
           <Menu.Positioner>
             <Menu.Popup>
@@ -179,6 +181,15 @@ describe("ChipSegment", () => {
     await userEvent.click(screen.getByRole("button", { name: "is" }))
 
     expect(onClick).not.toHaveBeenCalled()
+  })
+
+  it("names a symbol by its label and shows the label in a tooltip on hover", async () => {
+    render(<LabelFilter />)
+
+    const operator = screen.getByRole("button", { name: "includes any of" })
+    await userEvent.hover(operator)
+
+    expect(await screen.findByText("includes any of", { selector: "div" })).toBeTruthy()
   })
 
   it("opens the menu it triggers and marks itself open", async () => {
