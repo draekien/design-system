@@ -3,8 +3,11 @@ import userEvent from "@testing-library/user-event"
 import type * as React from "react"
 import { describe, expect, it } from "vitest"
 import { CardAsideActions } from "./card-aside-actions.tsx"
+import { CardIndexTab } from "./card-index-tab.tsx"
 import { CardLabelled } from "./card-labelled.tsx"
 import { CardRecord } from "./card-record.tsx"
+import { CardTray } from "./card-tray.tsx"
+import { CardTypeset } from "./card-typeset.tsx"
 
 const mira = { owner: "Mira Okafor", role: "Security lead", team: "Security team" }
 
@@ -24,6 +27,9 @@ const examples: ReadonlyArray<{
     role: "Compliance",
     team: "Platform team",
   },
+  { name: "CardTray", Example: CardTray, ...mira },
+  { name: "CardTypeset", Example: CardTypeset, ...mira },
+  { name: "CardIndexTab", Example: CardIndexTab, ...mira },
 ]
 
 describe.each(examples)("$name", ({ Example, owner, role, team }) => {

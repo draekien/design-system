@@ -15,10 +15,13 @@ import type {
 } from "@/components/card.tsx"
 import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
 import { CardAsideActions } from "./card-aside-actions.tsx"
+import { CardIndexTab } from "./card-index-tab.tsx"
 import { CardLabelled } from "./card-labelled.tsx"
 import { CardRecord } from "./card-record.tsx"
+import { CardTray } from "./card-tray.tsx"
+import { CardTypeset } from "./card-typeset.tsx"
 
-export const cardSources = import.meta.glob<string>("./*.tsx", {
+export const cardSources = import.meta.glob<string>(["./*.tsx", "!./*.test.tsx"], {
   query: "?raw",
   import: "default",
   eager: true,
@@ -120,6 +123,30 @@ export const cardDocs: ComponentDocs = {
         "A pin and a ⋮ menu appear on hover or focus; Draft slides left to make room. Icons from Hugeicons.",
       Preview: CardAsideActions,
       source: requireSource(cardSources, "./card-aside-actions.tsx"),
+    },
+    {
+      name: "card-tray",
+      title: "Tray",
+      description:
+        "The subject on a sheet inside a grey tray that holds labelled facts. The tray's 14px corner is the sheet's 10px plus its 4px padding.",
+      Preview: CardTray,
+      source: requireSource(cardSources, "./card-tray.tsx"),
+    },
+    {
+      name: "card-typeset",
+      title: "Typeset",
+      description:
+        "No fills: size, weight and muted ink set the order. The facts sit in labelled cells under a line that runs from edge to edge.",
+      Preview: CardTypeset,
+      source: requireSource(cardSources, "./card-typeset.tsx"),
+    },
+    {
+      name: "card-index-tab",
+      title: "Index tab",
+      description:
+        "The ID on a tab above the card's top edge. Leave 24px above the card for the tab, so it suits a single card rather than a grid.",
+      Preview: CardIndexTab,
+      source: requireSource(cardSources, "./card-index-tab.tsx"),
     },
   ],
   api: [
