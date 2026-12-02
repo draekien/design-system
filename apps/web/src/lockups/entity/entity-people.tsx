@@ -172,7 +172,7 @@ export function EntityChip({
         shape === "square" ? "rounded-sm" : "rounded-full"
       )}
     >
-      <Chip shape={shape === "square" ? "square" : "pill"} className={sentenceChip}>
+      <Chip shape={shape === "square" ? "badge" : "pill"} className={sentenceChip}>
         <ChipMedia className="self-center">
           <Avatar shape={shape}>
             <EntityPicture entity={entity} />

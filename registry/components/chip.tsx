@@ -7,13 +7,20 @@ import { CardName, CardSubject } from "@/components/card"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card"
 import { cn } from "@/lib/cn"
 
+const toggleClass = [
+  "[&[aria-pressed]]:relative [&[aria-pressed]]:cursor-pointer [&[aria-pressed]]:justify-center [&[aria-pressed]]:pointer-coarse:min-w-hit-coarse [&[aria-pressed]]:*:data-[slot=chip-media]:text-current",
+  "aria-pressed:border-foreground aria-[pressed=false]:border-control-border aria-[pressed=false]:text-muted-foreground",
+  "[&[aria-pressed]]:not-data-disabled:hover:bg-foreground/7 [&[aria-pressed]]:not-data-disabled:hover:text-foreground [&[aria-pressed]]:data-disabled:cursor-not-allowed [&[aria-pressed]]:data-disabled:opacity-50",
+  "[&[aria-pressed]]:after:absolute [&[aria-pressed]]:after:inset-x-0 [&[aria-pressed]]:after:top-1/2 [&[aria-pressed]]:after:h-hit-min [&[aria-pressed]]:after:-translate-y-1/2 [&[aria-pressed]]:pointer-coarse:after:h-hit-coarse",
+]
+
 const chipVariants = cva(
   "inline-flex h-6 min-w-0 max-w-full shrink items-center gap-1 border border-border px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring has-data-[slot=chip-action]:pr-0 has-data-[slot=chip-segment]:gap-0 has-data-[slot=chip-segment]:border-control-border has-data-[slot=chip-segment]:pr-0 has-data-[slot=chip-segment]:*:data-[slot=chip-action]:rounded-s-none has-data-[slot=chip-segment]:*:data-[slot=chip-action]:border-s has-data-[slot=chip-segment]:*:data-[slot=chip-action]:border-control-border has-data-[slot=chip-segment]:*:data-[slot=chip-action]:pointer-coarse:w-hit-coarse has-data-[slot=chip-segment]:*:data-[slot=chip-name]:pe-1.5 has-data-[slot=chip-segment]:*:data-[slot=chip-name]:text-muted-foreground",
   {
     variants: {
       shape: {
         pill: "rounded-full has-data-[slot=avatar]:pl-1 *:data-[slot=chip-action]:rounded-full",
-        square: "rounded-sm",
+        badge: "rounded-sm",
       },
     },
   }
@@ -21,8 +28,8 @@ const chipVariants = cva(
 
 /** Props for {@link Chip}. */
 export type ChipProps = useRender.ComponentProps<"span"> & {
-  /** `"pill"` has round ends; `"square"` has 6px (`--radius-sm`) corners. A `ChipAction` inside follows it. */
-  shape?: "pill" | "square"
+  /** `"pill"` has round ends; `"badge"` has 6px (`--radius-sm`) corners. A `ChipAction` inside follows it. */
+  shape?: "pill" | "badge"
 }
 
 /**
@@ -31,6 +38,13 @@ export type ChipProps = useRender.ComponentProps<"span"> & {
  * Chips in a run sit `gap-related` apart. Put a chip inside a
  * `PreviewCardTrigger` to say more about its value, or render it as a trigger with `render`, such
  * as `render={<Popover.Trigger nativeButton={false} />}`.
+ *
+ * Render a badge chip as a Base UI `Toggle`, `shape="badge" render={<Toggle value="owner" />}`, for a choice that
+ * is on or off, such as whether each row shows its owner. While pressed, its edge and word are
+ * Ink; while not, its edge is Control Edge (3:1) and its word Muted Ink. It turns Ink on a 7% Ink
+ * tint on hover, draws its focus ring 2px outside, and has a 24px hit area, 44px on a touch screen.
+ * Give it a `ChipMedia` icon that changes with the state, such as an eye and a struck-through eye,
+ * so the state is never colour alone, and put a run of them in a `ToggleGroup` with `multiple`.
  */
 export function Chip({
   render,
@@ -42,7 +56,10 @@ export function Chip({
     defaultTagName: "span",
     render,
     state: { slot: "chip", shape },
-    props: mergeProps<"span">({ className: cn(chipVariants({ shape }), className) }, props),
+    props: mergeProps<"span">(
+      { className: cn(chipVariants({ shape }), toggleClass, className) },
+      props
+    ),
   })
 }
 

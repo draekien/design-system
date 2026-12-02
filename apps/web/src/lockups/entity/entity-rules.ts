@@ -14,8 +14,8 @@ export const entityRules: ReadonlyArray<Rule<StoryGoal<typeof entityStory>>> = [
     serves: "Recognise who it is at a glance",
   },
   {
-    rule: "A team or organisation's avatar is square and its sentence chip is square (--radius-sm); a person's avatar is round and their chip is a pill.",
-    source: "Design rules: Radius (circles are exempt; square chips take --radius-sm)",
+    rule: "A team or organisation's avatar is square and its sentence chip is a badge (--radius-sm); a person's avatar is round and their chip is a pill.",
+    source: "Design rules: Radius (circles are exempt; badge chips take --radius-sm)",
     serves: "Tell a person from a team or organisation",
   },
   {

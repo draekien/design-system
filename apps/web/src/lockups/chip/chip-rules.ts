@@ -49,6 +49,18 @@ export const chipRules: ReadonlyArray<Rule<StoryGoal<typeof chipStory>>> = [
     serves: "Relabel a record in place",
   },
   {
+    rule: "A Display button above the list opens one badge toggle chip per row property, ID, Owner and Labels, in the order the row draws them, under the title Properties; each press shows or hides that property on every row at once. The owner sits before the labels, so the labels stay last.",
+    source:
+      "Linear Display options (a toggle chip per row property, filled while shown); Design rules: the fact the top goal looks for sits last",
+    serves: "Choose which properties each row shows",
+  },
+  {
+    rule: "A shown property's chip draws an eye with an Ink edge and word; a hidden one draws a struck-through eye with a 3:1 edge and Muted Ink, so the state is never colour alone. The chips sit in one group: Tab reaches it once, the arrow keys move between chips and Space presses one; each has a 24px hit area, 44px on a touch screen, with wrapped rows 20px apart.",
+    source:
+      "Design rules: a state is never colour alone; every mouse interaction has a keyboard route; every hit area is at least 24×24px. The eye is this design system's own decision; Linear fills the chip",
+    serves: "Choose which properties each row shows",
+  },
+  {
     rule: "When a record's labels fail to load the slot says Unavailable, and when the caller may not see them it says Hidden; the rest of the row stays readable, and one line below the list says why and how to fix it.",
     source:
       "Design rules: Ranking information; an error states what went wrong, then how to fix it; the list's missing fact",

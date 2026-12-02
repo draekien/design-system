@@ -5,12 +5,14 @@ import { Card, CardDescription, CardName, CardSubject } from "@/components/card.
 import { Chip, ChipAction, ChipMore, ChipName } from "@/components/chip.tsx"
 import { cn } from "@/lib/cn.ts"
 import { clipSpecimen } from "../experiments/clip-specimen.tsx"
+import { DisplayChip, DisplaySpecimen } from "../lockups/chip/display-options.tsx"
 import {
   LabelChips,
   LabelList,
   LabelListError,
   LabelListLockup,
 } from "../lockups/chip/label-list.tsx"
+import { defaultShown } from "../lockups/chip/row-properties.ts"
 import { previewCardSpecimen } from "../lockups/lockup-styles.ts"
 import {
   Constellation,
@@ -174,6 +176,44 @@ function StatesView({ state }: { state: FixtureState }) {
             </div>
           </StatesSection>
           <StatesSection
+            title="Display options"
+            description="The Display popover holds one toggle chip per row property: an eye and an Ink edge while rows show it, a struck-through eye and Muted Ink while they do not"
+          >
+            <div className="flex flex-wrap items-start gap-8">
+              <Specimen label="Default: ID and Labels shown, Owner hidden">
+                <DisplaySpecimen shown={defaultShown} />
+              </Specimen>
+              <Specimen label="Owner hovered: its word turns Ink on a 7% tint">
+                <DisplaySpecimen
+                  shown={defaultShown}
+                  chipClassName={{ owner: "bg-foreground/7 aria-[pressed=false]:text-foreground" }}
+                />
+              </Specimen>
+              <Specimen label="ID hovered: pressed, on the same 7% tint">
+                <DisplaySpecimen shown={defaultShown} chipClassName={{ id: "bg-foreground/7" }} />
+              </Specimen>
+              <Specimen label="Labels focused from the keyboard">
+                <DisplaySpecimen
+                  shown={defaultShown}
+                  chipClassName={{ labels: "outline-2 outline-offset-2 outline-ring" }}
+                />
+              </Specimen>
+              <Specimen
+                label="Every property shown: the owner sits before the labels"
+                className="w-full"
+              >
+                <div className="w-full">
+                  <LabelList state={state} shown={["id", "owner", "labels"]} />
+                </div>
+              </Specimen>
+              <Specimen label="Every property hidden: each row shows its name" className="w-full">
+                <div className="w-full">
+                  <LabelList state={state} shown={[]} />
+                </div>
+              </Specimen>
+            </div>
+          </StatesSection>
+          <StatesSection
             title="Narrow widths"
             description="Below 768px each row keeps its first chip and counts the rest in one +N chip"
           >
@@ -261,11 +301,7 @@ function chipDrawing(state: FixtureState): Drawing {
           },
         ],
         groups: [],
-        centre: (
-          <div data-anchor={1}>
-            <LabelListLockup state="loading" />
-          </div>
-        ),
+        centre: <LabelListLockup state="loading" anchors={{ list: 1 }} />,
       }
     case "loaded":
     case "partial":
@@ -324,11 +360,31 @@ function listDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       note: "The labels the row does not draw, each as a chip with no hover card",
       specimen: moreCard,
     },
+    {
+      n: 7,
+      name: "Display",
+      depth: 0,
+      note: "A button above the list that opens the Display popover",
+    },
+    {
+      n: 8,
+      name: "Popover",
+      depth: 1,
+      note: "Properties: one badge toggle chip per property",
+      specimen: <DisplaySpecimen shown={defaultShown} />,
+    },
+    {
+      n: 9,
+      name: "Chip (Toggle)",
+      depth: 2,
+      note: "Pressed while rows show the property: an eye and an Ink edge; otherwise a struck-through eye in Muted Ink",
+      specimen: <DisplayChip value="owner" name="Owner" pressed />,
+    },
     ...(state === "loaded"
       ? []
       : [
           {
-            n: 7,
+            n: 10,
             name: "ListRowFact (missing)",
             depth: 0,
             note: `${missingWord}: ${state === "partial" ? "the labels failed to load" : "the caller may not see the labels"}`,
@@ -347,7 +403,7 @@ function listDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
         { part: 2, anchor: 2 },
         { part: 3, anchor: 2 },
         { part: 4, anchor: 4 },
-        ...(state === "loaded" ? [] : [{ part: 7, anchor: 7 }]),
+        ...(state === "loaded" ? [] : [{ part: 10, anchor: 10 }]),
       ],
     },
     {
@@ -361,15 +417,33 @@ function listDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
         { part: 6, anchor: 4 },
       ],
     },
+    {
+      title: "Arrange",
+      rank: null,
+      summary: "Chooses which properties every row shows; the rows change as each chip is pressed",
+      reveal: "revealed",
+      gesture: "Press, Enter or Space",
+      links: [
+        { part: 7, anchor: 7 },
+        { part: 8, anchor: 7 },
+        { part: 9, anchor: 7 },
+      ],
+    },
   ]
 
   return {
     parts,
     groups,
-    centre: (
-      <div className="w-208 bg-background">
-        <LabelList state={state} anchors={{ fact: 1, chip: 2, more: 4, missing: 7 }} />
-      </div>
-    ),
+    centre: <ConstellationCentre state={state} />,
   }
+}
+
+function ConstellationCentre({ state }: { state: "loaded" | "partial" | "no-permission" }) {
+  return (
+    <LabelListLockup
+      state={state}
+      anchors={{ display: 7, fact: 1, chip: 2, more: 4, missing: 10 }}
+      className="w-208 bg-background"
+    />
+  )
 }

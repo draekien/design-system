@@ -60,7 +60,7 @@ export function ChipInput(): React.ReactElement {
             {value.map((label) => (
               <Combobox.Chip
                 key={label}
-                render={<Chip shape="square" className="focus-visible:outline-offset-0" />}
+                render={<Chip shape="badge" className="focus-visible:outline-offset-0" />}
                 aria-description="Press Backspace or Delete to remove"
               >
                 <ChipName>{label}</ChipName>
