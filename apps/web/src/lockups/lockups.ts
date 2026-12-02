@@ -70,7 +70,9 @@ export const bulletLockup: Lockup = {
     "A record's details panel: one fact per line after its property's name, each a picker, a popover, a hover card, a link or a plain fact.",
   page: "/playground/lockups/bullet",
   story: bulletStory,
-  components: ["bullet", "avatar", "card", "preview-card"].map(requireRegistryItem),
+  components: ["bullet", "avatar", "card", "preview-card", "chip", "entity"].map(
+    requireRegistryItem
+  ),
 }
 
 export const chipLockup: Lockup = {

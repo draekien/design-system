@@ -24,9 +24,15 @@ export const previewCardDocs: ComponentDocs = {
   PreviewCardContent,
   PreviewCardTrigger,
 } from "@/components/preview-card"
-import { CardDescription, CardName, CardSubject } from "@/components/card"`,
+import { CardDescription, CardName, CardSubject } from "@/components/card"
+import { Entity, EntityMedia, EntityName } from "@/components/entity"`,
     code: `<PreviewCard>
-  <PreviewCardTrigger>Mira Okafor</PreviewCardTrigger>
+  <PreviewCardTrigger className="min-w-0 justify-start">
+    <Entity>
+      <EntityMedia>MO</EntityMedia>
+      <EntityName>Mira Okafor</EntityName>
+    </Entity>
+  </PreviewCardTrigger>
   <PreviewCardContent>
     <CardSubject>
       <CardName>Mira Okafor</CardName>

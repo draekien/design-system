@@ -168,7 +168,7 @@ export function EntityChip({
       render={<a href={entity.person.profileUrl} />}
       anchor={anchor}
       className={cn(
-        "-my-0.5 inline-flex min-h-0 min-w-0 max-w-full align-baseline",
+        "-my-0.5 inline-flex min-h-0 min-w-0 max-w-full align-baseline before:absolute before:inset-x-0 before:top-1/2 before:h-hit-min before:-translate-y-1/2 before:content-['']",
         shape === "square" ? "rounded-sm" : "rounded-full"
       )}
     >
