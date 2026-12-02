@@ -24,6 +24,7 @@ it("draws a name in a sentence as a 20px chip, its avatar inset 2px, whose name 
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/playground/components/entity", { waitUntil: "networkidle" })
+  await page.getByRole("tab", { name: "In a sentence" }).click()
   const sentence = page.locator("p", { hasText: "the record's owner, can change its priority" })
 
   const measured = await sentence.evaluate((paragraph) => {

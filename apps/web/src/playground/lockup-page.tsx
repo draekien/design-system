@@ -19,6 +19,7 @@ import type { Lockup } from "../lockups/lockups.ts"
 import { CanvasFrame, type CanvasMessageSearch, type CanvasRoute } from "./canvas-frame.tsx"
 import { CodeBlock } from "./code-block.tsx"
 import { CompositionTree, ExampleList, UsageContent } from "./item-docs-sections.tsx"
+import { PageNav, PageWithNav } from "./page-nav.tsx"
 import { ControlGroup, PageSection, Segmented } from "./playground-controls.tsx"
 import {
   type CanvasPointer,
@@ -87,120 +88,118 @@ export function LockupPage({
   }
 
   return (
-    <div className="mx-auto grid max-w-[100rem] grid-cols-[minmax(0,1fr)] gap-8 px-5 py-8 sm:px-8 lg:py-10 xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-x-10">
-      <header className="xl:col-start-1 xl:row-start-1">
-        <h1 className="font-semibold text-3xl tracking-[-0.03em] [font-stretch:108%]">
-          {lockup.title}
-        </h1>
-        <p className="mt-2 max-w-2xl text-pretty text-muted-foreground leading-relaxed">
-          {lockup.description}
-        </p>
-      </header>
+    <PageWithNav
+      header={
+        <>
+          <h1 className="font-semibold text-3xl tracking-[-0.03em] [font-stretch:108%]">
+            {lockup.title}
+          </h1>
+          <p className="mt-2 max-w-2xl text-pretty text-muted-foreground leading-relaxed">
+            {lockup.description}
+          </p>
+        </>
+      }
+      rail={
+        <aside aria-label="Canvas controls" className="flex flex-col gap-7">
+          <PageNav sections={pageSections} />
+          <StateControls search={search} onSearchChange={onSearchChange} />
+          {controls}
+        </aside>
+      }
+    >
+      <PageSection id={sectionId.story} title="Story">
+        <StoryNotes story={lockup.story} />
+      </PageSection>
 
-      <div className="flex min-w-0 flex-col gap-page xl:col-start-1 xl:row-start-2">
-        <PageSection id={sectionId.story} title="Story">
-          <StoryNotes story={lockup.story} />
-        </PageSection>
-
-        <PageSection id={sectionId.lockup} title="Lockup">
-          <div className={frameSurface}>
-            <CanvasToolbar
-              label="Lockup frame"
-              tab={search.lockupTab}
-              width={search.width}
-              pointer={search.pointer}
-              onTabChange={(next) => onSearchChange({ lockupTab: next })}
-              onWidthChange={(next) => onSearchChange({ width: next })}
-              onPointerChange={(next) => onSearchChange({ pointer: next })}
+      <PageSection id={sectionId.lockup} title="Lockup">
+        <div className={frameSurface}>
+          <CanvasToolbar
+            label="Lockup frame"
+            tab={search.lockupTab}
+            width={search.width}
+            pointer={search.pointer}
+            onTabChange={(next) => onSearchChange({ lockupTab: next })}
+            onWidthChange={(next) => onSearchChange({ width: next })}
+            onPointerChange={(next) => onSearchChange({ pointer: next })}
+          />
+          {search.lockupTab === "code" ? (
+            <CodeBlock
+              code={lockupCode.code}
+              fileName={lockupCode.fileName}
+              className="h-[clamp(28rem,68vh,46rem)]"
             />
-            {search.lockupTab === "code" ? (
-              <CodeBlock
-                code={lockupCode.code}
-                fileName={lockupCode.fileName}
-                className="h-[clamp(28rem,68vh,46rem)]"
+          ) : (
+            <div className={cn(frameGround(search.width), "h-[clamp(28rem,68vh,46rem)]")}>
+              <CanvasFrame
+                to={canvas}
+                view="lockup"
+                title={`${lockup.title} lockup`}
+                search={search}
+                onCanvasNavigate={handleCanvasNavigate}
+                className={frameClass(search.width)}
               />
-            ) : (
-              <div className={cn(frameGround(search.width), "h-[clamp(28rem,68vh,46rem)]")}>
-                <CanvasFrame
-                  to={canvas}
-                  view="lockup"
-                  title={`${lockup.title} lockup`}
-                  search={search}
-                  onCanvasNavigate={handleCanvasNavigate}
-                  className={frameClass(search.width)}
-                />
-              </div>
-            )}
-          </div>
-        </PageSection>
+            </div>
+          )}
+        </div>
+      </PageSection>
 
-        <PageSection id={sectionId.states} title="States">
-          <div className={frameSurface}>
-            <CanvasToolbar
-              label="States frame"
-              tab={search.statesTab}
-              width={search.statesWidth}
-              pointer={search.statesPointer}
-              onTabChange={(next) => onSearchChange({ statesTab: next })}
-              onWidthChange={(next) => onSearchChange({ statesWidth: next })}
-              onPointerChange={(next) => onSearchChange({ statesPointer: next })}
+      <PageSection id={sectionId.states} title="States">
+        <div className={frameSurface}>
+          <CanvasToolbar
+            label="States frame"
+            tab={search.statesTab}
+            width={search.statesWidth}
+            pointer={search.statesPointer}
+            onTabChange={(next) => onSearchChange({ statesTab: next })}
+            onWidthChange={(next) => onSearchChange({ statesWidth: next })}
+            onPointerChange={(next) => onSearchChange({ statesPointer: next })}
+          />
+          {search.statesTab === "code" ? (
+            <CodeBlock
+              code={statesCode.code}
+              fileName={statesCode.fileName}
+              className="h-[clamp(28rem,80vh,56rem)]"
             />
-            {search.statesTab === "code" ? (
-              <CodeBlock
-                code={statesCode.code}
-                fileName={statesCode.fileName}
-                className="h-[clamp(28rem,80vh,56rem)]"
+          ) : (
+            <div className={cn(frameGround(search.statesWidth), "h-[clamp(28rem,80vh,56rem)]")}>
+              <CanvasFrame
+                to={canvas}
+                view="states"
+                title={`${lockup.title} states`}
+                search={{ ...search, width: search.statesWidth, pointer: search.statesPointer }}
+                onCanvasNavigate={handleStatesNavigate}
+                className={frameClass(search.statesWidth)}
               />
-            ) : (
-              <div className={cn(frameGround(search.statesWidth), "h-[clamp(28rem,80vh,56rem)]")}>
-                <CanvasFrame
-                  to={canvas}
-                  view="states"
-                  title={`${lockup.title} states`}
-                  search={{ ...search, width: search.statesWidth, pointer: search.statesPointer }}
-                  onCanvasNavigate={handleStatesNavigate}
-                  className={frameClass(search.statesWidth)}
-                />
-              </div>
-            )}
-          </div>
-        </PageSection>
+            </div>
+          )}
+        </div>
+      </PageSection>
 
-        <PageSection id={sectionId.constellation} title="Constellation">
-          <div
-            data-pointer={search.pointer}
-            className={cn(frameSurface, "h-[clamp(32rem,80vh,52rem)]")}
-          >
-            {constellation}
-          </div>
-        </PageSection>
+      <PageSection id={sectionId.constellation} title="Constellation">
+        <div
+          data-pointer={search.pointer}
+          className={cn(frameSurface, "h-[clamp(32rem,80vh,52rem)]")}
+        >
+          {constellation}
+        </div>
+      </PageSection>
 
-        <PageSection id={sectionId.usage} title="Usage">
-          <UsageContent usage={docs.usage} />
-        </PageSection>
+      <PageSection id={sectionId.usage} title="Usage">
+        <UsageContent usage={docs.usage} />
+      </PageSection>
 
-        <PageSection id={sectionId.composition} title="Composition">
-          <CompositionTree root={docs.composition} />
-        </PageSection>
+      <PageSection id={sectionId.composition} title="Composition">
+        <CompositionTree root={docs.composition} />
+      </PageSection>
 
-        <PageSection id={sectionId.examples} title="Examples">
-          <ExampleList examples={docs.examples} />
-        </PageSection>
+      <PageSection id={sectionId.examples} title="Examples">
+        <ExampleList examples={docs.examples} />
+      </PageSection>
 
-        <PageSection id={sectionId.rules} title="Rules">
-          <RuleNotes rules={rules} story={lockup.story} />
-        </PageSection>
-      </div>
-
-      <aside
-        aria-label="Canvas controls"
-        className="flex flex-col gap-7 xl:sticky xl:top-8 xl:col-start-2 xl:row-span-3 xl:row-start-1 xl:self-start"
-      >
-        <PageNav />
-        <StateControls search={search} onSearchChange={onSearchChange} />
-        {controls}
-      </aside>
-    </div>
+      <PageSection id={sectionId.rules} title="Rules">
+        <RuleNotes rules={rules} story={lockup.story} />
+      </PageSection>
+    </PageWithNav>
   )
 }
 
@@ -273,32 +272,6 @@ const pageSections = [
   { id: sectionId.examples, label: "Examples" },
   { id: sectionId.rules, label: "Rules" },
 ] as const
-
-function PageNav() {
-  return (
-    <nav aria-label="On this page" className="flex flex-col gap-2.5 max-xl:hidden">
-      <h2 className="font-medium text-muted-foreground text-xs">On this page</h2>
-      <ul className="flex flex-col gap-0.5">
-        {pageSections.map((section) => (
-          <li key={section.id}>
-            <Link
-              to="."
-              search={true}
-              hash={section.id}
-              resetScroll={false}
-              className={cn(
-                "flex min-h-8 items-center rounded-md px-2 text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground",
-                focusRing
-              )}
-            >
-              {section.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  )
-}
 
 function CanvasToolbar({
   label,
