@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-02",
+    "description": "JSDoc, the registry description and the install notes keep only what the props table and specimen cannot show: screen reader output, required wiring, misuse and behaviour with no visible result; code is unchanged."
+  },
+  {
     "date": "2026-11-29",
     "description": "Added: a 16px checkbox on Base UI Checkbox with checked, mixed, invalid, disabled and read-only states, a tick that draws in, and a squircle corner where the browser supports corner-shape."
   }

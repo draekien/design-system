@@ -54,23 +54,21 @@ const controls: ReadonlyArray<{
 
 type CanvasPath = Extract<keyof FileRoutesByTo, `/canvas/experiments${string}`>
 
-type RuleSection = { title: string; rules: ReadonlyArray<Rule<string>> }
-
-/** An experiment's page: its story, its canvas in an iframe under state, view, width and pointer controls, then its rules. */
+/** An experiment's page: its story, its canvas in an iframe under state, view, width and pointer controls, then its rules grouped by goal. */
 export function ExperimentPage({
   title,
   description,
   canvas,
   search,
   story,
-  ruleSections,
+  rules,
 }: {
   title: string
   description: string
   canvas: CanvasPath
   search: ExperimentSearch
   story: Story
-  ruleSections: ReadonlyArray<RuleSection>
+  rules: ReadonlyArray<Rule<string>>
 }): React.ReactElement {
   const router = useRouter()
   const navigate = useNavigate()
@@ -138,12 +136,10 @@ export function ExperimentPage({
           />
         </div>
       </div>
-      {ruleSections.map((section) => (
-        <section key={section.title} className="flex flex-col gap-2">
-          <h2 className="font-semibold text-sm">{section.title}</h2>
-          <RuleNotes rules={section.rules} />
-        </section>
-      ))}
+      <section className="flex flex-col gap-2">
+        <h2 className="font-semibold text-sm">Rules</h2>
+        <RuleNotes rules={rules} story={story} />
+      </section>
     </div>
   )
 }

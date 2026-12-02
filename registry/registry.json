@@ -173,7 +173,7 @@
       "name": "list",
       "type": "registry:ui",
       "title": "List",
-      "description": "A list of 44px rows, each part named for the rank of what it holds, with one tab stop, arrow-key focus, keyboard selection, a floating peek card and collapsible groups with pinned headers.",
+      "description": "A list of records the user scans for one that needs action, with one tab stop, keyboard selection, a floating peek card and collapsible groups.",
       "dependencies": [
         "@base-ui/react@1.8.0"
       ],
@@ -190,7 +190,7 @@
           "target": "@components/list.tsx"
         }
       ],
-      "docs": "List holds ListRow children, and every ListRow part ships in this item. In each row, rank each value, then compose: an optional ListRowSelect (a row without one cannot be selected), then ListRowLink holding ListRowSubject (rank 1: an optional ListRowMedia, an optional ListRowId, then ListRowName, then an optional one-line ListRowDescription) and one ListRowFact per rank 2 fact, at most eight, then an optional ListRowPeek, a button that toggles peek on the row so a click on ListRowLink can open the item's page. Render one ListPeek inside List, with aria-label and the id the rows' aria-controls names, holding a read-only preview of the row in peekValue: a floating card under the peeked row that moves with peek and leaves focus on the row; Tab from the peeked row moves focus to the card's first link or button, and Esc there returns focus to the row; it holds nothing the item's page lacks. ListRowMedia holds a status or entity and draws only its media (variant default), or one muted icon (variant icon, with a label screen readers read in place of the icon). Media drawn alone needs a PreviewCard on it that shows the word, and peek or the item's page to reach it by keyboard. Hold a status, entity, figure, meter or relative-time in each ListRowFact, or set missing to unavailable when the value failed to load or hidden when the viewer's role cannot see it, and state why once outside the list. Rank 4 is a preview-card on a rank 1 or 2 value; rank 5 is the item's page, reached through ListRowLink's render, and ListPeek previews part of it read-only. Compose every row with the same parts. Only the checkbox, media and ID line up down the list; the name and description follow them, and the facts sit at the row's end in the order given, each between 2rem and 12rem wide, so put the fact the caller looks for first last, on the row's right edge. Compare values down a column in a table instead. When the list narrows the description truncates, then the name; below 640px the description is hidden; set narrow=\"abbreviate\" to switch a part to its short form below 768px, or narrow=\"hide\" to drop it below 640px, and keep a hidden value in peek and on the item's page. To group rows, render one ListGroup per group, in the order the story needs and with empty groups left out, holding a ListGroupHeader (an optional ListRowSelect, a ListGroupTrigger holding ListGroupName and ListGroupCount, then an optional ListGroupAdd) and a ListGroupRows holding the rows; pass the group's row values in values, and control which groups are open with expandedValues. The header is pinned to the top of the scroll area; pass the surface background in its className when the list is not on the page background. While loading, render ListRowLoading with the same parts, and for each group header a ListRowLoading holding the header's ListRowSelect and ListGroupTrigger with its ListGroupName and ListGroupCount, which draw a muted chevron and bars sized to their children. The list is one tab stop. ← collapses a group or moves from a row to its header, → expands a group, X on a header selects the whole group, and Tab on a header moves to its ListGroupAdd. ↑ ↓ Home End move focus, Space toggles peek on the focused row (an open peek follows focus), X toggles selection on a row that has a ListRowSelect, Esc or a press outside the list closes peek, and Esc then clears the selection. Show the key hints in text near the list and point aria-describedby at them. Playground: https://design-system.wpei.me/playground/components/list",
+      "docs": "Install tokens first. Compose every row with the same parts: ListRowLink holding ListRowSubject and one ListRowFact per fact, at most eight. Render one ListPeek inside List with aria-label and the id the rows' aria-controls names. Show the key hints in text near the list and point aria-describedby at them. Playground: https://design-system.wpei.me/playground/components/list",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
@@ -201,7 +201,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "A table for comparing values down a column, replacing shadcn/ui's Table: every table element as a part, sortable headers, child and group rows, selection and peek, with one tab stop.",
+      "description": "A table for comparing values down a column, replacing shadcn/ui's Table, with sortable headers, child and group rows, selection, peek and loading rows.",
       "dependencies": [
         "@base-ui/react@1.8.0"
       ],
@@ -217,7 +217,7 @@
           "target": "@components/table.tsx"
         }
       ],
-      "docs": "Use it where shadcn/ui's Table goes: Table holds TableCaption, then TableColumnGroup with TableColumn, then TableHeader, TableBody and TableFooter, each holding TableRow with TableHead and TableCell. TableCaption names the table. A TableHead in TableHeader names a column; in a body or footer row it names the row. Set align=\"end\" on a numeric column's head and cells to right-align it in tabular figures, and narrow=\"abbreviate\" or narrow=\"hide\" on a column's head and cells alike to shorten it below 768px or remove it below 640px; keep a hidden value in peek, on the row's page or in a TableCellDetail under the row's name. Pass sort, expandedValues, selectedValues or peekValue (or their default and on...Change props) and the table becomes a treegrid with one tab stop on its rows: give every body TableRow a value and a level. A TableHead with a column then sorts by it; one column is sorted at a time and you sort the rows yourself. A record row holds TableRowLink, to its page, inside its row header, an optional TableRowSelect (a row without one cannot be selected) and a TableRowExpand when it has child rows; render child rows after it with level one higher, only while it is expanded. TableGroupRow heads a group: give it values, the rows it selects together, and keep its counts and sums when collapsed. While loading, render TableRowLoading with the same cells. Keys: up and down, Home and End move between rows; right expands, then moves in; left collapses, then moves to the parent; up from the first row reaches the headers. Enter opens the row's link, Space peeks it, and both toggle a group; X or Shift+Space selects; Esc closes peek, then clears the selection. The table renders no peek: read peekValue and render a read-only preview beside the table or under the row. Playground: https://design-system.wpei.me/playground/components/table",
+      "docs": "Install tokens first. Table holds TableCaption, then TableHeader, TableBody and TableFooter of TableRow with TableHead and TableCell. Set sort, expandedValues, selectedValues or peekValue for a treegrid with one tab stop, and give every body TableRow a value. You sort the rows and render peek yourself. Mark a column's head and cells alike with narrow. Playground: https://design-system.wpei.me/playground/components/table",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
@@ -228,7 +228,7 @@
       "name": "status",
       "type": "registry:ui",
       "title": "Status",
-      "description": "A state drawn as a shape-coded dot and its name, with an optional description.",
+      "description": "A state shown as a shape-coded dot and its name, with an optional line of detail.",
       "registryDependencies": [
         "draekien/design-system/tokens",
         "draekien/design-system/cn"
@@ -240,7 +240,7 @@
           "target": "@components/status.tsx"
         }
       ],
-      "docs": "Compose StatusMedia (fill none, half or full), then StatusName, then an optional one-line StatusDescription. The dot tells states apart by shape, not colour. The description truncates before the name. In a ListRowMedia, and in an abbreviated ListRowFact, only the dot is drawn and the name and description are read by screen readers. Playground: https://design-system.wpei.me/playground/components/status",
+      "docs": "Install tokens first. Compose StatusMedia, StatusName, then an optional StatusDescription. StatusMedia is hidden from screen readers, so StatusName must state the state. Playground: https://design-system.wpei.me/playground/components/status",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
@@ -251,7 +251,7 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "One person or team drawn as their picture or initials, and a group of avatars that overlap and spread apart on hover, on Base UI Avatar.",
+      "description": "One person or team drawn as a picture or initials, and a group of avatars that spread apart on hover.",
       "dependencies": [
         "@base-ui/react@1.8.0"
       ],
@@ -266,7 +266,7 @@
           "target": "@components/avatar.tsx"
         }
       ],
-      "docs": "Compose Avatar holding an AvatarImage and an AvatarFallback with the initials; shape square draws a team. The avatar is hidden from screen readers, so put the name beside it or in the accessible name of the control around it. AvatarGroup draws three avatars, then +N for the rest; render it as a popover trigger whose popup lists everyone, and pass label, since its avatars are hidden from screen readers. Draw a person's name with entity, which composes Avatar. Playground: https://design-system.wpei.me/playground/components/avatar",
+      "docs": "Install tokens first. Give an Avatar no accessible name of its own: it is hidden from screen readers, so name the person beside it or on the control around it. Pass label to an AvatarGroup rendered as a trigger. Playground: https://design-system.wpei.me/playground/components/avatar",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
@@ -277,7 +277,7 @@
       "name": "bullet",
       "type": "registry:ui",
       "title": "Bullet",
-      "description": "One fact on one line, drawn as muted icons, an avatar group and a label in the order they are written, that renders as the trigger or link that opens more about it.",
+      "description": "One fact on one line, an icon or avatar beside a label, that can render as the trigger or link that opens more.",
       "dependencies": [
         "@base-ui/react@1.8.0"
       ],
@@ -292,7 +292,7 @@
           "target": "@components/bullet.tsx"
         }
       ],
-      "docs": "Compose Bullet holding BulletMedia with your icon library's icon, an Avatar or AvatarGroup, and a BulletLabel, in the order they should be drawn. Pass BulletMedia a label when an icon adds meaning, such as \", restricted\" or \", opens in a new tab\". Render Bullet as a Menu.Trigger, Popover.Trigger, PreviewCardTrigger or link to open something; a bullet that opens nothing is drawn the same. size lg draws a 14px label for a details list; default draws 12px for metadata under a title. Playground: https://design-system.wpei.me/playground/components/bullet",
+      "docs": "Install tokens first. Compose Bullet holding BulletMedia, an Avatar or AvatarGroup, and a BulletLabel, in drawing order. Pass BulletMedia a label when the icon adds meaning, such as \", restricted\". Render Bullet as a trigger or link to open something. Playground: https://design-system.wpei.me/playground/components/bullet",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
@@ -303,7 +303,7 @@
       "name": "entity",
       "type": "registry:ui",
       "title": "Entity",
-      "description": "A person, team or organisation drawn as its initials or picture in a 24px avatar, then its name.",
+      "description": "A person, team or organisation drawn as its initials or picture, then its name and an optional description.",
       "dependencies": [
         "@base-ui/react@1.8.0"
       ],
@@ -319,7 +319,7 @@
           "target": "@components/entity.tsx"
         }
       ],
-      "docs": "Compose EntityMedia holding an AvatarImage and an AvatarFallback with the initials, or the initials alone, then EntityName, then an optional one-line EntityDescription. The media is hidden from screen readers, so EntityName carries the name. The description truncates before the name. In a ListRowMedia, and in an abbreviated ListRowFact, only the media is drawn and the name and description are read by screen readers. Wrap it in a preview-card to show more about the entity. Playground: https://design-system.wpei.me/playground/components/entity",
+      "docs": "Install tokens first. Compose EntityMedia, EntityName, then an optional EntityDescription. Always draw EntityName, since the media is hidden from screen readers. Playground: https://design-system.wpei.me/playground/components/entity",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
@@ -330,7 +330,7 @@
       "name": "figure",
       "type": "registry:ui",
       "title": "Figure",
-      "description": "A number the caller compares down a list, in tabular figures, with a compact short form.",
+      "description": "A number the user compares down a list, formatted with Intl.NumberFormat, with a compact short form.",
       "registryDependencies": [
         "draekien/design-system/tokens",
         "draekien/design-system/cn"
@@ -342,7 +342,7 @@
           "target": "@components/figure.tsx"
         }
       ],
-      "docs": "Pass value and Intl.NumberFormat options in format, and a locale so server and browser render the same text. It sits at the end of its column. In an abbreviated ListRowFact it switches to compact notation, such as $13K. Playground: https://design-system.wpei.me/playground/components/figure",
+      "docs": "Install tokens first. Pass locale so server and browser render the same text. In an abbreviated ListRowFact it switches to compact notation. Playground: https://design-system.wpei.me/playground/components/figure",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
@@ -353,7 +353,7 @@
       "name": "meter",
       "type": "registry:ui",
       "title": "Meter",
-      "description": "A measurement within a known range, drawn as a bar and its value, on Base UI Meter.",
+      "description": "A bar and value for a measurement within a known range, such as how much of an invoice is paid.",
       "dependencies": [
         "@base-ui/react@1.8.0"
       ],
@@ -368,7 +368,7 @@
           "target": "@components/meter.tsx"
         }
       ],
-      "docs": "Pass value, min and max, a format and an aria-label. In an abbreviated ListRowFact the bar is dropped and the value stays. Playground: https://design-system.wpei.me/playground/components/meter",
+      "docs": "Install tokens first. Pass value, min and max, a format and an aria-label. In an abbreviated ListRowFact the bar is dropped and the value stays. Playground: https://design-system.wpei.me/playground/components/meter",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
@@ -379,7 +379,7 @@
       "name": "relative-time",
       "type": "registry:ui",
       "title": "Relative time",
-      "description": "A moment stated relative to now, with a narrow short form.",
+      "description": "A moment stated relative to a reference time, such as \"2 hours ago\", with a narrow form for abbreviated rows.",
       "registryDependencies": [
         "draekien/design-system/tokens",
         "draekien/design-system/cn"
@@ -391,7 +391,7 @@
           "target": "@components/relative-time.tsx"
         }
       ],
-      "docs": "Pass dateTime and now as ISO 8601 strings; passing now keeps server and browser output the same. In an abbreviated ListRowFact it switches to the narrow form, such as 2h ago. Playground: https://design-system.wpei.me/playground/components/relative-time",
+      "docs": "Install tokens first. Pass now as an ISO string instead of reading the clock, so server and browser render the same text. Playground: https://design-system.wpei.me/playground/components/relative-time",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
@@ -402,7 +402,7 @@
       "name": "preview-card",
       "type": "registry:ui",
       "title": "Preview card",
-      "description": "Rank 4: a hover card on a rank 1 or 2 value with more about that entity or property.",
+      "description": "A hover card that shows more about one value already on screen, such as a person or a stage, opening after a short delay.",
       "dependencies": [
         "@base-ui/react@1.8.0"
       ],
@@ -418,7 +418,7 @@
           "target": "@components/preview-card.tsx"
         }
       ],
-      "docs": "Compose PreviewCard, PreviewCardTrigger around the value, then PreviewCardContent holding the card item's parts: CardSubject with CardName and an optional CardDescription, CardFacts with layout bullets or labelled, and CardFooter. It opens 300ms after the pointer enters and closes when it leaves; the trigger is not focusable by default, so every field in the card must also appear in peek and on the item's page; pass tabIndex={0} where neither reaches it, and focus opens the card. It may hold links, and nothing else that acts: CardAction and a CardDescription with more throw inside it. Its name and description are not truncated. The card renders into the body; pass PreviewCardContent a container to render it inside a scaled or panned surface instead. Playground: https://design-system.wpei.me/playground/components/preview-card",
+      "docs": "Install tokens first. Compose PreviewCard, PreviewCardTrigger around the value, then PreviewCardContent holding card parts. The trigger is not focusable, so every field in the card must also appear in peek and on the item's page; pass tabIndex={0} where neither reaches it. It may hold links only. Pass container to render inside a scaled surface. Playground: https://design-system.wpei.me/playground/components/preview-card",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
@@ -429,7 +429,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "One record or one figure in a bordered container whose parts take ranks: a subject with an optional picture, or a cover and an avatar for one person, a top-right aside for a change or actions, facts, and a description whose more opens a summary in place.",
+      "description": "A bordered container for one record or figure: a subject, an aside for a change or actions, facts, and a description that opens in place.",
       "dependencies": [
         "@base-ui/react@1.8.0"
       ],
@@ -445,7 +445,7 @@
           "target": "@components/card.tsx"
         }
       ],
-      "docs": "Compose Card holding CardSubject (an optional CardMedia, then CardId, CardName with a CardLink to the record's page, and CardDescription, whose more prop holds content read on some visits, such as a summary), then CardFacts with one CardFact per compared fact (layout bullets, with an icon on each CardFact and values that name themselves, such as 4 open records, for facts about one entity; layout labelled when the label is the information, such as two months' figures), then an optional CardFooter holding one muted line, such as a relative-time. Every action, button or link, goes in CardAside; CardFooter throws on one. Pass CardMedia only where callers recognise records by their pictures, and pass it on every card in the run: a record without one draws an empty 16:9 box. Put a change, a status word or an icon in CardAside, and at most two CardActions in its actions prop, then a menu triggered by a CardAction holding the rest; Card places CardAside at the top right wherever it is rendered. Name an icon-only CardAction with aria-label and a tooltip. CardMedia takes an icon prop for your icon library's icon. Draw facts with status, entity, figure and relative-time. Playground: https://design-system.wpei.me/playground/components/card",
+      "docs": "Install tokens first. Put the link in CardName as a CardLink. Put every button or link in CardAside; CardFooter throws on one. Pass CardMedia on every card in a run or none. Use layout bullets, with an icon on each CardFact, or labelled on CardFacts. Name an icon-only CardAction with aria-label and a tooltip. Playground: https://design-system.wpei.me/playground/components/card",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
@@ -456,7 +456,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "A 16px checkbox on Base UI Checkbox with checked, mixed, invalid, disabled and read-only states, a tick that draws in, and a squircle corner where the browser supports corner-shape.",
+      "description": "A checkbox with checked, mixed, invalid, disabled and read-only states, built on Base UI Checkbox.",
       "dependencies": [
         "@base-ui/react@1.8.0"
       ],
@@ -471,7 +471,7 @@
           "target": "@components/checkbox.tsx"
         }
       ],
-      "docs": "Name every Checkbox: wrap it in a <label>, give it an aria-label, or render it in a Base UI Field.Root beside a Field.Label, with a Field.Error that states the problem in words when the field is invalid; the box shows invalid with a red edge only. Pass checked and onCheckedChange to control it, indeterminate for a group that is partly selected, and disabled or readOnly when the caller cannot change it: a checked box the caller cannot change fills grey, not orange. Its hit area is 24×24px, 44×44px on a coarse pointer, so keep checkboxes in a run 20px apart on a coarse pointer. The tick draws in over 150ms; with reduced motion it fades in. To select rows in a list or table, use ListRowSelect or TableRowSelect, which compose it. Playground: https://design-system.wpei.me/playground/components/checkbox",
+      "docs": "Install tokens first. Name every Checkbox with a wrapping <label>, an aria-label, or a Base UI Field.Label. Pair an invalid box with a Field.Error stating the problem in words. Pass indeterminate for a partly selected group. Set pointer-coarse:gap-y-hit-coarse-gap on a run of checkboxes. Playground: https://design-system.wpei.me/playground/components/checkbox",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
@@ -482,7 +482,7 @@
       "name": "chip",
       "type": "registry:ui",
       "title": "Chip",
-      "description": "One value of a property that holds several, such as one of a record's labels: a 24px pill with a 1px edge around its name, an optional icon or avatar, optional segments that open a filter's operator or value, and an optional action button, which shows more in a hover card or renders as the trigger of what it opens or as a toggle.",
+      "description": "One value of a property that holds several, such as a label, with an optional icon, filter segments or remove button, or as a toggle.",
       "dependencies": [
         "@base-ui/react@1.8.0",
         "class-variance-authority@0.7.1"
@@ -500,7 +500,7 @@
           "target": "@components/chip.tsx"
         }
       ],
-      "docs": "Compose Chip holding a ChipName, a pill by default or with 6px corners when shape=\"badge\", one chip per value, in a run whose container sets gap-related between them. Show at most two chips, then a ChipMore holding the rest, given the run's shape, which draws +N, reads the count and the values to screen readers and draws each value as a chip in its hover card. Put a ChipMedia before the name for a muted icon or a 16px Avatar; the name still says the value. While the user edits the values, end each chip with a ChipAction labelled with its action and value, such as \"Remove Security\"; on a touch screen the run sets pointer-coarse:gap-y-hit-coarse-gap so stacked remove buttons do not overlap; a chip at rest in a row never has one, and a chip rendered as a button or link never holds one. Put the property's name, such as \"Labels:\", in sr-only text before the run. For a filter, give a badge chip role=\"group\" and an aria-label such as \"Label filter\", a ChipName naming the property, a ChipSegment for the operator, drawn as a symbol such as ∪ with label naming it in words, and one for the value, each rendered as a Menu or Popover trigger whose menu lists each symbol beside its word, then a ChipAction labelled \"Clear Label filter\"; the chip then draws a 3:1 edge and a divider before each part. Put a chip inside a PreviewCardTrigger to say more about its value; the record's own page is the keyboard route to that card. For a choice that is on or off, such as whether each row shows a property, render a badge chip as a Base UI Toggle with shape=\"badge\" render={<Toggle value=\"owner\" />}, one per choice in a ToggleGroup with multiple, and give it a ChipMedia icon that changes with the state, such as an eye and a struck-through eye; pressed, it draws an Ink edge and word, and unpressed a 3:1 edge and Muted Ink. Draw the value's word in every chip; never a colour alone. Playground: https://design-system.wpei.me/playground/components/chip",
+      "docs": "Install tokens first. Put a Chip in a PreviewCardTrigger or render it as a trigger. Give a filter chip role=\"group\" and an aria-label. Render a toggle chip as a Base UI Toggle in a ToggleGroup with multiple. Set pointer-coarse:gap-y-hit-coarse-gap on a run holding ChipAction. Playground: https://design-system.wpei.me/playground/components/chip",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,

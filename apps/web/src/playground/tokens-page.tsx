@@ -103,10 +103,7 @@ export function TokensPage(): React.ReactElement {
         </table>
       </PageSection>
 
-      <PageSection
-        title="Scales"
-        description="The radius, spacing, type, shadow, motion, layer and container tokens the item adds to your Tailwind theme. They are the same in light and dark."
-      >
+      <PageSection title="Scales">
         <table className="w-full table-fixed border-separate border-spacing-0 rounded-xl border bg-card text-sm">
           <thead>
             <tr className="text-left text-muted-foreground text-xs">
@@ -136,7 +133,7 @@ export function TokensPage(): React.ReactElement {
         </table>
       </PageSection>
 
-      <PageSection title="Changes" description="Changes to this item by date, newest first.">
+      <PageSection title="Changes">
         <ItemChanges changelog={tokensItem.changelog} />
       </PageSection>
     </div>

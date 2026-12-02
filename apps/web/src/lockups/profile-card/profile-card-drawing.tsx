@@ -82,7 +82,7 @@ function restDrawing(): Drawing {
       n: 1,
       name: "Card",
       depth: 0,
-      note: "12px padding, a 10px radius (--radius-lg), a hairline border",
+      note: "12px padding, a 10px radius, a hairline border; 8px apart in a grid; 4% tint on hover with a CardLink; every control at least 24px, 44px high on a coarse pointer",
     },
     { n: 2, name: "CardSubject", depth: 1, note: "Rank 1: cover, avatar, name and role" },
     {
@@ -110,7 +110,7 @@ function restDrawing(): Drawing {
       n: 6,
       name: "CardLink",
       depth: 3,
-      note: "Rank 5: their full profile; its hit area covers the card",
+      note: "Rank 5: their full profile; its hit area covers the card; focus tints 4% with a 1px inset ring at 40%",
     },
     {
       n: 7,
@@ -145,7 +145,7 @@ function restDrawing(): Drawing {
       n: 11,
       name: "CardAside",
       depth: 1,
-      note: "Below the cover, beside the avatar; reserves the action's width",
+      note: "Below the cover, beside the avatar; reserves the action's width; at most two actions, 150ms slide, a third of the width, 18rem card minimum, 20px between 44px hit areas, 8px from always-shown items, menus 4px below",
     },
     {
       n: 12,

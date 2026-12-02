@@ -1,6 +1,13 @@
 {
   "extends": "../../tsconfig.json",
-  "include": ["src", "e2e", "vite.config.ts", "playwright.config.ts"],
+  "include": [
+    "src",
+    "e2e",
+    "vite.config.ts",
+    "playwright.config.ts",
+    "registry-jsdoc.ts",
+    "registry-jsdoc.test.ts"
+  ],
   "compilerOptions": {
     "types": ["vite/client", "node"],
     "paths": {

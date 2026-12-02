@@ -1,7 +1,5 @@
 import { cardDocs } from "../../components/card/card.docs.ts"
-import { figureDocs } from "../../components/figure/figure.docs.ts"
-import { type ComponentDocs, requireSource } from "../../components/item-docs.ts"
-import { previewCardDocs } from "../../components/preview-card/preview-card.docs.ts"
+import { type LockupDocs, requireSource } from "../../components/item-docs.ts"
 import { MetricCardCompact } from "./metric-card-compact.tsx"
 import { MetricCardZeroBase } from "./metric-card-zero-base.tsx"
 
@@ -11,8 +9,8 @@ const sources = import.meta.glob<string>("./metric-card-{compact,zero-base}.tsx"
   eager: true,
 })
 
-export const metricCardDocs: ComponentDocs = {
-  kind: "component",
+export const metricCardDocs: LockupDocs = {
+  kind: "lockup",
   usage: {
     imports: `import {
   Card,
@@ -43,7 +41,7 @@ import { Figure } from "@/components/figure"`,
   </CardSubject>
 </Card>`,
     description:
-      "The figure first, its change in CardAside, then the name and unit. Lay metric cards in a row 8px apart.",
+      "Put the figure first, its change in CardAside, then the name and unit. Lay metric cards in a row with gap-related between them.",
   },
   composition: {
     name: "Metrics",
@@ -54,18 +52,16 @@ import { Figure } from "@/components/figure"`,
     {
       name: "metric-card-compact",
       title: "Compact figure",
-      description:
-        "A figure longer than 12 characters switches to compact notation; screen readers read the full figure.",
+      description: "Use when a figure is too long to read at a glance.",
       Preview: MetricCardCompact,
       source: requireSource(sources, "./metric-card-compact.tsx"),
     },
     {
       name: "metric-card-zero-base",
       title: "Zero base",
-      description: "When last month was zero, the change is a muted dash with a hover card.",
+      description: "Use when last month's figure was zero, so no change can be computed.",
       Preview: MetricCardZeroBase,
       source: requireSource(sources, "./metric-card-zero-base.tsx"),
     },
   ],
-  api: [...cardDocs.api, ...figureDocs.api, ...previewCardDocs.api],
 }

@@ -39,14 +39,11 @@ export function LabelPickerPage({ search }: { search: PlaygroundSearch }): React
   return (
     <LockupPage
       lockup={labelPickerLockup}
-      intro={null}
-      noun="field"
       canvas="/canvas/lockups/label-picker"
       search={search}
       lockupCode={lockupCode}
       statesCode={statesCode}
       constellation={<LabelPickerConstellation state={search.state} />}
-      constellationDescription="How the field encodes the rules: each part sits with its information rank and connects to where it shows or is revealed."
       docs={labelPickerDocs}
       rules={labelPickerRules}
       controls={null}

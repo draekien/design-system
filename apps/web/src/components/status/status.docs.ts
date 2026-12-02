@@ -34,14 +34,14 @@ export const statusDocs: ComponentDocs = {
     {
       name: "status-in-row",
       title: "In a list row",
-      description: "ListRowMedia draws the dot alone. Hover it to read the state.",
+      description: "Use when a list row shows the state as a dot alone.",
       Preview: StatusInRow,
       source: requireSource(sources, "./status-in-row.tsx"),
     },
     {
       name: "status-with-description",
       title: "Description",
-      description: "The description truncates first.",
+      description: "Use when a state needs a line of detail after its name.",
       Preview: StatusWithDescription,
       source: requireSource(sources, "./status-with-description.tsx"),
     },
@@ -50,36 +50,30 @@ export const statusDocs: ComponentDocs = {
     {
       kind: "part",
       name: "Status",
-      description: "Lays out the dot, the name and the description in one line.",
       spreads: span,
       props: {} satisfies ApiTable<typeof Status, "span">,
     },
     {
       kind: "part",
       name: "StatusMedia",
-      description: "The 10px dot. Hidden from screen readers; the name carries the state.",
       spreads: span,
       props: {
         fill: {
           type: '"none" | "half" | "full"',
           required: true,
           default: null,
-          description:
-            "How much of the dot is filled: none for a state not started, half in progress, full done.",
         },
       } satisfies ApiTable<typeof StatusMedia, "span">,
     },
     {
       kind: "part",
       name: "StatusName",
-      description: "The state's name, such as In review.",
       spreads: span,
       props: {} satisfies ApiTable<typeof StatusName, "span">,
     },
     {
       kind: "part",
       name: "StatusDescription",
-      description: "One line after the name, in muted text.",
       spreads: span,
       props: {} satisfies ApiTable<typeof StatusDescription, "span">,
     },

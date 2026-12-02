@@ -15,7 +15,7 @@ export const stateRules: Readonly<Record<FixtureState, StateRule>> = {
   loaded: {
     label: "Loaded",
     title: "A row previews in place, by keyboard",
-    body: "Focus a row and press Space to peek at its detail without opening the record. The arrow keys move to the next row.",
+    body: "Peek shows a record's detail beside the list, so the user never loses their place.",
     source: {
       kind: "cited",
       label: "Linear, Peek",
@@ -38,7 +38,7 @@ export const stateRules: Readonly<Record<FixtureState, StateRule>> = {
   error: {
     label: "Error",
     title: "Say what went wrong, then how to fix it",
-    body: "The table names the failure and the recovery in one message, with Retry beside it.",
+    body: "The table names the failure in one message, with Retry beside it.",
     source: {
       kind: "cited",
       label: "Google Developers, Writing helpful error messages",

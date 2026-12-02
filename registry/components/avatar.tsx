@@ -6,9 +6,9 @@ import { cn } from "@/lib/cn"
 
 /** Props for {@link Avatar}. */
 export type AvatarProps = BaseAvatar.Root.Props & {
-  /** `"default"` is 20px and `"lg"` 24px. Inside an `AvatarGroup`, the group's size sets it instead. */
+  /** Inside an `AvatarGroup`, the group's size sets it instead. */
   size?: "default" | "lg"
-  /** `"circle"` for one person; `"square"` for a team or organisation. */
+  /** `"square"` for a team or organisation. */
   shape?: "circle" | "square"
 }
 
@@ -38,7 +38,7 @@ export function Avatar({
   )
 }
 
-/** The person's picture; it fills the avatar, and `AvatarFallback` shows until it loads. */
+/** The person's picture; `AvatarFallback` shows until it loads. */
 export function AvatarImage({ className, ...props }: BaseAvatar.Image.Props): React.ReactElement {
   return (
     <BaseAvatar.Image
@@ -49,7 +49,7 @@ export function AvatarImage({ className, ...props }: BaseAvatar.Image.Props): Re
   )
 }
 
-/** The initials shown while there is no picture, such as "MO". */
+/** The initials shown while there is no picture. */
 export function AvatarFallback(props: BaseAvatar.Fallback.Props): React.ReactElement {
   return <BaseAvatar.Fallback data-slot="avatar-fallback" {...props} />
 }
@@ -63,18 +63,17 @@ const spreadClass = cn(
 
 /** Props for {@link AvatarGroup}. */
 export type AvatarGroupProps = useRender.ComponentProps<"span"> & {
-  /** How many avatars to draw before a "+N" avatar counts the rest. Defaults to 3; one more is drawn instead of "+1". */
+  /** One more avatar is drawn instead of a "+1" avatar. */
   max?: number
-  /** Sets every avatar in the group: `"default"` 20px, `"lg"` 24px. */
   size?: "default" | "lg"
   /** Names the group for screen readers, such as "6 watchers". Required when the group renders as a trigger, since its avatars are hidden from screen readers. */
   label?: string
 }
 
 /**
- * Several `Avatar`s overlapping by half their width. They spread 4px apart while the group, or the
- * button or link around it, is hovered, focused or open. Render it as a trigger, such as
- * `render={<Popover.Trigger />}`, so the names it hides can be reached.
+ * Several `Avatar`s that spread apart while the group, or the button or link around it, is hovered,
+ * focused or open. Render it as a trigger, such as `render={<Popover.Trigger />}`, so the names it
+ * hides can be reached.
  */
 export function AvatarGroup({
   max = 3,

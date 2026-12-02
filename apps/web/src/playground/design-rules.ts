@@ -70,5 +70,5 @@ export const sourceRules: ReadonlyArray<string> = [
 export const generalRules: ReadonlyArray<string> = [
   "Every error or refusal states what went wrong, then how the caller fixes it; it apologises only when the product itself failed.",
   "Surfaces are drawn monochrome plus one accent colour; the accent marks only what can be acted on.",
-  "Every mouse interaction has a keyboard route; every hit area is at least 24×24px.",
+  "Every mouse interaction has a keyboard route, and every control keeps the minimum hit area.",
 ]

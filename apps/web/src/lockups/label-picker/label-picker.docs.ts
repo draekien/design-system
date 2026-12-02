@@ -1,5 +1,4 @@
-import { chipDocs } from "../../components/chip/chip.docs.ts"
-import { type ComponentDocs, requireSource } from "../../components/item-docs.ts"
+import { type LockupDocs, requireSource } from "../../components/item-docs.ts"
 import { LabelPickerEmpty } from "./label-picker-empty.tsx"
 import { LabelPickerReadOnly } from "./label-picker-read-only.tsx"
 
@@ -9,8 +8,8 @@ const sources = import.meta.glob<string>("./label-picker-{empty,read-only}.tsx",
   eager: true,
 })
 
-export const labelPickerDocs: ComponentDocs = {
-  kind: "component",
+export const labelPickerDocs: LockupDocs = {
+  kind: "lockup",
   usage: {
     imports: `import { Combobox } from "@base-ui/react/combobox"
 import { Chip, ChipAction, ChipName } from "@/components/chip"`,
@@ -80,18 +79,16 @@ import { Chip, ChipAction, ChipName } from "@/components/chip"`,
     {
       name: "label-picker-empty",
       title: "No labels",
-      description: "A record with no labels draws only Add label… inside the field's edge.",
+      description: "Use when the record has no labels yet.",
       Preview: LabelPickerEmpty,
       source: requireSource(sources, "./label-picker-empty.tsx"),
     },
     {
       name: "label-picker-read-only",
       title: "Read only",
-      description:
-        "A caller who may not edit the record sees its labels as chips, with no input or remove button.",
+      description: "Use when the caller may read the labels but not edit them.",
       Preview: LabelPickerReadOnly,
       source: requireSource(sources, "./label-picker-read-only.tsx"),
     },
   ],
-  api: chipDocs.api,
 }

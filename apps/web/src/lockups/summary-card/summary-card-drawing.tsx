@@ -13,8 +13,8 @@ import {
   type ConstellationGroup,
   type ConstellationPart,
 } from "../../playground/constellation.tsx"
-import { recordStatus } from "../list/datasets.tsx"
 import { previewCardSpecimen } from "../lockup-styles.ts"
+import { recordStatus } from "../record-list/datasets.tsx"
 import { SummaryCard } from "./summary-card.tsx"
 import { summaryRecord } from "./summary-record.ts"
 
@@ -80,15 +80,15 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       n: 1,
       name: "Card",
       depth: 0,
-      note: "12px padding, a 10px radius (--radius-lg), a hairline border",
+      note: "12px padding, a 10px radius, a hairline border; 4% tint on hover with a CardLink; every control at least 24px, 44px high on a coarse pointer",
     },
     { n: 2, name: "CardSubject", depth: 1, note: "Rank 1: ID and name; no picture" },
-    { n: 3, name: "CardId", depth: 2, note: "Muted, medium, tabular figures" },
+    { n: 3, name: "CardId", depth: 2, note: "Muted text, medium, tabular figures" },
     {
       n: 4,
       name: "CardName",
       depth: 2,
-      note: "At most two lines; a CardLink to the record",
+      note: "At most two lines; a CardLink to the record; focus tints 4% with a 1px inset ring at 40%",
       specimen: <span className="font-semibold text-base leading-6">{summaryRecord.title}</span>,
     },
     {
@@ -110,7 +110,7 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
             n: 7,
             name: "PreviewCard",
             depth: 3,
-            note: "The full workspace name, beside the card on hover after 300ms",
+            note: "The full workspace name, 6px past the card's right edge (left when no room) and 4px below the value (above when no room), on hover after 300ms",
             specimen: (
               <Card className={previewCardSpecimen}>
                 <CardSubject>

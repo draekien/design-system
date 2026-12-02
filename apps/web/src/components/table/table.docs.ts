@@ -88,7 +88,7 @@ export const tableDocs: ComponentDocs = {
   </TableBody>
 </Table>`,
     description:
-      "Name every table with TableCaption. Name each body row with a TableHead. Setting sort, expandedValues, selectedValues or peekValue makes the table a treegrid with one tab stop; give every body row a value then.",
+      "Name every table with TableCaption and each body row with a TableHead. Setting sort, expandedValues, selectedValues or peekValue makes the table a treegrid; give every body row a value then.",
   },
   composition: {
     name: "Table",
@@ -183,31 +183,28 @@ export const tableDocs: ComponentDocs = {
     {
       name: "table-totals",
       title: "Caption, columns and totals",
-      description:
-        "A static table: the caption names it, the column group sizes the figures, and the footer totals them.",
+      description: "Use for a read-only table of figures that needs a total.",
       Preview: TableTotals,
       source: requireSource(tableSources, "./table-totals.tsx"),
     },
     {
       name: "table-sortable",
       title: "Sorting and selection",
-      description:
-        "Click a header to sort by it. Arrow keys move between rows; X selects the focused row. Compose a selection bar beside the table while any row is selected.",
+      description: "Use when readers must reorder rows and select several to act on.",
       Preview: TableSortable,
       source: requireSource(tableSources, "./table-sortable.tsx"),
     },
     {
       name: "table-child-rows",
       title: "Child rows",
-      description: "→ and ← expand and collapse an invoice to show its lines; Lines counts them.",
+      description: "Use when a record owns lines that should show only on demand.",
       Preview: TableChildRows,
       source: requireSource(tableSources, "./table-child-rows.tsx"),
     },
     {
       name: "table-groups",
       title: "Groups",
-      description:
-        "A group row names its status and totals its rows, and selects them together; its checkbox shows mixed while only some are selected. Compose a selection bar beside the table while any row is selected.",
+      description: "Use when rows fall into groups that need their own totals or bulk selection.",
       Preview: TableGroups,
       source: requireSource(tableSources, "./table-groups.tsx"),
     },
@@ -216,8 +213,6 @@ export const tableDocs: ComponentDocs = {
     {
       kind: "part",
       name: "Table",
-      description:
-        "The table, and its keyboard model once any of sort, expandedValues, selectedValues or peekValue is set: one tab stop, arrow keys between rows, → and ← to expand and collapse, Enter to open, Space to peek, X to select, Esc to close peek then clear selection.",
       spreads: { label: "<table>", href: null },
       props: {
         render: renderProp,
@@ -225,131 +220,103 @@ export const tableDocs: ComponentDocs = {
           type: "TableSort | null",
           required: false,
           default: null,
-          description:
-            "The sorted column and direction. Pass with onSortChange to control sorting; the caller sorts the rows.",
         },
         defaultSort: {
           type: "TableSort | null",
           required: false,
           default: "null",
-          description: "The sort on first render when sorting is uncontrolled.",
         },
         onSortChange: {
           type: "(sort: TableSort) => void",
           required: false,
           default: null,
-          description:
-            "Called when a header is clicked: ascending for a new column, the opposite direction for the sorted one.",
         },
         expandedValues: {
           type: "ReadonlyArray<string>",
           required: false,
           default: null,
-          description:
-            "The values of the expanded rows and groups. Pass with onExpandedValuesChange to control expansion.",
         },
         defaultExpandedValues: {
           type: "ReadonlyArray<string>",
           required: false,
           default: "[]",
-          description: "The values expanded on first render when expansion is uncontrolled.",
         },
         onExpandedValuesChange: {
           type: "(values: ReadonlyArray<string>) => void",
           required: false,
           default: null,
-          description: "Called when →, ←, Enter on a group or a TableRowExpand changes expansion.",
         },
         selectedValues: {
           type: "ReadonlyArray<string>",
           required: false,
           default: null,
-          description:
-            "The values of the selected rows. Pass with onSelectedValuesChange to control selection.",
         },
         defaultSelectedValues: {
           type: "ReadonlyArray<string>",
           required: false,
           default: "[]",
-          description: "The values selected on first render when selection is uncontrolled.",
         },
         onSelectedValuesChange: {
           type: "(values: ReadonlyArray<string>) => void",
           required: false,
           default: null,
-          description:
-            "Called with the next selection when X, Shift+Space, a TableRowSelect or Esc changes it.",
         },
         peekValue: {
           type: "string | null",
           required: false,
           default: null,
-          description:
-            "The value of the peeked row, or null when peek is closed. Pass with onPeekValueChange to control peek.",
         },
         defaultPeekValue: {
           type: "string | null",
           required: false,
           default: "null",
-          description: "The row peeked on first render when peek is uncontrolled.",
         },
         onPeekValueChange: {
           type: "(value: string | null) => void",
           required: false,
           default: null,
-          description:
-            "Called when Space toggles peek, Esc closes it, or peek follows focus to another row.",
         },
       } satisfies ApiTable<typeof Table, "table">,
     },
     {
       kind: "part",
       name: "TableCaption",
-      description:
-        "The table's name, drawn above it. Hide it with sr-only when a heading beside the table already names it.",
       spreads: { label: "<caption>", href: null },
       props: { render: renderProp } satisfies ApiTable<typeof TableCaption, "caption">,
     },
     {
       kind: "part",
       name: "TableColumnGroup",
-      description: "A group of TableColumns, after TableCaption and before TableHeader.",
       spreads: { label: "<colgroup>", href: null },
       props: { render: renderProp } satisfies ApiTable<typeof TableColumnGroup, "colgroup">,
     },
     {
       kind: "part",
       name: "TableColumn",
-      description: "One column, or span columns; set its width with className.",
       spreads: { label: "<col>", href: null },
       props: { render: renderProp } satisfies ApiTable<typeof TableColumn, "col">,
     },
     {
       kind: "part",
       name: "TableHeader",
-      description: "The header rows, holding one TableHead per column.",
       spreads: { label: "<thead>", href: null },
       props: { render: renderProp } satisfies ApiTable<typeof TableHeader, "thead">,
     },
     {
       kind: "part",
       name: "TableBody",
-      description: "The body rows.",
       spreads: { label: "<tbody>", href: null },
       props: { render: renderProp } satisfies ApiTable<typeof TableBody, "tbody">,
     },
     {
       kind: "part",
       name: "TableFooter",
-      description: "Summary rows, such as totals, after the body.",
       spreads: { label: "<tfoot>", href: null },
       props: { render: renderProp } satisfies ApiTable<typeof TableFooter, "tfoot">,
     },
     {
       kind: "part",
       name: "TableRow",
-      description:
-        "One row. In a body, a value makes it a record the keyboard model can focus, expand, select and peek.",
       spreads: tr,
       props: {
         render: renderProp,
@@ -357,8 +324,6 @@ export const tableDocs: ComponentDocs = {
           type: "string",
           required: false,
           default: null,
-          description:
-            "The row's unique value. Give one to every body row of an interactive table; omit it in header and footer rows.",
         },
         level: levelProp,
       } satisfies ApiTable<typeof TableRow, "tr">,
@@ -366,8 +331,6 @@ export const tableDocs: ComponentDocs = {
     {
       kind: "part",
       name: "TableGroupRow",
-      description:
-        "The header row of a group, holding its name and its counts and sums. Enter and Space toggle it; render its rows after it only while it is expanded.",
       spreads: tr,
       props: {
         render: renderProp,
@@ -375,14 +338,11 @@ export const tableDocs: ComponentDocs = {
           type: "string",
           required: true,
           default: null,
-          description: "The group's unique value; it is expanded while expandedValues holds it.",
         },
         values: {
           type: "ReadonlyArray<string>",
           required: true,
           default: null,
-          description:
-            "The values of the rows in the group, which its TableRowSelect selects together.",
         },
         level: levelProp,
       } satisfies ApiTable<typeof TableGroupRow, "tr">,
@@ -390,16 +350,12 @@ export const tableDocs: ComponentDocs = {
     {
       kind: "part",
       name: "TableRowLoading",
-      description:
-        "A placeholder row hidden from screen readers. Compose the same cells as the rows that replace it; each cell with children draws a bar.",
       spreads: tr,
       props: { render: renderProp } satisfies ApiTable<typeof TableRowLoading, "tr">,
     },
     {
       kind: "part",
       name: "TableHead",
-      description:
-        "A header cell. In TableHeader it names a column; in a body or footer row it names the row.",
       spreads: { label: "<th>", href: null },
       props: {
         render: renderProp,
@@ -409,15 +365,12 @@ export const tableDocs: ComponentDocs = {
           type: "string",
           required: false,
           default: null,
-          description:
-            "In TableHeader, the column's key. In a sortable table the header becomes a button that sorts by it.",
         },
       } satisfies ApiTable<typeof TableHead, "th">,
     },
     {
       kind: "part",
       name: "TableCell",
-      description: "A data cell.",
       spreads: { label: "<td>", href: null },
       props: {
         render: renderProp,
@@ -428,16 +381,12 @@ export const tableDocs: ComponentDocs = {
     {
       kind: "part",
       name: "TableCellDetail",
-      description:
-        "One muted line under a cell's value, drawn only below 640px, holding a hidden column's value.",
       spreads: { label: "<span>", href: null },
       props: { render: renderProp } satisfies ApiTable<typeof TableCellDetail, "span">,
     },
     {
       kind: "part",
       name: "TableRowSelect",
-      description:
-        "The row's selection checkbox, drawn on a hovered, focused or selected row and always on a coarse pointer. A row without one cannot be selected.",
       spreads: {
         label: "Base UI Checkbox.Root",
         href: "https://base-ui.com/react/components/checkbox#api-reference",
@@ -447,16 +396,12 @@ export const tableDocs: ComponentDocs = {
     {
       kind: "part",
       name: "TableRowExpand",
-      description:
-        "The chevron that shows or hides the row's children. Render it only on a row that has children.",
       spreads: { label: "<button>", href: null },
       props: {} satisfies ApiTable<typeof TableRowExpand, "button">,
     },
     {
       kind: "part",
       name: "TableRowLink",
-      description:
-        "The link to the row's own page, holding its name. A click anywhere on the row, or on one of its child rows, follows it, and so does Enter.",
       spreads: { label: "<a>", href: null },
       props: { render: renderProp } satisfies ApiTable<typeof TableRowLink, "a">,
     },

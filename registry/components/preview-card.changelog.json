@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-02",
+    "description": "JSDoc, the registry description and the install notes keep only what the props table and specimen cannot show: screen reader output, required wiring, misuse and behaviour with no visible result; code is unchanged."
+  },
+  {
     "date": "2026-11-29",
     "description": "The docs name a CardDescription with more, in place of the removed CardExplain, as a part that throws inside the card. A card in it takes the card's new 10px radius, and its CardName stays 14px medium where a card's is now 16px semibold. No part or prop changes."
   },

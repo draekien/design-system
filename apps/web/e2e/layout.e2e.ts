@@ -23,8 +23,8 @@ it("draws a name in a sentence as a 20px chip, its avatar inset 2px, whose name 
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
-  await page.goto("/canvas/lockups/entity", { waitUntil: "networkidle" })
-  const sentence = page.getByRole("region", { name: "Sentence" }).locator("p")
+  await page.goto("/playground/components/entity", { waitUntil: "networkidle" })
+  const sentence = page.locator("p", { hasText: "the record's owner, can change its priority" })
 
   const measured = await sentence.evaluate((paragraph) => {
     const baselineAfter = (parent: Element, before: Node | null) => {

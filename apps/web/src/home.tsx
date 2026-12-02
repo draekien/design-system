@@ -31,8 +31,8 @@ export function Home({ state }: { state: FixtureState }) {
           </h1>
           <p className="mt-6 text-pretty text-lg text-muted-foreground leading-relaxed">
             Components that decide what a data surface shows, what it hides and how hidden data is
-            revealed. Built on Base UI, installed from a shadcn registry, and every rule cites the
-            design system it came from.
+            revealed. Built on Base UI, installed from a shadcn registry, with rules drawn from
+            established design systems.
           </p>
           <div className="mt-9 flex flex-wrap items-start gap-x-5 gap-y-4">
             <a
@@ -67,7 +67,7 @@ export function Home({ state }: { state: FixtureState }) {
 
       <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t py-6 text-muted-foreground text-xs">
         <p>A personal project by William Pei.</p>
-        <p>Base UI primitives only. Records on this page are sample data.</p>
+        <p>Records on this page are sample data.</p>
       </footer>
     </div>
   )
@@ -111,35 +111,6 @@ function RuleContent({ state }: { state: FixtureState }) {
     <>
       <h2 className="text-balance font-semibold text-base">{rule.title}</h2>
       <p className="mt-2 text-pretty text-muted-foreground text-sm leading-relaxed">{rule.body}</p>
-      <div className="mt-auto">
-        <RuleSourceLine state={state} />
-      </div>
     </>
-  )
-}
-
-function RuleSourceLine({ state }: { state: FixtureState }) {
-  const { source } = stateRules[state]
-
-  if (source.kind === "own-decision") {
-    return (
-      <p className="mt-4 border-t pt-4 text-muted-foreground text-xs">
-        No cited source: this is the design system's own decision.
-      </p>
-    )
-  }
-
-  return (
-    <div className="mt-4 border-t pt-4 text-sm">
-      {source.quote !== null && (
-        <blockquote className="mb-2 text-muted-foreground italic">“{source.quote}”</blockquote>
-      )}
-      <a
-        href={source.href}
-        className="font-medium underline decoration-2 decoration-primary underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-ring"
-      >
-        {source.label}
-      </a>
-    </div>
   )
 }

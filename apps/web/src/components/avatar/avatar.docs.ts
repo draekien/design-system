@@ -16,7 +16,6 @@ const size = {
   type: '"default" | "lg"',
   required: false,
   default: '"default"',
-  description: "20px by default, 24px at lg.",
 } as const
 
 export const avatarDocs: ComponentDocs = {
@@ -48,14 +47,14 @@ export const avatarDocs: ComponentDocs = {
     {
       name: "avatar-picture",
       title: "Picture and initials",
-      description: "A picture, initials while there is none, and a square for a team.",
+      description: "Use when a person or team needs a picture, with initials until it loads.",
       Preview: AvatarPicture,
       source: requireSource(avatarSources, "./avatar-picture.tsx"),
     },
     {
       name: "avatar-group-popover",
       title: "Group",
-      description: "Three avatars, then +N; the popover lists everyone.",
+      description: "Use when a group of people must open a list of their names.",
       Preview: AvatarGroupPopover,
       source: requireSource(avatarSources, "./avatar-group-popover.tsx"),
     },
@@ -64,7 +63,6 @@ export const avatarDocs: ComponentDocs = {
     {
       kind: "part",
       name: "Avatar",
-      description: "One person or team. Hidden from screen readers.",
       spreads: { label: "Base UI Avatar.Root", href: reference },
       props: {
         size,
@@ -72,50 +70,41 @@ export const avatarDocs: ComponentDocs = {
           type: '"circle" | "square"',
           required: false,
           default: '"circle"',
-          description: "A circle for a person, a square for a team or organisation.",
         },
       } satisfies ApiTable<typeof Avatar, typeof BaseAvatar.Root>,
     },
     {
       kind: "part",
       name: "AvatarImage",
-      description: "The picture. It fills the avatar once it loads.",
       spreads: { label: "Base UI Avatar.Image", href: reference },
       props: {} satisfies ApiTable<typeof AvatarImage, typeof BaseAvatar.Image>,
     },
     {
       kind: "part",
       name: "AvatarFallback",
-      description: "The initials, shown until the picture loads or when there is none.",
       spreads: { label: "Base UI Avatar.Fallback", href: reference },
       props: {} satisfies ApiTable<typeof AvatarFallback, typeof BaseAvatar.Fallback>,
     },
     {
       kind: "part",
       name: "AvatarGroup",
-      description:
-        "Avatars overlapping by half, spreading 4px apart on hover, focus or open. Render it as a trigger.",
       spreads: { label: "<span>", href: null },
       props: {
         max: {
           type: "number",
           required: false,
           default: "3",
-          description: 'Avatars drawn before "+N" counts the rest; never "+1".',
         },
-        size: { ...size, description: "Sets every avatar in the group." },
+        size: { ...size },
         label: {
           type: "string",
           required: false,
           default: null,
-          description:
-            "Names the group for screen readers, such as 6 watchers. Required on a trigger.",
         },
         render: {
           type: "ReactElement | ((props, state) => ReactElement)",
           required: false,
           default: null,
-          description: "The element to render, such as a Popover.Trigger.",
         },
       } satisfies ApiTable<typeof AvatarGroup, "span">,
     },

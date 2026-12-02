@@ -97,8 +97,7 @@ function ListRows({ state }: { state: FixtureState }) {
           <td colSpan={5} className="h-52 px-6 text-center">
             <p className="font-medium">The records could not load.</p>
             <p className="mx-auto mt-1 max-w-sm text-muted-foreground">
-              The request timed out after 10 seconds. Retry, or check your connection and reload the
-              page.
+              The request timed out after 10 seconds.
             </p>
             <Link
               to="/"

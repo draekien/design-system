@@ -250,7 +250,7 @@ export function ThemePage(): React.ReactElement {
         <h2 className="font-medium text-muted-foreground text-xs">Preview · List</h2>
         <div className="flex h-[30rem] overflow-hidden rounded-xl border bg-muted/50 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[16px_16px] p-3">
           <CanvasFrame
-            to="/canvas/lockups/list"
+            to="/canvas/lockups/record-list"
             view="lockup"
             title="List preview"
             search={previewSearch}

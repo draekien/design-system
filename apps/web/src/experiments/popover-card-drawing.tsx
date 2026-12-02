@@ -113,7 +113,7 @@ function cardDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       name: "CardAside",
       depth: 3,
       note: canManage
-        ? "Email, then the ⋮ CardMenu; they show while the pointer is over the card or focus is in it"
+        ? "At most two actions, here Email, then the ⋮ CardMenu; they show while the pointer is over the card or focus is in it; the same menu on a card in the page opens 4px below ⋮"
         : "Email only: the caller cannot manage people",
     },
     {

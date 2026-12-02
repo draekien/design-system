@@ -87,7 +87,7 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       n: 1,
       name: "Card",
       depth: 0,
-      note: "12px padding, a 10px radius (--radius-lg), a hairline border",
+      note: "12px padding, a 10px radius, a hairline border; 8px apart in a grid; 4% tint on hover with a CardLink; every control at least 24px, 44px high on a coarse pointer",
     },
     {
       n: 2,
@@ -106,7 +106,7 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       n: 3,
       name: "CardAside",
       depth: 1,
-      note: "The top right, at most a third of the card's width",
+      note: "The top right, at most a third of the card's width, the part beside it keeps half; at most two actions, 150ms slide; 18rem card minimum; 20px between 44px hit areas; 8px from always-shown items; menus 4px below",
     },
     {
       n: 4,

@@ -52,23 +52,20 @@ const peekFocusSelector = "a[href], button:not([disabled]), input:not([disabled]
 
 /** Props for {@link List}. */
 export type ListProps = Omit<useRender.ComponentProps<"ul">, "defaultValue"> & {
-  /** The values of the selected rows. Pass with `onSelectedValuesChange` to control selection. */
+  /** Pass with `onSelectedValuesChange` to control selection. */
   selectedValues?: ReadonlyArray<string>
-  /** The values selected on first render when selection is uncontrolled. */
   defaultSelectedValues?: ReadonlyArray<string>
-  /** Called with the next selection when X, the row checkbox or Esc changes it. */
+  /** Called when X, the row checkbox or Esc changes the selection. */
   onSelectedValuesChange?: (values: ReadonlyArray<string>) => void
-  /** The value of the peeked row, or `null` when peek is closed. Pass with `onPeekValueChange` to control peek. */
+  /** Pass with `onPeekValueChange` to control peek. */
   peekValue?: string | null
-  /** The row peeked on first render when peek is uncontrolled. */
   defaultPeekValue?: string | null
   /** Called when Space or a `ListRowPeek` toggles peek, Esc closes it, or peek follows focus to another row. */
   onPeekValueChange?: (value: string | null) => void
-  /** The values of the expanded `ListGroup`s. Pass with `onExpandedValuesChange` to control expansion. */
+  /** Pass with `onExpandedValuesChange` to control expansion. */
   expandedValues?: ReadonlyArray<string>
-  /** The groups expanded on first render when expansion is uncontrolled. */
   defaultExpandedValues?: ReadonlyArray<string>
-  /** Called with the next expanded groups when → ← Enter Space or a `ListGroupTrigger` changes them. */
+  /** Called when → ← Enter Space or a `ListGroupTrigger` changes the expanded groups. */
   onExpandedValuesChange?: (values: ReadonlyArray<string>) => void
 }
 
@@ -109,8 +106,6 @@ function focusTargets(
  * and Tab moves to its `ListGroupAdd`; ← on a row in a group moves to the group's header. A
  * `ListRowPeek` toggles peek by pointer. Render a `ListPeek` inside it to draw the peeked row's
  * preview in a floating card.
- * Each row lays out on its own: the checkbox, media and ID line up down the list, and the facts
- * sit at the row's end, each as wide as its value.
  */
 export function List({
   selectedValues: selectedValuesProp,
@@ -366,9 +361,9 @@ function useListRow(part: string): ListRowContextValue {
 }
 
 /**
- * How a part behaves when the list is narrow. `"keep"` always draws it in full. `"abbreviate"`
- * swaps it for its short form when the list is narrower than 768px. `"hide"` abbreviates it below
- * 768px and removes it below 640px; a hidden value must still appear in peek and on the item's page.
+ * How a part behaves when the list is narrow. `"abbreviate"` swaps it for its short form and
+ * `"hide"` also removes it on a narrower list; a hidden value must still appear in peek and on the
+ * item's page.
  */
 export type ListRowNarrow = "keep" | "abbreviate" | "hide"
 
@@ -389,7 +384,7 @@ function Bar({ className }: { className: string }) {
 
 /** Props for {@link ListRow}. */
 export type ListRowProps = useRender.ComponentProps<"li"> & {
-  /** The item's unique value. `List` selection and peek refer to rows by this value. */
+  /** `List` selection and peek refer to rows by this value. */
   value: string
 }
 
@@ -398,8 +393,7 @@ export type ListRowProps = useRender.ComponentProps<"li"> & {
  * `ListRowSubject` (rank 1: what the row is about), one `ListRowFact` per fact the list exists
  * to compare (rank 2), and `ListRowLink` to the item's own page (rank 5). Peek, rendered from
  * `List`'s `peekValue`, previews part of that page read-only; rank 4 is a `preview-card` on a
- * rank 1 or 2 value.
- * Compose every row in a list with the same parts, so the checkbox, media and ID line up.
+ * rank 1 or 2 value. Compose every row in a list with the same parts so its columns line up.
  */
 export function ListRow({ value, render, className, ...props }: ListRowProps): React.ReactElement {
   const list = useList()
@@ -431,9 +425,9 @@ export function ListRow({ value, render, className, ...props }: ListRowProps): R
 }
 
 /**
- * A placeholder row shown while items load. Compose the same parts as `ListRow`; each part draws
- * a bar. `ListRowId`, `ListRowName` and `ListRowFact` size their bar to their children when given
- * sample values, so the columns keep their widths when the rows that replace it arrive.
+ * A placeholder row shown while items load, hidden from screen readers. Compose the same parts as
+ * `ListRow`; give `ListRowId`, `ListRowName` and `ListRowFact` sample values so the columns keep
+ * their widths when the rows arrive.
  */
 export function ListRowLoading({
   render,
@@ -459,9 +453,8 @@ const selectClass = "flex size-6 shrink-0 items-center justify-center pointer-co
 
 /**
  * The row's selection checkbox. In a `ListGroupHeader` it selects every row in the group and
- * shows mixed while only some are. It is 24×24px, 44×44px on a coarse pointer, and is drawn only
- * on a hovered, focused or selected row, and always on a coarse pointer. It is not a tab stop: X
- * on the focused row toggles it. Its accessible name is "Select" followed by the row's name.
+ * shows mixed while only some are. It is not a tab stop: X on the focused row toggles it. Its
+ * accessible name is "Select" followed by the row's name.
  */
 export function ListRowSelect({ className, ...props }: ListRowSelectProps): React.ReactElement {
   const row = useListRow("ListRowSelect")
@@ -526,12 +519,10 @@ const peekClass =
 export type ListRowPeekProps = Omit<React.ComponentProps<"button">, "children" | "type">
 
 /**
- * A button at the end of the row that toggles peek on it, so a pointer reaches peek while a click
- * on `ListRowLink` opens the item's page. It is 24×24px, 44×44px on a coarse pointer, and is
- * drawn only on a hovered, focused or peeked row, and always on a coarse pointer. Its tooltip
- * names it and its key. It is not a tab stop: Space on the focused row toggles peek. Its
- * accessible name is "Peek" followed by the row's name; pass `aria-controls` the id of the
- * element that renders peek.
+ * A button at the end of the row that toggles peek, so a pointer reaches peek while a click on
+ * `ListRowLink` opens the item's page. It is not a tab stop: Space on the focused row toggles
+ * peek. Its accessible name is "Peek" followed by the row's name; pass `aria-controls` the id of
+ * the element that renders peek.
  */
 export function ListRowPeek({ className, ...props }: ListRowPeekProps): React.ReactElement {
   const row = useListRow("ListRowPeek")
@@ -638,7 +629,6 @@ export type ListRowPartProps = useRender.ComponentProps<"span">
 
 /** Props for a row part whose narrow behaviour the caller chooses. */
 export type ListRowNarrowPartProps = ListRowPartProps & {
-  /** How the part behaves when the list is narrow. Defaults to `"keep"`. */
   narrow?: ListRowNarrow
 }
 
@@ -683,8 +673,7 @@ function usePart(
 
 /**
  * Rank 1: what the row is about. Holds an optional `ListRowMedia` and `ListRowId`, then one
- * `ListRowName` and an optional `ListRowDescription`, at the start of the row. It takes the width
- * the facts leave.
+ * `ListRowName` and an optional `ListRowDescription`.
  */
 export function ListRowSubject({ children, ...props }: ListRowPartProps): React.ReactElement {
   return usePart(
@@ -696,10 +685,7 @@ export function ListRowSubject({ children, ...props }: ListRowPartProps): React.
   )
 }
 
-/**
- * The item's ID, such as `REC-104`, in muted tabular figures. It is at least 4rem wide, so IDs of up
- * to 7 characters line up down the list, and truncates past 6rem.
- */
+/** The item's ID, such as `REC-104`; IDs of up to 7 characters line up down the list. */
 export function ListRowId({
   narrow = "keep",
   ...props
@@ -728,14 +714,13 @@ export type ListRowMediaProps = ListRowNarrowPartProps &
     | {
         /**
          * `"default"` holds a `status` or `entity` and draws only its media, with its name and
-         * description read by screen readers only. `"icon"` holds one muted icon.
-         * Defaults to `"default"`.
+         * description read by screen readers only. `"icon"` holds one icon.
          */
         variant?: "default"
       }
     | {
         variant: "icon"
-        /** What the icon stands for, such as "Invoice"; read by screen readers in place of the icon. */
+        /** What the icon stands for, such as "Invoice"; screen readers read it in place of the icon. */
         label: string
       }
   )
@@ -754,10 +739,7 @@ function mediaPartProps(props: ListRowMediaProps): ListRowPartProps {
   }
 }
 
-/**
- * A 24×24px picture of the item drawn before the ID and the name, such as its status dot, its
- * owner's initials or an icon for its kind.
- */
+/** A picture of the item before the ID and the name, such as its status or kind. */
 export function ListRowMedia(props: ListRowMediaProps): React.ReactElement {
   return usePart(
     "ListRowMedia",
@@ -778,10 +760,7 @@ export function ListRowMedia(props: ListRowMediaProps): React.ReactElement {
   )
 }
 
-/**
- * The item's name. It takes the width it needs, up to 20rem, and truncates; when the row is too
- * narrow for it, it shrinks to 6rem after the description is gone. It is never hidden.
- */
+/** The item's name, which is the row's accessible name; it is never hidden on a narrow list. */
 export function ListRowName(props: ListRowPartProps): React.ReactElement {
   const row = useListRow("ListRowName")
   return usePart(
@@ -794,11 +773,7 @@ export function ListRowName(props: ListRowPartProps): React.ReactElement {
   )
 }
 
-/**
- * One line after the name saying what the item is about, in muted text. It fills the width the
- * name and the facts leave, truncates before the name does, and is hidden when the list is narrower
- * than 640px.
- */
+/** One line after the name saying what the item is about; hidden on a narrow list. */
 export function ListRowDescription(props: ListRowPartProps): React.ReactElement {
   return usePart(
     "ListRowDescription",
@@ -816,9 +791,8 @@ export type ListRowFactProps =
   | (ListRowNarrowPartProps & { missing?: undefined })
   | (Omit<ListRowNarrowPartProps, "children" | "render"> & {
       /**
-       * Why the fact cannot be shown: `"unavailable"` when it failed to load, `"hidden"` when the
-       * viewer's role cannot see it. The fact then draws that word in muted text instead of a
-       * value. State why, and how to get access, outside the list, once for every fact it replaces.
+       * `"unavailable"` when the fact failed to load, `"hidden"` when the viewer's role cannot see
+       * it. State why, and how to get access, outside the list, once for every fact it replaces.
        */
       missing: keyof typeof missingLabel
     })
@@ -837,9 +811,9 @@ function missingFactProps({
 
 /**
  * Rank 2: one fact about the subject that the list exists to compare, such as a state or a figure.
- * Facts sit at the end of the row in the order given, each as wide as its value between 2rem and
- * 12rem, so they do not line up down the list; put the fact the caller looks for first last, where
- * it shares the row's right edge. The row holds at most eight. Hold one `status`,
+ * Facts sit at the end of the row in the order given and do not line up down the list; put the
+ * fact the caller looks for first last, where it shares the row's right edge. The row holds at
+ * most eight. Hold one `status`,
  * `entity`, `figure`, `meter` or `relative-time` in it, or set `missing` when the value cannot be
  * shown.
  */
@@ -931,9 +905,8 @@ export function ListGroup({
 
 /**
  * The group's header row: a `ListRowSelect`, a `ListGroupTrigger` and a `ListGroupAdd`, in that
- * order, lined up with the rows' checkboxes. It stays pinned to the top of the scroll area while
- * its group's rows scroll under it, drawn on the page background; pass the surface's background
- * in `className` when the list sits on another surface.
+ * order. It stays pinned to the top of the scroll area, drawn on the page background; pass the
+ * surface's background in `className` when the list sits on another surface.
  */
 export function ListGroupHeader({
   render,
@@ -967,9 +940,8 @@ export function ListGroupHeader({
 export type ListGroupTriggerProps = Omit<React.ComponentProps<"button">, "type">
 
 /**
- * The button that shows or hides the group's rows. It draws a chevron, then holds the group's
- * `ListGroupName` and `ListGroupCount`. It fills the header, so a click anywhere on the header
- * toggles the group, and it is the header's one focus target and handles the `List` keys.
+ * The button that shows or hides the group's rows, holding the group's `ListGroupName` and
+ * `ListGroupCount`. It is the header's one focus target and handles the `List` keys.
  */
 export function ListGroupTrigger({
   className,
@@ -1039,7 +1011,7 @@ function Chevron({ isExpanded, className }: { isExpanded: boolean; className?: s
   )
 }
 
-/** The group's name, such as a `status` naming the value its rows share, in medium weight. */
+/** The group's name, which is the accessible name of its rows and its add button. */
 export function ListGroupName({
   render,
   className,
@@ -1064,7 +1036,7 @@ export function ListGroupName({
   })
 }
 
-/** The number of rows in the group, in muted tabular figures; it stays while the group is collapsed. */
+/** The number of rows in the group; it stays while the group is collapsed. */
 export function ListGroupCount({
   render,
   className,
@@ -1090,10 +1062,9 @@ export function ListGroupCount({
 export type ListGroupAddProps = Omit<React.ComponentProps<"button">, "children" | "type">
 
 /**
- * A button at the end of the header that adds a row to the group; handle `onClick`. It is
- * 24×24px, 44×44px on a coarse pointer, and is drawn only on a hovered or focused header, and
- * always on a coarse pointer. It is not a tab stop: Tab on the focused header moves to it. Its
- * accessible name is "Add to" followed by the group's name, and its tooltip reads "Add".
+ * A button at the end of the header that adds a row to the group; handle `onClick`. It is not a
+ * tab stop: Tab on the focused header moves to it. Its accessible name is "Add to" followed by the
+ * group's name.
  */
 export function ListGroupAdd({ className, ...props }: ListGroupAddProps): React.ReactElement {
   const group = useListGroup("ListGroupAdd")
@@ -1146,7 +1117,7 @@ export function ListGroupAdd({ className, ...props }: ListGroupAddProps): React.
   )
 }
 
-/** The group's rows, drawn only while the group is expanded. Hold one `ListRow` per row. */
+/** The group's rows, drawn only while expanded. Hold one `ListRow` per row. */
 export function ListGroupRows({
   render,
   className,
@@ -1183,11 +1154,10 @@ function rowOf(root: HTMLElement | null, value: string | null): Element | null {
 }
 
 /**
- * Peek: a floating card under the peeked row, aligned to its end, that previews part of the item's
- * page read-only. Render it inside `List` and put the preview of the row in `peekValue` in it; it
- * opens when peek opens and moves with it. Focus stays on the row, so ↑ ↓ move peek to the next
- * row; Space, Esc or a press outside the list closes it. Pass `aria-label`, and give it the `id`
- * that the rows' `aria-controls` names.
+ * Peek: a floating card that previews part of the peeked row's page read-only. Render it inside
+ * `List` and put the preview of the row in `peekValue` in it. Focus stays on the row, so ↑ ↓ move
+ * peek to the next row; Space, Esc or a press outside the list closes it. Pass `aria-label`, and
+ * give it the `id` that the rows' `aria-controls` names.
  */
 export function ListPeek({ className, ...props }: ListPeekProps): React.ReactElement {
   const { rootRef, peekRef, peekValue, onPeekValueChange } = useList()

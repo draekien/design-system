@@ -1,4 +1,4 @@
-import type * as React from "react"
+import * as React from "react"
 
 export type Story = {
   who: string
@@ -14,43 +14,54 @@ export type StoryGoal<TStory extends Story> =
 
 export type Rule<TServes extends string> = {
   rule: string
+  detail?: string
   source: string
   serves: TServes | "all"
 }
 
-export function RuleNotes({ rules }: { rules: ReadonlyArray<Rule<string>> }): React.ReactElement {
+export function RuleNotes({
+  rules,
+  story,
+}: {
+  rules: ReadonlyArray<Rule<string>>
+  story: Story
+}): React.ReactElement {
+  const order = new Set([...story.goals.map(({ goal }) => goal), story.primaryAction.action, "all"])
+  const groups = [...order].flatMap((serves) => {
+    const served = rules.filter((rule) => rule.serves === serves)
+    return served.length === 0 ? [] : [{ serves, rules: served }]
+  })
+
   return (
-    <table className="w-full border-collapse text-left text-sm">
-      <caption className="sr-only">
-        Rules this component encodes, their sources and the goals they serve
-      </caption>
-      <thead className="text-muted-foreground text-xs">
-        <tr className="border-b">
-          <th scope="col" className="py-2.5 pr-6 font-medium">
-            Rule
-          </th>
-          <th scope="col" className="w-1/4 py-2.5 pr-6 font-medium">
-            Source
-          </th>
-          <th scope="col" className="w-1/5 py-2.5 font-medium">
-            Serves
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {rules.map(({ rule, source, serves }) => (
-          <tr key={rule} className="border-b align-top last:border-b-0">
-            <td className="max-w-prose py-3 pr-6 text-pretty leading-relaxed">{rule}</td>
-            <td className="py-3 pr-6 text-pretty text-muted-foreground leading-relaxed">
-              {source}
-            </td>
-            <td className="py-3 text-pretty text-muted-foreground leading-relaxed">
-              {servesLabel(serves)}
-            </td>
-          </tr>
+    <div className="flex max-w-prose flex-col gap-6 text-sm">
+      {groups.map((group) => (
+        <RuleGroup key={group.serves} title={servesLabel(group.serves)} rules={group.rules} />
+      ))}
+    </div>
+  )
+}
+
+function RuleGroup({
+  title,
+  rules,
+}: {
+  title: string
+  rules: ReadonlyArray<Rule<string>>
+}): React.ReactElement {
+  const headingId = React.useId()
+  return (
+    <section aria-labelledby={headingId}>
+      <h3 id={headingId} className="font-medium text-pretty">
+        {title}
+      </h3>
+      <ul className="mt-1">
+        {rules.map(({ rule }) => (
+          <li key={rule} className="border-b py-2.5 text-pretty leading-relaxed last:border-b-0">
+            {rule}
+          </li>
         ))}
-      </tbody>
-    </table>
+      </ul>
+    </section>
   )
 }
 
@@ -62,8 +73,8 @@ const visitsLabel = { most: "Most visits", some: "Some visits", few: "Few visits
 
 export function StoryNotes({ story }: { story: Story }): React.ReactElement {
   return (
-    <div className="flex flex-col gap-6 text-sm">
-      <dl className="grid max-w-prose grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2 leading-relaxed">
+    <div className="flex max-w-prose flex-col gap-6 text-sm">
+      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2 leading-relaxed">
         <dt className="text-muted-foreground">Who</dt>
         <dd className="text-pretty">{story.who}</dd>
         <dt className="text-muted-foreground">Situation</dt>
@@ -71,7 +82,15 @@ export function StoryNotes({ story }: { story: Story }): React.ReactElement {
         <dt className="text-muted-foreground">Primary action</dt>
         <dd className="text-pretty">{story.primaryAction.action}</dd>
         <dt className="text-muted-foreground">Never needs</dt>
-        <dd className="text-pretty">{story.neverNeeds.join("; ")}</dd>
+        <dd>
+          <ul className="flex flex-col gap-1">
+            {story.neverNeeds.map((item) => (
+              <li key={item} className="text-pretty">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </dd>
       </dl>
       <table className="w-full border-collapse text-left">
         <caption className="sr-only">The user's goals and how many visits bring each</caption>
@@ -80,22 +99,16 @@ export function StoryNotes({ story }: { story: Story }): React.ReactElement {
             <th scope="col" className="py-2.5 pr-6 font-medium">
               Goal
             </th>
-            <th scope="col" className="w-1/6 py-2.5 pr-6 font-medium">
+            <th scope="col" className="w-1/4 py-2.5 font-medium">
               Brought by
-            </th>
-            <th scope="col" className="w-2/5 py-2.5 font-medium">
-              Basis
             </th>
           </tr>
         </thead>
         <tbody>
-          {story.goals.map(({ goal, visits, basis }) => (
+          {story.goals.map(({ goal, visits }) => (
             <tr key={goal} className="border-b align-top last:border-b-0">
-              <td className="max-w-prose py-3 pr-6 text-pretty leading-relaxed">{goal}</td>
-              <td className="py-3 pr-6 text-muted-foreground leading-relaxed">
-                {visitsLabel[visits]}
-              </td>
-              <td className="py-3 text-pretty text-muted-foreground leading-relaxed">{basis}</td>
+              <td className="py-3 pr-6 text-pretty leading-relaxed">{goal}</td>
+              <td className="py-3 text-muted-foreground leading-relaxed">{visitsLabel[visits]}</td>
             </tr>
           ))}
         </tbody>

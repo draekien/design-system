@@ -17,31 +17,29 @@ import { Route as PlaygroundRulesRouteImport } from './routes/playground/rules'
 import { Route as PlaygroundThemeRouteImport } from './routes/playground/theme'
 import { Route as PlaygroundTokensRouteImport } from './routes/playground/tokens'
 import { Route as CanvasExperimentsPopoverCardRouteImport } from './routes/canvas/experiments/popover-card'
-import { Route as CanvasLockupsAvatarRouteImport } from './routes/canvas/lockups/avatar'
-import { Route as CanvasLockupsBulletRouteImport } from './routes/canvas/lockups/bullet'
-import { Route as CanvasLockupsChipRouteImport } from './routes/canvas/lockups/chip'
-import { Route as CanvasLockupsEntityRouteImport } from './routes/canvas/lockups/entity'
+import { Route as CanvasLockupsComparisonTableRouteImport } from './routes/canvas/lockups/comparison-table'
+import { Route as CanvasLockupsDetailsPanelRouteImport } from './routes/canvas/lockups/details-panel'
 import { Route as CanvasLockupsLabelPickerRouteImport } from './routes/canvas/lockups/label-picker'
-import { Route as CanvasLockupsListRouteImport } from './routes/canvas/lockups/list'
 import { Route as CanvasLockupsMetricCardRouteImport } from './routes/canvas/lockups/metric-card'
+import { Route as CanvasLockupsPeoplePanelRouteImport } from './routes/canvas/lockups/people-panel'
 import { Route as CanvasLockupsProfileCardRouteImport } from './routes/canvas/lockups/profile-card'
 import { Route as CanvasLockupsRecordCardRouteImport } from './routes/canvas/lockups/record-card'
+import { Route as CanvasLockupsRecordLabelsRouteImport } from './routes/canvas/lockups/record-labels'
+import { Route as CanvasLockupsRecordListRouteImport } from './routes/canvas/lockups/record-list'
 import { Route as CanvasLockupsSummaryCardRouteImport } from './routes/canvas/lockups/summary-card'
-import { Route as CanvasLockupsTableRouteImport } from './routes/canvas/lockups/table'
 import { Route as PlaygroundComponentsComponentRouteImport } from './routes/playground/components/$component'
 import { Route as PlaygroundExperimentsPopoverCardRouteImport } from './routes/playground/experiments/popover-card'
 import { Route as PlaygroundLibItemRouteImport } from './routes/playground/lib/$item'
-import { Route as PlaygroundLockupsAvatarRouteImport } from './routes/playground/lockups/avatar'
-import { Route as PlaygroundLockupsBulletRouteImport } from './routes/playground/lockups/bullet'
-import { Route as PlaygroundLockupsChipRouteImport } from './routes/playground/lockups/chip'
-import { Route as PlaygroundLockupsEntityRouteImport } from './routes/playground/lockups/entity'
+import { Route as PlaygroundLockupsComparisonTableRouteImport } from './routes/playground/lockups/comparison-table'
+import { Route as PlaygroundLockupsDetailsPanelRouteImport } from './routes/playground/lockups/details-panel'
 import { Route as PlaygroundLockupsLabelPickerRouteImport } from './routes/playground/lockups/label-picker'
-import { Route as PlaygroundLockupsListRouteImport } from './routes/playground/lockups/list'
 import { Route as PlaygroundLockupsMetricCardRouteImport } from './routes/playground/lockups/metric-card'
+import { Route as PlaygroundLockupsPeoplePanelRouteImport } from './routes/playground/lockups/people-panel'
 import { Route as PlaygroundLockupsProfileCardRouteImport } from './routes/playground/lockups/profile-card'
 import { Route as PlaygroundLockupsRecordCardRouteImport } from './routes/playground/lockups/record-card'
+import { Route as PlaygroundLockupsRecordLabelsRouteImport } from './routes/playground/lockups/record-labels'
+import { Route as PlaygroundLockupsRecordListRouteImport } from './routes/playground/lockups/record-list'
 import { Route as PlaygroundLockupsSummaryCardRouteImport } from './routes/playground/lockups/summary-card'
-import { Route as PlaygroundLockupsTableRouteImport } from './routes/playground/lockups/table'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -84,42 +82,35 @@ const CanvasExperimentsPopoverCardRoute =
     path: '/popover-card',
     getParentRoute: () => CanvasExperimentsRouteRoute,
   } as any)
-const CanvasLockupsAvatarRoute = CanvasLockupsAvatarRouteImport.update({
-  id: '/canvas/lockups/avatar',
-  path: '/canvas/lockups/avatar',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CanvasLockupsBulletRoute = CanvasLockupsBulletRouteImport.update({
-  id: '/canvas/lockups/bullet',
-  path: '/canvas/lockups/bullet',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CanvasLockupsChipRoute = CanvasLockupsChipRouteImport.update({
-  id: '/canvas/lockups/chip',
-  path: '/canvas/lockups/chip',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CanvasLockupsEntityRoute = CanvasLockupsEntityRouteImport.update({
-  id: '/canvas/lockups/entity',
-  path: '/canvas/lockups/entity',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const CanvasLockupsComparisonTableRoute =
+  CanvasLockupsComparisonTableRouteImport.update({
+    id: '/canvas/lockups/comparison-table',
+    path: '/canvas/lockups/comparison-table',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CanvasLockupsDetailsPanelRoute =
+  CanvasLockupsDetailsPanelRouteImport.update({
+    id: '/canvas/lockups/details-panel',
+    path: '/canvas/lockups/details-panel',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CanvasLockupsLabelPickerRoute =
   CanvasLockupsLabelPickerRouteImport.update({
     id: '/canvas/lockups/label-picker',
     path: '/canvas/lockups/label-picker',
     getParentRoute: () => rootRouteImport,
   } as any)
-const CanvasLockupsListRoute = CanvasLockupsListRouteImport.update({
-  id: '/canvas/lockups/list',
-  path: '/canvas/lockups/list',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const CanvasLockupsMetricCardRoute = CanvasLockupsMetricCardRouteImport.update({
   id: '/canvas/lockups/metric-card',
   path: '/canvas/lockups/metric-card',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CanvasLockupsPeoplePanelRoute =
+  CanvasLockupsPeoplePanelRouteImport.update({
+    id: '/canvas/lockups/people-panel',
+    path: '/canvas/lockups/people-panel',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CanvasLockupsProfileCardRoute =
   CanvasLockupsProfileCardRouteImport.update({
     id: '/canvas/lockups/profile-card',
@@ -131,17 +122,23 @@ const CanvasLockupsRecordCardRoute = CanvasLockupsRecordCardRouteImport.update({
   path: '/canvas/lockups/record-card',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CanvasLockupsRecordLabelsRoute =
+  CanvasLockupsRecordLabelsRouteImport.update({
+    id: '/canvas/lockups/record-labels',
+    path: '/canvas/lockups/record-labels',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CanvasLockupsRecordListRoute = CanvasLockupsRecordListRouteImport.update({
+  id: '/canvas/lockups/record-list',
+  path: '/canvas/lockups/record-list',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CanvasLockupsSummaryCardRoute =
   CanvasLockupsSummaryCardRouteImport.update({
     id: '/canvas/lockups/summary-card',
     path: '/canvas/lockups/summary-card',
     getParentRoute: () => rootRouteImport,
   } as any)
-const CanvasLockupsTableRoute = CanvasLockupsTableRouteImport.update({
-  id: '/canvas/lockups/table',
-  path: '/canvas/lockups/table',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PlaygroundComponentsComponentRoute =
   PlaygroundComponentsComponentRouteImport.update({
     id: '/components/$component',
@@ -159,41 +156,34 @@ const PlaygroundLibItemRoute = PlaygroundLibItemRouteImport.update({
   path: '/lib/$item',
   getParentRoute: () => PlaygroundRouteRoute,
 } as any)
-const PlaygroundLockupsAvatarRoute = PlaygroundLockupsAvatarRouteImport.update({
-  id: '/lockups/avatar',
-  path: '/lockups/avatar',
-  getParentRoute: () => PlaygroundRouteRoute,
-} as any)
-const PlaygroundLockupsBulletRoute = PlaygroundLockupsBulletRouteImport.update({
-  id: '/lockups/bullet',
-  path: '/lockups/bullet',
-  getParentRoute: () => PlaygroundRouteRoute,
-} as any)
-const PlaygroundLockupsChipRoute = PlaygroundLockupsChipRouteImport.update({
-  id: '/lockups/chip',
-  path: '/lockups/chip',
-  getParentRoute: () => PlaygroundRouteRoute,
-} as any)
-const PlaygroundLockupsEntityRoute = PlaygroundLockupsEntityRouteImport.update({
-  id: '/lockups/entity',
-  path: '/lockups/entity',
-  getParentRoute: () => PlaygroundRouteRoute,
-} as any)
+const PlaygroundLockupsComparisonTableRoute =
+  PlaygroundLockupsComparisonTableRouteImport.update({
+    id: '/lockups/comparison-table',
+    path: '/lockups/comparison-table',
+    getParentRoute: () => PlaygroundRouteRoute,
+  } as any)
+const PlaygroundLockupsDetailsPanelRoute =
+  PlaygroundLockupsDetailsPanelRouteImport.update({
+    id: '/lockups/details-panel',
+    path: '/lockups/details-panel',
+    getParentRoute: () => PlaygroundRouteRoute,
+  } as any)
 const PlaygroundLockupsLabelPickerRoute =
   PlaygroundLockupsLabelPickerRouteImport.update({
     id: '/lockups/label-picker',
     path: '/lockups/label-picker',
     getParentRoute: () => PlaygroundRouteRoute,
   } as any)
-const PlaygroundLockupsListRoute = PlaygroundLockupsListRouteImport.update({
-  id: '/lockups/list',
-  path: '/lockups/list',
-  getParentRoute: () => PlaygroundRouteRoute,
-} as any)
 const PlaygroundLockupsMetricCardRoute =
   PlaygroundLockupsMetricCardRouteImport.update({
     id: '/lockups/metric-card',
     path: '/lockups/metric-card',
+    getParentRoute: () => PlaygroundRouteRoute,
+  } as any)
+const PlaygroundLockupsPeoplePanelRoute =
+  PlaygroundLockupsPeoplePanelRouteImport.update({
+    id: '/lockups/people-panel',
+    path: '/lockups/people-panel',
     getParentRoute: () => PlaygroundRouteRoute,
   } as any)
 const PlaygroundLockupsProfileCardRoute =
@@ -208,17 +198,24 @@ const PlaygroundLockupsRecordCardRoute =
     path: '/lockups/record-card',
     getParentRoute: () => PlaygroundRouteRoute,
   } as any)
+const PlaygroundLockupsRecordLabelsRoute =
+  PlaygroundLockupsRecordLabelsRouteImport.update({
+    id: '/lockups/record-labels',
+    path: '/lockups/record-labels',
+    getParentRoute: () => PlaygroundRouteRoute,
+  } as any)
+const PlaygroundLockupsRecordListRoute =
+  PlaygroundLockupsRecordListRouteImport.update({
+    id: '/lockups/record-list',
+    path: '/lockups/record-list',
+    getParentRoute: () => PlaygroundRouteRoute,
+  } as any)
 const PlaygroundLockupsSummaryCardRoute =
   PlaygroundLockupsSummaryCardRouteImport.update({
     id: '/lockups/summary-card',
     path: '/lockups/summary-card',
     getParentRoute: () => PlaygroundRouteRoute,
   } as any)
-const PlaygroundLockupsTableRoute = PlaygroundLockupsTableRouteImport.update({
-  id: '/lockups/table',
-  path: '/lockups/table',
-  getParentRoute: () => PlaygroundRouteRoute,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -229,31 +226,29 @@ export interface FileRoutesByFullPath {
   '/playground/tokens': typeof PlaygroundTokensRoute
   '/playground/': typeof PlaygroundIndexRoute
   '/canvas/experiments/popover-card': typeof CanvasExperimentsPopoverCardRoute
-  '/canvas/lockups/avatar': typeof CanvasLockupsAvatarRoute
-  '/canvas/lockups/bullet': typeof CanvasLockupsBulletRoute
-  '/canvas/lockups/chip': typeof CanvasLockupsChipRoute
-  '/canvas/lockups/entity': typeof CanvasLockupsEntityRoute
+  '/canvas/lockups/comparison-table': typeof CanvasLockupsComparisonTableRoute
+  '/canvas/lockups/details-panel': typeof CanvasLockupsDetailsPanelRoute
   '/canvas/lockups/label-picker': typeof CanvasLockupsLabelPickerRoute
-  '/canvas/lockups/list': typeof CanvasLockupsListRoute
   '/canvas/lockups/metric-card': typeof CanvasLockupsMetricCardRoute
+  '/canvas/lockups/people-panel': typeof CanvasLockupsPeoplePanelRoute
   '/canvas/lockups/profile-card': typeof CanvasLockupsProfileCardRoute
   '/canvas/lockups/record-card': typeof CanvasLockupsRecordCardRoute
+  '/canvas/lockups/record-labels': typeof CanvasLockupsRecordLabelsRoute
+  '/canvas/lockups/record-list': typeof CanvasLockupsRecordListRoute
   '/canvas/lockups/summary-card': typeof CanvasLockupsSummaryCardRoute
-  '/canvas/lockups/table': typeof CanvasLockupsTableRoute
   '/playground/components/$component': typeof PlaygroundComponentsComponentRoute
   '/playground/experiments/popover-card': typeof PlaygroundExperimentsPopoverCardRoute
   '/playground/lib/$item': typeof PlaygroundLibItemRoute
-  '/playground/lockups/avatar': typeof PlaygroundLockupsAvatarRoute
-  '/playground/lockups/bullet': typeof PlaygroundLockupsBulletRoute
-  '/playground/lockups/chip': typeof PlaygroundLockupsChipRoute
-  '/playground/lockups/entity': typeof PlaygroundLockupsEntityRoute
+  '/playground/lockups/comparison-table': typeof PlaygroundLockupsComparisonTableRoute
+  '/playground/lockups/details-panel': typeof PlaygroundLockupsDetailsPanelRoute
   '/playground/lockups/label-picker': typeof PlaygroundLockupsLabelPickerRoute
-  '/playground/lockups/list': typeof PlaygroundLockupsListRoute
   '/playground/lockups/metric-card': typeof PlaygroundLockupsMetricCardRoute
+  '/playground/lockups/people-panel': typeof PlaygroundLockupsPeoplePanelRoute
   '/playground/lockups/profile-card': typeof PlaygroundLockupsProfileCardRoute
   '/playground/lockups/record-card': typeof PlaygroundLockupsRecordCardRoute
+  '/playground/lockups/record-labels': typeof PlaygroundLockupsRecordLabelsRoute
+  '/playground/lockups/record-list': typeof PlaygroundLockupsRecordListRoute
   '/playground/lockups/summary-card': typeof PlaygroundLockupsSummaryCardRoute
-  '/playground/lockups/table': typeof PlaygroundLockupsTableRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -263,31 +258,29 @@ export interface FileRoutesByTo {
   '/playground/tokens': typeof PlaygroundTokensRoute
   '/playground': typeof PlaygroundIndexRoute
   '/canvas/experiments/popover-card': typeof CanvasExperimentsPopoverCardRoute
-  '/canvas/lockups/avatar': typeof CanvasLockupsAvatarRoute
-  '/canvas/lockups/bullet': typeof CanvasLockupsBulletRoute
-  '/canvas/lockups/chip': typeof CanvasLockupsChipRoute
-  '/canvas/lockups/entity': typeof CanvasLockupsEntityRoute
+  '/canvas/lockups/comparison-table': typeof CanvasLockupsComparisonTableRoute
+  '/canvas/lockups/details-panel': typeof CanvasLockupsDetailsPanelRoute
   '/canvas/lockups/label-picker': typeof CanvasLockupsLabelPickerRoute
-  '/canvas/lockups/list': typeof CanvasLockupsListRoute
   '/canvas/lockups/metric-card': typeof CanvasLockupsMetricCardRoute
+  '/canvas/lockups/people-panel': typeof CanvasLockupsPeoplePanelRoute
   '/canvas/lockups/profile-card': typeof CanvasLockupsProfileCardRoute
   '/canvas/lockups/record-card': typeof CanvasLockupsRecordCardRoute
+  '/canvas/lockups/record-labels': typeof CanvasLockupsRecordLabelsRoute
+  '/canvas/lockups/record-list': typeof CanvasLockupsRecordListRoute
   '/canvas/lockups/summary-card': typeof CanvasLockupsSummaryCardRoute
-  '/canvas/lockups/table': typeof CanvasLockupsTableRoute
   '/playground/components/$component': typeof PlaygroundComponentsComponentRoute
   '/playground/experiments/popover-card': typeof PlaygroundExperimentsPopoverCardRoute
   '/playground/lib/$item': typeof PlaygroundLibItemRoute
-  '/playground/lockups/avatar': typeof PlaygroundLockupsAvatarRoute
-  '/playground/lockups/bullet': typeof PlaygroundLockupsBulletRoute
-  '/playground/lockups/chip': typeof PlaygroundLockupsChipRoute
-  '/playground/lockups/entity': typeof PlaygroundLockupsEntityRoute
+  '/playground/lockups/comparison-table': typeof PlaygroundLockupsComparisonTableRoute
+  '/playground/lockups/details-panel': typeof PlaygroundLockupsDetailsPanelRoute
   '/playground/lockups/label-picker': typeof PlaygroundLockupsLabelPickerRoute
-  '/playground/lockups/list': typeof PlaygroundLockupsListRoute
   '/playground/lockups/metric-card': typeof PlaygroundLockupsMetricCardRoute
+  '/playground/lockups/people-panel': typeof PlaygroundLockupsPeoplePanelRoute
   '/playground/lockups/profile-card': typeof PlaygroundLockupsProfileCardRoute
   '/playground/lockups/record-card': typeof PlaygroundLockupsRecordCardRoute
+  '/playground/lockups/record-labels': typeof PlaygroundLockupsRecordLabelsRoute
+  '/playground/lockups/record-list': typeof PlaygroundLockupsRecordListRoute
   '/playground/lockups/summary-card': typeof PlaygroundLockupsSummaryCardRoute
-  '/playground/lockups/table': typeof PlaygroundLockupsTableRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -299,31 +292,29 @@ export interface FileRoutesById {
   '/playground/tokens': typeof PlaygroundTokensRoute
   '/playground/': typeof PlaygroundIndexRoute
   '/canvas/experiments/popover-card': typeof CanvasExperimentsPopoverCardRoute
-  '/canvas/lockups/avatar': typeof CanvasLockupsAvatarRoute
-  '/canvas/lockups/bullet': typeof CanvasLockupsBulletRoute
-  '/canvas/lockups/chip': typeof CanvasLockupsChipRoute
-  '/canvas/lockups/entity': typeof CanvasLockupsEntityRoute
+  '/canvas/lockups/comparison-table': typeof CanvasLockupsComparisonTableRoute
+  '/canvas/lockups/details-panel': typeof CanvasLockupsDetailsPanelRoute
   '/canvas/lockups/label-picker': typeof CanvasLockupsLabelPickerRoute
-  '/canvas/lockups/list': typeof CanvasLockupsListRoute
   '/canvas/lockups/metric-card': typeof CanvasLockupsMetricCardRoute
+  '/canvas/lockups/people-panel': typeof CanvasLockupsPeoplePanelRoute
   '/canvas/lockups/profile-card': typeof CanvasLockupsProfileCardRoute
   '/canvas/lockups/record-card': typeof CanvasLockupsRecordCardRoute
+  '/canvas/lockups/record-labels': typeof CanvasLockupsRecordLabelsRoute
+  '/canvas/lockups/record-list': typeof CanvasLockupsRecordListRoute
   '/canvas/lockups/summary-card': typeof CanvasLockupsSummaryCardRoute
-  '/canvas/lockups/table': typeof CanvasLockupsTableRoute
   '/playground/components/$component': typeof PlaygroundComponentsComponentRoute
   '/playground/experiments/popover-card': typeof PlaygroundExperimentsPopoverCardRoute
   '/playground/lib/$item': typeof PlaygroundLibItemRoute
-  '/playground/lockups/avatar': typeof PlaygroundLockupsAvatarRoute
-  '/playground/lockups/bullet': typeof PlaygroundLockupsBulletRoute
-  '/playground/lockups/chip': typeof PlaygroundLockupsChipRoute
-  '/playground/lockups/entity': typeof PlaygroundLockupsEntityRoute
+  '/playground/lockups/comparison-table': typeof PlaygroundLockupsComparisonTableRoute
+  '/playground/lockups/details-panel': typeof PlaygroundLockupsDetailsPanelRoute
   '/playground/lockups/label-picker': typeof PlaygroundLockupsLabelPickerRoute
-  '/playground/lockups/list': typeof PlaygroundLockupsListRoute
   '/playground/lockups/metric-card': typeof PlaygroundLockupsMetricCardRoute
+  '/playground/lockups/people-panel': typeof PlaygroundLockupsPeoplePanelRoute
   '/playground/lockups/profile-card': typeof PlaygroundLockupsProfileCardRoute
   '/playground/lockups/record-card': typeof PlaygroundLockupsRecordCardRoute
+  '/playground/lockups/record-labels': typeof PlaygroundLockupsRecordLabelsRoute
+  '/playground/lockups/record-list': typeof PlaygroundLockupsRecordListRoute
   '/playground/lockups/summary-card': typeof PlaygroundLockupsSummaryCardRoute
-  '/playground/lockups/table': typeof PlaygroundLockupsTableRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -336,31 +327,29 @@ export interface FileRouteTypes {
     | '/playground/tokens'
     | '/playground/'
     | '/canvas/experiments/popover-card'
-    | '/canvas/lockups/avatar'
-    | '/canvas/lockups/bullet'
-    | '/canvas/lockups/chip'
-    | '/canvas/lockups/entity'
+    | '/canvas/lockups/comparison-table'
+    | '/canvas/lockups/details-panel'
     | '/canvas/lockups/label-picker'
-    | '/canvas/lockups/list'
     | '/canvas/lockups/metric-card'
+    | '/canvas/lockups/people-panel'
     | '/canvas/lockups/profile-card'
     | '/canvas/lockups/record-card'
+    | '/canvas/lockups/record-labels'
+    | '/canvas/lockups/record-list'
     | '/canvas/lockups/summary-card'
-    | '/canvas/lockups/table'
     | '/playground/components/$component'
     | '/playground/experiments/popover-card'
     | '/playground/lib/$item'
-    | '/playground/lockups/avatar'
-    | '/playground/lockups/bullet'
-    | '/playground/lockups/chip'
-    | '/playground/lockups/entity'
+    | '/playground/lockups/comparison-table'
+    | '/playground/lockups/details-panel'
     | '/playground/lockups/label-picker'
-    | '/playground/lockups/list'
     | '/playground/lockups/metric-card'
+    | '/playground/lockups/people-panel'
     | '/playground/lockups/profile-card'
     | '/playground/lockups/record-card'
+    | '/playground/lockups/record-labels'
+    | '/playground/lockups/record-list'
     | '/playground/lockups/summary-card'
-    | '/playground/lockups/table'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -370,31 +359,29 @@ export interface FileRouteTypes {
     | '/playground/tokens'
     | '/playground'
     | '/canvas/experiments/popover-card'
-    | '/canvas/lockups/avatar'
-    | '/canvas/lockups/bullet'
-    | '/canvas/lockups/chip'
-    | '/canvas/lockups/entity'
+    | '/canvas/lockups/comparison-table'
+    | '/canvas/lockups/details-panel'
     | '/canvas/lockups/label-picker'
-    | '/canvas/lockups/list'
     | '/canvas/lockups/metric-card'
+    | '/canvas/lockups/people-panel'
     | '/canvas/lockups/profile-card'
     | '/canvas/lockups/record-card'
+    | '/canvas/lockups/record-labels'
+    | '/canvas/lockups/record-list'
     | '/canvas/lockups/summary-card'
-    | '/canvas/lockups/table'
     | '/playground/components/$component'
     | '/playground/experiments/popover-card'
     | '/playground/lib/$item'
-    | '/playground/lockups/avatar'
-    | '/playground/lockups/bullet'
-    | '/playground/lockups/chip'
-    | '/playground/lockups/entity'
+    | '/playground/lockups/comparison-table'
+    | '/playground/lockups/details-panel'
     | '/playground/lockups/label-picker'
-    | '/playground/lockups/list'
     | '/playground/lockups/metric-card'
+    | '/playground/lockups/people-panel'
     | '/playground/lockups/profile-card'
     | '/playground/lockups/record-card'
+    | '/playground/lockups/record-labels'
+    | '/playground/lockups/record-list'
     | '/playground/lockups/summary-card'
-    | '/playground/lockups/table'
   id:
     | '__root__'
     | '/'
@@ -405,48 +392,45 @@ export interface FileRouteTypes {
     | '/playground/tokens'
     | '/playground/'
     | '/canvas/experiments/popover-card'
-    | '/canvas/lockups/avatar'
-    | '/canvas/lockups/bullet'
-    | '/canvas/lockups/chip'
-    | '/canvas/lockups/entity'
+    | '/canvas/lockups/comparison-table'
+    | '/canvas/lockups/details-panel'
     | '/canvas/lockups/label-picker'
-    | '/canvas/lockups/list'
     | '/canvas/lockups/metric-card'
+    | '/canvas/lockups/people-panel'
     | '/canvas/lockups/profile-card'
     | '/canvas/lockups/record-card'
+    | '/canvas/lockups/record-labels'
+    | '/canvas/lockups/record-list'
     | '/canvas/lockups/summary-card'
-    | '/canvas/lockups/table'
     | '/playground/components/$component'
     | '/playground/experiments/popover-card'
     | '/playground/lib/$item'
-    | '/playground/lockups/avatar'
-    | '/playground/lockups/bullet'
-    | '/playground/lockups/chip'
-    | '/playground/lockups/entity'
+    | '/playground/lockups/comparison-table'
+    | '/playground/lockups/details-panel'
     | '/playground/lockups/label-picker'
-    | '/playground/lockups/list'
     | '/playground/lockups/metric-card'
+    | '/playground/lockups/people-panel'
     | '/playground/lockups/profile-card'
     | '/playground/lockups/record-card'
+    | '/playground/lockups/record-labels'
+    | '/playground/lockups/record-list'
     | '/playground/lockups/summary-card'
-    | '/playground/lockups/table'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PlaygroundRouteRoute: typeof PlaygroundRouteRouteWithChildren
   CanvasExperimentsRouteRoute: typeof CanvasExperimentsRouteRouteWithChildren
-  CanvasLockupsAvatarRoute: typeof CanvasLockupsAvatarRoute
-  CanvasLockupsBulletRoute: typeof CanvasLockupsBulletRoute
-  CanvasLockupsChipRoute: typeof CanvasLockupsChipRoute
-  CanvasLockupsEntityRoute: typeof CanvasLockupsEntityRoute
+  CanvasLockupsComparisonTableRoute: typeof CanvasLockupsComparisonTableRoute
+  CanvasLockupsDetailsPanelRoute: typeof CanvasLockupsDetailsPanelRoute
   CanvasLockupsLabelPickerRoute: typeof CanvasLockupsLabelPickerRoute
-  CanvasLockupsListRoute: typeof CanvasLockupsListRoute
   CanvasLockupsMetricCardRoute: typeof CanvasLockupsMetricCardRoute
+  CanvasLockupsPeoplePanelRoute: typeof CanvasLockupsPeoplePanelRoute
   CanvasLockupsProfileCardRoute: typeof CanvasLockupsProfileCardRoute
   CanvasLockupsRecordCardRoute: typeof CanvasLockupsRecordCardRoute
+  CanvasLockupsRecordLabelsRoute: typeof CanvasLockupsRecordLabelsRoute
+  CanvasLockupsRecordListRoute: typeof CanvasLockupsRecordListRoute
   CanvasLockupsSummaryCardRoute: typeof CanvasLockupsSummaryCardRoute
-  CanvasLockupsTableRoute: typeof CanvasLockupsTableRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -507,32 +491,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CanvasExperimentsPopoverCardRouteImport
       parentRoute: typeof CanvasExperimentsRouteRoute
     }
-    '/canvas/lockups/avatar': {
-      id: '/canvas/lockups/avatar'
-      path: '/canvas/lockups/avatar'
-      fullPath: '/canvas/lockups/avatar'
-      preLoaderRoute: typeof CanvasLockupsAvatarRouteImport
+    '/canvas/lockups/comparison-table': {
+      id: '/canvas/lockups/comparison-table'
+      path: '/canvas/lockups/comparison-table'
+      fullPath: '/canvas/lockups/comparison-table'
+      preLoaderRoute: typeof CanvasLockupsComparisonTableRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/canvas/lockups/bullet': {
-      id: '/canvas/lockups/bullet'
-      path: '/canvas/lockups/bullet'
-      fullPath: '/canvas/lockups/bullet'
-      preLoaderRoute: typeof CanvasLockupsBulletRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/canvas/lockups/chip': {
-      id: '/canvas/lockups/chip'
-      path: '/canvas/lockups/chip'
-      fullPath: '/canvas/lockups/chip'
-      preLoaderRoute: typeof CanvasLockupsChipRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/canvas/lockups/entity': {
-      id: '/canvas/lockups/entity'
-      path: '/canvas/lockups/entity'
-      fullPath: '/canvas/lockups/entity'
-      preLoaderRoute: typeof CanvasLockupsEntityRouteImport
+    '/canvas/lockups/details-panel': {
+      id: '/canvas/lockups/details-panel'
+      path: '/canvas/lockups/details-panel'
+      fullPath: '/canvas/lockups/details-panel'
+      preLoaderRoute: typeof CanvasLockupsDetailsPanelRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/canvas/lockups/label-picker': {
@@ -542,18 +512,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CanvasLockupsLabelPickerRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/canvas/lockups/list': {
-      id: '/canvas/lockups/list'
-      path: '/canvas/lockups/list'
-      fullPath: '/canvas/lockups/list'
-      preLoaderRoute: typeof CanvasLockupsListRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/canvas/lockups/metric-card': {
       id: '/canvas/lockups/metric-card'
       path: '/canvas/lockups/metric-card'
       fullPath: '/canvas/lockups/metric-card'
       preLoaderRoute: typeof CanvasLockupsMetricCardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/canvas/lockups/people-panel': {
+      id: '/canvas/lockups/people-panel'
+      path: '/canvas/lockups/people-panel'
+      fullPath: '/canvas/lockups/people-panel'
+      preLoaderRoute: typeof CanvasLockupsPeoplePanelRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/canvas/lockups/profile-card': {
@@ -570,18 +540,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CanvasLockupsRecordCardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/canvas/lockups/record-labels': {
+      id: '/canvas/lockups/record-labels'
+      path: '/canvas/lockups/record-labels'
+      fullPath: '/canvas/lockups/record-labels'
+      preLoaderRoute: typeof CanvasLockupsRecordLabelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/canvas/lockups/record-list': {
+      id: '/canvas/lockups/record-list'
+      path: '/canvas/lockups/record-list'
+      fullPath: '/canvas/lockups/record-list'
+      preLoaderRoute: typeof CanvasLockupsRecordListRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/canvas/lockups/summary-card': {
       id: '/canvas/lockups/summary-card'
       path: '/canvas/lockups/summary-card'
       fullPath: '/canvas/lockups/summary-card'
       preLoaderRoute: typeof CanvasLockupsSummaryCardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/canvas/lockups/table': {
-      id: '/canvas/lockups/table'
-      path: '/canvas/lockups/table'
-      fullPath: '/canvas/lockups/table'
-      preLoaderRoute: typeof CanvasLockupsTableRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/playground/components/$component': {
@@ -605,32 +582,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlaygroundLibItemRouteImport
       parentRoute: typeof PlaygroundRouteRoute
     }
-    '/playground/lockups/avatar': {
-      id: '/playground/lockups/avatar'
-      path: '/lockups/avatar'
-      fullPath: '/playground/lockups/avatar'
-      preLoaderRoute: typeof PlaygroundLockupsAvatarRouteImport
+    '/playground/lockups/comparison-table': {
+      id: '/playground/lockups/comparison-table'
+      path: '/lockups/comparison-table'
+      fullPath: '/playground/lockups/comparison-table'
+      preLoaderRoute: typeof PlaygroundLockupsComparisonTableRouteImport
       parentRoute: typeof PlaygroundRouteRoute
     }
-    '/playground/lockups/bullet': {
-      id: '/playground/lockups/bullet'
-      path: '/lockups/bullet'
-      fullPath: '/playground/lockups/bullet'
-      preLoaderRoute: typeof PlaygroundLockupsBulletRouteImport
-      parentRoute: typeof PlaygroundRouteRoute
-    }
-    '/playground/lockups/chip': {
-      id: '/playground/lockups/chip'
-      path: '/lockups/chip'
-      fullPath: '/playground/lockups/chip'
-      preLoaderRoute: typeof PlaygroundLockupsChipRouteImport
-      parentRoute: typeof PlaygroundRouteRoute
-    }
-    '/playground/lockups/entity': {
-      id: '/playground/lockups/entity'
-      path: '/lockups/entity'
-      fullPath: '/playground/lockups/entity'
-      preLoaderRoute: typeof PlaygroundLockupsEntityRouteImport
+    '/playground/lockups/details-panel': {
+      id: '/playground/lockups/details-panel'
+      path: '/lockups/details-panel'
+      fullPath: '/playground/lockups/details-panel'
+      preLoaderRoute: typeof PlaygroundLockupsDetailsPanelRouteImport
       parentRoute: typeof PlaygroundRouteRoute
     }
     '/playground/lockups/label-picker': {
@@ -640,18 +603,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlaygroundLockupsLabelPickerRouteImport
       parentRoute: typeof PlaygroundRouteRoute
     }
-    '/playground/lockups/list': {
-      id: '/playground/lockups/list'
-      path: '/lockups/list'
-      fullPath: '/playground/lockups/list'
-      preLoaderRoute: typeof PlaygroundLockupsListRouteImport
-      parentRoute: typeof PlaygroundRouteRoute
-    }
     '/playground/lockups/metric-card': {
       id: '/playground/lockups/metric-card'
       path: '/lockups/metric-card'
       fullPath: '/playground/lockups/metric-card'
       preLoaderRoute: typeof PlaygroundLockupsMetricCardRouteImport
+      parentRoute: typeof PlaygroundRouteRoute
+    }
+    '/playground/lockups/people-panel': {
+      id: '/playground/lockups/people-panel'
+      path: '/lockups/people-panel'
+      fullPath: '/playground/lockups/people-panel'
+      preLoaderRoute: typeof PlaygroundLockupsPeoplePanelRouteImport
       parentRoute: typeof PlaygroundRouteRoute
     }
     '/playground/lockups/profile-card': {
@@ -668,18 +631,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlaygroundLockupsRecordCardRouteImport
       parentRoute: typeof PlaygroundRouteRoute
     }
+    '/playground/lockups/record-labels': {
+      id: '/playground/lockups/record-labels'
+      path: '/lockups/record-labels'
+      fullPath: '/playground/lockups/record-labels'
+      preLoaderRoute: typeof PlaygroundLockupsRecordLabelsRouteImport
+      parentRoute: typeof PlaygroundRouteRoute
+    }
+    '/playground/lockups/record-list': {
+      id: '/playground/lockups/record-list'
+      path: '/lockups/record-list'
+      fullPath: '/playground/lockups/record-list'
+      preLoaderRoute: typeof PlaygroundLockupsRecordListRouteImport
+      parentRoute: typeof PlaygroundRouteRoute
+    }
     '/playground/lockups/summary-card': {
       id: '/playground/lockups/summary-card'
       path: '/lockups/summary-card'
       fullPath: '/playground/lockups/summary-card'
       preLoaderRoute: typeof PlaygroundLockupsSummaryCardRouteImport
-      parentRoute: typeof PlaygroundRouteRoute
-    }
-    '/playground/lockups/table': {
-      id: '/playground/lockups/table'
-      path: '/lockups/table'
-      fullPath: '/playground/lockups/table'
-      preLoaderRoute: typeof PlaygroundLockupsTableRouteImport
       parentRoute: typeof PlaygroundRouteRoute
     }
   }
@@ -693,17 +663,16 @@ interface PlaygroundRouteRouteChildren {
   PlaygroundComponentsComponentRoute: typeof PlaygroundComponentsComponentRoute
   PlaygroundExperimentsPopoverCardRoute: typeof PlaygroundExperimentsPopoverCardRoute
   PlaygroundLibItemRoute: typeof PlaygroundLibItemRoute
-  PlaygroundLockupsAvatarRoute: typeof PlaygroundLockupsAvatarRoute
-  PlaygroundLockupsBulletRoute: typeof PlaygroundLockupsBulletRoute
-  PlaygroundLockupsChipRoute: typeof PlaygroundLockupsChipRoute
-  PlaygroundLockupsEntityRoute: typeof PlaygroundLockupsEntityRoute
+  PlaygroundLockupsComparisonTableRoute: typeof PlaygroundLockupsComparisonTableRoute
+  PlaygroundLockupsDetailsPanelRoute: typeof PlaygroundLockupsDetailsPanelRoute
   PlaygroundLockupsLabelPickerRoute: typeof PlaygroundLockupsLabelPickerRoute
-  PlaygroundLockupsListRoute: typeof PlaygroundLockupsListRoute
   PlaygroundLockupsMetricCardRoute: typeof PlaygroundLockupsMetricCardRoute
+  PlaygroundLockupsPeoplePanelRoute: typeof PlaygroundLockupsPeoplePanelRoute
   PlaygroundLockupsProfileCardRoute: typeof PlaygroundLockupsProfileCardRoute
   PlaygroundLockupsRecordCardRoute: typeof PlaygroundLockupsRecordCardRoute
+  PlaygroundLockupsRecordLabelsRoute: typeof PlaygroundLockupsRecordLabelsRoute
+  PlaygroundLockupsRecordListRoute: typeof PlaygroundLockupsRecordListRoute
   PlaygroundLockupsSummaryCardRoute: typeof PlaygroundLockupsSummaryCardRoute
-  PlaygroundLockupsTableRoute: typeof PlaygroundLockupsTableRoute
 }
 
 const PlaygroundRouteRouteChildren: PlaygroundRouteRouteChildren = {
@@ -714,17 +683,16 @@ const PlaygroundRouteRouteChildren: PlaygroundRouteRouteChildren = {
   PlaygroundComponentsComponentRoute: PlaygroundComponentsComponentRoute,
   PlaygroundExperimentsPopoverCardRoute: PlaygroundExperimentsPopoverCardRoute,
   PlaygroundLibItemRoute: PlaygroundLibItemRoute,
-  PlaygroundLockupsAvatarRoute: PlaygroundLockupsAvatarRoute,
-  PlaygroundLockupsBulletRoute: PlaygroundLockupsBulletRoute,
-  PlaygroundLockupsChipRoute: PlaygroundLockupsChipRoute,
-  PlaygroundLockupsEntityRoute: PlaygroundLockupsEntityRoute,
+  PlaygroundLockupsComparisonTableRoute: PlaygroundLockupsComparisonTableRoute,
+  PlaygroundLockupsDetailsPanelRoute: PlaygroundLockupsDetailsPanelRoute,
   PlaygroundLockupsLabelPickerRoute: PlaygroundLockupsLabelPickerRoute,
-  PlaygroundLockupsListRoute: PlaygroundLockupsListRoute,
   PlaygroundLockupsMetricCardRoute: PlaygroundLockupsMetricCardRoute,
+  PlaygroundLockupsPeoplePanelRoute: PlaygroundLockupsPeoplePanelRoute,
   PlaygroundLockupsProfileCardRoute: PlaygroundLockupsProfileCardRoute,
   PlaygroundLockupsRecordCardRoute: PlaygroundLockupsRecordCardRoute,
+  PlaygroundLockupsRecordLabelsRoute: PlaygroundLockupsRecordLabelsRoute,
+  PlaygroundLockupsRecordListRoute: PlaygroundLockupsRecordListRoute,
   PlaygroundLockupsSummaryCardRoute: PlaygroundLockupsSummaryCardRoute,
-  PlaygroundLockupsTableRoute: PlaygroundLockupsTableRoute,
 }
 
 const PlaygroundRouteRouteWithChildren = PlaygroundRouteRoute._addFileChildren(
@@ -749,17 +717,16 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PlaygroundRouteRoute: PlaygroundRouteRouteWithChildren,
   CanvasExperimentsRouteRoute: CanvasExperimentsRouteRouteWithChildren,
-  CanvasLockupsAvatarRoute: CanvasLockupsAvatarRoute,
-  CanvasLockupsBulletRoute: CanvasLockupsBulletRoute,
-  CanvasLockupsChipRoute: CanvasLockupsChipRoute,
-  CanvasLockupsEntityRoute: CanvasLockupsEntityRoute,
+  CanvasLockupsComparisonTableRoute: CanvasLockupsComparisonTableRoute,
+  CanvasLockupsDetailsPanelRoute: CanvasLockupsDetailsPanelRoute,
   CanvasLockupsLabelPickerRoute: CanvasLockupsLabelPickerRoute,
-  CanvasLockupsListRoute: CanvasLockupsListRoute,
   CanvasLockupsMetricCardRoute: CanvasLockupsMetricCardRoute,
+  CanvasLockupsPeoplePanelRoute: CanvasLockupsPeoplePanelRoute,
   CanvasLockupsProfileCardRoute: CanvasLockupsProfileCardRoute,
   CanvasLockupsRecordCardRoute: CanvasLockupsRecordCardRoute,
+  CanvasLockupsRecordLabelsRoute: CanvasLockupsRecordLabelsRoute,
+  CanvasLockupsRecordListRoute: CanvasLockupsRecordListRoute,
   CanvasLockupsSummaryCardRoute: CanvasLockupsSummaryCardRoute,
-  CanvasLockupsTableRoute: CanvasLockupsTableRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

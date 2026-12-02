@@ -25,14 +25,14 @@ export const figureDocs: ComponentDocs = {
     {
       name: "figure-column",
       title: "Column",
-      description: "Tabular digits, aligned to the end, line up down a list.",
+      description: "Use when numbers must line up down a list.",
       Preview: FigureColumn,
       source: requireSource(sources, "./figure-column.tsx"),
     },
     {
       name: "figure-formats",
       title: "Formats",
-      description: "Percent, number and unit formats.",
+      description: "Use when a value is a percent, a plain number or a unit.",
       Preview: FigureFormats,
       source: requireSource(sources, "./figure-formats.tsx"),
     },
@@ -41,27 +41,22 @@ export const figureDocs: ComponentDocs = {
     {
       kind: "part",
       name: "Figure",
-      description: "A formatted number in tabular figures, pushed to the end of its row.",
       spreads: { label: "<data>", href: null },
       props: {
         value: {
           type: "number",
           required: true,
           default: null,
-          description: "The number to format.",
         },
         format: {
           type: "Intl.NumberFormatOptions",
           required: false,
           default: null,
-          description: "How to format the number, as Intl.NumberFormat options.",
         },
         locale: {
           type: "Intl.LocalesArgument",
           required: false,
           default: '"en"',
-          description:
-            "The locale to format in; the fixed default keeps server and browser text equal.",
         },
       } satisfies ApiTable<typeof Figure, "data">,
     },

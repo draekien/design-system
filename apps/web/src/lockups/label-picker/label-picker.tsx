@@ -299,10 +299,7 @@ export function LabelPickerLockup({ state }: { state: FixtureState }): React.Rea
           <div role="alert" className="flex flex-col items-start gap-related text-sm">
             <span className="text-muted-foreground">Labels</span>
             <p className="font-medium">Unavailable</p>
-            <p className="text-pretty text-muted-foreground">
-              The labels could not load: the labels service did not respond. Retry, or reload the
-              page.
-            </p>
+            <p className="text-pretty text-muted-foreground">The labels service did not respond.</p>
             <RetryLink className={textLink} />
           </div>
         </RecordHead>

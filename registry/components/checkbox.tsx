@@ -30,10 +30,9 @@ const markClass = cn(
 )
 
 /**
- * A 16px checkbox on Base UI Checkbox, with checked, mixed (`indeterminate`), invalid
- * (`aria-invalid`), disabled and read-only states. Its hit area is 24×24px, 44×44px on a coarse
- * pointer. Checked and mixed fill with the accent; a checked box the caller cannot change fills
- * grey. Name it with a `<label>` around it, `aria-label`, or a Base UI `Field.Label`.
+ * A checkbox on Base UI Checkbox. Name it with a `<label>` around it, `aria-label`, or a Base UI
+ * `Field.Label`. Pair `aria-invalid` with a `Field.Error` saying what is wrong, as the edge alone
+ * does not reach a screen reader.
  */
 export function Checkbox({
   className,
