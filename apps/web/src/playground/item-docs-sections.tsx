@@ -1,5 +1,6 @@
 // biome-ignore lint/correctness/noUnresolvedImports: the registry-jsdoc Vite plugin serves this virtual module
 import registryJsdoc from "virtual:registry-jsdoc"
+import { Tabs } from "@base-ui/react/tabs"
 import {
   Table,
   TableBody,
@@ -14,16 +15,18 @@ import { cn } from "@/lib/cn.ts"
 import {
   type ApiFunction,
   type ApiPart,
+  apiEntryId,
   type CompositionNode,
   consumerSource,
   type DocExample,
   type Usage,
 } from "../components/item-docs.ts"
 import { CodeBlock } from "./code-block.tsx"
+import { Disclosure } from "./disclosure.tsx"
 import { ItemPageLink } from "./item-page-link.tsx"
 import { NoteText } from "./note-text.tsx"
 import type { SectionTab } from "./playground-search.ts"
-import { textLink } from "./playground-styles.ts"
+import { focusRing, textLink } from "./playground-styles.ts"
 import { PreviewFrame } from "./preview-frame.tsx"
 import { requireRegistryItem } from "./registry-items.ts"
 
@@ -79,8 +82,22 @@ export function CompositionTree({ root }: { root: CompositionNode }): React.Reac
   )
 }
 
-function Example({ example }: { example: DocExample }): React.ReactElement {
+function ExampleFrame({ example }: { example: DocExample }): React.ReactElement {
   const [tab, setTab] = React.useState<SectionTab>("preview")
+  return (
+    <PreviewFrame
+      label={`${example.title} example view`}
+      tab={tab}
+      onTabChange={setTab}
+      code={consumerSource(example.source)}
+      fileName={`${example.name}.tsx`}
+      Preview={example.Preview}
+      className="max-h-112 min-h-64"
+    />
+  )
+}
+
+function Example({ example }: { example: DocExample }): React.ReactElement {
   const headingId = React.useId()
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-3">
@@ -92,15 +109,7 @@ function Example({ example }: { example: DocExample }): React.ReactElement {
           <NoteText text={example.description} />
         </p>
       </header>
-      <PreviewFrame
-        label={`${example.title} example view`}
-        tab={tab}
-        onTabChange={setTab}
-        code={consumerSource(example.source)}
-        fileName={`${example.name}.tsx`}
-        Preview={example.Preview}
-        className="max-h-112 min-h-40"
-      />
+      <ExampleFrame example={example} />
     </section>
   )
 }
@@ -110,18 +119,115 @@ export function ExampleList({
 }: {
   examples: ReadonlyArray<DocExample>
 }): React.ReactElement {
+  const idPrefix = React.useId()
+  const [first] = examples
+  if (first === undefined || examples.length === 1) {
+    return (
+      <div className="flex flex-col gap-8">
+        {examples.map((example) => (
+          <Example key={example.name} example={example} />
+        ))}
+      </div>
+    )
+  }
   return (
-    <div className="flex flex-col gap-8">
+    <Tabs.Root
+      defaultValue={first.name}
+      orientation="vertical"
+      className="grid items-start gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]"
+    >
+      <Tabs.List activateOnFocus aria-label="Examples" className="flex flex-col gap-0.5">
+        {examples.map((example) => (
+          <Tabs.Tab
+            key={example.name}
+            value={example.name}
+            aria-labelledby={`${idPrefix}-${example.name}-title`}
+            aria-describedby={`${idPrefix}-${example.name}-description`}
+            className={cn(
+              "flex cursor-pointer flex-col items-start gap-0.5 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-muted data-active:bg-muted",
+              focusRing
+            )}
+          >
+            <span id={`${idPrefix}-${example.name}-title`} className="font-medium">
+              {example.title}
+            </span>
+            <span
+              id={`${idPrefix}-${example.name}-description`}
+              className="text-pretty text-muted-foreground"
+            >
+              <NoteText text={example.description} />
+            </span>
+          </Tabs.Tab>
+        ))}
+      </Tabs.List>
       {examples.map((example) => (
-        <Example key={example.name} example={example} />
+        <Tabs.Panel
+          key={example.name}
+          value={example.name}
+          keepMounted
+          className={cn("min-w-0 rounded-xl", focusRing)}
+        >
+          <ExampleFrame example={example} />
+        </Tabs.Panel>
       ))}
-    </div>
+    </Tabs.Root>
   )
 }
 
 const propCell = "whitespace-normal py-2.5 align-top"
 
-function PartReference({ part }: { part: ApiPart }): React.ReactElement {
+function PropsTable({
+  name,
+  props,
+  notes,
+}: {
+  name: string
+  props: ReadonlyArray<[string, ApiPart["props"][string]]>
+  notes: Readonly<Record<string, string>>
+}): React.ReactElement {
+  return (
+    <div className="overflow-hidden rounded-lg border bg-card text-card-foreground">
+      <Table className="min-w-2xl text-sm">
+        <TableCaption className="sr-only">{name} props</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead className="w-0">Prop</TableHead>
+            <TableHead>Type</TableHead>
+            <TableHead className="w-0">Default</TableHead>
+            <TableHead className="w-1/2">Description</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {props.map(([name, prop]) => (
+            <TableRow key={name}>
+              <TableHead
+                className={cn(propCell, "whitespace-nowrap font-medium font-mono text-[0.8125rem]")}
+              >
+                {name}
+                {prop.required ? (
+                  <span className="ml-1 font-normal font-sans text-muted-foreground text-xs">
+                    required
+                  </span>
+                ) : null}
+              </TableHead>
+              <TableCell className={cn(propCell, "font-mono text-[0.8125rem]")}>
+                {prop.type}
+              </TableCell>
+              <TableCell className={cn(propCell, "font-mono text-[0.8125rem]")}>
+                {prop.default ?? <span className="text-muted-foreground">—</span>}
+              </TableCell>
+              <TableCell className={cn(propCell, "text-pretty")}>
+                <NoteText text={notes[name] ?? ""} />
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  )
+}
+
+function PartReference({ part, open }: { part: ApiPart; open: boolean }): React.ReactElement {
   const props = Object.entries(part.props)
   const notes = registryJsdoc[part.name]
   if (notes === undefined) {
@@ -129,7 +235,11 @@ function PartReference({ part }: { part: ApiPart }): React.ReactElement {
   }
   const headingId = React.useId()
   return (
-    <section aria-labelledby={headingId} className="flex flex-col gap-2">
+    <section
+      id={apiEntryId(part.name)}
+      aria-labelledby={headingId}
+      className="flex scroll-mt-8 flex-col gap-2"
+    >
       <h3 id={headingId} className="font-medium font-mono text-sm">
         {part.name}
       </h3>
@@ -138,48 +248,12 @@ function PartReference({ part }: { part: ApiPart }): React.ReactElement {
           <NoteText text={notes.description} />
         </p>
       )}
-      {props.length === 0 ? null : (
-        <div className="overflow-hidden rounded-lg border bg-card text-card-foreground">
-          <Table className="min-w-2xl text-sm">
-            <TableCaption className="sr-only">{part.name} props</TableCaption>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="w-0">Prop</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead className="w-0">Default</TableHead>
-                <TableHead className="w-1/2">Description</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {props.map(([name, prop]) => (
-                <TableRow key={name}>
-                  <TableHead
-                    className={cn(
-                      propCell,
-                      "whitespace-nowrap font-medium font-mono text-[0.8125rem]"
-                    )}
-                  >
-                    {name}
-                    {prop.required ? (
-                      <span className="ml-1 font-normal font-sans text-muted-foreground text-xs">
-                        required
-                      </span>
-                    ) : null}
-                  </TableHead>
-                  <TableCell className={cn(propCell, "font-mono text-[0.8125rem]")}>
-                    {prop.type}
-                  </TableCell>
-                  <TableCell className={cn(propCell, "font-mono text-[0.8125rem]")}>
-                    {prop.default ?? <span className="text-muted-foreground">—</span>}
-                  </TableCell>
-                  <TableCell className={cn(propCell, "text-pretty")}>
-                    <NoteText text={notes.props[name] ?? ""} />
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+      {props.length === 0 ? null : open ? (
+        <PropsTable name={part.name} props={props} notes={notes.props} />
+      ) : (
+        <Disclosure label="Props" count={props.length}>
+          <PropsTable name={part.name} props={props} notes={notes.props} />
+        </Disclosure>
       )}
       <p className="text-muted-foreground text-sm">
         {props.length === 0 ? "Takes" : "Also takes"} every prop of{" "}
@@ -199,7 +273,11 @@ function PartReference({ part }: { part: ApiPart }): React.ReactElement {
 function FunctionReference({ fn }: { fn: ApiFunction }): React.ReactElement {
   const headingId = React.useId()
   return (
-    <section aria-labelledby={headingId} className="flex flex-col gap-2">
+    <section
+      id={apiEntryId(fn.name)}
+      aria-labelledby={headingId}
+      className="flex scroll-mt-8 flex-col gap-2"
+    >
       <h3 id={headingId} className="font-medium font-mono text-sm">
         {fn.name}
       </h3>
@@ -218,11 +296,14 @@ export function ApiReference({
 }: {
   entries: ReadonlyArray<ApiPart | ApiFunction>
 }): React.ReactElement {
+  const openPart = entries.find(
+    (entry) => entry.kind === "part" && Object.keys(entry.props).length > 0
+  )
   return (
     <div className="flex flex-col gap-8">
       {entries.map((entry) =>
         entry.kind === "part" ? (
-          <PartReference key={entry.name} part={entry} />
+          <PartReference key={entry.name} part={entry} open={entry === openPart} />
         ) : (
           <FunctionReference key={entry.name} fn={entry} />
         )

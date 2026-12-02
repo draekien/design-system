@@ -102,6 +102,10 @@ export type LockupDocs = {
 
 export type ItemDocs = ComponentDocs | LibDocs
 
+export function apiEntryId(name: string): string {
+  return `api-${name}`
+}
+
 export function consumerSource(source: string): string {
   return source.replaceAll(/(from "@\/[^"]+)\.tsx?"/g, '$1"')
 }

@@ -1,7 +1,9 @@
 import type * as React from "react"
 import { cn } from "@/lib/cn.ts"
+import { Disclosure } from "./disclosure.tsx"
 import {
   type Changelog,
+  type ChangelogDay,
   changelogByDate,
   type ItemMeta,
   type ItemStatus,
@@ -47,10 +49,30 @@ export function ItemMetaList({
   )
 }
 
+const recentChangeDays = 3
+
 export function ItemChanges({ changelog }: { changelog: Changelog }): React.ReactElement {
+  const days = changelogByDate(changelog)
+  const older = days.slice(recentChangeDays)
   return (
-    <ol className="flex max-w-2xl flex-col text-sm">
-      {changelogByDate(changelog).map((day) => (
+    <div className="flex max-w-2xl flex-col gap-related">
+      <ChangeDays days={days.slice(0, recentChangeDays)} />
+      {older.length === 0 ? null : (
+        <Disclosure
+          label="Older changes"
+          count={older.reduce((total, day) => total + day.descriptions.length, 0)}
+        >
+          <ChangeDays days={older} />
+        </Disclosure>
+      )}
+    </div>
+  )
+}
+
+function ChangeDays({ days }: { days: ReadonlyArray<ChangelogDay> }): React.ReactElement {
+  return (
+    <ol className="flex flex-col text-sm">
+      {days.map((day) => (
         <li
           key={day.date}
           className="grid grid-cols-[7rem_minmax(0,1fr)] gap-3 border-b py-2.5 first:pt-0 last:border-b-0"
