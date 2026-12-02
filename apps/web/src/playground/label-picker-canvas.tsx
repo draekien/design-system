@@ -46,7 +46,7 @@ function FieldDrawing({
       {labels.map((label) => (
         <Chip
           key={label.name}
-          shape="square"
+          shape="badge"
           className={cn(focusedChip === label.name && "outline-2 outline-ring outline-offset-0")}
         >
           <ChipName>{label.name}</ChipName>
@@ -278,9 +278,9 @@ function labelPickerDrawing(state: FixtureState): Drawing {
       n: 3,
       name: "Chip (Combobox.Chip)",
       depth: 1,
-      note: "One label as a square chip, 8px from the next",
+      note: "One label as a badge chip, 8px from the next",
       specimen: (
-        <Chip shape="square">
+        <Chip shape="badge">
           <ChipName>{security.name}</ChipName>
         </Chip>
       ),
@@ -298,7 +298,7 @@ function labelPickerDrawing(state: FixtureState): Drawing {
       depth: 2,
       note: "Remove Security, in a tooltip; its space is kept at rest",
       specimen: (
-        <Chip shape="square">
+        <Chip shape="badge">
           <ChipName>{security.name}</ChipName>
           <ChipAction label={`Remove ${security.name}`} tabIndex={-1} />
         </Chip>

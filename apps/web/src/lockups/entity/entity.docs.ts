@@ -48,7 +48,7 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
       name: "entity-sentence",
       title: "In a sentence",
       description:
-        "A person as a pill chip and a team as a square chip, each on the text's baseline.",
+        "A person as a pill chip and a team as a badge chip, each on the text's baseline.",
       Preview: EntitySentence,
       source: requireSource(sources, "./entity-sentence.tsx"),
     },

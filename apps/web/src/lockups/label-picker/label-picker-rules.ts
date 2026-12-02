@@ -3,9 +3,9 @@ import type { labelPickerStory } from "./label-picker-story.ts"
 
 export const labelPickerRules: ReadonlyArray<Rule<StoryGoal<typeof labelPickerStory>>> = [
   {
-    rule: "The Labels field draws the record's labels as square chips, 8px apart, so they read without opening anything.",
+    rule: "The Labels field draws the record's labels as badge chips, 8px apart, so they read without opening anything.",
     source:
-      "Design rules: Goals (the top goal reads without opening anything); chip-rules.ts rule 1; square chips are the developer's answer, 2026-12-01",
+      "Design rules: Goals (the top goal reads without opening anything); chip-rules.ts rule 1; badge chips (then named square) are the developer's answer, 2026-12-01",
     serves: "See the record's labels",
   },
   {

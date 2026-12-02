@@ -8,12 +8,13 @@ import type {
 } from "@/components/chip.tsx"
 import type { PreviewCardTrigger } from "@/components/preview-card.tsx"
 import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
+import { ChipBadge } from "./chip-badge.tsx"
 import { ChipFilter } from "./chip-filter.tsx"
 import { ChipInput } from "./chip-input.tsx"
 import { ChipLabels } from "./chip-labels.tsx"
 import { ChipMediaExample } from "./chip-media.tsx"
 import { ChipRemovable } from "./chip-removable.tsx"
-import { ChipSquare } from "./chip-square.tsx"
+import { ChipToggle } from "./chip-toggle.tsx"
 
 export const chipSources = import.meta.glob<string>("./*.tsx", {
   query: "?raw",
@@ -78,7 +79,7 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
       name: "chip-input",
       title: "Input",
       description:
-        "Square chips in a Base UI Combobox: render each Combobox.Chip as a Chip and each Combobox.ChipRemove as a ChipAction named Remove and the label. Backspace in the empty input removes the last label, and the left arrow moves to the labels; the line under the field says so while it has focus.",
+        "Badge chips in a Base UI Combobox: render each Combobox.Chip as a Chip and each Combobox.ChipRemove as a ChipAction named Remove and the label. Backspace in the empty input removes the last label, and the left arrow moves to the labels; the line under the field says so while it has focus.",
       Preview: ChipInput,
       source: requireSource(chipSources, "./chip-input.tsx"),
     },
@@ -86,17 +87,25 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
       name: "chip-filter",
       title: "Filter",
       description:
-        "A square chip naming its property, then a ChipSegment for the operator, drawn as a symbol named in a tooltip, and one for the value, each opening a menu, then a ChipAction that clears the filter. The chip draws a 3:1 edge and a divider before each part you can press.",
+        "A badge chip naming its property, then a ChipSegment for the operator, drawn as a symbol named in a tooltip, and one for the value, each opening a menu, then a ChipAction that clears the filter. The chip draws a 3:1 edge and a divider before each part you can press.",
       Preview: ChipFilter,
       source: requireSource(chipSources, "./chip-filter.tsx"),
     },
     {
-      name: "chip-square",
-      title: "Square",
+      name: "chip-toggle",
+      title: "Toggle",
       description:
-        'shape="square" gives a chip 6px corners, such as beside square controls in a toolbar; pass the same shape to ChipMore.',
-      Preview: ChipSquare,
-      source: requireSource(chipSources, "./chip-square.tsx"),
+        "Render a badge chip as a Base UI Toggle in a ToggleGroup with multiple, one per choice that is on or off, such as each property a row shows. A pressed chip draws an Ink edge, word and eye; an unpressed one a 3:1 edge, Muted Ink and a struck-through eye.",
+      Preview: ChipToggle,
+      source: requireSource(chipSources, "./chip-toggle.tsx"),
+    },
+    {
+      name: "chip-badge",
+      title: "Badge",
+      description:
+        'shape="badge" gives a chip 6px corners, such as beside square controls in a toolbar; pass the same shape to ChipMore.',
+      Preview: ChipBadge,
+      source: requireSource(chipSources, "./chip-badge.tsx"),
     },
   ],
   api: [
@@ -114,7 +123,7 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
           description: "The element to render, such as a Popover.Trigger.",
         },
         shape: {
-          type: '"pill" | "square"',
+          type: '"pill" | "badge"',
           required: false,
           default: '"pill"',
           description: "Round ends, or 6px corners; a ChipAction inside follows it.",
@@ -188,7 +197,7 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
             "The property's noun in each plural form, such as { one: 'label', other: 'labels' }.",
         },
         shape: {
-          type: '"pill" | "square"',
+          type: '"pill" | "badge"',
           required: false,
           default: '"pill"',
           description: "The shape of the run it ends; its chips take it.",

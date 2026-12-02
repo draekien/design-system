@@ -153,7 +153,7 @@ A table row is square. A list row's tint is a leaf shape and takes `--radius-sm`
 
 Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and turns off nesting.
 
-Circles (`rounded-full`) are exempt: status dots, initials and chips, which are pills unless `shape="square"` gives them `--radius-sm`. A chip's `ChipAction` follows its shape. This is this design system's own decision.
+Circles (`rounded-full`) are exempt: status dots, initials and chips, which are pills unless `shape="badge"` gives them `--radius-sm`. A chip's `ChipAction` follows its shape. This is this design system's own decision.
 
 A container's radius is a token:
 
@@ -216,6 +216,8 @@ While data loads, every rank 1 and 2 slot draws a placeholder at its loaded size
 An action ends by stating its result on the surface it started from, naming what changed and how many, such as Reminder sent for 3 invoices; a failed action states its error as the error rule under Rules adopted without a component yet says. This follows the Peak-End Rule. Stories: table, bullet, popover-card.
 
 Help sits on the control it explains: an icon-only control's tooltip names its action, and its key when it has one, and no surface depends on a separate guide to reach its primary action. This follows the Paradox of the Active User. Stories: list, table, bullet, record-card, popover-card.
+
+A control, group or field draws no supporting text. Add one line only when it states what the caller cannot see on the surface and needs before acting: why a control is unavailable or data is withheld, and who can change that; a result that cannot be undone; or a format or limit the name cannot hold. Never write supporting text that repeats a name or heading, describes what does not change, or explains what the surface already shows. This follows Quiet; the cases allowed are this design system's own decision. Stories: every story.
 
 ## Rules adopted without a component yet
 

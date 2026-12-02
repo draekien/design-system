@@ -101,7 +101,7 @@ export function ChipFilter(): React.ReactElement {
           Add Label filter
         </button>
       ) : (
-        <Chip shape="square" role="group" aria-label="Label filter">
+        <Chip shape="badge" role="group" aria-label="Label filter">
           <ChipName>Label</ChipName>
           <Menu.Root>
             <Menu.Trigger render={<ChipSegment label={operator.name} />}>

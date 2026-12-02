@@ -119,7 +119,7 @@ function StatesView({ state }: { state: FixtureState }) {
           </StatesSection>
           <StatesSection
             title="In a sentence"
-            description="A 20px chip on the text's baseline, so the line keeps its height; a pill for a person, square for a team"
+            description="A 20px chip on the text's baseline, so the line keeps its height; a pill for a person, a badge for a team"
           >
             <div className="flex flex-wrap items-start gap-8">
               <Specimen label="At rest" className="w-72">
@@ -244,7 +244,7 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       n: 5,
       name: "Chip",
       depth: 1,
-      note: "In a sentence: 20px, the name on the text's baseline; square for a team",
+      note: "In a sentence: 20px, the name on the text's baseline; a badge for a team",
       specimen: <EntityChip entity={securityTeam} />,
     },
     { n: 6, name: "ChipMedia", depth: 2, note: "A 16px avatar" },

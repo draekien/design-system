@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router"
 import { type SampleLabel, sampleRecordLabels } from "@workspace/fixtures/labels.ts"
-import { sampleRecords } from "@workspace/fixtures/records.ts"
+import { type SampleRecord, sampleRecords } from "@workspace/fixtures/records.ts"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
 import * as React from "react"
 import { CardDescription, CardName, CardSubject } from "@/components/card.tsx"
@@ -18,7 +18,10 @@ import {
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
 import { cn } from "@/lib/cn.ts"
 import { RetryLink } from "../../experiments/wireframe-parts.tsx"
+import { ownerEntity } from "../list/datasets.tsx"
 import { textLink } from "../lockup-styles.ts"
+import { DisplayOptions } from "./display-options.tsx"
+import { defaultShown, type RowProperty } from "./row-properties.ts"
 
 const shownLabels = 2
 
@@ -28,6 +31,8 @@ export type LabelAnchors = Readonly<{
   chip?: number
   more?: number
   missing?: number
+  display?: number
+  list?: number
 }>
 
 function labelsOf(recordId: string): ReadonlyArray<SampleLabel> {
@@ -109,46 +114,73 @@ function missingOf(state: FixtureState, recordId: string): "unavailable" | "hidd
 
 const firstWithMore = sampleRecords.find((record) => labelsOf(record.id).length > shownLabels)?.id
 
-/** The policy records list with each record's labels, in `state`. */
+function RowCells({
+  record,
+  shown,
+  labels,
+}: {
+  record: SampleRecord
+  shown: ReadonlyArray<RowProperty>
+  labels: React.ReactNode
+}) {
+  return (
+    <>
+      <ListRowSubject className="min-w-list-name-min">
+        {shown.includes("id") ? <ListRowId narrow="hide">{record.id}</ListRowId> : null}
+        <ListRowName>{record.title}</ListRowName>
+      </ListRowSubject>
+      {shown.includes("owner") ? (
+        <ListRowFact narrow="abbreviate">{ownerEntity(record.owner)}</ListRowFact>
+      ) : null}
+      {shown.includes("labels") ? labels : null}
+    </>
+  )
+}
+
+/** The policy records list with each record's `shown` properties, in `state`. */
 export function LabelList({
   state,
+  shown = defaultShown,
   anchors,
   reasonId,
 }: {
   state: Exclude<FixtureState, "error" | "loading">
+  shown?: ReadonlyArray<RowProperty>
   anchors?: LabelAnchors
   reasonId?: string
 }): React.ReactElement {
   return (
     <List aria-label="Policy records">
       {sampleRecords.map((record, index) => {
-        const missing = missingOf(state, record.id)
+        const missing = shown.includes("labels") ? missingOf(state, record.id) : null
         return (
           <ListRow key={record.id} value={record.id}>
             <ListRowLink
               href={`#${record.id}`}
               aria-describedby={missing === null ? undefined : reasonId}
             >
-              <ListRowSubject className="min-w-list-name-min">
-                <ListRowId narrow="hide">{record.id}</ListRowId>
-                <ListRowName>{record.title}</ListRowName>
-              </ListRowSubject>
-              {missing === null ? (
-                <ListRowFact
-                  narrow="abbreviate"
-                  data-anchor={index === 0 ? anchors?.fact : undefined}
-                >
-                  <LabelChips
-                    labels={labelsOf(record.id)}
-                    anchors={{
-                      chip: index === 0 ? anchors?.chip : undefined,
-                      more: record.id === firstWithMore ? anchors?.more : undefined,
-                    }}
-                  />
-                </ListRowFact>
-              ) : (
-                <ListRowFact missing={missing} data-anchor={anchors?.missing} />
-              )}
+              <RowCells
+                record={record}
+                shown={shown}
+                labels={
+                  missing === null ? (
+                    <ListRowFact
+                      narrow="abbreviate"
+                      data-anchor={index === 0 ? anchors?.fact : undefined}
+                    >
+                      <LabelChips
+                        labels={labelsOf(record.id)}
+                        anchors={{
+                          chip: index === 0 ? anchors?.chip : undefined,
+                          more: record.id === firstWithMore ? anchors?.more : undefined,
+                        }}
+                      />
+                    </ListRowFact>
+                  ) : (
+                    <ListRowFact missing={missing} data-anchor={anchors?.missing} />
+                  )
+                }
+              />
             </ListRowLink>
           </ListRow>
         )
@@ -157,18 +189,26 @@ export function LabelList({
   )
 }
 
-function LabelListLoading() {
+function LabelListLoading({
+  shown,
+  anchor,
+}: {
+  shown: ReadonlyArray<RowProperty>
+  anchor?: number
+}) {
   return (
-    <List aria-label="Policy records" aria-busy>
+    <List aria-label="Policy records" aria-busy data-anchor={anchor}>
       {sampleRecords.map((record) => (
         <ListRowLoading key={record.id}>
-          <ListRowSubject className="min-w-list-name-min">
-            <ListRowId narrow="hide">{record.id}</ListRowId>
-            <ListRowName>{record.title}</ListRowName>
-          </ListRowSubject>
-          <ListRowFact narrow="abbreviate">
-            <LabelChips labels={labelsOf(record.id)} />
-          </ListRowFact>
+          <RowCells
+            record={record}
+            shown={shown}
+            labels={
+              <ListRowFact narrow="abbreviate">
+                <LabelChips labels={labelsOf(record.id)} />
+              </ListRowFact>
+            }
+          />
         </ListRowLoading>
       ))}
     </List>
@@ -211,22 +251,57 @@ export function LabelListError(): React.ReactElement {
   )
 }
 
-/** The chip lockup: the policy records list in `state`. */
-export function LabelListLockup({ state }: { state: FixtureState }): React.ReactElement {
+/**
+ * The chip lockup: the policy records list in `state`, under a Display button whose popover
+ * chooses the properties each row shows. `anchors` marks the parts a constellation connects to.
+ */
+export function LabelListLockup({
+  state,
+  anchors,
+  className,
+}: {
+  state: FixtureState
+  anchors?: LabelAnchors
+  className?: string
+}): React.ReactElement {
+  const [shown, setShown] = React.useState(defaultShown)
+  return (
+    <div className={cn("flex flex-col gap-related pointer-coarse:gap-hit-outset", className)}>
+      <div className="flex justify-end">
+        <span data-anchor={anchors?.display} className="inline-flex">
+          <DisplayOptions shown={shown} onShownChange={setShown} />
+        </span>
+      </div>
+      {state === "error" ? (
+        <LabelListError />
+      ) : (
+        <LabelListBody state={state} shown={shown} anchors={anchors} />
+      )}
+    </div>
+  )
+}
+
+function LabelListBody({
+  state,
+  shown,
+  anchors,
+}: {
+  state: Exclude<FixtureState, "error">
+  shown: ReadonlyArray<RowProperty>
+  anchors?: LabelAnchors
+}) {
   const reasonId = React.useId()
   switch (state) {
-    case "error":
-      return <LabelListError />
     case "loading":
-      return <LabelListLoading />
+      return <LabelListLoading shown={shown} anchor={anchors?.list} />
     case "loaded":
-      return <LabelList state={state} />
+      return <LabelList state={state} shown={shown} anchors={anchors} />
     case "partial":
     case "no-permission":
       return (
         <div className="flex flex-col gap-section">
-          <LabelList state={state} reasonId={reasonId} />
-          <MissingLabelsMessage state={state} id={reasonId} />
+          <LabelList state={state} shown={shown} anchors={anchors} reasonId={reasonId} />
+          {shown.includes("labels") ? <MissingLabelsMessage state={state} id={reasonId} /> : null}
         </div>
       )
   }

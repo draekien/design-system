@@ -38,7 +38,7 @@ import { Chip, ChipAction, ChipName } from "@/components/chip"`,
       {value.map((label) => (
         <Combobox.Chip
           key={label.name}
-          render={<Chip shape="square" />}
+          render={<Chip shape="badge" />}
           aria-description="Press Backspace or Delete to remove"
         >
           <ChipName>{label.name}</ChipName>
@@ -52,7 +52,7 @@ import { Chip, ChipAction, ChipName } from "@/components/chip"`,
 </Combobox.Root>
 <p id={hintId}>Backspace removes the last label. Left arrow moves to the labels.</p>`,
     description:
-      "Render each Combobox.Chip as a square Chip and each Combobox.ChipRemove as a ChipAction named Remove and the label; ignore the escape-key change, or Escape on a closed list clears every label. Backspace in the empty input removes the last label; say so under the field while it has focus.",
+      "Render each Combobox.Chip as a badge Chip and each Combobox.ChipRemove as a ChipAction named Remove and the label; ignore the escape-key change, or Escape on a closed list clears every label. Backspace in the empty input removes the last label; say so under the field while it has focus.",
   },
   composition: {
     name: "Combobox.Root",

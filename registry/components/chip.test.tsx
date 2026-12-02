@@ -25,6 +25,18 @@ describe("Chip", () => {
 
     expect(screen.getByRole("button", { name: "Security" })).toBeTruthy()
   })
+
+  it("dims only a disabled toggle, not a chip rendered as another disabled control", () => {
+    render(
+      <Chip render={<button type="button" data-disabled="" />}>
+        <ChipName>Security</ChipName>
+      </Chip>
+    )
+
+    const classes = screen.getByRole("button", { name: "Security" }).className.split(" ")
+    expect(classes).not.toContain("data-disabled:opacity-50")
+    expect(classes).not.toContain("data-disabled:cursor-not-allowed")
+  })
 })
 
 describe("ChipMedia", () => {
@@ -128,7 +140,7 @@ describe("ChipMore", () => {
 
 function LabelFilter() {
   return (
-    <Chip shape="square" role="group" aria-label="Label filter">
+    <Chip shape="badge" role="group" aria-label="Label filter">
       <ChipName>Label</ChipName>
       <Menu.Root>
         <Menu.Trigger render={<ChipSegment label="includes any of" />}>

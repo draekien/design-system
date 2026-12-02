@@ -80,10 +80,10 @@ export const chipLockup: Lockup = {
   title: "Chip",
   group: null,
   description:
-    "A record's labels on its row: two chips, then +N, each with a hover card saying what its label marks.",
+    "A record's labels on its row: two chips, then +N, each with a hover card saying what its label marks; a Display popover of toggle chips chooses the properties each row shows.",
   page: "/playground/lockups/chip",
   story: chipStory,
-  components: ["chip", "list", "card", "preview-card"].map(requireRegistryItem),
+  components: ["chip", "list", "entity", "card", "preview-card"].map(requireRegistryItem),
 }
 
 export const labelPickerLockup: Lockup = {
@@ -91,7 +91,7 @@ export const labelPickerLockup: Lockup = {
   title: "Label picker",
   group: null,
   description:
-    "A record's Labels field: its labels as square chips in a combobox, where typing adds a label and Backspace removes the last.",
+    "A record's Labels field: its labels as badge chips in a combobox, where typing adds a label and Backspace removes the last.",
   page: "/playground/lockups/label-picker",
   story: labelPickerStory,
   components: ["chip"].map(requireRegistryItem),

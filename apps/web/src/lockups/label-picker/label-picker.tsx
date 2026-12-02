@@ -57,7 +57,7 @@ function changeOf(
 }
 
 /**
- * A record's Labels field: its labels as square chips in a combobox. Typing filters the labels and
+ * A record's Labels field: its labels as badge chips in a combobox. Typing filters the labels and
  * picking one adds it; Backspace in the empty input removes the last label. With `readOnly` it
  * draws the chips alone.
  */
@@ -120,7 +120,7 @@ export function LabelPicker({
         <ul aria-labelledby={headingId} className="flex flex-wrap gap-related">
           {labels.slice(0, 2).map((label) => (
             <li key={label.name} className="flex">
-              <Chip shape="square">
+              <Chip shape="badge">
                 <ChipName>{label.name}</ChipName>
               </Chip>
             </li>
@@ -128,7 +128,7 @@ export function LabelPicker({
           {labels.length > 2 ? (
             <li className="flex">
               <ChipMore
-                shape="square"
+                shape="badge"
                 values={labels.slice(2).map(labelName)}
                 noun={{ one: "label", other: "labels" }}
               />
@@ -176,7 +176,7 @@ export function LabelPicker({
                 key={label.name}
                 render={
                   <Chip
-                    shape="square"
+                    shape="badge"
                     data-anchor={index === 0 ? anchors?.chip : undefined}
                     className="focus-visible:outline-offset-0"
                   />
