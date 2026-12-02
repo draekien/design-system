@@ -7,8 +7,8 @@ export function CnSpacing(): React.ReactElement {
   return (
     <div className="flex flex-col gap-2 text-sm">
       <div className={className}>
-        <span>Mira Okafor</span>
-        <span className="text-muted-foreground">Security</span>
+        <span className="text-muted-foreground">REC-104</span>
+        <span>Quarterly access review</span>
       </div>
       <code className="text-muted-foreground text-xs">{className}</code>
     </div>

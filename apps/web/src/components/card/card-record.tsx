@@ -1,4 +1,7 @@
+import { Briefcase01Icon, Folder01Icon, UserGroupIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 import type * as React from "react"
+import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet.tsx"
 import {
   Card,
   CardAside,
@@ -11,6 +14,8 @@ import {
   CardName,
   CardSubject,
 } from "@/components/card.tsx"
+import { Entity, EntityMedia, EntityName } from "@/components/entity.tsx"
+import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
 import { Status, StatusMedia, StatusName } from "@/components/status.tsx"
 
 export function CardRecord(): React.ReactElement {
@@ -34,9 +39,45 @@ export function CardRecord(): React.ReactElement {
           </Status>
         </CardAside>
         <CardFacts>
-          <CardFact label="Owner">Mira Okafor</CardFact>
+          <CardFact label="Owner">
+            <PreviewCard>
+              <PreviewCardTrigger className="relative z-raised min-w-0 justify-start [&:hover_[data-slot=entity-name]]:underline [&:hover_[data-slot=entity-name]]:underline-offset-2">
+                <Entity>
+                  <EntityMedia>MO</EntityMedia>
+                  <EntityName>Mira Okafor</EntityName>
+                </Entity>
+              </PreviewCardTrigger>
+              <PreviewCardContent>
+                <CardSubject>
+                  <span className="flex min-w-0 items-center gap-related">
+                    <EntityMedia>MO</EntityMedia>
+                    <CardName>Mira Okafor</CardName>
+                  </span>
+                </CardSubject>
+                <CardFacts layout="bullets">
+                  <CardFact
+                    label="Role"
+                    icon={<HugeiconsIcon icon={Briefcase01Icon} strokeWidth={1.75} />}
+                  >
+                    Security lead
+                  </CardFact>
+                  <CardFact
+                    label="Team"
+                    icon={<HugeiconsIcon icon={UserGroupIcon} strokeWidth={1.75} />}
+                  >
+                    Security team
+                  </CardFact>
+                </CardFacts>
+              </PreviewCardContent>
+            </PreviewCard>
+          </CardFact>
           <CardFact label="Workspace" narrow="hide">
-            Security
+            <Bullet>
+              <BulletMedia>
+                <HugeiconsIcon icon={Folder01Icon} />
+              </BulletMedia>
+              <BulletLabel>Security</BulletLabel>
+            </Bullet>
           </CardFact>
         </CardFacts>
       </Card>

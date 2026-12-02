@@ -21,6 +21,8 @@ import {
   WorkspaceCard,
   WorkspaceContent,
 } from "../lockups/bullet/details-panel.tsx"
+import { mira } from "../lockups/entity/entity-data.ts"
+import { EntityCard, EntityChip } from "../lockups/entity/entity-people.tsx"
 import { cardSurface, previewCardSpecimen } from "../lockups/lockup-styles.ts"
 import { menuItem, menuSurface } from "../lockups/table/table-styles.ts"
 import { Constellation, type ConstellationGroup, type ConstellationPart } from "./constellation.tsx"
@@ -315,6 +317,28 @@ function panelDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
         </Card>
       ),
     },
+    ...(canEdit
+      ? []
+      : [
+          {
+            n: 9,
+            name: "EntityChip",
+            depth: 1,
+            note: "The owner in the sentence saying who may change the priority: a 20px chip linking to their profile",
+            specimen: <EntityChip entity={mira} />,
+          },
+          {
+            n: 10,
+            name: "PreviewCard",
+            depth: 2,
+            note: "The owner's role and team, on hover after 300ms or on focus",
+            specimen: (
+              <Card className={previewCardSpecimen}>
+                <EntityCard entity={mira} />
+              </Card>
+            ),
+          },
+        ]),
   ]
 
   const groups: ReadonlyArray<ConstellationGroup> = [
@@ -328,6 +352,7 @@ function panelDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
         { part: 3, anchor: 3 },
         ...(hasReviewers ? [{ part: 4, anchor: 4 }] : []),
         { part: 5, anchor: 5 },
+        ...(canEdit ? [] : [{ part: 9, anchor: 9 }]),
       ],
     },
     ...(canEdit
@@ -348,7 +373,11 @@ function panelDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       summary: "More about the one value the bullet names",
       reveal: "revealed",
       gesture: hasReviewers ? "Hover; press for reviewers" : "Hover",
-      links: [...(hasReviewers ? [{ part: 7, anchor: 7 }] : []), { part: 8, anchor: 8 }],
+      links: [
+        ...(hasReviewers ? [{ part: 7, anchor: 7 }] : []),
+        { part: 8, anchor: 8 },
+        ...(canEdit ? [] : [{ part: 10, anchor: 9 }]),
+      ],
     },
   ]
 
@@ -366,6 +395,7 @@ function panelDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
             priority: canEdit ? 6 : undefined,
             reviewers: hasReviewers ? 7 : undefined,
             workspace: 8,
+            owner: canEdit ? undefined : 9,
           }}
         >
           <DetailsPanel state={state} />

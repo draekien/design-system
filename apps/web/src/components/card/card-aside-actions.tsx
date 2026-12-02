@@ -1,6 +1,11 @@
 import { Menu } from "@base-ui/react/menu"
 import { Tooltip } from "@base-ui/react/tooltip"
-import { MoreVerticalIcon, PinIcon } from "@hugeicons/core-free-icons"
+import {
+  Briefcase01Icon,
+  MoreVerticalIcon,
+  PinIcon,
+  UserGroupIcon,
+} from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type * as React from "react"
 import {
@@ -14,6 +19,8 @@ import {
   CardName,
   CardSubject,
 } from "@/components/card.tsx"
+import { Entity, EntityMedia, EntityName } from "@/components/entity.tsx"
+import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
 
 const menuItem =
   "flex min-h-8 w-full cursor-default items-center rounded-sm px-2 text-left text-sm outline-hidden data-highlighted:bg-muted pointer-coarse:min-h-11"
@@ -68,7 +75,38 @@ export function CardAsideActions(): React.ReactElement {
           <span className="text-muted-foreground text-xs">Draft</span>
         </CardAside>
         <CardFacts>
-          <CardFact label="Owner">Mira Okafor</CardFact>
+          <CardFact label="Owner">
+            <PreviewCard>
+              <PreviewCardTrigger className="relative z-raised min-w-0 justify-start [&:hover_[data-slot=entity-name]]:underline [&:hover_[data-slot=entity-name]]:underline-offset-2">
+                <Entity>
+                  <EntityMedia>MO</EntityMedia>
+                  <EntityName>Mira Okafor</EntityName>
+                </Entity>
+              </PreviewCardTrigger>
+              <PreviewCardContent>
+                <CardSubject>
+                  <span className="flex min-w-0 items-center gap-related">
+                    <EntityMedia>MO</EntityMedia>
+                    <CardName>Mira Okafor</CardName>
+                  </span>
+                </CardSubject>
+                <CardFacts layout="bullets">
+                  <CardFact
+                    label="Role"
+                    icon={<HugeiconsIcon icon={Briefcase01Icon} strokeWidth={1.75} />}
+                  >
+                    Security lead
+                  </CardFact>
+                  <CardFact
+                    label="Team"
+                    icon={<HugeiconsIcon icon={UserGroupIcon} strokeWidth={1.75} />}
+                  >
+                    Security team
+                  </CardFact>
+                </CardFacts>
+              </PreviewCardContent>
+            </PreviewCard>
+          </CardFact>
         </CardFacts>
       </Card>
     </div>

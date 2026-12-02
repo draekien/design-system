@@ -31,6 +31,8 @@ import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet.tsx"
 import { cn } from "@/lib/cn.ts"
 import { Bar, ErrorMessage, RetryLink } from "../../experiments/wireframe-parts.tsx"
 import { PeopleGroup, PeoplePopup } from "../avatar/people.tsx"
+import { mira } from "../entity/entity-data.ts"
+import { EntityChip } from "../entity/entity-people.tsx"
 import { menuItem, menuSurface } from "../table/table-styles.ts"
 
 const record = detailsRecord()
@@ -60,6 +62,7 @@ export type Anchors = Readonly<{
   priority?: number
   reviewers?: number
   workspace?: number
+  owner?: number
 }>
 
 const AnchorsContext = React.createContext<Anchors | null>(null)
@@ -141,6 +144,7 @@ export function DetailsPanel({
   state: "loaded" | "partial" | "no-permission"
 }): React.ReactElement {
   const titleId = React.useId()
+  const anchors = React.use(AnchorsContext)
   const canEdit = state !== "no-permission"
   const values: Readonly<Record<(typeof properties)[number], React.ReactNode>> = {
     Priority: <PriorityBullet canEdit={canEdit} />,
@@ -173,8 +177,9 @@ export function DetailsPanel({
         ))}
       </dl>
       {canEdit ? null : (
-        <p className="text-muted-foreground text-xs">
-          Only {details.owner.name}, the record's owner, can change its priority.
+        <p className="text-muted-foreground text-xs leading-5">
+          Only <EntityChip entity={mira} anchor={anchors?.owner} />, the record's owner, can change
+          its priority.
         </p>
       )}
     </article>

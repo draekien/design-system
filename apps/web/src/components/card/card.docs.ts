@@ -53,7 +53,7 @@ export const cardDocs: ComponentDocs = {
   </CardSubject>
   <CardAside>In review</CardAside>
   <CardFacts>
-    <CardFact label="Owner">Mira Okafor</CardFact>
+    <CardFact label="Workspace">Billing</CardFact>
   </CardFacts>
 </Card>`,
     description:

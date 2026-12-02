@@ -2,6 +2,8 @@ import { Flag03Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type * as React from "react"
 import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet.tsx"
+import { mira } from "../entity/entity-data.ts"
+import { EntityChip } from "../entity/entity-people.tsx"
 
 export function BulletReadonly(): React.ReactElement {
   return (
@@ -17,8 +19,8 @@ export function BulletReadonly(): React.ReactElement {
           </Bullet>
         </dd>
       </dl>
-      <p className="text-muted-foreground text-xs">
-        Only Mira Okafor, the record's owner, can change its priority.
+      <p className="text-muted-foreground text-xs leading-5">
+        Only <EntityChip entity={mira} />, the record's owner, can change its priority.
       </p>
     </div>
   )
