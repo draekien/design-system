@@ -9,9 +9,8 @@ export type MeterProps = Omit<BaseMeter.Root.Props, "children" | "locale"> & {
 }
 
 /**
- * A measurement within a known range, drawn as a 64px bar and its value, such as how much of an
- * invoice is paid. Name it with `aria-label`. In an abbreviated `ListRowFact` the bar is dropped
- * and the value stays.
+ * A measurement within a known range, such as how much of an invoice is paid. Name it with
+ * `aria-label`. In an abbreviated `ListRowFact` the bar is dropped and the value stays.
  */
 export function Meter({ locale = "en", className, ...props }: MeterProps): React.ReactElement {
   return (

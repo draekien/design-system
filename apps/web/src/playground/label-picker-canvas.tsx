@@ -144,17 +144,14 @@ const narrowSpecimens = [
 function StatesView({ state }: { state: FixtureState }) {
   if (state !== "loaded") {
     return (
-      <StatesSection title={stateTitle[state]} description={stateDescription[state]}>
+      <StatesSection title={stateTitle[state]}>
         <LabelPickerLockup state={state} />
       </StatesSection>
     )
   }
   return (
     <div className="flex flex-col gap-12">
-      <StatesSection
-        title="Interaction states"
-        description="The field at rest, with the pointer over it, while typing, and with a chip reached by the left arrow"
-      >
+      <StatesSection title="Interaction states">
         <div className="flex flex-wrap items-start gap-8">
           <Specimen label="At rest: the edge and Add label…">
             {fieldLabel}
@@ -192,10 +189,7 @@ function StatesView({ state }: { state: FixtureState }) {
           </Specimen>
         </div>
       </StatesSection>
-      <StatesSection
-        title="Narrow widths"
-        description="The chips wrap; on a touch screen wrapped lines sit 20px apart so no two remove buttons' hit areas overlap"
-      >
+      <StatesSection title="Narrow widths">
         <div className="flex flex-wrap items-start gap-8">
           {narrowSpecimens.map((specimen) => (
             <Specimen key={specimen.label} label={specimen.label} className={specimen.width}>

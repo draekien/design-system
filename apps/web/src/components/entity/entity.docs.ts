@@ -1,7 +1,9 @@
 import type { Avatar } from "@/components/avatar.tsx"
 import type { Entity, EntityDescription, EntityMedia, EntityName } from "@/components/entity.tsx"
 import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
+import { EntityInRow } from "./entity-in-row.tsx"
 import { EntityPicture } from "./entity-picture.tsx"
+import { EntitySentence } from "./entity-sentence.tsx"
 import { EntityTruncation } from "./entity-truncation.tsx"
 
 const sources = import.meta.glob<string>("./*.tsx", {
@@ -35,45 +37,54 @@ export const entityDocs: ComponentDocs = {
     {
       name: "entity-truncation",
       title: "Truncation",
-      description: "The description truncates first.",
+      description: "Use when a name and description must fit a narrow column.",
       Preview: EntityTruncation,
       source: requireSource(sources, "./entity-truncation.tsx"),
     },
     {
       name: "entity-picture",
       title: "Picture",
-      description: "A picture or initials in EntityMedia, square for a team.",
+      description: "Use when an entity needs a picture, or a square for a team.",
       Preview: EntityPicture,
       source: requireSource(sources, "./entity-picture.tsx"),
+    },
+    {
+      name: "entity-sentence",
+      title: "In a sentence",
+      description: "Use when a person or team is named inside running text.",
+      Preview: EntitySentence,
+      source: requireSource(sources, "./entity-sentence.tsx"),
+    },
+    {
+      name: "entity-in-row",
+      title: "Inside a row link",
+      description: "Use when a person is named inside a row that is itself a link.",
+      Preview: EntityInRow,
+      source: requireSource(sources, "./entity-in-row.tsx"),
     },
   ],
   api: [
     {
       kind: "part",
       name: "Entity",
-      description: "Lays out the media, the name and the description in one line.",
       spreads: span,
       props: {} satisfies ApiTable<typeof Entity, "span">,
     },
     {
       kind: "part",
       name: "EntityMedia",
-      description:
-        "An Avatar at size lg (24px) holding initials or a picture. Hidden from screen readers.",
       spreads: { label: "Avatar", href: "/playground/components/avatar" },
       props: {} satisfies ApiTable<typeof EntityMedia, typeof Avatar>,
     },
     {
       kind: "part",
       name: "EntityName",
-      description: "The entity's name, such as Mira Okafor.",
       spreads: span,
       props: {} satisfies ApiTable<typeof EntityName, "span">,
     },
     {
       kind: "part",
       name: "EntityDescription",
-      description: "One line after the name, in muted text. It truncates before the name does.",
       spreads: span,
       props: {} satisfies ApiTable<typeof EntityDescription, "span">,
     },

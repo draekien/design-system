@@ -20,7 +20,7 @@ A personal, public, open-source design system distributed as a shadcn registry f
 
 ## Positioning
 
-The rules live in how the components compose, built on Base UI's composition API, so a layout a rule forbids cannot be assembled from the parts; each rule cites the source it came from. It is a design system with its own rules and identity, not a set of generically styled shadcn components.
+The rules live in how the components compose, built on Base UI's composition API, so a layout a rule forbids cannot be assembled from the parts; each rule records the source it came from in its rules file, and the Rules page lists the design systems the rules draw from. It is a design system with its own rules and identity, not a set of generically styled shadcn components.
 
 ## Capabilities and Constraints
 
@@ -47,7 +47,7 @@ Monochrome plus one accent colour; the accent marks only what can be acted on. P
 
 1. A rule is enforced by composition before it is explained in prose.
 2. The system is defined by the relationships between components: rank, fit, placement, adjacency, spacing between types and nested radius.
-3. Every rule cites its source; a rule without one is marked as this system's own decision.
+3. Every rule records its source in its rules file; a rule without one is marked as this system's own decision. The site prints the decision, not the source.
 4. Show the data the task needs; disclose the rest on request, by mouse and by keyboard.
 5. Error and refusal copy states what went wrong, then how to fix it.
 

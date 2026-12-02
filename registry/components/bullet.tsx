@@ -13,19 +13,13 @@ const bulletClass = cn(
 
 /** Props for {@link Bullet}. */
 export type BulletProps = useRender.ComponentProps<"span"> & {
-  /**
-   * `"default"` draws a 12px label, 14px icons and 20px avatars; `"lg"` draws a 14px label,
-   * 16px icons and 24px avatars. Both keep a hit area at least 24px high, and 44px on a coarse
-   * pointer when the bullet is a button or link.
-   */
   size?: "default" | "lg"
 }
 
 /**
  * One fact on one line: `BulletMedia`, an `Avatar` or an `AvatarGroup`, and a `BulletLabel`, drawn
  * in the order they are written. Render it as a trigger, such as `render={<Menu.Trigger />}`, or as
- * a link to open something; a button or link tints on hover and while its popup is open, except a
- * hover card trigger, which draws no tint.
+ * a link to open something; a bullet that opens nothing looks the same as one that does.
  */
 export function Bullet({
   render,
@@ -47,7 +41,7 @@ export type BulletMediaProps = React.ComponentProps<"span"> & {
   label?: string
 }
 
-/** One muted icon, 14px or 16px by the bullet's size, before or after the label. */
+/** One icon before or after the label. */
 export function BulletMedia({
   label,
   className,
@@ -72,8 +66,8 @@ export function BulletMedia({
 }
 
 /**
- * The fact in words, such as "High"; it truncates before any media does. In a list, table or card
- * part that abbreviates when narrow, it moves to screen readers only and the media stays.
+ * The fact in words, such as "High". In a list, table or card part that abbreviates when narrow, it
+ * moves to screen readers only and the media stays.
  */
 export function BulletLabel({
   className,

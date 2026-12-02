@@ -25,14 +25,14 @@ export const relativeTimeDocs: ComponentDocs = {
     {
       name: "relative-time-ranges",
       title: "Ranges",
-      description: "Minutes, days and months, in the past and the future.",
+      description: "Use when a moment can fall minutes, days or months from now.",
       Preview: RelativeTimeRanges,
       source: requireSource(sources, "./relative-time-ranges.tsx"),
     },
     {
       name: "relative-time-locale",
       title: "Locale",
-      description: "One moment in three locales.",
+      description: "Use when the reader's locale is not English.",
       Preview: RelativeTimeLocale,
       source: requireSource(sources, "./relative-time-locale.tsx"),
     },
@@ -41,27 +41,22 @@ export const relativeTimeDocs: ComponentDocs = {
     {
       kind: "part",
       name: "RelativeTime",
-      description: "A moment stated relative to now, such as 2 hours ago.",
       spreads: { label: "<time>", href: null },
       props: {
         dateTime: {
           type: "string",
           required: true,
           default: null,
-          description: "The moment to state, as an ISO 8601 date-time string.",
         },
         now: {
           type: "string",
           required: true,
           default: null,
-          description:
-            "The moment to measure from, as an ISO 8601 string, so server and browser render the same text.",
         },
         locale: {
           type: "Intl.LocalesArgument",
           required: false,
           default: '"en"',
-          description: "The locale to format the text in.",
         },
       } satisfies ApiTable<typeof RelativeTime, "time">,
     },

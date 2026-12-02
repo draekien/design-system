@@ -26,14 +26,14 @@ export const meterDocs: ComponentDocs = {
     {
       name: "meter-fill",
       title: "Fill",
-      description: "Empty, part and full, each with its value printed.",
+      description: "Use to show progress toward a total.",
       Preview: MeterFill,
       source: requireSource(sources, "./meter-fill.tsx"),
     },
     {
       name: "meter-range",
       title: "Range",
-      description: "Set min and max for a range that does not start at zero.",
+      description: "Use when the range does not start at zero.",
       Preview: MeterRange,
       source: requireSource(sources, "./meter-range.tsx"),
     },
@@ -42,7 +42,6 @@ export const meterDocs: ComponentDocs = {
     {
       kind: "part",
       name: "Meter",
-      description: "A 64px bar and its formatted value for a measurement within a known range.",
       spreads: {
         label: "Base UI Meter",
         href: "https://base-ui.com/react/components/meter#api-reference",

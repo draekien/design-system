@@ -30,6 +30,8 @@ Read docs/contexts/design-rules.md before designing, building or changing a comp
 
 Read DESIGN.md before building or styling any UI in `registry` or `apps/web`.
 
+Read docs/contexts/writing.md before writing copy in a component or lockup, any text on the docs site, a rule or story, a JSDoc comment, or a registry `description`, `docs` field or changelog entry.
+
 Read docs/references/shadcn-registry-index.md before changing `registry.json`, a registry item, or how the registry is published.
 
 Read docs/contexts/component-lifecycle.md before setting or changing an item's `meta.status`.
@@ -58,7 +60,7 @@ Before editing files for a substantial task:
 
 - Turborepo monorepo managed with pnpm. Apps in `apps/`, published registry source in `registry/`, unpublished shared packages in `packages/`.
 - `apps/web`: TanStack Start on Vite, React, TypeScript, Vitest. The docs site and the `/playground/<tier>/<name>` routes, prerendered to GitHub Pages.
-- A lockup lives in `apps/web/src/lockups/<name>`, composes published components to demonstrate the rules, and is never a registry item (ADR 0005).
+- A lockup lives in `apps/web/src/lockups/<name>`, combines two or more different published components into one UI or UX pattern, is named for that pattern, and is never a registry item (ADR 0005).
 - `apps/web/src/experiments`: greyscale coded wireframes, one `/playground/experiments/<name>` page each, listed in the playground sidebar under Experiments and deployed with the site.
 - Every rule in `docs/contexts/design-rules.md` and `DESIGN.md` applies at every scale: a component's own parts follow it as a lockup's components do, and every page, specimen and example in `apps/web` follows it.
 - `registry` is the registry source, organised by tier (`tokens`, `lib`, `hooks`, `components`): every item in it is installable through `registry/registry.json`, and `apps/web` imports it as `@workspace/registry`.
@@ -79,16 +81,16 @@ Before editing files for a substantial task:
 - Run the impeccable critique, including every row of the Laws of UX tests in `docs/contexts/design-rules.md`, on every component after it is built or changed, and fix every issue it reports before its `meta.critiqued` is set.
 - Run `/simplify` and then `/code-review` on every change before committing it.
 - Show screenshots of every changed surface in a task's completion summary.
-- Every wireframe and lockup page shows its rules table, the interactive lockup and a constellation, following the `state` search param. On a playground page each part is the real `registry` export.
+- Every wireframe and lockup page shows its rules grouped by goal, the interactive lockup and a constellation, following the `state` search param. On a playground page each part is the real `registry` export.
 - A constellation draws the component at rest in the centre, one satellite per information rank around it holding that rank's parts with hover cards and panels drawn open, a connector from each part to the centre part that shows or reveals it, and a numbered parts list nesting each part under the part that contains it.
 - A constellation draws always-shown ranks with solid satellites and connectors above the centre, and revealed ranks with dashed satellites below it whose dashed connectors, labelled with the revealing gesture, appear on hover or focus.
 - A lockup page shows a States view: the component's interaction states and narrow widths, one specimen each.
-- A playground page stacks the story, the lockup, the States view, the constellation, Usage, Composition, Examples, API Reference and Rules in that order; the lockup and the States view each render in their own canvas iframe with its own width and pointer controls, the constellation in the page.
+- A playground page stacks the story, the lockup, the States view, the constellation, Usage, Composition, Examples and Rules in that order; the lockup and the States view each render in their own canvas iframe with its own width and pointer controls, the constellation in the page.
 - The lockup and the States view each have a Preview/Code toggle in their toolbar.
 - A component page shows its install command, description, a specimen with a Code toggle, Usage (an imports block, a usage block and at most 50 words of description), Composition, Examples, API Reference, its dependents and its changes; a lib page omits Composition.
-- Usage, Composition, Examples and API Reference come from `<name>.docs.ts` in `apps/web/src/components/<name>` or the lockup's folder; each example is one `<name>-<variant>.tsx` file that is both the preview and the code view.
+- Usage, Composition and Examples come from `<name>.docs.ts` in `apps/web/src/components/<name>` or the lockup's folder; a component's API Reference takes its props from `<name>.docs.ts` and its notes from the part's JSDoc in `registry`; each example is one `<name>-<variant>.tsx` file that is both the preview and the code view.
 - Type every API table with `ApiTable`, so `pnpm typecheck` fails when a part's props change.
-- An experiment page shows its story and rules table and loads its canvas through `canvas-frame.tsx`; `view` selects lockup or constellation.
+- An experiment page shows its story and its rules grouped by goal and loads its canvas through `canvas-frame.tsx`; `view` selects lockup or constellation.
 - Run tasks from the repo root: `pnpm build`, `pnpm check`, `pnpm typecheck`, `pnpm test`, `pnpm dev`.
 - Run `pnpm typecheck`, never a global `tsc`.
 - Use `pnpm exec` and `pnpm dlx`, never `npx`.

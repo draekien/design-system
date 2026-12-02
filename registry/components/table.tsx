@@ -86,27 +86,23 @@ const selectSelector = '[data-slot="table-row-select"]'
 
 /** Props for {@link Table}. */
 export type TableProps = useRender.ComponentProps<"table"> & {
-  /** The sorted column, or `null` when none is. Pass with `onSortChange` to control the sort. */
+  /** Pass with `onSortChange` to control the sort. */
   sort?: TableSort | null
-  /** The sort on first render when the sort is uncontrolled. */
   defaultSort?: TableSort | null
-  /** Called with the next sort when a sortable `TableHead` is pressed. Sort the rows yourself. */
+  /** Called when a sortable `TableHead` is pressed. The table never sorts rows; sort them yourself. */
   onSortChange?: (sort: TableSort) => void
-  /** The values of the expanded rows. Pass with `onExpandedValuesChange` to control expansion. */
+  /** Pass with `onExpandedValuesChange` to control expansion. */
   expandedValues?: ReadonlyArray<string>
-  /** The rows expanded on first render when expansion is uncontrolled. */
   defaultExpandedValues?: ReadonlyArray<string>
-  /** Called with the next expanded rows when → ← Enter Space or a `TableRowExpand` changes them. */
+  /** Called when → ← Enter Space or a `TableRowExpand` changes the expanded rows. */
   onExpandedValuesChange?: (values: ReadonlyArray<string>) => void
-  /** The values of the selected rows. Pass with `onSelectedValuesChange` to control selection. */
+  /** Pass with `onSelectedValuesChange` to control selection. */
   selectedValues?: ReadonlyArray<string>
-  /** The values selected on first render when selection is uncontrolled. */
   defaultSelectedValues?: ReadonlyArray<string>
-  /** Called with the next selection when X, Shift+Space, a row checkbox or Esc changes it. */
+  /** Called when X, Shift+Space, a row checkbox or Esc changes the selection. */
   onSelectedValuesChange?: (values: ReadonlyArray<string>) => void
-  /** The value of the peeked row, or `null` when peek is closed. Pass with `onPeekValueChange` to control peek. */
+  /** Pass with `onPeekValueChange` to control peek. The table renders no peek; render it yourself. */
   peekValue?: string | null
-  /** The row peeked on first render when peek is uncontrolled. */
   defaultPeekValue?: string | null
   /** Called when Space toggles peek, Esc closes it, or peek follows focus to another row. */
   onPeekValueChange?: (value: string | null) => void
@@ -182,9 +178,7 @@ function headerButtons(element: HTMLElement): ReadonlyArray<HTMLButtonElement> {
 }
 
 /**
- * A table for comparing values down a column. Use it in place of shadcn/ui's `Table`; its parts
- * keep their names and add the rest of the table elements, sorting, child rows, group rows,
- * selection and peek.
+ * A table for comparing values down a column, in place of shadcn/ui's `Table`.
  *
  * Pass any of `sort`, `expandedValues`, `selectedValues` or `peekValue`, or their `default` and
  * `on…Change` props, and the table becomes a treegrid with one tab stop on its rows: give each
@@ -192,15 +186,13 @@ function headerButtons(element: HTMLElement): ReadonlyArray<HTMLButtonElement> {
  * it; ← collapses it, then moves to its parent; ↑ from the first row moves to the sorted header,
  * ← → move between headers and ↓ returns to the rows; while the body has no row to focus, each
  * sortable header is a tab stop. Enter opens the row's `TableRowLink` and
- * toggles a group; Space peeks the row when the table sets a peek prop, and toggles a group; on a row without a link both act on
- * its parent. X and Shift+Space toggle selection on a row with a `TableRowSelect`; Esc closes
+ * toggles a group; Space peeks the row when the table sets a peek prop, and toggles a group; on a
+ * row without a link both act on its parent. X and Shift+Space toggle selection on a row with a `TableRowSelect`; Esc closes
  * peek, then clears the selection. The table sorts, groups and loads nothing: render the rows
  * in order, and only the children of expanded rows.
  *
- * The table names itself from its `TableCaption`. When narrower than 768px, a part marked
- * `narrow="abbreviate"` shows its short form; when narrower than 640px, a part marked
- * `narrow="hide"` is removed: mark a column's `TableHead` and its `TableCell`s alike, and keep
- * the hidden values in peek and on the row's page.
+ * Screen readers announce the table by its `TableCaption`. Mark a column's `TableHead` and its
+ * `TableCell`s alike with `narrow`, and keep hidden values in peek and on the row's page.
  */
 export function Table({
   sort: sortProp,
@@ -504,8 +496,7 @@ function useTableSelector<TSelected>(selector: (state: TableState) => TSelected)
 }
 
 /**
- * Reads the enclosing `Table`'s state and actions. Throws when called outside a `Table`. Without a
- * selector, the component re-renders on every change to the table's state, such as each arrow-key
+ * Reads the enclosing `Table`'s state and actions. Throws outside a `Table`. Without a selector, the component re-renders on every change to the table's state, such as each arrow-key
  * move. With one, it re-renders only when the selector's result changes by `Object.is`: return a
  * primitive or a value read from the table, such as `(table) => table.activeValue === value`,
  * never a new object or array.
@@ -521,8 +512,8 @@ export function useTable<TSelected>(
 }
 
 /**
- * The table's name, drawn above it. Screen readers announce the table by it; hide it with
- * `sr-only` when a heading beside the table already names it.
+ * The table's name; screen readers announce the table by it. Hide it with `sr-only` when a heading
+ * beside the table already names it.
  */
 export function TableCaption({
   render,
@@ -553,7 +544,7 @@ export function TableColumnGroup({
   })
 }
 
-/** One column, or `span` columns, of a `TableColumnGroup`; set its width with `className`. */
+/** One column, or `span` columns, of a `TableColumnGroup`. */
 export function TableColumn({
   render,
   ...props
@@ -580,7 +571,7 @@ export function TableHeader({
   return <SectionContext.Provider value="head">{element}</SectionContext.Provider>
 }
 
-/** The body rows. Use one `TableBody` per run of rows, or one for the whole table. */
+/** The body rows. */
 export function TableBody({
   render,
   ...props
@@ -720,19 +711,15 @@ function useBodyRow(
 /** Props for {@link TableRow}. */
 export type TableRowProps = useRender.ComponentProps<"tr"> & {
   /**
-   * The row's unique value. `Table` focus, expansion, selection and peek refer to rows by it.
-   * Give one to every body row of a table that sets any of those props; omit it in header and
+   * Give one to every body row of a table that sets any `Table` state prop; omit it in header and
    * footer rows.
    */
   value?: string
-  /** The row's depth: 1 for a top-level row, 2 for its children, and so on. Defaults to 1. */
+  /** Set one higher than the parent record's level on its child rows. */
   level?: number
 }
 
-/**
- * One row. In a body, give it a `value` to make it a record: a row whose `TableRowLink` opens its
- * page, or a child row under a record, drawn after it with a `level` one higher.
- */
+/** One row; a body row with a `value` is a record or a child row. */
 export function TableRow({ value, level, ...props }: TableRowProps): React.ReactElement {
   return value === undefined ? (
     <StaticRow {...props} />
@@ -792,19 +779,16 @@ function BodyRow({
 
 /** Props for {@link TableGroupRow}. */
 export type TableGroupRowProps = useRender.ComponentProps<"tr"> & {
-  /** The group's unique value; it is expanded while this value is in `expandedValues`. */
+  /** The group is expanded while this value is in `expandedValues`. */
   value: string
-  /** The values of the rows in the group, which its `TableRowSelect` selects together. */
+  /** The rows its `TableRowSelect` selects together. */
   values: ReadonlyArray<string>
-  /** The group's depth. Defaults to 1. */
   level?: number
 }
 
 /**
- * The header row of a group, such as every invoice with one status. Hold a `TableRowExpand`, the
- * group's name in a `TableHead`, and its counts and sums in the columns they total; keep them
- * when the group is collapsed. Enter and Space toggle it; render its rows after it only while it
- * is expanded, and hide a group with no rows.
+ * The header row of a group. Keep its counts and sums while the group is collapsed. Enter and Space
+ * toggle it; render its rows after it only while it is expanded, and hide a group with no rows.
  */
 export function TableGroupRow({
   value,
@@ -815,10 +799,7 @@ export function TableGroupRow({
   return <BodyRow kind="group" value={value} values={values} level={level ?? 1} {...props} />
 }
 
-/**
- * A placeholder row shown while rows load. Compose the same cells as the rows that replace it;
- * each cell with children draws a bar in their place.
- */
+/** A placeholder row for loading; compose the same cells as the rows that replace it. */
 export function TableRowLoading({
   render,
   className,
@@ -836,11 +817,7 @@ export function TableRowLoading({
   return <RowContext.Provider value={{ kind: "loading" }}>{element}</RowContext.Provider>
 }
 
-/**
- * How a column behaves when the table is narrow. `"keep"` always draws it in full. `"abbreviate"`
- * swaps its values for their short form when the table is narrower than 768px. `"hide"`
- * abbreviates it below 768px and removes it below 640px.
- */
+/** How a column behaves when the table is narrow. */
 export type TableNarrow = "keep" | "abbreviate" | "hide"
 
 const narrowClass: Readonly<Record<TableNarrow, string>> = {
@@ -852,9 +829,9 @@ const narrowClass: Readonly<Record<TableNarrow, string>> = {
 
 /** Props for {@link TableHead} and {@link TableCell}. */
 type CellOptions = {
-  /** `"end"` right-aligns the column in tabular figures, for numbers. Defaults to `"start"`. */
+  /** Set `"end"` on a numeric column. */
   align?: "start" | "end"
-  /** How the column behaves when the table is narrow. Defaults to `"keep"`. */
+  /** Set on a column's `TableHead` and `TableCell`s alike. */
   narrow?: TableNarrow
 }
 
@@ -878,15 +855,15 @@ function cellClass({ align = "start", narrow = "keep" }: CellOptions): string {
 export type TableHeadProps = Omit<useRender.ComponentProps<"th">, "align"> &
   CellOptions & {
     /**
-     * In `TableHeader`, the column's key. When the `Table` is sortable, the header becomes a
-     * button that sorts by this key and carries `aria-sort` while it is the sorted column.
+     * In `TableHeader`, the key `TableSort` names. When the `Table` is sortable, the header is a
+     * button that sorts by it and carries `aria-sort` while sorted.
      */
     column?: string
   }
 
 /**
- * A header cell. In `TableHeader` it names a column; in a body or footer row it names the row,
- * holding the row's `TableRowLink` or the group's name. Screen readers read a row by its header.
+ * A header cell. In a body or footer row it names the row; screen readers read a row by it, so hold
+ * the row's `TableRowLink` or the group's name.
  */
 export function TableHead(props: TableHeadProps): React.ReactElement {
   const section = React.useContext(SectionContext)
@@ -1036,10 +1013,7 @@ function isRowControl(children: React.ReactNode): boolean {
   )
 }
 
-/**
- * A data cell. In a `TableRowLoading` a cell with children draws a bar in their place, except a
- * `TableRowSelect` or `TableRowExpand`, which keeps its size.
- */
+/** A data cell. */
 export function TableCell({
   align,
   narrow,
@@ -1073,10 +1047,7 @@ export function TableCell({
   })
 }
 
-/**
- * One muted line under a cell's value, drawn only when the table is narrower than 640px: put a
- * hidden column's value here, such as the due date under the customer.
- */
+/** A line under a cell's value, drawn only on a narrow table; put a hidden column's value here. */
 export function TableCellDetail({
   render,
   className,
@@ -1112,10 +1083,8 @@ export type TableRowSelectProps = Omit<
 >
 
 /**
- * The row's selection checkbox; a row without one cannot be selected. In a `TableGroupRow` it
- * selects every row in the group and shows mixed while only some are. It is 24×24px, 44×44px on
- * a coarse pointer, drawn only on a hovered, focused or selected row and always on a coarse
- * pointer. It is not a tab stop: X or Shift+Space on the focused row toggles it.
+ * The row's selection checkbox; a row without one cannot be selected. Screen readers hear "Select"
+ * and the row's name. It is not a tab stop: X or Shift+Space on the focused row toggles it.
  */
 export function TableRowSelect({ className, ...props }: TableRowSelectProps): React.ReactElement {
   const row = useBodyRowPart("TableRowSelect")
@@ -1176,9 +1145,8 @@ export type TableRowExpandProps = Omit<React.ComponentProps<"button">, "children
 
 /**
  * The chevron that shows or hides the row's children; render it only on a row that has children.
- * It is 24×24px, 44×44px on a coarse pointer, and not a tab stop: → and ← on the focused row
- * expand and collapse it. Its accessible name is "Expand" or "Collapse", described by the row's
- * name, and its tooltip names the action and its key.
+ * Screen readers hear "Expand" or "Collapse", described by the row's name. It is not a tab stop: →
+ * and ← on the focused row expand and collapse it.
  */
 export function TableRowExpand({ className, ...props }: TableRowExpandProps): React.ReactElement {
   const row = useBodyRowPart("TableRowExpand")

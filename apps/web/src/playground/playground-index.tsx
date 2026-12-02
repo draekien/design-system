@@ -3,7 +3,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { Link } from "@tanstack/react-router"
 import * as React from "react"
 import { cn } from "@/lib/cn.ts"
-import { listLockup } from "../lockups/lockups.ts"
+import { recordListLockup } from "../lockups/lockups.ts"
 import { CanvasFrame } from "./canvas-frame.tsx"
 import { ItemPageLink } from "./item-page-link.tsx"
 import { CopyButton } from "./playground-controls.tsx"
@@ -26,9 +26,8 @@ export function PlaygroundIndex(): React.ReactElement {
           Playground
         </h1>
         <p className="mt-2 text-pretty text-muted-foreground leading-relaxed">
-          Try each component in every loading, partial, error and permission state, at phone to
-          desktop widths, with a mouse or a touch pointer and in your own theme. Then copy the
-          install command and the code.
+          Try each lockup in every state, at phone to desktop widths, with a mouse or touch, in your
+          own theme.
         </p>
       </header>
 
@@ -38,22 +37,22 @@ export function PlaygroundIndex(): React.ReactElement {
         </h2>
         <div className="grid overflow-hidden rounded-xl border bg-card lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <div className="flex flex-col gap-4 p-6">
-            <h3 className="font-semibold text-xl tracking-[-0.02em]">{listLockup.title}</h3>
+            <h3 className="font-semibold text-xl tracking-[-0.02em]">{recordListLockup.title}</h3>
             <p className="text-pretty text-muted-foreground text-sm leading-relaxed">
-              {listLockup.description}
+              {recordListLockup.description}
             </p>
             <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-sm">
               <dt className="text-muted-foreground">Built from</dt>
               <dd className="font-mono text-xs leading-5">
-                {listLockup.components.map((item) => item.name).join(", ")}
+                {recordListLockup.components.map((item) => item.name).join(", ")}
               </dd>
               <dt className="text-muted-foreground">States</dt>
               <dd>Loaded, loading, partial, error, no permission</dd>
               <dt className="text-muted-foreground">Data</dt>
-              <dd>Records, seeded random rows</dd>
+              <dd>Sample records, or random records</dd>
             </dl>
             <Link
-              to="/playground/lockups/list"
+              to="/playground/lockups/record-list"
               className={cn(
                 "mt-auto inline-flex min-h-9 items-center gap-2 self-start rounded-lg bg-primary px-4 font-semibold text-primary-foreground text-sm shadow-[0_1px_0_rgb(255_255_255/0.25)_inset,0_4px_12px_-4px_rgb(242_111_33/0.55)] transition-colors hover:bg-[#e4621a]",
                 focusRing
@@ -70,7 +69,7 @@ export function PlaygroundIndex(): React.ReactElement {
           </div>
           <div className="flex h-80 border-t bg-muted/50 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[16px_16px] p-3 lg:h-auto lg:min-h-80 lg:border-t-0 lg:border-l">
             <CanvasFrame
-              to="/canvas/lockups/list"
+              to="/canvas/lockups/record-list"
               view="lockup"
               title="List preview"
               search={previewSearch}
@@ -92,7 +91,7 @@ export function PlaygroundIndex(): React.ReactElement {
             Registry items
           </h2>
           <p className="mt-1 text-pretty text-muted-foreground text-sm leading-relaxed">
-            Every item installs with the shadcn CLI and pulls in the items it depends on. Install{" "}
+            Install{" "}
             <Link to="/playground/tokens" className={textLink}>
               tokens
             </Link>{" "}

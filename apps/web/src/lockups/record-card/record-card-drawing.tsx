@@ -14,8 +14,8 @@ import {
   type ConstellationGroup,
   type ConstellationPart,
 } from "../../playground/constellation.tsx"
-import { recordStatus } from "../list/datasets.tsx"
 import { previewCardSpecimen } from "../lockup-styles.ts"
+import { recordStatus } from "../record-list/datasets.tsx"
 import { RecordCard, RecordCardLoading } from "./record-card.tsx"
 
 type Drawing = {
@@ -94,15 +94,15 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       n: 1,
       name: "Card",
       depth: 0,
-      note: "12px padding, a 10px radius (--radius-lg), a hairline border",
+      note: "12px padding, a 10px radius, a hairline border; 8px apart in a grid; 4% tint on hover with a CardLink; every control at least 24px, 44px high on a coarse pointer; narrow: owner as initials below 16rem, update time hidden below 13rem; CardAside: at most two actions, 150ms slide, a third of the width, 18rem card minimum, 20px between 44px hit areas, 8px from always-shown items, menus 4px below",
     },
     {
       n: 2,
       name: "CardSubject",
       depth: 1,
-      note: "Rank 1: ID, name, description; a picture only where callers recognise records by it",
+      note: "Rank 1: ID, name, description; a picture only where callers recognise records by it, cropped to 16:9 with an empty 16:9 box when missing",
     },
-    { n: 3, name: "CardId", depth: 2, note: "Muted, medium, tabular figures" },
+    { n: 3, name: "CardId", depth: 2, note: "Muted text, medium, tabular figures" },
     {
       n: 4,
       name: "CardName",
@@ -114,7 +114,7 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       n: 5,
       name: "CardLink",
       depth: 3,
-      note: "Rank 5: the record's page; its hit area covers the card",
+      note: "Rank 5: the record's page; its hit area covers the card; focus tints 4% with a 1px inset ring at 40%",
     },
     { n: 6, name: "CardDescription", depth: 2, note: "One line; truncates" },
     {

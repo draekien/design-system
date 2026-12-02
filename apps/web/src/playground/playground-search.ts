@@ -1,6 +1,6 @@
 import { fixtureStateSearch } from "@workspace/fixtures/state.ts"
 import { z } from "zod"
-import { tableParts } from "../lockups/table/table-parts.ts"
+import { tableParts } from "../lockups/comparison-table/table-parts.ts"
 
 export const canvasViews = ["lockup", "states"] as const
 

@@ -305,6 +305,9 @@ importers:
       jsdom:
         specifier: 30.1.2
         version: 30.1.2
+      oxc-parser:
+        specifier: 0.120.0
+        version: 0.120.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)
       typescript:
         specifier: 7.0.2
         version: 7.0.2

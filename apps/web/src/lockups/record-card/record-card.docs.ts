@@ -1,9 +1,5 @@
 import { cardDocs } from "../../components/card/card.docs.ts"
-import { entityDocs } from "../../components/entity/entity.docs.ts"
-import { type ComponentDocs, requireSource } from "../../components/item-docs.ts"
-import { previewCardDocs } from "../../components/preview-card/preview-card.docs.ts"
-import { relativeTimeDocs } from "../../components/relative-time/relative-time.docs.ts"
-import { statusDocs } from "../../components/status/status.docs.ts"
+import { type LockupDocs, requireSource } from "../../components/item-docs.ts"
 import { RecordCardEmpty } from "./record-card-empty.tsx"
 import { RecordCardNarrow } from "./record-card-narrow.tsx"
 import { RecordCardPictures } from "./record-card-pictures.tsx"
@@ -14,8 +10,8 @@ const sources = import.meta.glob<string>("./record-card-{pictures,narrow,empty}.
   eager: true,
 })
 
-export const recordCardDocs: ComponentDocs = {
-  kind: "component",
+export const recordCardDocs: LockupDocs = {
+  kind: "lockup",
   usage: {
     imports: `import {
   Card,
@@ -55,7 +51,7 @@ import { Status, StatusMedia, StatusName } from "@/components/status"`,
   </CardFacts>
 </Card>`,
     description:
-      "Draw each fact with its own component. Lay record cards in a grid 8px apart, with the facts in the same order on every card.",
+      "Draw each fact with its own component, in the same order on every card. Lay record cards in a grid with gap-related between them.",
   },
   composition: {
     name: "Records",
@@ -66,31 +62,23 @@ import { Status, StatusMedia, StatusName } from "@/components/status"`,
     {
       name: "record-card-pictures",
       title: "Pictures",
-      description:
-        "Pass CardMedia only where callers recognise records by their pictures; a record with none draws the empty 16:9 box.",
+      description: "Use when people recognise records by their pictures.",
       Preview: RecordCardPictures,
       source: requireSource(sources, "./record-card-pictures.tsx"),
     },
     {
       name: "record-card-narrow",
       title: "Narrow",
-      description: "At 240px the owner shows as initials; at 200px the update time is dropped.",
+      description: "Use when the grid's cards are narrow.",
       Preview: RecordCardNarrow,
       source: requireSource(sources, "./record-card-narrow.tsx"),
     },
     {
       name: "record-card-empty",
       title: "No records",
-      description: "One line in place of the grid, saying what makes a record appear.",
+      description: "Use when no record matches, to say what makes one appear.",
       Preview: RecordCardEmpty,
       source: requireSource(sources, "./record-card-empty.tsx"),
     },
-  ],
-  api: [
-    ...cardDocs.api,
-    ...statusDocs.api,
-    ...entityDocs.api,
-    ...relativeTimeDocs.api,
-    ...previewCardDocs.api,
   ],
 }

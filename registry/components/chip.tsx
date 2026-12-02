@@ -28,23 +28,18 @@ const chipVariants = cva(
 
 /** Props for {@link Chip}. */
 export type ChipProps = useRender.ComponentProps<"span"> & {
-  /** `"pill"` has round ends; `"badge"` has 6px (`--radius-sm`) corners. A `ChipAction` inside follows it. */
   shape?: "pill" | "badge"
 }
 
 /**
- * One value of a property that holds several, such as one of a record's labels: a 24px pill with a
- * 1px edge around an optional `ChipMedia`, a `ChipName` and an optional `ChipAction`, 4px apart.
- * Chips in a run sit `gap-related` apart. Put a chip inside a
+ * One value of a property that holds several, such as one of a record's labels. Put a chip inside a
  * `PreviewCardTrigger` to say more about its value, or render it as a trigger with `render`, such
  * as `render={<Popover.Trigger nativeButton={false} />}`.
  *
- * Render a badge chip as a Base UI `Toggle`, `shape="badge" render={<Toggle value="owner" />}`, for a choice that
- * is on or off, such as whether each row shows its owner. While pressed, its edge and word are
- * Ink; while not, its edge is Control Edge (3:1) and its word Muted Ink. It turns Ink on a 7% Ink
- * tint on hover, draws its focus ring 2px outside, and has a 24px hit area, 44px on a touch screen.
- * Give it a `ChipMedia` icon that changes with the state, such as an eye and a struck-through eye,
- * so the state is never colour alone, and put a run of them in a `ToggleGroup` with `multiple`.
+ * Render a badge chip as a Base UI `Toggle`, `shape="badge" render={<Toggle value="owner" />}`, for a
+ * choice that is on or off. Give it a `ChipMedia` icon that changes with the state, such as an eye
+ * and a struck-through eye, so the state is never colour alone, and put a run of them in a
+ * `ToggleGroup` with `multiple`.
  */
 export function Chip({
   render,
@@ -72,8 +67,8 @@ export function ChipName({
 }
 
 /**
- * One muted 14px icon, or a 16px `Avatar` for a person, before the `ChipName`. It is hidden from
- * screen readers: the name says what the value is. Never a colour dot alone.
+ * One icon, or an `Avatar` for a person, before the `ChipName`. It is hidden from screen readers:
+ * the name says what the value is. Never a colour dot alone.
  */
 export function ChipMedia({
   className,
@@ -112,14 +107,11 @@ export type ChipSegmentProps = Omit<React.ComponentProps<"button">, "aria-label"
   }>
 
 /**
- * One part of a filter chip that opens a choice, such as its operator or its value: a 22px button
- * after a 1px divider, muted unless it holds a `ChipName`, with a 24px hit area, and on a touch
- * screen at least 44px wide and tall, as is the `ChipAction` after it, so no two hit areas overlap.
- * Render it as a trigger, such as `<Menu.Trigger render={<ChipSegment />}>`. A chip that holds one
- * draws a 3:1 edge, and its own `ChipName` names the property, such as "Label".
- * Give that chip `role="group"` and an `aria-label` such as "Label filter".
- * It draws a child `svg` at 14px. Given a `label`, it shows the label in a tooltip: draw the
- * symbol as an `svg` with `aria-hidden`, and list each symbol beside its word in the menu it opens.
+ * One part of a filter chip that opens a choice, such as its operator or its value. Render it as a
+ * trigger, such as `<Menu.Trigger render={<ChipSegment />}>`. Give the chip that holds it
+ * `role="group"` and an `aria-label` such as "Label filter"; its own `ChipName` names the property.
+ * Given a `label`, draw the symbol as an `svg` with `aria-hidden`, and list each symbol beside its
+ * word in the menu it opens.
  */
 export function ChipSegment({
   label,
@@ -161,10 +153,9 @@ export type ChipActionProps = Omit<React.ComponentProps<"button">, "aria-label">
   }>
 
 /**
- * A 22px icon button after the `ChipName`, such as a remove button; it draws an × unless given
- * another icon. Its hit area is 24px, and 44px on a touch screen, so a run of chips holding it sets
- * `pointer-coarse:gap-y-hit-coarse-gap` to keep stacked hit areas apart. Never put it in a chip that is
- * itself a button or link, and never on a row's chips at rest.
+ * An icon button after the `ChipName`, drawing an × unless given another icon. A run of chips
+ * holding it sets `pointer-coarse:gap-y-hit-coarse-gap` so stacked hit areas stay apart. Never put it
+ * in a chip that is itself a button or link, and never on a row's chips at rest.
  */
 export function ChipAction({
   label,
@@ -212,18 +203,16 @@ export function ChipAction({
 /** Props for {@link ChipMore}. */
 export type ChipMoreProps = Omit<React.ComponentProps<typeof PreviewCardTrigger>, "children"> &
   Readonly<{
-    /** The values the run does not draw as chips, such as `["Audit", "Compliance"]`. */
     values: ReadonlyArray<string>
     /** The property's noun in each plural form, such as `{ one: "label", other: "labels" }`. */
     noun: Readonly<{ one: string; other: string }>
-    /** The shape of the run it ends, used for its own chip and the chips in its hover card. */
     shape?: ChipProps["shape"]
   }>
 
 /**
- * The chip that ends a run in place of the values it does not draw: `+2`, read by screen readers
- * as "2 more labels: Audit, Compliance", with a hover card that draws each of them as a chip. Draws nothing when
- * `values` is empty. Other props go to its `PreviewCardTrigger`.
+ * The chip that ends a run in place of the values it does not draw. Screen readers hear "2 more
+ * labels: Audit, Compliance"; its hover card draws each value as a chip. Draws nothing when `values`
+ * is empty. Other props go to its `PreviewCardTrigger`.
  */
 export function ChipMore({
   values,

@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-02",
+    "description": "JSDoc, the registry description and the install notes keep only what the props table and specimen cannot show: screen reader output, required wiring, misuse and behaviour with no visible result; code is unchanged."
+  },
+  {
+    "date": "2026-12-02",
     "description": "Breaking: shape=\"square\" is renamed shape=\"badge\" on Chip and ChipMore; the chip it draws, with 6px (--radius-sm) corners, is unchanged. Replace shape=\"square\" with shape=\"badge\"."
   },
   {

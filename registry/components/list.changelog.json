@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-02",
+    "description": "JSDoc, the registry description and the install notes keep only what the props table and specimen cannot show: screen reader output, required wiring, misuse and behaviour with no visible result; code is unchanged."
+  },
+  {
     "date": "2026-11-29",
     "description": "The docs compose ListRowSubject with ListRowMedia before ListRowId, so a row reads its status before its ID. ListGroupTrigger's chevron takes a 24px slot, so it centres on the rows' media and the group name starts where the rows' ID does. ListRowLoading draws ListRowMedia's placeholder as a 10px dot, the size of a status dot, in place of a 24px circle. No part or prop changes."
   },

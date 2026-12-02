@@ -13,7 +13,7 @@ superseded-by:
 
 ## Context
 
-The system provides five kinds of thing: tokens, lib utilities, hooks, components and lockups. A lockup is a composition of components that shows how to apply them and how the rules in `docs/contexts/design-rules.md` work, in the way a design system's lockup sheet does. Before this decision the tiers existed only as docs-site sidebar labels: the `record-list` registry item was presented as the lockup, its page carried that item's install command, and `record-list` and `record-row` had no component pages. shadcn has a `registry:block` type for multi-file compositions that a consumer installs, which makes publishing lockups as blocks the expected choice.
+The system provides five kinds of thing: tokens, lib utilities, hooks, components and lockups. A lockup combines two or more different components into one UI or UX pattern, such as a record's people panel, and shows how they fit together under the rules in `docs/contexts/design-rules.md`, in the way a design system's lockup sheet does. It is named for the pattern, not for one of its components. Before this decision the tiers existed only as docs-site sidebar labels: the `record-list` registry item was presented as the lockup, its page carried that item's install command, and `record-list` and `record-row` had no component pages. shadcn has a `registry:block` type for multi-file compositions that a consumer installs, which makes publishing lockups as blocks the expected choice.
 
 ## Decision
 
@@ -32,3 +32,4 @@ Every registry item has a page in its tier, and a lockup page lists the componen
 ## Amendments
 
 - 2026-10-21: Each tier's source moved from `packages/ui/src/<tier>` (and `packages/tokens`) to `registry/<tier>`, a top-level workspace that holds only published source; `packages/` keeps unpublished shared packages. Item files stay flat inside each tier folder, because one `@/*` path alias must resolve the `@/lib/…` imports that `shadcn add` rewrites. The tier map and route prefixes are unchanged.
+- 2026-12-02: A lockup is now defined as two or more different components forming one UI or UX pattern, named for that pattern. One component placed in several contexts is a set of examples on its component page, so the Entity lockup became Entity examples, and the avatar, bullet, chip, list and table lockups were renamed people-panel, details-panel, record-labels, record-list and comparison-table. Lockup pages no longer repeat the API tables of their components; Composition links to each component page.

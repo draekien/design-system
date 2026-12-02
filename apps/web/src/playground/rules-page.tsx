@@ -11,43 +11,33 @@ import {
   ListRowSubject,
 } from "@workspace/registry/components/list.tsx"
 import * as React from "react"
-import { factProps, recordsDataset } from "../lockups/list/datasets.tsx"
-import { listRules } from "../lockups/list/list-rules.ts"
+import { lockups } from "../lockups/lockups.ts"
+import { factProps, recordsDataset } from "../lockups/record-list/datasets.tsx"
 import { generalRules, rankingRules, ranks, sourceRules } from "./design-rules.ts"
 import { textLink } from "./playground-styles.ts"
-import { RuleNotes } from "./rule-notes.tsx"
 
 const exampleRecord = sampleRecords[0]
 
 export function RulesPage(): React.ReactElement {
   const rankingId = React.useId()
-  const scopeId = React.useId()
   const sourcesId = React.useId()
   const generalId = React.useId()
-  const listId = React.useId()
+  const lockupsId = React.useId()
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-page px-5 py-8 sm:px-8 lg:py-10">
       <header className="max-w-2xl">
         <h1 className="font-semibold text-3xl tracking-[-0.03em] [font-stretch:108%]">Rules</h1>
         <p className="mt-2 text-pretty text-muted-foreground leading-relaxed">
-          The rules every component in this design system follows: how information is ranked, what a
-          surface shows and hides, and how hidden information is reached. Each component encodes
-          them in its parts, so a layout that breaks a rule cannot be composed.
+          The rules every component follows: how information is ranked, what a surface shows and
+          hides, and how hidden information is reached.
         </p>
       </header>
 
       <section aria-labelledby={rankingId} className="flex flex-col gap-6">
-        <div className="max-w-2xl">
-          <h2 id={rankingId} className="font-semibold text-xl tracking-[-0.02em]">
-            How information is ranked
-          </h2>
-          <p className="mt-2 text-pretty text-muted-foreground leading-relaxed">
-            Every value takes one of five ranks. The rank decides where the value appears, how
-            heavily it is set, and how the caller reaches it. A component places any value by its
-            rank, so records, invoices or any other data land in the same slots.
-          </p>
-        </div>
+        <h2 id={rankingId} className="font-semibold text-xl tracking-[-0.02em]">
+          How information is ranked
+        </h2>
 
         <RankedRow />
 
@@ -78,29 +68,6 @@ export function RulesPage(): React.ReactElement {
         <RuleList rules={rankingRules} />
       </section>
 
-      <section aria-labelledby={scopeId} className="flex max-w-2xl flex-col gap-3">
-        <h2 id={scopeId} className="font-semibold text-xl tracking-[-0.02em]">
-          What the rules cover
-        </h2>
-        <dl className="flex flex-col gap-3 text-pretty leading-relaxed">
-          <div>
-            <dt className="font-medium">Disclosure</dt>
-            <dd className="text-muted-foreground">
-              What a surface shows, what it hides, how hidden information is revealed, and how
-              actions are ranked.
-            </dd>
-          </div>
-          <div>
-            <dt className="font-medium">Composition</dt>
-            <dd className="text-muted-foreground">
-              How records assemble into rows, cards, hover cards and rails; how list, detail and
-              side-panel surfaces lay out; how information is grouped and ordered; and how
-              permission, loading, partial and error states change what is shown.
-            </dd>
-          </div>
-        </dl>
-      </section>
-
       <section aria-labelledby={sourcesId} className="flex max-w-2xl flex-col gap-3">
         <h2 id={sourcesId} className="font-semibold text-xl tracking-[-0.02em]">
           Where the rules come from
@@ -115,20 +82,19 @@ export function RulesPage(): React.ReactElement {
         <RuleList rules={generalRules} />
       </section>
 
-      <section aria-labelledby={listId} className="flex flex-col gap-3">
-        <div className="max-w-2xl">
-          <h2 id={listId} className="font-semibold text-xl tracking-[-0.02em]">
-            List
-          </h2>
-          <p className="mt-2 text-pretty text-muted-foreground leading-relaxed">
-            The rules the list and list row encode, with their sources and the list story goal each
-            serves.{" "}
-            <Link to="/playground/lockups/list" className={textLink}>
-              Try them in the playground
-            </Link>
-          </p>
-        </div>
-        <RuleNotes rules={listRules} />
+      <section aria-labelledby={lockupsId} className="flex max-w-2xl flex-col gap-3">
+        <h2 id={lockupsId} className="font-semibold text-xl tracking-[-0.02em]">
+          Rules for each lockup
+        </h2>
+        <ul className="flex flex-col gap-1.5 text-sm">
+          {lockups.map((lockup) => (
+            <li key={lockup.name}>
+              <Link to={lockup.page} hash="rules" className={textLink}>
+                {lockup.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   )
@@ -186,11 +152,7 @@ function RankedRow() {
           </ListRow>
         </List>
       </div>
-      <figcaption className="grid gap-x-6 gap-y-1 text-pretty text-muted-foreground text-sm sm:grid-cols-3">
-        <p>
-          <span className="font-medium text-foreground">1 Subject</span> ends in a one-line
-          description that truncates before the name.
-        </p>
+      <figcaption className="grid gap-x-6 gap-y-1 text-pretty text-muted-foreground text-sm sm:grid-cols-2">
         <p>
           <span className="font-medium text-foreground">4 Enrich</span> opens in a hover card on the
           owner and on the status dot.

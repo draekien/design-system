@@ -1,6 +1,5 @@
-import { avatarDocs } from "../../components/avatar/avatar.docs.ts"
 import { cardDocs } from "../../components/card/card.docs.ts"
-import { type ComponentDocs, requireSource } from "../../components/item-docs.ts"
+import { type LockupDocs, requireSource } from "../../components/item-docs.ts"
 import { ProfileCardNoCover } from "./profile-card-no-cover.tsx"
 
 const avatarPart = {
@@ -18,8 +17,8 @@ const sources = import.meta.glob<string>("./profile-card-no-cover.tsx", {
   eager: true,
 })
 
-export const profileCardDocs: ComponentDocs = {
-  kind: "component",
+export const profileCardDocs: LockupDocs = {
+  kind: "lockup",
   usage: {
     imports: `import { Avatar, AvatarFallback, AvatarImage } from "@/components/avatar"
 import {
@@ -55,7 +54,7 @@ import {
   </CardFacts>
 </Card>`,
     description:
-      "An Avatar after CardMedia in CardSubject makes a person card: the cover crops to 3:1 and the 40px avatar sits on its bottom edge. Name the email action in a tooltip.",
+      "Put an Avatar after CardMedia in CardSubject to make a person card. Name the email action in a tooltip.",
   },
   composition: {
     name: "PersonProfile",
@@ -81,11 +80,9 @@ import {
     {
       name: "profile-card-no-cover",
       title: "No cover",
-      description:
-        "A person with no cover, and a cover that fails to load, each draw an empty banner; the avatar still names them.",
+      description: "Use when a person has no cover picture, or it fails to load.",
       Preview: ProfileCardNoCover,
       source: requireSource(sources, "./profile-card-no-cover.tsx"),
     },
   ],
-  api: [...cardDocs.api, ...avatarDocs.api],
 }

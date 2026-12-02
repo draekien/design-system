@@ -4,18 +4,18 @@ import { Card, CardHoverOnly } from "@/components/card"
 import { cn } from "@/lib/cn"
 
 /**
- * Rank 4: more about one entity or property already on screen, such as a person or a stage, in a
- * hover card on that value. Opens 300ms after the pointer enters its trigger and closes as soon as
- * it leaves. Every field in it must also appear in peek and on the item's page.
+ * Rank 4: more about one value already on screen, in a hover card. Opens 300ms after the pointer
+ * enters its trigger and closes as soon as it leaves. Every field in it must also appear in peek
+ * and on the item's page.
  */
 export function PreviewCard(props: BasePreviewCard.Root.Props): React.ReactElement {
   return <BasePreviewCard.Root {...props} />
 }
 
 /**
- * The value that opens its `PreviewCard` on hover, and on keyboard focus when it is focusable. It is
- * not focusable by default, so a row stays one tab stop; pass `tabIndex={0}` where no peek or link
- * reaches the same fields, and the card then opens while the trigger has focus.
+ * The value that opens its `PreviewCard` on hover. Not focusable by default, so a row stays one tab
+ * stop; pass `tabIndex={0}` where no peek or link reaches the same fields, and the card then opens
+ * on keyboard focus.
  */
 export function PreviewCardTrigger({
   className,
@@ -42,11 +42,11 @@ export type PreviewCardContentProps = BasePreviewCard.Popup.Props &
   Pick<BasePreviewCard.Portal.Props, "container">
 
 /**
- * The card drawn below its trigger: a `Card` with the popover shadow, composed of the same parts, such
- * as `CardSubject`, `CardFacts` and `CardFooter`. It may hold links; `CardAction` and a `CardDescription`
- * with `more` throw inside it. It renders into `<body>` unless `container`
- * names another element, such as a scaled or panned canvas the card must move with. A click inside
- * it does not reach the trigger's ancestors, so it never activates the row link around the trigger.
+ * The card, composed of `Card` parts such as `CardSubject`, `CardFacts` and `CardFooter`. It may
+ * hold links; `CardAction` and a `CardDescription` with `more` throw inside it. It renders into
+ * `<body>` unless `container` names another element, such as a scaled or panned canvas the card
+ * must move with. A click inside it does not reach the trigger's ancestors, so it never activates
+ * the row link around the trigger.
  */
 export function PreviewCardContent({
   align = "start",

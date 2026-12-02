@@ -8,8 +8,7 @@ import { popoverCardRules } from "../../../experiments/popover-card-rules.ts"
 import { popoverCardStory } from "../../../experiments/popover-card-story.ts"
 import { siteName } from "../../../site.ts"
 
-const DESCRIPTION =
-  "The greyscale wireframe of a popover card: a card about one value that opens on press and holds actions, where a ⋮ menu replaces the card's parts instead of opening a second popup."
+const DESCRIPTION = "For a card about one value that opens on press and holds the actions on it."
 
 export const Route = createFileRoute("/playground/experiments/popover-card")({
   validateSearch: experimentSearch,
@@ -23,8 +22,6 @@ export const Route = createFileRoute("/playground/experiments/popover-card")({
   component: PopoverCardExperiment,
 })
 
-const ruleSections = [{ title: "Rules this wireframe encodes", rules: popoverCardRules }]
-
 function PopoverCardExperiment() {
   const search = Route.useSearch()
   const hydrated = useHydrated()
@@ -36,7 +33,7 @@ function PopoverCardExperiment() {
       canvas="/canvas/experiments/popover-card"
       search={hydrated ? search : experimentSearchDefaults}
       story={popoverCardStory}
-      ruleSections={ruleSections}
+      rules={popoverCardRules}
     />
   )
 }

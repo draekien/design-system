@@ -11,7 +11,7 @@ export function ErrorMessage({ subject }: { subject: string }): React.ReactEleme
     >
       <p className="font-medium">{subject} could not load.</p>
       <p className="mt-1 max-w-sm text-muted-foreground text-sm">
-        The request timed out after 10 seconds. Retry, or check your connection and reload the page.
+        The request timed out after 10 seconds.
       </p>
       <RetryLink className="mt-4 min-h-9 rounded-md border px-4 font-medium text-sm hover:bg-muted" />
     </section>

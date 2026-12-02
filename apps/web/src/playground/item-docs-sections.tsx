@@ -1,3 +1,5 @@
+// biome-ignore lint/correctness/noUnresolvedImports: the registry-jsdoc Vite plugin serves this virtual module
+import registryJsdoc from "virtual:registry-jsdoc"
 import {
   Table,
   TableBody,
@@ -19,6 +21,7 @@ import {
 } from "../components/item-docs.ts"
 import { CodeBlock } from "./code-block.tsx"
 import { ItemPageLink } from "./item-page-link.tsx"
+import { NoteText } from "./note-text.tsx"
 import type { SectionTab } from "./playground-search.ts"
 import { textLink } from "./playground-styles.ts"
 import { PreviewFrame } from "./preview-frame.tsx"
@@ -36,7 +39,9 @@ export function UsageContent({ usage }: { usage: Usage }): React.ReactElement {
         </div>
       ))}
       {usage.description === null ? null : (
-        <p className="max-w-2xl text-pretty text-sm leading-relaxed">{usage.description}</p>
+        <p className="max-w-2xl text-pretty text-sm leading-relaxed">
+          <NoteText text={usage.description} />
+        </p>
       )}
     </div>
   )
@@ -84,7 +89,7 @@ function Example({ example }: { example: DocExample }): React.ReactElement {
           {example.title}
         </h3>
         <p className="mt-0.5 max-w-2xl text-pretty text-muted-foreground text-sm">
-          {example.description}
+          <NoteText text={example.description} />
         </p>
       </header>
       <PreviewFrame
@@ -118,13 +123,21 @@ const propCell = "whitespace-normal py-2.5 align-top"
 
 function PartReference({ part }: { part: ApiPart }): React.ReactElement {
   const props = Object.entries(part.props)
+  const notes = registryJsdoc[part.name]
+  if (notes === undefined) {
+    throw new Error(`No registry component exports ${part.name}.`)
+  }
   const headingId = React.useId()
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-2">
       <h3 id={headingId} className="font-medium font-mono text-sm">
         {part.name}
       </h3>
-      <p className="max-w-2xl text-pretty text-sm">{part.description}</p>
+      {notes.description === "" ? null : (
+        <p className="max-w-2xl text-pretty text-sm">
+          <NoteText text={notes.description} />
+        </p>
+      )}
       {props.length === 0 ? null : (
         <div className="overflow-hidden rounded-lg border bg-card text-card-foreground">
           <Table className="min-w-2xl text-sm">
@@ -159,7 +172,9 @@ function PartReference({ part }: { part: ApiPart }): React.ReactElement {
                   <TableCell className={cn(propCell, "font-mono text-[0.8125rem]")}>
                     {prop.default ?? <span className="text-muted-foreground">—</span>}
                   </TableCell>
-                  <TableCell className={cn(propCell, "text-pretty")}>{prop.description}</TableCell>
+                  <TableCell className={cn(propCell, "text-pretty")}>
+                    <NoteText text={notes.props[name] ?? ""} />
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -191,7 +206,9 @@ function FunctionReference({ fn }: { fn: ApiFunction }): React.ReactElement {
       <pre className="overflow-x-auto rounded-xl border bg-card px-4 py-3 font-mono text-[0.8125rem]">
         {fn.signature}
       </pre>
-      <p className="max-w-2xl text-pretty text-sm">{fn.description}</p>
+      <p className="max-w-2xl text-pretty text-sm">
+        <NoteText text={fn.description} />
+      </p>
     </section>
   )
 }

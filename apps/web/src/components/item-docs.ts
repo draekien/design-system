@@ -4,7 +4,6 @@ export type PropDoc = {
   type: string
   required: boolean
   default: string | null
-  description: string
 }
 
 type AllKeys<T> = T extends unknown ? keyof T : never
@@ -46,7 +45,6 @@ export type ApiTable<TPart extends React.ElementType, TBase extends React.Elemen
 export type ApiPart = {
   kind: "part"
   name: string
-  description: string
   spreads: { label: string; href: string | null }
   props: Readonly<Record<string, PropDoc>>
 }
@@ -93,6 +91,13 @@ export type LibDocs = {
   usage: Usage
   examples: NonEmpty<DocExample>
   api: NonEmpty<ApiFunction>
+}
+
+export type LockupDocs = {
+  kind: "lockup"
+  usage: Usage
+  composition: CompositionNode
+  examples: NonEmpty<DocExample>
 }
 
 export type ItemDocs = ComponentDocs | LibDocs

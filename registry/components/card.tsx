@@ -17,10 +17,8 @@ const cardClass = cn(
 )
 
 /**
- * One record or one figure in a container: 12px padding, a 10px radius (--radius-lg), a hairline border and no
- * shadow. Its parts take ranks: `CardSubject` (rank 1), `CardFacts` (rank 2), `CardDescription`'s `more` (rank 3),
- * and `CardLink` to the record's page (rank 5). A `CardAside` placed anywhere among the children takes
- * the top right; without one, every part spans the card.
+ * One record or one figure in a container. A `CardAside` placed anywhere among the children takes the
+ * top right; without one, every part spans the card.
  */
 export function Card({
   render,
@@ -39,11 +37,8 @@ export function Card({
 const NameIdContext = React.createContext<string | undefined>(undefined)
 
 /**
- * Rank 1: an optional `CardMedia`, then `CardId`, `CardName` and `CardDescription`, in that order, at
- * the top of the card. `CardDescription`'s `more` holds rank 3. On a card whose subject is one
- * person, an `Avatar` follows `CardMedia` in place of `CardId`: it draws at 40px with a ring in the
- * card's colour, half over the bottom edge of the media, which crops to a 3:1 cover; a missing cover
- * draws an empty banner, because the avatar names the person.
+ * An optional `CardMedia`, then `CardId`, `CardName` and `CardDescription`, in that order. On a card
+ * whose subject is one person, place an `Avatar` after `CardMedia` in place of `CardId`.
  */
 export function CardSubject({
   className,
@@ -89,19 +84,16 @@ const revealedActions =
 /** Props for {@link CardAside}. */
 export type CardAsideProps = React.ComponentProps<"div"> & {
   /**
-   * At most two `CardAction`s, then a ⋮ menu holding the rest. They show while the pointer is over
-   * the card, focus is inside it or its menu is open, and always on a touch screen. They mount
-   * twice: a hidden, inert copy reserves their width, so each menu or tooltip root exists twice.
+   * At most two `CardAction`s, then a ⋮ menu holding the rest. They mount twice: a hidden, inert
+   * copy reserves their width, so each menu or tooltip root exists twice.
    */
   actions?: React.ReactNode
 }
 
 /**
- * The top right of the card, beside its first other part, or beside the ID under a `CardMedia`, or
- * beside the `Avatar` on a person card.
- * `children` always show: a change, a status word or an icon, at most a third of the card's width. As
- * `actions` appear, `children` slide toward the card's middle; they slide back as `actions` hide. The
- * slot reserves the width of both, so the part beside it never reflows.
+ * The top right of the card. `children` always show: a change, a status word or an icon. `actions`
+ * show while the pointer is over the card, focus is inside it or its menu is open, and always on a
+ * touch screen.
  */
 export function CardAside({
   actions,
@@ -162,9 +154,8 @@ export function CardAside({
 }
 
 /**
- * A 24px button in `CardAside`: one icon, named by `aria-label` and a tooltip, or one short word. On a
- * touch screen its hit area grows to 44px around it without moving it. Pass it as a Base UI trigger's
- * `render` to open a menu or a tooltip.
+ * A button in `CardAside`: one icon, named by `aria-label` and a tooltip, or one short word. Pass it as
+ * a Base UI trigger's `render` to open a menu or a tooltip.
  */
 export function CardAction({
   className,
@@ -204,7 +195,7 @@ const mediaClass =
 
 /** Props for {@link CardMedia}. */
 export type CardMediaProps = Omit<React.HTMLAttributes<HTMLElement>, "children"> & {
-  /** Replaces the image icon in the empty box; any icon library's 16px icon. */
+  /** Replaces the image icon in the empty box. */
   icon?: React.ReactNode
 } & (
     | {
@@ -248,10 +239,9 @@ function MediaBox({
 }
 
 /**
- * The picture a caller recognises the record by, first in `CardSubject`: it runs to the card's top and
- * side edges inside its border at 16:9, cropped to fill, and the card's corner rounds its top corners. A record with no picture, a picture the caller may not
- * see and a picture that fails to load each draw an empty 16:9 box naming why, so every card in a run
- * starts its ID at the same height.
+ * The picture a caller recognises the record by, first in `CardSubject`. A picture that fails to load
+ * draws the same empty box as `kind="missing"`, so every card in a run starts its ID at the same
+ * height. On a person card an empty box draws a blank banner, because the avatar names the person.
  */
 export function CardMedia(props: CardMediaProps): React.ReactElement {
   const [failedSrc, setFailedSrc] = React.useState<string | null>(null)
@@ -280,7 +270,7 @@ export function CardMedia(props: CardMediaProps): React.ReactElement {
   )
 }
 
-/** The record's ID in muted, medium-weight tabular figures. */
+/** The record's ID. */
 export function CardId({ className, ...props }: React.ComponentProps<"span">): React.ReactElement {
   return (
     <span
@@ -292,8 +282,8 @@ export function CardId({ className, ...props }: React.ComponentProps<"span">): R
 }
 
 /**
- * The record's name in 16px semibold, at most two lines; it holds the `CardLink`. Its text describes
- * `CardDescription`'s "more" button.
+ * The record's name; it holds the `CardLink`. Its text describes `CardDescription`'s "more" button,
+ * so a screen reader tells each card's button apart.
  */
 export function CardName({
   className,
@@ -316,16 +306,15 @@ export function CardName({
 /** Props for {@link CardDescription}. */
 export type CardDescriptionProps = React.ComponentProps<"p"> & {
   /**
-   * Rank 3: content read on some visits, such as a summary. A "more" button after the line opens it
-   * under the line and shows the line in full; the button then reads "less". Find in page opens it
-   * too.
+   * Content read on some visits, such as a summary. Find in page opens it. Throws inside
+   * `CardHoverOnly`.
    */
   more?: React.ReactNode
 }
 
 const descriptionClass = "text-muted-foreground text-xs"
 
-/** One line after the name; it truncates until `more` opens, then shows in full. */
+/** One line after the name. */
 export function CardDescription({
   more,
   className,
@@ -389,8 +378,8 @@ function DescriptionWithMore({
 }
 
 /**
- * Rank 5: the link to the record's own page, inside `CardName`. Its hit area covers the card, so a
- * click anywhere on the card except a control follows it.
+ * The link to the record's own page, inside `CardName`. Its hit area covers the card, so a click
+ * anywhere on the card except a control follows it.
  */
 export function CardLink({ className, ...props }: React.ComponentProps<"a">): React.ReactElement {
   return (
@@ -410,11 +399,9 @@ const FactsLayoutContext = React.createContext<"row" | "labelled" | "bullets">("
 /** Props for {@link CardFacts}. */
 export type CardFactsProps = React.ComponentProps<"dl"> & {
   /**
-   * `"row"` draws the facts on one line in the same order on every card, with each property's name
-   * read by screen readers only; `"labelled"` draws one per 24px line after its property's name;
-   * `"bullets"` draws one per line as a bullet, its `icon` then the value, with the property's name
-   * read by screen readers only, so the value names itself, such as "4 open records". Use
-   * `"labelled"` when the label is the information, such as the months of two compared figures.
+   * `"row"` and `"bullets"` hide each label from sight and leave it to screen readers, so the value
+   * names itself, such as "4 open records". Use `"labelled"` when the label is the information, such
+   * as the months of two compared figures.
    */
   layout?: "row" | "labelled" | "bullets"
 }
@@ -425,7 +412,7 @@ const factsLayoutClass = {
   labelled: "grid grid-cols-[max-content_minmax(0,1fr)] gap-x-related gap-y-run",
 } as const
 
-/** Rank 2: the facts the surface compares, as `CardFact`s. */
+/** The facts the surface compares, as `CardFact`s. */
 export function CardFacts({
   layout = "row",
   className,
@@ -449,16 +436,17 @@ const narrowClass = {
 
 /** Props for {@link CardFact}. */
 export type CardFactProps = Omit<React.ComponentProps<"div">, "children"> & {
-  /** The property's name. */
+  /** The property's name; screen readers read it in `row` and `bullets`. */
   label: string
   /**
-   * In a row, a card whose content is narrower than 16rem abbreviates a fact marked `"abbreviate"` or `"hide"`, and a
-   * card whose content is narrower than 13rem drops one marked `"hide"`; the record's page still shows it.
+   * In a row, a narrow card abbreviates a fact marked `"abbreviate"` or `"hide"`, and a narrower one
+   * drops a fact marked `"hide"`; the record's page still shows it. Plain text abbreviates only with
+   * `data-abbreviation` on its long and short forms; status, entity, figure and relative time have it.
    */
   narrow?: keyof typeof narrowClass
-  /** In `bullets`, the 16px icon before the value; any icon library's icon. */
+  /** In `bullets`, the icon before the value. */
   icon?: React.ReactNode
-  /** One status, entity, figure or relative time, or text, which truncates to one line. */
+  /** One status, entity, figure or relative time, or text. */
   children: React.ReactNode
 }
 
@@ -505,9 +493,8 @@ export function CardFact({
 }
 
 /**
- * The last part of the card: one muted line about the record, such as when it last changed, which
- * truncates. It holds no action: it throws on a link or a button among its children, which belong in
- * `CardAside`.
+ * The last part of the card: one line about the record, such as when it last changed. It throws on a
+ * link or a button among its children, which belong in `CardAside`.
  */
 export function CardFooter({
   className,
@@ -538,7 +525,7 @@ export function CardFooter({
   )
 }
 
-/** A rank 2 value the caller cannot see, in its slot: "Unavailable" or "Hidden". */
+/** A value that failed to load, or that the caller may not see, in its slot. */
 export function CardMissing({ children }: { children: string }): React.ReactElement {
   return <span className="text-muted-foreground">{children}</span>
 }

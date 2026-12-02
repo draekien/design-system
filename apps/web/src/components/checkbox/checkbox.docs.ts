@@ -20,7 +20,7 @@ import { Checkbox } from "@/components/checkbox"`,
   <Field.Label>Email me a weekly summary</Field.Label>
 </Field.Root>`,
     description:
-      "Name every checkbox with a label. A checked box the caller cannot change, disabled or read-only, fills grey. Show an invalid box with a Field.Error that says what is wrong; the red edge alone does not.",
+      "Name every checkbox with a label. Show an invalid box with a Field.Error that says what is wrong.",
   },
   composition: {
     name: "Checkbox",
@@ -31,14 +31,14 @@ import { Checkbox } from "@/components/checkbox"`,
     {
       name: "checkbox-field",
       title: "Field",
-      description: "A checkbox in a Base UI Field, named by its Field.Label.",
+      description: "Use when a checkbox sits in a form and needs a visible label.",
       Preview: CheckboxField,
       source: requireSource(checkboxSources, "./checkbox-field.tsx"),
     },
     {
       name: "checkbox-states",
       title: "States",
-      description: "Unchecked, checked, mixed, invalid, disabled and read-only.",
+      description: "Use to choose between checked, mixed, invalid, disabled and read-only states.",
       Preview: CheckboxStates,
       source: requireSource(checkboxSources, "./checkbox-states.tsx"),
     },
@@ -47,8 +47,6 @@ import { Checkbox } from "@/components/checkbox"`,
     {
       kind: "part",
       name: "Checkbox",
-      description:
-        "A 16px box with a 24×24px hit area, 44×44px on a coarse pointer. Pass indeterminate for a group that is partly selected.",
       spreads: {
         label: "Base UI Checkbox",
         href: "https://base-ui.com/react/components/checkbox#api-reference",

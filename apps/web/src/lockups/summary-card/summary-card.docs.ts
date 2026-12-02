@@ -1,8 +1,5 @@
 import { cardDocs } from "../../components/card/card.docs.ts"
-import { entityDocs } from "../../components/entity/entity.docs.ts"
-import { type ComponentDocs, requireSource } from "../../components/item-docs.ts"
-import { previewCardDocs } from "../../components/preview-card/preview-card.docs.ts"
-import { statusDocs } from "../../components/status/status.docs.ts"
+import { type LockupDocs, requireSource } from "../../components/item-docs.ts"
 import { SummaryCardMissing } from "./summary-card-missing.tsx"
 
 const sources = import.meta.glob<string>("./summary-card-missing.tsx", {
@@ -11,8 +8,8 @@ const sources = import.meta.glob<string>("./summary-card-missing.tsx", {
   eager: true,
 })
 
-export const summaryCardDocs: ComponentDocs = {
-  kind: "component",
+export const summaryCardDocs: LockupDocs = {
+  kind: "lockup",
   usage: {
     imports: `import {
   Card,
@@ -46,7 +43,7 @@ import { Status, StatusMedia, StatusName } from "@/components/status"`,
   </CardFacts>
 </Card>`,
     description:
-      "One record's properties, one per line after its name, which holds the CardLink to the record.",
+      "Put one property per line after the record's name, which holds the CardLink to the record.",
   },
   composition: {
     name: "RecordProperties",
@@ -57,11 +54,9 @@ import { Status, StatusMedia, StatusName } from "@/components/status"`,
     {
       name: "summary-card-missing",
       title: "Missing values",
-      description:
-        "An assignee that failed to load shows Unavailable; a workspace the caller may not open shows Hidden.",
+      description: "Use when a property failed to load or the caller may not see it.",
       Preview: SummaryCardMissing,
       source: requireSource(sources, "./summary-card-missing.tsx"),
     },
   ],
-  api: [...cardDocs.api, ...statusDocs.api, ...entityDocs.api, ...previewCardDocs.api],
 }

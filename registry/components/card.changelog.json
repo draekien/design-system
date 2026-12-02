@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-02",
+    "description": "JSDoc, the registry description and the install notes keep only what the props table and specimen cannot show: screen reader output, required wiring, misuse and behaviour with no visible result; code is unchanged."
+  },
+  {
     "date": "2026-11-29",
     "description": "A card becomes a person card when an Avatar sits in CardSubject: the Avatar draws at 40px with xs initials and a 2px ring in the card's colour, 8px above the name; after CardMedia it moves up 20px to sit half over the picture's bottom edge, the picture crops to 3:1 in place of 16:9, CardAside lines up below the 3:1 picture, and an empty picture draws no icon or words. No prop changes."
   },

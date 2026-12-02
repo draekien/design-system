@@ -23,7 +23,7 @@ export const labelPickerStory = {
     {
       goal: "Remove a label",
       visits: "few",
-      basis: "Developer's answer, 2026-12-01; chip-rules.ts rule 8",
+      basis: "Developer's answer, 2026-12-01; record-labels-rules.ts rule 8",
     },
   ],
   primaryAction: {

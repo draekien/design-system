@@ -52,7 +52,7 @@ export function ComponentPage({
       </header>
 
       {specimen === undefined ? null : (
-        <PageSection title="Specimen" description="The component as an app renders it.">
+        <PageSection title="Specimen">
           <PreviewFrame
             label="Specimen view"
             tab={tab}
@@ -84,10 +84,7 @@ export function ComponentPage({
       </PageSection>
 
       {isComponent && (
-        <PageSection
-          title="Used in"
-          description="The lockups composed from this component. Open one to see it in place."
-        >
+        <PageSection title="Used in">
           {dependents.length === 0 ? (
             <p className="text-muted-foreground text-sm">No lockup uses this component yet.</p>
           ) : (
@@ -113,7 +110,7 @@ export function ComponentPage({
         </PageSection>
       )}
 
-      <PageSection title="Changes" description="Changes to this item by date, newest first.">
+      <PageSection title="Changes">
         <ItemChanges changelog={item.changelog} />
       </PageSection>
     </div>

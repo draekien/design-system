@@ -43,52 +43,29 @@ const statesCode = {
 const pages = {
   record: {
     lockup: recordCardLockup,
-    intro: (
-      <>
-        Tooltips and menus are Base UI{" "}
-        <code className="font-mono text-[0.875em] text-foreground">Tooltip</code> and{" "}
-        <code className="font-mono text-[0.875em] text-foreground">Menu</code> beside the
-        components.
-      </>
-    ),
-    noun: "record cards",
     canvas: "/canvas/lockups/record-card",
     Constellation: RecordCardConstellation,
-    constellationDescription:
-      "How a record card encodes the rules: each part sits with its information rank and connects to where it shows or is revealed in the card.",
     docs: recordCardDocs,
     rules: recordCardRules,
   },
   summary: {
     lockup: summaryCardLockup,
-    intro: null,
-    noun: "summary card",
     canvas: "/canvas/lockups/summary-card",
     Constellation: SummaryCardConstellation,
-    constellationDescription:
-      "How a summary card encodes the rules: each part sits with its information rank and connects to where it shows or is revealed in the card.",
     docs: summaryCardDocs,
     rules: summaryCardRules,
   },
   metric: {
     lockup: metricCardLockup,
-    intro: null,
-    noun: "metric cards",
     canvas: "/canvas/lockups/metric-card",
     Constellation: MetricCardConstellation,
-    constellationDescription:
-      "How a metric card encodes the rules: each part sits with its information rank and connects to where it shows or is revealed in the card.",
     docs: metricCardDocs,
     rules: metricCardRules,
   },
   profile: {
     lockup: profileCardLockup,
-    intro: null,
-    noun: "profile cards",
     canvas: "/canvas/lockups/profile-card",
     Constellation: ProfileCardConstellation,
-    constellationDescription:
-      "How a profile card encodes the rules: each part sits with its information rank and connects to where it shows or is revealed in the card.",
     docs: profileCardDocs,
     rules: profileCardRules,
   },
@@ -108,8 +85,6 @@ export function CardPage({
   return (
     <LockupPage
       lockup={page.lockup}
-      intro={page.intro}
-      noun={page.noun}
       canvas={page.canvas}
       search={search}
       lockupCode={{
@@ -118,7 +93,6 @@ export function CardPage({
       }}
       statesCode={statesCode}
       constellation={<page.Constellation state={search.state} />}
-      constellationDescription={page.constellationDescription}
       docs={page.docs}
       rules={page.rules}
       controls={null}

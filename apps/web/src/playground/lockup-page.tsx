@@ -13,12 +13,12 @@ import { Link } from "@tanstack/react-router"
 import { fixtureStates } from "@workspace/fixtures/state.ts"
 import * as React from "react"
 import { cn } from "@/lib/cn.ts"
-import type { ComponentDocs } from "../components/item-docs.ts"
+import type { LockupDocs } from "../components/item-docs.ts"
 import { ActionTooltip } from "../lockups/action-tooltip.tsx"
 import type { Lockup } from "../lockups/lockups.ts"
 import { CanvasFrame, type CanvasMessageSearch, type CanvasRoute } from "./canvas-frame.tsx"
 import { CodeBlock } from "./code-block.tsx"
-import { ApiReference, CompositionTree, ExampleList, UsageContent } from "./item-docs-sections.tsx"
+import { CompositionTree, ExampleList, UsageContent } from "./item-docs-sections.tsx"
 import { ControlGroup, PageSection, Segmented } from "./playground-controls.tsx"
 import {
   type CanvasPointer,
@@ -52,34 +52,28 @@ type CodeView = { code: string; fileName: string }
 
 /**
  * A lockup's playground page: the story, the lockup and its States view, each in a canvas frame, the
- * constellation, the lockup's docs and its rules, with the page nav, the state picker and
- * `controls` beside them.
+ * constellation, the lockup's docs and its rules grouped by goal, with the page nav, the state
+ * picker and `controls` beside them.
  */
 export function LockupPage({
   lockup,
-  intro,
-  noun,
   canvas,
   search,
   lockupCode,
   statesCode,
   constellation,
-  constellationDescription,
   docs,
   rules,
   controls,
   onSearchChange,
 }: {
   lockup: Lockup
-  intro: React.ReactNode
-  noun: string
   canvas: CanvasRoute
   search: PlaygroundSearch
   lockupCode: CodeView
   statesCode: CodeView
   constellation: React.ReactNode
-  constellationDescription: string
-  docs: ComponentDocs
+  docs: LockupDocs
   rules: ReadonlyArray<Rule<string>>
   controls: React.ReactNode
   onSearchChange: (patch: Partial<PlaygroundSearch>) => void
@@ -99,24 +93,16 @@ export function LockupPage({
           {lockup.title}
         </h1>
         <p className="mt-2 max-w-2xl text-pretty text-muted-foreground leading-relaxed">
-          {lockup.description} {intro}
+          {lockup.description}
         </p>
       </header>
 
       <div className="flex min-w-0 flex-col gap-page xl:col-start-1 xl:row-start-2">
-        <PageSection
-          id={sectionId.story}
-          title="Story"
-          description={`Who uses the ${noun}, what they came to do, and the action most visits end in. Every rule below serves one of these goals.`}
-        >
+        <PageSection id={sectionId.story} title="Story">
           <StoryNotes story={lockup.story} />
         </PageSection>
 
-        <PageSection
-          id={sectionId.lockup}
-          title="Lockup"
-          description={`The ${noun} as an app renders it, at the width and pointer you pick.`}
-        >
+        <PageSection id={sectionId.lockup} title="Lockup">
           <div className={frameSurface}>
             <CanvasToolbar
               label="Lockup frame"
@@ -148,11 +134,7 @@ export function LockupPage({
           </div>
         </PageSection>
 
-        <PageSection
-          id={sectionId.states}
-          title="States"
-          description="One row in each interaction state, then at each narrow width."
-        >
+        <PageSection id={sectionId.states} title="States">
           <div className={frameSurface}>
             <CanvasToolbar
               label="States frame"
@@ -184,11 +166,7 @@ export function LockupPage({
           </div>
         </PageSection>
 
-        <PageSection
-          id={sectionId.constellation}
-          title="Constellation"
-          description={constellationDescription}
-        >
+        <PageSection id={sectionId.constellation} title="Constellation">
           <div
             data-pointer={search.pointer}
             className={cn(frameSurface, "h-[clamp(32rem,80vh,52rem)]")}
@@ -201,11 +179,7 @@ export function LockupPage({
           <UsageContent usage={docs.usage} />
         </PageSection>
 
-        <PageSection
-          id={sectionId.composition}
-          title="Composition"
-          description="Each linked part is a component to install; the lockup itself is not installed."
-        >
+        <PageSection id={sectionId.composition} title="Composition">
           <CompositionTree root={docs.composition} />
         </PageSection>
 
@@ -213,16 +187,8 @@ export function LockupPage({
           <ExampleList examples={docs.examples} />
         </PageSection>
 
-        <PageSection id={sectionId.api} title="API Reference">
-          <ApiReference entries={docs.api} />
-        </PageSection>
-
-        <PageSection
-          id={sectionId.rules}
-          title="Rules"
-          description="The disclosure and composition rules the lockup encodes, each with its source and the goal it serves."
-        >
-          <RuleNotes rules={rules} />
+        <PageSection id={sectionId.rules} title="Rules">
+          <RuleNotes rules={rules} story={lockup.story} />
         </PageSection>
       </div>
 
@@ -294,7 +260,6 @@ const sectionId = {
   usage: "usage",
   composition: "composition",
   examples: "examples",
-  api: "api-reference",
   rules: "rules",
 } as const
 
@@ -306,7 +271,6 @@ const pageSections = [
   { id: sectionId.usage, label: "Usage" },
   { id: sectionId.composition, label: "Composition" },
   { id: sectionId.examples, label: "Examples" },
-  { id: sectionId.api, label: "API Reference" },
   { id: sectionId.rules, label: "Rules" },
 ] as const
 

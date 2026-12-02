@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest"
 import { componentItems, requireRegistryItem } from "../playground/registry-items.ts"
-import { listLockup, lockupNav, lockups, usedIn } from "./lockups.ts"
+import { lockupNav, lockups, recordListLockup, usedIn } from "./lockups.ts"
 
-describe("listLockup", () => {
+describe("recordListLockup", () => {
   it("is built from list and every content component", () => {
-    expect(listLockup.components.map((item) => item.name)).toEqual([
+    expect(recordListLockup.components.map((item) => item.name)).toEqual([
       "list",
       "checkbox",
       "card",
@@ -41,14 +41,13 @@ describe("lockupNav", () => {
     expect(
       lockupNav.map((entry) => [entry.group, entry.lockups.map(({ title }) => title)])
     ).toEqual([
-      [null, ["Avatar"]],
-      [null, ["Bullet"]],
-      [null, ["Chip"]],
-      [null, ["Entity"]],
+      [null, ["People panel"]],
+      [null, ["Details panel"]],
+      [null, ["Record labels"]],
       [null, ["Label picker"]],
       ["Cards", ["Record card", "Summary card", "Metric card", "Profile card"]],
-      [null, ["List"]],
-      [null, ["Table"]],
+      [null, ["Record list"]],
+      [null, ["Comparison table"]],
     ])
   })
 })
