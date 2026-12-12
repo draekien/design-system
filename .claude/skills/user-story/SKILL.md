@@ -21,13 +21,17 @@ Ask or confirm the fields of `<name>-story.ts` in this order, because each later
 
 `basis` names the developer's answer, a row in `docs/references/ux-references.md`, or a rule in the lockup's rules file. Never state a usage figure: no usage data exists (`PRODUCT.md`).
 
+A new registry component has no surface of its own: its story is the story of the lockup that first renders it, written as `apps/web/src/lockups/<lockup>/<lockup>-story.ts` and named for that lockup's pattern, never for the component. When no lockup renders it yet, name the new lockup from the developer's `situation` answer.
+
 ## New story: interview
 
-1. Ask one field per question with `AskUserQuestion`, in the order of the Fields table.
-2. Offer 2–3 candidate answers. Each candidate's description names its evidence: a row in `docs/references/ux-references.md`, a rule in `docs/contexts/design-rules.md`, or a story of a related lockup. The developer can also choose Other.
-3. For `goals`, ask for the goals first, then ask which one most visits bring, then rank the rest.
-4. Write only the answers the developer gave. Leave a field unwritten and ask again rather than fill it with a candidate the developer did not choose.
-5. Show the finished story and build nothing until the developer has answered every field.
+1. Before the first question, search `registry/components` and `registry/registry.json` for a component or variant that already does what the developer asked for. Name it in the first question, so the developer's answer says how the new component differs from it.
+2. Ask one field per question with `AskUserQuestion`, in the order of the Fields table.
+3. Offer 2–3 candidate answers. Each candidate's description names its evidence: a row in `docs/references/ux-references.md`, a rule in `docs/contexts/design-rules.md`, or a story of a related lockup. The developer can also choose Other.
+4. For `goals`, ask for the goals first, then ask which one most visits bring, then rank the rest.
+5. Write only the answers the developer gave. Leave a field unwritten and ask again rather than fill it with a candidate the developer did not choose.
+6. When an answer is not one value for the field, write the value it implies and quote it at the top of the next question, or with the finished story after the last field, so the developer can correct it. Several accepted candidates become one value naming each as an example ("such as …"). A change to the component itself, such as its name or where it may be used, goes under "For shape" in the message that shows the finished story, and the field is asked again.
+7. Show the finished story and build nothing until the developer has answered every field.
 
 ## Backfilled story: infer, then confirm
 

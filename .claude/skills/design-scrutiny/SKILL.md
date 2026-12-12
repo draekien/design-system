@@ -30,7 +30,7 @@ Split along dependencies, so each smaller design ships and is critiqued on its o
 | 4 | behaviour across components |
 | 5 | the lockup |
 
-Show the split to the user as a numbered list, one line per smaller design with what it decides. The first smaller design continues in the current branch. Open each of the others as a GitHub issue, in that order, naming the smaller design it depends on; each runs through this skill when its issue is taken up. Defer any design in row 4 until a story goal names the need: cross-component behaviour costs state in every consumer and is the first thing cut for maintenance.
+Show the split to the user as a numbered list, one line per smaller design with what it decides. The first smaller design continues in the current branch. When the first smaller design is a new leaf component, its first lockup also continues in the current branch as a second pass with its own ledger and decision summary, because a component no lockup lists fails `lockups.test.ts`, as `AGENTS.md` states. Open each remaining smaller design as a GitHub issue, in that order, naming the smaller design it depends on; each runs through this skill when its issue is taken up. Defer any design in row 4 until a story goal names the need: cross-component behaviour costs state in every consumer and is the first thing cut for maintenance.
 
 Done when no design in scope meets any of the five conditions above.
 
@@ -48,11 +48,22 @@ A combination the user cannot act on takes no hover change and no motion. Motion
 
 ### Measured edges
 
-Measure every pair the eye uses to find an interactive part, in both themes, and write the ratio: its edge against the page, its fill against the page, its content against its fill, the focus ring against the page. A non-text control needs 3:1 (WCAG 1.4.11). Measure the fill on its own: a fill below 3:1 against the page needs an edge in a colour that clears it, even when the content on the fill passes. Compute ratios from the token values in `registry/tokens`, never from a screenshot.
+Measure every pair the eye uses to find an interactive part, in both themes, and write the ratio: its edge against the page, its fill against the page, its content against its fill, the focus ring against the page. A non-text control needs 3:1 (WCAG 1.4.11). Measure the fill on its own: a fill below 3:1 against the page needs an edge in a colour that clears it, even when the content on the fill passes. Compute ratios from the token values, never from a screenshot, by running `node .claude/skills/design-scrutiny/scripts/contrast.mjs <fg-token>:<bg-token> ...` from the repository root, with every pair in one run.
+
+- Measure every colour the confirmed brief names before rendering any option. A colour in the brief is a proposal until its ratio against the colour it sits on clears 3:1, or 4.5:1 for text.
+- When the user chooses a colour that differs between light and dark, run the script over candidate tokens to find one whose light and dark values give that choice before proposing a new token.
+- A token the script reports as `n/a`, such as one with alpha, is measured from its value composited over the colour behind it; write that method in the cell.
 
 ### Motion
 
-For each transition, write the property, the duration token, the easing and the trigger, plus what reduced motion keeps. Then remove one effect at a time and keep only those whose removal loses information. A press effect, a bounce or a delay between siblings usually fails that test.
+For each transition, write the property, the duration token, the easing and the trigger, plus what reduced motion keeps. Then remove one effect at a time and keep only those whose removal loses information. A press effect, a bounce or a delay between siblings usually fails that test. An effect the user asked for is kept even when it fails the test; write "kept by the user's choice" and the date in its row.
+
+Refine motion from its keyframes until the user confirms it:
+
+1. Under each frame of the frame strip, write its measured values: position, size and colour mix.
+2. When the user asks for a change in their own words, such as "more fluid" or "less deformed", restate it as the CSS that produces it before rendering, such as separate transition delays on `left` and `right`, so the user corrects the mechanism and not only the picture.
+3. Render the new version beside the version it replaces, both drawn at the same scale, with the property values that differ named under each.
+4. Repeat until the user confirms one version. Record the confirmed version in its Motion row and each rejected version, with the user's reason, under it.
 
 ### Browser support
 
@@ -64,7 +75,7 @@ List every registry item and lockup that renders the component (search `registry
 
 ### Options before choices
 
-Where a row has more than one viable answer that changes how the component looks or moves, build each option in one prototype page in `.impeccable/review/` and let the user choose between the rendered options. Give the prototype a control that slows motion down, so the user can judge each transition at a speed they can see.
+Where a row has more than one viable answer that changes how the component looks or moves, build each option in one prototype page in `.impeccable/review/`, and show it to the user before asking them to choose between the rendered options, never between options described in words. Give the prototype a control that slows motion down, so the user can judge each transition at a speed they can see. For a transition, also draw a frame strip: frames computed from its easing curve and duration tokens, beside a live specimen at real size and at 3×.
 
 Done when every ledger row holds a decision with evidence or "n/a" with a reason, and every option the user chose is recorded in its row.
 
@@ -79,6 +90,8 @@ Done when every row cites code, is a finding, or holds "n/a" with the reason.
 - `cn` runs tailwind-merge, which drops a class it reads as conflicting with a later one. After composing a long class list with `cn`, assert in a scratch test that the output equals the joined input.
 - A mark drawn with `stroke-dasharray` needs `pathLength="1"` on the path, so the dash values do not depend on the path's real length.
 - A non-round corner shape at a small size can read as a different radius from its neighbours. Compare it at 100% zoom beside the components it sits next to, not alone.
+- A CSS colour transition interpolates in oklab. Draw a prototype's in-between frames with `color-mix(in oklab, …)`; `in oklch` interpolates the hue angle and draws hues the real transition never shows.
+- An in-between frame can put a part on a fill of its own colour, where it disappears. Check every frame of a strip, not only the end states, for a part that matches what is behind it; when one does, change the colours or the timing, and record the frame in the Motion row.
 
 ## Hand-off
 
