@@ -1,0 +1,29 @@
+# design-system skill spec
+
+design-system is a shadcn registry of Base UI components served from its GitHub repository. Its components encode rules for what a surface shows, hides and reveals, and how parts assemble into rows, cards and panels.
+
+## Domains
+
+| Domain | Skill |
+| --- | --- |
+| Composing surfaces (`design-system`) | `using-design-system` |
+
+## Decisions
+
+- One skill covers the whole system; one skill per component was rejected by the maintainer.
+- The skill lives at the repository root in `skills/using-design-system/`, beside `DESIGN.md`, and cites `DESIGN.md`, `docs/contexts/design-rules.md`, `registry/registry.json` and `README.md` as sources.
+- The skill is written to the `writing-skills` skill's create mode and quality gate (`/plugin install meta-skills@draekien-skills`, or `pnpm dlx skills add draekien/skills --skill "writing-skills"`).
+- The skill carries principles and a docs index, never the item list, part names or props, which change with every registry release.
+- Nothing is published to npm (ADR 0002). Consumers install the skill from this repository with `pnpm dlx skills add draekien/design-system --skill using-design-system` or `gh skill install draekien/design-system skills/using-design-system`, as the README and the playground index show.
+- `distribution.mode` is `none`: a Claude or Cursor plugin whose source is the repository root also loads the root `.mcp.json`, which would add this repository's development MCP servers to every consumer session (https://code.claude.com/docs/en/plugins-reference).
+- CI runs the installed Intent in `ci.yml`: `intent maintainer check --base origin/main`, which validates the skill and fails when a source changes without a recorded review.
+- `review.ignore` is `['**']`: a change fails `maintainer check` only when it touches a file in the skill's `sources`, the skill or these records. The skill encodes no component, prop or token name, so other changes cannot make it wrong.
+- The `writing-skills` validator reports `sources` as an unknown field; it is kept because Intent's source review reads it.
+
+## Coverage and batch history
+
+- 2026-12-13, first batch: authored `using-design-system` from `DESIGN.md`, `docs/contexts/design-rules.md`, `README.md` and `registry/registry.json` at commit f04b258. Checks: `intent validate .` passed; `writing-skills` validator passed except the `sources` field above.
+
+## Remaining work
+
+- Run a fresh consumer session through a representative task (build a list surface in a shadcn app) and record the result.

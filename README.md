@@ -31,6 +31,17 @@ shadcn replaces the CSS variables you already have only when a theme item is nam
 | `relative-time` | A moment stated relative to now, with a narrow short form. |
 | `preview-card` | Rank 4: a hover card on a rank 1 or 2 value with more about that entity or property. |
 
+## Install the agent skill
+
+The `using-design-system` skill teaches a coding agent the rules these components assume.
+
+```sh
+pnpm dlx skills add draekien/design-system --skill using-design-system
+gh skill install draekien/design-system skills/using-design-system
+```
+
+`skills add` installs the skill from `main`; `gh skill install` installs it from the latest release, or from `main` when there is none. To install it from a tag or commit, use `draekien/design-system@<tag>` with `skills add`, or add `--pin <tag>` to `gh skill install`. Add `--global` to `skills add`, or `--scope user` to `gh skill install`, to install it for every project.
+
 ## Licence
 
 [MIT](LICENSE)

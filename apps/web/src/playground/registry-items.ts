@@ -110,7 +110,8 @@ function meetsLifecycle(item: RegistryItem): RegistryItem {
   return item
 }
 
-const registryPrefix = "draekien/design-system/"
+const repository = "draekien/design-system"
+const registryPrefix = `${repository}/`
 
 export const registryItems: ReadonlyArray<RegistryItem> = registry.items.map((item) =>
   meetsLifecycle({
@@ -140,6 +141,13 @@ export const libItems: ReadonlyArray<RegistryItem> = registryItems.filter(
 export function usageText(docs: string): string {
   return docs.replace(/\s*Playground: \S+$/, "")
 }
+
+const skillName = "using-design-system"
+
+export const skillInstallCommands: ReadonlyArray<string> = [
+  `pnpm dlx skills add ${repository} --skill ${skillName}`,
+  `gh skill install ${repository} skills/${skillName}`,
+]
 
 export function installCommand(name: string): string {
   return `pnpm dlx shadcn@latest add ${registryPrefix}${name}`

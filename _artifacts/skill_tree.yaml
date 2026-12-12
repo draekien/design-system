@@ -1,0 +1,38 @@
+library:
+  name: design-system
+review:
+  ignore: [ '**' ]
+generated_from:
+  domain_map: _artifacts/domain_map.yaml
+  skill_spec: _artifacts/skill_spec.md
+skills:
+  [
+    {
+        name: using-design-system,
+        slug: using-design-system,
+        domain: design-system,
+        path: skills/using-design-system/SKILL.md,
+        description: "Compose surfaces from the draekien/design-system shadcn registry.
+          Use when installing one of its items, building or reviewing a surface
+          that shows records with its components, or deciding what such a
+          surface shows, hides and reveals. Not for other shadcn registries or
+          for shadcn/ui alone.",
+        sources:
+          [
+            DESIGN.md,
+            docs/contexts/design-rules.md,
+            registry/registry.json,
+            README.md
+          ],
+        requires: [],
+        references: [ references/docs-index.md ],
+        purpose: "Teaches the disclosure and composition decisions this registry's
+          components assume of the app that assembles them."
+      }
+  ]
+distribution:
+  mode: none
+  repository: draekien/design-system
+  name: design-system
+  skills:
+    - using-design-system

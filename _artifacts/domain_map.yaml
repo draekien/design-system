@@ -1,0 +1,64 @@
+library:
+  name: design-system
+  repository: https://github.com/draekien/design-system
+  description: A shadcn registry of Base UI components that encode data disclosure and composition rules.
+  primary_framework: React
+domains:
+  - name: Composing surfaces
+    slug: design-system
+    description: Installing registry items and assembling them into lists, tables, cards and panels that follow the disclosure and composition rules.
+skills:
+  [
+    {
+        name: using-design-system,
+        slug: using-design-system,
+        domain: design-system,
+        description: "Compose surfaces from the draekien/design-system shadcn registry. Use when installing one of its items, building or reviewing a surface that shows records with its components, or deciding what such a surface shows, hides and reveals. Not for other shadcn registries or for shadcn/ui alone.",
+        type: core,
+        tasks:
+          [
+            Build or review UI with the design system's registry components,
+            Install tokens and a component into a shadcn project,
+            Decide which data a surface shows at rest and which it reveals,
+            Rank a surface's actions and state its loading and error results,
+          ],
+        covers:
+          [
+            install order of tokens and components,
+            the five information ranks,
+            the Quiet Clear Precise Sleek principles,
+            token-only styling and container-set spacing and radius,
+            two actions then a menu,
+            loading placeholders and result and error copy,
+          ],
+        failure_modes:
+          [
+            {
+              mistake: Re-running the tokens install to update it,
+              mechanism: Naming tokens in the command replaces every token variable the project edited.,
+              source: README.md,
+              priority: HIGH,
+              status: active,
+            },
+            {
+              mistake: Installing a component before tokens,
+              mechanism: A dependency install adds only missing variables, so the project keeps its existing colours and font.,
+              source: README.md,
+              priority: HIGH,
+              status: active,
+            },
+            {
+              mistake: Adding a rank 2 slot for a rare goal,
+              mechanism: A less frequent goal pushes the top goal's value off the scan path.,
+              source: docs/contexts/design-rules.md,
+              priority: MEDIUM,
+              status: active,
+            },
+          ],
+      }
+  ]
+gaps:
+  - skill: using-design-system
+    question: Which package version should metadata.library_version record?
+    context: Every workspace package is private at 0.0.0 and the registry is not versioned, so the skill omits library_version and consumers pin by Git ref.
+    status: open

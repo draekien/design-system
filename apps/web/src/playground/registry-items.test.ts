@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+import readme from "../../../../README.md?raw"
 import {
   changelogByDate,
   componentItems,
@@ -8,6 +9,7 @@ import {
   parseChangelog,
   parseItemMeta,
   registryItems,
+  skillInstallCommands,
 } from "./registry-items.ts"
 
 describe("componentItems", () => {
@@ -201,4 +203,12 @@ describe("installCommand", () => {
       expect(installCommand(name)).toBe(`pnpm dlx shadcn@latest add draekien/design-system/${name}`)
     }
   )
+})
+
+describe("skillInstallCommands", () => {
+  it("matches the commands the README shows", () => {
+    for (const command of skillInstallCommands) {
+      expect(readme).toContain(command)
+    }
+  })
 })

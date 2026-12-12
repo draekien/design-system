@@ -18,12 +18,17 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@v6.1.0
       - uses: actions/setup-node@v7.1.0
         with:
           node-version-file: package.json
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm exec intent maintainer check --base "origin/$BASE_REF" --github-summary
+        env:
+          BASE_REF: ${{ github.base_ref || 'main' }}
       - run: pnpm check
       - run: pnpm typecheck
       - run: pnpm test

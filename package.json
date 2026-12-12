@@ -17,7 +17,23 @@
   },
   "intent": {
     "skills": [
-      "*"
+      "@tanstack/devtools",
+      "@tanstack/devtools-event-client",
+      "@tanstack/devtools-utils",
+      "@tanstack/devtools-vite",
+      "@tanstack/highlight",
+      "@tanstack/match-sorter-utils",
+      "@tanstack/react-start",
+      "@tanstack/react-table",
+      "@tanstack/router-core",
+      "@tanstack/router-plugin",
+      "@tanstack/start-client-core",
+      "@tanstack/start-server-core",
+      "@tanstack/table-core",
+      "@tanstack/virtual-file-routes"
+    ],
+    "exclude": [
+      "*#experimental-*"
     ]
   },
   "devDependencies": {
@@ -27,5 +43,8 @@
     "typescript": "7.0.2",
     "@biomejs/biome": "2.5.15",
     "lefthook": "2.2.1"
-  }
+  },
+  "keywords": [
+    "tanstack-intent"
+  ]
 }

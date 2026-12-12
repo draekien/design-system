@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
+  "items": {
+    "skill:skills/using-design-system/SKILL.md": {
+      "fingerprint": "11e82944af8de54ae063cb758b37fbd5c9feb9add461853a3ddbff1c7593f38e",
+      "snapshot": {
+        "DESIGN.md": "99debb3a52ca6817e7111b0122acb19b26737a5c8b10ab900a80c924cd44153b",
+        "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
+        "docs/contexts/design-rules.md": "98ecc086192f9f1b52ea143446ccf7cd9f98ace80ee5e72e6e362a4dfafb1d51",
+        "registry/registry.json": "2b994f4836511d0b5818d054fdb37ff160a378613a997eea3938ac45b11af107",
+        "skills/using-design-system/SKILL.md": "ea792865b66a8805bdaf7bbb4a306bbfd4b910357c67b7be6676c5d40ecefe02",
+        "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
+      },
+      "head": "a621edb873624770c00f717eab3e8c44bcae1d87",
+      "outcome": "updated",
+      "reason": "main added the error-toast exception to the results rule (design-rules.md); the skill states it. DESIGN.md and registry.json add switch, spinner and toast, which the skill does not name, so no other change",
+      "evidence": [
+        "Changed: DESIGN.md, docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at a621edb873624770c00f717eab3e8c44bcae1d87"
+      ]
+    },
+    "planning:_artifacts": {
+      "fingerprint": "38514868360fec29d65ed74f2b240d8c429a67acad063041cdc7f09f37a97f39",
+      "snapshot": {
+        "DESIGN.md": "99debb3a52ca6817e7111b0122acb19b26737a5c8b10ab900a80c924cd44153b",
+        "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
+        "_artifacts/domain_map.yaml": "add5c246ab57f17c28acd63dfa59c2322fd12c5789294356177ba3ad773af662",
+        "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
+        "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
+        "docs/contexts/design-rules.md": "98ecc086192f9f1b52ea143446ccf7cd9f98ace80ee5e72e6e362a4dfafb1d51",
+        "registry/registry.json": "2b994f4836511d0b5818d054fdb37ff160a378613a997eea3938ac45b11af107",
+        "skills/using-design-system/SKILL.md": "ea792865b66a8805bdaf7bbb4a306bbfd4b910357c67b7be6676c5d40ecefe02",
+        "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
+      },
+      "head": "a621edb873624770c00f717eab3e8c44bcae1d87",
+      "outcome": "updated",
+      "reason": "main added the error-toast exception to the results rule (design-rules.md); the skill states it. DESIGN.md and registry.json add switch, spinner and toast, which the skill does not name, so no other change",
+      "evidence": [
+        "Changed: DESIGN.md, docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at a621edb873624770c00f717eab3e8c44bcae1d87"
+      ]
+    },
+    "source:.github/workflows/ci.yml": {
+      "fingerprint": "59d52b8d32cbddb12a390ca3befbc4962c39712df95f394e30bc4ccb27470b19",
+      "snapshot": {
+        ".github/workflows/ci.yml": "1a63ca33190ed7029f13b7f66f454f7ecd8883f2112ef1b0e9ffa67d3453e026"
+      },
+      "head": "f04b25802040d94ab97b72f07a083ff27053bba9",
+      "outcome": "updated",
+      "reason": "First batch: authored using-design-system and its planning records from DESIGN.md, design-rules.md, README.md and registry.json",
+      "evidence": [
+        "Changed: .github/workflows/ci.yml at f04b25802040d94ab97b72f07a083ff27053bba9"
+      ]
+    }
+  }
+}
