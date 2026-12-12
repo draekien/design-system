@@ -21,6 +21,7 @@ import { Route as CanvasLockupsComparisonTableRouteImport } from './routes/canva
 import { Route as CanvasLockupsDetailsPanelRouteImport } from './routes/canvas/lockups/details-panel'
 import { Route as CanvasLockupsLabelPickerRouteImport } from './routes/canvas/lockups/label-picker'
 import { Route as CanvasLockupsMetricCardRouteImport } from './routes/canvas/lockups/metric-card'
+import { Route as CanvasLockupsNotificationSettingsRouteImport } from './routes/canvas/lockups/notification-settings'
 import { Route as CanvasLockupsPeoplePanelRouteImport } from './routes/canvas/lockups/people-panel'
 import { Route as CanvasLockupsProfileCardRouteImport } from './routes/canvas/lockups/profile-card'
 import { Route as CanvasLockupsRecordCardRouteImport } from './routes/canvas/lockups/record-card'
@@ -34,6 +35,7 @@ import { Route as PlaygroundLockupsComparisonTableRouteImport } from './routes/p
 import { Route as PlaygroundLockupsDetailsPanelRouteImport } from './routes/playground/lockups/details-panel'
 import { Route as PlaygroundLockupsLabelPickerRouteImport } from './routes/playground/lockups/label-picker'
 import { Route as PlaygroundLockupsMetricCardRouteImport } from './routes/playground/lockups/metric-card'
+import { Route as PlaygroundLockupsNotificationSettingsRouteImport } from './routes/playground/lockups/notification-settings'
 import { Route as PlaygroundLockupsPeoplePanelRouteImport } from './routes/playground/lockups/people-panel'
 import { Route as PlaygroundLockupsProfileCardRouteImport } from './routes/playground/lockups/profile-card'
 import { Route as PlaygroundLockupsRecordCardRouteImport } from './routes/playground/lockups/record-card'
@@ -105,6 +107,12 @@ const CanvasLockupsMetricCardRoute = CanvasLockupsMetricCardRouteImport.update({
   path: '/canvas/lockups/metric-card',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CanvasLockupsNotificationSettingsRoute =
+  CanvasLockupsNotificationSettingsRouteImport.update({
+    id: '/canvas/lockups/notification-settings',
+    path: '/canvas/lockups/notification-settings',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CanvasLockupsPeoplePanelRoute =
   CanvasLockupsPeoplePanelRouteImport.update({
     id: '/canvas/lockups/people-panel',
@@ -180,6 +188,12 @@ const PlaygroundLockupsMetricCardRoute =
     path: '/lockups/metric-card',
     getParentRoute: () => PlaygroundRouteRoute,
   } as any)
+const PlaygroundLockupsNotificationSettingsRoute =
+  PlaygroundLockupsNotificationSettingsRouteImport.update({
+    id: '/lockups/notification-settings',
+    path: '/lockups/notification-settings',
+    getParentRoute: () => PlaygroundRouteRoute,
+  } as any)
 const PlaygroundLockupsPeoplePanelRoute =
   PlaygroundLockupsPeoplePanelRouteImport.update({
     id: '/lockups/people-panel',
@@ -230,6 +244,7 @@ export interface FileRoutesByFullPath {
   '/canvas/lockups/details-panel': typeof CanvasLockupsDetailsPanelRoute
   '/canvas/lockups/label-picker': typeof CanvasLockupsLabelPickerRoute
   '/canvas/lockups/metric-card': typeof CanvasLockupsMetricCardRoute
+  '/canvas/lockups/notification-settings': typeof CanvasLockupsNotificationSettingsRoute
   '/canvas/lockups/people-panel': typeof CanvasLockupsPeoplePanelRoute
   '/canvas/lockups/profile-card': typeof CanvasLockupsProfileCardRoute
   '/canvas/lockups/record-card': typeof CanvasLockupsRecordCardRoute
@@ -243,6 +258,7 @@ export interface FileRoutesByFullPath {
   '/playground/lockups/details-panel': typeof PlaygroundLockupsDetailsPanelRoute
   '/playground/lockups/label-picker': typeof PlaygroundLockupsLabelPickerRoute
   '/playground/lockups/metric-card': typeof PlaygroundLockupsMetricCardRoute
+  '/playground/lockups/notification-settings': typeof PlaygroundLockupsNotificationSettingsRoute
   '/playground/lockups/people-panel': typeof PlaygroundLockupsPeoplePanelRoute
   '/playground/lockups/profile-card': typeof PlaygroundLockupsProfileCardRoute
   '/playground/lockups/record-card': typeof PlaygroundLockupsRecordCardRoute
@@ -262,6 +278,7 @@ export interface FileRoutesByTo {
   '/canvas/lockups/details-panel': typeof CanvasLockupsDetailsPanelRoute
   '/canvas/lockups/label-picker': typeof CanvasLockupsLabelPickerRoute
   '/canvas/lockups/metric-card': typeof CanvasLockupsMetricCardRoute
+  '/canvas/lockups/notification-settings': typeof CanvasLockupsNotificationSettingsRoute
   '/canvas/lockups/people-panel': typeof CanvasLockupsPeoplePanelRoute
   '/canvas/lockups/profile-card': typeof CanvasLockupsProfileCardRoute
   '/canvas/lockups/record-card': typeof CanvasLockupsRecordCardRoute
@@ -275,6 +292,7 @@ export interface FileRoutesByTo {
   '/playground/lockups/details-panel': typeof PlaygroundLockupsDetailsPanelRoute
   '/playground/lockups/label-picker': typeof PlaygroundLockupsLabelPickerRoute
   '/playground/lockups/metric-card': typeof PlaygroundLockupsMetricCardRoute
+  '/playground/lockups/notification-settings': typeof PlaygroundLockupsNotificationSettingsRoute
   '/playground/lockups/people-panel': typeof PlaygroundLockupsPeoplePanelRoute
   '/playground/lockups/profile-card': typeof PlaygroundLockupsProfileCardRoute
   '/playground/lockups/record-card': typeof PlaygroundLockupsRecordCardRoute
@@ -296,6 +314,7 @@ export interface FileRoutesById {
   '/canvas/lockups/details-panel': typeof CanvasLockupsDetailsPanelRoute
   '/canvas/lockups/label-picker': typeof CanvasLockupsLabelPickerRoute
   '/canvas/lockups/metric-card': typeof CanvasLockupsMetricCardRoute
+  '/canvas/lockups/notification-settings': typeof CanvasLockupsNotificationSettingsRoute
   '/canvas/lockups/people-panel': typeof CanvasLockupsPeoplePanelRoute
   '/canvas/lockups/profile-card': typeof CanvasLockupsProfileCardRoute
   '/canvas/lockups/record-card': typeof CanvasLockupsRecordCardRoute
@@ -309,6 +328,7 @@ export interface FileRoutesById {
   '/playground/lockups/details-panel': typeof PlaygroundLockupsDetailsPanelRoute
   '/playground/lockups/label-picker': typeof PlaygroundLockupsLabelPickerRoute
   '/playground/lockups/metric-card': typeof PlaygroundLockupsMetricCardRoute
+  '/playground/lockups/notification-settings': typeof PlaygroundLockupsNotificationSettingsRoute
   '/playground/lockups/people-panel': typeof PlaygroundLockupsPeoplePanelRoute
   '/playground/lockups/profile-card': typeof PlaygroundLockupsProfileCardRoute
   '/playground/lockups/record-card': typeof PlaygroundLockupsRecordCardRoute
@@ -331,6 +351,7 @@ export interface FileRouteTypes {
     | '/canvas/lockups/details-panel'
     | '/canvas/lockups/label-picker'
     | '/canvas/lockups/metric-card'
+    | '/canvas/lockups/notification-settings'
     | '/canvas/lockups/people-panel'
     | '/canvas/lockups/profile-card'
     | '/canvas/lockups/record-card'
@@ -344,6 +365,7 @@ export interface FileRouteTypes {
     | '/playground/lockups/details-panel'
     | '/playground/lockups/label-picker'
     | '/playground/lockups/metric-card'
+    | '/playground/lockups/notification-settings'
     | '/playground/lockups/people-panel'
     | '/playground/lockups/profile-card'
     | '/playground/lockups/record-card'
@@ -363,6 +385,7 @@ export interface FileRouteTypes {
     | '/canvas/lockups/details-panel'
     | '/canvas/lockups/label-picker'
     | '/canvas/lockups/metric-card'
+    | '/canvas/lockups/notification-settings'
     | '/canvas/lockups/people-panel'
     | '/canvas/lockups/profile-card'
     | '/canvas/lockups/record-card'
@@ -376,6 +399,7 @@ export interface FileRouteTypes {
     | '/playground/lockups/details-panel'
     | '/playground/lockups/label-picker'
     | '/playground/lockups/metric-card'
+    | '/playground/lockups/notification-settings'
     | '/playground/lockups/people-panel'
     | '/playground/lockups/profile-card'
     | '/playground/lockups/record-card'
@@ -396,6 +420,7 @@ export interface FileRouteTypes {
     | '/canvas/lockups/details-panel'
     | '/canvas/lockups/label-picker'
     | '/canvas/lockups/metric-card'
+    | '/canvas/lockups/notification-settings'
     | '/canvas/lockups/people-panel'
     | '/canvas/lockups/profile-card'
     | '/canvas/lockups/record-card'
@@ -409,6 +434,7 @@ export interface FileRouteTypes {
     | '/playground/lockups/details-panel'
     | '/playground/lockups/label-picker'
     | '/playground/lockups/metric-card'
+    | '/playground/lockups/notification-settings'
     | '/playground/lockups/people-panel'
     | '/playground/lockups/profile-card'
     | '/playground/lockups/record-card'
@@ -425,6 +451,7 @@ export interface RootRouteChildren {
   CanvasLockupsDetailsPanelRoute: typeof CanvasLockupsDetailsPanelRoute
   CanvasLockupsLabelPickerRoute: typeof CanvasLockupsLabelPickerRoute
   CanvasLockupsMetricCardRoute: typeof CanvasLockupsMetricCardRoute
+  CanvasLockupsNotificationSettingsRoute: typeof CanvasLockupsNotificationSettingsRoute
   CanvasLockupsPeoplePanelRoute: typeof CanvasLockupsPeoplePanelRoute
   CanvasLockupsProfileCardRoute: typeof CanvasLockupsProfileCardRoute
   CanvasLockupsRecordCardRoute: typeof CanvasLockupsRecordCardRoute
@@ -519,6 +546,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CanvasLockupsMetricCardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/canvas/lockups/notification-settings': {
+      id: '/canvas/lockups/notification-settings'
+      path: '/canvas/lockups/notification-settings'
+      fullPath: '/canvas/lockups/notification-settings'
+      preLoaderRoute: typeof CanvasLockupsNotificationSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/canvas/lockups/people-panel': {
       id: '/canvas/lockups/people-panel'
       path: '/canvas/lockups/people-panel'
@@ -610,6 +644,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlaygroundLockupsMetricCardRouteImport
       parentRoute: typeof PlaygroundRouteRoute
     }
+    '/playground/lockups/notification-settings': {
+      id: '/playground/lockups/notification-settings'
+      path: '/lockups/notification-settings'
+      fullPath: '/playground/lockups/notification-settings'
+      preLoaderRoute: typeof PlaygroundLockupsNotificationSettingsRouteImport
+      parentRoute: typeof PlaygroundRouteRoute
+    }
     '/playground/lockups/people-panel': {
       id: '/playground/lockups/people-panel'
       path: '/lockups/people-panel'
@@ -667,6 +708,7 @@ interface PlaygroundRouteRouteChildren {
   PlaygroundLockupsDetailsPanelRoute: typeof PlaygroundLockupsDetailsPanelRoute
   PlaygroundLockupsLabelPickerRoute: typeof PlaygroundLockupsLabelPickerRoute
   PlaygroundLockupsMetricCardRoute: typeof PlaygroundLockupsMetricCardRoute
+  PlaygroundLockupsNotificationSettingsRoute: typeof PlaygroundLockupsNotificationSettingsRoute
   PlaygroundLockupsPeoplePanelRoute: typeof PlaygroundLockupsPeoplePanelRoute
   PlaygroundLockupsProfileCardRoute: typeof PlaygroundLockupsProfileCardRoute
   PlaygroundLockupsRecordCardRoute: typeof PlaygroundLockupsRecordCardRoute
@@ -687,6 +729,8 @@ const PlaygroundRouteRouteChildren: PlaygroundRouteRouteChildren = {
   PlaygroundLockupsDetailsPanelRoute: PlaygroundLockupsDetailsPanelRoute,
   PlaygroundLockupsLabelPickerRoute: PlaygroundLockupsLabelPickerRoute,
   PlaygroundLockupsMetricCardRoute: PlaygroundLockupsMetricCardRoute,
+  PlaygroundLockupsNotificationSettingsRoute:
+    PlaygroundLockupsNotificationSettingsRoute,
   PlaygroundLockupsPeoplePanelRoute: PlaygroundLockupsPeoplePanelRoute,
   PlaygroundLockupsProfileCardRoute: PlaygroundLockupsProfileCardRoute,
   PlaygroundLockupsRecordCardRoute: PlaygroundLockupsRecordCardRoute,
@@ -721,6 +765,8 @@ const rootRouteChildren: RootRouteChildren = {
   CanvasLockupsDetailsPanelRoute: CanvasLockupsDetailsPanelRoute,
   CanvasLockupsLabelPickerRoute: CanvasLockupsLabelPickerRoute,
   CanvasLockupsMetricCardRoute: CanvasLockupsMetricCardRoute,
+  CanvasLockupsNotificationSettingsRoute:
+    CanvasLockupsNotificationSettingsRoute,
   CanvasLockupsPeoplePanelRoute: CanvasLockupsPeoplePanelRoute,
   CanvasLockupsProfileCardRoute: CanvasLockupsProfileCardRoute,
   CanvasLockupsRecordCardRoute: CanvasLockupsRecordCardRoute,

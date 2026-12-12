@@ -397,6 +397,15 @@
         }
       }
     },
+    "transition-delay": {
+      "trail": {
+        "$type": "duration",
+        "$value": {
+          "value": 60,
+          "unit": "ms"
+        }
+      }
+    },
     "ease": {
       "out": {
         "$type": "cubicBezier",

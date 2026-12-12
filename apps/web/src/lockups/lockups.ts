@@ -5,6 +5,7 @@ import { comparisonTableStory } from "./comparison-table/comparison-table-story.
 import { detailsPanelStory } from "./details-panel/details-panel-story.ts"
 import { labelPickerStory } from "./label-picker/label-picker-story.ts"
 import { metricCardStory } from "./metric-card/metric-card-story.ts"
+import { notificationSettingsStory } from "./notification-settings/notification-settings-story.ts"
 import { peoplePanelStory } from "./people-panel/people-panel-story.ts"
 import { profileCardStory } from "./profile-card/profile-card-story.ts"
 import { recordCardStory } from "./record-card/record-card-story.ts"
@@ -132,6 +133,16 @@ export const profileCardLockup: Lockup = {
   components: ["card", "avatar"].map(requireRegistryItem),
 }
 
+export const notificationSettingsLockup: Lockup = {
+  name: "notification-settings",
+  title: "Notification settings",
+  group: "Cards",
+  description: "For settings about one record that save as soon as they are pressed.",
+  page: "/playground/lockups/notification-settings",
+  story: notificationSettingsStory,
+  components: ["card", "switch"].map(requireRegistryItem),
+}
+
 export const lockups: ReadonlyArray<Lockup> = [
   peoplePanelLockup,
   detailsPanelLockup,
@@ -141,6 +152,7 @@ export const lockups: ReadonlyArray<Lockup> = [
   summaryCardLockup,
   metricCardLockup,
   profileCardLockup,
+  notificationSettingsLockup,
   recordListLockup,
   comparisonTableLockup,
 ]

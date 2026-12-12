@@ -33,6 +33,7 @@ const themeGroups: CnGroups = {
   text: "theme",
   shadow: "theme",
   "transition-duration": "duration",
+  "transition-delay": "delay",
   ease: "theme",
   "z-index": "z",
   container: "theme",

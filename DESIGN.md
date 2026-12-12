@@ -172,6 +172,15 @@ components:
     rounded: "{rounded.full}"
     padding: "0 8px"
     height: "{spacing.hit-min}"
+  switch:
+    backgroundColor: "transparent"
+    textColor: "{colors.muted-ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    size: "28px 16px"
+  switch-checked:
+    backgroundColor: "{colors.signal-orange}"
+    textColor: "{colors.sheet}"
 ---
 
 # Design System: design-system
@@ -381,6 +390,12 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **States:** a chip that shows a value has no hover, focus or pressed style of its own (its `ChipAction` does) and takes no motion; inside a `PreviewCardTrigger` it opens a hover card after 300ms, and the chip does not change. A toggle chip is the one chip with states of its own.
 - **Toggle:** a badge chip (`shape="badge"`) rendered as a Base UI `Toggle`, for a choice that is on or off, such as whether each row shows its owner. Pressed, its edge, word and `ChipMedia` icon are Ink; not pressed, its edge is Control Edge (3:1) and its word and icon Muted Ink. The icon changes with the state, an eye and a struck-through eye, so the state is never colour alone, and the chip keeps its width. Hover tints it with Ink at 7% and turns its word Ink; focus draws a 2px ring 2px outside; it has a 24px hit area, 44px on a coarse pointer, and no motion. A run of them sits in a `ToggleGroup` with `multiple`, one tab stop whose arrow keys move between chips, named by a visible title such as "Properties"; disabled, it draws at 50% opacity with no hover change.
 - **Filter:** a badge chip with `role="group"` holding the property's name in Muted Ink, then a `ChipSegment` for the operator and one for the value, then a `ChipAction` that clears it. The chip's edge and a 1px divider before each part turn Control Edge, and the parts touch. A segment is a 22px button with 6px side padding, Muted Ink that turns Ink on a 7% Ink tint on hover and while its menu is open, a 2px focus ring inset and a 24px hit area; on a coarse pointer each segment and the `ChipAction` are at least 44px wide. The operator draws a 14px stroke symbol (∪ includes any of, ∩ includes all of, ∉ does not include) named in words in its accessible name and a tooltip, and its menu lists each symbol beside its word. The value segment holds the value in Ink, or a count such as "2 labels" after one value.
+
+### Switch
+- **Style:** one setting that saves as soon as it is pressed: a 28×16px pill track with a 10px thumb 2px inside it, and the word On or Off in 12px Muted Ink 8px before the track, hidden from screen readers, which hear `aria-checked`. Off, the track has no fill and a 1px Muted Ink edge, and the thumb is Muted Ink (6:1 or more in both themes). On, the track fills Signal Orange with a Signal Ring edge, and the thumb takes `--card`: white in light mode (2.97:1, an exception the On word covers) and Slate Ink in dark mode. It has a 24px hit area, 44px on a coarse pointer.
+- **Motion:** the thumb's leading edge moves over `--transition-duration-quick` (150ms) with `--ease-out` and its trailing edge follows after `--transition-delay-trail` (60ms), so the thumb stretches to a pill and back; the track's colours fade over 150ms. On hover or focus the edge facing the next position moves out 1px with its corners, and the trailing half stays round. Under reduced motion the thumb jumps with no stretch, pull or delay, and only colours fade.
+- **States:** `pending` turns the thumb into a turning 2px ring with a quarter gap, in the thumb colour, white or Slate Ink on the orange track as the thumb is, sets `aria-busy` and ignores presses; the track stays orange because the value already changed. A press while pending is ignored, not queued. A failed save sets the value back with `aria-invalid`, which turns the edge Alert Red, on or off, and a `Field.Error` under the label says what failed and how to retry. Disabled draws at 50% opacity with a Muted Ink fill when on and one line under the label saying why; read-only keeps full opacity with that fill and draws a 14px Muted Ink lock before the word, on or off. Neither takes hover or motion.
+- **Placement:** at the right end of a settings row, in `CardAside`, or after a record's title; never in a table.
 
 ### Entity
 - **Style:** an Avatar at size `lg` (24px), initials or a picture, then the name, then an optional one-line description in Muted Ink that truncates before the name; media alone at narrow widths.

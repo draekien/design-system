@@ -42,6 +42,8 @@ import { CheckboxField } from "../components/checkbox/checkbox-field.tsx"
 import { chipSources } from "../components/chip/chip.docs.ts"
 import { ChipLabels } from "../components/chip/chip-labels.tsx"
 import { consumerSource, requireSource } from "../components/item-docs.ts"
+import { switchSources } from "../components/switch/switch.docs.ts"
+import { SwitchSetting } from "../components/switch/switch-setting.tsx"
 import { tableSources } from "../components/table/table.docs.ts"
 import { TableSortable } from "../components/table/table-sortable.tsx"
 
@@ -388,6 +390,11 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
     fileName: "chip-example.tsx",
     code: consumerSource(requireSource(chipSources, "./chip-labels.tsx")),
     Preview: ChipLabels,
+  },
+  switch: {
+    fileName: "switch-example.tsx",
+    code: consumerSource(requireSource(switchSources, "./switch-setting.tsx")),
+    Preview: SwitchSetting,
   },
   list: {
     fileName: "list-example.tsx",
