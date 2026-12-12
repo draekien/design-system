@@ -38,6 +38,16 @@ describe("Switch", () => {
     expect(control.getAttribute("aria-readonly")).toBeNull()
   })
 
+  it("draws a spinner hidden from screen readers only while pending", () => {
+    const { rerender } = render(<Switch aria-label="Watch" pending />)
+    const spinner = screen.getByRole("switch").querySelector('[data-slot="spinner"]')
+    expect(spinner?.getAttribute("aria-hidden")).toBe("true")
+    expect(spinner?.classList.contains("size-2.5")).toBe(true)
+
+    rerender(<Switch aria-label="Watch" />)
+    expect(screen.getByRole("switch").querySelector('[data-slot="spinner"]')).toBeNull()
+  })
+
   it.each([
     { state: "disabled", props: { disabled: true } },
     { state: "read-only", props: { readOnly: true } },

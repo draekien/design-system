@@ -1,11 +1,12 @@
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 import type * as React from "react"
+import { Spinner } from "@/components/spinner"
 import { cn } from "@/lib/cn"
 
 /** Props for {@link Switch}. */
 export type SwitchProps = Omit<SwitchPrimitive.Root.Props, "children"> & {
   /**
-   * Set while the change is saving: the thumb turns into a spinner, screen readers hear the switch as
+   * Set while the change is saving: the thumb draws a Spinner, screen readers hear the switch as
    * busy, and presses are ignored until it clears.
    */
   pending?: boolean
@@ -41,7 +42,7 @@ const thumbClass = cn(
   "data-checked:right-0.5 data-checked:[left:calc(--spacing(3.5)-var(--switch-pull))] motion-safe:data-checked:[transition-delay:var(--transition-delay-trail),0s,0s,var(--transition-delay-trail)]",
   "data-checked:[border-radius:calc(--spacing(1.25)+var(--switch-pull))_--spacing(1.25)_--spacing(1.25)_calc(--spacing(1.25)+var(--switch-pull))/--spacing(1.25)]",
   "data-disabled:transition-none data-readonly:transition-none",
-  "group-data-pending/switch:border-2 group-data-pending/switch:border-current group-data-pending/switch:border-t-transparent group-data-pending/switch:bg-transparent group-data-pending/switch:motion-safe:animate-spin"
+  "group-data-pending/switch:bg-transparent"
 )
 
 /**
@@ -92,7 +93,9 @@ export function Switch({
         <span className={onWordClass}>On</span>
       </span>
       <span data-slot="switch-track" className={trackClass}>
-        <SwitchPrimitive.Thumb data-slot="switch-thumb" className={thumbClass} />
+        <SwitchPrimitive.Thumb data-slot="switch-thumb" className={thumbClass}>
+          {pending ? <Spinner className="absolute inset-0 m-auto size-2.5" /> : null}
+        </SwitchPrimitive.Thumb>
       </span>
     </SwitchPrimitive.Root>
   )

@@ -202,7 +202,7 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       key: "pending",
       name: "Switch pending",
       depth: 3,
-      note: "The thumb turns into a spinner while the save runs; presses are ignored",
+      note: "The thumb draws a spinner while the save runs; presses are ignored",
       specimen: <Switch aria-label="Pending switch specimen" checked pending />,
     },
     {

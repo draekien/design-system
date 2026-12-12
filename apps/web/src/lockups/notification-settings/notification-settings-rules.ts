@@ -30,7 +30,7 @@ export const notificationSettingsRules: ReadonlyArray<
   {
     rule: "A setting saves as soon as it is pressed, with no Save button and no confirm dialog.",
     detail:
-      "Pressing a switch changes its value at once and saves it; while the save runs the thumb turns into a spinner and further presses are ignored, and a polite live region says saving, then the new value and saved, such as on, saved; the switch announces its own name and value.",
+      "Pressing a switch changes its value at once and saves it; while the save runs the thumb draws a spinner and further presses are ignored, and a polite live region says saving, then the new value and saved, such as on, saved; the switch announces its own name and value.",
     source:
       "notification-settings-story.ts neverNeeds; Design rules: Loading, results and help (Doherty Threshold)",
     serves: "Turn one setting on or off",
