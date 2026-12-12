@@ -61,7 +61,7 @@ Apply in this order: **Quiet** (draw nothing at rest the caller does not need at
 
 - Loading: every rank 1 and 2 slot draws a placeholder at its loaded size, so nothing moves when data arrives; a pressed control shows pending at once.
 - Permission or failure on a rank 2 value: draw the word Hidden or Unavailable in the slot and state the reason once, outside the list.
-- After an action, state the result on the same surface, naming what changed and how many: `Reminder sent for 3 invoices`.
+- After an action, state the result on the same surface, naming what changed and how many: `Reminder sent for 3 invoices`. When a failure leaves nothing on that surface, such as a save that sets a control back, state it in an error toast.
 - An error states what went wrong, then how to fix it. Apologise only when the product itself failed.
 
 ## Gotchas
