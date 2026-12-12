@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
+  "items": {
+    "skill:skills/using-design-system/SKILL.md": {
+      "fingerprint": "fabf4bcf46e2cdd90df7c979c392dfa96c1a40c4c46424f782fffcd8f8ad7605",
+      "snapshot": {
+        "DESIGN.md": "8d027f5d311a097a492938f83400c06bc8b8414898c13917a68a108b0df05cd2",
+        "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
+        "docs/contexts/design-rules.md": "8758eb879ea4b134f0dca807295e499d779a1b583d615bfb7a1ec579ab01cb24",
+        "registry/registry.json": "8bf376bcd5a7f5bcd1c6f7e953729b0b45209415bb385e139bafe68b7e9b5ced",
+        "skills/using-design-system/SKILL.md": "1679c2ddc476b607dce7af50563d267dde2ad867a147ba1c51b451db73293c55",
+        "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
+      },
+      "head": "f04b25802040d94ab97b72f07a083ff27053bba9",
+      "outcome": "updated",
+      "reason": "README states which ref each installer uses",
+      "evidence": [
+        "Changed: README.md at f04b25802040d94ab97b72f07a083ff27053bba9"
+      ]
+    },
+    "planning:_artifacts": {
+      "fingerprint": "e16820e6209fbf2709cd9cde54f57446c303eac01f258bfe3386d3b620038944",
+      "snapshot": {
+        "DESIGN.md": "8d027f5d311a097a492938f83400c06bc8b8414898c13917a68a108b0df05cd2",
+        "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
+        "_artifacts/domain_map.yaml": "add5c246ab57f17c28acd63dfa59c2322fd12c5789294356177ba3ad773af662",
+        "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
+        "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
+        "docs/contexts/design-rules.md": "8758eb879ea4b134f0dca807295e499d779a1b583d615bfb7a1ec579ab01cb24",
+        "registry/registry.json": "8bf376bcd5a7f5bcd1c6f7e953729b0b45209415bb385e139bafe68b7e9b5ced",
+        "skills/using-design-system/SKILL.md": "1679c2ddc476b607dce7af50563d267dde2ad867a147ba1c51b451db73293c55",
+        "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
+      },
+      "head": "f04b25802040d94ab97b72f07a083ff27053bba9",
+      "outcome": "updated",
+      "reason": "README states which ref each installer uses",
+      "evidence": [
+        "Changed: README.md at f04b25802040d94ab97b72f07a083ff27053bba9"
+      ]
+    },
+    "source:.github/workflows/ci.yml": {
+      "fingerprint": "59d52b8d32cbddb12a390ca3befbc4962c39712df95f394e30bc4ccb27470b19",
+      "snapshot": {
+        ".github/workflows/ci.yml": "1a63ca33190ed7029f13b7f66f454f7ecd8883f2112ef1b0e9ffa67d3453e026"
+      },
+      "head": "f04b25802040d94ab97b72f07a083ff27053bba9",
+      "outcome": "updated",
+      "reason": "First batch: authored using-design-system and its planning records from DESIGN.md, design-rules.md, README.md and registry.json",
+      "evidence": [
+        "Changed: .github/workflows/ci.yml at f04b25802040d94ab97b72f07a083ff27053bba9"
+      ]
+    }
+  }
+}
