@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-12",
+    "description": "Adds --z-index-toast (z-toast), 60: the layer a toast stack sits on, above an open hover card or menu on the popover layer."
+  },
+  {
+    "date": "2026-12-12",
     "description": "Adds --transition-delay-trail (delay-trail), 60ms: how long a moving part's trailing edge waits after its leading edge, as the switch thumb does."
   },
   {

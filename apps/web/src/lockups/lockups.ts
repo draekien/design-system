@@ -140,7 +140,9 @@ export const notificationSettingsLockup: Lockup = {
   description: "For settings about one record that save as soon as they are pressed.",
   page: "/playground/lockups/notification-settings",
   story: notificationSettingsStory,
-  components: ["card", "switch"].map(requireRegistryItem),
+  components: ["card", "switch", "toast", "chip", "avatar", "entity", "preview-card"].map(
+    requireRegistryItem
+  ),
 }
 
 export const lockups: ReadonlyArray<Lockup> = [

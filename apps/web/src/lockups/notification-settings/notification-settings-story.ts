@@ -25,6 +25,11 @@ export const notificationSettingsStory = {
       visits: "few",
       basis: "Developer's answer, 2026-12-12; ux-references.md Geist Button",
     },
+    {
+      goal: "Know when a change did not save",
+      visits: "few",
+      basis: "Developer's answer, 2026-12-12; design-rules.md Peak-End Rule row",
+    },
   ],
   primaryAction: {
     action: "Turn a setting on or off",
@@ -34,5 +39,6 @@ export const notificationSettingsStory = {
     "A Save button",
     "On or Off text inside the switch",
     "A confirm dialog before a setting changes",
+    "A toast after every successful save",
   ],
 } as const satisfies Story

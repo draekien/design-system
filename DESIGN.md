@@ -181,6 +181,20 @@ components:
   switch-checked:
     backgroundColor: "{colors.signal-orange}"
     textColor: "{colors.sheet}"
+  toast:
+    backgroundColor: "{colors.sheet}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.lg}"
+    padding: "12px"
+    width: "{spacing.peek}"
+  toast-action:
+    backgroundColor: "{colors.quiet-grey}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.sm}"
+    padding: "0 8px"
+    height: "{spacing.hit-min}"
 ---
 
 # Design System: design-system
@@ -215,7 +229,7 @@ Four principles decide any case no rule covers, in this order, and the reading t
 
 Clear overrules Quiet: a unit, a state's word or an action's name is never hidden to draw less.
 
-The palette is monochrome with a single orange that marks only what can be acted on. Density is high: 44px rows, 10–14px type, no line between rows and no decorative fills, so a list of hundreds of records stays scannable. Depth is flat; only layers that float above the page (hover cards, menus, the list peek card and the table peek panel) cast a shadow.
+The palette is monochrome with a single orange that marks only what can be acted on. Density is high: 44px rows, 10–14px type, no line between rows and no decorative fills, so a list of hundreds of records stays scannable. Depth is flat; only layers that float above the page (hover cards, menus, the list peek card, the table peek panel and toasts) cast a shadow.
 
 **Key Characteristics:**
 - Quiet, Clear, Precise and Sleek, in that order, decide what the rules do not.
@@ -281,7 +295,7 @@ Surfaces are flat and separated by Hairline borders and Paper/Sheet contrast. Sh
 
 ### Shadow Vocabulary
 - **Raised** (`--z-index-raised`, 1): a control inside a card sits on this layer, above the card's full-card link, so a click on it does not follow the link. No shadow.
-- **Popover** (`--shadow-popover`: `0 1px 2px rgb(0 0 0 / 0.05), 0 10px 28px -8px rgb(0 0 0 / 0.18)`): hover cards, menus, the list peek card and the table peek panel, which also sit on the `--z-index-popover` layer (50).
+- **Popover** (`--shadow-popover`: `0 1px 2px rgb(0 0 0 / 0.05), 0 10px 28px -8px rgb(0 0 0 / 0.18)`): hover cards, menus, the list peek card and the table peek panel, which also sit on the `--z-index-popover` layer (50). A toast takes the same shadow on the `--z-index-toast` layer (60), above every popover.
 
 ### Named Rules
 **The Flat-At-Rest Rule.** Nothing on the page casts a shadow at rest; a shadow means the layer floats and will close.
@@ -394,8 +408,17 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 ### Switch
 - **Style:** one setting that saves as soon as it is pressed: a 28×16px pill track with a 10px thumb 2px inside it, and the word On or Off in 12px Muted Ink 8px before the track, hidden from screen readers, which hear `aria-checked`. Off, the track has no fill and a 1px Muted Ink edge, and the thumb is Muted Ink (6:1 or more in both themes). On, the track fills Signal Orange with a Signal Ring edge, and the thumb takes `--card`: white in light mode (2.97:1, an exception the On word covers) and Slate Ink in dark mode. It has a 24px hit area, 44px on a coarse pointer.
 - **Motion:** the thumb's leading edge moves over `--transition-duration-quick` (150ms) with `--ease-out` and its trailing edge follows after `--transition-delay-trail` (60ms), so the thumb stretches to a pill and back; the track's colours fade over 150ms. On hover or focus the edge facing the next position moves out 1px with its corners, and the trailing half stays round. Under reduced motion the thumb jumps with no stretch, pull or delay, and only colours fade.
-- **States:** `pending` turns the thumb into a turning 2px ring with a quarter gap, in the thumb colour, white or Slate Ink on the orange track as the thumb is, sets `aria-busy` and ignores presses; the track stays orange because the value already changed. A press while pending is ignored, not queued. A failed save sets the value back with `aria-invalid`, which turns the edge Alert Red, on or off, and a `Field.Error` under the label says what failed and how to retry. Disabled draws at 50% opacity with a Muted Ink fill when on and one line under the label saying why; read-only keeps full opacity with that fill and draws a 14px Muted Ink lock before the word, on or off. Neither takes hover or motion.
+- **States:** `pending` turns the thumb into a turning 2px ring with a quarter gap, in the thumb colour, white or Slate Ink on the orange track as the thumb is, sets `aria-busy` and ignores presses; the track stays orange because the value already changed. A press while pending is ignored, not queued. A failed save sets the value back, on or off, and states the error in a toast; the switch draws no error edge, so the track keeps its On or Off colours. Disabled draws at 50% opacity with a Muted Ink fill when on and one line under the label saying why; read-only keeps full opacity with that fill and draws a 14px Muted Ink lock before the word, on or off. Neither takes hover or motion.
 - **Placement:** at the right end of a settings row, in `CardAside`, or after a record's title; never in a table.
+
+### Toast
+- **Style:** a message about something that already happened, drawn as a Popover surface: `{colors.sheet}` fill, the 1px inset Hairline ring, `--shadow-popover`, 12px padding and `{rounded.lg}` (10px), `{spacing.peek}` (22rem) wide and capped to the screen width less 32px, on the `--z-index-toast` layer (60, `z-toast`). Parts sit on a grid: the type's mark, then the title in 14px medium, a Close button, the description in 12px Muted Ink under the title, and an optional action under that.
+- **Type:** info, success, warning and error each draw a 16px stroke mark (a circle with an i, a circle with a check, a triangle with a bang, a circle with a cross), all in Muted Ink. The type shows as shape only, never colour: no type draws Alert Red or Signal Orange. A toast with no type draws info. The mark is hidden from screen readers; the title carries the meaning.
+- **Stack:** the toasts are one stack in a corner or at the centre of an edge, 16px from the screen edges (`Toast`'s `position`, bottom-end by default). The newest is in front, with up to two behind it, each scaled down 5% and 10px apart and hidden beyond the third; hovering or focusing the stack spreads it out to full height with `{spacing.related}` (8px) between toasts, and F6 moves focus to it. Swiping toward the nearest edge dismisses one.
+- **Action:** a 24px button in the label type on Ink at 4%, `{rounded.sm}`, 8px side padding, under the description; hover tints it with Ink at 7%; 44px on a coarse pointer through a hit area 10px past each edge.
+- **Close:** a 24px Muted Ink icon button at the top right, `{rounded.sm}`, hover tints it with Ink at 7%; its tooltip, after 300ms on the toast layer, names it "Close" and its key, Esc, which closes a toast while focus is in the stack. It follows the action in Tab order.
+- **Error:** an error toast stays open (`timeout: 0`) and holds a "Try again" action; the other types close after 5 seconds. A toast with an action keeps `priority` low, so screen readers hear it.
+- **Motion:** a toast enters from its edge, fades and shifts over `--transition-duration-quick` (150ms) with `--ease-out`; under reduced motion only opacity fades.
 
 ### Entity
 - **Style:** an Avatar at size `lg` (24px), initials or a picture, then the name, then an optional one-line description in Muted Ink that truncates before the name; media alone at narrow widths.

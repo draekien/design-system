@@ -28,7 +28,6 @@ const trackClass = cn(
   "relative h-4 w-7 shrink-0 rounded-full border border-muted-foreground transition-colors duration-quick ease-out",
   "group-focus-visible/switch:outline-2 group-focus-visible/switch:outline-offset-2 group-focus-visible/switch:outline-ring",
   "group-data-checked/switch:border-ring group-data-checked/switch:bg-primary",
-  "group-aria-invalid/switch:group-data-unchecked/switch:border-destructive group-aria-invalid/switch:group-data-checked/switch:border-destructive",
   "group-data-disabled/switch:group-data-checked/switch:border-muted-foreground group-data-disabled/switch:group-data-checked/switch:bg-muted-foreground",
   "group-data-readonly/switch:group-data-checked/switch:border-muted-foreground group-data-readonly/switch:group-data-checked/switch:bg-muted-foreground",
   "group-data-disabled/switch:transition-none group-data-readonly/switch:transition-none"

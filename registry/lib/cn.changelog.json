@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-12",
+    "description": "Merges the class for the new toast layer token, z-toast."
+  },
+  {
+    "date": "2026-12-12",
     "description": "Merges the class for the new trailing-edge delay token, delay-trail."
   },
   {

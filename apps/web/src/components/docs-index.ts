@@ -14,6 +14,7 @@ import { relativeTimeDocs } from "./relative-time/relative-time.docs.ts"
 import { statusDocs } from "./status/status.docs.ts"
 import { switchDocs } from "./switch/switch.docs.ts"
 import { tableDocs } from "./table/table.docs.ts"
+import { toastDocs } from "./toast/toast.docs.ts"
 
 export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   avatar: avatarDocs,
@@ -31,6 +32,7 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   status: statusDocs,
   switch: switchDocs,
   table: tableDocs,
+  toast: toastDocs,
 }
 export function requireItemDocs(name: string): ItemDocs {
   const docs = itemDocs[name]

@@ -5,7 +5,6 @@ const states = [
   { id: "off", label: "Enabled", props: {} },
   { id: "on", label: "Enabled", props: { defaultChecked: true } },
   { id: "saving", label: "Saving", props: { defaultChecked: true, pending: true } },
-  { id: "not-saved", label: "Not saved", props: { "aria-invalid": true } },
   { id: "disabled-off", label: "Disabled", props: { disabled: true } },
   { id: "disabled-on", label: "Disabled", props: { disabled: true, defaultChecked: true } },
   { id: "read-only", label: "Read-only", props: { readOnly: true, defaultChecked: true } },

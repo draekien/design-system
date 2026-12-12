@@ -213,7 +213,7 @@ When the previous figure is zero, the change has no percentage. Its slot draws a
 
 While data loads, every rank 1 and 2 slot draws a placeholder at its loaded size, so no part moves when the data arrives; a control shows its pending state from the moment it is pressed. This follows the Doherty Threshold. Stories: list, table, record-card, metric-card.
 
-An action ends by stating its result on the surface it started from, naming what changed and how many, such as Reminder sent for 3 invoices; a failed action states its error as the error rule under Rules adopted without a component yet says. This follows the Peak-End Rule. Stories: table, bullet, popover-card.
+An action ends by stating its result on the surface it started from, naming what changed and how many, such as Reminder sent for 3 invoices; a failed action states its error as the error rule under Rules adopted without a component yet says. When a failure leaves nothing on that surface, such as a save that sets a control back, an error toast in the corner the app sets states it. This follows the Peak-End Rule. Stories: table, bullet, popover-card, notification-settings.
 
 Help sits on the control it explains: an icon-only control's tooltip names its action, and its key when it has one, and no surface depends on a separate guide to reach its primary action. This follows the Paradox of the Active User. Stories: list, table, bullet, record-card, popover-card.
 
