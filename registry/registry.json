@@ -86,6 +86,7 @@
           "ease-out": "cubic-bezier(0, 0, 0.2, 1)",
           "z-index-popover": "50",
           "z-index-raised": "1",
+          "z-index-toast": "60",
           "container-abbreviate": "48rem",
           "container-card-abbreviate": "16rem",
           "container-card-hide": "13rem",
@@ -527,7 +528,33 @@
           "target": "@components/switch.tsx"
         }
       ],
-      "docs": "Install tokens first. Name every Switch with a wrapping <label>, an aria-label, or a Base UI Field.Label whose text states what turning it on does. Hold checked, pass pending while the change saves, and on failure set checked back, set aria-invalid and show a Field.Error. Announce saving and failure in a polite live region, because screen readers rarely read aria-busy. A disabled Switch needs one line saying why and who can change it. Never put one in a table. Playground: https://design-system.wpei.me/playground/components/switch",
+      "docs": "Install tokens first. Name every Switch with a wrapping <label>, an aria-label, or a Base UI Field.Label whose text states what turning it on does. Hold checked, pass pending while the change saves, and on failure set checked back to the saved value and add an error toast with a Try again action from the toast item; close that toast when the setting saves again. Announce saving in a polite live region, because screen readers rarely read aria-busy. A disabled Switch needs one line saying why and who can change it. Never put one in a table. Playground: https://design-system.wpei.me/playground/components/switch",
+      "meta": {
+        "status": "beta",
+        "a11yReviewed": null,
+        "critiqued": "2026-12-12"
+      }
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A stack of short messages in a corner of the screen, each marked info, success, warning or error, built on Base UI Toast.",
+      "dependencies": [
+        "@base-ui/react@1.8.0"
+      ],
+      "registryDependencies": [
+        "draekien/design-system/tokens",
+        "draekien/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/toast.tsx",
+          "type": "registry:ui",
+          "target": "@components/toast.tsx"
+        }
+      ],
+      "docs": "Install tokens first. Wrap the app in one ToastProvider and render one Toast inside it, choosing its position. Add toasts with useToastManager().add({ type, title, description }). Use a toast only for a result that leaves nothing on the surface the action started from, such as a failed save that sets a control back. An error states what failed in the title and why in the description, takes timeout: 0 and an actionProps whose children name the fix, such as Try again. Keep the default priority: \"low\", because Base UI hides a \"high\" toast and its action from screen readers until focus moves into the stack. Playground: https://design-system.wpei.me/playground/components/toast",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,

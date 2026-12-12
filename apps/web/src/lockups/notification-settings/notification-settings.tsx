@@ -4,11 +4,13 @@ import type { FixtureState } from "@workspace/fixtures/state.ts"
 import * as React from "react"
 import { Card, CardId, CardMissing, CardName, CardSubject } from "@/components/card.tsx"
 import { Switch } from "@/components/switch.tsx"
+import { Toast, ToastProvider, useToastManager } from "@/components/toast.tsx"
 import { cn } from "@/lib/cn.ts"
 import { Bar, RetryLink } from "../../experiments/wireframe-parts.tsx"
+import { mira } from "../entity-data.ts"
+import { EntityChip } from "../entity-people.tsx"
 import { retryClass } from "../record-card/card-styles.ts"
-import { Note } from "../record-card/record-card.tsx"
-import { failedError, lockedReason } from "./notification-settings-data.ts"
+import { failedReason, failedTitle, lockedReason } from "./notification-settings-data.ts"
 
 const record = sampleRecords[0]
 
@@ -25,6 +27,8 @@ const saveMs = 600
 
 const noteId = "notification-settings-note"
 
+const missingSetting = "status"
+
 type SettingRowState =
   | Readonly<{ kind: "loading" }>
   | Readonly<{ kind: "missing"; text: string }>
@@ -32,7 +36,6 @@ type SettingRowState =
       kind: "switch"
       checked: boolean
       pending?: boolean
-      error?: string
       disabled?: boolean
       readOnly?: boolean
     }>
@@ -40,31 +43,39 @@ type SettingRowState =
 type SettingsAnchors = Readonly<{
   card: number
   subject: number
-  group: number
-  label: number
-  control: number
-  reason: number
+  group?: number
+  label?: number
+  control?: number
+  reason?: number
+  note?: number
+  missing?: number
+  alert?: number
 }>
+
+type RowAnchors = Pick<SettingsAnchors, "label" | "control" | "reason" | "missing">
 
 function rowAnchors(
   setting: Setting,
   index: number,
   anchors: SettingsAnchors | undefined
-): Pick<SettingsAnchors, "label" | "control"> | Pick<SettingsAnchors, "reason"> | undefined {
+): RowAnchors | undefined {
   if (anchors === undefined) {
     return undefined
   }
   if (index === 0) {
     return { label: anchors.label, control: anchors.control }
   }
+  if (setting.id === missingSetting) {
+    return { missing: anchors.missing }
+  }
   return setting.locked ? { reason: anchors.reason } : undefined
 }
 
 const labelClass = "flex min-h-row items-center justify-between gap-related"
 
-const lineClass = "-mt-1 pb-1 text-label"
+const lineClass = "text-muted-foreground text-xs leading-5"
 
-/** One setting: its label on the left, its switch at the right end, and its reason or error under it. */
+/** One setting: its label on the left, its switch at the right end, and its reason under it. */
 export function SettingRow({
   label,
   state,
@@ -76,58 +87,52 @@ export function SettingRow({
   state: SettingRowState
   reason?: string
   onCheckedChange?: (checked: boolean) => void
-  anchors?: Partial<Pick<SettingsAnchors, "label" | "control" | "reason">>
+  anchors?: RowAnchors
 }): React.ReactElement {
-  const error = state.kind === "switch" ? state.error : undefined
   const labelText = <span data-anchor={anchors?.label}>{label}</span>
   return (
-    <Field.Root
-      disabled={state.kind === "switch" && state.disabled}
-      invalid={error !== undefined}
-      className="flex flex-col"
-    >
+    <Field.Root disabled={state.kind === "switch" && state.disabled} className="flex flex-col">
       {state.kind === "switch" ? (
-        <Field.Label className={labelClass}>
+        <Field.Label
+          className={cn(
+            labelClass,
+            state.readOnly ? "cursor-default" : "cursor-pointer data-disabled:cursor-not-allowed",
+            state.pending && "cursor-progress"
+          )}
+        >
           {labelText}
           <span data-anchor={anchors?.control} className="flex">
             <Switch
               checked={state.checked}
               pending={state.pending}
               readOnly={state.readOnly}
-              aria-invalid={error === undefined ? undefined : true}
               onCheckedChange={onCheckedChange}
             />
           </span>
         </Field.Label>
       ) : (
         <fieldset
-          aria-label={state.kind === "missing" ? `${label}: ${state.text}` : label}
+          aria-label={`${label}: ${state.kind === "missing" ? state.text : "Loading"}`}
           className="min-w-0"
         >
           <div className={labelClass}>
             {labelText}
             {state.kind === "missing" ? (
-              <span className="text-label">
+              <span data-anchor={anchors?.missing} className="text-label">
                 <CardMissing>{state.text}</CardMissing>
               </span>
             ) : (
-              <Bar className="h-4 w-13" />
+              <span data-anchor={anchors?.control} className="flex">
+                <Bar className="h-4 w-[--spacing(13.25)]" />
+              </span>
             )}
           </div>
         </fieldset>
       )}
       {reason === undefined ? null : (
-        <Field.Description
-          data-anchor={anchors?.reason}
-          className={cn(lineClass, "text-muted-foreground")}
-        >
+        <Field.Description data-anchor={anchors?.reason} className={cn(lineClass, "pb-1")}>
           {reason}
         </Field.Description>
-      )}
-      {error === undefined ? null : (
-        <Field.Error match className={cn(lineClass, "text-destructive")}>
-          {error}
-        </Field.Error>
       )}
     </Field.Root>
   )
@@ -188,34 +193,58 @@ export function SettingsCard({
   )
 }
 
-function rowState(setting: Setting, state: FixtureState): SettingRowState {
+function rowState(
+  setting: Setting,
+  state: FixtureState,
+  checked: boolean,
+  pending: boolean
+): SettingRowState {
+  const base = { kind: "switch", checked, pending, disabled: setting.locked } as const
   switch (state) {
     case "loading":
       return { kind: "loading" }
     case "partial":
-      return setting.id === "status"
-        ? { kind: "missing", text: "Unavailable" }
-        : { kind: "switch", checked: setting.on, disabled: setting.locked }
+      return setting.id === missingSetting ? { kind: "missing", text: "Unavailable" } : base
     case "no-permission":
-      return setting.locked
-        ? { kind: "switch", checked: setting.on, disabled: true }
-        : { kind: "switch", checked: setting.on, readOnly: true }
+      return setting.locked ? base : { ...base, readOnly: true }
     case "loaded":
     case "error":
-      return { kind: "switch", checked: setting.on, disabled: setting.locked }
+      return base
   }
 }
 
-function settingsNote(state: FixtureState): React.ReactNode {
+function Note({
+  anchor,
+  children,
+}: {
+  anchor?: number
+  children: React.ReactNode
+}): React.ReactElement {
+  return (
+    <p id={noteId} data-anchor={anchor} className={lineClass}>
+      {children}
+    </p>
+  )
+}
+
+function OwnerNote({ anchor }: { anchor?: number }): React.ReactElement {
+  return (
+    <Note anchor={anchor}>
+      Only <EntityChip entity={mira} />, the record's owner, can change these.
+    </Note>
+  )
+}
+
+function settingsNote(state: FixtureState, anchor: number | undefined): React.ReactNode {
   switch (state) {
     case "partial":
       return (
-        <Note id={noteId}>
+        <Note anchor={anchor}>
           Couldn't load whether status changes email you. <RetryLink className={retryClass} />
         </Note>
       )
     case "no-permission":
-      return <Note id={noteId}>Only {record.owner}, the record's owner, can change these.</Note>
+      return <OwnerNote anchor={anchor} />
     case "loaded":
     case "loading":
     case "error":
@@ -228,15 +257,14 @@ const failsOnce = "comments"
 function useSave(): Readonly<{
   values: Readonly<Record<string, boolean>>
   saving: ReadonlySet<string>
-  errors: Readonly<Record<string, string>>
   announcement: string
   save: (setting: Setting, checked: boolean) => void
 }> {
+  const toasts = useToastManager()
   const [values, setValues] = React.useState<Readonly<Record<string, boolean>>>(() =>
     Object.fromEntries(settings.map(({ id, on }) => [id, on]))
   )
   const [saving, setSaving] = React.useState<ReadonlySet<string>>(new Set())
-  const [errors, setErrors] = React.useState<Readonly<Record<string, string>>>({})
   const [announcement, setAnnouncement] = React.useState("")
   const failed = React.useRef(new Set<string>())
   const timers = React.useRef(new Set<number>())
@@ -250,8 +278,9 @@ function useSave(): Readonly<{
 
   function save(setting: Setting, checked: boolean) {
     const fails = setting.id === failsOnce && !failed.current.has(setting.id)
+    const toastId = `save-${setting.id}`
+    toasts.close(toastId)
     setValues((previous) => ({ ...previous, [setting.id]: checked }))
-    setErrors(({ [setting.id]: _, ...rest }) => rest)
     setSaving((previous) => new Set(previous).add(setting.id))
     setAnnouncement(`${setting.label}: saving`)
     const timer = window.setTimeout(() => {
@@ -264,20 +293,26 @@ function useSave(): Readonly<{
       if (fails) {
         failed.current.add(setting.id)
         setValues((previous) => ({ ...previous, [setting.id]: !checked }))
-        setErrors((previous) => ({ ...previous, [setting.id]: failedError }))
-        setAnnouncement(`${setting.label}: ${failedError}`)
+        setAnnouncement("")
+        toasts.add({
+          id: toastId,
+          type: "error",
+          title: failedTitle(record.id, setting.label, checked),
+          description: failedReason,
+          timeout: 0,
+          actionProps: {
+            children: "Try again",
+            onClick: () => save(setting, checked),
+          },
+        })
         return
       }
-      setAnnouncement((previous) =>
-        previous.endsWith(failedError) && !previous.startsWith(setting.label)
-          ? previous
-          : `${setting.label}: saved`
-      )
+      setAnnouncement(`${setting.label}: ${checked ? "on" : "off"}, saved`)
     }, saveMs)
     timers.current.add(timer)
   }
 
-  return { values, saving, errors, announcement, save }
+  return { values, saving, announcement, save }
 }
 
 /** The notification settings lockup: which events about one record email the caller, each saved as soon as it is pressed. */
@@ -288,7 +323,12 @@ export function NotificationSettingsLockup({
   state: FixtureState
   anchors?: SettingsAnchors
 }): React.ReactElement {
-  return <SettingsLockup key={state} state={state} anchors={anchors} />
+  return (
+    <ToastProvider key={state}>
+      <SettingsLockup state={state} anchors={anchors} />
+      <Toast />
+    </ToastProvider>
+  )
 }
 
 function SettingsLockup({
@@ -298,11 +338,11 @@ function SettingsLockup({
   state: FixtureState
   anchors?: SettingsAnchors
 }): React.ReactElement {
-  const { values, saving, errors, announcement, save } = useSave()
+  const { values, saving, announcement, save } = useSave()
   if (state === "error") {
     return (
       <SettingsFrame anchors={anchors}>
-        <p role="alert" className="text-body">
+        <p role="alert" data-anchor={anchors?.alert} className="text-body">
           Couldn't load notification settings: the request timed out.{" "}
           <RetryLink className={retryClass} />
         </p>
@@ -310,29 +350,21 @@ function SettingsLockup({
     )
   }
   return (
-    <SettingsCard loading={state === "loading"} note={settingsNote(state)} anchors={anchors}>
-      {settings.map((setting, index) => {
-        const base = rowState(setting, state)
-        return (
-          <SettingRow
-            key={setting.id}
-            label={setting.label}
-            state={
-              base.kind === "switch"
-                ? {
-                    ...base,
-                    checked: values[setting.id] ?? setting.on,
-                    pending: saving.has(setting.id),
-                    error: errors[setting.id],
-                  }
-                : base
-            }
-            reason={setting.locked ? lockedReason : undefined}
-            onCheckedChange={(checked) => save(setting, checked)}
-            anchors={rowAnchors(setting, index, anchors)}
-          />
-        )
-      })}
+    <SettingsCard
+      loading={state === "loading"}
+      note={settingsNote(state, anchors?.note)}
+      anchors={anchors}
+    >
+      {settings.map((setting, index) => (
+        <SettingRow
+          key={setting.id}
+          label={setting.label}
+          state={rowState(setting, state, values[setting.id] ?? setting.on, saving.has(setting.id))}
+          reason={setting.locked ? lockedReason : undefined}
+          onCheckedChange={(checked) => save(setting, checked)}
+          anchors={rowAnchors(setting, index, anchors)}
+        />
+      ))}
       <p role="status" className="sr-only">
         {announcement}
       </p>
@@ -343,6 +375,7 @@ function SettingsLockup({
 type Specimen = Readonly<{
   caption: string
   width?: string
+  note?: React.ReactNode
   rows: ReadonlyArray<Readonly<{ label: string; state: SettingRowState; reason?: string }>>
 }>
 
@@ -352,22 +385,8 @@ const specimens: ReadonlyArray<Specimen> = [
     rows: [{ label: "Someone comments", state: { kind: "switch", checked: true, pending: true } }],
   },
   {
-    caption: "Not saved",
-    rows: [
-      { label: "Someone comments", state: { kind: "switch", checked: false, error: failedError } },
-    ],
-  },
-  {
-    caption: "Not saved, back on",
-    rows: [
-      {
-        label: "It's assigned to me",
-        state: { kind: "switch", checked: true, error: failedError },
-      },
-    ],
-  },
-  {
     caption: "Read-only",
+    note: <OwnerNote />,
     rows: [
       { label: "It's assigned to me", state: { kind: "switch", checked: true, readOnly: true } },
       { label: "Someone comments", state: { kind: "switch", checked: false, readOnly: true } },
@@ -394,16 +413,51 @@ const specimens: ReadonlyArray<Specimen> = [
   },
 ]
 
-/** The States view: a setting saving, failed saves, read-only and locked settings, and the narrowest card. */
+function NotSavedSpecimen(): React.ReactElement {
+  const toasts = useToastManager()
+  const added = React.useRef<boolean>(false)
+  React.useEffect(() => {
+    if (added.current) {
+      return
+    }
+    added.current = true
+    toasts.add({
+      id: "save-comments",
+      type: "error",
+      title: failedTitle(record.id, "Someone comments", true),
+      description: failedReason,
+      timeout: 0,
+      actionProps: { children: "Try again" },
+    })
+  }, [toasts])
+  return (
+    <SettingsCard>
+      <SettingRow label="Someone comments" state={{ kind: "switch", checked: false }} />
+    </SettingsCard>
+  )
+}
+
+/** The States view: a setting saving, one that did not save, read-only and locked settings, and the narrowest card. */
 export function NotificationSettingsStates(): React.ReactElement {
   return (
     <section className="flex flex-col gap-section">
+      <figure className="flex flex-col gap-related">
+        <figcaption>
+          <h2 className="text-label text-muted-foreground">
+            Not saved: set back to off, with its error toast in the corner
+          </h2>
+        </figcaption>
+        <ToastProvider>
+          <NotSavedSpecimen />
+          <Toast />
+        </ToastProvider>
+      </figure>
       {specimens.map((specimen) => (
         <figure key={specimen.caption} className="flex flex-col gap-related">
           <figcaption>
             <h2 className="text-label text-muted-foreground">{specimen.caption}</h2>
           </figcaption>
-          <SettingsCard className={specimen.width}>
+          <SettingsCard className={specimen.width} note={specimen.note}>
             {specimen.rows.map((row) => (
               <SettingRow key={row.label} label={row.label} state={row.state} reason={row.reason} />
             ))}

@@ -76,6 +76,7 @@
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
   --z-index-popover: 50;
   --z-index-raised: 1;
+  --z-index-toast: 60;
   --container-abbreviate: 48rem;
   --container-card-abbreviate: 16rem;
   --container-card-hide: 13rem;

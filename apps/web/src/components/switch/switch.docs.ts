@@ -23,7 +23,7 @@ import { Switch } from "@/components/switch"`,
   </Field.Label>
 </Field.Root>`,
     description:
-      "Use for a setting that saves when pressed. The label says what turning it on does. Pass pending while saving; on failure, set it back and show a Field.Error. Announce both in a polite live region. Never use one in a table.",
+      "Use for a setting that saves when pressed. The label says what turning it on does. Pass pending while saving, and announce saving in a polite live region. On failure, set it back and add an error toast with Try again. Never use one in a table.",
   },
   composition: {
     name: "Switch",
@@ -42,15 +42,14 @@ import { Switch } from "@/components/switch"`,
       name: "switch-failed",
       title: "Failed save",
       description:
-        "Use when a save fails: set the switch back, mark it invalid, and say what failed and how to retry.",
+        "Use when a save fails: set the switch back and add an error toast with Try again.",
       Preview: SwitchFailed,
       source: requireSource(switchSources, "./switch-failed.tsx"),
     },
     {
       name: "switch-states",
       title: "States",
-      description:
-        "Use to choose between on, off, saving, not saved, disabled and read-only states.",
+      description: "Use to see which state to set while a setting saves or cannot change.",
       Preview: SwitchStates,
       source: requireSource(switchSources, "./switch-states.tsx"),
     },

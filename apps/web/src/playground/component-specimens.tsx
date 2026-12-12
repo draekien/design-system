@@ -46,6 +46,8 @@ import { switchSources } from "../components/switch/switch.docs.ts"
 import { SwitchSetting } from "../components/switch/switch-setting.tsx"
 import { tableSources } from "../components/table/table.docs.ts"
 import { TableSortable } from "../components/table/table-sortable.tsx"
+import { toastSources } from "../components/toast/toast.docs.ts"
+import { ToastTypes } from "../components/toast/toast-types.tsx"
 
 export type ComponentSpecimen = {
   fileName: string
@@ -395,6 +397,11 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
     fileName: "switch-example.tsx",
     code: consumerSource(requireSource(switchSources, "./switch-setting.tsx")),
     Preview: SwitchSetting,
+  },
+  toast: {
+    fileName: "toast-example.tsx",
+    code: consumerSource(requireSource(toastSources, "./toast-types.tsx")),
+    Preview: ToastTypes,
   },
   list: {
     fileName: "list-example.tsx",

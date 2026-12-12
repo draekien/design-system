@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T00:00:00Z",
+  "generatedAt": "2026-12-12T00:00:00Z",
   "title": "Design System: design-system",
   "extensions": {
     "colorMeta": {
@@ -86,7 +86,7 @@
       {
         "name": "popover",
         "value": "0 1px 2px rgb(0 0 0 / 0.05), 0 10px 28px -8px rgb(0 0 0 / 0.18)",
-        "purpose": "Hover cards, menus, the list peek card and the table peek panel, on the popover layer (z-index 50); nothing in the page flow casts a shadow."
+        "purpose": "Hover cards, menus, the list peek card and the table peek panel, on the popover layer (z-index 50), and toasts, on the toast layer (z-index 60); nothing in the page flow casts a shadow."
       }
     ],
     "motion": [
@@ -217,9 +217,17 @@
       "name": "Switch",
       "kind": "custom",
       "refersTo": "switch",
-      "description": "One setting that saves when pressed: a 28x16px pill track with a 10px thumb, and On or Off in 12px Muted Ink 8px before it. Off: no fill, 1px Muted Ink edge, Muted Ink thumb. On: Signal Orange fill, Signal Ring edge, --card thumb (white in light, Slate Ink in dark). The thumb's trailing edge follows its leading edge by 60ms (--transition-delay-trail) over 150ms ease-out; on hover or focus the leading edge pulls out 1px. Pending draws a turning 2px ring in the thumb colour and ignores presses; a press while pending is ignored; a failed save sets it back with an Alert Red edge, on or off, and a Field.Error. Disabled is 50% opacity; read-only keeps full opacity and draws a 14px lock before the word; neither moves. 24px hit area, 44px on a coarse pointer. Never in a table.",
+      "description": "One setting that saves when pressed: a 28x16px pill track with a 10px thumb, and On or Off in 12px Muted Ink 8px before it. Off: no fill, 1px Muted Ink edge, Muted Ink thumb. On: Signal Orange fill, Signal Ring edge, --card thumb (white in light, Slate Ink in dark). The thumb's trailing edge follows its leading edge by 60ms (--transition-delay-trail) over 150ms ease-out; on hover or focus the leading edge pulls out 1px. Pending draws a turning 2px ring in the thumb colour and ignores presses; a press while pending is ignored; a failed save sets it back, on or off, and states the error in a toast; it draws no error edge. Disabled is 50% opacity; read-only keeps full opacity and draws a 14px lock before the word; neither moves. 24px hit area, 44px on a coarse pointer. Never in a table.",
       "html": "<span class=\"ds-switch\"><span class=\"ds-switch-word\" aria-hidden=\"true\">Off</span><span class=\"ds-switch-track\" role=\"switch\" aria-checked=\"false\" aria-label=\"Email me when a record is assigned to me\"><span class=\"ds-switch-thumb\"></span></span></span><span class=\"ds-switch\"><span class=\"ds-switch-word\" aria-hidden=\"true\">On</span><span class=\"ds-switch-track ds-switch-on\" role=\"switch\" aria-checked=\"true\" aria-label=\"Email me when a record is deleted\"><span class=\"ds-switch-thumb\"></span></span></span>",
       "css": ".ds-switch { display: inline-flex; align-items: center; gap: 0.5rem; margin-inline-end: 1rem; } .ds-switch-word { font: 400 0.75rem/1.33 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; color: var(--muted-foreground); } .ds-switch-track { position: relative; width: 28px; height: 16px; box-sizing: border-box; border: 1px solid var(--muted-foreground); border-radius: 9999px; transition: background-color 150ms cubic-bezier(0, 0, 0.2, 1), border-color 150ms cubic-bezier(0, 0, 0.2, 1); } .ds-switch-thumb { position: absolute; top: 2px; bottom: 2px; left: 2px; width: 10px; border-radius: 9999px; background: var(--muted-foreground); } .ds-switch-on { background: var(--primary); border-color: var(--ring); } .ds-switch-on .ds-switch-thumb { left: auto; right: 2px; background: var(--card); }"
+    },
+    {
+      "name": "Toast",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "A message about something that already happened, on the popover surface (Sheet, 1px Hairline ring, --shadow-popover, 12px padding, 10px radius, 22rem wide) on the toast layer (z-index 60). Each type (info, success, warning, error) draws a 16px stroke mark in Muted Ink: the type is shape only, never colour, and never Alert Red. Title 14px medium, description 12px Muted Ink, an action on Ink at 4%, a Close button with a tooltip. The stack sits in a corner or the centre of an edge, newest in front with two behind, spreading on hover or focus. Error toasts stay open and offer Try again.",
+      "html": "<div class=\"ds-toast\" role=\"status\"><svg class=\"ds-toast-mark\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.25\"/><path d=\"m6 6 4 4m0-4-4 4\"/></svg><div class=\"ds-toast-title\">Couldn't turn on emails when someone comments</div><button class=\"ds-toast-close\" aria-label=\"Close\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 6 6m0-6-6 6\"/></svg></button><div class=\"ds-toast-desc\">The connection dropped.</div><button class=\"ds-toast-action\">Try again</button></div>",
+      "css": ".ds-toast { display: grid; grid-template-columns: auto 1fr auto; column-gap: 0.5rem; row-gap: 2px; width: 22rem; box-sizing: border-box; padding: 12px; border-radius: 10px; background: var(--popover); color: var(--popover-foreground); box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 10px 28px -8px rgb(0 0 0 / 0.18), inset 0 0 0 1px var(--border); font: 400 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-toast-mark { width: 16px; height: 16px; margin-top: 2px; color: var(--muted-foreground); } .ds-toast-title { grid-column: 2; font-weight: 500; line-height: 1.25rem; } .ds-toast-desc { grid-column: 2; font-size: 0.75rem; line-height: 1.33; color: var(--muted-foreground); } .ds-toast-close, .ds-toast-action { display: inline-flex; align-items: center; justify-content: center; height: 24px; min-width: 24px; border: none; border-radius: 6px; background: transparent; color: var(--muted-foreground); font: 500 0.75rem/1.33 inherit; cursor: pointer; transition: background-color 150ms cubic-bezier(0, 0, 0.2, 1); } .ds-toast-close { margin: -2px -4px 0 0; } .ds-toast-action { grid-column: 2; justify-self: start; margin-top: 6px; padding: 0 8px; background: color-mix(in oklab, var(--foreground) 4%, transparent); color: var(--foreground); } .ds-toast-close:hover, .ds-toast-action:hover { background: color-mix(in oklab, var(--foreground) 7%, transparent); } .ds-toast-close:focus-visible, .ds-toast-action:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }"
     },
     {
       "name": "Entity",

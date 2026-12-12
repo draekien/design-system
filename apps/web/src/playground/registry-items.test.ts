@@ -27,6 +27,7 @@ describe("componentItems", () => {
       "checkbox",
       "chip",
       "switch",
+      "toast",
     ])
   })
 })

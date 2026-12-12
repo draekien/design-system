@@ -420,6 +420,10 @@
       "raised": {
         "$type": "number",
         "$value": 1
+      },
+      "toast": {
+        "$type": "number",
+        "$value": 60
       }
     },
     "container": {
