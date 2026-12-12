@@ -415,7 +415,7 @@ const specimens: ReadonlyArray<Specimen> = [
 
 function NotSavedSpecimen(): React.ReactElement {
   const toasts = useToastManager()
-  const added = React.useRef(false)
+  const added = React.useRef<boolean>(false)
   React.useEffect(() => {
     if (added.current) {
       return
