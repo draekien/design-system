@@ -1,6 +1,7 @@
 import type { Spinner } from "@/components/spinner.tsx"
 import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
 import { SpinnerSaving } from "./spinner-saving.tsx"
+import { SpinnerStatus } from "./spinner-status.tsx"
 
 export const spinnerSources = import.meta.glob<string>("./*.tsx", {
   query: "?raw",
@@ -29,6 +30,13 @@ export const spinnerDocs: ComponentDocs = {
     children: [],
   },
   examples: [
+    {
+      name: "spinner-status",
+      title: "Status",
+      description: "Use for work that starts on its own, such as an autosave.",
+      Preview: SpinnerStatus,
+      source: requireSource(spinnerSources, "./spinner-status.tsx"),
+    },
     {
       name: "spinner-saving",
       title: "Saving",

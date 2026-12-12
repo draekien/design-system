@@ -43,7 +43,7 @@ import { chipSources } from "../components/chip/chip.docs.ts"
 import { ChipLabels } from "../components/chip/chip-labels.tsx"
 import { consumerSource, requireSource } from "../components/item-docs.ts"
 import { spinnerSources } from "../components/spinner/spinner.docs.ts"
-import { SpinnerSaving } from "../components/spinner/spinner-saving.tsx"
+import { SpinnerStatus } from "../components/spinner/spinner-status.tsx"
 import { switchSources } from "../components/switch/switch.docs.ts"
 import { SwitchSetting } from "../components/switch/switch-setting.tsx"
 import { tableSources } from "../components/table/table.docs.ts"
@@ -397,8 +397,8 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
   },
   spinner: {
     fileName: "spinner-example.tsx",
-    code: consumerSource(requireSource(spinnerSources, "./spinner-saving.tsx")),
-    Preview: SpinnerSaving,
+    code: consumerSource(requireSource(spinnerSources, "./spinner-status.tsx")),
+    Preview: SpinnerStatus,
   },
   switch: {
     fileName: "switch-example.tsx",
