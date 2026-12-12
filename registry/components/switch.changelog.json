@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-13",
+    "description": "Changed: a pending switch draws a Spinner in its thumb, a turning ring over a full ring at 25% of the thumb colour. Install spinner with it; its props do not change."
+  },
+  {
     "date": "2026-12-12",
     "description": "Changed: an invalid switch no longer draws a red edge. When a save fails, set checked back to the saved value and state the error in a toast."
   },

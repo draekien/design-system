@@ -1,0 +1,6 @@
+[
+  {
+    "date": "2026-12-13",
+    "description": "Added: a spinner that draws a turning ring with a quarter gap over a full ring at 25%, both in the current text colour, hidden from screen readers. Under reduced motion the ring stays still."
+  }
+]
