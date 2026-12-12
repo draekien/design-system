@@ -39,8 +39,12 @@ const loadingMedia =
   "-mx-2.75 -mt-2.75 aspect-video w-(--card-media-bleed) max-w-none shrink-0 rounded-t-(--card-media-radius) border-border border-b bg-muted [--card-media-radius:calc(var(--radius-lg)-1px)] [--card-media-bleed:calc(var(--card-media-width)+--spacing(5.5))]"
 
 /** A muted line above or inside the cards that states what is missing and why. */
-export function Note({ children }: { children: React.ReactNode }) {
-  return <p className="text-muted-foreground text-xs">{children}</p>
+export function Note({ id, children }: { id?: string; children: React.ReactNode }) {
+  return (
+    <p id={id} className="text-muted-foreground text-xs">
+      {children}
+    </p>
+  )
 }
 
 /** The centre parts of a record card that a constellation connector ends on, by part number. */

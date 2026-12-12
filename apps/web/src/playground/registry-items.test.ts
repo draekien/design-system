@@ -26,6 +26,7 @@ describe("componentItems", () => {
       "card",
       "checkbox",
       "chip",
+      "switch",
     ])
   })
 })

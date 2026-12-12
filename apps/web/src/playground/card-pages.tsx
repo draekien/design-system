@@ -2,12 +2,16 @@ import type * as React from "react"
 import { requireSource } from "../components/item-docs.ts"
 import {
   metricCardLockup,
+  notificationSettingsLockup,
   profileCardLockup,
   recordCardLockup,
   summaryCardLockup,
 } from "../lockups/lockups.ts"
 import { metricCardDocs } from "../lockups/metric-card/metric-card.docs.ts"
 import { MetricCardConstellation } from "../lockups/metric-card/metric-card-drawing.tsx"
+import { notificationSettingsDocs } from "../lockups/notification-settings/notification-settings.docs.ts"
+import { NotificationSettingsConstellation } from "../lockups/notification-settings/notification-settings-drawing.tsx"
+import { notificationSettingsRules } from "../lockups/notification-settings/notification-settings-rules.ts"
 import { profileCardDocs } from "../lockups/profile-card/profile-card.docs.ts"
 import { ProfileCardConstellation } from "../lockups/profile-card/profile-card-drawing.tsx"
 import {
@@ -30,6 +34,7 @@ const sources = import.meta.glob<string>(
     "../lockups/summary-card/summary-card.tsx",
     "../lockups/metric-card/metric-card.tsx",
     "../lockups/profile-card/profile-card.tsx",
+    "../lockups/notification-settings/notification-settings.tsx",
     "./card-canvas.tsx",
   ],
   { query: "?raw", import: "default", eager: true }
@@ -68,6 +73,13 @@ const pages = {
     Constellation: ProfileCardConstellation,
     docs: profileCardDocs,
     rules: profileCardRules,
+  },
+  notification: {
+    lockup: notificationSettingsLockup,
+    canvas: "/canvas/lockups/notification-settings",
+    Constellation: NotificationSettingsConstellation,
+    docs: notificationSettingsDocs,
+    rules: notificationSettingsRules,
   },
 } as const
 

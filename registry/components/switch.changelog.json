@@ -1,0 +1,6 @@
+[
+  {
+    "date": "2026-12-12",
+    "description": "Added: a switch on Base UI Switch for a setting that saves at once, with its state as On or Off beside the track, a thumb that stretches as it moves and leans toward its next position on hover and focus, a pending prop that shows a spinner and ignores presses, a lock before the word while read-only, and a red edge while invalid, on or off."
+  }
+]

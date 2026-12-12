@@ -1,7 +1,7 @@
 import type { Plugin } from "@terrazzo/parser"
 import { outputPath } from "./output-path.ts"
 
-export type CnGroups = Readonly<Record<string, "theme" | "duration" | "z" | null>>
+export type CnGroups = Readonly<Record<string, "theme" | "duration" | "delay" | "z" | null>>
 
 const header =
   "/// Merges class names and resolves the design-system token utilities. Generated from registry/tokens; change registry/terrazzo.config.ts, not this file.\n"

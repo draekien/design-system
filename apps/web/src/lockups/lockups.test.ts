@@ -45,7 +45,10 @@ describe("lockupNav", () => {
       [null, ["Details panel"]],
       [null, ["Record labels"]],
       [null, ["Label picker"]],
-      ["Cards", ["Record card", "Summary card", "Metric card", "Profile card"]],
+      [
+        "Cards",
+        ["Record card", "Summary card", "Metric card", "Profile card", "Notification settings"],
+      ],
       [null, ["Record list"]],
       [null, ["Comparison table"]],
     ])

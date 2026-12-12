@@ -82,6 +82,7 @@
           "text-title--letter-spacing": "0rem",
           "shadow-popover": "0px 1px 2px rgb(0% 0% 0% / 0.05), 0px 10px 28px -8px rgb(0% 0% 0% / 0.18)",
           "transition-duration-quick": "150ms",
+          "transition-delay-trail": "60ms",
           "ease-out": "cubic-bezier(0, 0, 0.2, 1)",
           "z-index-popover": "50",
           "z-index-raised": "1",
@@ -505,6 +506,32 @@
         "status": "beta",
         "a11yReviewed": null,
         "critiqued": "2026-12-02"
+      }
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A switch for one setting that saves as soon as it is pressed, built on Base UI Switch.",
+      "dependencies": [
+        "@base-ui/react@1.8.0"
+      ],
+      "registryDependencies": [
+        "draekien/design-system/tokens",
+        "draekien/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/switch.tsx",
+          "type": "registry:ui",
+          "target": "@components/switch.tsx"
+        }
+      ],
+      "docs": "Install tokens first. Name every Switch with a wrapping <label>, an aria-label, or a Base UI Field.Label whose text states what turning it on does. Hold checked, pass pending while the change saves, and on failure set checked back, set aria-invalid and show a Field.Error. Announce saving and failure in a polite live region, because screen readers rarely read aria-busy. A disabled Switch needs one line saying why and who can change it. Never put one in a table. Playground: https://design-system.wpei.me/playground/components/switch",
+      "meta": {
+        "status": "beta",
+        "a11yReviewed": null,
+        "critiqued": "2026-12-12"
       }
     }
   ]

@@ -62,6 +62,13 @@ export const cn = createCn({
           ]
         }
       ],
+      "delay": [
+        {
+          "delay": [
+            "trail"
+          ]
+        }
+      ],
       "z": [
         {
           "z": [
