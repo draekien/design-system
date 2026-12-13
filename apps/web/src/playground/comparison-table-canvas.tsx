@@ -1,3 +1,5 @@
+import { Mail01Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 import { useNavigate } from "@tanstack/react-router"
 import {
   type SampleInvoice,
@@ -5,6 +7,7 @@ import {
   sampleInvoices,
 } from "@workspace/fixtures/invoices.ts"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
+import { Button, ButtonCount } from "@workspace/registry/components/button.tsx"
 import { Meter } from "@workspace/registry/components/meter.tsx"
 import {
   Table,
@@ -258,6 +261,24 @@ function StatesView({
               ))}
             </div>
           </StatesSection>
+          {isRowSelectable ? (
+            <StatesSection title="Selection bar">
+              <div className="grid gap-4">
+                {barSpecimens.map((specimen) => (
+                  <div key={specimen.label} className="flex flex-col items-start gap-1.5">
+                    <p className="text-muted-foreground text-xs">{specimen.label}</p>
+                    <SelectionBarBody
+                      count={specimen.count}
+                      reminderCount={specimen.reminderCount}
+                      isWide={specimen.isWide}
+                      menu={<SelectionMenuButtonDrawing />}
+                      onClear={handleIgnore}
+                    />
+                  </div>
+                ))}
+              </div>
+            </StatesSection>
+          ) : null}
           <StatesSection title="Narrow widths">
             <div className="grid gap-4 overflow-x-auto pb-1">
               {narrowSpecimens.map((specimen) => (
@@ -282,6 +303,12 @@ function StatesView({
     }
   }
 }
+
+const barSpecimens = [
+  { label: "Sent invoices selected", count: 2, reminderCount: 2, isWide: true },
+  { label: "Only paid or draft invoices selected", count: 1, reminderCount: 0, isWide: true },
+  { label: "Below sm", count: 3, reminderCount: 2, isWide: false },
+] as const
 
 function ChildRows({
   invoice,
@@ -465,10 +492,17 @@ type PartKey =
   | "peek"
   | "bar"
   | "menu"
+  | "reminderCount"
 
 type PartSpec = Omit<ConstellationPart, "n"> & { key: PartKey }
 
-const selectionKeys: ReadonlySet<PartKey> = new Set(["groupSelect", "rowSelect", "bar", "menu"])
+const selectionKeys: ReadonlySet<PartKey> = new Set([
+  "groupSelect",
+  "rowSelect",
+  "bar",
+  "menu",
+  "reminderCount",
+])
 
 function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
   const { group, invoice } = drawingSubject
@@ -699,6 +733,7 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       specimen: (
         <SelectionBarBody
           count={2}
+          reminderCount={2}
           isWide
           menu={<SelectionMenuButtonDrawing />}
           onClear={handleIgnore}
@@ -711,6 +746,18 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       depth: 1,
       note: "Base UI Menu: arrow keys, typeahead, Esc returns focus. Void last after a divider, and asks to confirm",
       specimen: <SelectionMenuDrawing />,
+    },
+    {
+      key: "reminderCount",
+      name: "Reminder count",
+      depth: 1,
+      note: "ButtonCount after Send reminder: the selected sent invoices, so the reminders it sends; at 0 the button is disabled",
+      specimen: (
+        <Button variant="ghost">
+          Send reminder
+          <ButtonCount icon={<HugeiconsIcon icon={Mail01Icon} />} value={2} unit="reminders" />
+        </Button>
+      ),
     },
   ]
   return specs.filter((spec) => isSelectable || !selectionKeys.has(spec.key))
@@ -836,6 +883,7 @@ function rowDrawing(state: RowState): Drawing {
         { part: n("groupSelect"), anchor: n("groupSelect") },
         { part: n("bar"), anchor: n("rowSelect") },
         { part: n("menu"), anchor: n("rowSelect") },
+        { part: n("reminderCount"), anchor: n("rowSelect") },
       ]
     : []
 

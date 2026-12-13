@@ -187,6 +187,15 @@ export function groupValue(status: InvoiceStatus): string {
   return `group:${status}`
 }
 
+export function remindableCount(
+  invoices: ReadonlyArray<SampleInvoice>,
+  selectedValues: ReadonlyArray<string>
+): number {
+  return invoices.filter(
+    (invoice) => invoice.status === "sent" && selectedValues.includes(invoice.id)
+  ).length
+}
+
 export function invoiceCount(count: number): string {
   return count === 1 ? "1 invoice" : `${count} invoices`
 }
