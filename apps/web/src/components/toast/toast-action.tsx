@@ -1,8 +1,6 @@
 import type * as React from "react"
+import { Button } from "@/components/button.tsx"
 import { Toast, ToastProvider, useToastManager } from "@/components/toast.tsx"
-
-const buttonClass =
-  "h-hit-min cursor-pointer rounded-sm px-2 font-medium text-xs ring-1 ring-border ring-inset hover:bg-foreground/7 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2"
 
 function FailedSave(): React.ReactElement {
   const manager = useToastManager()
@@ -19,9 +17,9 @@ function FailedSave(): React.ReactElement {
     })
   }
   return (
-    <button type="button" className={buttonClass} onClick={handleFail}>
+    <Button variant="outline" size="sm" onClick={handleFail}>
       Fail a save
-    </button>
+    </Button>
   )
 }
 

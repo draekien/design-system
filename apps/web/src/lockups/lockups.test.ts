@@ -7,6 +7,7 @@ describe("recordListLockup", () => {
     expect(recordListLockup.components.map((item) => item.name)).toEqual([
       "list",
       "checkbox",
+      "button",
       "card",
       "entity",
       "preview-card",

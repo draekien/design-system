@@ -32,7 +32,7 @@ export const recordListLockup: Lockup = {
   description: "For records the user scans to find the ones that need action.",
   page: "/playground/lockups/record-list",
   story: recordListStory,
-  components: [...new Set(["list", "checkbox", ...Object.values(componentModule)])].map(
+  components: [...new Set(["list", "checkbox", "button", ...Object.values(componentModule)])].map(
     requireRegistryItem
   ),
 }
@@ -78,7 +78,7 @@ export const recordLabelsLockup: Lockup = {
   description: "For each record's labels in a list the user narrows by label or person.",
   page: "/playground/lockups/record-labels",
   story: recordLabelsStory,
-  components: ["chip", "list", "entity", "card", "preview-card"].map(requireRegistryItem),
+  components: ["chip", "list", "entity", "card", "preview-card", "button"].map(requireRegistryItem),
 }
 
 export const labelPickerLockup: Lockup = {

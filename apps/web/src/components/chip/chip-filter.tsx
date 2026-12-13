@@ -3,6 +3,7 @@ import { Tick02Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
 import { flushSync } from "react-dom"
+import { Button } from "@/components/button.tsx"
 import { Chip, ChipAction, ChipName, ChipSegment } from "@/components/chip.tsx"
 
 const operators = [
@@ -93,13 +94,9 @@ export function ChipFilter(): React.ReactElement {
         {!active && "Label filter cleared"}
       </span>
       {!active ? (
-        <button
-          type="button"
-          onClick={handleRestore}
-          className="min-h-hit-min cursor-pointer rounded-sm text-xs underline pointer-coarse:min-h-hit-coarse underline-offset-2 focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
-        >
+        <Button variant="inline" onClick={handleRestore} className="text-xs">
           Add Label filter
-        </button>
+        </Button>
       ) : (
         <Chip shape="badge" role="group" aria-label="Label filter">
           <ChipName>Label</ChipName>

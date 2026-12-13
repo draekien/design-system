@@ -1,6 +1,7 @@
 import { Moon02Icon, Sun03Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
+import { Button } from "@/components/button.tsx"
 import { cn } from "@/lib/cn.ts"
 import { CanvasFrame } from "./canvas-frame.tsx"
 import { ColorToken } from "./color-token.tsx"
@@ -195,27 +196,17 @@ export function ThemePage(): React.ReactElement {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="submit"
-              disabled={draft === saved}
-              className={cn(
-                "inline-flex min-h-9 items-center rounded-lg bg-primary px-4 font-semibold text-primary-foreground text-sm shadow-[0_1px_0_rgb(255_255_255/0.25)_inset,0_4px_12px_-4px_rgb(242_111_33/0.55)] transition-colors hover:bg-[#e4621a] disabled:pointer-events-none disabled:opacity-50",
-                focusRing
-              )}
-            >
+            <Button type="submit" disabled={draft === saved} focusableWhenDisabled>
               Apply theme
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
+              variant="outline"
+              focusableWhenDisabled
               onClick={handleReset}
               disabled={theme.css === "" && draft === siteThemeCss}
-              className={cn(
-                "inline-flex min-h-9 items-center rounded-lg border bg-background px-4 font-medium text-sm hover:bg-muted disabled:pointer-events-none disabled:opacity-50",
-                focusRing
-              )}
             >
               Reset to this site's theme
-            </button>
+            </Button>
             <Segmented label="Canvas mode" className="ml-auto">
               {themeModes.map(({ mode, label }) => (
                 <button

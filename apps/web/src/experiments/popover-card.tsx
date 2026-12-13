@@ -11,6 +11,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import type { SamplePerson } from "@workspace/fixtures/record-details.ts"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
 import { Bullet, BulletLabel } from "@workspace/registry/components/bullet.tsx"
+import { Button } from "@workspace/registry/components/button.tsx"
 import {
   Card,
   CardAction,
@@ -185,20 +186,16 @@ export function CardMenuView({
   }, [isLive])
   return (
     <Card className="bg-transparent">
-      <button
-        type="button"
-        onClick={onBack}
-        className="-ms-1 inline-flex min-h-hit-min cursor-pointer items-center gap-1 justify-self-start rounded-sm px-1 font-medium text-xs hover:bg-foreground/7 focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:min-h-hit-coarse"
-      >
+      <Button variant="ghost" size="sm" onClick={onBack} className="-ms-1.5 justify-self-start">
         <HugeiconsIcon
           icon={ArrowLeft01Icon}
-          size={16}
           strokeWidth={1.75}
           aria-hidden="true"
+          data-icon="inline-start"
           className="rtl:-scale-x-100"
         />
         {label}
-      </button>
+      </Button>
       <InCardMenuContext value={true}>
         <div ref={itemsRef} className="-mx-1 flex flex-col">
           {children}

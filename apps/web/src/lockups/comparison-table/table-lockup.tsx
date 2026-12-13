@@ -842,13 +842,9 @@ export function PeekContent({
       <div className="flex w-full flex-col gap-related">
         <div className="flex items-center justify-between gap-related">
           <p className="text-muted-foreground text-xs tabular-nums">{invoice.id}</p>
-          <button
-            type="button"
-            onClick={onClose}
-            className="inline-flex min-h-6 items-center rounded-sm text-muted-foreground text-xs hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:min-h-11"
-          >
+          <Button variant="ghost" size="sm" onClick={onClose} className="-me-2">
             Close<span className="sr-only"> peek</span>
-          </button>
+          </Button>
         </div>
         <h2 className="text-balance font-semibold">{invoice.customer}</h2>
         <p className="max-w-prose text-pretty text-sm leading-relaxed">{invoice.summary}</p>
@@ -908,14 +904,16 @@ function InvoicePage({
     <article
       className={cn(tableSurface, "flex max-w-2xl flex-col items-start gap-section p-3 text-sm")}
     >
-      <button
-        type="button"
-        onClick={onBack}
-        className="inline-flex min-h-6 items-center gap-related rounded-sm font-medium text-muted-foreground text-xs hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:min-h-11"
-      >
-        <HugeiconsIcon icon={ArrowLeft01Icon} size={14} strokeWidth={1.75} aria-hidden="true" />
+      <Button variant="ghost" size="sm" onClick={onBack} className="-ms-1.5">
+        <HugeiconsIcon
+          icon={ArrowLeft01Icon}
+          strokeWidth={1.75}
+          aria-hidden="true"
+          data-icon="inline-start"
+          className="rtl:-scale-x-100"
+        />
         Back to invoices
-      </button>
+      </Button>
       <div className="flex flex-col gap-related">
         <p className="text-muted-foreground text-xs tabular-nums">{invoice.id}</p>
         <h2
@@ -971,16 +969,13 @@ function InvoiceLines({
   }
   return (
     <Collapsible.Root className="flex w-full max-w-lg flex-col items-start gap-related">
-      <Collapsible.Trigger
-        ref={linesRef}
-        className="group -ml-1 inline-flex min-h-6 cursor-pointer items-center gap-related rounded-sm px-1 font-medium text-sm hover:bg-foreground/7 focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:min-h-11"
-      >
+      <Collapsible.Trigger ref={linesRef} render={<Button variant="ghost" className="-ms-2.5" />}>
         <HugeiconsIcon
           icon={ArrowRight01Icon}
-          size={16}
           strokeWidth={1.75}
           aria-hidden="true"
-          className="text-muted-foreground group-data-panel-open:rotate-90 motion-safe:transition-transform"
+          data-icon="inline-start"
+          className="text-muted-foreground group-data-panel-open/button:rotate-90 motion-safe:transition-transform"
         />
         Lines
         <span className="font-normal text-muted-foreground tabular-nums">{lines.length}</span>

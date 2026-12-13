@@ -1,8 +1,6 @@
 import type * as React from "react"
+import { Button } from "@/components/button.tsx"
 import { Toast, ToastProvider, useToastManager } from "@/components/toast.tsx"
-
-const buttonClass =
-  "h-hit-min cursor-pointer rounded-sm px-2 font-medium text-xs ring-1 ring-border ring-inset hover:bg-foreground/7 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2"
 
 const toasts = [
   {
@@ -30,14 +28,9 @@ function AddButtons(): React.ReactElement {
   return (
     <div className="flex flex-wrap gap-related">
       {toasts.map((toast) => (
-        <button
-          key={toast.type}
-          type="button"
-          className={buttonClass}
-          onClick={() => manager.add(toast)}
-        >
+        <Button key={toast.type} variant="outline" size="sm" onClick={() => manager.add(toast)}>
           Show {toast.type}
-        </button>
+        </Button>
       ))}
     </div>
   )
