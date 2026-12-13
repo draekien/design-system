@@ -595,7 +595,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "A button for one action, ranked by variant, with a shimmering loading state, a press-and-hold button and a click-then-confirm button.",
+      "description": "A button for one action, ranked by variant, with a shimmering loading state and press-and-hold and click-then-confirm behaviours.",
       "dependencies": [
         "@base-ui/react@1.8.0"
       ],
@@ -621,10 +621,10 @@
         },
         "@keyframes button-streak": {
           "from": {
-            "inset-inline-start": "calc(100% + 1em)"
+            "left": "calc(100% + 1em)"
           },
           "to": {
-            "inset-inline-start": "1em"
+            "left": "calc(var(--spacing) * 5)"
           }
         },
         "@layer components": {
@@ -657,15 +657,12 @@
           "[data-slot=\"button-streak\"]::before": {
             "position": "absolute",
             "inset-block": "-50%",
-            "inset-inline-start": "calc(100% + 1em)",
+            "left": "calc(100% + 1em)",
             "width": "2em",
             "content": "\"\"",
             "background": "var(--color-streak)",
             "mix-blend-mode": "soft-light",
             "rotate": "12deg"
-          },
-          "[data-slot=\"button-streak\"]:where(:dir(rtl), [dir=\"rtl\"], [dir=\"rtl\"] *)::before": {
-            "rotate": "-12deg"
           },
           "[data-slot=\"hold-button-fill\"]": {
             "--button-hold": "var(--transition-duration-hold)",
@@ -678,9 +675,6 @@
             "opacity": "0.14",
             "transform-origin": "left",
             "scale": "0 1"
-          },
-          "[data-slot=\"hold-button-fill\"]:where(:dir(rtl), [dir=\"rtl\"], [dir=\"rtl\"] *)": {
-            "transform-origin": "right"
           },
           "@media (pointer: fine) and (prefers-reduced-motion: no-preference)": {
             "[data-slot=\"button\"]:not([data-disabled]):hover > [data-slot=\"button-streak\"]::before": {
@@ -697,19 +691,12 @@
             "background-clip": "text",
             "animation": "button-shimmer var(--transition-duration-shimmer) linear infinite"
           },
-          "[data-loading] > [data-slot=\"button-content\"]:where(:dir(rtl), [dir=\"rtl\"], [dir=\"rtl\"] *)": {
-            "--button-shimmer-angle": "258deg",
-            "animation-direction": "reverse"
-          },
           "@media (prefers-reduced-motion: reduce)": {
             "[data-loading] > [data-slot=\"button-content\"]": {
               "background": "linear-gradient( calc(var(--button-shimmer-angle) - 12deg), var(--button-shimmer-base) 25%, var(--button-shimmer-band) ) 0 0 / 100% 100% no-repeat",
               "-webkit-background-clip": "text",
               "background-clip": "text",
               "animation": "none"
-            },
-            "[data-loading] > [data-slot=\"button-content\"]:where(:dir(rtl), [dir=\"rtl\"], [dir=\"rtl\"] *)": {
-              "--button-shimmer-angle": "282deg"
             }
           },
           "@supports (color: oklch(from currentColor l c h))": {
@@ -720,7 +707,7 @@
           }
         }
       },
-      "docs": "Install tokens first. Replaces shadcn/ui's Button. Give each surface one primary or hero button. Name an icon-only button with aria-label and wrap it in a tooltip that shows the same words. Announce the work of a loading button in a polite live region beside it. Name the hold in a HoldButton's label, such as Hold to void INV-2041, and pass confirmLabel for screen readers, which click instead of holding. Pass ButtonCount the page's locale when the page renders on the server. Style a link that looks like a button with buttonClass on an <a>. Playground: https://design-system.wpei.me/playground/components/button",
+      "docs": "Install tokens first. Replaces shadcn/ui's Button. Give each surface one primary or hero button. Name an icon-only button with aria-label and wrap it in a tooltip that shows the same words. Announce the work of a loading button in a polite live region beside it. Set behaviour to hold or confirm for an action that cannot be undone. Name the hold in a hold button's label, such as Hold to void INV-2041, and pass confirmLabel for screen readers, which click instead of holding. Pass ButtonCount the page's locale when the page renders on the server. Style a link that looks like a button with buttonClass on an <a>. Playground: https://design-system.wpei.me/playground/components/button",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,

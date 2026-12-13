@@ -134,7 +134,7 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one accent-filled control on a surface: Signal Orange with an orange edge, 32px high, 12px padding, a 14px medium label. Hover and press lay the text colour over it at 4% and 7%; while loading, the label shimmers in reading direction.",
+      "description": "The one accent-filled control on a surface: Signal Orange with an orange edge, 32px high, 12px padding, a 14px medium label. Hover and press lay the text colour over it at 4% and 7%; while loading, the label shimmers from left to right.",
       "html": "<button class=\"ds-btn-primary\">Send reminder</button>",
       "css": ".ds-btn-primary { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid var(--ring); border-radius: calc(var(--radius) * 0.6); background: var(--primary); color: var(--primary-foreground); font: 500 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; } .ds-btn-primary:hover { box-shadow: inset 0 0 0 999px color-mix(in oklab, currentColor 4%, transparent); } .ds-btn-primary:active { box-shadow: inset 0 0 0 999px color-mix(in oklab, currentColor 7%, transparent); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }"
     },

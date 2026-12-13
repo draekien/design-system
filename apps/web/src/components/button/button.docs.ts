@@ -1,5 +1,5 @@
 import type { Button as BaseButton } from "@base-ui/react/button"
-import type { Button, ButtonCount, ConfirmButton, HoldButton } from "@/components/button.tsx"
+import type { Button, ButtonCount } from "@/components/button.tsx"
 import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
 import { ButtonConfirm } from "./button-confirm.tsx"
 import { ButtonCountExample } from "./button-count.tsx"
@@ -40,7 +40,7 @@ export const buttonDocs: ComponentDocs = {
     imports: `import { Button } from "@/components/button"`,
     code: `<Button onClick={sendReminder}>Send reminder</Button>`,
     description:
-      "Use for an action on the current page. Give a surface one primary or hero button and rank the rest secondary, outline or ghost. Releasing the pointer off the button runs nothing. Use HoldButton or ConfirmButton when the action cannot be undone.",
+      "Use for an action on the current page. Give a surface one primary or hero button and rank the rest secondary, outline or ghost. Releasing the pointer off the button runs nothing. Set behaviour to hold or confirm when the action cannot be undone.",
   },
   composition: {
     name: "Button",
@@ -116,7 +116,28 @@ export const buttonDocs: ComponentDocs = {
       props: {
         variant: variantProp,
         size: sizeProp,
-        loading: { type: "boolean", required: false, default: "false" },
+        behaviour: {
+          type: '"default" | "hold" | "confirm"',
+          required: false,
+          default: '"default"',
+        },
+        loading: { type: "boolean, with behaviour default", required: false, default: "false" },
+        onHold: {
+          type: "() => void, required with behaviour hold",
+          required: false,
+          default: null,
+        },
+        onConfirm: {
+          type: "() => void, required with behaviour confirm",
+          required: false,
+          default: null,
+        },
+        confirmLabel: {
+          type: "string, required with behaviour hold or confirm",
+          required: false,
+          default: null,
+        },
+        timeout: { type: "number, with behaviour confirm", required: false, default: "4000" },
         ref: { type: "Ref<HTMLButtonElement>", required: false, default: null },
         className: classNameProp,
       } satisfies ApiTable<typeof Button, typeof BaseButton>,
@@ -131,25 +152,6 @@ export const buttonDocs: ComponentDocs = {
         unit: { type: "string", required: true, default: null },
         locale: { type: "string", required: false, default: '"en"' },
       } satisfies ApiTable<typeof ButtonCount, "span">,
-    },
-    {
-      kind: "part",
-      name: "HoldButton",
-      spreads: { label: "Button", href: "#button" },
-      props: {
-        onHold: { type: "() => void", required: true, default: null },
-        confirmLabel: { type: "string", required: true, default: null },
-      } satisfies ApiTable<typeof HoldButton, typeof Button>,
-    },
-    {
-      kind: "part",
-      name: "ConfirmButton",
-      spreads: { label: "Button", href: "#button" },
-      props: {
-        onConfirm: { type: "() => void", required: true, default: null },
-        confirmLabel: { type: "string", required: true, default: null },
-        timeout: { type: "number", required: false, default: "4000" },
-      } satisfies ApiTable<typeof ConfirmButton, typeof Button>,
     },
   ],
 }

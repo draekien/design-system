@@ -7,7 +7,7 @@ export function ButtonHero(): React.ReactElement {
   return (
     <Button variant="hero">
       Create a workspace
-      <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" className="rtl:-scale-x-100" />
+      <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" />
     </Button>
   )
 }

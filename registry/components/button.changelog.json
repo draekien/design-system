@@ -1,11 +1,15 @@
 [
   {
     "date": "2026-12-13",
-    "description": "Fixed: in right-to-left text, the hold fill grew from the left, and the streak and shimmer ran the wrong way, when a build tool rewrote :dir(rtl) as a list of :lang() selectors. The rules now also match a dir=\"rtl\" attribute."
+    "description": "Removed: right-to-left support. The streak enters from the right, the shimmer moves left to right and the hold fill grows left to right whatever the text direction."
   },
   {
     "date": "2026-12-13",
-    "description": "Changed: a hero button's streak enters from the inline-end edge and stops where the label starts, instead of crossing the whole button and leaving a stripe beside the trailing icon."
+    "description": "Breaking: removed HoldButton and ConfirmButton. Set behaviour on Button instead: behaviour=\"hold\" takes onHold and confirmLabel, behaviour=\"confirm\" takes onConfirm, confirmLabel and timeout, and behaviour=\"default\", the default, takes onClick and loading."
+  },
+  {
+    "date": "2026-12-13",
+    "description": "Changed: a hero button's streak enters from the right edge and stops where the label starts, instead of crossing the whole button and leaving a stripe beside the trailing icon."
   },
   {
     "date": "2026-12-13",

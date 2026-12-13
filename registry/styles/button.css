@@ -10,10 +10,10 @@
 
 @keyframes button-streak {
   from {
-    inset-inline-start: calc(100% + 1em);
+    left: calc(100% + 1em);
   }
   to {
-    inset-inline-start: 1em;
+    left: calc(var(--spacing) * 5);
   }
 }
 
@@ -51,15 +51,12 @@
   [data-slot="button-streak"]::before {
     position: absolute;
     inset-block: -50%;
-    inset-inline-start: calc(100% + 1em);
+    left: calc(100% + 1em);
     width: 2em;
     content: "";
     background: var(--color-streak);
     mix-blend-mode: soft-light;
     rotate: 12deg;
-  }
-  [data-slot="button-streak"]:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *)::before {
-    rotate: -12deg;
   }
   [data-slot="hold-button-fill"] {
     --button-hold: var(--transition-duration-hold);
@@ -72,9 +69,6 @@
     opacity: 0.14;
     transform-origin: left;
     scale: 0 1;
-  }
-  [data-slot="hold-button-fill"]:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
-    transform-origin: right;
   }
   @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
     [data-slot="button"]:not([data-disabled]):hover > [data-slot="button-streak"]::before {
@@ -98,10 +92,6 @@
     background-clip: text;
     animation: button-shimmer var(--transition-duration-shimmer) linear infinite;
   }
-  [data-loading] > [data-slot="button-content"]:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
-    --button-shimmer-angle: 258deg;
-    animation-direction: reverse;
-  }
   @media (prefers-reduced-motion: reduce) {
     [data-loading] > [data-slot="button-content"] {
       background:
@@ -114,9 +104,6 @@
       -webkit-background-clip: text;
       background-clip: text;
       animation: none;
-    }
-    [data-loading] > [data-slot="button-content"]:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
-      --button-shimmer-angle: 282deg;
     }
   }
   @supports (color: oklch(from currentColor l c h)) {
