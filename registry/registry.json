@@ -664,7 +664,7 @@
             "mix-blend-mode": "soft-light",
             "rotate": "12deg"
           },
-          "[data-slot=\"button-streak\"]:dir(rtl)::before": {
+          "[data-slot=\"button-streak\"]:where(:dir(rtl), [dir=\"rtl\"], [dir=\"rtl\"] *)::before": {
             "rotate": "-12deg"
           },
           "[data-slot=\"hold-button-fill\"]": {
@@ -679,7 +679,7 @@
             "transform-origin": "left",
             "scale": "0 1"
           },
-          "[data-slot=\"hold-button-fill\"]:dir(rtl)": {
+          "[data-slot=\"hold-button-fill\"]:where(:dir(rtl), [dir=\"rtl\"], [dir=\"rtl\"] *)": {
             "transform-origin": "right"
           },
           "@media (pointer: fine) and (prefers-reduced-motion: no-preference)": {
@@ -697,7 +697,7 @@
             "background-clip": "text",
             "animation": "button-shimmer var(--transition-duration-shimmer) linear infinite"
           },
-          "[data-loading] > [data-slot=\"button-content\"]:dir(rtl)": {
+          "[data-loading] > [data-slot=\"button-content\"]:where(:dir(rtl), [dir=\"rtl\"], [dir=\"rtl\"] *)": {
             "--button-shimmer-angle": "258deg",
             "animation-direction": "reverse"
           },
@@ -708,7 +708,7 @@
               "background-clip": "text",
               "animation": "none"
             },
-            "[data-loading] > [data-slot=\"button-content\"]:dir(rtl)": {
+            "[data-loading] > [data-slot=\"button-content\"]:where(:dir(rtl), [dir=\"rtl\"], [dir=\"rtl\"] *)": {
               "--button-shimmer-angle": "282deg"
             }
           },
