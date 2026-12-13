@@ -105,6 +105,41 @@ describe("ButtonCount", () => {
 })
 
 describe("HoldButton", () => {
+  it("does not run its action when it unmounts during a hold", () => {
+    vi.useFakeTimers()
+    const onHold = vi.fn()
+    const { unmount } = render(
+      <HoldButton onHold={onHold} confirmLabel="Void 2 invoices?">
+        Hold to void
+      </HoldButton>
+    )
+
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Hold to void" }), {
+      button: 0,
+      pointerType: "mouse",
+    })
+    unmount()
+    act(() => vi.advanceTimersByTime(1200))
+
+    expect(onHold).not.toHaveBeenCalled()
+  })
+
+  it("still asks on a screen-reader click after focus left during a key hold", () => {
+    const onHold = vi.fn()
+    render(
+      <HoldButton onHold={onHold} confirmLabel="Void 2 invoices?">
+        Hold to void
+      </HoldButton>
+    )
+    const button = screen.getByRole("button", { name: "Hold to void" })
+
+    fireEvent.keyDown(button, { key: "Enter" })
+    fireEvent.blur(button)
+    fireEvent.click(button, { detail: 0 })
+
+    expect(screen.getByRole("status").textContent).toBe("Void 2 invoices?")
+  })
+
   it("runs its action once the pointer is held for the whole hold", () => {
     vi.useFakeTimers()
     const onHold = vi.fn()

@@ -28,7 +28,7 @@ export function ButtonIcons(): React.ReactElement {
         </Tooltip.Trigger>
         <Tooltip.Portal>
           <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
-            <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
+            <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-label">
               More actions
             </Tooltip.Popup>
           </Tooltip.Positioner>

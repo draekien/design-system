@@ -86,7 +86,7 @@ function lookClass(
 }
 
 function setPressed(element: HTMLElement, isPressed: boolean): void {
-  element.toggleAttribute("data-pressed", isPressed)
+  element.toggleAttribute("data-button-pressed", isPressed)
 }
 
 function clearPress(element: HTMLElement): void {
@@ -145,9 +145,23 @@ export function Button({
       }}
       onPointerDown={(event) => {
         onPointerDown?.(event)
+        const element = event.currentTarget
+        if (
+          typeof element.hasPointerCapture === "function" &&
+          element.hasPointerCapture(event.pointerId)
+        ) {
+          element.releasePointerCapture(event.pointerId)
+        }
         if (isInteractive && event.button === 0) {
-          setPressed(event.currentTarget, true)
-          event.currentTarget.setAttribute("data-press-origin", "")
+          setPressed(element, true)
+          element.setAttribute("data-press-origin", "")
+          document.addEventListener(
+            "pointerup",
+            () => element.removeAttribute("data-press-origin"),
+            {
+              once: true,
+            }
+          )
         }
       }}
       onPointerUp={(event) => {
@@ -399,12 +413,21 @@ export function HoldButton({
   const isKeyPressRef = React.useRef(false)
   const { isArmed, arm, disarm } = useArmed(armTimeout)
 
+  React.useEffect(
+    () => () => {
+      if (holdRef.current !== null) {
+        window.clearTimeout(holdRef.current.timer)
+      }
+    },
+    []
+  )
+
   function startHold(element: HTMLElement) {
     if (holdRef.current !== null || props.disabled) {
       return
     }
-    const duration = readDuration(element, "--transition-duration-hold", holdFallback)
     const fill = fillRef.current
+    const duration = readDuration(fill ?? element, "--button-hold", holdFallback)
     const animation =
       fill !== null && typeof fill.animate === "function"
         ? fill.animate([{ scale: "0 1" }, { scale: "1 1" }], { duration, fill: "forwards" })
@@ -482,6 +505,7 @@ export function HoldButton({
           onBlur?.(event)
           endHold()
           disarm()
+          isKeyPressRef.current = false
         }}
         onClick={(event) => {
           if (event.detail > 0 || isKeyPressRef.current) {

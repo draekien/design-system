@@ -1043,23 +1043,29 @@ function SelectionBar({
 }) {
   const [isVoidOpen, setIsVoidOpen] = React.useState(false)
   const [isVoided, setIsVoided] = React.useState(false)
-  const [isReminding, setIsReminding] = React.useState(false)
+  const [remindingCount, setRemindingCount] = React.useState<number | null>(null)
   const remindTimer = React.useRef<number | undefined>(undefined)
   const isWide = useIsWide()
   React.useEffect(() => () => window.clearTimeout(remindTimer.current), [])
   const handleRemind = () => {
-    setIsReminding(true)
+    const reminded = count
+    setRemindingCount(reminded)
     remindTimer.current = window.setTimeout(() => {
-      setIsReminding(false)
-      onResult(`Reminder sent for ${invoiceCount(count)}`)
+      setRemindingCount(null)
+      onResult(`Reminder sent for ${invoiceCount(reminded)}`)
     }, remindDelay)
+  }
+  const handleClear = () => {
+    window.clearTimeout(remindTimer.current)
+    setRemindingCount(null)
+    onClear()
   }
   const handleExport = () => onResult(`Exported ${invoiceCount(count)}`)
   return (
     <>
       <p role="status" className="sr-only">
-        {isReminding ? `Sending a reminder for ${invoiceCount(count)}` : null}
-        {!isReminding && count > 0 ? `${invoiceCount(count)} selected` : null}
+        {remindingCount !== null ? `Sending a reminder for ${invoiceCount(remindingCount)}` : null}
+        {remindingCount === null && count > 0 ? `${invoiceCount(count)} selected` : null}
       </p>
       {count > 0 && (
         <div className="pointer-events-none fixed inset-x-0 bottom-section z-popover flex justify-center px-section">
@@ -1074,8 +1080,8 @@ function SelectionBar({
                 onVoid={() => setIsVoidOpen(true)}
               />
             }
-            onClear={onClear}
-            isReminding={isReminding}
+            onClear={handleClear}
+            isReminding={remindingCount !== null}
             onRemind={handleRemind}
             onExport={handleExport}
           />
