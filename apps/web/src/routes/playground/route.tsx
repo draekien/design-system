@@ -45,6 +45,9 @@ function PlaygroundLayout() {
             <Link to="/playground" activeOptions={{ exact: true }} className={navLink}>
               Overview
             </Link>
+            <Link to="/playground/getting-started" className={navLink}>
+              Getting started
+            </Link>
             <Link to="/playground/rules" className={navLink}>
               Rules
             </Link>

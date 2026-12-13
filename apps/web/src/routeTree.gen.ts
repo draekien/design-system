@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PlaygroundRouteRouteImport } from './routes/playground/route'
 import { Route as CanvasExperimentsRouteRouteImport } from './routes/canvas/experiments/route'
 import { Route as PlaygroundIndexRouteImport } from './routes/playground/index'
+import { Route as PlaygroundGettingStartedRouteImport } from './routes/playground/getting-started'
 import { Route as PlaygroundRulesRouteImport } from './routes/playground/rules'
 import { Route as PlaygroundThemeRouteImport } from './routes/playground/theme'
 import { Route as PlaygroundTokensRouteImport } from './routes/playground/tokens'
@@ -63,6 +64,12 @@ const PlaygroundIndexRoute = PlaygroundIndexRouteImport.update({
   path: '/',
   getParentRoute: () => PlaygroundRouteRoute,
 } as any)
+const PlaygroundGettingStartedRoute =
+  PlaygroundGettingStartedRouteImport.update({
+    id: '/getting-started',
+    path: '/getting-started',
+    getParentRoute: () => PlaygroundRouteRoute,
+  } as any)
 const PlaygroundRulesRoute = PlaygroundRulesRouteImport.update({
   id: '/rules',
   path: '/rules',
@@ -235,6 +242,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/playground': typeof PlaygroundRouteRouteWithChildren
   '/canvas/experiments': typeof CanvasExperimentsRouteRouteWithChildren
+  '/playground/getting-started': typeof PlaygroundGettingStartedRoute
   '/playground/rules': typeof PlaygroundRulesRoute
   '/playground/theme': typeof PlaygroundThemeRoute
   '/playground/tokens': typeof PlaygroundTokensRoute
@@ -269,6 +277,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/canvas/experiments': typeof CanvasExperimentsRouteRouteWithChildren
+  '/playground/getting-started': typeof PlaygroundGettingStartedRoute
   '/playground/rules': typeof PlaygroundRulesRoute
   '/playground/theme': typeof PlaygroundThemeRoute
   '/playground/tokens': typeof PlaygroundTokensRoute
@@ -305,6 +314,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/playground': typeof PlaygroundRouteRouteWithChildren
   '/canvas/experiments': typeof CanvasExperimentsRouteRouteWithChildren
+  '/playground/getting-started': typeof PlaygroundGettingStartedRoute
   '/playground/rules': typeof PlaygroundRulesRoute
   '/playground/theme': typeof PlaygroundThemeRoute
   '/playground/tokens': typeof PlaygroundTokensRoute
@@ -342,6 +352,7 @@ export interface FileRouteTypes {
     | '/'
     | '/playground'
     | '/canvas/experiments'
+    | '/playground/getting-started'
     | '/playground/rules'
     | '/playground/theme'
     | '/playground/tokens'
@@ -376,6 +387,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/canvas/experiments'
+    | '/playground/getting-started'
     | '/playground/rules'
     | '/playground/theme'
     | '/playground/tokens'
@@ -411,6 +423,7 @@ export interface FileRouteTypes {
     | '/'
     | '/playground'
     | '/canvas/experiments'
+    | '/playground/getting-started'
     | '/playground/rules'
     | '/playground/theme'
     | '/playground/tokens'
@@ -488,6 +501,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/playground/'
       preLoaderRoute: typeof PlaygroundIndexRouteImport
+      parentRoute: typeof PlaygroundRouteRoute
+    }
+    '/playground/getting-started': {
+      id: '/playground/getting-started'
+      path: '/getting-started'
+      fullPath: '/playground/getting-started'
+      preLoaderRoute: typeof PlaygroundGettingStartedRouteImport
       parentRoute: typeof PlaygroundRouteRoute
     }
     '/playground/rules': {
@@ -697,6 +717,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface PlaygroundRouteRouteChildren {
+  PlaygroundGettingStartedRoute: typeof PlaygroundGettingStartedRoute
   PlaygroundRulesRoute: typeof PlaygroundRulesRoute
   PlaygroundThemeRoute: typeof PlaygroundThemeRoute
   PlaygroundTokensRoute: typeof PlaygroundTokensRoute
@@ -718,6 +739,7 @@ interface PlaygroundRouteRouteChildren {
 }
 
 const PlaygroundRouteRouteChildren: PlaygroundRouteRouteChildren = {
+  PlaygroundGettingStartedRoute: PlaygroundGettingStartedRoute,
   PlaygroundRulesRoute: PlaygroundRulesRoute,
   PlaygroundThemeRoute: PlaygroundThemeRoute,
   PlaygroundTokensRoute: PlaygroundTokensRoute,

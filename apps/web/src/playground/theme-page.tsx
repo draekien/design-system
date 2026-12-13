@@ -6,7 +6,7 @@ import { CanvasFrame } from "./canvas-frame.tsx"
 import { ColorToken } from "./color-token.tsx"
 import { Segmented } from "./playground-controls.tsx"
 import { playgroundSearch } from "./playground-search.ts"
-import { focusRing, segmentItem } from "./playground-styles.ts"
+import { focusRing, inlineCode, segmentItem } from "./playground-styles.ts"
 import {
   isColorValue,
   readThemeTokens,
@@ -106,9 +106,9 @@ export function ThemePage(): React.ReactElement {
         </h1>
         <p className="mt-2 text-pretty text-muted-foreground leading-relaxed">
           Pick a colour for any token, or paste the CSS variables from your app's{" "}
-          <code className="font-mono text-[0.875em] text-foreground">globals.css</code>, to see
-          every component in your theme. Only the playground canvases use it; the rest of this site
-          keeps its own. It is stored in this browser and shared by every playground page.
+          <code className={cn(inlineCode, "text-foreground")}>globals.css</code>, to see every
+          component in your theme. Only the playground canvases use it; the rest of this site keeps
+          its own. It is stored in this browser and shared by every playground page.
         </p>
 
         <section aria-labelledby={tokensId} className="mt-7 flex flex-col gap-2">

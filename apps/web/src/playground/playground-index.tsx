@@ -6,10 +6,10 @@ import { cn } from "@/lib/cn.ts"
 import { recordListLockup } from "../lockups/lockups.ts"
 import { CanvasFrame } from "./canvas-frame.tsx"
 import { ItemPageLink } from "./item-page-link.tsx"
-import { CopyButton, InstallCommand } from "./playground-controls.tsx"
+import { CopyButton } from "./playground-controls.tsx"
 import { playgroundSearch } from "./playground-search.ts"
 import { focusRing, textLink } from "./playground-styles.ts"
-import { installCommand, registryItems, skillInstallCommands } from "./registry-items.ts"
+import { installCommand, registryItems } from "./registry-items.ts"
 import { usePlaygroundTheme } from "./theme-store.ts"
 
 const previewSearch = playgroundSearch.parse({})
@@ -18,7 +18,6 @@ export function PlaygroundIndex(): React.ReactElement {
   const theme = usePlaygroundTheme()
   const componentsId = React.useId()
   const registryId = React.useId()
-  const skillId = React.useId()
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-page px-5 py-8 sm:px-8 lg:py-10">
@@ -42,7 +41,7 @@ export function PlaygroundIndex(): React.ReactElement {
             <p className="text-pretty text-muted-foreground text-sm leading-relaxed">
               {recordListLockup.description}
             </p>
-            <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-sm">
+            <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-pretty text-sm">
               <dt className="text-muted-foreground">Built from</dt>
               <dd className="font-mono text-xs leading-5">
                 {recordListLockup.components.map((item) => item.name).join(", ")}
@@ -96,7 +95,11 @@ export function PlaygroundIndex(): React.ReactElement {
             <Link to="/playground/tokens" className={textLink}>
               tokens
             </Link>{" "}
-            once before your first component.
+            once before your first component.{" "}
+            <Link to="/playground/getting-started" className={textLink}>
+              Getting started
+            </Link>{" "}
+            covers every step.
           </p>
         </div>
         <ul className="divide-y rounded-xl border bg-card text-sm">
@@ -131,17 +134,6 @@ export function PlaygroundIndex(): React.ReactElement {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section aria-labelledby={skillId} className="flex max-w-2xl flex-col gap-4">
-        <h2 id={skillId} className="font-semibold text-lg tracking-tight">
-          Install the agent skill
-        </h2>
-        <div className="flex flex-col gap-related">
-          {skillInstallCommands.map((command) => (
-            <InstallCommand key={command} command={command} />
-          ))}
-        </div>
       </section>
     </div>
   )
