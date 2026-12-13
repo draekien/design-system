@@ -3,40 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "11e82944af8de54ae063cb758b37fbd5c9feb9add461853a3ddbff1c7593f38e",
+      "fingerprint": "a65786c922532d6e269378142017565e41200b2f764f5b185eff95f1eba37beb",
       "snapshot": {
-        "DESIGN.md": "99debb3a52ca6817e7111b0122acb19b26737a5c8b10ab900a80c924cd44153b",
+        "DESIGN.md": "ec66e3b572296251c9df2cd7c3b80bd61247df07d7893130dc45265bac91dcf9",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
-        "docs/contexts/design-rules.md": "98ecc086192f9f1b52ea143446ccf7cd9f98ace80ee5e72e6e362a4dfafb1d51",
-        "registry/registry.json": "2b994f4836511d0b5818d054fdb37ff160a378613a997eea3938ac45b11af107",
+        "docs/contexts/design-rules.md": "adea5c84dcfcd8511849434f15f5b09fca8aac8cbcfd3419907023a72eb4eca7",
+        "registry/registry.json": "916eb1fe461ec0723954cd466c0cba020cadf5bd946724c6ac8503772cb83eeb",
         "skills/using-design-system/SKILL.md": "ea792865b66a8805bdaf7bbb4a306bbfd4b910357c67b7be6676c5d40ecefe02",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "a621edb873624770c00f717eab3e8c44bcae1d87",
-      "outcome": "updated",
-      "reason": "main added the error-toast exception to the results rule (design-rules.md); the skill states it. DESIGN.md and registry.json add switch, spinner and toast, which the skill does not name, so no other change",
+      "head": "034d0a9ac20a753b775af466b885b55b022b3d8c",
+      "outcome": "no-change",
+      "reason": "The button item adds no new consumer procedure: the skill's existing rules already cover what it encodes (a pressed control shows pending at once, at most two actions then a menu with destructive last, accent only on actionable parts, a result line naming what changed and how many). Component pages are reached through the {item} URL pattern in references/docs-index.md, so no index row is needed.",
       "evidence": [
-        "Changed: DESIGN.md, docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at a621edb873624770c00f717eab3e8c44bcae1d87"
+        "skills/using-design-system/SKILL.md 'Composition' and 'States and results' sections; references/docs-index.md row 'One component's parts, props, usage and examples'; README.md lists no individual items (grep for spinner/toast/switch finds none)."
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "38514868360fec29d65ed74f2b240d8c429a67acad063041cdc7f09f37a97f39",
+      "fingerprint": "80817a696af828cd49012e83d086bf21c6ce0125c23bf0c12b76f83e6a9ec096",
       "snapshot": {
-        "DESIGN.md": "99debb3a52ca6817e7111b0122acb19b26737a5c8b10ab900a80c924cd44153b",
+        "DESIGN.md": "ec66e3b572296251c9df2cd7c3b80bd61247df07d7893130dc45265bac91dcf9",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "add5c246ab57f17c28acd63dfa59c2322fd12c5789294356177ba3ad773af662",
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
-        "docs/contexts/design-rules.md": "98ecc086192f9f1b52ea143446ccf7cd9f98ace80ee5e72e6e362a4dfafb1d51",
-        "registry/registry.json": "2b994f4836511d0b5818d054fdb37ff160a378613a997eea3938ac45b11af107",
+        "docs/contexts/design-rules.md": "adea5c84dcfcd8511849434f15f5b09fca8aac8cbcfd3419907023a72eb4eca7",
+        "registry/registry.json": "916eb1fe461ec0723954cd466c0cba020cadf5bd946724c6ac8503772cb83eeb",
         "skills/using-design-system/SKILL.md": "ea792865b66a8805bdaf7bbb4a306bbfd4b910357c67b7be6676c5d40ecefe02",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "a621edb873624770c00f717eab3e8c44bcae1d87",
-      "outcome": "updated",
-      "reason": "main added the error-toast exception to the results rule (design-rules.md); the skill states it. DESIGN.md and registry.json add switch, spinner and toast, which the skill does not name, so no other change",
+      "head": "034d0a9ac20a753b775af466b885b55b022b3d8c",
+      "outcome": "no-change",
+      "reason": "No new skill or task: the change adds one registry item and a spacing exception, both reached through existing skill guidance and docs pages.",
       "evidence": [
-        "Changed: DESIGN.md, docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at a621edb873624770c00f717eab3e8c44bcae1d87"
+        "_artifacts/skill_tree.yaml and domain_map.yaml describe the using-design-system skill in terms of registry components generally; no item is enumerated there."
       ]
     },
     "source:.github/workflows/ci.yml": {
