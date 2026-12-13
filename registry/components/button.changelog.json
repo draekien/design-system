@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-13",
+    "description": "Fixed: HoldButton acted after 1.2 milliseconds instead of 1.2 seconds, and its fill did not grow, when minified CSS wrote the hold duration in seconds."
+  },
+  {
+    "date": "2026-12-13",
     "description": "Added: a button on Base UI Button in primary, secondary, outline, ghost, destructive, inline and hero variants and sm, md, icon-sm and icon sizes. While loading, the label shimmers in reading direction and the button stays focusable. Releasing the pointer off the button runs nothing. Adds ButtonCount for a count after the label, HoldButton, which acts after a 1.2 second hold, ConfirmButton, which asks before it acts, and buttonClass for links."
   }
 ]

@@ -160,6 +160,26 @@ describe("HoldButton", () => {
     expect(onHold).toHaveBeenCalledOnce()
   })
 
+  it("reads a hold duration written in seconds, as minified CSS writes it", () => {
+    vi.useFakeTimers()
+    const onHold = vi.fn()
+    render(
+      <div ref={(element) => element?.style.setProperty("--button-hold", "1.2s")}>
+        <HoldButton onHold={onHold} confirmLabel="Void 2 invoices?">
+          Hold to void
+        </HoldButton>
+      </div>
+    )
+    const button = screen.getByRole("button", { name: "Hold to void" })
+
+    fireEvent.pointerDown(button, { button: 0, pointerType: "mouse" })
+    act(() => vi.advanceTimersByTime(1199))
+    expect(onHold).not.toHaveBeenCalled()
+    act(() => vi.advanceTimersByTime(1))
+
+    expect(onHold).toHaveBeenCalledOnce()
+  })
+
   it.each([
     ["released early", (button: HTMLElement) => fireEvent.pointerUp(button, { button: 0 })],
     ["dragged off", (button: HTMLElement) => fireEvent.pointerLeave(button)],

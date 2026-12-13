@@ -380,8 +380,12 @@ const holdFallback = 1200
 const drainFallback = 150
 
 function readDuration(element: HTMLElement, token: string, fallback: number): number {
-  const value = Number.parseFloat(getComputedStyle(element).getPropertyValue(token))
-  return Number.isNaN(value) ? fallback : value
+  const text = getComputedStyle(element).getPropertyValue(token).trim()
+  const value = Number.parseFloat(text)
+  if (Number.isNaN(value)) {
+    return fallback
+  }
+  return text.endsWith("ms") || !text.endsWith("s") ? value : value * 1000
 }
 
 /**
