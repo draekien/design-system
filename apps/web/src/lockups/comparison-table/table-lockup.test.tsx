@@ -31,6 +31,35 @@ function renderTable(url: string) {
 }
 
 describe("TableLockup", () => {
+  it("counts a reminder for each selected sent invoice, not paid or draft ones", async () => {
+    const user = userEvent.setup()
+    renderTable("/")
+    const [sent] = await screen.findAllByRole("row", { name: /Northwind Freight/ })
+    const [paid] = screen.getAllByRole("row", { name: /Harbour & Vine/ })
+    const [draft] = screen.getAllByRole("row", { name: /Kestrel Analytics/ })
+    if (sent === undefined || paid === undefined || draft === undefined) {
+      throw new Error("No invoice rows.")
+    }
+
+    paid.focus()
+    await user.keyboard("x")
+    draft.focus()
+    await user.keyboard("x")
+    expect(
+      screen
+        .getByRole("button", { name: "Send reminder 0 reminders" })
+        .getAttribute("aria-disabled")
+    ).toBe("true")
+
+    sent.focus()
+    await user.keyboard("x")
+    await user.click(screen.getByRole("button", { name: "Send reminder 1 reminder" }))
+
+    expect(
+      await screen.findByText("Reminder sent for 1 invoice", {}, { timeout: 3000 })
+    ).toBeDefined()
+  })
+
   it("retries an opened invoice's lines in place, keeping the invoice open", async () => {
     const user = userEvent.setup()
     const router = renderTable("/?state=partial")

@@ -1,7 +1,7 @@
 import { AlertDialog } from "@base-ui/react/alert-dialog"
 import { Collapsible } from "@base-ui/react/collapsible"
 import { Menu } from "@base-ui/react/menu"
-import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons"
+import { ArrowLeft01Icon, ArrowRight01Icon, Mail01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Link } from "@tanstack/react-router"
 import {
@@ -11,7 +11,7 @@ import {
   sampleInvoices,
 } from "@workspace/fixtures/invoices.ts"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
-import { Button, buttonClass } from "@workspace/registry/components/button.tsx"
+import { Button, ButtonCount, buttonClass } from "@workspace/registry/components/button.tsx"
 import { CardDescription, CardName, CardSubject } from "@workspace/registry/components/card.tsx"
 import { Meter } from "@workspace/registry/components/meter.tsx"
 import {
@@ -61,6 +61,7 @@ import {
   paidFormat,
   type RowState,
   readDue,
+  remindableCount,
   type Sort,
   type StatusGroup,
   shownColumns,
@@ -330,6 +331,7 @@ function Invoices({
       {isSelectable && opened === null ? (
         <SelectionBar
           count={selectedValues.length}
+          reminderCount={remindableCount(invoices, selectedValues)}
           onClear={handleClearSelection}
           onResult={(message) => {
             setResult(message)
@@ -1029,10 +1031,12 @@ function TableError() {
 
 function SelectionBar({
   count,
+  reminderCount,
   onClear,
   onResult,
 }: {
   count: number
+  reminderCount: number
   onClear: () => void
   onResult: (message: string) => void
 }) {
@@ -1043,7 +1047,7 @@ function SelectionBar({
   const isWide = useIsWide()
   React.useEffect(() => () => window.clearTimeout(remindTimer.current), [])
   const handleRemind = () => {
-    const reminded = count
+    const reminded = reminderCount
     setRemindingCount(reminded)
     remindTimer.current = window.setTimeout(() => {
       setRemindingCount(null)
@@ -1066,6 +1070,7 @@ function SelectionBar({
         <div className="pointer-events-none fixed inset-x-0 bottom-section z-popover flex justify-center px-section">
           <SelectionBarBody
             count={count}
+            reminderCount={remindingCount ?? reminderCount}
             isWide={isWide}
             menu={
               <SelectionMenu
@@ -1103,9 +1108,13 @@ function SelectionBar({
 
 const remindDelay = 1600
 
-/** The bar fixed to the bottom while invoices are selected: the count, the actions and Clear. */
+/**
+ * The bar fixed to the bottom while invoices are selected: the count, the actions and Clear.
+ * `reminderCount` is the selected sent invoices, the reminders Send reminder sends.
+ */
 export function SelectionBarBody({
   count,
+  reminderCount,
   isWide,
   menu,
   isReminding = false,
@@ -1114,6 +1123,7 @@ export function SelectionBarBody({
   onExport,
 }: {
   count: number
+  reminderCount: number
   isWide: boolean
   menu: React.ReactNode
   isReminding?: boolean
@@ -1137,8 +1147,19 @@ export function SelectionBarBody({
     >
       <span className="shrink-0 px-2.5 text-sm tabular-nums">{count} selected</span>
       <span aria-hidden="true" className="mx-1 h-4 w-px shrink-0 bg-border" />
-      <Button variant="ghost" loading={isReminding} onClick={onRemind}>
+      <Button
+        variant="ghost"
+        loading={isReminding}
+        disabled={reminderCount === 0}
+        focusableWhenDisabled
+        onClick={onRemind}
+      >
         Send reminder
+        <ButtonCount
+          icon={<HugeiconsIcon icon={Mail01Icon} />}
+          value={reminderCount}
+          unit={reminderCount === 1 ? "reminder" : "reminders"}
+        />
       </Button>
       {isWide ? (
         <Button variant="ghost" onClick={onExport}>

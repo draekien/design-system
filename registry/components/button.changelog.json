@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-13",
+    "description": "Docs: ButtonCount's unit is singular when the value is 1, such as 1 reminder, instead of always plural."
+  },
+  {
+    "date": "2026-12-13",
     "description": "Removed: right-to-left support. The streak enters from the right, the shimmer moves left to right and the hold fill grows left to right whatever the text direction."
   },
   {

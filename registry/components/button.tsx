@@ -179,7 +179,7 @@ function PlainButton({
 export type ButtonCountProps = {
   icon: React.ReactElement
   value: number
-  /** The plural unit screen readers hear after the full value, such as `stars`. */
+  /** The unit screen readers hear after the full value, such as `stars`; singular when the value is 1. */
   unit: string
   /** The locale the value is formatted in; pass the page's locale so server and browser agree. */
   locale?: string | undefined
