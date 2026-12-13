@@ -149,8 +149,18 @@ export const skillInstallCommands: ReadonlyArray<string> = [
   `gh skill install ${repository} skills/${skillName}`,
 ]
 
+const shadcnCli = "pnpm dlx shadcn@latest"
+
+export const initCommand = `${shadcnCli} init`
+
+const appName = "my-app"
+
+export const createAppCommand = `pnpm create @draekien/d9-app ${appName}`
+
+export const createAppUiDirectoryCommand = `cd ${appName}/packages/ui`
+
 export function installCommand(name: string): string {
-  return `pnpm dlx shadcn@latest add ${registryPrefix}${name}`
+  return `${shadcnCli} add ${registryPrefix}${name}`
 }
 
 export function requireRegistryItem(name: string): RegistryItem {

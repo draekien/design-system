@@ -61,7 +61,7 @@ export function CopyButton({
     if (status === "idle") {
       return
     }
-    const timer = window.setTimeout(() => setStatus("idle"), 2000)
+    const timer = window.setTimeout(() => setStatus("idle"), 4000)
     return () => window.clearTimeout(timer)
   }, [status])
 
@@ -79,7 +79,7 @@ export function CopyButton({
       type="button"
       onClick={() => void copy()}
       className={cn(
-        "inline-flex min-h-7 shrink-0 items-center gap-1.5 rounded-md px-2 font-medium text-muted-foreground text-xs transition-colors hover:bg-muted hover:text-foreground",
+        "inline-flex min-h-7 shrink-0 items-center gap-1.5 rounded-md px-2 font-medium pointer-coarse:min-h-hit-coarse text-muted-foreground text-xs transition-colors hover:bg-muted hover:text-foreground",
         focusRing,
         className
       )}
@@ -111,7 +111,7 @@ export function InstallCommand({
         className
       )}
     >
-      <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap py-1.5 font-mono text-[0.8125rem]">
+      <code className="min-w-0 flex-1 py-1.5 font-mono [overflow-wrap:anywhere] text-[0.8125rem]">
         <span aria-hidden="true" className="select-none text-muted-foreground">
           ${" "}
         </span>

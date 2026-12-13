@@ -34,6 +34,7 @@ export default defineConfig({
           { path: "/playground/tokens" },
           { path: "/playground/theme" },
           { path: "/playground/rules" },
+          { path: "/playground/getting-started" },
           { path: "/canvas/lockups/people-panel" },
           { path: "/canvas/lockups/details-panel" },
           { path: "/canvas/lockups/record-labels" },

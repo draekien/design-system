@@ -26,7 +26,7 @@ import { Disclosure } from "./disclosure.tsx"
 import { ItemPageLink } from "./item-page-link.tsx"
 import { NoteText } from "./note-text.tsx"
 import type { SectionTab } from "./playground-search.ts"
-import { focusRing, textLink } from "./playground-styles.ts"
+import { focusRing, inlineCode, textLink } from "./playground-styles.ts"
 import { PreviewFrame } from "./preview-frame.tsx"
 import { requireRegistryItem } from "./registry-items.ts"
 
@@ -258,10 +258,10 @@ function PartReference({ part, open }: { part: ApiPart; open: boolean }): React.
       <p className="text-muted-foreground text-sm">
         {props.length === 0 ? "Takes" : "Also takes"} every prop of{" "}
         {part.spreads.href === null ? (
-          <code className="font-mono text-[0.875em] text-foreground">{part.spreads.label}</code>
+          <code className={cn(inlineCode, "text-foreground")}>{part.spreads.label}</code>
         ) : (
           <a href={part.spreads.href} className={textLink}>
-            <code className="font-mono text-[0.875em]">{part.spreads.label}</code>
+            <code className={inlineCode}>{part.spreads.label}</code>
           </a>
         )}
         .
