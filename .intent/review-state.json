@@ -3,40 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "a65786c922532d6e269378142017565e41200b2f764f5b185eff95f1eba37beb",
+      "fingerprint": "0feaac7b8502f546adaa6945b0454c983e4d03460b25217ab1097a50826d21a9",
       "snapshot": {
-        "DESIGN.md": "ec66e3b572296251c9df2cd7c3b80bd61247df07d7893130dc45265bac91dcf9",
+        "DESIGN.md": "6bae651669b2741512ef5b7bc8483a9ab66d688f6fb872d9d7878fea389d9da6",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "adea5c84dcfcd8511849434f15f5b09fca8aac8cbcfd3419907023a72eb4eca7",
-        "registry/registry.json": "916eb1fe461ec0723954cd466c0cba020cadf5bd946724c6ac8503772cb83eeb",
+        "registry/registry.json": "65ffd388f94ec85ccbfd623ee2661bbcfbf8df7f3f3acc49c6afa56eddbe7093",
         "skills/using-design-system/SKILL.md": "ea792865b66a8805bdaf7bbb4a306bbfd4b910357c67b7be6676c5d40ecefe02",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "034d0a9ac20a753b775af466b885b55b022b3d8c",
+      "head": "bdc91476b18fec660788405f6ffb87d8a15bf6e9",
       "outcome": "no-change",
-      "reason": "The button item adds no new consumer procedure: the skill's existing rules already cover what it encodes (a pressed control shows pending at once, at most two actions then a menu with destructive last, accent only on actionable parts, a result line naming what changed and how many). Component pages are reached through the {item} URL pattern in references/docs-index.md, so no index row is needed.",
+      "reason": "The change folds HoldButton and ConfirmButton into Button's behaviour prop, fixes the hold duration and streak, and removes the button's right-to-left rules. The skill names no item, part, prop or text direction; it sends readers to each component's docs page for props, which now documents behaviour.",
       "evidence": [
-        "skills/using-design-system/SKILL.md 'Composition' and 'States and results' sections; references/docs-index.md row 'One component's parts, props, usage and examples'; README.md lists no individual items (grep for spinner/toast/switch finds none)."
+        "grep -i 'button|hold|confirm|rtl|right-to-left' on skills/using-design-system/SKILL.md and references/docs-index.md finds no button, prop or direction guidance; SKILL.md line 17 says to take part names and props from the docs site."
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "80817a696af828cd49012e83d086bf21c6ce0125c23bf0c12b76f83e6a9ec096",
+      "fingerprint": "12a40029930c00a39d106261bff9d572c79785f1303b07b00715e5c28ca0bfbb",
       "snapshot": {
-        "DESIGN.md": "ec66e3b572296251c9df2cd7c3b80bd61247df07d7893130dc45265bac91dcf9",
+        "DESIGN.md": "6bae651669b2741512ef5b7bc8483a9ab66d688f6fb872d9d7878fea389d9da6",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "add5c246ab57f17c28acd63dfa59c2322fd12c5789294356177ba3ad773af662",
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "adea5c84dcfcd8511849434f15f5b09fca8aac8cbcfd3419907023a72eb4eca7",
-        "registry/registry.json": "916eb1fe461ec0723954cd466c0cba020cadf5bd946724c6ac8503772cb83eeb",
+        "registry/registry.json": "65ffd388f94ec85ccbfd623ee2661bbcfbf8df7f3f3acc49c6afa56eddbe7093",
         "skills/using-design-system/SKILL.md": "ea792865b66a8805bdaf7bbb4a306bbfd4b910357c67b7be6676c5d40ecefe02",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "034d0a9ac20a753b775af466b885b55b022b3d8c",
+      "head": "bdc91476b18fec660788405f6ffb87d8a15bf6e9",
       "outcome": "no-change",
-      "reason": "No new skill or task: the change adds one registry item and a spacing exception, both reached through existing skill guidance and docs pages.",
+      "reason": "No skill or task is added or changed: the edit changes one registry item's props and visual treatment, which the artifacts do not enumerate.",
       "evidence": [
-        "_artifacts/skill_tree.yaml and domain_map.yaml describe the using-design-system skill in terms of registry components generally; no item is enumerated there."
+        "_artifacts/skill_tree.yaml, domain_map.yaml and skill_spec.md describe registry components generally and list no individual item."
       ]
     },
     "source:.github/workflows/ci.yml": {
