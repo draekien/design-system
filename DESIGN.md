@@ -13,6 +13,7 @@ colors:
   muted-ink: "oklch(0.49 0.012 286)"
   hairline: "oklch(0.925 0.003 286)"
   control-edge: "oklch(0.64 0.012 286)"
+  streak-white: "oklch(1 0 0 / 28%)"
 typography:
   display:
     fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
@@ -69,14 +70,14 @@ components:
     backgroundColor: "{colors.signal-orange}"
     textColor: "{colors.ink}"
     rounded: "{rounded.sm}"
-    padding: "0 8px"
-    height: "28px"
+    padding: "0 12px"
+    height: "32px"
   button-ghost:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
     rounded: "{rounded.sm}"
-    padding: "0 8px"
-    height: "28px"
+    padding: "0 12px"
+    height: "32px"
   list-row:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
@@ -259,6 +260,7 @@ Monochrome neutrals with a faint cool cast, plus one orange accent.
 - **Hairline** (`{colors.hairline}`): card and popover borders and input strokes; never a line between rows.
 - **Control Edge** (`{colors.control-edge}`, oklch(0.49 0.012 286) in dark mode): the 3:1 edge and dividers of a control with no fill, such as a filter chip.
 - **Alert Red** (`{colors.alert-red}`): destructive actions and invalid inputs only.
+- **Streak White** (`{colors.streak-white}`, the same in dark mode): the hero button's streak, blended soft-light over Signal Orange; never a fill or text.
 
 ### Named Rules
 **The Act-Only Accent Rule.** Signal Orange appears only on something the caller can act on, or on the focus ring. A status, a count or a heading is never orange.
@@ -316,15 +318,20 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 ### Named Rules
 **The One Container Radius Rule.** A container of content takes `{rounded.lg}` whatever its padding, and its media runs to its edges, so no corner nests inside it; a container of controls takes its controls' radius plus its padding, which is also `{rounded.lg}`.
 
-**Not yet in code.** The default, sm, lg and icon buttons are still `rounded-md` (8px), and the selection checkbox casts a `shadow-xs` at rest; moving them to `{rounded.sm}` is a follow-up lockup change.
+**Not yet in code.** The selection checkbox casts a `shadow-xs` at rest; removing it is a follow-up lockup change.
 
 ## Components
 
 ### Buttons
-- **Shape:** `{rounded.sm}` at the xs sizes; the other sizes are still `rounded-md` (see Shapes). 28px high by default; 20, 24 and 32px sizes exist.
-- **Primary:** Signal Orange fill with Ink text, 12px medium label.
-- **Ghost / Outline:** transparent with Ink text; outline adds a Hairline border.
-- **Hover / Focus:** primary fades to 80%; focus draws a 2px Signal Ring at 30% and a ring-coloured border. Pressed buttons move down 1px.
+- **Shape:** `{rounded.sm}` with a 1px edge at every size. md is 32px high with 12px side padding and a 14px medium label; sm is 24px with 8px padding and a 12px label; icon and icon-sm are 32px and 24px squares; hero is 40px with 20px padding and a semibold semi-expanded label. Each grows to 44px, or a 44px hit area, on a coarse pointer.
+- **Icons:** 16px (14px at sm), 8px from the label; the side padding trims by 2px beside a leading or trailing icon so the icon looks centred in its space.
+- **Ranks:** primary and hero fill Signal Orange with an orange edge so the fill reads on the page (3.51:1); secondary fills Secondary with a Control Edge; outline draws a Control Edge on no fill; ghost has no edge or fill; destructive draws Alert Red edge and word; inline is underlined text with a 24px hit area that takes the size of the sentence around it. A surface has one primary or hero.
+- **Count:** `ButtonCount` sits 12px after the label (8px at sm): its icon at 55% of the text colour, full on hover, 4px before a regular-weight value, compact from 10,000; screen readers hear the full value and unit.
+- **Hover / Pressed / Focus:** a layer of the text colour at 4% on hover and 7% while pressed or its menu is open; the press shows only while the pointer stays on the button, and releasing off it runs nothing. Focus draws a 2px Signal Ring 2px outside. Disabled draws at 50% opacity.
+- **Streak:** on a fine pointer, a hero button draws a 12° streak in `--color-streak` (white at 28%, soft-light) across itself over `--transition-duration-streak` (700ms) each time the pointer enters; not while disabled or loading, and not under reduced motion.
+- **Loading:** the label shimmers: a band 0.3 lighter in the text's own hue, slanted 12°, crosses it in reading direction every `--transition-duration-shimmer` (2s), right to left in RTL. Under reduced motion the label holds a still fade. Without relative colour syntax the band is the full text colour over a 55% base. The button keeps its width and focus, sets `aria-busy` and ignores presses.
+- **Hold:** `HoldButton` fills at 14% of its text colour in reading direction over `--transition-duration-hold` (1.2s) while held by pointer, Space or Enter, acts when full, and drains over 150ms if released early or dragged off. A screen-reader click asks its confirm question instead.
+- **Confirm:** `ConfirmButton`'s first press swaps its label for the question in the same width and turns it solid (Alert Red with Page text for destructive, primary otherwise); a second press acts, but a double-click or a held Enter does not. Esc or moving focus stops the asking, and so do 4 seconds when a pointer armed it; the question is announced.
 
 ### List row
 - **Shape:** 44px high with no line under it; its tint takes `{rounded.sm}`.

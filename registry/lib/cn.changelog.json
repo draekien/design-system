@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-13",
+    "description": "Merges the classes for the new tokens: duration-streak, duration-hold, duration-shimmer and the streak colour (bg-streak, text-streak)."
+  },
+  {
     "date": "2026-12-12",
     "description": "Merges the class for the new toast layer token, z-toast."
   },

@@ -44,7 +44,7 @@ export const comparisonTableLockup: Lockup = {
   description: "For records the user compares value by value down a column.",
   page: "/playground/lockups/comparison-table",
   story: comparisonTableStory,
-  components: ["table", "checkbox", "status", "meter", "card", "preview-card"].map(
+  components: ["table", "checkbox", "status", "meter", "card", "preview-card", "button"].map(
     requireRegistryItem
   ),
 }

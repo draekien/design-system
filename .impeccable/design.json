@@ -58,6 +58,11 @@
         "role": "neutral",
         "displayName": "Control Edge",
         "canonical": "oklch(0.64 0.012 286)"
+      },
+      "streak-white": {
+        "role": "neutral",
+        "displayName": "Streak White",
+        "canonical": "oklch(1 0 0 / 28%)"
       }
     },
     "typographyMeta": {
@@ -129,17 +134,17 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one accent-filled control; marks the action the caller can take.",
-      "html": "<button class=\"ds-btn-primary\">Approve invoice</button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 8px; border: 1px solid transparent; border-radius: calc(var(--radius) * 0.6); background: var(--primary); color: var(--primary-foreground); font: 500 0.75rem/1.625 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; } .ds-btn-primary:hover { background: color-mix(in oklch, var(--primary) 80%, transparent); } .ds-btn-primary:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 2px color-mix(in oklch, var(--ring) 30%, transparent); } .ds-btn-primary:active { transform: translateY(1px); }"
+      "description": "The one accent-filled control on a surface: Signal Orange with an orange edge, 32px high, 12px padding, a 14px medium label. Hover and press lay the text colour over it at 4% and 7%; while loading, the label shimmers in reading direction.",
+      "html": "<button class=\"ds-btn-primary\">Send reminder</button>",
+      "css": ".ds-btn-primary { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid var(--ring); border-radius: calc(var(--radius) * 0.6); background: var(--primary); color: var(--primary-foreground); font: 500 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; } .ds-btn-primary:hover { box-shadow: inset 0 0 0 999px color-mix(in oklab, currentColor 4%, transparent); } .ds-btn-primary:active { box-shadow: inset 0 0 0 999px color-mix(in oklab, currentColor 7%, transparent); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }"
     },
     {
       "name": "Ghost Button",
       "kind": "button",
       "refersTo": "button-ghost",
-      "description": "A secondary action with no fill.",
+      "description": "An action with no fill or edge, such as Clear in a selection bar; hover and press lay the text colour over it at 4% and 7%.",
       "html": "<button class=\"ds-btn-ghost\">Clear</button>",
-      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; height: 28px; padding: 0 8px; border: 1px solid transparent; border-radius: calc(var(--radius) * 0.6); background: transparent; color: var(--foreground); font: 500 0.75rem/1.625 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; } .ds-btn-ghost:hover { background: var(--muted); } .ds-btn-ghost:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 2px color-mix(in oklch, var(--ring) 30%, transparent); }"
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid transparent; border-radius: calc(var(--radius) * 0.6); background: transparent; color: var(--foreground); font: 500 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; } .ds-btn-ghost:hover { background: color-mix(in oklab, currentColor 4%, transparent); } .ds-btn-ghost:active { background: color-mix(in oklab, currentColor 7%, transparent); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }"
     },
     {
       "name": "List Row",

@@ -58,7 +58,10 @@ export const cn = createCn({
       "duration": [
         {
           "duration": [
-            "quick"
+            "hold",
+            "quick",
+            "shimmer",
+            "streak"
           ]
         }
       ],
