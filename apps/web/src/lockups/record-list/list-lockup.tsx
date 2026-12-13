@@ -471,7 +471,6 @@ function ItemPage<TItem>({
           strokeWidth={1.75}
           aria-hidden="true"
           data-icon="inline-start"
-          className="rtl:-scale-x-100"
         />
         Back to {dataset.noun}
       </Button>
