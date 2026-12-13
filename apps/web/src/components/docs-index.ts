@@ -1,5 +1,6 @@
 import { avatarDocs } from "./avatar/avatar.docs.ts"
 import { bulletDocs } from "./bullet/bullet.docs.ts"
+import { buttonDocs } from "./button/button.docs.ts"
 import { cardDocs } from "./card/card.docs.ts"
 import { checkboxDocs } from "./checkbox/checkbox.docs.ts"
 import { chipDocs } from "./chip/chip.docs.ts"
@@ -20,6 +21,7 @@ import { toastDocs } from "./toast/toast.docs.ts"
 export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   avatar: avatarDocs,
   bullet: bulletDocs,
+  button: buttonDocs,
   card: cardDocs,
   checkbox: checkboxDocs,
   chip: chipDocs,

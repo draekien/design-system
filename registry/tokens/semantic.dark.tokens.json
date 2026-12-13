@@ -77,6 +77,10 @@
       "ring": {
         "$type": "color",
         "$value": "{color.accent.500}"
+      },
+      "streak": {
+        "$type": "color",
+        "$value": "{color.neutral.white-a28}"
       }
     }
   }

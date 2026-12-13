@@ -11,6 +11,7 @@ import {
   sampleInvoices,
 } from "@workspace/fixtures/invoices.ts"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
+import { Button, buttonClass } from "@workspace/registry/components/button.tsx"
 import { CardDescription, CardName, CardSubject } from "@workspace/registry/components/card.tsx"
 import { Meter } from "@workspace/registry/components/meter.tsx"
 import {
@@ -71,7 +72,6 @@ import type { TablePart } from "./table-parts.ts"
 import {
   controlCell,
   firstColumnInset,
-  focusRing,
   menuDivider,
   menuItem,
   menuSurface,
@@ -956,13 +956,9 @@ function InvoiceLines({
     return (
       <p className="text-muted-foreground text-sm">
         Lines could not load: the billing service did not respond.{" "}
-        <button
-          type="button"
-          onClick={handleRetry}
-          className={cn(textLink, "cursor-pointer text-foreground")}
-        >
+        <Button variant="inline" onClick={handleRetry} className="text-foreground">
           Retry lines
-        </button>
+        </Button>
       </p>
     )
   }
@@ -1047,12 +1043,29 @@ function SelectionBar({
 }) {
   const [isVoidOpen, setIsVoidOpen] = React.useState(false)
   const [isVoided, setIsVoided] = React.useState(false)
+  const [remindingCount, setRemindingCount] = React.useState<number | null>(null)
+  const remindTimer = React.useRef<number | undefined>(undefined)
   const isWide = useIsWide()
+  React.useEffect(() => () => window.clearTimeout(remindTimer.current), [])
+  const handleRemind = () => {
+    const reminded = count
+    setRemindingCount(reminded)
+    remindTimer.current = window.setTimeout(() => {
+      setRemindingCount(null)
+      onResult(`Reminder sent for ${invoiceCount(reminded)}`)
+    }, remindDelay)
+  }
+  const handleClear = () => {
+    window.clearTimeout(remindTimer.current)
+    setRemindingCount(null)
+    onClear()
+  }
   const handleExport = () => onResult(`Exported ${invoiceCount(count)}`)
   return (
     <>
       <p role="status" className="sr-only">
-        {count > 0 ? `${invoiceCount(count)} selected` : ""}
+        {remindingCount !== null ? `Sending a reminder for ${invoiceCount(remindingCount)}` : null}
+        {remindingCount === null && count > 0 ? `${invoiceCount(count)} selected` : null}
       </p>
       {count > 0 && (
         <div className="pointer-events-none fixed inset-x-0 bottom-section z-popover flex justify-center px-section">
@@ -1067,8 +1080,9 @@ function SelectionBar({
                 onVoid={() => setIsVoidOpen(true)}
               />
             }
-            onClear={onClear}
-            onRemind={() => onResult(`Reminder sent for ${invoiceCount(count)}`)}
+            onClear={handleClear}
+            isReminding={remindingCount !== null}
+            onRemind={handleRemind}
             onExport={handleExport}
           />
         </div>
@@ -1092,16 +1106,14 @@ function SelectionBar({
   )
 }
 
-const barButton =
-  "inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-related rounded-sm px-2.5 font-medium text-sm hover:bg-muted pointer-coarse:min-h-11"
-
-const moreButton = cn(barButton, "w-8 justify-center px-0 pointer-coarse:w-11")
+const remindDelay = 1600
 
 /** The bar fixed to the bottom while invoices are selected: the count, the actions and Clear. */
 export function SelectionBarBody({
   count,
   isWide,
   menu,
+  isReminding = false,
   onClear,
   onRemind,
   onExport,
@@ -1109,6 +1121,7 @@ export function SelectionBarBody({
   count: number
   isWide: boolean
   menu: React.ReactNode
+  isReminding?: boolean
   onClear: () => void
   onRemind?: () => void
   onExport?: () => void
@@ -1129,26 +1142,26 @@ export function SelectionBarBody({
     >
       <span className="shrink-0 px-2.5 text-sm tabular-nums">{count} selected</span>
       <span aria-hidden="true" className="mx-1 h-4 w-px shrink-0 bg-border" />
-      <button type="button" onClick={onRemind} className={cn(barButton, focusRing)}>
+      <Button variant="ghost" loading={isReminding} onClick={onRemind}>
         Send reminder
-      </button>
+      </Button>
       {isWide ? (
-        <button type="button" onClick={onExport} className={cn(barButton, focusRing)}>
+        <Button variant="ghost" onClick={onExport}>
           Export
-        </button>
+        </Button>
       ) : null}
       {menu}
       <span aria-hidden="true" className="mx-1 h-4 w-px shrink-0 bg-border" />
-      <button
-        type="button"
+      <Button
+        variant="ghost"
         onClick={onClear}
-        className={cn(barButton, "text-muted-foreground hover:text-foreground", focusRing)}
+        className="text-muted-foreground hover:text-foreground"
       >
         Clear
         <span className="pointer-coarse:hidden">
           <Kbd>Esc</Kbd>
         </span>
-      </button>
+      </Button>
     </section>
   )
 }
@@ -1193,7 +1206,7 @@ function SelectionMenu({
   return (
     <Menu.Root>
       <ActionTooltip label="More actions">
-        <Menu.Trigger aria-label="More actions" className={cn(moreButton, focusRing)}>
+        <Menu.Trigger render={<Button variant="ghost" size="icon" aria-label="More actions" />}>
           <MoreIcon />
         </Menu.Trigger>
       </ActionTooltip>
@@ -1222,7 +1235,12 @@ function SelectionMenu({
 /** The More actions button as drawn in a constellation, without a menu attached. */
 export function SelectionMenuButtonDrawing(): React.ReactElement {
   return (
-    <span aria-hidden="true" className={moreButton}>
+    <span
+      aria-hidden="true"
+      data-slot="button"
+      data-variant="ghost"
+      className={buttonClass({ variant: "ghost", size: "icon" })}
+    >
       <MoreIcon />
     </span>
   )
@@ -1276,20 +1294,12 @@ function VoidDialog({
             A voided invoice can no longer be sent or paid. Voiding cannot be undone.
           </AlertDialog.Description>
           <div className="flex justify-end gap-related">
-            <AlertDialog.Close ref={cancelRef} className={cn(barButton, "border", focusRing)}>
+            <AlertDialog.Close ref={cancelRef} render={<Button variant="outline" />}>
               Cancel
             </AlertDialog.Close>
-            <button
-              type="button"
-              onClick={onConfirm}
-              className={cn(
-                barButton,
-                "border border-destructive text-destructive hover:bg-destructive/10",
-                focusRing
-              )}
-            >
-              Void
-            </button>
+            <Button variant="destructive" onClick={onConfirm}>
+              Void {invoiceCount(count)}
+            </Button>
           </div>
         </AlertDialog.Popup>
       </AlertDialog.Portal>

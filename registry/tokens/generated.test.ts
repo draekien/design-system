@@ -39,7 +39,7 @@ describe("generated token CSS", () => {
     const rootBlock = /:root \{([^}]*)\}/.exec(files.get("tokens.gen.css") ?? "")?.[1] ?? ""
     const colorNames = Array.from(rootBlock.matchAll(/--([\w-]+): oklch/g), (match) => match[1])
 
-    expect(colorNames).toHaveLength(19)
+    expect(colorNames).toHaveLength(20)
     for (const name of colorNames) {
       expect(files.get("theme.gen.css")).toContain(`--color-${name}: var(--${name});`)
     }

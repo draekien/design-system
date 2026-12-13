@@ -92,6 +92,10 @@
       "background": {
         "$type": "color",
         "$value": "{semantic.color.background}"
+      },
+      "streak": {
+        "$type": "color",
+        "$value": "{semantic.color.streak}"
       }
     },
     "radius": {
@@ -393,6 +397,27 @@
         "$type": "duration",
         "$value": {
           "value": 150,
+          "unit": "ms"
+        }
+      },
+      "streak": {
+        "$type": "duration",
+        "$value": {
+          "value": 700,
+          "unit": "ms"
+        }
+      },
+      "hold": {
+        "$type": "duration",
+        "$value": {
+          "value": 1200,
+          "unit": "ms"
+        }
+      },
+      "shimmer": {
+        "$type": "duration",
+        "$value": {
+          "value": 2000,
           "unit": "ms"
         }
       }

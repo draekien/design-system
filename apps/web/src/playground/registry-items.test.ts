@@ -31,6 +31,7 @@ describe("componentItems", () => {
       "spinner",
       "switch",
       "toast",
+      "button",
     ])
   })
 })
