@@ -1,8 +1,8 @@
 import { Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
+import { Button } from "@/components/button.tsx"
 import { cn } from "@/lib/cn.ts"
-import { focusRing } from "./playground-styles.ts"
 
 export function Segmented({
   label,
@@ -75,25 +75,17 @@ export function CopyButton({
   }
 
   return (
-    <button
-      type="button"
-      onClick={() => void copy()}
-      className={cn(
-        "inline-flex min-h-7 shrink-0 items-center gap-1.5 rounded-md px-2 font-medium pointer-coarse:min-h-hit-coarse text-muted-foreground text-xs transition-colors hover:bg-muted hover:text-foreground",
-        focusRing,
-        className
-      )}
-    >
+    <Button variant="ghost" size="sm" onClick={() => void copy()} className={className}>
       <HugeiconsIcon
         icon={status === "copied" ? Tick02Icon : Copy01Icon}
-        size={14}
         strokeWidth={1.75}
         aria-hidden="true"
+        data-icon="inline-start"
       />
       <span aria-live="polite">
         {status === "copied" ? "Copied" : status === "failed" ? "Select and copy" : label}
       </span>
-    </button>
+    </Button>
   )
 }
 

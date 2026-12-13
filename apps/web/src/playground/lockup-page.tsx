@@ -12,6 +12,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { Link } from "@tanstack/react-router"
 import { fixtureStates } from "@workspace/fixtures/state.ts"
 import * as React from "react"
+import { Button } from "@/components/button.tsx"
 import { cn } from "@/lib/cn.ts"
 import type { LockupDocs } from "../components/item-docs.ts"
 import { ActionTooltip } from "../lockups/action-tooltip.tsx"
@@ -403,22 +404,18 @@ function CanvasToolbar({
           </Link>
         )}
         <ActionTooltip label={`Switch the site to the ${nextMode} theme`}>
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={() => savePlaygroundTheme({ ...theme, mode: nextMode })}
             aria-label={`Switch the site to the ${nextMode} theme`}
-            className={cn(
-              "inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-              focusRing
-            )}
           >
             <HugeiconsIcon
               icon={theme.mode === "dark" ? Moon02Icon : Sun03Icon}
-              size={16}
               strokeWidth={1.75}
               aria-hidden="true"
             />
-          </button>
+          </Button>
         </ActionTooltip>
       </div>
     </div>

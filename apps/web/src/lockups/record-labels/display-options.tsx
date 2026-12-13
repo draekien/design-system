@@ -4,6 +4,7 @@ import { ToggleGroup } from "@base-ui/react/toggle-group"
 import { SlidersHorizontalIcon, ViewIcon, ViewOffSlashIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
+import { Button } from "@/components/button.tsx"
 import { Chip, ChipMedia, ChipName } from "@/components/chip.tsx"
 import { cn } from "@/lib/cn.ts"
 import { cardSurface } from "../lockup-styles.ts"
@@ -82,8 +83,13 @@ export function DisplayOptions({
 }): React.ReactElement {
   return (
     <Popover.Root>
-      <Popover.Trigger className="relative inline-flex h-6 cursor-pointer items-center gap-1 rounded-sm px-2 text-muted-foreground text-xs hover:bg-foreground/7 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-popup-open:bg-foreground/7 data-popup-open:text-foreground after:absolute after:inset-x-0 after:top-1/2 after:h-hit-min after:-translate-y-1/2 pointer-coarse:after:h-hit-coarse [&_svg]:size-3.5">
-        <HugeiconsIcon icon={SlidersHorizontalIcon} strokeWidth={1.75} aria-hidden="true" />
+      <Popover.Trigger render={<Button variant="ghost" size="sm" />}>
+        <HugeiconsIcon
+          icon={SlidersHorizontalIcon}
+          strokeWidth={1.75}
+          aria-hidden="true"
+          data-icon="inline-start"
+        />
         Display
       </Popover.Trigger>
       <Popover.Portal>

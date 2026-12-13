@@ -2,6 +2,7 @@ import { ArrowLeft01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Link } from "@tanstack/react-router"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
+import { Button } from "@workspace/registry/components/button.tsx"
 import {
   List,
   ListGroup,
@@ -346,9 +347,9 @@ export function ListFooter<TItem>({
       {selectedCount > 0 && (
         <span className="flex items-center gap-2 text-foreground">
           {selectedCount} selected
-          <button type="button" onClick={onClearSelection} className={textLink}>
+          <Button variant="inline" onClick={onClearSelection}>
             Clear selection
-          </button>
+          </Button>
         </span>
       )}
       <span
@@ -464,14 +465,16 @@ function ItemPage<TItem>({
 
   return (
     <article className={cn(listSurface, "flex max-w-2xl flex-col items-start gap-section text-sm")}>
-      <button
-        type="button"
-        onClick={onBack}
-        className="-ml-1 inline-flex min-h-6 items-center gap-1 rounded-sm px-1 font-medium text-muted-foreground text-xs hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-      >
-        <HugeiconsIcon icon={ArrowLeft01Icon} size={14} strokeWidth={1.75} aria-hidden="true" />
+      <Button variant="ghost" size="sm" onClick={onBack} className="-ms-1.5">
+        <HugeiconsIcon
+          icon={ArrowLeft01Icon}
+          strokeWidth={1.75}
+          aria-hidden="true"
+          data-icon="inline-start"
+          className="rtl:-scale-x-100"
+        />
         Back to {dataset.noun}
-      </button>
+      </Button>
       <div className="flex flex-col gap-related">
         <p className="text-muted-foreground text-xs tabular-nums">{dataset.key(item)}</p>
         <h2
