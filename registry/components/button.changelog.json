@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-13",
+    "description": "Changed: a hero button's streak enters from the inline-end edge and stops where the label starts, instead of crossing the whole button and leaving a stripe beside the trailing icon."
+  },
+  {
+    "date": "2026-12-13",
     "description": "Fixed: HoldButton acted after 1.2 milliseconds instead of 1.2 seconds, and its fill did not grow, when minified CSS wrote the hold duration in seconds."
   },
   {

@@ -621,10 +621,10 @@
         },
         "@keyframes button-streak": {
           "from": {
-            "inset-inline-end": "100%"
+            "inset-inline-start": "calc(100% + 1em)"
           },
           "to": {
-            "inset-inline-end": "-2em"
+            "inset-inline-start": "1em"
           }
         },
         "@layer components": {
@@ -657,7 +657,7 @@
           "[data-slot=\"button-streak\"]::before": {
             "position": "absolute",
             "inset-block": "-50%",
-            "inset-inline-end": "100%",
+            "inset-inline-start": "calc(100% + 1em)",
             "width": "2em",
             "content": "\"\"",
             "background": "var(--color-streak)",
