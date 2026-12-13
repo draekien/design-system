@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { Button, ButtonCount, ConfirmButton, HoldButton } from "@/components/button.tsx"
+import { Button, ButtonCount } from "@/components/button.tsx"
 
 afterEach(() => {
   vi.useRealTimers()
@@ -104,14 +104,36 @@ describe("ButtonCount", () => {
   })
 })
 
-describe("HoldButton", () => {
+describe("Button behaviour hold", () => {
+  it("rejects onHold without behaviour hold", () => {
+    render(
+      // @ts-expect-error onHold needs behaviour="hold"
+      <Button onHold={vi.fn()} confirmLabel="Void 2 invoices?">
+        Hold to void
+      </Button>
+    )
+
+    expect(screen.getByRole("button", { name: "Hold to void" })).toBeDefined()
+  })
+
+  it("takes onHold and confirmLabel instead of onClick", () => {
+    render(
+      // @ts-expect-error a hold button has no onClick; it runs onHold
+      <Button behaviour="hold" onHold={vi.fn()} confirmLabel="Void 2 invoices?" onClick={vi.fn()}>
+        Hold to void
+      </Button>
+    )
+
+    expect(screen.getByRole("button", { name: "Hold to void" })).toBeDefined()
+  })
+
   it("does not run its action when it unmounts during a hold", () => {
     vi.useFakeTimers()
     const onHold = vi.fn()
     const { unmount } = render(
-      <HoldButton onHold={onHold} confirmLabel="Void 2 invoices?">
+      <Button behaviour="hold" onHold={onHold} confirmLabel="Void 2 invoices?">
         Hold to void
-      </HoldButton>
+      </Button>
     )
 
     fireEvent.pointerDown(screen.getByRole("button", { name: "Hold to void" }), {
@@ -127,9 +149,9 @@ describe("HoldButton", () => {
   it("still asks on a screen-reader click after focus left during a key hold", () => {
     const onHold = vi.fn()
     render(
-      <HoldButton onHold={onHold} confirmLabel="Void 2 invoices?">
+      <Button behaviour="hold" onHold={onHold} confirmLabel="Void 2 invoices?">
         Hold to void
-      </HoldButton>
+      </Button>
     )
     const button = screen.getByRole("button", { name: "Hold to void" })
 
@@ -144,9 +166,9 @@ describe("HoldButton", () => {
     vi.useFakeTimers()
     const onHold = vi.fn()
     render(
-      <HoldButton onHold={onHold} confirmLabel="Void 2 invoices?">
+      <Button behaviour="hold" onHold={onHold} confirmLabel="Void 2 invoices?">
         Hold to void
-      </HoldButton>
+      </Button>
     )
     const button = screen.getByRole("button", { name: "Hold to void" })
 
@@ -160,6 +182,26 @@ describe("HoldButton", () => {
     expect(onHold).toHaveBeenCalledOnce()
   })
 
+  it("reads a hold duration written in seconds, as minified CSS writes it", () => {
+    vi.useFakeTimers()
+    const onHold = vi.fn()
+    render(
+      <div ref={(element) => element?.style.setProperty("--button-hold", "1.2s")}>
+        <Button behaviour="hold" onHold={onHold} confirmLabel="Void 2 invoices?">
+          Hold to void
+        </Button>
+      </div>
+    )
+    const button = screen.getByRole("button", { name: "Hold to void" })
+
+    fireEvent.pointerDown(button, { button: 0, pointerType: "mouse" })
+    act(() => vi.advanceTimersByTime(1199))
+    expect(onHold).not.toHaveBeenCalled()
+    act(() => vi.advanceTimersByTime(1))
+
+    expect(onHold).toHaveBeenCalledOnce()
+  })
+
   it.each([
     ["released early", (button: HTMLElement) => fireEvent.pointerUp(button, { button: 0 })],
     ["dragged off", (button: HTMLElement) => fireEvent.pointerLeave(button)],
@@ -167,9 +209,9 @@ describe("HoldButton", () => {
     vi.useFakeTimers()
     const onHold = vi.fn()
     render(
-      <HoldButton onHold={onHold} confirmLabel="Void 2 invoices?">
+      <Button behaviour="hold" onHold={onHold} confirmLabel="Void 2 invoices?">
         Hold to void
-      </HoldButton>
+      </Button>
     )
     const button = screen.getByRole("button", { name: "Hold to void" })
 
@@ -185,9 +227,9 @@ describe("HoldButton", () => {
     vi.useFakeTimers()
     const onHold = vi.fn()
     render(
-      <HoldButton onHold={onHold} confirmLabel="Void 2 invoices?">
+      <Button behaviour="hold" onHold={onHold} confirmLabel="Void 2 invoices?">
         Hold to void
-      </HoldButton>
+      </Button>
     )
     const button = screen.getByRole("button", { name: "Hold to void" })
 
@@ -207,9 +249,9 @@ describe("HoldButton", () => {
   it("asks a screen reader's click to be confirmed instead of held", () => {
     const onHold = vi.fn()
     render(
-      <HoldButton onHold={onHold} confirmLabel="Void 2 invoices?">
+      <Button behaviour="hold" onHold={onHold} confirmLabel="Void 2 invoices?">
         Hold to void
-      </HoldButton>
+      </Button>
     )
 
     fireEvent.click(screen.getByRole("button", { name: "Hold to void" }), { detail: 0 })
@@ -220,13 +262,18 @@ describe("HoldButton", () => {
   })
 })
 
-describe("ConfirmButton", () => {
+describe("Button behaviour confirm", () => {
   it("asks on the first press and runs its action on the second", async () => {
     const onConfirm = vi.fn()
     render(
-      <ConfirmButton variant="destructive" confirmLabel="Void 2 invoices?" onConfirm={onConfirm}>
+      <Button
+        behaviour="confirm"
+        variant="destructive"
+        confirmLabel="Void 2 invoices?"
+        onConfirm={onConfirm}
+      >
         Void
-      </ConfirmButton>
+      </Button>
     )
 
     await userEvent.click(screen.getByRole("button", { name: "Void" }))
@@ -243,9 +290,9 @@ describe("ConfirmButton", () => {
     render(
       // biome-ignore lint/a11y/noStaticElementInteractions: the test listens for Esc reaching a parent such as a dialog
       <div onKeyDown={onKeyDown}>
-        <ConfirmButton confirmLabel="Void 2 invoices?" onConfirm={vi.fn()}>
+        <Button behaviour="confirm" confirmLabel="Void 2 invoices?" onConfirm={vi.fn()}>
           Void
-        </ConfirmButton>
+        </Button>
       </div>
     )
 
@@ -259,9 +306,9 @@ describe("ConfirmButton", () => {
   it("stops asking when focus leaves it", async () => {
     render(
       <>
-        <ConfirmButton confirmLabel="Void 2 invoices?" onConfirm={vi.fn()}>
+        <Button behaviour="confirm" confirmLabel="Void 2 invoices?" onConfirm={vi.fn()}>
           Void
-        </ConfirmButton>
+        </Button>
         <Button>Cancel</Button>
       </>
     )
@@ -276,9 +323,14 @@ describe("ConfirmButton", () => {
     vi.useFakeTimers()
     const onConfirm = vi.fn()
     render(
-      <ConfirmButton confirmLabel="Void 2 invoices?" onConfirm={onConfirm} timeout={4000}>
+      <Button
+        behaviour="confirm"
+        confirmLabel="Void 2 invoices?"
+        onConfirm={onConfirm}
+        timeout={4000}
+      >
         Void
-      </ConfirmButton>
+      </Button>
     )
 
     fireEvent.click(screen.getByRole("button", { name: "Void" }), { detail: 1 })
@@ -292,9 +344,14 @@ describe("ConfirmButton", () => {
     vi.useFakeTimers()
     const onConfirm = vi.fn()
     render(
-      <ConfirmButton confirmLabel="Void 2 invoices?" onConfirm={onConfirm} timeout={4000}>
+      <Button
+        behaviour="confirm"
+        confirmLabel="Void 2 invoices?"
+        onConfirm={onConfirm}
+        timeout={4000}
+      >
         Void
-      </ConfirmButton>
+      </Button>
     )
 
     fireEvent.click(screen.getByRole("button", { name: "Void" }), { detail: 0 })
@@ -308,9 +365,9 @@ describe("ConfirmButton", () => {
     const user = userEvent.setup()
     const onConfirm = vi.fn()
     render(
-      <ConfirmButton confirmLabel="Void 2 invoices?" onConfirm={onConfirm}>
+      <Button behaviour="confirm" confirmLabel="Void 2 invoices?" onConfirm={onConfirm}>
         Void
-      </ConfirmButton>
+      </Button>
     )
 
     await user.dblClick(screen.getByRole("button", { name: "Void" }))

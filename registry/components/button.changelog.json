@@ -1,6 +1,22 @@
 [
   {
     "date": "2026-12-13",
+    "description": "Removed: right-to-left support. The streak enters from the right, the shimmer moves left to right and the hold fill grows left to right whatever the text direction."
+  },
+  {
+    "date": "2026-12-13",
+    "description": "Breaking: removed HoldButton and ConfirmButton. Set behaviour on Button instead: behaviour=\"hold\" takes onHold and confirmLabel, behaviour=\"confirm\" takes onConfirm, confirmLabel and timeout, and behaviour=\"default\", the default, takes onClick and loading."
+  },
+  {
+    "date": "2026-12-13",
+    "description": "Changed: a hero button's streak enters from the right edge and stops where the label starts, instead of crossing the whole button and leaving a stripe beside the trailing icon."
+  },
+  {
+    "date": "2026-12-13",
+    "description": "Fixed: HoldButton acted after 1.2 milliseconds instead of 1.2 seconds, and its fill did not grow, when minified CSS wrote the hold duration in seconds."
+  },
+  {
+    "date": "2026-12-13",
     "description": "Added: a button on Base UI Button in primary, secondary, outline, ghost, destructive, inline and hero variants and sm, md, icon-sm and icon sizes. While loading, the label shimmers in reading direction and the button stays focusable. Releasing the pointer off the button runs nothing. Adds ButtonCount for a count after the label, HoldButton, which acts after a 1.2 second hold, ConfirmButton, which asks before it acts, and buttonClass for links."
   }
 ]

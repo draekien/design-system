@@ -21,8 +21,7 @@ type DistributiveOmit<TProps, TKey extends PropertyKey> = TProps extends unknown
   ? Omit<TProps, TKey>
   : never
 
-/** Props for {@link Button}. */
-export type ButtonProps = Omit<ButtonPrimitive.Props, "className"> &
+type PlainButtonProps = Omit<ButtonPrimitive.Props, "className"> &
   ButtonLook &
   ButtonNaming & {
     className?: string | undefined
@@ -94,13 +93,7 @@ function clearPress(element: HTMLElement): void {
   element.removeAttribute("data-press-origin")
 }
 
-/**
- * A button on Base UI Button. Mark a leading icon `data-icon="inline-start"` and a trailing one
- * `data-icon="inline-end"` so the padding on that side trims to the icon; mirror a directional
- * icon with `rtl:-scale-x-100`. Releasing the pointer off the button runs nothing. Render a link
- * that looks like a button as an `<a>`, never through `render`.
- */
-export function Button({
+function PlainButton({
   variant = "primary",
   size,
   loading = false,
@@ -114,7 +107,7 @@ export function Button({
   onPointerUp,
   onPointerCancel,
   ...props
-}: ButtonProps): React.ReactElement {
+}: PlainButtonProps): React.ReactElement {
   const isInteractive = !disabled && !loading && variant !== "inline"
 
   return (
@@ -299,21 +292,18 @@ function ArmedLabel({
   )
 }
 
-/** Props for {@link ConfirmButton}. */
-export type ConfirmButtonProps = DistributiveOmit<ButtonProps, "onClick" | "loading"> & {
-  /** The question the button shows after the first press, such as `Void 2 invoices?`. */
+type ConfirmProps = DistributiveOmit<PlainButtonProps, "onClick" | "loading"> & {
+  /**
+   * The question the button asks, such as `Void 2 invoices?`: a confirm button shows it after the
+   * first press, and a hold button shows it when a screen reader clicks, since it cannot hold.
+   */
   confirmLabel: string
   onConfirm: () => void
   /** How long, in milliseconds, the question stays before the button stops asking. */
   timeout?: number | undefined
 }
 
-/**
- * A button that asks before it acts: the first press shows `confirmLabel` in the same width, and
- * a second press runs `onConfirm`. Esc, moving focus away or `timeout` stop the asking; the
- * question is announced in a polite status region beside the button.
- */
-export function ConfirmButton({
+function ConfirmBehaviour({
   confirmLabel,
   onConfirm,
   timeout = armTimeout,
@@ -322,12 +312,12 @@ export function ConfirmButton({
   onKeyDown,
   onBlur,
   ...props
-}: ConfirmButtonProps): React.ReactElement {
+}: ConfirmProps): React.ReactElement {
   const { isArmed, arm, disarm } = useArmed(timeout)
 
   return (
     <>
-      <Button
+      <PlainButton
         {...props}
         className={cn(className, isArmed && armedClass(props.variant))}
         onClick={(event) => {
@@ -358,7 +348,7 @@ export function ConfirmButton({
         }}
       >
         <ArmedLabel isArmed={isArmed} label={children} confirmLabel={confirmLabel} />
-      </Button>
+      </PlainButton>
       <span role="status" className="sr-only">
         {isArmed ? confirmLabel : ""}
       </span>
@@ -366,13 +356,8 @@ export function ConfirmButton({
   )
 }
 
-/** Props for {@link HoldButton}. */
-export type HoldButtonProps = DistributiveOmit<ButtonProps, "onClick" | "loading"> & {
+type HoldProps = DistributiveOmit<PlainButtonProps, "onClick" | "loading"> & {
   onHold: () => void
-  /**
-   * The question shown when a screen reader clicks the button, which it cannot hold; a second
-   * click runs `onHold`.
-   */
   confirmLabel: string
 }
 
@@ -380,16 +365,15 @@ const holdFallback = 1200
 const drainFallback = 150
 
 function readDuration(element: HTMLElement, token: string, fallback: number): number {
-  const value = Number.parseFloat(getComputedStyle(element).getPropertyValue(token))
-  return Number.isNaN(value) ? fallback : value
+  const text = getComputedStyle(element).getPropertyValue(token).trim()
+  const value = Number.parseFloat(text)
+  if (Number.isNaN(value)) {
+    return fallback
+  }
+  return text.endsWith("s") && !text.endsWith("ms") ? value * 1000 : value
 }
 
-/**
- * A button that acts only after it is held for `--transition-duration-hold`: the fill grows in
- * reading direction while the pointer, Space or Enter is held, and drains if released early or
- * dragged off. Name the hold in the label, such as `Hold to void`.
- */
-export function HoldButton({
+function HoldBehaviour({
   onHold,
   confirmLabel,
   children,
@@ -402,7 +386,7 @@ export function HoldButton({
   onKeyUp,
   onBlur,
   ...props
-}: HoldButtonProps): React.ReactElement {
+}: HoldProps): React.ReactElement {
   const fillRef = React.useRef<HTMLSpanElement>(null)
   const holdRef = React.useRef<{
     timer: number
@@ -457,7 +441,7 @@ export function HoldButton({
 
   return (
     <>
-      <Button
+      <PlainButton
         {...props}
         className={cn(className, isArmed && armedClass(props.variant))}
         onPointerDown={(event) => {
@@ -521,10 +505,57 @@ export function HoldButton({
       >
         <span ref={fillRef} data-slot="hold-button-fill" aria-hidden="true" />
         <ArmedLabel isArmed={isArmed} label={children} confirmLabel={confirmLabel} />
-      </Button>
+      </PlainButton>
       <span role="status" className="sr-only">
         {isArmed ? confirmLabel : ""}
       </span>
     </>
   )
+}
+
+/** Props for {@link Button}; `behaviour` decides which action callback it takes. */
+export type ButtonProps =
+  | (PlainButtonProps & {
+      /**
+       * `default` runs `onClick` on each press. `hold` runs `onHold` only after the button is held
+       * for `--transition-duration-hold`: the fill grows from left to right while the pointer,
+       * Space or Enter is held, and drains if released early or dragged off; name the hold in the
+       * label, such as `Hold to void`. `confirm` shows `confirmLabel` in the same width on the
+       * first press and runs `onConfirm` on the second; Esc, moving focus away or `timeout` stop
+       * the asking, and the question is announced. Keep it the same for the button's lifetime:
+       * changing it remounts the button and drops focus.
+       */
+      behaviour?: "default" | undefined
+      onHold?: never
+      onConfirm?: never
+      confirmLabel?: never
+      timeout?: never
+    })
+  | (HoldProps & { behaviour: "hold" })
+  | (ConfirmProps & { behaviour: "confirm" })
+
+/**
+ * A button on Base UI Button. Mark a leading icon `data-icon="inline-start"` and a trailing one
+ * `data-icon="inline-end"` so the padding on that side trims to the icon. Releasing the pointer
+ * off the button runs nothing. Set `behaviour` to `hold` or `confirm` for an action that cannot
+ * be undone. Render a link that looks like a button as an `<a>`, never through `render`.
+ */
+export function Button(props: ButtonProps): React.ReactElement {
+  switch (props.behaviour) {
+    case "hold": {
+      const { behaviour: _behaviour, ...hold } = props
+      return <HoldBehaviour {...hold} />
+    }
+    case "confirm": {
+      const { behaviour: _behaviour, ...confirm } = props
+      return <ConfirmBehaviour {...confirm} />
+    }
+    case "default":
+    case undefined: {
+      const { behaviour: _behaviour, ...plain } = props
+      return <PlainButton {...plain} />
+    }
+    default:
+      throw new Error(`Button has no behaviour named ${String(props satisfies never)}.`)
+  }
 }
