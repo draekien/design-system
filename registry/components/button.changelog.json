@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-19",
+    "description": "Changed: the loading shimmer and the hero streak move with translate instead of background-position and left, so neither repaints the button on each frame. They look the same. While loading, the label's text appears twice more in the DOM, in copies hidden from screen readers, so query a loading button by its role and name, not by its text."
+  },
+  {
     "date": "2026-12-13",
     "description": "Docs: ButtonCount's unit is singular when the value is 1, such as 1 reminder, instead of always plural."
   },
