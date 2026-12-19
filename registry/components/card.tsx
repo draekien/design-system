@@ -4,6 +4,9 @@ import { useRender } from "@base-ui/react/use-render"
 import * as React from "react"
 import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet"
 import { cn } from "@/lib/cn"
+import { type ArtCover, type ArtTone, artCover } from "@/lib/generated-art"
+
+const cardSlot = { "data-slot": "card" }
 
 const cardClass = cn(
   "group/card @container relative isolate grid min-w-0 grid-cols-1 content-start gap-related rounded-lg bg-card p-3 inset-ring inset-ring-border text-card-foreground text-sm",
@@ -12,8 +15,8 @@ const cardClass = cn(
   "[--card-aside-offset:calc(var(--card-media-height)+--spacing(5.5)*9/16-(--spacing(2.75)))] has-data-[slot=card-media]:*:data-[slot=card-aside]:mt-(--card-aside-offset) has-data-[slot=card-media]:*:data-[slot=card-aside]:pt-1 [&:has(>[data-slot=card-subject]>[data-slot=avatar])]:[--card-aside-offset:calc(var(--card-media-width)/3+--spacing(5.5)/3-(--spacing(2.75)))] not-has-data-[slot=card-id]:not-has-data-[slot=card-media]:*:self-baseline",
   "has-data-[slot=card-aside]:*:not-data-[slot=card-aside]:first:col-[1] [&>[data-slot=card-aside]:first-child+*]:col-[1]",
   "before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-lg",
-  "has-data-[slot=card-link]:hover:before:bg-state-hover",
-  "has-[[data-slot=card-link]:focus-visible]:before:bg-state-hover has-[[data-slot=card-link]:focus-visible]:inset-ring has-[[data-slot=card-link]:focus-visible]:inset-ring-ring/40"
+  "[--card-tint:transparent] before:bg-(--card-tint) has-data-[slot=card-link]:hover:[--card-tint:var(--color-state-hover)]",
+  "has-[[data-slot=card-link]:focus-visible]:[--card-tint:var(--color-state-hover)] has-[[data-slot=card-link]:focus-visible]:inset-ring has-[[data-slot=card-link]:focus-visible]:inset-ring-ring/40"
 )
 
 /**
@@ -29,7 +32,7 @@ export function Card({
   const element = useRender({
     defaultTagName: "div",
     render,
-    props: mergeProps<"div">({ className: cn(cardClass, className) }, props),
+    props: { ...cardSlot, ...mergeProps<"div">({ className: cn(cardClass, className) }, props) },
   })
   return <NameIdContext value={nameId}>{element}</NameIdContext>
 }
@@ -49,8 +52,8 @@ export function CardSubject({
       data-slot="card-subject"
       className={cn(
         "flex min-w-0 flex-col *:data-[slot=card-media]:mb-related",
-        "*:data-[slot=avatar]:mb-related *:data-[slot=avatar]:text-xs *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-card *:data-[slot=avatar]:[--avatar-size:--spacing(10)]",
-        "[&>[data-slot=card-media]+[data-slot=avatar]]:-mt-7 [&:has(>[data-slot=avatar])>[data-slot=card-media]]:aspect-3/1 [&:has(>[data-slot=avatar])>[data-slot=card-media]>*]:hidden",
+        "*:data-[slot=avatar]:mb-related *:data-[slot=avatar]:text-xs *:data-[slot=avatar]:ring-0 *:data-[slot=avatar]:ring-offset-2 *:data-[slot=avatar]:ring-offset-(--card-tint) *:data-[slot=avatar]:ring-card *:data-[slot=avatar]:[--avatar-size:--spacing(10)]",
+        "[&>[data-slot=card-media]+[data-slot=avatar]]:-mt-7 [&:has(>[data-slot=avatar])>[data-slot=card-media]]:aspect-3/1 [&:has(>[data-slot=avatar])>[data-slot=card-media]:not([data-art])>*]:hidden",
         className
       )}
       {...props}
@@ -209,6 +212,11 @@ export type CardMediaProps = Omit<React.HTMLAttributes<HTMLElement>, "children">
         /** `"No picture"` when the record has none; `"Hidden"` when the caller may not see it. */
         reason: "No picture" | "Hidden"
       }
+    | {
+        kind: "generated"
+        /** The same stable id the record's `Avatar` takes as `seed`, so the cover matches its colours. */
+        seed: string
+      }
   )
 
 function MediaBox({
@@ -238,13 +246,219 @@ function MediaBox({
   )
 }
 
+const fill: Record<ArtTone, string> = {
+  1: "fill-art-tone-1",
+  2: "fill-art-tone-2",
+  3: "fill-art-tone-3",
+}
+
+const stroke: Record<ArtTone, string> = {
+  1: "stroke-art-tone-1",
+  2: "stroke-art-tone-2",
+  3: "stroke-art-tone-3",
+}
+
+type LayerStyle = React.CSSProperties & Record<`--${string}`, number>
+
+function Layer({ style, children }: { style?: LayerStyle; children: React.ReactNode }) {
+  return (
+    <svg
+      aria-hidden="true"
+      data-slot="card-cover-layer"
+      viewBox="0 0 300 100"
+      preserveAspectRatio="xMidYMid slice"
+      style={style}
+    >
+      {children}
+    </svg>
+  )
+}
+
+function coverLayers(cover: ArtCover): React.ReactNode {
+  switch (cover.pattern) {
+    case "hills":
+      return cover.ridges.map((ridge) => (
+        <Layer
+          key={ridge.tone}
+          style={{
+            "--card-cover-shift-x": ridge.shift.x,
+            "--card-cover-shift-y": ridge.shift.y,
+          }}
+        >
+          <path d={ridge.d} className={fill[ridge.tone]} />
+        </Layer>
+      ))
+    case "contours":
+      return (
+        <>
+          <Layer>
+            {cover.rings.map((ring, index) => (
+              <path
+                key={ring}
+                d={ring}
+                fill="none"
+                vectorEffect="non-scaling-stroke"
+                className={index === 0 ? "stroke-art-tone-3" : "stroke-art-tone-2"}
+              />
+            ))}
+          </Layer>
+          {cover.rings.slice(1).map((ring, index) => (
+            <Layer key={ring} style={{ "--card-cover-ring": index }}>
+              <path
+                d={ring}
+                fill="none"
+                vectorEffect="non-scaling-stroke"
+                className="stroke-art-tone-3"
+              />
+            </Layer>
+          ))}
+        </>
+      )
+    case "dots":
+      return (
+        <Layer>
+          {cover.dots.map((dot) => (
+            <circle
+              key={`${dot.cx} ${dot.cy}`}
+              cx={dot.cx}
+              cy={dot.cy}
+              r={dot.r}
+              className={fill[dot.tone]}
+            />
+          ))}
+        </Layer>
+      )
+    case "waves":
+      return (
+        <Layer style={{ "--card-cover-wavelength": cover.wavelength }}>
+          {cover.lines.map((line) => (
+            <path
+              key={line.d}
+              d={line.d}
+              fill="none"
+              strokeWidth={1.5}
+              vectorEffect="non-scaling-stroke"
+              className={stroke[line.tone]}
+            />
+          ))}
+        </Layer>
+      )
+  }
+}
+
+const dotReach = 48
+
+type Follow = (event: PointerEvent | null) => void
+
+function leanHills(media: HTMLElement): Follow {
+  return (event) => {
+    if (event === null) {
+      media.style.setProperty("--card-cover-x", "0")
+      media.style.setProperty("--card-cover-y", "0")
+      return
+    }
+    const box = media.getBoundingClientRect()
+    const lean = (offset: number, size: number) =>
+      String(Math.min(1, Math.max(-1, (offset / size) * 2 - 1)))
+    media.style.setProperty("--card-cover-x", lean(event.clientX - box.left, box.width))
+    media.style.setProperty("--card-cover-y", lean(event.clientY - box.top, box.height))
+  }
+}
+
+function growDots(media: HTMLElement, cover: Extract<ArtCover, { pattern: "dots" }>): Follow {
+  const circles = [...media.querySelectorAll("circle")]
+  return (event) => {
+    if (event === null) {
+      for (const circle of circles) circle.style.scale = ""
+      return
+    }
+    const box = media.getBoundingClientRect()
+    const scale = Math.max(box.width / 300, box.height / 100)
+    const x = (event.clientX - box.left - (box.width - 300 * scale) / 2) / scale
+    const y = (event.clientY - box.top - (box.height - 100 * scale) / 2) / scale
+    circles.forEach((circle, index) => {
+      const dot = cover.dots[index]
+      if (dot === undefined) return
+      const near = Math.max(0, 1 - Math.hypot(dot.cx - x, dot.cy - y) / dotReach) ** 2
+      circle.style.scale = near === 0 ? "" : String(1 + 0.8 * near + (2 * near) / dot.r)
+    })
+  }
+}
+
+function coverFollow(cover: ArtCover, media: HTMLElement): Follow | null {
+  switch (cover.pattern) {
+    case "hills":
+      return leanHills(media)
+    case "dots":
+      return growDots(media, cover)
+    case "contours":
+    case "waves":
+      return null
+  }
+}
+
+function GeneratedCover({
+  seed,
+  className,
+  style,
+  ...attrs
+}: { seed: string } & React.HTMLAttributes<HTMLElement>) {
+  const cover = React.useMemo(() => artCover(seed), [seed])
+  const followPointer = React.useCallback(
+    (media: HTMLElement | null) => {
+      if (media === null) return
+      const follow = coverFollow(cover, media)
+      const motion = matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)")
+      const area = media.closest<HTMLElement>("[data-slot=card]") ?? media
+      const move = (event: PointerEvent) => {
+        if (event.pointerType === "touch" || !motion.matches) return
+        if (media.dataset.active === undefined) media.dataset.active = ""
+        follow?.(event)
+      }
+      const leave = () => {
+        delete media.dataset.active
+        follow?.(null)
+      }
+      area.addEventListener("pointermove", move)
+      area.addEventListener("pointerleave", leave)
+      return () => {
+        area.removeEventListener("pointermove", move)
+        area.removeEventListener("pointerleave", leave)
+      }
+    },
+    [cover]
+  )
+  return (
+    <div
+      {...attrs}
+      ref={followPointer}
+      data-slot="card-media"
+      data-art=""
+      data-tier={cover.tier}
+      data-pattern={cover.pattern}
+      aria-hidden="true"
+      style={{ ...cover.style, ...style }}
+      className={cn(mediaClass, "relative overflow-hidden bg-art-surface", className)}
+    >
+      {coverLayers(cover)}
+    </div>
+  )
+}
+
 /**
  * The picture a caller recognises the record by, first in `CardSubject`. A picture that fails to load
  * draws the same empty box as `kind="missing"`, so every card in a run starts its ID at the same
- * height. On a person card an empty box draws a blank banner, because the avatar names the person.
+ * height. On a person card an empty box draws a blank banner, because the avatar names the person;
+ * `kind="generated"` draws a cover in the person's colours instead. Its pattern moves while a mouse
+ * or pen is over the card, and stays still for touch, on a device whose primary pointer is coarse and
+ * under reduced motion.
  */
 export function CardMedia(props: CardMediaProps): React.ReactElement {
   const [failedSrc, setFailedSrc] = React.useState<string | null>(null)
+  if (props.kind === "generated") {
+    const { kind, icon, ...attrs } = props
+    return <GeneratedCover {...attrs} />
+  }
   if (props.kind === "missing") {
     const { kind, reason, icon, className, ...attrs } = props
     return <MediaBox reason={reason} icon={icon} className={className} attrs={attrs} />
