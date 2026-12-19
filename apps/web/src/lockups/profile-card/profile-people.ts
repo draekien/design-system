@@ -40,6 +40,7 @@ export const unreachableProfile: ProfilePerson = {
 
 export const worstProfile: ProfilePerson = {
   person: {
+    id: "usr_1030",
     name: "Maximilian Wolfeschlegelsteinhausen-Bergerdorff",
     initials: "MW",
     kind: "person",
@@ -49,6 +50,23 @@ export const worstProfile: ProfilePerson = {
   email: "maximilian.wolfeschlegelsteinhausen-bergerdorff@example.com",
   team: "Governance, Risk and Compliance leadership",
   openRecords: 1284,
+  cover: null,
+  photo: null,
+}
+
+function requireWatcher(name: string): SamplePerson {
+  const watcher = sampleRecordDetails.watchers.find((person) => person.name === name)
+  if (watcher === undefined) {
+    throw new Error(`The record details fixture has no watcher named ${name}.`)
+  }
+  return watcher
+}
+
+export const shinyProfile: ProfilePerson = {
+  person: requireWatcher("Kenji Takahashi"),
+  email: "kenji.takahashi@example.com",
+  team: "Support",
+  openRecords: 2,
   cover: null,
   photo: null,
 }

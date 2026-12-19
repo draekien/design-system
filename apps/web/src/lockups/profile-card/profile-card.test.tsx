@@ -1,0 +1,38 @@
+import { render } from "@testing-library/react"
+import { describe, expect, it } from "vitest"
+import { artCover } from "@/lib/generated-art.ts"
+import { ProfileCard } from "./profile-card.tsx"
+import { assigneeProfile, worstProfile } from "./profile-people.ts"
+
+function parts(container: HTMLElement) {
+  return {
+    cover: container.querySelector<HTMLElement>("[data-slot=card-media]"),
+    avatar: container.querySelector<HTMLElement>("[data-slot=avatar]"),
+  }
+}
+
+describe("ProfileCard", () => {
+  it("draws the person's generated cover and avatar when they have neither", () => {
+    const { container } = render(<ProfileCard state="loaded" profile={worstProfile} />)
+    const { cover, avatar } = parts(container)
+
+    expect(cover?.dataset.pattern).toBe(artCover(worstProfile.person.id).pattern)
+    expect(avatar?.hasAttribute("data-art")).toBe(true)
+  })
+
+  it("keeps the cover picture and seeds only the avatar of a person with no photo", () => {
+    const { container } = render(<ProfileCard state="loaded" profile={assigneeProfile} />)
+    const { cover, avatar } = parts(container)
+
+    expect(cover?.tagName).toBe("IMG")
+    expect(avatar?.dataset.tier).toBe(artCover(assigneeProfile.person.id).tier)
+  })
+
+  it("draws no generated art while the card loads", () => {
+    const { container } = render(<ProfileCard state="loading" profile={worstProfile} />)
+    const { cover, avatar } = parts(container)
+
+    expect(cover?.hasAttribute("data-art")).toBe(false)
+    expect(avatar?.hasAttribute("data-art")).toBe(false)
+  })
+})

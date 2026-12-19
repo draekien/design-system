@@ -25,6 +25,7 @@ import {
   assigneeProfile,
   ownerProfile,
   type ProfilePerson,
+  shinyProfile,
   unreachableProfile,
   worstProfile,
 } from "./profile-people.ts"
@@ -108,12 +109,14 @@ export function ProfileCard({
         }
       />
       <CardSubject data-anchor={anchors?.subject}>
-        {loading || profile.cover === null ? (
+        {loading ? (
           <CardMedia kind="missing" reason="No picture" data-anchor={anchors?.cover} />
+        ) : profile.cover === null ? (
+          <CardMedia kind="generated" seed={person.id} data-anchor={anchors?.cover} />
         ) : (
           <CardMedia kind="picture" src={profile.cover} data-anchor={anchors?.cover} />
         )}
-        <Avatar data-anchor={anchors?.avatar}>
+        <Avatar seed={loading ? undefined : person.id} data-anchor={anchors?.avatar}>
           {loading || profile.photo === null ? null : <AvatarImage src={profile.photo} alt="" />}
           <AvatarFallback>{loading ? null : person.initials}</AvatarFallback>
         </Avatar>
@@ -200,11 +203,20 @@ export function ProfileCardLockup({ state }: { state: FixtureState }): React.Rea
 
 const stateCells = [
   {
-    caption: "Worst case: long name, role and team, no cover, no photo",
+    caption: "Worst case: long name, role and team, no cover, no photo, a two-hue seed",
     profile: worstProfile,
     showActions: false,
   },
-  { caption: "Cover fails to load", profile: unreachableProfile, showActions: false },
+  {
+    caption: "Cover fails to load, no photo, a one-hue seed",
+    profile: unreachableProfile,
+    showActions: false,
+  },
+  {
+    caption: "No cover, no photo, a rare three-hue seed",
+    profile: shinyProfile,
+    showActions: false,
+  },
   {
     caption: "Email shown, as on hover, focus or a coarse pointer",
     profile: ownerProfile,
@@ -212,7 +224,7 @@ const stateCells = [
   },
 ] as const
 
-/** The States view: a worst-case person, a cover that fails to load and the narrowest width, in the given state. */
+/** The States view: a worst-case person, a cover that fails to load, a three-hue seed and the narrowest width, in the given state. */
 export function ProfileCardStates({ state }: { state: FixtureState }): React.ReactElement {
   return (
     <section className="flex flex-col gap-section">
