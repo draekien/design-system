@@ -60,3 +60,22 @@ it("draws a name in a sentence as a 20px chip, its avatar inset 2px, whose name 
   expect(measured.paragraphHeight % 20).toBe(0)
   expect(Math.abs(measured.textBaseline - measured.nameBaseline)).toBeLessThanOrEqual(0.5)
 })
+
+it("fills the example preview with the record cards, each at least 18rem wide", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto("/playground/lockups/record-card", { waitUntil: "networkidle" })
+  await page.getByRole("tab", { name: /^Pictures/ }).click()
+  const cards = page
+    .getByRole("tabpanel")
+    .getByRole("list", { name: "Records" })
+    .getByRole("listitem")
+
+  const widths = await cards.evaluateAll((items) =>
+    items.map((item) => item.getBoundingClientRect().width)
+  )
+
+  expect(widths.length).toBeGreaterThan(0)
+  expect(Math.min(...widths)).toBeGreaterThanOrEqual(288)
+})
