@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Deliver
 
-Take one issue or task through Understand, Design, Implement, Critique, Simplify, Review, Prove, Babysit and Clean up, in that order. Each phase ends on its completion criterion; do not start the next phase until it holds.
+Take one issue or task through Understand, Design, Implement, Critique, Performance, Simplify, Review, Prove, Babysit and Clean up, in that order. Each phase ends on its completion criterion; do not start the next phase until it holds.
 
 Ask the user only at these points:
 
@@ -29,7 +29,7 @@ Branch from the latest main, whatever branch the worktree is on: `git fetch orig
 
 Check whether the issue still needs work. Search the history and the code for an earlier change that already resolves it. When nothing is left to change, show the user the commit or file that resolves it. With their agreement, comment that evidence on the issue, close it as completed, and stop.
 
-Before editing anything, start `pnpm dev` and take the **before captures** of every surface the change could affect: screenshots, plus the DOM state of the interactions it touches. Prove compares against them.
+Before editing anything, start `pnpm dev` and take the **before captures** of every surface the change could affect: screenshots, plus the DOM state of the interactions it touches. Prove compares against them. Take the **before traces** that Performance describes in the same pass.
 
 Load what the change needs:
 
@@ -87,9 +87,27 @@ For a registry component, set `meta.critiqued` as `docs/contexts/component-lifec
 
 Done when the last critique of every changed surface reports no finding, every changed component has `meta.critiqued` updated, and the verification commands pass.
 
+## Performance
+
+Run this phase for every change that alters what a surface renders, animates or runs in the browser. Skip it for a change to docs text, tests or tooling only, and state the skip in the PR's Checks.
+
+Trace each interaction and animation the change touches, before and after, with `trace.js` beside this skill: copy it to `.shots/`, set `url`, `windowMs`, `prepare` (steps before the trace starts) and `act` (the interaction to trace), and run it with `playwright-cli run-code --filename=<copy>`. Take the before traces in Understand, on the old code.
+
+Each of these is a finding:
+
+- an animation or transition that runs `Layout` or `Paint` on each frame; animate only `transform`, `translate`, `rotate`, `scale` and `opacity`;
+- an infinite animation that runs any `Paint` while it plays;
+- a `Paint`, `Layout` or `UpdateLayoutTree` count higher after the change than before for the same `act` and `windowMs`;
+- a component that renders again when none of its props, state or context changed, or a child subtree that mounts again when the parent's state changes;
+- work added to every render that could run once: a measurement, a parse, a new object passed to a memoised child.
+
+Fix each finding with a test that fails without the fix: assert on what it measures, such as the properties a keyframe animates or a render count. A finding that cannot be fixed without changing what the user sees goes through Triage.
+
+Done when every traced interaction shows no finding, the before and after counts are in the PR's Checks, and the verification commands pass.
+
 ## Triage
 
-Simplify and Review each end in a triage of their findings. Every finding is either fixed, or skipped with a stated reason. Skip a finding when it:
+Performance, Simplify and Review each end in a triage of their findings. Every finding is either fixed, or skipped with a stated reason. Skip a finding when it:
 
 - needs a decision `AGENTS.md` reserves for the user, such as a published API change: offer it to the user as a follow-up, and apply it only after they agree;
 - contradicts a repository rule or the approved design;
@@ -130,7 +148,7 @@ Closes #<number>.
 <each kept trade-off and its cause>
 
 ## Checks
-<each verification command with its counts; what the captures compared>
+<each verification command with its counts; what the captures compared; each trace's Paint, Layout and UpdateLayoutTree counts before and after>
 ```
 
 Done when the PR is open, and your reply to the user gives the PR link and shows the after captures for every changed surface.
@@ -141,7 +159,7 @@ Handle each event on the open PR as it arrives:
 
 - **CI fails**: read the job log, fix the cause on the branch, run the verification commands, and push.
 - **A review comment arrives**: fix it and reply with the commit, or reply with the reason for not changing it.
-- **The user asks for more work on this PR**: run Implement, Critique, Simplify, Review and Prove again on the same branch. Then update the PR title and body to cover all of the work.
+- **The user asks for more work on this PR**: run Implement, Critique, Performance, Simplify, Review and Prove again on the same branch. Then update the PR title and body to cover all of the work.
 
 Never merge; merging is the user's call.
 
