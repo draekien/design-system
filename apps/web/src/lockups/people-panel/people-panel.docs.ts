@@ -28,7 +28,7 @@ import { CardDescription, CardName, CardSubject } from "@/components/card"`,
     <PreviewCard>
       <PreviewCardTrigger render={<a href={assignee.profileUrl} />}>
         <Entity>
-          <EntityMedia>JL</EntityMedia>
+          <EntityMedia seed="usr_1015">JL</EntityMedia>
           <EntityName>Jonas Lindqvist</EntityName>
         </Entity>
       </PreviewCardTrigger>
@@ -45,7 +45,7 @@ import { CardDescription, CardName, CardSubject } from "@/components/card"`,
     <Popover.Root>
       <AvatarGroup size="lg" label="6 watchers" render={<Popover.Trigger openOnHover delay={300} />}>
         {watchers.map((watcher) => (
-          <Avatar key={watcher.name}>
+          <Avatar key={watcher.name} seed={watcher.id}>
             <AvatarFallback>{watcher.initials}</AvatarFallback>
           </Avatar>
         ))}

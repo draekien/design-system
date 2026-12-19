@@ -89,7 +89,7 @@ function restDrawing(): Drawing {
       n: 3,
       name: "CardMedia",
       depth: 2,
-      note: "The cover at 3:1, to the card's top and side edges; empty with no words when missing",
+      note: "The cover at 3:1, to the card's top and side edges; generated from the person's seed when missing, empty with no words while loading",
     },
     {
       n: 4,

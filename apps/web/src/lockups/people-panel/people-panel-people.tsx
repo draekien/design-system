@@ -5,14 +5,14 @@ import { CardDescription, CardName, CardSubject } from "@/components/card.tsx"
 import { Entity, EntityDescription, EntityMedia, EntityName } from "@/components/entity.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
 
-const assignee = { initials: "JL", name: "Jonas Lindqvist", summary: "Compliance" }
+const assignee = { id: "usr_1015", initials: "JL", name: "Jonas Lindqvist", summary: "Compliance" }
 
 const watchers = [
-  { initials: "MO", name: "Mira Okafor", summary: "Security lead" },
-  { initials: "AR", name: "Aisha Rahman", summary: "Procurement" },
-  { initials: "SD", name: "Sofia Duarte", summary: "Platform" },
-  { initials: "KT", name: "Kenji Takahashi", summary: "Support" },
-  { initials: "NB", name: "Nadia Benali", summary: "Finance" },
+  { id: "usr_1000", initials: "MO", name: "Mira Okafor", summary: "Security lead" },
+  { id: "usr_1014", initials: "AR", name: "Aisha Rahman", summary: "Procurement" },
+  { id: "usr_1003", initials: "SD", name: "Sofia Duarte", summary: "Platform" },
+  { id: "usr_1027", initials: "KT", name: "Kenji Takahashi", summary: "Support" },
+  { id: "usr_1085", initials: "NB", name: "Nadia Benali", summary: "Finance" },
 ]
 
 export function AvatarPeople(): React.ReactElement {
@@ -34,7 +34,7 @@ export function AvatarPeople(): React.ReactElement {
               className="focus-ring justify-start rounded-sm"
             >
               <Entity>
-                <EntityMedia>{assignee.initials}</EntityMedia>
+                <EntityMedia seed={assignee.id}>{assignee.initials}</EntityMedia>
                 <EntityName>{assignee.name}</EntityName>
               </Entity>
             </PreviewCardTrigger>
@@ -55,7 +55,7 @@ export function AvatarPeople(): React.ReactElement {
               render={<Popover.Trigger openOnHover delay={300} />}
             >
               {watchers.map((watcher) => (
-                <Avatar key={watcher.initials}>
+                <Avatar key={watcher.initials} seed={watcher.id}>
                   <AvatarFallback>{watcher.initials}</AvatarFallback>
                 </Avatar>
               ))}
@@ -70,7 +70,7 @@ export function AvatarPeople(): React.ReactElement {
                     {watchers.map((watcher) => (
                       <li key={watcher.initials} className="flex min-h-7 items-center">
                         <Entity>
-                          <EntityMedia>{watcher.initials}</EntityMedia>
+                          <EntityMedia seed={watcher.id}>{watcher.initials}</EntityMedia>
                           <EntityName>{watcher.name}</EntityName>
                           <EntityDescription>{watcher.summary}</EntityDescription>
                         </Entity>

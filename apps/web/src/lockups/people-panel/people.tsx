@@ -21,7 +21,7 @@ export function PersonAvatar({
   size?: AvatarProps["size"]
 }): React.ReactElement {
   return (
-    <Avatar size={size} shape={shapeOf(person)}>
+    <Avatar size={size} shape={shapeOf(person)} seed={person.id}>
       <AvatarFallback>{person.initials}</AvatarFallback>
     </Avatar>
   )
@@ -31,7 +31,9 @@ export function PersonAvatar({
 export function PersonEntity({ person }: { person: SamplePerson }): React.ReactElement {
   return (
     <Entity>
-      <EntityMedia shape={shapeOf(person)}>{person.initials}</EntityMedia>
+      <EntityMedia shape={shapeOf(person)} seed={person.id}>
+        {person.initials}
+      </EntityMedia>
       <EntityName>{person.name}</EntityName>
     </Entity>
   )
@@ -95,7 +97,9 @@ export function PeopleList({
             className="focus-ring flex min-h-7 min-w-0 grow items-center rounded-sm [&:hover_[data-slot=entity-name]]:underline pointer-coarse:min-h-11"
           >
             <Entity className="min-w-0 grow">
-              <EntityMedia shape={shapeOf(person)}>{person.initials}</EntityMedia>
+              <EntityMedia shape={shapeOf(person)} seed={person.id}>
+                {person.initials}
+              </EntityMedia>
               <EntityName>{person.name}</EntityName>
               <EntityDescription>{person.summary}</EntityDescription>
             </Entity>

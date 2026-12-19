@@ -20,6 +20,7 @@ export const worstRecordDetails: SampleRecordDetails = {
   recordId: longest.id,
   priority: "Urgent",
   assignee: {
+    id: "usr_1039",
     name: longest.owner,
     initials: "MW",
     kind: "person",

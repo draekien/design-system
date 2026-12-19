@@ -5,6 +5,8 @@ export type RecordPriority = (typeof recordPriorities)[number]
 
 /** A synthetic person or team; no field holds real data. */
 export type SamplePerson = {
+  /** A stable id, passed as `seed` so their generated avatar and cover stay the same everywhere. */
+  id: string
   name: string
   initials: string
   /** `"team"` for a team or organisation, drawn square; `"person"` for one person, drawn round. */
@@ -33,8 +35,9 @@ export type SampleRecordDetails = {
   dueAt: string
 }
 
-function person(name: string, initials: string, summary: string): SamplePerson {
+function person(id: string, name: string, initials: string, summary: string): SamplePerson {
   return {
+    id,
     name,
     initials,
     kind: "person",
@@ -43,10 +46,10 @@ function person(name: string, initials: string, summary: string): SamplePerson {
   }
 }
 
-const mira = person("Mira Okafor", "MO", "Security lead")
-const jonas = person("Jonas Lindqvist", "JL", "Compliance")
-const aisha = person("Aisha Rahman", "AR", "Procurement")
-const sofia = person("Sofia Duarte", "SD", "Platform")
+const mira = person("usr_1000", "Mira Okafor", "MO", "Security lead")
+const jonas = person("usr_1015", "Jonas Lindqvist", "JL", "Compliance")
+const aisha = person("usr_1014", "Aisha Rahman", "AR", "Procurement")
+const sofia = person("usr_1003", "Sofia Duarte", "SD", "Platform")
 
 /** The details of REC-104, "Quarterly access review". */
 export const sampleRecordDetails: SampleRecordDetails = {
@@ -58,6 +61,7 @@ export const sampleRecordDetails: SampleRecordDetails = {
   watchers: [
     mira,
     {
+      id: "team_1000",
       name: "Security team",
       initials: "ST",
       kind: "team",
@@ -66,8 +70,8 @@ export const sampleRecordDetails: SampleRecordDetails = {
     },
     aisha,
     sofia,
-    person("Kenji Takahashi", "KT", "Support"),
-    person("Nadia Benali", "NB", "Finance"),
+    person("usr_1027", "Kenji Takahashi", "KT", "Support"),
+    person("usr_1085", "Nadia Benali", "NB", "Finance"),
   ],
   workspace: "Billing",
   workspaceUrl: "https://example.com/workspaces/billing",

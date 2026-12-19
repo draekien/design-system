@@ -323,7 +323,11 @@ export function ReviewersContent(): React.ReactElement {
   const anchors = React.use(AnchorsContext)
   return (
     <>
-      <PeopleGroup data-anchor={anchors?.stack} people={details.reviewers} />
+      <PeopleGroup
+        data-anchor={anchors?.stack}
+        people={details.reviewers}
+        className="*:data-[slot=avatar]:ring-card"
+      />
       <BulletLabel>{details.reviewers.length} reviewers</BulletLabel>
     </>
   )

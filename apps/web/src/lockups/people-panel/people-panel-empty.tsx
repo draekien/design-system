@@ -17,7 +17,7 @@ export function AvatarEmpty(): React.ReactElement {
         <dt>Owner</dt>
         <dd>
           <Entity>
-            <EntityMedia>MO</EntityMedia>
+            <EntityMedia seed="usr_1000">MO</EntityMedia>
             <EntityName>Mira Okafor</EntityName>
           </Entity>
         </dd>

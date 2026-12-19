@@ -3,26 +3,26 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "d6e434a7ae99eea5290cc8c236d64d4d2abaef8307448eaab7c93990f1eb2adb",
+      "fingerprint": "ff29078da8b4cee2f3a0482fd5372655178ff4ca811da8d294e577eeae28dfd9",
       "snapshot": {
-        "DESIGN.md": "b2d11d32064456fa3d7dd371451d43da10dc30ef8940f2ae114fbc9f585d4702",
+        "DESIGN.md": "49b73bae29c02c06059b99c0a8b43d600738f7d0be763f947f125d4fdc55e816",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "6d776f00f67a9dcedc0e17adf889ed9424f6617d07a18f8893c3b26d6f21bdbd",
         "registry/registry.json": "6249810c98f2250a2bbca1805d52add2e2027204ee7e30f38f59cebda9ae997d",
         "skills/using-design-system/SKILL.md": "68a995e9998e31e787d36c0235614281317ee487ab95def19100377de62b7577",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "22b87d95814f6db517e597816cd5396ddb402bcc",
+      "head": "6dc2fbe86f6f2f12aeed9103c416a6d50ae3901d",
       "outcome": "no-change",
-      "reason": "CardMedia kind=\"generated\" is a variant of one component; SKILL.md line 57 already allows a generated-art picture at chroma 0.11 or less, and SKILL.md line 28 sends readers to each item's docs field, which now names kind=\"generated\" with the Avatar's seed.",
+      "reason": "DESIGN.md now says a person card's missing cover is generated from the seed and a chip avatar shows one initial; SKILL.md line 57 already covers generated-art pictures and line 28 sends readers to each item's docs field, so the skill's guidance is unchanged.",
       "evidence": [
-        "skills/using-design-system/SKILL.md:28,57; registry/registry.json card docs field"
+        "skills/using-design-system/SKILL.md:28,57; DESIGN.md Card Picture and Chip Parts bullets"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "b75e999aff54647d25fc30b63840cbddc42d8e4f7407decf5b746b4a4f3f975c",
+      "fingerprint": "8b6b2cc134de97df3c4764f460764942c173f8a92b4981982e3dd604d6ad62c6",
       "snapshot": {
-        "DESIGN.md": "b2d11d32064456fa3d7dd371451d43da10dc30ef8940f2ae114fbc9f585d4702",
+        "DESIGN.md": "49b73bae29c02c06059b99c0a8b43d600738f7d0be763f947f125d4fdc55e816",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
@@ -32,11 +32,11 @@
         "skills/using-design-system/SKILL.md": "68a995e9998e31e787d36c0235614281317ee487ab95def19100377de62b7577",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "22b87d95814f6db517e597816cd5396ddb402bcc",
+      "head": "6dc2fbe86f6f2f12aeed9103c416a6d50ae3901d",
       "outcome": "no-change",
-      "reason": "No new skill, task or domain: the change adds a media kind to an existing registry component.",
+      "reason": "No new skill, task or domain: lockups pass fixture ids as seed to existing components.",
       "evidence": [
-        "git diff origin/main --stat: registry/components/card.tsx, registry/styles/card.css, card docs example"
+        "git diff origin/main --stat: apps/web/src/lockups, packages/fixtures/src/record-details.ts, DESIGN.md"
       ]
     },
     "source:.github/workflows/ci.yml": {

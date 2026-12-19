@@ -39,7 +39,7 @@ import {
   />
   <CardSubject>
     <CardMedia kind="picture" src="/covers/mira.jpg" />
-    <Avatar>
+    <Avatar seed="usr_1000">
       <AvatarImage src="/people/mira.jpg" alt="" />
       <AvatarFallback>MO</AvatarFallback>
     </Avatar>
@@ -54,7 +54,7 @@ import {
   </CardFacts>
 </Card>`,
     description:
-      "Put an Avatar after CardMedia in CardSubject to make a person card. Name the email action in a tooltip.",
+      'Put an Avatar after CardMedia in CardSubject to make a person card. Pass the person\'s id as seed to the Avatar, and to CardMedia kind="generated" when they have no cover. Name the email action in a tooltip.',
   },
   composition: {
     name: "PersonProfile",

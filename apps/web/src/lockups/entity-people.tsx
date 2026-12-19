@@ -13,13 +13,19 @@ function shapeOf(entity: EntityPerson): "circle" | "square" {
   return entity.person.kind === "team" ? "square" : "circle"
 }
 
-function EntityPicture({ entity }: { entity: EntityPerson }) {
+function EntityPicture({
+  entity,
+  initials = entity.person.initials,
+}: {
+  entity: EntityPerson
+  initials?: string
+}) {
   return entity.photo === null ? (
-    entity.person.initials
+    initials
   ) : (
     <>
       <AvatarImage src={entity.photo} alt="" />
-      <AvatarFallback>{entity.person.initials}</AvatarFallback>
+      <AvatarFallback>{initials}</AvatarFallback>
     </>
   )
 }
@@ -28,7 +34,7 @@ function EntityPicture({ entity }: { entity: EntityPerson }) {
 export function EntityValue({ entity }: { entity: EntityPerson }): React.ReactElement {
   return (
     <Entity>
-      <EntityMedia shape={shapeOf(entity)}>
+      <EntityMedia shape={shapeOf(entity)} seed={entity.person.id}>
         <EntityPicture entity={entity} />
       </EntityMedia>
       <EntityName>{entity.person.name}</EntityName>
@@ -47,7 +53,7 @@ export function EntityCard({ entity }: { entity: EntityPerson }): React.ReactEle
     <>
       <CardSubject>
         <span className="flex min-w-0 items-center gap-related">
-          <EntityMedia shape={shapeOf(entity)}>
+          <EntityMedia shape={shapeOf(entity)} seed={entity.person.id}>
             <EntityPicture entity={entity} />
           </EntityMedia>
           <CardName>{person.name}</CardName>
@@ -174,8 +180,8 @@ export function EntityChip({
     >
       <Chip shape={shape === "square" ? "badge" : "pill"} className={sentenceChip}>
         <ChipMedia className="self-center">
-          <Avatar shape={shape}>
-            <EntityPicture entity={entity} />
+          <Avatar shape={shape} seed={entity.person.id}>
+            <EntityPicture entity={entity} initials={entity.person.initials.slice(0, 1)} />
           </Avatar>
         </ChipMedia>
         <ChipName>{entity.person.name}</ChipName>

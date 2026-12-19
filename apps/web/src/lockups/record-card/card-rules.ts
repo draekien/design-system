@@ -167,11 +167,11 @@ const rules = {
       "Design rules: Cards (facts about one entity are bullets), this design system's own decision",
   },
   personCover: {
-    rule: "A person card's cover sits behind the avatar and stays an empty banner when missing, because the avatar names the person.",
+    rule: "A person card's cover sits behind the avatar, and a missing cover draws one generated from the person's seed.",
     detail:
-      "A person card's cover is CardMedia cropped to 3:1, and the avatar sits half over its bottom edge with a 2px ring in the card's colour; a missing cover, one the caller may not see and one that fails to load each draw an empty banner with no icon or words, because the avatar names the person.",
+      "A person card's cover is CardMedia cropped to 3:1, and the avatar sits half over its bottom edge with a 2px ring in the card's colour. A missing cover draws CardMedia kind=\"generated\" from the person's seed; a cover that is loading, one the caller may not see, one that fails to load and one with no seed each draw an empty banner with no icon or words, because the avatar names the person.",
     source:
-      "Design rules: Cards (CardMedia crops to 3:1 as the cover of a person card), this design system's own decision",
+      "Design rules: Cards (CardMedia crops to 3:1 as the cover of a person card; a missing cover draws a cover generated from the person's seed), this design system's own decision",
   },
   hitArea: {
     rule: "Every control is large enough to hit, and larger on a coarse pointer.",

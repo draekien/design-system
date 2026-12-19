@@ -48,6 +48,7 @@ const lastNames = ["Abara", "Brandt", "Costa", "Dube", "Engel"]
 
 const manyWatchers: ReadonlyArray<SamplePerson> = lastNames.flatMap((last) =>
   firstNames.map((first) => ({
+    id: `usr_${first}-${last}`.toLowerCase(),
     name: `${first} ${last}`,
     initials: `${first[0]}${last[0]}`,
     kind: "person" as const,
