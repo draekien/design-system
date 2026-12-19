@@ -3,24 +3,24 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "ef066a5e7a6605068d6a48c7454340a2bcc93e0804ce7c89318a4195b07cc49a",
+      "fingerprint": "8d365e2669a39cba125d60f0d6727109f2dfa3ba38aefbf68fd88d4fe9d4445e",
       "snapshot": {
         "DESIGN.md": "53790e2b87d6215d6b69e018e5f3b1710aea281ea5bdd878c5648e6cee8c20bd",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "367ddb4247e30b677e7aebdf2b56fc384cb5ee948af4b77798c3d76ae59c2295",
-        "registry/registry.json": "6db104d67ff36a24e8c901ef39aca99676c7d69b7c366c000c9f638ebc188c10",
+        "registry/registry.json": "5e4199e8c2e74708ce54d362aa2c7f4f16da12be87557ff4739a9e66d0bb7a5f",
         "skills/using-design-system/SKILL.md": "dd3ad2c363054fc498879c6f3e4d81e7d21a7c5de1bb0019022096d0bb55a7f3",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "77f5fa2ef12a25cb30a4e1ae60e0499d5c93371d",
+      "head": "0d1c4c72a9f116533a8fb0d7a1b30f2ffd8d2ec3",
       "outcome": "no-change",
-      "reason": "registry.json changed only chip meta.critiqued; the skill already teaches bg-state-hover and bg-state-active",
+      "reason": "registry.json changed only bullet meta.critiqued; the skill already teaches bg-state-hover and bg-state-active",
       "evidence": [
-        "Changed: registry/registry.json at 77f5fa2ef12a25cb30a4e1ae60e0499d5c93371d"
+        "Changed: registry/registry.json at 0d1c4c72a9f116533a8fb0d7a1b30f2ffd8d2ec3"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "94070d9cb789bf782ddb5b0b8d761c045e91033bbe30881cf81ec60f0b91434e",
+      "fingerprint": "1bd770bc5d1f81b15becbea99af5d02d4f3d2c715fbef9b8f0c15493129cb14e",
       "snapshot": {
         "DESIGN.md": "53790e2b87d6215d6b69e018e5f3b1710aea281ea5bdd878c5648e6cee8c20bd",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
@@ -28,15 +28,15 @@
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "367ddb4247e30b677e7aebdf2b56fc384cb5ee948af4b77798c3d76ae59c2295",
-        "registry/registry.json": "6db104d67ff36a24e8c901ef39aca99676c7d69b7c366c000c9f638ebc188c10",
+        "registry/registry.json": "5e4199e8c2e74708ce54d362aa2c7f4f16da12be87557ff4739a9e66d0bb7a5f",
         "skills/using-design-system/SKILL.md": "dd3ad2c363054fc498879c6f3e4d81e7d21a7c5de1bb0019022096d0bb55a7f3",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "77f5fa2ef12a25cb30a4e1ae60e0499d5c93371d",
+      "head": "0d1c4c72a9f116533a8fb0d7a1b30f2ffd8d2ec3",
       "outcome": "no-change",
-      "reason": "registry.json changed only chip meta.critiqued; the skill already teaches bg-state-hover and bg-state-active",
+      "reason": "registry.json changed only bullet meta.critiqued; the skill already teaches bg-state-hover and bg-state-active",
       "evidence": [
-        "Changed: registry/registry.json at 77f5fa2ef12a25cb30a4e1ae60e0499d5c93371d"
+        "Changed: registry/registry.json at 0d1c4c72a9f116533a8fb0d7a1b30f2ffd8d2ec3"
       ]
     },
     "source:.github/workflows/ci.yml": {
