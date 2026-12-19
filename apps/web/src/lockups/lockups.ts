@@ -17,7 +17,7 @@ import { summaryCardStory } from "./summary-card/summary-card-story.ts"
 export type Lockup = {
   name: string
   title: string
-  /** The sidebar label the lockup is listed under, beside lockups with the same group. */
+  /** The sidebar folder the lockup is listed in, beside lockups with the same group; null lists it directly under `lockups/`. */
   group: string | null
   description: string
   page: Extract<keyof FileRoutesByTo, `/playground/lockups/${string}`>
@@ -165,18 +165,6 @@ export const lockups: ReadonlyArray<Lockup> = [
   recordListLockup,
   comparisonTableLockup,
 ]
-
-/** The lockups in sidebar order, with each run of lockups that share a group gathered under it. */
-export const lockupNav: ReadonlyArray<{ group: string | null; lockups: ReadonlyArray<Lockup> }> =
-  lockups.reduce<Array<{ group: string | null; lockups: Array<Lockup> }>>((nav, lockup) => {
-    const last = nav.at(-1)
-    if (lockup.group !== null && last?.group === lockup.group) {
-      last.lockups.push(lockup)
-    } else {
-      nav.push({ group: lockup.group, lockups: [lockup] })
-    }
-    return nav
-  }, [])
 
 export function usedIn(component: RegistryItem): ReadonlyArray<Lockup> {
   return lockups.filter((lockup) => lockup.components.some((part) => part.name === component.name))
