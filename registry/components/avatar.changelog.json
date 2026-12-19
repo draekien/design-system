@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-20",
+    "description": "Adds seed: pass the person's stable id, or their username or email, and while there is no picture the initials sit on a gradient drawn from it instead of grey. Most seeds draw one hue, 1 in 8 two and 1 in 256 three with a sheen. Avatar now depends on generated-art. Without seed it draws as before."
+  },
+  {
     "date": "2026-12-02",
     "description": "JSDoc, the registry description and the install notes keep only what the props table and specimen cannot show: screen reader output, required wiring, misuse and behaviour with no visible result; code is unchanged."
   },

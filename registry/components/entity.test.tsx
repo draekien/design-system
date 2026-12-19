@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 import { Entity, EntityDescription, EntityMedia, EntityName } from "@/components/entity.tsx"
+import { artPalette } from "@/lib/generated-art.ts"
 
 describe("Entity", () => {
   it("is read as its name and description, with the media hidden from screen readers", () => {
@@ -19,6 +20,21 @@ describe("Entity", () => {
         name: (name) => name.replace(/\s/g, "") === "MaraOkaforFinance",
       })
     ).toBeTruthy()
+  })
+
+  it("draws the seed's palette on its media, as Avatar does", () => {
+    render(
+      <Entity>
+        <EntityMedia seed="usr_1014">JL</EntityMedia>
+        <EntityName>Jonas Lindqvist</EntityName>
+      </Entity>
+    )
+
+    const media = screen.getByText("JL")
+    expect(media.style.getPropertyValue("--art-hue-3")).toBe(
+      artPalette("usr_1014").style["--art-hue-3"]
+    )
+    expect(media.className).toContain("data-art:from-art-avatar-start")
   })
 
   it.each([

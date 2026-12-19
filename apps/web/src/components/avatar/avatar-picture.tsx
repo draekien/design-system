@@ -9,7 +9,7 @@ const portrait =
 
 export function AvatarPicture(): React.ReactElement {
   return (
-    <ul className="flex flex-wrap items-center gap-6 text-sm">
+    <ul className="flex flex-wrap items-center gap-section text-sm">
       <li className="flex items-center gap-related">
         <Avatar size="lg">
           <AvatarImage src={portrait} alt="" />

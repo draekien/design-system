@@ -504,7 +504,8 @@
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
-        "draekien/design-system/cn"
+        "draekien/design-system/cn",
+        "draekien/design-system/generated-art"
       ],
       "files": [
         {
@@ -517,7 +518,7 @@
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
-        "critiqued": null
+        "critiqued": "2026-12-20"
       }
     },
     {
