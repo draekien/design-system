@@ -684,7 +684,8 @@
       "registryDependencies": [
         "draekien/design-system/tokens",
         "draekien/design-system/cn",
-        "draekien/design-system/bullet"
+        "draekien/design-system/bullet",
+        "draekien/design-system/generated-art"
       ],
       "files": [
         {
@@ -693,11 +694,88 @@
           "target": "@components/card.tsx"
         }
       ],
-      "docs": "Install tokens first. Put the link in CardName as a CardLink. Put every button or link in CardAside; CardFooter throws on one. Pass CardMedia on every card in a run or none. Use layout bullets, with an icon on each CardFact, or labelled on CardFacts. Name an icon-only CardAction with aria-label and a tooltip. Playground: https://design-system.wpei.me/playground/components/card",
+      "css": {
+        "@keyframes card-cover-survey": {
+          "0%, 100%": {
+            "opacity": "0"
+          },
+          "30%": {
+            "opacity": "1"
+          }
+        },
+        "@keyframes card-cover-drift": {
+          "from": {
+            "translate": "0 0"
+          },
+          "to": {
+            "translate": "calc(var(--card-cover-wavelength) * var(--card-cover-unit) * -1) 0"
+          }
+        },
+        "@keyframes card-cover-sheen": {
+          "from": {
+            "translate": "-100% 0"
+          },
+          "to": {
+            "translate": "100% 0"
+          }
+        },
+        "@layer components": {
+          "[data-slot=\"card-media\"][data-art]": {
+            "--card-cover-unit": "max(100cqw / 300, 1cqh)",
+            "container-type": "size"
+          },
+          "[data-slot=\"card-media\"][data-pattern=\"dots\"] circle": {
+            "transform-origin": "center",
+            "transform-box": "fill-box"
+          },
+          "[data-slot=\"card-cover-layer\"]": {
+            "position": "absolute",
+            "inset": "0",
+            "width": "100%",
+            "height": "100%",
+            "overflow": "visible",
+            "pointer-events": "none"
+          },
+          "[data-slot=\"card-media\"][data-pattern=\"contours\"] > [data-slot=\"card-cover-layer\"] + [data-slot=\"card-cover-layer\"]": {
+            "opacity": "0"
+          },
+          "[data-slot=\"card-media\"][data-tier=\"shiny\"]::after": {
+            "position": "absolute",
+            "inset": "0",
+            "pointer-events": "none",
+            "content": "\"\"",
+            "background": "linear-gradient(105deg, transparent 35%, var(--color-streak) 50%, transparent 65%)",
+            "mix-blend-mode": "soft-light",
+            "translate": "-100% 0"
+          },
+          "@media (forced-colors: active)": {
+            "[data-slot=\"card-subject\"] > [data-slot=\"avatar\"]": {
+              "outline": "2px solid CanvasText",
+              "background-color": "Canvas"
+            }
+          },
+          "@media (pointer: fine) and (prefers-reduced-motion: no-preference)": {
+            "[data-slot=\"card-media\"][data-pattern=\"hills\"] > [data-slot=\"card-cover-layer\"]": {
+              "translate": "calc(var(--card-cover-x, 0) * var(--card-cover-shift-x) * var(--card-cover-unit)) calc(var(--card-cover-y, 0) * var(--card-cover-shift-y) * var(--card-cover-unit))",
+              "transition": "translate var(--transition-duration-quick) var(--ease-out)"
+            },
+            "[data-slot=\"card-media\"][data-pattern=\"waves\"][data-active] > [data-slot=\"card-cover-layer\"]": {
+              "animation": "card-cover-drift calc(var(--transition-duration-streak) * 2) linear both"
+            },
+            "[data-slot=\"card-media\"][data-pattern=\"contours\"][data-active] > [data-slot=\"card-cover-layer\"] + [data-slot=\"card-cover-layer\"]": {
+              "animation": "card-cover-survey var(--transition-duration-streak) var(--ease-out) calc(var(--card-cover-ring) * var(--transition-duration-quick) * 0.6) both"
+            },
+            "[data-slot=\"card-media\"][data-tier=\"shiny\"][data-active]::after": {
+              "animation": "card-cover-sheen var(--transition-duration-streak) var(--ease-out) both"
+            }
+          }
+        }
+      },
+      "docs": "Install tokens first. Put the link in CardName as a CardLink. Put every button or link in CardAside; CardFooter throws on one. Pass CardMedia on every card in a run or none. On a person card with no cover picture, pass CardMedia kind=\"generated\" with the Avatar's seed. Use layout bullets, with an icon on each CardFact, or labelled on CardFacts. Name an icon-only CardAction with aria-label and a tooltip. Playground: https://design-system.wpei.me/playground/components/card",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
-        "critiqued": "2026-12-19"
+        "critiqued": "2026-12-20"
       }
     },
     {

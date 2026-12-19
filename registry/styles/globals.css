@@ -7,6 +7,7 @@
 @import "./seed.gen.css";
 @import "./theme-presets.gen.css";
 @import "./button.css";
+@import "./card.css";
 
 @custom-variant dark (&:is(.dark *));
 @source "../../apps/**/*.{ts,tsx}";

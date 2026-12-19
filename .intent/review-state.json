@@ -3,40 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "23573821b65de5b224f83267125448e74461ce9b7e0d32c5b488499c60e02bc9",
+      "fingerprint": "d6e434a7ae99eea5290cc8c236d64d4d2abaef8307448eaab7c93990f1eb2adb",
       "snapshot": {
-        "DESIGN.md": "dd58973ffa1290376efa3c8865282f16fc8145c16c7cdce683d444342e9c4337",
+        "DESIGN.md": "b2d11d32064456fa3d7dd371451d43da10dc30ef8940f2ae114fbc9f585d4702",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "6d776f00f67a9dcedc0e17adf889ed9424f6617d07a18f8893c3b26d6f21bdbd",
-        "registry/registry.json": "b70678a09b0dca278b5ffed13a291db5a41904bc45c903bc78e2f227aa1b8b82",
+        "registry/registry.json": "6249810c98f2250a2bbca1805d52add2e2027204ee7e30f38f59cebda9ae997d",
         "skills/using-design-system/SKILL.md": "68a995e9998e31e787d36c0235614281317ee487ab95def19100377de62b7577",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "0349ad9bb43c4cfc07f89fa856c751268ebc1db7",
+      "head": "22b87d95814f6db517e597816cd5396ddb402bcc",
       "outcome": "no-change",
-      "reason": "Avatar seed is a prop of one component; SKILL.md line 57 already allows a generated-art picture at chroma 0.11 or less, and the component's docs field carries its use.",
+      "reason": "CardMedia kind=\"generated\" is a variant of one component; SKILL.md line 57 already allows a generated-art picture at chroma 0.11 or less, and SKILL.md line 28 sends readers to each item's docs field, which now names kind=\"generated\" with the Avatar's seed.",
       "evidence": [
-        "skills/using-design-system/SKILL.md:57; registry/components/avatar.tsx AvatarProps.seed JSDoc"
+        "skills/using-design-system/SKILL.md:28,57; registry/registry.json card docs field"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e27593e8b898cc3f2dcbd356a80f8b791934a17fad7f02632489c3ae5548ebfa",
+      "fingerprint": "b75e999aff54647d25fc30b63840cbddc42d8e4f7407decf5b746b4a4f3f975c",
       "snapshot": {
-        "DESIGN.md": "dd58973ffa1290376efa3c8865282f16fc8145c16c7cdce683d444342e9c4337",
+        "DESIGN.md": "b2d11d32064456fa3d7dd371451d43da10dc30ef8940f2ae114fbc9f585d4702",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "6d776f00f67a9dcedc0e17adf889ed9424f6617d07a18f8893c3b26d6f21bdbd",
-        "registry/registry.json": "b70678a09b0dca278b5ffed13a291db5a41904bc45c903bc78e2f227aa1b8b82",
+        "registry/registry.json": "6249810c98f2250a2bbca1805d52add2e2027204ee7e30f38f59cebda9ae997d",
         "skills/using-design-system/SKILL.md": "68a995e9998e31e787d36c0235614281317ee487ab95def19100377de62b7577",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "0349ad9bb43c4cfc07f89fa856c751268ebc1db7",
+      "head": "22b87d95814f6db517e597816cd5396ddb402bcc",
       "outcome": "no-change",
-      "reason": "No new skill, task or domain: the change adds a prop to an existing registry component.",
+      "reason": "No new skill, task or domain: the change adds a media kind to an existing registry component.",
       "evidence": [
-        "git diff origin/main --stat: registry/components/avatar.tsx, entity tests, docs example"
+        "git diff origin/main --stat: registry/components/card.tsx, registry/styles/card.css, card docs example"
       ]
     },
     "source:.github/workflows/ci.yml": {

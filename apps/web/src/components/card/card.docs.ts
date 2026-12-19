@@ -15,6 +15,7 @@ import type {
 } from "@/components/card.tsx"
 import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
 import { CardAsideActions } from "./card-aside-actions.tsx"
+import { CardGenerated } from "./card-generated.tsx"
 import { CardIndexTab } from "./card-index-tab.tsx"
 import { CardLabelled } from "./card-labelled.tsx"
 import { CardRecord } from "./card-record.tsx"
@@ -136,6 +137,14 @@ export const cardDocs: ComponentDocs = {
       source: requireSource(cardSources, "./card-typeset.tsx"),
     },
     {
+      name: "card-generated",
+      title: "Generated cover",
+      description:
+        "Use on a person card when people may have no cover photo, so each card still looks different.",
+      Preview: CardGenerated,
+      source: requireSource(cardSources, "./card-generated.tsx"),
+    },
+    {
       name: "card-index-tab",
       title: "Index tab",
       description:
@@ -169,7 +178,7 @@ export const cardDocs: ComponentDocs = {
       spreads: { label: "<img> or <div>", href: null },
       props: {
         kind: {
-          type: '"picture" | "missing"',
+          type: '"picture" | "missing" | "generated"',
           required: true,
           default: null,
         },
@@ -185,6 +194,11 @@ export const cardDocs: ComponentDocs = {
         },
         reason: {
           type: '"No picture" | "Hidden"',
+          required: false,
+          default: null,
+        },
+        seed: {
+          type: "string",
           required: false,
           default: null,
         },
