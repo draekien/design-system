@@ -27,6 +27,33 @@ export const siteThemeCss: string = Array.from(tokensCss.matchAll(blockPattern),
   match[0].replaceAll(/\s*\n\s*/g, "\n  ").replace(/\s*\}$/, "\n}")
 ).join("\n\n")
 
+const siteTokens: Readonly<Record<ThemeMode, ReadonlyMap<string, ThemeToken>>> = {
+  light: tokensByName(siteThemeCss, "light"),
+  dark: tokensByName(siteThemeCss, "dark"),
+}
+
+const overrideSelector: Readonly<Record<ThemeMode, string>> = {
+  light: ":root:not(.dark)",
+  dark: ":root.dark",
+}
+
+export function canvasOverrideCss(css: string): string {
+  return css
+    .replaceAll(blockPattern, (block: string) => {
+      const mode: ThemeMode = block.startsWith(".dark") ? "dark" : "light"
+      const changed = readThemeTokens(block, mode).filter(
+        (token) => siteTokens[mode].get(token.name)?.value !== token.value
+      )
+      if (changed.length === 0) {
+        return ""
+      }
+      const declarations = changed.map((token) => `${token.name}: ${token.value};`).join(" ")
+      return `${overrideSelector[mode]} { ${declarations} }`
+    })
+    .replaceAll(/\n{3,}/g, "\n\n")
+    .trim()
+}
+
 export function readThemeTokens(css: string, mode: ThemeMode): ThemeToken[] {
   const tokens: ThemeToken[] = []
   for (const block of css.matchAll(blockPattern)) {

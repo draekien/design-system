@@ -17,7 +17,7 @@ async function freshBuild() {
   return new Map(outputFiles.map((file) => [file.filename, String(file.contents)]))
 }
 
-function blockVariables(css: string, selector: ":root" | ".dark" | "@theme inline") {
+function blockVariables(css: string, selector: string) {
   const start = css.indexOf(`${selector} {`)
   const block = start === -1 ? "" : css.slice(start, css.indexOf("}", start))
   return Object.fromEntries(
@@ -63,5 +63,29 @@ describe("generated token CSS", () => {
     expect(tokens.cssVars.theme).toEqual(
       blockVariables(files.get("theme.gen.css") ?? "", "@theme inline")
     )
+  })
+
+  it("publishes the seed rules in tokens and the preset rules in theme-presets", async () => {
+    const files = await freshBuild()
+    const registry = JSON.parse(files.get("../registry.json") ?? "{}")
+    const item = (name: string) =>
+      registry.items.find((candidate: { name: string }) => candidate.name === name)
+    const seedCss = files.get("seed.gen.css") ?? ""
+
+    expect(item("tokens").css).toHaveProperty('@import "@fontsource-variable/mona-sans/wdth.css"')
+    expect(item("tokens").css[":where(:root)"]["--seed"]).toBe(
+      blockVariables(seedCss, ":where(:root)").seed
+    )
+    expect(Object.keys(item("theme-presets").css)).toHaveLength(13)
+    expect(item("theme-presets").css['[data-theme="ocean"]']).toEqual({
+      "--seed": "oklch(0.6 0.15 240)",
+    })
+  })
+
+  it("keeps the default seed on the light primary, so no override renders today's accent", async () => {
+    const files = await freshBuild()
+    const root = blockVariables(files.get("tokens.gen.css") ?? "", ":root")
+
+    expect(files.get("seed.gen.css")).toContain(`--seed: ${root.primary};`)
   })
 })

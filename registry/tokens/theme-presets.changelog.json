@@ -1,0 +1,6 @@
+[
+  {
+    "date": "2026-12-19",
+    "description": "Adds a [data-theme] rule for each of 13 presets, each setting --seed: ember, ocean, forest, iris, rose, slate, stone, sage, heather, catppuccin, nord, tokyo-night and rose-pine."
+  }
+]

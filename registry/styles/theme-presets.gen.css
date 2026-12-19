@@ -1,0 +1,51 @@
+[data-theme="ember"] {
+  --seed: oklch(0.6895 0.181 45.98);
+}
+
+[data-theme="ocean"] {
+  --seed: oklch(0.6 0.15 240);
+}
+
+[data-theme="forest"] {
+  --seed: oklch(0.58 0.13 150);
+}
+
+[data-theme="iris"] {
+  --seed: oklch(0.55 0.2 290);
+}
+
+[data-theme="rose"] {
+  --seed: oklch(0.62 0.2 10);
+}
+
+[data-theme="slate"] {
+  --seed: oklch(0.45 0.06 260);
+}
+
+[data-theme="stone"] {
+  --seed: oklch(0.5 0.06 60);
+}
+
+[data-theme="sage"] {
+  --seed: oklch(0.5 0.06 150);
+}
+
+[data-theme="heather"] {
+  --seed: oklch(0.5 0.06 320);
+}
+
+[data-theme="catppuccin"] {
+  --seed: oklch(0.555 0.25 297);
+}
+
+[data-theme="nord"] {
+  --seed: oklch(0.594 0.077 254);
+}
+
+[data-theme="tokyo-night"] {
+  --seed: oklch(0.719 0.132 264.2);
+}
+
+[data-theme="rose-pine"] {
+  --seed: oklch(0.696 0.106 23);
+}

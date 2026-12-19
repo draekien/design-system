@@ -1,11 +1,13 @@
 import { Link } from "@tanstack/react-router"
 import registry from "@workspace/registry/registry.json" with { type: "json" }
 import type * as React from "react"
+import { CodeBlock } from "./code-block.tsx"
 import { ColorSwatch } from "./color-token.tsx"
 import { ItemChanges, ItemMetaList } from "./item-record.tsx"
 import { InstallCommand, PageSection } from "./playground-controls.tsx"
 import { textLink } from "./playground-styles.ts"
 import { installCommand, requireRegistryItem, tokensItemName, usageText } from "./registry-items.ts"
+import { SeedPalette } from "./seed-controls.tsx"
 import {
   isColorValue,
   siteThemeCss,
@@ -13,9 +15,19 @@ import {
   themeModes,
   tokensByName,
 } from "./theme-css.ts"
-import { usePlaygroundTheme } from "./theme-store.ts"
+import { presetNames, usePlaygroundTheme } from "./theme-store.ts"
 
 const tokensItem = requireRegistryItem(tokensItemName)
+
+const presetsItem = requireRegistryItem("theme-presets")
+
+const seedCss = `:root {
+  --seed: oklch(0.6 0.15 240);
+}`
+
+const seedMarkup = `<main data-mood="tinted">
+  <aside data-theme="nord" data-mood="vivid">{children}</aside>
+</main>`
 
 const scales = Object.entries(
   registry.items.find((item) => item.name === tokensItemName)?.cssVars?.theme ?? {}
@@ -101,6 +113,30 @@ export function TokensPage(): React.ReactElement {
             ))}
           </tbody>
         </table>
+      </PageSection>
+
+      <PageSection
+        title="Theme from a seed"
+        description="Set one colour and every accent and its text follow it; a mood tints the neutrals with it too. A data-theme or data-mood attribute themes only the element it is on."
+      >
+        <CodeBlock code={seedCss} fileName="app.css" className="rounded-xl border" />
+        <CodeBlock code={seedMarkup} fileName="layout.tsx" className="rounded-xl border" />
+      </PageSection>
+
+      <PageSection title={presetsItem.title} description={presetsItem.description}>
+        <InstallCommand command={installCommand(presetsItem.name)} />
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3 lg:grid-cols-4">
+          {presetNames.map((name) => (
+            <li key={name} className="flex items-center gap-2 text-sm">
+              <SeedPalette theme={name} square="size-4" />
+              <code className="font-mono text-xs">{name}</code>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-section flex flex-col gap-related">
+          <h3 className="font-medium text-sm">Changes</h3>
+          <ItemChanges changelog={presetsItem.changelog} />
+        </div>
       </PageSection>
 
       <PageSection title="Scales">

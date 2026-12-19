@@ -1,3 +1,4 @@
+import presets from "@workspace/registry/tokens/presets.tokens.json" with { type: "json" }
 import * as React from "react"
 import { z } from "zod"
 
@@ -5,14 +6,44 @@ export const themeStorageKey = "design-system:playground-theme"
 
 const changeEvent = "design-system:playground-theme-change"
 
+const [firstPreset, ...otherPresets] = Object.keys(presets.preset)
+
+if (firstPreset === undefined) {
+  throw new Error("presets.tokens.json has no presets.")
+}
+
+export const presetNames: readonly [string, ...string[]] = [firstPreset, ...otherPresets]
+
+const defaultPreset = "ember"
+
+export const moods = ["neutral", "tinted", "vivid"] as const
+
+export type Mood = (typeof moods)[number]
+
+const accentSchema = z
+  .discriminatedUnion("kind", [
+    z.object({ kind: z.literal("preset"), name: z.enum(presetNames) }),
+    z.object({ kind: z.literal("custom"), seed: z.string() }),
+  ])
+  .catch({ kind: "preset", name: defaultPreset })
+
 const themeSchema = z.object({
   mode: z.enum(["light", "dark"]).catch("light"),
   css: z.string().catch(""),
+  accent: accentSchema,
+  mood: z.enum(moods).catch("neutral"),
 })
 
 export type PlaygroundTheme = z.output<typeof themeSchema>
 
-export const defaultPlaygroundTheme: PlaygroundTheme = { mode: "light", css: "" }
+export type Accent = PlaygroundTheme["accent"]
+
+export const defaultPlaygroundTheme: PlaygroundTheme = {
+  mode: "light",
+  css: "",
+  accent: { kind: "preset", name: defaultPreset },
+  mood: "neutral",
+}
 
 /** Sets the stored mode on `<html>` before first paint; run once from the document head. */
 export const themeModeScript = `try{document.documentElement.classList.toggle("dark",JSON.parse(localStorage.getItem(${JSON.stringify(themeStorageKey)})??"{}").mode==="dark")}catch{}`
@@ -34,7 +65,7 @@ function readStoredTheme(): string | null {
   }
 }
 
-function parseTheme(raw: string | null): PlaygroundTheme {
+export function parsePlaygroundTheme(raw: string | null): PlaygroundTheme {
   if (raw === null) {
     return defaultPlaygroundTheme
   }
@@ -47,7 +78,7 @@ function parseTheme(raw: string | null): PlaygroundTheme {
 
 export function usePlaygroundTheme(): PlaygroundTheme {
   const raw = React.useSyncExternalStore(subscribe, readStoredTheme, () => null)
-  return React.useMemo(() => parseTheme(raw), [raw])
+  return React.useMemo(() => parsePlaygroundTheme(raw), [raw])
 }
 
 export function savePlaygroundTheme(theme: PlaygroundTheme): boolean {
@@ -62,4 +93,29 @@ export function savePlaygroundTheme(theme: PlaygroundTheme): boolean {
 
 export function countCustomProperties(css: string): number {
   return css.match(/--[\w-]+\s*:/g)?.length ?? 0
+}
+
+export function usesSiteTheme(theme: PlaygroundTheme): boolean {
+  return (
+    theme.css === "" &&
+    theme.accent.kind === "preset" &&
+    theme.accent.name === defaultPreset &&
+    theme.mood === "neutral"
+  )
+}
+
+type CanvasThemeAttributes = {
+  "data-theme"?: string
+  "data-mood"?: Mood
+  style?: React.CSSProperties & { "--seed": string }
+}
+
+export function canvasThemeAttributes(theme: PlaygroundTheme): CanvasThemeAttributes {
+  const mood = theme.mood === "neutral" ? {} : { "data-mood": theme.mood }
+  switch (theme.accent.kind) {
+    case "preset":
+      return { "data-theme": theme.accent.name, ...mood }
+    case "custom":
+      return { "data-theme": "custom", ...mood, style: { "--seed": theme.accent.seed } }
+  }
 }

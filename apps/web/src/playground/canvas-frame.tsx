@@ -10,7 +10,8 @@ import {
   canvasSearch,
   type PlaygroundSearch,
 } from "./playground-search.ts"
-import { usePlaygroundTheme } from "./theme-store.ts"
+import { canvasOverrideCss } from "./theme-css.ts"
+import { canvasThemeAttributes, usePlaygroundTheme } from "./theme-store.ts"
 
 const canvasMessageSearch = canvasSearch.extend(canvasPointerSearch.shape)
 
@@ -192,6 +193,24 @@ export function CanvasDocument<TNavigate>({
   children: React.ReactNode
 }): React.ReactElement {
   const theme = usePlaygroundTheme()
+  const overrideCss = React.useMemo(() => canvasOverrideCss(theme.css), [theme.css])
+
+  React.useEffect(() => {
+    const root = document.documentElement
+    const { style, ...attributes } = canvasThemeAttributes(theme)
+    for (const [name, value] of Object.entries(attributes)) {
+      root.setAttribute(name, value)
+    }
+    if (style !== undefined) {
+      root.style.setProperty("--seed", style["--seed"])
+    }
+    return () => {
+      for (const name of Object.keys(attributes)) {
+        root.removeAttribute(name)
+      }
+      root.style.removeProperty("--seed")
+    }
+  }, [theme])
   const hydrated = useHydrated()
   const message = JSON.stringify(search)
 
@@ -219,8 +238,8 @@ export function CanvasDocument<TNavigate>({
   }, [onFrameNavigate, schema])
 
   return (
-    <div data-pointer={search.pointer} className="min-h-svh">
-      {theme.css === "" ? null : <style>{theme.css}</style>}
+    <div data-pointer={search.pointer} className="min-h-svh bg-background text-foreground">
+      {overrideCss === "" ? null : <style>{overrideCss}</style>}
       {children}
     </div>
   )

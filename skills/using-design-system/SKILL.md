@@ -25,7 +25,7 @@ pnpm dlx shadcn@4.21.4 add draekien/design-system/tokens
 pnpm dlx shadcn@4.21.4 add draekien/design-system/list
 ```
 
-Naming `tokens` in the command replaces the project's CSS variables with the system's, every time it runs; arriving as a component's dependency, it only adds the variables the project lacks, so the components render with the project's old colours and font. Install it first to get the full set, and diff the CSS file before running it again, because a second run discards any token the project edited. Read each item's `docs` field, on its component page and in `registry/registry.json`, for the wiring the app must add.
+Naming `tokens` in the command replaces the project's CSS variables with the system's, every time it runs; arriving as a component's dependency, it only adds the variables the project lacks, so the components render with the project's old colours and font. Install it first to get the full set, and diff the CSS file before running it again, because a second run discards any token the project edited. To change the accent, set `--seed` in the app's own CSS, or pick a preset with `data-theme` after installing `theme-presets`, rather than editing `--primary`; the primary, ring, text on primary and, with `data-mood`, the neutrals derive from it. Read each item's `docs` field, on its component page and in `registry/registry.json`, for the wiring the app must add.
 
 ## Rank before laying out
 
@@ -54,7 +54,7 @@ Apply in this order: **Quiet** (draw nothing at rest the caller does not need at
 - Take radius from the radius tokens, never a literal: a control takes the small radius; a container takes the large radius with 4px padding around controls or 12px around content, and media inside content runs to its edges, so corners never nest.
 - Put at most two actions in a bar or card, then a menu holding the rest with destructive actions last after a divider; each extra visible action adds a choice the caller must read.
 - Give a list or table row at most one action, `ListRowAction` or `TableRowAction`: a 24px ghost icon button shown on row hover or focus, whose tooltip names it; put more than one behind it in a menu.
-- Use the accent colour only on what can be acted on and on the focus ring, so the accent always means "you can act here".
+- Use the accent colour at full chroma only on what can be acted on and on the focus ring, so the accent always means "you can act here"; surfaces may carry its hue at chroma 0.04 or less.
 - Show a state by shape and word, never by colour alone. A dot or initials drawn alone keep the word in the accessible name and in a hover card.
 - Give shadows only to layers that float above the page, such as hover cards, menus and peek; a shadow in the page flow reads as a layer that is not there.
 
@@ -79,6 +79,6 @@ The surface is done when each of these holds, checked against the rendered surfa
 - The top goal is answered from the rank 1 column and one rank 2 slot, with nothing opened.
 - Removing any part drawn at rest loses the caller something.
 - No bar, row or card shows more than two actions outside a menu.
-- Every accent-coloured element can be acted on.
+- Every element with chroma above 0.04 can be acted on.
 - Switching from loading to loaded moves no part.
 - Every style value in the new code comes from a token.

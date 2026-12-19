@@ -1,11 +1,15 @@
 // biome-ignore lint/correctness/noUnresolvedImports: @playwright/test re-exports Page as a type from playwright-core, which Biome cannot follow
 import type { Page } from "@playwright/test"
 import { fixtureNow } from "@workspace/fixtures/records.ts"
-import { type PlaygroundTheme, themeStorageKey } from "../src/playground/theme-store.ts"
+import {
+  defaultPlaygroundTheme,
+  type PlaygroundTheme,
+  themeStorageKey,
+} from "../src/playground/theme-store.ts"
 import type { CanvasCase } from "./canvas-matrix.ts"
 
 export async function openCanvas(page: Page, canvas: CanvasCase): Promise<void> {
-  const theme: PlaygroundTheme = { mode: canvas.scheme, css: "" }
+  const theme: PlaygroundTheme = { ...defaultPlaygroundTheme, mode: canvas.scheme }
   await page.clock.setFixedTime(fixtureNow)
   await page.emulateMedia({ colorScheme: canvas.scheme, reducedMotion: "reduce" })
   await page.setViewportSize({ width: canvas.width, height: 900 })

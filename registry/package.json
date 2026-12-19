@@ -40,6 +40,7 @@
   "exports": {
     "./globals.css": "./styles/globals.css",
     "./registry.json": "./registry.json",
+    "./tokens/presets.tokens.json": "./tokens/presets.tokens.json",
     "./styles/*": "./styles/*",
     "./lib/*": "./lib/*",
     "./components/*": "./components/*",

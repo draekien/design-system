@@ -10,7 +10,7 @@ import { CopyButton } from "./playground-controls.tsx"
 import { playgroundSearch } from "./playground-search.ts"
 import { focusRing, textLink } from "./playground-styles.ts"
 import { installCommand, registryItems } from "./registry-items.ts"
-import { usePlaygroundTheme } from "./theme-store.ts"
+import { usePlaygroundTheme, usesSiteTheme } from "./theme-store.ts"
 
 const previewSearch = playgroundSearch.parse({})
 
@@ -78,7 +78,7 @@ export function PlaygroundIndex(): React.ReactElement {
           </div>
         </div>
         <p className="text-muted-foreground text-sm">
-          {theme.css === "" ? "Previews use this site's theme. " : "Previews use your theme. "}
+          {usesSiteTheme(theme) ? "Previews use this site's theme. " : "Previews use your theme. "}
           <Link to="/playground/theme" className={textLink}>
             Set the canvas theme
           </Link>
