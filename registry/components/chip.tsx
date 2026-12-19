@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn"
 const toggleClass = [
   "[&[aria-pressed]]:relative [&[aria-pressed]]:cursor-pointer [&[aria-pressed]]:justify-center [&[aria-pressed]]:pointer-coarse:min-w-hit-coarse [&[aria-pressed]]:*:data-[slot=chip-media]:text-current",
   "aria-pressed:border-foreground aria-[pressed=false]:border-control-border aria-[pressed=false]:text-muted-foreground",
-  "[&[aria-pressed]]:not-data-disabled:hover:bg-foreground/7 [&[aria-pressed]]:not-data-disabled:hover:text-foreground [&[aria-pressed]]:data-disabled:cursor-not-allowed [&[aria-pressed]]:data-disabled:opacity-50",
+  "[&[aria-pressed]]:not-data-disabled:hover:bg-state-active [&[aria-pressed]]:not-data-disabled:hover:text-foreground [&[aria-pressed]]:data-disabled:cursor-not-allowed [&[aria-pressed]]:data-disabled:opacity-50",
   "[&[aria-pressed]]:after:absolute [&[aria-pressed]]:after:inset-x-0 [&[aria-pressed]]:after:top-1/2 [&[aria-pressed]]:after:h-hit-min [&[aria-pressed]]:after:-translate-y-1/2 [&[aria-pressed]]:pointer-coarse:after:h-hit-coarse",
 ]
 
@@ -125,7 +125,7 @@ export function ChipSegment({
     type,
     "aria-label": label,
     className: cn(
-      "relative inline-flex h-5.5 min-w-hit-min pointer-coarse:min-w-hit-coarse items-center justify-center gap-1 whitespace-nowrap border-control-border border-s px-1.5 text-muted-foreground last:rounded-e-sm enabled:cursor-pointer enabled:hover:bg-foreground/7 enabled:hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:size-3.5 data-popup-open:bg-foreground/7 data-popup-open:text-foreground [&_[data-slot=chip-name]]:text-foreground",
+      "relative inline-flex h-5.5 min-w-hit-min pointer-coarse:min-w-hit-coarse items-center justify-center gap-1 whitespace-nowrap border-control-border border-s px-1.5 text-muted-foreground last:rounded-e-sm enabled:cursor-pointer enabled:hover:bg-state-active enabled:hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:size-3.5 data-popup-open:bg-state-active data-popup-open:text-foreground [&_[data-slot=chip-name]]:text-foreground",
       "focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
       "after:absolute after:inset-x-0 after:top-1/2 after:h-hit-min after:-translate-y-1/2 pointer-coarse:after:h-hit-coarse",
       className
@@ -174,7 +174,7 @@ export function ChipAction({
             type={type}
             aria-label={label}
             className={cn(
-              "relative inline-flex size-5.5 shrink-0 items-center justify-center rounded-sm text-muted-foreground enabled:cursor-pointer enabled:hover:bg-foreground/7 enabled:hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:size-3",
+              "relative inline-flex size-5.5 shrink-0 items-center justify-center rounded-sm text-muted-foreground enabled:cursor-pointer enabled:hover:bg-state-active enabled:hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:size-3",
               "focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
               "after:absolute after:top-1/2 after:left-1/2 after:size-hit-min after:-translate-1/2 pointer-coarse:after:size-hit-coarse",
               className
