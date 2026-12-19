@@ -3,24 +3,24 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "0feaac7b8502f546adaa6945b0454c983e4d03460b25217ab1097a50826d21a9",
+      "fingerprint": "1bb84f941b609a6e83371855cf58580ed17ef6fa9c8c2b760b00f5bd499b50b1",
       "snapshot": {
         "DESIGN.md": "6bae651669b2741512ef5b7bc8483a9ab66d688f6fb872d9d7878fea389d9da6",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "adea5c84dcfcd8511849434f15f5b09fca8aac8cbcfd3419907023a72eb4eca7",
-        "registry/registry.json": "65ffd388f94ec85ccbfd623ee2661bbcfbf8df7f3f3acc49c6afa56eddbe7093",
+        "registry/registry.json": "d70522b6af287207646a741face5e9a40c023bcc925128d20fec99c7bc89cab5",
         "skills/using-design-system/SKILL.md": "ea792865b66a8805bdaf7bbb4a306bbfd4b910357c67b7be6676c5d40ecefe02",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "bdc91476b18fec660788405f6ffb87d8a15bf6e9",
+      "head": "b18091562447dc20368d0dfd10e2c0d174aaba21",
       "outcome": "no-change",
-      "reason": "The change folds HoldButton and ConfirmButton into Button's behaviour prop, fixes the hold duration and streak, and removes the button's right-to-left rules. The skill names no item, part, prop or text direction; it sends readers to each component's docs page for props, which now documents behaviour.",
+      "reason": "The button change moves the shimmer and streak to translate-only animations with the same look, props and loading behaviour; the skill's loading rules (placeholders at loaded size, nothing moves on load) and the planning records' loading scope still hold.",
       "evidence": [
-        "grep -i 'button|hold|confirm|rtl|right-to-left' on skills/using-design-system/SKILL.md and references/docs-index.md finds no button, prop or direction guidance; SKILL.md line 17 says to take part names and props from the docs site."
+        "Changed: registry/registry.json at b18091562447dc20368d0dfd10e2c0d174aaba21"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "12a40029930c00a39d106261bff9d572c79785f1303b07b00715e5c28ca0bfbb",
+      "fingerprint": "e611c50c447a2ac3af42f9a8d9907250e9d570591adf89cd584d2802ef1451e9",
       "snapshot": {
         "DESIGN.md": "6bae651669b2741512ef5b7bc8483a9ab66d688f6fb872d9d7878fea389d9da6",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
@@ -28,15 +28,15 @@
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "adea5c84dcfcd8511849434f15f5b09fca8aac8cbcfd3419907023a72eb4eca7",
-        "registry/registry.json": "65ffd388f94ec85ccbfd623ee2661bbcfbf8df7f3f3acc49c6afa56eddbe7093",
+        "registry/registry.json": "d70522b6af287207646a741face5e9a40c023bcc925128d20fec99c7bc89cab5",
         "skills/using-design-system/SKILL.md": "ea792865b66a8805bdaf7bbb4a306bbfd4b910357c67b7be6676c5d40ecefe02",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "bdc91476b18fec660788405f6ffb87d8a15bf6e9",
+      "head": "b18091562447dc20368d0dfd10e2c0d174aaba21",
       "outcome": "no-change",
-      "reason": "No skill or task is added or changed: the edit changes one registry item's props and visual treatment, which the artifacts do not enumerate.",
+      "reason": "The button change moves the shimmer and streak to translate-only animations with the same look, props and loading behaviour; the skill's loading rules (placeholders at loaded size, nothing moves on load) and the planning records' loading scope still hold.",
       "evidence": [
-        "_artifacts/skill_tree.yaml, domain_map.yaml and skill_spec.md describe registry components generally and list no individual item."
+        "Changed: registry/registry.json at b18091562447dc20368d0dfd10e2c0d174aaba21"
       ]
     },
     "source:.github/workflows/ci.yml": {
