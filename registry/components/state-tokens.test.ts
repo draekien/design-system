@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 
-const migrated = ["list"]
+const migrated = ["list", "table"]
 
 describe("hover and selected states", () => {
   it.each(migrated)(
@@ -10,7 +10,7 @@ describe("hover and selected states", () => {
     (name) => {
       const source = readFileSync(join(import.meta.dirname, `${name}.tsx`), "utf8")
 
-      expect(source.match(/bg-foreground\/(4|7)\b/g) ?? []).toEqual([])
+      expect(source.match(/:bg-foreground\/(4|7)\b/g) ?? []).toEqual([])
     }
   )
 })

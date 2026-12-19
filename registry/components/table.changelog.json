@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-19",
+    "description": "Hovered, selected and peeked rows and the hovered row menu button draw with bg-state-hover and bg-state-active instead of foreground/4 and foreground/7. They render the same; data-harmony on an ancestor now tints them. Install tokens again to get the two variables."
+  },
+  {
+    "date": "2026-12-19",
     "description": "Adds TableRowAction, the row's one action: a ghost icon button for the row's last cell, with a required label that its tooltip shows and screen readers hear before the row's name. It composes as the render of a menu, popover or dialog trigger, and renders a link through its own render. It appears on row hover or focus and always on a touch screen; a toggle or a trigger whose popup is open stays shown. In a table that sets a state prop it is not a tab stop: Tab on the focused row moves to it. A click inside a menu, popover or dialog that a row's control opens no longer follows the row's TableRowLink. Install button with table. No existing part or prop changes."
   },
   {
