@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
+import * as React from "react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { Button, ButtonCount } from "@/components/button.tsx"
 
@@ -53,6 +54,40 @@ describe("Button", () => {
     expect(button.getAttribute("aria-busy")).toBe("true")
     expect(button.getAttribute("aria-disabled")).toBe("true")
     expect(onClick).not.toHaveBeenCalled()
+  })
+
+  it("keeps a ref in its label on the visible label while loading and after", () => {
+    const labelRef = React.createRef<HTMLSpanElement>()
+    const label = (loading: boolean) => (
+      <Button loading={loading}>
+        <span ref={labelRef}>Save review</span>
+      </Button>
+    )
+    const { rerender } = render(label(false))
+
+    rerender(label(true))
+    expect(labelRef.current?.closest("[aria-hidden]")).toBeNull()
+
+    rerender(label(false))
+    expect(labelRef.current).toBe(screen.getByText("Save review"))
+  })
+
+  it("mounts each component in its label once when loading starts", () => {
+    const onMount = vi.fn()
+    function Tally(): React.ReactElement {
+      React.useEffect(onMount, [])
+      return <span>Save review</span>
+    }
+    const label = (loading: boolean) => (
+      <Button loading={loading}>
+        <Tally />
+      </Button>
+    )
+    const { rerender } = render(label(false))
+
+    rerender(label(true))
+
+    expect(onMount).toHaveBeenCalledOnce()
   })
 
   it("is skipped by Tab while disabled", async () => {
