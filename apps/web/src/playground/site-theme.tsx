@@ -35,7 +35,7 @@ export function SiteTheme(): null {
   const theme = usePlaygroundTheme()
   const hydrated = useHydrated()
   const overrideCss = React.useMemo(() => themeOverrideCss(theme.css), [theme.css])
-  const drawn = React.useRef(false)
+  const drawn = React.useRef<boolean>(false)
 
   React.useEffect(() => {
     if (hydrated) {
