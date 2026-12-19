@@ -50,10 +50,17 @@ export function SeedPalette({
       data-mood="vivid"
       aria-hidden="true"
       style={seed === undefined ? undefined : seedStyle(seed)}
-      className="inline-flex shrink-0 ring-1 ring-border"
+      className="inline-flex shrink-0 gap-0.5"
     >
       {paletteFills.map((fill) => (
-        <span key={fill} className={cn(square, fill)} />
+        <span
+          key={fill}
+          className={cn(
+            "rounded-checkbox [corner-shape:squircle] ring-1 ring-border ring-inset",
+            square,
+            fill
+          )}
+        />
       ))}
     </span>
   )
