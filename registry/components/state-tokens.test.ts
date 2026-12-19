@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 
-const migrated = ["list", "table", "card"]
+const migrated = ["list", "table", "card", "chip"]
 
 describe("hover and selected states", () => {
   it.each(migrated)(
