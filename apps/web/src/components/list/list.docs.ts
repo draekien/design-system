@@ -11,6 +11,7 @@ import type {
   ListGroupTrigger,
   ListPeek,
   ListRow,
+  ListRowAction,
   ListRowDescription,
   ListRowFact,
   ListRowId,
@@ -23,6 +24,7 @@ import type {
   ListRowSubject,
 } from "@/components/list.tsx"
 import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
+import { ListAction } from "./list-action.tsx"
 import { ListFigures } from "./list-figures.tsx"
 import { ListGroups } from "./list-groups.tsx"
 import { ListMissing } from "./list-missing.tsx"
@@ -119,6 +121,11 @@ export const listDocs: ComponentDocs = {
             ],
           },
           { name: "ListRowPeek", item: null, children: [] },
+          {
+            name: "ListRowAction",
+            item: null,
+            children: [],
+          },
         ],
       },
       {
@@ -177,6 +184,13 @@ export const listDocs: ComponentDocs = {
       description: "Use when a fact can fail to load or be hidden by role, and rows can preview.",
       Preview: ListMissing,
       source: requireSource(sources, "./list-missing.tsx"),
+    },
+    {
+      name: "list-action",
+      title: "Row action",
+      description: "Use when each row offers an action the caller takes without opening the item.",
+      Preview: ListAction,
+      source: requireSource(sources, "./list-action.tsx"),
     },
     {
       name: "list-groups",
@@ -336,6 +350,19 @@ export const listDocs: ComponentDocs = {
       name: "ListRowPeek",
       spreads: { label: "<button>", href: null },
       props: {} satisfies ApiTable<typeof ListRowPeek, "button">,
+    },
+    {
+      kind: "part",
+      name: "ListRowAction",
+      spreads: button,
+      props: {
+        render: renderProp,
+        label: {
+          type: "string",
+          required: true,
+          default: null,
+        },
+      } satisfies ApiTable<typeof ListRowAction, "button">,
     },
     {
       kind: "part",

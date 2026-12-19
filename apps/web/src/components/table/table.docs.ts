@@ -12,6 +12,7 @@ import type {
   TableHead,
   TableHeader,
   TableRow,
+  TableRowAction,
   TableRowExpand,
   TableRowLink,
   TableRowLoading,
@@ -20,6 +21,7 @@ import type {
 import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
 import { TableChildRows } from "./table-child-rows.tsx"
 import { TableGroups } from "./table-groups.tsx"
+import { TableRowActions } from "./table-row-actions.tsx"
 import { TableSortable } from "./table-sortable.tsx"
 import { TableTotals } from "./table-totals.tsx"
 
@@ -156,6 +158,7 @@ export const tableDocs: ComponentDocs = {
                   { name: "Entity", item: "entity", children: [] },
                   { name: "Figure", item: "figure", children: [] },
                   { name: "RelativeTime", item: "relative-time", children: [] },
+                  { name: "TableRowAction", item: null, children: [] },
                 ],
               },
             ],
@@ -207,6 +210,13 @@ export const tableDocs: ComponentDocs = {
       description: "Use when rows fall into groups that need their own totals or bulk selection.",
       Preview: TableGroups,
       source: requireSource(tableSources, "./table-groups.tsx"),
+    },
+    {
+      name: "table-row-actions",
+      title: "Row actions",
+      description: "Use when each row offers actions the caller takes without opening the record.",
+      Preview: TableRowActions,
+      source: requireSource(tableSources, "./table-row-actions.tsx"),
     },
   ],
   api: [
@@ -404,6 +414,19 @@ export const tableDocs: ComponentDocs = {
       name: "TableRowLink",
       spreads: { label: "<a>", href: null },
       props: { render: renderProp } satisfies ApiTable<typeof TableRowLink, "a">,
+    },
+    {
+      kind: "part",
+      name: "TableRowAction",
+      spreads: { label: "<button>", href: null },
+      props: {
+        render: renderProp,
+        label: {
+          type: "string",
+          required: true,
+          default: null,
+        },
+      } satisfies ApiTable<typeof TableRowAction, "button">,
     },
   ],
 }

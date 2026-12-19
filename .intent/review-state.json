@@ -3,40 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "0feaac7b8502f546adaa6945b0454c983e4d03460b25217ab1097a50826d21a9",
+      "fingerprint": "8b9e607187ffdec7ea57c63718b2c46de9113abc0d9d60a62564a4b1d40ded5e",
       "snapshot": {
-        "DESIGN.md": "6bae651669b2741512ef5b7bc8483a9ab66d688f6fb872d9d7878fea389d9da6",
+        "DESIGN.md": "8e1fcdc2ca793e47c1998a131a420529af80c8c4a3b893b86ef488ae83678d11",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
-        "docs/contexts/design-rules.md": "adea5c84dcfcd8511849434f15f5b09fca8aac8cbcfd3419907023a72eb4eca7",
-        "registry/registry.json": "65ffd388f94ec85ccbfd623ee2661bbcfbf8df7f3f3acc49c6afa56eddbe7093",
-        "skills/using-design-system/SKILL.md": "ea792865b66a8805bdaf7bbb4a306bbfd4b910357c67b7be6676c5d40ecefe02",
+        "docs/contexts/design-rules.md": "be09a884de75259599404d74f13bfac29c13d7254a5486dab2f3328d1a4f49fd",
+        "registry/registry.json": "4cf49dbb558dd1c7371ba43bbad39df2f5ae068e3643188d0dc50173420eedb9",
+        "skills/using-design-system/SKILL.md": "7f0558ea8518afa6ce95aecbc6c9ba133743c9dac82e184f4d4023f9012c00cc",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "bdc91476b18fec660788405f6ffb87d8a15bf6e9",
-      "outcome": "no-change",
-      "reason": "The change folds HoldButton and ConfirmButton into Button's behaviour prop, fixes the hold duration and streak, and removes the button's right-to-left rules. The skill names no item, part, prop or text direction; it sends readers to each component's docs page for props, which now documents behaviour.",
+      "head": "2d81ebcccc314aa2d373efdcb4eac705cc203b7d",
+      "outcome": "updated",
+      "reason": "SKILL.md restates the Clear rule and the action limits; added the row-action exception and the one-action-per-row rule from design-rules.md, and the row action to domain_map.yaml covers",
       "evidence": [
-        "grep -i 'button|hold|confirm|rtl|right-to-left' on skills/using-design-system/SKILL.md and references/docs-index.md finds no button, prop or direction guidance; SKILL.md line 17 says to take part names and props from the docs site."
+        "Changed: DESIGN.md, docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at 2d81ebcccc314aa2d373efdcb4eac705cc203b7d"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "12a40029930c00a39d106261bff9d572c79785f1303b07b00715e5c28ca0bfbb",
+      "fingerprint": "9561ac331905279731e2dd7714cf00290ae611adb0a61a36ef14d46019977e1d",
       "snapshot": {
-        "DESIGN.md": "6bae651669b2741512ef5b7bc8483a9ab66d688f6fb872d9d7878fea389d9da6",
+        "DESIGN.md": "8e1fcdc2ca793e47c1998a131a420529af80c8c4a3b893b86ef488ae83678d11",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
-        "_artifacts/domain_map.yaml": "add5c246ab57f17c28acd63dfa59c2322fd12c5789294356177ba3ad773af662",
+        "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
-        "docs/contexts/design-rules.md": "adea5c84dcfcd8511849434f15f5b09fca8aac8cbcfd3419907023a72eb4eca7",
-        "registry/registry.json": "65ffd388f94ec85ccbfd623ee2661bbcfbf8df7f3f3acc49c6afa56eddbe7093",
-        "skills/using-design-system/SKILL.md": "ea792865b66a8805bdaf7bbb4a306bbfd4b910357c67b7be6676c5d40ecefe02",
+        "docs/contexts/design-rules.md": "be09a884de75259599404d74f13bfac29c13d7254a5486dab2f3328d1a4f49fd",
+        "registry/registry.json": "4cf49dbb558dd1c7371ba43bbad39df2f5ae068e3643188d0dc50173420eedb9",
+        "skills/using-design-system/SKILL.md": "7f0558ea8518afa6ce95aecbc6c9ba133743c9dac82e184f4d4023f9012c00cc",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "bdc91476b18fec660788405f6ffb87d8a15bf6e9",
-      "outcome": "no-change",
-      "reason": "No skill or task is added or changed: the edit changes one registry item's props and visual treatment, which the artifacts do not enumerate.",
+      "head": "2d81ebcccc314aa2d373efdcb4eac705cc203b7d",
+      "outcome": "updated",
+      "reason": "SKILL.md restates the Clear rule and the action limits; added the row-action exception and the one-action-per-row rule from design-rules.md, and the row action to domain_map.yaml covers",
       "evidence": [
-        "_artifacts/skill_tree.yaml, domain_map.yaml and skill_spec.md describe registry components generally and list no individual item."
+        "Changed: DESIGN.md, _artifacts/domain_map.yaml, docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at 2d81ebcccc314aa2d373efdcb4eac705cc203b7d"
       ]
     },
     "source:.github/workflows/ci.yml": {

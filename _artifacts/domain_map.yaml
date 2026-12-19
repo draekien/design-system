@@ -29,6 +29,7 @@ skills:
             the Quiet Clear Precise Sleek principles,
             token-only styling and container-set spacing and radius,
             two actions then a menu,
+            one revealed ghost icon action per row,
             loading placeholders and result and error copy,
           ],
         failure_modes:

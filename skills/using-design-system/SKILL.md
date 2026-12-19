@@ -45,14 +45,15 @@ Choose a table when callers compare values down a column, a list when they scan 
 
 ## Principles for cases no rule covers
 
-Apply in this order: **Quiet** (draw nothing at rest the caller does not need at rest; reveal it on hover, focus or selection), **Clear** (every figure names its unit, every state shows its word, every control names its action), **Precise** (every part shares an edge or baseline with its neighbour), **Sleek** (4px padding around controls, 12px around content). Clear overrules Quiet: never hide a unit, a state's word or an action's name to draw less. When two principles conflict, the reading that is faster to scan for the top goal wins.
+Apply in this order: **Quiet** (draw nothing at rest the caller does not need at rest; reveal it on hover, focus or selection), **Clear** (every figure names its unit, every state shows its word, every control names its action), **Precise** (every part shares an edge or baseline with its neighbour), **Sleek** (4px padding around controls, 12px around content). Clear overrules Quiet: never hide a unit, a state's word or an action's name to draw less, except a row action, which its row reveals on hover or focus. When two principles conflict, the reading that is faster to scan for the top goal wins.
 
 ## Composition
 
 - Take every colour, radius, spacing, type, shadow, motion and layer value from a token, never a raw value such as an arbitrary size or a numeric z-index, so a change to the tokens restyles the whole app.
 - Set the gap between components on their container, picking the spacing token by how the neighbours relate: the same component repeated, parts of one record, or separate sections. A component carries no margin of its own, so it fits any container.
 - Take radius from the radius tokens, never a literal: a control takes the small radius; a container takes the large radius with 4px padding around controls or 12px around content, and media inside content runs to its edges, so corners never nest.
-- Put at most two actions in a bar, row or card, then a menu holding the rest with destructive actions last after a divider; each extra visible action adds a choice the caller must read.
+- Put at most two actions in a bar or card, then a menu holding the rest with destructive actions last after a divider; each extra visible action adds a choice the caller must read.
+- Give a list or table row at most one action, `ListRowAction` or `TableRowAction`: a 24px ghost icon button shown on row hover or focus, whose tooltip names it; put more than one behind it in a menu.
 - Use the accent colour only on what can be acted on and on the focus ring, so the accent always means "you can act here".
 - Show a state by shape and word, never by colour alone. A dot or initials drawn alone keep the word in the accessible name and in a hover card.
 - Give shadows only to layers that float above the page, such as hover cards, menus and peek; a shadow in the page flow reads as a layer that is not there.

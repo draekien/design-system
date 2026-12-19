@@ -3,6 +3,7 @@ import { Popover } from "@base-ui/react/popover"
 import { Tooltip } from "@base-ui/react/tooltip"
 import { useRender } from "@base-ui/react/use-render"
 import * as React from "react"
+import { Button, buttonClass } from "@/components/button"
 import { Card } from "@/components/card"
 import { Checkbox, type CheckboxProps } from "@/components/checkbox"
 import { cn } from "@/lib/cn"
@@ -48,7 +49,20 @@ const selectSelector = '[data-slot="list-row-select"]'
 
 const addSelector = '[data-slot="list-group-add"]'
 
+const actionSelector = "[data-list-row-action]:not([disabled])"
+
 const peekFocusSelector = "a[href], button:not([disabled]), input:not([disabled]), [tabindex='0']"
+
+function focusPeek(
+  event: React.KeyboardEvent<HTMLElement>,
+  peekRef: React.RefObject<HTMLDivElement | null>
+) {
+  const next = peekRef.current?.querySelector<HTMLElement>(peekFocusSelector)
+  if (next !== null && next !== undefined) {
+    event.preventDefault()
+    next.focus()
+  }
+}
 
 /** Props for {@link List}. */
 export type ListProps = Omit<useRender.ComponentProps<"ul">, "defaultValue"> & {
@@ -265,14 +279,18 @@ export function List({
         focusTarget(targets.at(-1))
         return
       case "Tab": {
-        const next = event.shiftKey
-          ? null
-          : target.kind === "group"
+        if (event.shiftKey) {
+          return
+        }
+        const next =
+          target.kind === "group"
             ? line?.querySelector<HTMLElement>(addSelector)
-            : peekRef.current?.querySelector<HTMLElement>(peekFocusSelector)
-        if (next !== null && next !== undefined) {
+            : line?.querySelector<HTMLElement>(actionSelector)
+        next?.focus()
+        if (next !== null && next !== undefined && document.activeElement === next) {
           event.preventDefault()
-          next.focus()
+        } else if (target.kind === "record") {
+          focusPeek(event, peekRef)
         }
         return
       }
@@ -321,6 +339,26 @@ export function List({
     props: mergeProps<"ul">(
       {
         className: cn("@container flex flex-col", className),
+        onFocus: (event) => {
+          const value =
+            event.target instanceof Element && event.target.matches(actionSelector)
+              ? event.target.closest(rowSelector)?.querySelector<HTMLElement>(linkSelector)?.dataset
+                  .value
+              : undefined
+          if (value !== undefined) {
+            setActiveValue(value)
+          }
+        },
+        onKeyDown: (event) => {
+          const isActionTab =
+            event.key === "Tab" &&
+            !event.shiftKey &&
+            event.target instanceof Element &&
+            event.target.matches(actionSelector)
+          if (isActionTab) {
+            focusPeek(event, peekRef)
+          }
+        },
       },
       props
     ),
@@ -400,6 +438,10 @@ export function ListRow({ value, render, className, ...props }: ListRowProps): R
   const nameId = React.useId()
   const isSelected = list.selectedValues.includes(value)
   const isPeeked = list.peekValue === value
+  const context = React.useMemo<ListRowContextValue>(
+    () => ({ kind: "record", value, nameId, isSelected, isPeeked }),
+    [value, nameId, isSelected, isPeeked]
+  )
 
   const element = useRender({
     defaultTagName: "li",
@@ -409,7 +451,7 @@ export function ListRow({ value, render, className, ...props }: ListRowProps): R
       {
         className: cn(
           rowClass,
-          "hover:bg-foreground/4 data-[selected]:bg-foreground/4 data-[selected]:hover:bg-foreground/7 has-[[data-slot=list-row-link]:focus-visible]:bg-foreground/4 has-[[data-slot=list-row-link]:focus-visible]:inset-ring has-[[data-slot=list-row-link]:focus-visible]:inset-ring-ring/40 data-peeked:bg-foreground/4 data-peeked:inset-ring data-peeked:inset-ring-ring/40",
+          "hover:bg-foreground/4 data-[selected]:bg-foreground/4 data-[selected]:hover:bg-foreground/7 has-[[data-slot=list-row-link]:focus-visible]:bg-foreground/4 has-[[data-slot=list-row-link]:focus-visible]:inset-ring has-[[data-slot=list-row-link]:focus-visible]:inset-ring-ring/40 has-[[data-list-row-action]:focus-visible]:bg-foreground/4 data-peeked:bg-foreground/4 data-peeked:inset-ring data-peeked:inset-ring-ring/40",
           className
         ),
       },
@@ -417,11 +459,7 @@ export function ListRow({ value, render, className, ...props }: ListRowProps): R
     ),
   })
 
-  return (
-    <ListRowContext.Provider value={{ kind: "record", value, nameId, isSelected, isPeeked }}>
-      {element}
-    </ListRowContext.Provider>
-  )
+  return <ListRowContext.Provider value={context}>{element}</ListRowContext.Provider>
 }
 
 /**
@@ -548,7 +586,7 @@ export function ListRowPeek({ className, ...props }: ListRowPeekProps): React.Re
                 onClick: () => list.onTogglePeek(row.value),
                 className: cn(
                   peekClass,
-                  "invisible cursor-pointer text-muted-foreground outline-none transition-colors hover:bg-foreground/7 hover:text-foreground aria-expanded:visible aria-expanded:text-foreground pointer-coarse:visible group-hover/list-row:visible group-has-[[data-slot=list-row-link]:focus-visible]/list-row:visible",
+                  "invisible cursor-pointer text-muted-foreground outline-none transition-colors hover:bg-foreground/7 hover:text-foreground aria-expanded:visible aria-expanded:text-foreground pointer-coarse:visible group-hover/list-row:visible group-has-[[data-slot=list-row-link]:focus-visible]/list-row:visible group-has-[[data-list-row-action]:focus-visible]/list-row:visible",
                   className
                 ),
               },
@@ -576,6 +614,85 @@ export function ListRowPeek({ className, ...props }: ListRowPeekProps): React.Re
         <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
           <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
             Peek · Space
+          </Tooltip.Popup>
+        </Tooltip.Positioner>
+      </Tooltip.Portal>
+    </Tooltip.Root>
+  )
+}
+
+const actionMarker = { "data-list-row-action": "", "data-slot": "button", "data-variant": "ghost" }
+
+const actionClass = cn(
+  buttonClass({ variant: "ghost", size: "icon-sm" }),
+  "ms-related text-muted-foreground opacity-0 hover:text-foreground focus-visible:opacity-100 aria-expanded:text-foreground aria-expanded:opacity-100 aria-pressed:text-foreground pointer-coarse:size-11 pointer-coarse:opacity-100 pointer-coarse:after:hidden group-hover/list-row:opacity-100 group-has-[[data-slot=list-row-link]:focus-visible]/list-row:opacity-100 [&[aria-pressed]]:opacity-100"
+)
+
+/** Props for {@link ListRowAction}. */
+export type ListRowActionProps = Omit<useRender.ComponentProps<"button">, "render" | "disabled"> & {
+  /** What the action does, such as "Send reminder"; its tooltip shows it. */
+  label: string
+} & (
+    | { render?: undefined; disabled?: boolean | undefined }
+    | {
+        /** Set `disabled` on this element, not on the action. */
+        render: useRender.ComponentProps<"button">["render"]
+        disabled?: never
+      }
+  )
+
+/**
+ * The row's one action, a ghost icon button holding the icon you pass as children. Render it as
+ * the `render` of a menu, popover or dialog trigger, or pass a link through its own `render`; put
+ * more than one action in a menu. It is not a tab stop: Tab on the focused row moves to it, then
+ * into an open `ListPeek`. Screen readers hear its label followed by the row's name.
+ */
+export function ListRowAction({
+  label,
+  render,
+  disabled,
+  className,
+  children,
+  ref,
+  ...props
+}: ListRowActionProps): React.ReactElement {
+  const row = useListRow("ListRowAction")
+  const labelId = React.useId()
+
+  if (row.kind === "group") {
+    throw new Error("ListRowAction must be rendered inside a ListRow or ListRowLoading.")
+  }
+  if (row.kind === "loading") {
+    return <span className={cn(selectClass, "ms-related")} />
+  }
+
+  return (
+    <Tooltip.Root disabled={props["aria-expanded"] === true}>
+      <Tooltip.Trigger
+        delay={300}
+        render={
+          render ?? <Button variant="ghost" size="icon-sm" aria-label={label} disabled={disabled} />
+        }
+        ref={ref}
+        {...mergeProps<"button">(
+          {
+            "aria-labelledby": `${labelId} ${row.nameId}`,
+            className: cn(actionClass, className),
+          },
+          props,
+          { tabIndex: -1 }
+        )}
+        {...actionMarker}
+      >
+        <span id={labelId} className="sr-only">
+          {label}
+        </span>
+        {children}
+      </Tooltip.Trigger>
+      <Tooltip.Portal>
+        <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
+          <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
+            {label}
           </Tooltip.Popup>
         </Tooltip.Positioner>
       </Tooltip.Portal>

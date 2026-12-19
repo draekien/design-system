@@ -43,7 +43,7 @@ Four principles decide any case no rule covers, in this order: Quiet first, then
 | Precise | Every part sits in the column and on the edge it belongs to. | The part shares a left edge or a baseline with the part above or below it. |
 | Sleek | A container is no thicker than its contents need: 4px of padding around controls, 12px around content. | The container's padding and radius match one row of the container table under Radius. |
 
-Clear overrules Quiet: never hide a unit, a state's word or an action's name to draw less.
+Clear overrules Quiet: never hide a unit, a state's word or an action's name to draw less, except a row action, which its row reveals on hover or focus.
 
 ## Sources
 
@@ -98,6 +98,8 @@ A drawer that shows peek returns focus to the row that opened it. Stories: list.
 A description is one line after the name, in rank 1 and in a status or entity; it truncates and hides before the name does. Stories: list, record-card.
 
 A row is selectable only when it draws a selection checkbox. Stories: list, table.
+
+An action in a list row or table row is a ghost icon button, 24px, shown on row hover or focus and always on a touch screen; a toggle or a trigger whose popup is open stays shown. Its tooltip names the action and its key when it has one; a row with more than one action puts them in a menu behind one. This is this design system's own decision. Stories: list, table.
 
 ## Grouping and nesting
 
