@@ -2,6 +2,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { Tooltip } from "@base-ui/react/tooltip"
 import { useRender } from "@base-ui/react/use-render"
 import * as React from "react"
+import { Button, buttonClass } from "@/components/button"
 import { Checkbox, type CheckboxProps } from "@/components/checkbox"
 import { cn } from "@/lib/cn"
 
@@ -83,6 +84,8 @@ const rowSelector = "tbody > tr[data-value]"
 const linkSelector = '[data-slot="table-row-link"]'
 
 const selectSelector = '[data-slot="table-row-select"]'
+
+const actionSelector = "[data-table-row-action]:not([disabled])"
 
 /** Props for {@link Table}. */
 export type TableProps = useRender.ComponentProps<"table"> & {
@@ -421,6 +424,14 @@ export function Table({
         event.preventDefault()
         focusRow(rows, rows.at(-1))
         return
+      case "Tab": {
+        const action = event.shiftKey ? null : row.querySelector<HTMLElement>(actionSelector)
+        action?.focus()
+        if (action !== null && document.activeElement === action) {
+          event.preventDefault()
+        }
+        return
+      }
       case "Escape":
         if (peekValue !== null) {
           setPeekValue(null)
@@ -632,9 +643,10 @@ const staticRowClass: Record<Section, string> = {
 }
 
 function handleRowClick(event: React.MouseEvent<HTMLTableRowElement>) {
-  const isControl =
-    event.target instanceof Element &&
-    event.target.closest("a, button, input, label, [role='checkbox']") !== null
+  if (!(event.target instanceof Element) || !event.currentTarget.contains(event.target)) {
+    return
+  }
+  const isControl = event.target.closest("a, button, input, label, [role='checkbox']") !== null
   if (isControl || window.getSelection()?.isCollapsed === false) {
     return
   }
@@ -698,7 +710,9 @@ function useBodyRow(
         "aria-labelledby": nameId,
         "aria-keyshortcuts": rowKeyShortcuts,
         onFocus: (event) => {
-          if (event.target === event.currentTarget) {
+          const isRowOrAction =
+            event.target === event.currentTarget || event.target.matches(actionSelector)
+          if (isRowOrAction) {
             store.getState().onRowFocus(value)
           }
         },
@@ -767,7 +781,7 @@ function BodyRow({
           "has-data-[slot=table-row-link]:cursor-pointer data-opens:cursor-pointer outline-none focus-visible:*:first:before:inset-ring focus-visible:*:first:before:inset-ring-ring/40 data-peeked:*:first:before:inset-ring data-peeked:*:first:before:inset-ring-ring/40",
           kind === "group"
             ? "h-9 *:first:before:bg-muted/40 hover:*:first:before:bg-muted/70 pointer-coarse:h-11"
-            : "h-11 hover:*:first:before:bg-foreground/4 focus-visible:*:first:before:bg-foreground/4 data-peeked:*:first:before:bg-foreground/4 aria-selected:*:first:before:bg-foreground/4 aria-selected:hover:*:first:before:bg-foreground/7",
+            : "h-11 hover:*:first:before:bg-foreground/4 focus-visible:*:first:before:bg-foreground/4 data-peeked:*:first:before:bg-foreground/4 aria-selected:*:first:before:bg-foreground/4 aria-selected:hover:*:first:before:bg-foreground/7 has-[[data-table-row-action]:focus-visible]:*:first:before:bg-foreground/4",
           className
         ),
       },
@@ -1206,6 +1220,90 @@ export function TableRowExpand({ className, ...props }: TableRowExpandProps): Re
         <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
           <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
             {row.isExpanded ? "Collapse · ←" : "Expand · →"}
+          </Tooltip.Popup>
+        </Tooltip.Positioner>
+      </Tooltip.Portal>
+    </Tooltip.Root>
+  )
+}
+
+const actionMarker = { "data-table-row-action": "", "data-slot": "button", "data-variant": "ghost" }
+
+const actionClass = cn(
+  buttonClass({ variant: "ghost", size: "icon-sm" }),
+  "text-muted-foreground opacity-0 hover:text-foreground focus-visible:opacity-100 aria-expanded:text-foreground aria-expanded:opacity-100 aria-pressed:text-foreground pointer-coarse:size-11 pointer-coarse:opacity-100 pointer-coarse:after:hidden group-hover/table-row:opacity-100 group-focus-visible/table-row:opacity-100 [&[aria-pressed]]:opacity-100"
+)
+
+/** Props for {@link TableRowAction}. */
+export type TableRowActionProps = Omit<
+  useRender.ComponentProps<"button">,
+  "render" | "disabled"
+> & {
+  /** What the action does, such as "Send reminder"; its tooltip shows it. */
+  label: string
+} & (
+    | { render?: undefined; disabled?: boolean | undefined }
+    | {
+        /** Set `disabled` on this element, not on the action. */
+        render: useRender.ComponentProps<"button">["render"]
+        disabled?: never
+      }
+  )
+
+/**
+ * The row's one action, a ghost icon button holding the icon you pass as children; put it in the
+ * row's last `TableCell`, under a `TableHead` whose name only screen readers read. Render it as the
+ * `render` of a menu, popover or dialog trigger, or pass a link through its own `render`; put more
+ * than one action in a menu. In a table that sets a state prop it is not a tab stop: Tab on the
+ * focused row moves to it. Screen readers hear its label followed by the row's name.
+ */
+export function TableRowAction({
+  label,
+  render,
+  disabled,
+  className,
+  children,
+  ref,
+  ...props
+}: TableRowActionProps): React.ReactElement {
+  const row = useBodyRowPart("TableRowAction")
+  const { isInteractive } = useTableConfig()
+  const labelId = React.useId()
+
+  if (row.kind === "group") {
+    throw new Error("TableRowAction must be rendered inside a TableRow or TableRowLoading.")
+  }
+  if (row.kind === "loading") {
+    return <span className={controlClass} />
+  }
+
+  return (
+    <Tooltip.Root disabled={props["aria-expanded"] === true}>
+      <Tooltip.Trigger
+        delay={300}
+        render={
+          render ?? <Button variant="ghost" size="icon-sm" aria-label={label} disabled={disabled} />
+        }
+        ref={ref}
+        {...mergeProps<"button">(
+          {
+            "aria-labelledby": `${labelId} ${row.nameId}`,
+            className: cn(actionClass, className),
+          },
+          props,
+          isInteractive ? { tabIndex: -1 } : {}
+        )}
+        {...actionMarker}
+      >
+        <span id={labelId} className="sr-only">
+          {label}
+        </span>
+        {children}
+      </Tooltip.Trigger>
+      <Tooltip.Portal>
+        <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
+          <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
+            {label}
           </Tooltip.Popup>
         </Tooltip.Positioner>
       </Tooltip.Portal>

@@ -189,7 +189,8 @@
         "draekien/design-system/tokens",
         "draekien/design-system/cn",
         "draekien/design-system/card",
-        "draekien/design-system/checkbox"
+        "draekien/design-system/checkbox",
+        "draekien/design-system/button"
       ],
       "files": [
         {
@@ -198,11 +199,11 @@
           "target": "@components/list.tsx"
         }
       ],
-      "docs": "Install tokens first. Compose every row with the same parts: ListRowLink holding ListRowSubject and one ListRowFact per fact, at most eight. Render one ListPeek inside List with aria-label and the id the rows' aria-controls names. Show the key hints in text near the list and point aria-describedby at them. Playground: https://design-system.wpei.me/playground/components/list",
+      "docs": "Install tokens first. Compose every row with the same parts: ListRowLink holding ListRowSubject and one ListRowFact per fact, at most eight. Put a row's action in ListRowAction with a label and an icon; put more actions in a menu it triggers. Render one ListPeek inside List with aria-label and the id the rows' aria-controls names. Show the key hints in text near the list and point aria-describedby at them. Playground: https://design-system.wpei.me/playground/components/list",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
-        "critiqued": "2026-11-29"
+        "critiqued": "2026-12-19"
       }
     },
     {
@@ -216,7 +217,8 @@
       "registryDependencies": [
         "draekien/design-system/tokens",
         "draekien/design-system/cn",
-        "draekien/design-system/checkbox"
+        "draekien/design-system/checkbox",
+        "draekien/design-system/button"
       ],
       "files": [
         {
@@ -225,11 +227,11 @@
           "target": "@components/table.tsx"
         }
       ],
-      "docs": "Install tokens first. Table holds TableCaption, then TableHeader, TableBody and TableFooter of TableRow with TableHead and TableCell. Set sort, expandedValues, selectedValues or peekValue for a treegrid with one tab stop, and give every body TableRow a value. You sort the rows and render peek yourself. Mark a column's head and cells alike with narrow. Playground: https://design-system.wpei.me/playground/components/table",
+      "docs": "Install tokens first. Table holds TableCaption, then TableHeader, TableBody and TableFooter of TableRow with TableHead and TableCell. Set sort, expandedValues, selectedValues or peekValue for a treegrid with one tab stop, and give every body TableRow a value. You sort the rows and render peek yourself. Put a row's action in TableRowAction in its last cell, with a label and an icon; put more actions in a menu it triggers. Mark a column's head and cells alike with narrow. Playground: https://design-system.wpei.me/playground/components/table",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
-        "critiqued": "2026-10-22"
+        "critiqued": "2026-12-19"
       }
     },
     {

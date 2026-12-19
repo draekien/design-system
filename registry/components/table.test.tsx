@@ -1,3 +1,4 @@
+import { Menu } from "@base-ui/react/menu"
 import { render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import * as React from "react"
@@ -14,6 +15,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TableRowAction,
   TableRowExpand,
   TableRowLink,
   TableRowLoading,
@@ -486,5 +488,242 @@ describe("Table", () => {
     expect(screen.queryByRole("row")).toBeNull()
     expect(screen.queryByText("Customer")).toBeNull()
     expect(screen.queryByText("Amount")).toBeNull()
+  })
+})
+
+const bell = (
+  <svg viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M4 11V7a4 4 0 0 1 8 0v4l1 1.5H3L4 11Z" />
+  </svg>
+)
+
+function ActionTable({
+  isInteractive,
+  onOpen,
+  onRemind,
+}: {
+  isInteractive: boolean
+  onOpen: (id: string) => void
+  onRemind: (id: string) => void
+}) {
+  return (
+    <>
+      <Table onSelectedValuesChange={isInteractive ? vi.fn() : undefined}>
+        <TableCaption>Invoices</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Customer</TableHead>
+            <TableHead>
+              <span className="sr-only">Actions</span>
+            </TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {invoices.map((invoice) => (
+            <TableRow key={invoice.id} value={invoice.id}>
+              <TableHead>
+                <TableRowLink
+                  href={`/invoices/${invoice.id}`}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    onOpen(invoice.id)
+                  }}
+                >
+                  {invoice.customer}
+                </TableRowLink>
+              </TableHead>
+              <TableCell>
+                <TableRowAction label="Send reminder" onClick={() => onRemind(invoice.id)}>
+                  {bell}
+                </TableRowAction>
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+      <button type="button">After the table</button>
+    </>
+  )
+}
+
+describe("TableRowAction", () => {
+  it("makes a clicked action's row the tab stop, so Shift+Tab returns to that row", async () => {
+    const user = userEvent.setup()
+    render(<ActionTable isInteractive onOpen={vi.fn()} onRemind={vi.fn()} />)
+
+    await user.click(screen.getByRole("button", { name: "Send reminder Birch & Co" }))
+    await user.tab({ shift: true })
+    expect(document.activeElement).toBe(row("Birch & Co"))
+  })
+
+  it("takes disabled from its render element, not from its own props", () => {
+    expect(
+      // @ts-expect-error a render element carries its own disabled
+      <TableRowAction label="Send reminder" disabled render={<button type="button" />} />
+    ).toBeDefined()
+  })
+
+  it("disables the button and ignores clicks when disabled", async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+    render(
+      <Table>
+        <TableBody>
+          <TableRow value="INV-104">
+            <TableHead>Acme Pty Ltd</TableHead>
+            <TableCell>
+              <TableRowAction label="Send reminder" disabled onClick={onClick}>
+                {bell}
+              </TableRowAction>
+            </TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    )
+    const button = screen.getByRole("button", { name: "Send reminder Acme Pty Ltd" })
+
+    await user.click(button)
+    expect(button).toHaveProperty("disabled", true)
+    expect(onClick).not.toHaveBeenCalled()
+  })
+
+  it("runs on a click, named after its label and the row, without opening the row", async () => {
+    const user = userEvent.setup()
+    const onOpen = vi.fn()
+    const onRemind = vi.fn()
+    render(<ActionTable isInteractive onOpen={onOpen} onRemind={onRemind} />)
+
+    await user.click(screen.getByRole("button", { name: "Send reminder Birch & Co" }))
+    expect(onRemind).toHaveBeenCalledWith("INV-105")
+    expect(onOpen).not.toHaveBeenCalled()
+  })
+
+  it("moves Tab from the focused row to its action, then out of the table", async () => {
+    const user = userEvent.setup()
+    render(<ActionTable isInteractive onOpen={vi.fn()} onRemind={vi.fn()} />)
+
+    await user.tab()
+    await user.keyboard("{ArrowDown}")
+    expect(document.activeElement).toBe(row("Birch & Co"))
+
+    await user.tab()
+    expect(document.activeElement).toBe(
+      screen.getByRole("button", { name: "Send reminder Birch & Co" })
+    )
+
+    await user.tab()
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "After the table" }))
+  })
+
+  it("stays out of the tab order when rendered as a menu trigger", async () => {
+    const user = userEvent.setup()
+    render(
+      <>
+        <Table onSelectedValuesChange={vi.fn()}>
+          <TableBody>
+            {invoices.map((invoice) => (
+              <TableRow key={invoice.id} value={invoice.id}>
+                <TableHead>{invoice.customer}</TableHead>
+                <TableCell>
+                  <Menu.Root>
+                    <Menu.Trigger
+                      render={<TableRowAction label="More actions">{bell}</TableRowAction>}
+                    />
+                  </Menu.Root>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+        <button type="button">After the table</button>
+      </>
+    )
+
+    await user.tab()
+    await user.tab()
+    expect(document.activeElement).toBe(
+      screen.getByRole("button", { name: "More actions Acme Pty Ltd" })
+    )
+    await user.tab()
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "After the table" }))
+  })
+
+  it("runs a menu item without opening the row", async () => {
+    const user = userEvent.setup()
+    const onOpen = vi.fn()
+    const onRemind = vi.fn()
+    render(
+      <Table onSelectedValuesChange={vi.fn()}>
+        <TableBody>
+          <TableRow value="INV-104">
+            <TableHead>
+              <TableRowLink
+                href="/invoices/INV-104"
+                onClick={(event) => {
+                  event.preventDefault()
+                  onOpen()
+                }}
+              >
+                Acme Pty Ltd
+              </TableRowLink>
+            </TableHead>
+            <TableCell>
+              <Menu.Root>
+                <Menu.Trigger
+                  render={<TableRowAction label="More actions">{bell}</TableRowAction>}
+                />
+                <Menu.Portal>
+                  <Menu.Positioner>
+                    <Menu.Popup>
+                      <Menu.Item onClick={onRemind}>Send reminder</Menu.Item>
+                    </Menu.Popup>
+                  </Menu.Positioner>
+                </Menu.Portal>
+              </Menu.Root>
+            </TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    )
+
+    await user.click(screen.getByRole("button", { name: "More actions Acme Pty Ltd" }))
+    await user.click(await screen.findByRole("menuitem", { name: "Send reminder" }))
+    expect(onRemind).toHaveBeenCalledOnce()
+    expect(onOpen).not.toHaveBeenCalled()
+  })
+
+  it("is a tab stop in a table that sets no state", async () => {
+    const user = userEvent.setup()
+    render(<ActionTable isInteractive={false} onOpen={vi.fn()} onRemind={vi.fn()} />)
+
+    await user.tab()
+    expect(document.activeElement).toBe(
+      screen.getByRole("button", { name: "Send reminder Acme Pty Ltd" })
+    )
+  })
+
+  it("draws a control only in the loaded row, not in the loading row", () => {
+    render(
+      <Table>
+        <TableBody>
+          <TableRow value="INV-104">
+            <TableHead>Acme Pty Ltd</TableHead>
+            <TableCell>
+              <TableRowAction label="Send reminder">{bell}</TableRowAction>
+            </TableCell>
+          </TableRow>
+          <TableRowLoading>
+            <TableHead>Birch &amp; Co</TableHead>
+            <TableCell>
+              <TableRowAction label="Send reminder">{bell}</TableRowAction>
+            </TableCell>
+          </TableRowLoading>
+        </TableBody>
+      </Table>
+    )
+
+    expect(screen.getAllByRole("button", { hidden: true })).toEqual([
+      screen.getByRole("button", { name: "Send reminder Acme Pty Ltd" }),
+    ])
   })
 })

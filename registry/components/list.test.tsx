@@ -1,3 +1,4 @@
+import { Menu } from "@base-ui/react/menu"
 import { render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import type * as React from "react"
@@ -13,6 +14,7 @@ import {
   ListGroupTrigger,
   ListPeek,
   ListRow,
+  ListRowAction,
   ListRowDescription,
   ListRowFact,
   ListRowId,
@@ -672,5 +674,288 @@ describe("ListGroup", () => {
 
     await user.tab()
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Add to Approved" }))
+  })
+})
+
+const bell = (
+  <svg viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M4 11V7a4 4 0 0 1 8 0v4l1 1.5H3L4 11Z" />
+  </svg>
+)
+
+function renderActionList({ onRun = vi.fn(), withPeek = false } = {}) {
+  render(
+    <>
+      <List aria-label="Records">
+        {records.map((record) => (
+          <ListRow key={record.id} value={record.id}>
+            <ListRowLink href={`/records/${record.id}`}>
+              <ListRowSubject>
+                <ListRowName>{record.title}</ListRowName>
+              </ListRowSubject>
+            </ListRowLink>
+            <ListRowPeek />
+            <ListRowAction label="Send reminder" onClick={() => onRun(record.id)}>
+              {bell}
+            </ListRowAction>
+          </ListRow>
+        ))}
+        {withPeek ? (
+          <ListPeek aria-label="Peek">
+            <PeekedTitle />
+          </ListPeek>
+        ) : null}
+      </List>
+      <button type="button">After the list</button>
+    </>
+  )
+  return { onRun }
+}
+
+function actionButton(title: string) {
+  return screen.getByRole("button", { name: `Send reminder ${title}` })
+}
+
+function renderOneRow(action: React.ReactNode) {
+  render(
+    <List aria-label="Records">
+      <ListRow value="REC-104">
+        <ListRowLink href="/records/REC-104">
+          <ListRowSubject>
+            <ListRowName>Quarterly access review</ListRowName>
+          </ListRowSubject>
+        </ListRowLink>
+        {action}
+      </ListRow>
+    </List>
+  )
+}
+
+describe("ListRowAction", () => {
+  it("makes a clicked action's row the tab stop, so Shift+Tab returns to that row", async () => {
+    const user = userEvent.setup()
+    renderActionList()
+
+    await user.click(actionButton("Vendor contract renewal"))
+    await user.tab({ shift: true })
+    expect(document.activeElement).toBe(link("Vendor contract renewal"))
+  })
+
+  it("takes disabled from its render element, not from its own props", async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+    renderOneRow(
+      <ListRowAction
+        label="Send reminder"
+        render={<button type="button" disabled />}
+        onClick={onClick}
+      >
+        {bell}
+      </ListRowAction>
+    )
+    expect(
+      // @ts-expect-error a render element carries its own disabled
+      <ListRowAction label="Send reminder" disabled render={<button type="button" />} />
+    ).toBeDefined()
+    const button = screen.getByRole("button", { name: "Send reminder Quarterly access review" })
+
+    await user.click(button)
+    expect(button).toHaveProperty("disabled", true)
+    expect(onClick).not.toHaveBeenCalled()
+  })
+
+  it("disables the button and ignores clicks when disabled", async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+    renderOneRow(
+      <ListRowAction label="Send reminder" disabled onClick={onClick}>
+        {bell}
+      </ListRowAction>
+    )
+    const button = screen.getByRole("button", { name: "Send reminder Quarterly access review" })
+
+    await user.click(button)
+    expect(button).toHaveProperty("disabled", true)
+    expect(onClick).not.toHaveBeenCalled()
+  })
+
+  it("names the button after its label and the row, and runs it on a click", async () => {
+    const user = userEvent.setup()
+    const { onRun } = renderActionList()
+
+    await user.click(actionButton("Retention policy update"))
+    expect(onRun).toHaveBeenCalledWith("REC-103")
+  })
+
+  it("keeps the list one tab stop: Tab moves from the focused row to its action, then out", async () => {
+    const user = userEvent.setup()
+    renderActionList()
+
+    await user.tab()
+    await user.keyboard("{ArrowDown}")
+    expect(document.activeElement).toBe(link("Retention policy update"))
+
+    await user.tab()
+    expect(document.activeElement).toBe(actionButton("Retention policy update"))
+
+    await user.tab()
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "After the list" }))
+
+    await user.tab({ shift: true })
+    expect(document.activeElement).toBe(link("Retention policy update"))
+  })
+
+  it("moves Tab from the action into an open peek card", async () => {
+    const user = userEvent.setup()
+    renderActionList({ withPeek: true })
+    await user.tab()
+    await user.keyboard(" ")
+    const card = await screen.findByRole("dialog", { name: "Peek" })
+
+    await user.tab()
+    expect(document.activeElement).toBe(actionButton("Quarterly access review"))
+
+    await user.tab()
+    expect(card.contains(document.activeElement)).toBe(true)
+  })
+
+  it("stays out of the tab order when rendered as a menu trigger", async () => {
+    const user = userEvent.setup()
+    render(
+      <>
+        <List aria-label="Records">
+          {records.map((record) => (
+            <ListRow key={record.id} value={record.id}>
+              <ListRowLink href={`/records/${record.id}`}>
+                <ListRowSubject>
+                  <ListRowName>{record.title}</ListRowName>
+                </ListRowSubject>
+              </ListRowLink>
+              <Menu.Root>
+                <Menu.Trigger render={<ListRowAction label="More actions">{bell}</ListRowAction>} />
+              </Menu.Root>
+            </ListRow>
+          ))}
+        </List>
+        <button type="button">After the list</button>
+      </>
+    )
+
+    await user.tab()
+    await user.tab()
+    expect(document.activeElement).toBe(
+      screen.getByRole("button", { name: "More actions Quarterly access review" })
+    )
+    await user.tab()
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "After the list" }))
+  })
+
+  it("opens a menu when rendered as a menu trigger", async () => {
+    const user = userEvent.setup()
+    renderOneRow(
+      <Menu.Root>
+        <Menu.Trigger render={<ListRowAction label="Actions">{bell}</ListRowAction>} />
+        <Menu.Portal>
+          <Menu.Positioner>
+            <Menu.Popup>
+              <Menu.Item>Archive</Menu.Item>
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
+      </Menu.Root>
+    )
+    const trigger = screen.getByRole("button", { name: "Actions Quarterly access review" })
+
+    await user.click(trigger)
+    expect(await screen.findByRole("menuitem", { name: "Archive" })).toBeDefined()
+    expect(trigger.getAttribute("aria-expanded")).toBe("true")
+  })
+
+  it("renders a link through render", () => {
+    renderOneRow(
+      <ListRowAction label="Open in new tab" render={<a href="/records/REC-104" />}>
+        {bell}
+      </ListRowAction>
+    )
+
+    expect(
+      screen
+        .getByRole("link", { name: "Open in new tab Quarterly access review" })
+        .getAttribute("href")
+    ).toBe("/records/REC-104")
+  })
+
+  it("re-renders no row's action when ↓ moves the tab stop", async () => {
+    const user = userEvent.setup()
+    const values = Array.from({ length: 200 }, (_, index) => `REC-${index}`)
+    let actionRenders = 0
+    render(
+      <List aria-label="Records">
+        {values.map((value) => (
+          <ListRow key={value} value={value}>
+            <ListRowLink href={`/records/${value}`}>
+              <ListRowSubject>
+                <ListRowName>{value}</ListRowName>
+              </ListRowSubject>
+            </ListRowLink>
+            <ListRowAction
+              label="Send reminder"
+              render={(props) => {
+                actionRenders += 1
+                return <button type="button" {...props} />
+              }}
+            >
+              {bell}
+            </ListRowAction>
+          </ListRow>
+        ))}
+      </List>
+    )
+    await user.tab()
+    actionRenders = 0
+
+    await user.keyboard("{ArrowDown}")
+
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "REC-1" }))
+    expect(actionRenders).toBe(0)
+  })
+
+  it("draws no control in a loading row", async () => {
+    const user = userEvent.setup()
+    render(
+      <>
+        <List aria-label="Records, loading" aria-busy="true">
+          <ListRowLoading>
+            <ListRowLink href="/records/REC-104">
+              <ListRowSubject>
+                <ListRowName>Quarterly access review</ListRowName>
+              </ListRowSubject>
+            </ListRowLink>
+            <ListRowAction label="Send reminder">{bell}</ListRowAction>
+          </ListRowLoading>
+        </List>
+        <button type="button">After the list</button>
+      </>
+    )
+
+    expect(screen.queryByText("Send reminder")).toBeNull()
+    await user.tab()
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "After the list" }))
+  })
+
+  it("throws a named error in a group header", () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined)
+
+    expect(() =>
+      render(
+        <List aria-label="Records">
+          <ListGroup value="approved">
+            <ListGroupHeader>
+              <ListRowAction label="Send reminder">{bell}</ListRowAction>
+            </ListGroupHeader>
+          </ListGroup>
+        </List>
+      )
+    ).toThrow("ListRowAction must be rendered inside a ListRow or ListRowLoading.")
   })
 })
