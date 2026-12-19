@@ -3,6 +3,7 @@ import type { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/compone
 import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
 import { AvatarGroupPopover } from "./avatar-group-popover.tsx"
 import { AvatarPicture } from "./avatar-picture.tsx"
+import { AvatarSeed } from "./avatar-seed.tsx"
 
 export const avatarSources = import.meta.glob<string>("./*.tsx", {
   query: "?raw",
@@ -22,12 +23,12 @@ export const avatarDocs: ComponentDocs = {
   kind: "component",
   usage: {
     imports: `import { Avatar, AvatarFallback, AvatarImage } from "@/components/avatar"`,
-    code: `<Avatar size="lg">
+    code: `<Avatar size="lg" seed={person.id}>
   <AvatarImage src={person.pictureUrl} alt="" />
   <AvatarFallback>MO</AvatarFallback>
 </Avatar>`,
     description:
-      "The avatar is hidden from screen readers: draw the name beside it, or name the control around it. To draw a name, use entity.",
+      "The avatar is hidden from screen readers: draw the name beside it, or name the control around it. To draw a name, use entity. Pass seed so a person with no picture still gets one.",
   },
   composition: {
     name: "AvatarGroup",
@@ -52,6 +53,14 @@ export const avatarDocs: ComponentDocs = {
       source: requireSource(avatarSources, "./avatar-picture.tsx"),
     },
     {
+      name: "avatar-seed",
+      title: "Generated picture",
+      description:
+        "Use when people may have no picture, so each one still looks different from the next.",
+      Preview: AvatarSeed,
+      source: requireSource(avatarSources, "./avatar-seed.tsx"),
+    },
+    {
       name: "avatar-group-popover",
       title: "Group",
       description: "Use when a group of people must open a list of their names.",
@@ -70,6 +79,11 @@ export const avatarDocs: ComponentDocs = {
           type: '"circle" | "square"',
           required: false,
           default: '"circle"',
+        },
+        seed: {
+          type: "string",
+          required: false,
+          default: null,
         },
       } satisfies ApiTable<typeof Avatar, typeof BaseAvatar.Root>,
     },

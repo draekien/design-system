@@ -281,7 +281,7 @@ The values below are the default seed's results.
 - **State Hover** (`{colors.state-hover}`, Tailwind `bg-state-hover`): the foreground at 4% alpha. It tints a hovered or selected row and a focused row link. With no `data-harmony` it renders the same as `bg-foreground/4`.
 - **State Active** (`{colors.state-active}`, Tailwind `bg-state-active`): the foreground at 7% alpha. It tints a hovered selected row and a hovered icon button. With no `data-harmony` it renders the same as `bg-foreground/7`.
 - **Alert Red** (`{colors.alert-red}`): destructive actions and invalid inputs only.
-- **Streak White** (`{colors.streak-white}`, the same in dark mode): the hero button's streak, blended soft-light over Signal Orange; never a fill or text.
+- **Streak White** (`{colors.streak-white}`, the same in dark mode): the hero button's streak, blended soft-light over Signal Orange, and the sheen on a shiny generated picture; never a fill or text.
 
 ### Generated art
 A person with no picture gets one generated from a seed string, such as their id. `artPalette(seed)` and `artCover(seed)` in `registry/lib/generated-art.ts` return a tier and the style `--art-hue-1`, `--art-hue-2` and `--art-hue-3`; spread it on an element marked `data-art`, and the art colours below draw in those hues at chroma 0.11. Most seeds draw one hue; 1 in 8 draw two, the third hue turned 60°; 1 in 256 draw three, 60° apart. No hue lands on a yellow from 75° to 115°: a hue there moves 41° past it. Outside `data-art` the art colours fall back to zinc greys. `registry/tokens/derive.ts` (`art` recipe) generates the rules into `registry/styles/seed.gen.css`.
@@ -419,6 +419,7 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Size:** 20px by default; 24px at size `lg`.
 - **Shape:** a circle for a person; a square with `{rounded.sm}` for a team.
 - **Fallback:** initials in the micro type (10px medium, uppercase) in Muted Ink on Quiet Grey, shown until the picture loads; a picture fills the avatar.
+- **Generated picture:** with `seed`, the initials sit in Ink (Paper in dark mode) on a 135° gradient from Art Avatar Start through Mid to End in the seed's hues, at 6.50:1 or more light and 5.24:1 or more dark at every hue; a shiny seed adds a fixed band of Streak White in soft-light from 5% to 25% of the diagonal, clear of the initials (across them it would drop dark mode to 4.27:1), drawn only while there is no picture. The picture covers the gradient once it loads.
 - **Screen readers:** the avatar is hidden from them; the name beside it or the control around it names who it is.
 - **Group:** `AvatarGroup` draws 3 avatars, then a +N avatar counting the rest, never +1; each overlaps the one before by half its width (`--avatar-overlap`, 0.5).
 - **Ring:** each avatar in a group has a 2px ring in the background colour.
