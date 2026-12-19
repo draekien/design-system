@@ -74,10 +74,10 @@ export function TokensPage(): React.ReactElement {
         description={
           <>
             {theme.css === ""
-              ? "This site's theme, which the item installs. "
-              : "This site's theme with your overrides, as the canvases render it. "}
+              ? "The default theme, which the item installs. "
+              : "The default theme with your overrides. "}
             <Link to="/playground/theme" className={textLink}>
-              Change it in the canvas theme settings
+              Change it in the theme settings
             </Link>
           </>
         }

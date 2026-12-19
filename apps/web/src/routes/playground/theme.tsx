@@ -3,6 +3,6 @@ import { ThemePage } from "../../playground/theme-page.tsx"
 import { siteName } from "../../site.ts"
 
 export const Route = createFileRoute("/playground/theme")({
-  head: () => ({ meta: [{ title: `Canvas theme · Playground · ${siteName}` }] }),
+  head: () => ({ meta: [{ title: `Theme · Playground · ${siteName}` }] }),
   component: ThemePage,
 })

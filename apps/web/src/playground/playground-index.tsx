@@ -10,7 +10,7 @@ import { CopyButton } from "./playground-controls.tsx"
 import { playgroundSearch } from "./playground-search.ts"
 import { focusRing, textLink } from "./playground-styles.ts"
 import { installCommand, registryItems } from "./registry-items.ts"
-import { usePlaygroundTheme, usesSiteTheme } from "./theme-store.ts"
+import { usePlaygroundTheme, usesDefaultTheme } from "./theme-store.ts"
 
 const previewSearch = playgroundSearch.parse({})
 
@@ -53,8 +53,10 @@ export function PlaygroundIndex(): React.ReactElement {
             </dl>
             <Link
               to="/playground/lockups/record-list"
+              data-slot="button"
+              data-variant="primary"
               className={cn(
-                "mt-auto inline-flex min-h-9 items-center gap-2 self-start rounded-lg bg-primary px-4 font-semibold text-primary-foreground text-sm shadow-[0_1px_0_rgb(255_255_255/0.25)_inset,0_4px_12px_-4px_rgb(242_111_33/0.55)] transition-colors hover:bg-[#e4621a]",
+                "relative isolate mt-auto inline-flex min-h-9 items-center gap-2 self-start rounded-lg bg-primary px-4 font-semibold text-primary-foreground text-sm shadow-[0_1px_0_rgb(255_255_255/0.25)_inset,0_4px_12px_-4px_color-mix(in_oklab,var(--primary)_55%,transparent)]",
                 focusRing
               )}
             >
@@ -78,9 +80,11 @@ export function PlaygroundIndex(): React.ReactElement {
           </div>
         </div>
         <p className="text-muted-foreground text-sm">
-          {usesSiteTheme(theme) ? "Previews use this site's theme. " : "Previews use your theme. "}
+          {usesDefaultTheme(theme)
+            ? "This site uses the default theme. "
+            : "This site uses your theme. "}
           <Link to="/playground/theme" className={textLink}>
-            Set the canvas theme
+            Set the theme
           </Link>
         </p>
       </section>

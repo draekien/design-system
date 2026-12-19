@@ -21,17 +21,17 @@ import {
 } from "./theme-css.ts"
 import {
   countCustomProperties,
-  defaultPlaygroundTheme,
   type PlaygroundTheme,
+  resetPlaygroundTheme,
   savePlaygroundTheme,
   usePlaygroundTheme,
-  usesSiteTheme,
+  usesDefaultTheme,
 } from "./theme-store.ts"
 
 type SaveResult =
   | { kind: "idle" }
   | { kind: "applied"; count: number }
-  | { kind: "reset" }
+  | { kind: "reset"; mode: PlaygroundTheme["mode"] }
   | { kind: "empty" }
   | { kind: "blocked" }
 
@@ -89,7 +89,9 @@ export function ThemePage(): React.ReactElement {
 
   function handleReset() {
     setDraft(siteThemeCss)
-    save({ ...defaultPlaygroundTheme, mode: theme.mode }, { kind: "reset" })
+    setResult(
+      resetPlaygroundTheme(theme.mode) ? { kind: "reset", mode: theme.mode } : { kind: "blocked" }
+    )
   }
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -105,15 +107,13 @@ export function ThemePage(): React.ReactElement {
   return (
     <div className="mx-auto grid max-w-[100rem] grid-cols-[minmax(0,1fr)] gap-8 px-5 py-8 sm:px-8 lg:py-10 2xl:grid-cols-[minmax(0,36rem)_minmax(0,1fr)] 2xl:gap-x-10">
       <div className="max-w-2xl">
-        <h1 className="font-semibold text-3xl tracking-[-0.03em] [font-stretch:108%]">
-          Canvas theme
-        </h1>
+        <h1 className="font-semibold text-3xl tracking-[-0.03em] [font-stretch:108%]">Theme</h1>
         <p className="mt-2 text-pretty text-muted-foreground leading-relaxed">
           Pick a seed colour, a mood and a hover tint, pick a colour for any token, or paste the CSS
           variables from your app's{" "}
           <code className={cn(inlineCode, "text-foreground")}>globals.css</code>, to see every
-          component in your theme. Only the playground canvases use it; the rest of this site keeps
-          its own. It is stored in this browser and shared by every playground page.
+          component in your theme. This whole site uses it until you reset it. It is stored in this
+          browser.
         </p>
 
         <section aria-labelledby={seedId} className="mt-7 flex flex-col gap-2">
@@ -136,12 +136,12 @@ export function ThemePage(): React.ReactElement {
               Colour tokens
             </h2>
             <span className="text-muted-foreground text-xs">
-              {usesSiteTheme(theme) ? "Using this site's theme" : "Using your theme"}
+              {usesDefaultTheme(theme) ? "Using the default theme" : "Using your theme"}
             </span>
           </div>
-          <p className="text-muted-foreground text-xs">
-            Values are this site's. A value you change to differ from this site's replaces the one
-            the seed, mood and hover tint derive.
+          <p className="text-pretty text-muted-foreground text-xs">
+            Values are the default theme's. A value you change replaces the one the seed, mood and
+            hover tint derive.
           </p>
           <table className="w-full table-fixed border-separate border-spacing-0 rounded-xl border bg-card">
             <thead>
@@ -225,11 +225,11 @@ export function ThemePage(): React.ReactElement {
               variant="outline"
               focusableWhenDisabled
               onClick={handleReset}
-              disabled={usesSiteTheme(theme) && draft === siteThemeCss}
+              disabled={usesDefaultTheme(theme) && draft === siteThemeCss}
             >
-              Reset to this site's theme
+              Reset theme
             </Button>
-            <Segmented label="Canvas mode" className="ml-auto">
+            <Segmented label="Mode" className="ml-auto">
               {themeModes.map(({ mode, label }) => (
                 <button
                   key={mode}
@@ -280,9 +280,9 @@ function SaveMessage({ result }: { result: SaveResult }) {
     case "idle":
       return null
     case "applied":
-      return <span>Applied {result.count} variables to every playground canvas.</span>
+      return <span>Applied {result.count} variables to this site.</span>
     case "reset":
-      return <span>The canvases use this site's theme again.</span>
+      return <span>Theme reset, {result.mode} mode kept.</span>
     case "empty":
       return (
         <span className="text-destructive">

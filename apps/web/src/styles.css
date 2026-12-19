@@ -37,3 +37,9 @@
 @utility focus-ring {
   @apply outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-foreground;
 }
+
+[data-theme-switching] *,
+[data-theme-switching] *::before,
+[data-theme-switching] *::after {
+  transition: none !important;
+}

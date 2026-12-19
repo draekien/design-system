@@ -31,7 +31,7 @@ import {
 } from "./playground-search.ts"
 import { focusRing, frameSurface, segmentItem } from "./playground-styles.ts"
 import { type Rule, RuleNotes, StoryNotes } from "./rule-notes.tsx"
-import { savePlaygroundTheme, usePlaygroundTheme, usesSiteTheme } from "./theme-store.ts"
+import { savePlaygroundTheme, usePlaygroundTheme, usesDefaultTheme } from "./theme-store.ts"
 
 const stateLabel = {
   loaded: "Loaded",
@@ -392,7 +392,7 @@ function CanvasToolbar({
             Code
           </button>
         </Segmented>
-        {usesSiteTheme(theme) ? null : (
+        {usesDefaultTheme(theme) ? null : (
           <Link
             to="/playground/theme"
             className={cn(
@@ -403,12 +403,12 @@ function CanvasToolbar({
             Custom theme
           </Link>
         )}
-        <ActionTooltip label={`Switch the site to the ${nextMode} theme`}>
+        <ActionTooltip label={`Switch to ${nextMode} mode`}>
           <Button
             variant="ghost"
             size="icon"
             onClick={() => savePlaygroundTheme({ ...theme, mode: nextMode })}
-            aria-label={`Switch the site to the ${nextMode} theme`}
+            aria-label={`Switch to ${nextMode} mode`}
           >
             <HugeiconsIcon
               icon={theme.mode === "dark" ? Moon02Icon : Sun03Icon}

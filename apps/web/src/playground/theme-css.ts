@@ -37,8 +37,28 @@ const overrideSelector: Readonly<Record<ThemeMode, string>> = {
   dark: ":root.dark",
 }
 
-export function canvasOverrideCss(css: string): string {
+const rulePattern = /(\s*)([^{}]*)\{([^{}]*)\}/g
+
+const commentPattern = /\/\*[\s\S]*?\*\//g
+
+const statementPattern = /@[^{};]*;/g
+
+function customPropertiesOnly(css: string): string {
   return css
+    .replaceAll(commentPattern, "")
+    .replaceAll(statementPattern, "")
+    .replaceAll(rulePattern, (_rule: string, space: string, selector: string, body: string) => {
+      const declarations = Array.from(body.matchAll(declarationPattern), ([, name, value]) => {
+        return `${name}: ${value};`
+      })
+      return declarations.length === 0
+        ? space
+        : `${space}${selector.trim()} { ${declarations.join(" ")} }`
+    })
+}
+
+export function themeOverrideCss(css: string): string {
+  return customPropertiesOnly(css)
     .replaceAll(blockPattern, (block: string) => {
       const mode: ThemeMode = block.startsWith(".dark") ? "dark" : "light"
       const changed = readThemeTokens(block, mode).filter(
