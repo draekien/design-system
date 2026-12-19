@@ -233,7 +233,7 @@ export function Records({
         return <Note>No records yet. A record shows here once someone creates it.</Note>
       }
       return (
-        <div className="flex flex-col gap-related">
+        <div className="flex w-full flex-col gap-related">
           {state === "partial" ? (
             <Note>
               {media && records.some((record) => record.id === failingPicture)
