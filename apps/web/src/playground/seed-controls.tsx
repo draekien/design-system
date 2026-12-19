@@ -29,22 +29,33 @@ function ControlRow({
   )
 }
 
-export function PresetSwatch({
+function seedStyle(seed: string): React.CSSProperties & { "--seed": string } {
+  return { "--seed": seed }
+}
+
+const paletteFills = ["bg-primary", "bg-muted-foreground", "bg-muted"] as const
+
+export function SeedPalette({
   theme,
-  className,
+  seed,
+  square = "size-3",
 }: {
   theme: string
-  className?: string
+  seed?: string
+  square?: string
 }): React.ReactElement {
   return (
     <span
       data-theme={theme}
+      data-mood="vivid"
       aria-hidden="true"
-      className={cn(
-        "size-3 shrink-0 rounded-full bg-(--seed) ring-1 ring-border ring-inset",
-        className
-      )}
-    />
+      style={seed === undefined ? undefined : seedStyle(seed)}
+      className="inline-flex shrink-0 ring-1 ring-border"
+    >
+      {paletteFills.map((fill) => (
+        <span key={fill} className={cn(square, fill)} />
+      ))}
+    </span>
   )
 }
 
@@ -73,7 +84,7 @@ export function SeedControls({
               onClick={() => onAccentChange({ kind: "preset", name })}
               className={segmentItem}
             >
-              <PresetSwatch theme={name} />
+              <SeedPalette theme={name} />
               {name}
             </button>
           ))}
@@ -84,11 +95,7 @@ export function SeedControls({
               "relative cursor-pointer has-focus-visible:outline-2 has-focus-visible:outline-ring has-focus-visible:outline-offset-2 has-focus-visible:outline-solid"
             )}
           >
-            <span
-              aria-hidden="true"
-              className="size-3 shrink-0 rounded-full ring-1 ring-border ring-inset"
-              style={{ backgroundColor: customSeed }}
-            />
+            <SeedPalette theme="custom" seed={customSeed} />
             Custom
             {accent.kind === "custom" ? <span className="sr-only">, selected</span> : null}
             <input
