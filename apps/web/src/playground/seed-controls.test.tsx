@@ -9,6 +9,8 @@ describe("SeedControls", () => {
       <SeedControls
         accent={{ kind: "preset", name: "ember" }}
         mood="neutral"
+        harmony="monochrome"
+        onHarmonyChange={() => undefined}
         onAccentChange={() => undefined}
         onMoodChange={() => undefined}
       />
@@ -24,6 +26,8 @@ describe("SeedControls", () => {
       <SeedControls
         accent={{ kind: "preset", name: "ocean" }}
         mood="neutral"
+        harmony="monochrome"
+        onHarmonyChange={() => undefined}
         onAccentChange={onAccentChange}
         onMoodChange={() => undefined}
       />
@@ -44,6 +48,8 @@ describe("SeedControls", () => {
       <SeedControls
         accent={{ kind: "preset", name: "ember" }}
         mood="neutral"
+        harmony="monochrome"
+        onHarmonyChange={() => undefined}
         onAccentChange={() => undefined}
         onMoodChange={onMoodChange}
       />
@@ -52,5 +58,23 @@ describe("SeedControls", () => {
     await userEvent.click(screen.getByRole("button", { name: "Vivid" }))
 
     expect(onMoodChange).toHaveBeenCalledWith("vivid")
+  })
+
+  it("picks a harmony", async () => {
+    const onHarmonyChange = vi.fn()
+    render(
+      <SeedControls
+        accent={{ kind: "preset", name: "ember" }}
+        mood="neutral"
+        harmony="monochrome"
+        onAccentChange={() => undefined}
+        onMoodChange={() => undefined}
+        onHarmonyChange={onHarmonyChange}
+      />
+    )
+
+    await userEvent.click(screen.getByRole("button", { name: "Next hue" }))
+
+    expect(onHarmonyChange).toHaveBeenCalledWith("analogous-next")
   })
 })

@@ -55,6 +55,7 @@ Apply in this order: **Quiet** (draw nothing at rest the caller does not need at
 - Put at most two actions in a bar or card, then a menu holding the rest with destructive actions last after a divider; each extra visible action adds a choice the caller must read.
 - Give a list or table row at most one action, `ListRowAction` or `TableRowAction`: a 24px ghost icon button shown on row hover or focus, whose tooltip names it; put more than one behind it in a menu.
 - Use the accent colour at full chroma only on what can be acted on and on the focus ring, so the accent always means "you can act here"; surfaces may carry its hue at chroma 0.04 or less.
+- Draw a hovered or selected row with `bg-state-hover`, and a hovered selected row or hovered icon button with `bg-state-active`, never a foreground opacity, so `data-harmony` can tint them.
 - Show a state by shape and word, never by colour alone. A dot or initials drawn alone keep the word in the accessible name and in a hover card.
 - Give shadows only to layers that float above the page, such as hover cards, menus and peek; a shadow in the page flow reads as a layer that is not there.
 

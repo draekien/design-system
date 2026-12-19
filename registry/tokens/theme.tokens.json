@@ -96,6 +96,14 @@
       "streak": {
         "$type": "color",
         "$value": "{semantic.color.streak}"
+      },
+      "state-hover": {
+        "$type": "color",
+        "$value": "{semantic.color.state-hover}"
+      },
+      "state-active": {
+        "$type": "color",
+        "$value": "{semantic.color.state-active}"
       }
     },
     "radius": {

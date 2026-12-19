@@ -20,6 +20,7 @@ describe("parsePlaygroundTheme", () => {
       css: ":root{}",
       accent: { kind: "preset", name: "ember" },
       mood: "neutral",
+      harmony: "monochrome",
     })
   })
 
@@ -29,6 +30,7 @@ describe("parsePlaygroundTheme", () => {
       css: "",
       accent: { kind: "preset", name: "nord" },
       mood: "vivid",
+      harmony: "analogous-previous",
     }
 
     expect(parsePlaygroundTheme(JSON.stringify(stored))).toEqual(stored)
@@ -75,6 +77,13 @@ describe("canvasThemeAttributes", () => {
     ).toEqual({ "data-theme": "ocean", "data-mood": "tinted" })
   })
 
+  it("names the harmony unless it is monochrome", () => {
+    expect(canvasThemeAttributes(theme({ harmony: "analogous-next" }))).toEqual({
+      "data-theme": "ember",
+      "data-harmony": "analogous-next",
+    })
+  })
+
   it("sets a custom seed inline on a custom data-theme", () => {
     expect(canvasThemeAttributes(theme({ accent: { kind: "custom", seed: "#0f766e" } }))).toEqual({
       "data-theme": "custom",
@@ -87,6 +96,7 @@ describe("usesSiteTheme", () => {
   it("is true only with no CSS, the ember preset and the neutral mood", () => {
     expect(usesSiteTheme(defaultPlaygroundTheme)).toBe(true)
     expect(usesSiteTheme(theme({ mood: "tinted" }))).toBe(false)
+    expect(usesSiteTheme(theme({ harmony: "analogous-next" }))).toBe(false)
     expect(usesSiteTheme(theme({ accent: { kind: "preset", name: "iris" } }))).toBe(false)
     expect(usesSiteTheme(theme({ css: ":root { --primary: red; }" }))).toBe(false)
   })

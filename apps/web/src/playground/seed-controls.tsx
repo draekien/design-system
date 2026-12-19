@@ -2,12 +2,25 @@ import type * as React from "react"
 import { cn } from "@/lib/cn.ts"
 import { Segmented } from "./playground-controls.tsx"
 import { focusRing, segmentItem } from "./playground-styles.ts"
-import { type Accent, type Mood, moods, presetNames } from "./theme-store.ts"
+import {
+  type Accent,
+  type Harmony,
+  harmonies,
+  type Mood,
+  moods,
+  presetNames,
+} from "./theme-store.ts"
 
 const moodLabels: Readonly<Record<Mood, string>> = {
   neutral: "Neutral",
   tinted: "Tinted",
   vivid: "Vivid",
+}
+
+const harmonyLabels: Readonly<Record<Harmony, string>> = {
+  monochrome: "Monochrome",
+  "analogous-next": "Next hue",
+  "analogous-previous": "Previous hue",
 }
 
 const defaultCustomSeed = "#0f766e"
@@ -69,13 +82,17 @@ export function SeedPalette({
 export function SeedControls({
   accent,
   mood,
+  harmony,
   onAccentChange,
   onMoodChange,
+  onHarmonyChange,
 }: {
   accent: Accent
   mood: Mood
+  harmony: Harmony
   onAccentChange: (accent: Accent) => void
   onMoodChange: (mood: Mood) => void
+  onHarmonyChange: (harmony: Harmony) => void
 }): React.ReactElement {
   const customSeed = accent.kind === "custom" ? accent.seed : defaultCustomSeed
 
@@ -126,6 +143,21 @@ export function SeedControls({
               className={segmentItem}
             >
               {moodLabels[candidate]}
+            </button>
+          ))}
+        </Segmented>
+      </ControlRow>
+      <ControlRow caption="Hover and selected">
+        <Segmented label="Hover and selected" className="self-start">
+          {harmonies.map((candidate) => (
+            <button
+              key={candidate}
+              type="button"
+              aria-pressed={harmony === candidate}
+              onClick={() => onHarmonyChange(candidate)}
+              className={segmentItem}
+            >
+              {harmonyLabels[candidate]}
             </button>
           ))}
         </Segmented>

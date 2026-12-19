@@ -25,7 +25,7 @@ const seedCss = `:root {
   --seed: oklch(0.6 0.15 240);
 }`
 
-const seedMarkup = `<main data-mood="tinted">
+const seedMarkup = `<main data-mood="tinted" data-harmony="analogous-next">
   <aside data-theme="nord" data-mood="vivid">{children}</aside>
 </main>`
 
@@ -117,7 +117,7 @@ export function TokensPage(): React.ReactElement {
 
       <PageSection
         title="Theme from a seed"
-        description="Set one colour and every accent and its text follow it; a mood tints the neutrals with it too. A data-theme or data-mood attribute themes only the element it is on."
+        description="Set one colour and every accent and its text follow it; a mood tints the neutrals with it, and a harmony tints hovered and selected states with a hue 30° away. A data-theme, data-mood or data-harmony attribute themes only the element it is on."
       >
         <CodeBlock code={seedCss} fileName="app.css" className="rounded-xl border" />
         <CodeBlock code={seedMarkup} fileName="layout.tsx" className="rounded-xl border" />

@@ -24,6 +24,8 @@
   --color-ring: var(--ring);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-state-active: var(--state-active);
+  --color-state-hover: var(--state-hover);
   --color-streak: var(--streak);
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);

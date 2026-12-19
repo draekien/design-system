@@ -15,10 +15,26 @@
     --mood-chroma: 0.03;
   }
 
-  :root, [data-theme], [data-mood] {
+  [data-harmony="monochrome"] {
+    --harmony-mix: 0%;
+  }
+
+  [data-harmony="analogous-next"] {
+    --harmony-mix: 100%;
+    --harmony-turn: 30;
+  }
+
+  [data-harmony="analogous-previous"] {
+    --harmony-mix: 100%;
+    --harmony-turn: -30;
+  }
+
+  :root, [data-theme], [data-mood], [data-harmony] {
     --primary: oklch(from var(--seed) clamp(0.4, l, 0.72) calc(c + max(0, l - 0.72) * 0.25) calc(h - max(0, l - 0.72) * 140 * clamp(0, 1 - max(h - 95, 95 - h) / 40, 1)));
     --primary-foreground: oklch(from var(--primary) calc(0.145 + clamp(0, (0.565 - l) * 1000, 1) * 0.84) 0 0);
     --ring: oklch(from var(--primary) min(calc(l - 0.0495), 0.64) calc(c + 0.019) calc(h - 5.98));
+    --state-active: color-mix(in oklab, oklch(from var(--foreground) l c h / 7%), oklch(from var(--seed) 0.5 min(c, 0.2) calc(h + var(--harmony-turn, 0)) / 10%) var(--harmony-mix, 0%));
+    --state-hover: color-mix(in oklab, oklch(from var(--foreground) l c h / 4%), oklch(from var(--seed) 0.5 min(c, 0.2) calc(h + var(--harmony-turn, 0)) / 6%) var(--harmony-mix, 0%));
   }
 
   :is([data-mood="tinted"], [data-mood="vivid"]), :is([data-mood="tinted"], [data-mood="vivid"]) :is([data-theme], [data-mood]) {
@@ -57,10 +73,12 @@
     --secondary-foreground: oklch(0.21 0.006 285.885);
   }
 
-  .dark, .dark[data-theme], .dark [data-theme], .dark[data-mood], .dark [data-mood] {
+  .dark, .dark[data-theme], .dark [data-theme], .dark[data-mood], .dark [data-mood], .dark[data-harmony], .dark [data-harmony] {
     --primary: oklch(from var(--seed) clamp(0.65, l, 0.8) min(calc(c + max(0, l - 0.8) * 0.25), 0.2) calc(h - max(0, l - 0.8) * 140 * clamp(0, 1 - max(h - 95, 95 - h) / 40, 1)));
     --primary-foreground: oklch(from var(--primary) calc(0.145 + clamp(0, (0.565 - l) * 1000, 1) * 0.84) 0 0);
     --ring: var(--primary);
+    --state-active: color-mix(in oklab, oklch(from var(--foreground) l c h / 7%), oklch(from var(--seed) 0.8 min(c, 0.12) calc(h + var(--harmony-turn, 0)) / 9.5%) var(--harmony-mix, 0%));
+    --state-hover: color-mix(in oklab, oklch(from var(--foreground) l c h / 4%), oklch(from var(--seed) 0.8 min(c, 0.12) calc(h + var(--harmony-turn, 0)) / 5.5%) var(--harmony-mix, 0%));
   }
 
   .dark:is([data-mood="tinted"], [data-mood="vivid"]), .dark :is([data-mood="tinted"], [data-mood="vivid"]), .dark:is([data-mood="tinted"], [data-mood="vivid"]) :is([data-theme], [data-mood]), .dark :is([data-mood="tinted"], [data-mood="vivid"]) :is([data-theme], [data-mood]) {
@@ -101,11 +119,11 @@
 }
 
 @supports (color: contrast-color(red)) and (color: oklch(from red l c h)) {
-  :root, [data-theme], [data-mood] {
+  :root, [data-theme], [data-mood], [data-harmony] {
     --primary-foreground: oklch(from contrast-color(var(--primary)) calc(0.145 + l * 0.84) 0 0);
   }
 
-  .dark, .dark[data-theme], .dark [data-theme], .dark[data-mood], .dark [data-mood] {
+  .dark, .dark[data-theme], .dark [data-theme], .dark[data-mood], .dark [data-mood], .dark[data-harmony], .dark [data-harmony] {
     --primary-foreground: oklch(from contrast-color(var(--primary)) calc(0.145 + l * 0.84) 0 0);
   }
 }

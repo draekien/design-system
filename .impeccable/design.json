@@ -63,6 +63,16 @@
         "role": "neutral",
         "displayName": "Streak White",
         "canonical": "oklch(1 0 0 / 28%)"
+      },
+      "state-hover": {
+        "role": "neutral",
+        "displayName": "State Hover",
+        "canonical": "oklch(0.145 0 0 / 4%)"
+      },
+      "state-active": {
+        "role": "neutral",
+        "displayName": "State Active",
+        "canonical": "oklch(0.145 0 0 / 7%)"
       }
     },
     "typographyMeta": {

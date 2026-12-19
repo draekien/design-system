@@ -14,6 +14,8 @@ colors:
   hairline: "oklch(0.925 0.003 286)"
   control-edge: "oklch(0.64 0.012 286)"
   streak-white: "oklch(1 0 0 / 28%)"
+  state-hover: "oklch(0.145 0 0 / 4%)"
+  state-active: "oklch(0.145 0 0 / 7%)"
 typography:
   display:
     fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
@@ -252,6 +254,7 @@ A consumer sets `--seed` to any CSS colour, and `--primary`, `--ring`, `--primar
 - **Dark primary:** the seed's lightness clamps to 0.65–0.8 and chroma to at most 0.2.
 - **Ring and primary foreground:** the ring derives from primary. The primary foreground is Ink or Paper chosen with `contrast-color()`, falling back to a lightness threshold at L 0.565 where it is unsupported.
 - **Mood:** `data-mood` sets how much of the seed's hue the neutrals carry: `neutral` (zinc, chroma 0), `tinted` (the seed's hue at chroma 0.012) and `vivid` (chroma 0.03), each scaled per token.
+- **Harmony:** `data-harmony` on any element sets the tint of the two state colours (`--state-hover`, `--state-active`) for that element and its descendants. `analogous-next` and `analogous-previous` turn the seed's hue +30° and −30° at a fixed lightness, giving a final chroma of 0.02 or less; `monochrome`, and no attribute, keeps the foreground overlay. Light mode tints with oklch(0.5 C h±30) at 6% (hover) and 10% (active), where C is the seed's chroma up to 0.2; dark mode with oklch(0.8 C h±30), C up to 0.12, at 5.5% and 9.5%. A seed with no chroma gives no tint. `registry/tokens/derive.ts` (`state()`) generates it into `registry/styles/seed.gen.css`.
 - **Theme presets:** `data-theme` sets a preset's seed. The 13 presets are ember (the default), ocean, forest, iris, rose, slate, stone, sage, heather, catppuccin, nord, tokyo-night and rose-pine, shipped as the separate `theme-presets` registry item (`registry/styles/theme-presets.gen.css`).
 
 ### Primary
@@ -268,6 +271,8 @@ The values below are the default seed's results.
 - **Muted Ink** (`{colors.muted-ink}`): secondary text, column headers, timestamps and hints.
 - **Hairline** (`{colors.hairline}`): card and popover borders and input strokes; never a line between rows.
 - **Control Edge** (`{colors.control-edge}`, oklch(0.49 0.012 286) in dark mode): the 3:1 edge and dividers of a control with no fill, such as a filter chip.
+- **State Hover** (`{colors.state-hover}`, Tailwind `bg-state-hover`): the foreground at 4% alpha. It tints a hovered or selected row and a focused row link. With no `data-harmony` it renders the same as `bg-foreground/4`.
+- **State Active** (`{colors.state-active}`, Tailwind `bg-state-active`): the foreground at 7% alpha. It tints a hovered selected row and a hovered icon button. With no `data-harmony` it renders the same as `bg-foreground/7`.
 - **Alert Red** (`{colors.alert-red}`): destructive actions and invalid inputs only.
 - **Streak White** (`{colors.streak-white}`, the same in dark mode): the hero button's streak, blended soft-light over Signal Orange; never a fill or text.
 

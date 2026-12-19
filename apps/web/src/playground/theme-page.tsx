@@ -109,10 +109,11 @@ export function ThemePage(): React.ReactElement {
           Canvas theme
         </h1>
         <p className="mt-2 text-pretty text-muted-foreground leading-relaxed">
-          Pick a seed colour and a mood, pick a colour for any token, or paste the CSS variables
-          from your app's <code className={cn(inlineCode, "text-foreground")}>globals.css</code>, to
-          see every component in your theme. Only the playground canvases use it; the rest of this
-          site keeps its own. It is stored in this browser and shared by every playground page.
+          Pick a seed colour, a mood and a hover tint, pick a colour for any token, or paste the CSS
+          variables from your app's{" "}
+          <code className={cn(inlineCode, "text-foreground")}>globals.css</code>, to see every
+          component in your theme. Only the playground canvases use it; the rest of this site keeps
+          its own. It is stored in this browser and shared by every playground page.
         </p>
 
         <section aria-labelledby={seedId} className="mt-7 flex flex-col gap-2">
@@ -124,6 +125,8 @@ export function ThemePage(): React.ReactElement {
             mood={theme.mood}
             onAccentChange={(accent) => save({ ...theme, accent }, { kind: "idle" })}
             onMoodChange={(mood) => save({ ...theme, mood }, { kind: "idle" })}
+            harmony={theme.harmony}
+            onHarmonyChange={(harmony) => save({ ...theme, harmony }, { kind: "idle" })}
           />
         </section>
 
@@ -138,7 +141,7 @@ export function ThemePage(): React.ReactElement {
           </div>
           <p className="text-muted-foreground text-xs">
             Values are this site's. A value you change to differ from this site's replaces the one
-            the seed and mood derive.
+            the seed, mood and hover tint derive.
           </p>
           <table className="w-full table-fixed border-separate border-spacing-0 rounded-xl border bg-card">
             <thead>
