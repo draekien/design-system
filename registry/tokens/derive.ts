@@ -3,6 +3,9 @@ export type Recipe =
   | { kind: "edge" }
   | { kind: "on-accent" }
   | { kind: "neutral"; chroma: number }
+  | { kind: "state"; alpha: number; tint: Readonly<Record<Mode, StateTint>> }
+
+type StateTint = { lightness: number; chroma: number; alpha: number }
 
 export type SourceToken = { name: string; css: string; recipe: unknown }
 
@@ -23,6 +26,24 @@ const relativeColour = "(color: oklch(from red l c h))"
 const moods: ReadonlyArray<readonly [name: string, chroma: number]> = [
   ["tinted", 0.012],
   ["vivid", 0.03],
+]
+
+const harmonies: ReadonlyArray<readonly [name: string, declarations: Declarations]> = [
+  ["monochrome", [["--harmony-mix", "0%"]]],
+  [
+    "analogous-next",
+    [
+      ["--harmony-mix", "100%"],
+      ["--harmony-turn", "30"],
+    ],
+  ],
+  [
+    "analogous-previous",
+    [
+      ["--harmony-mix", "100%"],
+      ["--harmony-turn", "-30"],
+    ],
+  ],
 ]
 
 const moodOn = `:is(${moods.map(([name]) => `[data-mood="${name}"]`).join(", ")})`
@@ -49,9 +70,49 @@ export function parseRecipe(name: string, value: unknown): Recipe | null {
         if ("chroma" in value && typeof value.chroma === "number") {
           return { kind: "neutral", chroma: value.chroma }
         }
+        break
+      case "state":
+        if ("alpha" in value && typeof value.alpha === "number" && "tint" in value) {
+          const tint = value.tint
+          if (typeof tint === "object" && tint !== null && "light" in tint && "dark" in tint) {
+            const [light, dark] = [parseTint(tint.light), parseTint(tint.dark)]
+            if (light !== null && dark !== null) {
+              return { kind: "state", alpha: value.alpha, tint: { light, dark } }
+            }
+          }
+        }
     }
   }
   throw new Error(`${name} has a me.wpei.derive recipe this build cannot read.`)
+}
+
+function assertNever(value: never): never {
+  throw new Error(`Unhandled recipe ${JSON.stringify(value)}.`)
+}
+
+function parseTint(value: unknown): StateTint | null {
+  if (
+    typeof value === "object" &&
+    value !== null &&
+    "lightness" in value &&
+    typeof value.lightness === "number" &&
+    "chroma" in value &&
+    typeof value.chroma === "number" &&
+    "alpha" in value &&
+    typeof value.alpha === "number"
+  ) {
+    return { lightness: value.lightness, chroma: value.chroma, alpha: value.alpha }
+  }
+  return null
+}
+
+function percent(alpha: number): string {
+  return `${Number((alpha * 100).toFixed(2))}%`
+}
+
+function state(alpha: number, tint: StateTint): string {
+  const tinted = `oklch(from var(--seed) ${tint.lightness} min(c, ${tint.chroma}) calc(h + var(--harmony-turn, 0)) / ${percent(tint.alpha)})`
+  return `color-mix(in oklab, oklch(from var(--foreground) l c h / ${percent(alpha)}), ${tinted} var(--harmony-mix, 0%))`
 }
 
 function accent(mode: Mode): string {
@@ -93,7 +154,7 @@ function rule(selectors: ReadonlyArray<string>, declarations: Declarations): Rul
   return { selector: selectors.join(", "), declarations }
 }
 
-const accentSelectors = [":root", "[data-theme]", "[data-mood]"]
+const accentSelectors = [":root", "[data-theme]", "[data-mood]", "[data-harmony]"]
 
 const neutralSelectors = [moodOn, `${moodOn} :is([data-theme], [data-mood])`]
 
@@ -110,15 +171,22 @@ function modeRules(mode: Mode, tokens: ReadonlyArray<SourceToken>) {
   const recipes = withRecipes(tokens)
   const select = (selectors: ReadonlyArray<string>) =>
     mode === "light" ? selectors : inDark(selectors)
-  const accentValues = {
-    accent: accent(mode),
-    edge: edge(mode),
-    "on-accent": onAccentByLightness,
-  } satisfies Record<Exclude<Recipe["kind"], "neutral">, string>
-  const accentDeclarations = recipes.flatMap(
-    ({ token, recipe }): Declarations =>
-      recipe.kind === "neutral" ? [] : [[`--${token.name}`, accentValues[recipe.kind]]]
-  )
+  const accentDeclarations = recipes.flatMap(({ token, recipe }): Declarations => {
+    switch (recipe.kind) {
+      case "accent":
+        return [[`--${token.name}`, accent(mode)]]
+      case "edge":
+        return [[`--${token.name}`, edge(mode)]]
+      case "on-accent":
+        return [[`--${token.name}`, onAccentByLightness]]
+      case "state":
+        return [[`--${token.name}`, state(recipe.alpha, recipe.tint[mode])]]
+      case "neutral":
+        return []
+      default:
+        return assertNever(recipe)
+    }
+  })
   const neutrals = recipes.flatMap(({ token, recipe }) =>
     recipe.kind === "neutral" ? [{ token, chroma: recipe.chroma }] : []
   )
@@ -163,6 +231,9 @@ export function buildDerivedRules({
         rule(['[data-mood="neutral"]'], [["--mood-chroma", "0"]]),
         ...moods.map(([name, chroma]) =>
           rule([`[data-mood="${name}"]`], [["--mood-chroma", String(chroma)]])
+        ),
+        ...harmonies.map(([name, declarations]) =>
+          rule([`[data-harmony="${name}"]`], declarations)
         ),
         ...lightRules.supported,
         ...darkRules.supported,

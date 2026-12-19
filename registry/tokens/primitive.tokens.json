@@ -46,6 +46,38 @@
           "components": [1, 0, 0],
           "alpha": 0.28
         }
+      },
+      "950-a4": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.145, 0, 0],
+          "alpha": 0.04
+        }
+      },
+      "950-a7": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.145, 0, 0],
+          "alpha": 0.07
+        }
+      },
+      "50-a4": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.985, 0, 0],
+          "alpha": 0.04
+        }
+      },
+      "50-a7": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.985, 0, 0],
+          "alpha": 0.07
+        }
       }
     },
     "zinc": {

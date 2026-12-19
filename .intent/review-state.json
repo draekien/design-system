@@ -3,40 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "3064eb879277d6871f35157fbe8e6a0c482d16386c2f7c57dc63b07097a09788",
+      "fingerprint": "4b593b155aedb730faf789b8e546cae1aa7072714dc01ee144f6568b8cca2d26",
       "snapshot": {
-        "DESIGN.md": "7f3a277fe81793162f9e330edd6db6206d2427b9f49169b4d2e3ff33ccc8aade",
+        "DESIGN.md": "53790e2b87d6215d6b69e018e5f3b1710aea281ea5bdd878c5648e6cee8c20bd",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "367ddb4247e30b677e7aebdf2b56fc384cb5ee948af4b77798c3d76ae59c2295",
-        "registry/registry.json": "571bf03e6c353640ffdf5722dbc4f29bc04ea8bd0b249d4482cd6304d0800091",
-        "skills/using-design-system/SKILL.md": "3727a5d61b4cb0f81b6e89d9371da30a7eceda129b2074253542d610227329ec",
+        "registry/registry.json": "8c8900bacaf100d6968022fa57e8d717768a05b1c3baad3dd5b5dc8512f7a783",
+        "skills/using-design-system/SKILL.md": "dd3ad2c363054fc498879c6f3e4d81e7d21a7c5de1bb0019022096d0bb55a7f3",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "7b8bd9e150c179005e2d2ad10ec99be8b0466532",
-      "outcome": "updated",
-      "reason": "Seed-derived themes: SKILL.md now tells consumers to set --seed or data-theme instead of editing --primary, and states the accent rule with the 0.04 chroma limit from design-rules.md. _artifacts unchanged: no skill boundary or task changed.",
+      "head": "ee4f1f695b60e1af426257964064005270f81881",
+      "outcome": "no-change",
+      "reason": "Tint chroma now capped by the seed's chroma, and token descriptions removed; SKILL.md guidance from the previous review still holds.",
       "evidence": [
-        "Changed: DESIGN.md, docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at 7b8bd9e150c179005e2d2ad10ec99be8b0466532"
+        "Changed: DESIGN.md, registry/registry.json at ee4f1f695b60e1af426257964064005270f81881"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "629537f4f31308bdf8b16c0d6e46667f25c55709d93b3001d0b7362a7942130d",
+      "fingerprint": "66a571fbe5aefac9aa51a13de5070245be7b19ea7cf542610ab6eb9cd8b59d31",
       "snapshot": {
-        "DESIGN.md": "7f3a277fe81793162f9e330edd6db6206d2427b9f49169b4d2e3ff33ccc8aade",
+        "DESIGN.md": "53790e2b87d6215d6b69e018e5f3b1710aea281ea5bdd878c5648e6cee8c20bd",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "367ddb4247e30b677e7aebdf2b56fc384cb5ee948af4b77798c3d76ae59c2295",
-        "registry/registry.json": "571bf03e6c353640ffdf5722dbc4f29bc04ea8bd0b249d4482cd6304d0800091",
-        "skills/using-design-system/SKILL.md": "3727a5d61b4cb0f81b6e89d9371da30a7eceda129b2074253542d610227329ec",
+        "registry/registry.json": "8c8900bacaf100d6968022fa57e8d717768a05b1c3baad3dd5b5dc8512f7a783",
+        "skills/using-design-system/SKILL.md": "dd3ad2c363054fc498879c6f3e4d81e7d21a7c5de1bb0019022096d0bb55a7f3",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "7b8bd9e150c179005e2d2ad10ec99be8b0466532",
-      "outcome": "updated",
-      "reason": "Seed-derived themes: SKILL.md now tells consumers to set --seed or data-theme instead of editing --primary, and states the accent rule with the 0.04 chroma limit from design-rules.md. _artifacts unchanged: no skill boundary or task changed.",
+      "head": "ee4f1f695b60e1af426257964064005270f81881",
+      "outcome": "no-change",
+      "reason": "Tint chroma now capped by the seed's chroma, and token descriptions removed; SKILL.md guidance from the previous review still holds.",
       "evidence": [
-        "Changed: DESIGN.md, docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at 7b8bd9e150c179005e2d2ad10ec99be8b0466532"
+        "Changed: DESIGN.md, registry/registry.json at ee4f1f695b60e1af426257964064005270f81881"
       ]
     },
     "source:.github/workflows/ci.yml": {

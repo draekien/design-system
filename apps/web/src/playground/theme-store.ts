@@ -20,6 +20,10 @@ export const moods = ["neutral", "tinted", "vivid"] as const
 
 export type Mood = (typeof moods)[number]
 
+export const harmonies = ["monochrome", "analogous-next", "analogous-previous"] as const
+
+export type Harmony = (typeof harmonies)[number]
+
 const accentSchema = z
   .discriminatedUnion("kind", [
     z.object({ kind: z.literal("preset"), name: z.enum(presetNames) }),
@@ -32,6 +36,7 @@ const themeSchema = z.object({
   css: z.string().catch(""),
   accent: accentSchema,
   mood: z.enum(moods).catch("neutral"),
+  harmony: z.enum(harmonies).catch("monochrome"),
 })
 
 export type PlaygroundTheme = z.output<typeof themeSchema>
@@ -43,6 +48,7 @@ export const defaultPlaygroundTheme: PlaygroundTheme = {
   css: "",
   accent: { kind: "preset", name: defaultPreset },
   mood: "neutral",
+  harmony: "monochrome",
 }
 
 /** Sets the stored mode on `<html>` before first paint; run once from the document head. */
@@ -100,18 +106,23 @@ export function usesSiteTheme(theme: PlaygroundTheme): boolean {
     theme.css === "" &&
     theme.accent.kind === "preset" &&
     theme.accent.name === defaultPreset &&
-    theme.mood === "neutral"
+    theme.mood === "neutral" &&
+    theme.harmony === "monochrome"
   )
 }
 
 type CanvasThemeAttributes = {
   "data-theme"?: string
   "data-mood"?: Mood
+  "data-harmony"?: Harmony
   style?: React.CSSProperties & { "--seed": string }
 }
 
 export function canvasThemeAttributes(theme: PlaygroundTheme): CanvasThemeAttributes {
-  const mood = theme.mood === "neutral" ? {} : { "data-mood": theme.mood }
+  const mood = {
+    ...(theme.mood === "neutral" ? {} : { "data-mood": theme.mood }),
+    ...(theme.harmony === "monochrome" ? {} : { "data-harmony": theme.harmony }),
+  }
   switch (theme.accent.kind) {
     case "preset":
       return { "data-theme": theme.accent.name, ...mood }

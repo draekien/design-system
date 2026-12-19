@@ -186,6 +186,50 @@
       "streak": {
         "$type": "color",
         "$value": "{color.neutral.white-a28}"
+      },
+      "state-hover": {
+        "$type": "color",
+        "$value": "{color.neutral.50-a4}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "state",
+            "alpha": 0.04,
+            "tint": {
+              "light": {
+                "lightness": 0.5,
+                "chroma": 0.2,
+                "alpha": 0.06
+              },
+              "dark": {
+                "lightness": 0.8,
+                "chroma": 0.12,
+                "alpha": 0.055
+              }
+            }
+          }
+        }
+      },
+      "state-active": {
+        "$type": "color",
+        "$value": "{color.neutral.50-a7}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "state",
+            "alpha": 0.07,
+            "tint": {
+              "light": {
+                "lightness": 0.5,
+                "chroma": 0.2,
+                "alpha": 0.1
+              },
+              "dark": {
+                "lightness": 0.8,
+                "chroma": 0.12,
+                "alpha": 0.095
+              }
+            }
+          }
+        }
       }
     }
   }

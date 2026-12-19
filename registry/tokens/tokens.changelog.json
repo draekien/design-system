@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-19",
+    "description": "Adds --state-hover (bg-state-hover), the foreground at 4%, for a hovered or selected row, and --state-active (bg-state-active), the foreground at 7%, for a hovered selected row or a hovered icon button; with no data-harmony they draw exactly as foreground/4 and foreground/7. Adds data-harmony: \"analogous-next\" or \"analogous-previous\" tints both with the seed's hue turned 30° forward or back, at the same lightness and chroma 0.02 or less; \"monochrome\" restores the foreground overlay."
+  },
+  {
+    "date": "2026-12-19",
     "description": "Adds --seed, the colour the primary, ring and text on primary derive from in browsers with relative colour; it defaults to today's primary, so the default theme is unchanged. If your app sets --primary, --ring or --primary-foreground itself, set --seed instead, or declare yours after the tokens CSS, because the derived values replace earlier declarations. The light primary keeps lightness between 0.4 and 0.72 and turns light yellows towards amber with more chroma; the dark primary keeps lightness between 0.65 and 0.8. The light ring is the primary 0.05 darker, at most 0.64 lightness. Text on primary is ink or paper, chosen by contrast-color() where supported and by the primary's lightness elsewhere. Adds data-mood: \"tinted\" or \"vivid\" tints every neutral with the seed's hue at chroma 0.012 or 0.03, keeping each lightness; \"neutral\" restores the zinc neutrals, including inside a tinted or vivid element."
   },
   {

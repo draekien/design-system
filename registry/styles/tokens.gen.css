@@ -29,6 +29,8 @@
   --ring: oklch(0.64 0.2 40);
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
+  --state-active: oklch(0.145 0 0 / 7%);
+  --state-hover: oklch(0.145 0 0 / 4%);
   --status-media-ring: 1.5px;
   --streak: oklch(1 0 0 / 28%);
 }
@@ -53,5 +55,7 @@
   --ring: oklch(0.6895 0.181 45.98);
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);
+  --state-active: oklch(0.985 0 0 / 7%);
+  --state-hover: oklch(0.985 0 0 / 4%);
   --streak: oklch(1 0 0 / 28%);
 }

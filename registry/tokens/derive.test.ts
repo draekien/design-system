@@ -8,12 +8,26 @@ import {
   toRegistryCss,
 } from "./derive.ts"
 
+const stateHover = {
+  kind: "state",
+  alpha: 0.04,
+  tint: {
+    light: { lightness: 0.5, chroma: 0.2, alpha: 0.06 },
+    dark: { lightness: 0.8, chroma: 0.12, alpha: 0.055 },
+  },
+}
+
 const light: SourceToken[] = [
   { name: "primary", css: "oklch(0.6895 0.181 45.98)", recipe: { kind: "accent" } },
   { name: "ring", css: "oklch(0.64 0.2 40)", recipe: { kind: "edge" } },
   { name: "primary-foreground", css: "oklch(0.145 0 0)", recipe: { kind: "on-accent" } },
   { name: "background", css: "oklch(0.985 0 0)", recipe: { kind: "neutral", chroma: 0.67 } },
   { name: "destructive", css: "oklch(0.577 0.245 27.325)", recipe: undefined },
+  {
+    name: "state-hover",
+    css: "oklch(0.145 0 0 / 4%)",
+    recipe: stateHover,
+  },
 ]
 
 const dark: SourceToken[] = [
@@ -21,6 +35,11 @@ const dark: SourceToken[] = [
   { name: "ring", css: "oklch(0.6895 0.181 45.98)", recipe: { kind: "edge" } },
   { name: "primary-foreground", css: "oklch(0.145 0 0)", recipe: { kind: "on-accent" } },
   { name: "border", css: "oklch(1 0 0 / 10%)", recipe: { kind: "neutral", chroma: 1 } },
+  {
+    name: "state-hover",
+    css: "oklch(0.985 0 0 / 4%)",
+    recipe: stateHover,
+  },
 ]
 
 const css = toCss(buildDerivedRules({ light, dark }))
@@ -41,6 +60,7 @@ describe("parseRecipe", () => {
   it("fails the build on a recipe it cannot read", () => {
     expect(() => parseRecipe("primary", { kind: "glow" })).toThrow(/primary/)
     expect(() => parseRecipe("background", { kind: "neutral" })).toThrow(/background/)
+    expect(() => parseRecipe("state-hover", { kind: "state", alpha: 0.04 })).toThrow(/state-hover/)
   })
 })
 
@@ -57,9 +77,9 @@ describe("buildDerivedRules", () => {
   })
 
   it("recomputes the accent on every element that can change the seed or mood, at the static block's specificity so later CSS still overrides it", () => {
-    expect(css).toContain(":root, [data-theme], [data-mood] {")
+    expect(css).toContain(":root, [data-theme], [data-mood], [data-harmony] {")
     expect(css).toContain(
-      ".dark, .dark[data-theme], .dark [data-theme], .dark[data-mood], .dark [data-mood] {"
+      ".dark, .dark[data-theme], .dark [data-theme], .dark[data-mood], .dark [data-mood], .dark[data-harmony], .dark [data-harmony] {"
     )
     expect(css).not.toContain("html")
   })
@@ -135,7 +155,30 @@ describe("toRegistryCss", () => {
 
     expect(registry[":where(:root)"]).toEqual({ "--seed": "oklch(0.6895 0.181 45.98)" })
     expect(
-      registry["@supports (color: oklch(from red l c h))"][":root, [data-theme], [data-mood]"]
+      registry["@supports (color: oklch(from red l c h))"][
+        ":root, [data-theme], [data-mood], [data-harmony]"
+      ]
     ).toMatchObject({ "--ring": expect.stringContaining("min(calc(l - 0.0495), 0.64)") })
+  })
+})
+
+describe("state recipes", () => {
+  it("draw the foreground at the token's alpha until a harmony mixes in the seed tint, no more saturated than the seed", () => {
+    expect(css).toContain(
+      "--state-hover: color-mix(in oklab, oklch(from var(--foreground) l c h / 4%), oklch(from var(--seed) 0.5 min(c, 0.2) calc(h + var(--harmony-turn, 0)) / 6%) var(--harmony-mix, 0%));"
+    )
+    expect(css).toContain(
+      "--state-hover: color-mix(in oklab, oklch(from var(--foreground) l c h / 4%), oklch(from var(--seed) 0.8 min(c, 0.12) calc(h + var(--harmony-turn, 0)) / 5.5%) var(--harmony-mix, 0%));"
+    )
+  })
+
+  it("turn the tint 30 degrees either way, and monochrome mixes none of it", () => {
+    expect(css).toContain('[data-harmony="monochrome"] {\n    --harmony-mix: 0%;')
+    expect(css).toContain(
+      '[data-harmony="analogous-next"] {\n    --harmony-mix: 100%;\n    --harmony-turn: 30;'
+    )
+    expect(css).toContain(
+      '[data-harmony="analogous-previous"] {\n    --harmony-mix: 100%;\n    --harmony-turn: -30;'
+    )
   })
 })
