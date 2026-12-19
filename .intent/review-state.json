@@ -3,24 +3,24 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "8b9e607187ffdec7ea57c63718b2c46de9113abc0d9d60a62564a4b1d40ded5e",
+      "fingerprint": "f3a182b85214dcedc99be8d0e12c6c4950f33da724f7bad9c16dd8aa6249aa27",
       "snapshot": {
         "DESIGN.md": "8e1fcdc2ca793e47c1998a131a420529af80c8c4a3b893b86ef488ae83678d11",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "be09a884de75259599404d74f13bfac29c13d7254a5486dab2f3328d1a4f49fd",
-        "registry/registry.json": "4cf49dbb558dd1c7371ba43bbad39df2f5ae068e3643188d0dc50173420eedb9",
+        "registry/registry.json": "5216b423983101268423e376e6037f5645bff1f45b81e37a0caea994c2efd9c8",
         "skills/using-design-system/SKILL.md": "7f0558ea8518afa6ce95aecbc6c9ba133743c9dac82e184f4d4023f9012c00cc",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "2d81ebcccc314aa2d373efdcb4eac705cc203b7d",
+      "head": "26b1297598ba7a2f557bc859bbdccad0d5d0a303",
       "outcome": "updated",
-      "reason": "SKILL.md restates the Clear rule and the action limits; added the row-action exception and the one-action-per-row rule from design-rules.md, and the row action to domain_map.yaml covers",
+      "reason": "SKILL.md restates the Clear rule and the action limits; added the row-action exception and the one-action-per-row rule from design-rules.md, and the row action to domain_map.yaml covers. The merged button change (translate-only shimmer and streak) changes no rule the skill states.",
       "evidence": [
-        "Changed: DESIGN.md, docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at 2d81ebcccc314aa2d373efdcb4eac705cc203b7d"
+        "Changed: DESIGN.md, docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at 26b1297598ba7a2f557bc859bbdccad0d5d0a303"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "9561ac331905279731e2dd7714cf00290ae611adb0a61a36ef14d46019977e1d",
+      "fingerprint": "486cd5212493a5aa743d6c82b794d08f2b8d8eaafa7077f9762c5bfb9c1ca4b0",
       "snapshot": {
         "DESIGN.md": "8e1fcdc2ca793e47c1998a131a420529af80c8c4a3b893b86ef488ae83678d11",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
@@ -28,15 +28,15 @@
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "be09a884de75259599404d74f13bfac29c13d7254a5486dab2f3328d1a4f49fd",
-        "registry/registry.json": "4cf49dbb558dd1c7371ba43bbad39df2f5ae068e3643188d0dc50173420eedb9",
+        "registry/registry.json": "5216b423983101268423e376e6037f5645bff1f45b81e37a0caea994c2efd9c8",
         "skills/using-design-system/SKILL.md": "7f0558ea8518afa6ce95aecbc6c9ba133743c9dac82e184f4d4023f9012c00cc",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "2d81ebcccc314aa2d373efdcb4eac705cc203b7d",
+      "head": "26b1297598ba7a2f557bc859bbdccad0d5d0a303",
       "outcome": "updated",
-      "reason": "SKILL.md restates the Clear rule and the action limits; added the row-action exception and the one-action-per-row rule from design-rules.md, and the row action to domain_map.yaml covers",
+      "reason": "SKILL.md restates the Clear rule and the action limits; added the row-action exception and the one-action-per-row rule from design-rules.md, and the row action to domain_map.yaml covers. The merged button change (translate-only shimmer and streak) changes no rule the skill states.",
       "evidence": [
-        "Changed: DESIGN.md, _artifacts/domain_map.yaml, docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at 2d81ebcccc314aa2d373efdcb4eac705cc203b7d"
+        "Changed: DESIGN.md, _artifacts/domain_map.yaml, docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at 26b1297598ba7a2f557bc859bbdccad0d5d0a303"
       ]
     },
     "source:.github/workflows/ci.yml": {

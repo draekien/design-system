@@ -37,14 +37,24 @@ function parseBlock(source: string, start: number): readonly [CssObject, number]
   return [block, index]
 }
 
+const [stylesheet] = parseBlock(readFileSync(join(import.meta.dirname, "button.css"), "utf8"), 0)
+
 describe("button.css", () => {
   it("matches the css the button item installs", () => {
-    const [stylesheet] = parseBlock(
-      readFileSync(join(import.meta.dirname, "button.css"), "utf8"),
-      0
-    )
     const button = registry.items.find((item) => item.name === "button")
 
     expect(button?.css).toEqual(stylesheet)
+  })
+
+  it("animates only properties the compositor runs without layout or paint", () => {
+    const animated = Object.entries(stylesheet)
+      .filter(([selector]) => selector.startsWith("@keyframes"))
+      .flatMap(([, frames]) => Object.values(frames))
+      .flatMap((frame) => (typeof frame === "string" ? [] : Object.keys(frame)))
+
+    expect(animated.length).toBeGreaterThan(0)
+    expect(
+      animated.filter((property) => !["translate", "transform", "opacity"].includes(property))
+    ).toEqual([])
   })
 })
