@@ -17,7 +17,7 @@ export type AvatarProps = BaseAvatar.Root.Props & {
 
 const artClass = [
   "data-art:bg-linear-135 data-art:from-art-avatar-start data-art:via-art-avatar-mid data-art:to-art-avatar-end data-art:text-foreground",
-  "data-[tier=shiny]:not-has-[img]:after:absolute data-[tier=shiny]:not-has-[img]:after:inset-0 data-[tier=shiny]:not-has-[img]:after:bg-linear-135 data-[tier=shiny]:not-has-[img]:after:from-transparent data-[tier=shiny]:not-has-[img]:after:from-5% data-[tier=shiny]:not-has-[img]:after:via-streak data-[tier=shiny]:not-has-[img]:after:to-transparent data-[tier=shiny]:not-has-[img]:after:to-25% data-[tier=shiny]:not-has-[img]:after:mix-blend-soft-light",
+  "data-[tier=shiny]:not-has-[img]:after:absolute data-[tier=shiny]:not-has-[img]:after:inset-0 data-[tier=shiny]:not-has-[img]:after:bg-linear-135 data-[tier=shiny]:not-has-[img]:after:from-transparent data-[tier=shiny]:not-has-[img]:after:from-5% data-[tier=shiny]:not-has-[img]:after:via-streak data-[tier=shiny]:not-has-[img]:after:via-15% data-[tier=shiny]:not-has-[img]:after:to-transparent data-[tier=shiny]:not-has-[img]:after:to-25% data-[tier=shiny]:not-has-[img]:after:mix-blend-soft-light",
 ].join(" ")
 
 /**

@@ -74,6 +74,16 @@ describe("Avatar", () => {
     expect(avatar.className).toContain("data-art:from-art-avatar-start")
   })
 
+  it("ends the shiny band by 25% of the diagonal, so it never crosses the initials", () => {
+    render(<Avatar seed="usr_1027">MO</Avatar>)
+
+    const className = screen.getByText("MO").className
+    const stops = [/after:from-(\d+)%/, /after:via-(\d+)%/, /after:to-(\d+)%/].map((stop) =>
+      Number(className.match(stop)?.[1])
+    )
+    expect(stops).toEqual([5, 15, 25])
+  })
+
   it("draws no art without a seed", () => {
     render(
       <Avatar>
