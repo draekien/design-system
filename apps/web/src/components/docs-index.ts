@@ -7,6 +7,7 @@ import { chipDocs } from "./chip/chip.docs.ts"
 import { cnDocs } from "./cn/cn.docs.ts"
 import { entityDocs } from "./entity/entity.docs.ts"
 import { figureDocs } from "./figure/figure.docs.ts"
+import { generatedArtDocs } from "./generated-art/generated-art.docs.ts"
 import type { ItemDocs } from "./item-docs.ts"
 import { listDocs } from "./list/list.docs.ts"
 import { meterDocs } from "./meter/meter.docs.ts"
@@ -28,6 +29,7 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   cn: cnDocs,
   entity: entityDocs,
   figure: figureDocs,
+  "generated-art": generatedArtDocs,
   meter: meterDocs,
   "preview-card": previewCardDocs,
   list: listDocs,

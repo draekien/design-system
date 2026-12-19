@@ -17,6 +17,8 @@ const stateHover = {
   },
 }
 
+const artTone = { kind: "art", hue: 2, chroma: 0.11, lightness: { light: 0.76, dark: 0.42 } }
+
 const light: SourceToken[] = [
   { name: "primary", css: "oklch(0.6895 0.181 45.98)", recipe: { kind: "accent" } },
   { name: "ring", css: "oklch(0.64 0.2 40)", recipe: { kind: "edge" } },
@@ -28,6 +30,7 @@ const light: SourceToken[] = [
     css: "oklch(0.145 0 0 / 4%)",
     recipe: stateHover,
   },
+  { name: "art-tone-2", css: "oklch(0.871 0.006 286.286)", recipe: artTone },
 ]
 
 const dark: SourceToken[] = [
@@ -40,6 +43,7 @@ const dark: SourceToken[] = [
     css: "oklch(0.985 0 0 / 4%)",
     recipe: stateHover,
   },
+  { name: "art-tone-2", css: "oklch(0.871 0.006 286.286)", recipe: artTone },
 ]
 
 const css = toCss(buildDerivedRules({ light, dark }))
@@ -61,6 +65,9 @@ describe("parseRecipe", () => {
     expect(() => parseRecipe("primary", { kind: "glow" })).toThrow(/primary/)
     expect(() => parseRecipe("background", { kind: "neutral" })).toThrow(/background/)
     expect(() => parseRecipe("state-hover", { kind: "state", alpha: 0.04 })).toThrow(/state-hover/)
+    expect(() => parseRecipe("art-tone-2", { kind: "art", hue: 4, chroma: 0.11 })).toThrow(
+      /art-tone/
+    )
   })
 })
 
@@ -180,5 +187,32 @@ describe("state recipes", () => {
     expect(css).toContain(
       '[data-harmony="analogous-previous"] {\n    --harmony-mix: 100%;\n    --harmony-turn: -30;'
     )
+  })
+})
+
+describe("art recipes", () => {
+  it("draw each mode's lightness at the recipe chroma on the hue the element marked data-art sets", () => {
+    expect(css).toContain("[data-art] {\n  --art-tone-2: oklch(0.76 0.11 var(--art-hue-2));\n}")
+    expect(css).toContain(
+      ".dark[data-art], .dark [data-art] {\n  --art-tone-2: oklch(0.42 0.11 var(--art-hue-2));\n}"
+    )
+  })
+
+  it("need no relative colour support, so they sit outside every @supports block", () => {
+    const firstSupports = css.indexOf("@supports")
+    expect(firstSupports).toBeGreaterThan(css.indexOf("--art-tone-2"))
+    expect(css.slice(firstSupports)).not.toContain("--art-tone-2")
+  })
+
+  it("fail the build when the light and dark token files hold different art recipes", () => {
+    const drifted = { ...artTone, lightness: { light: 0.76, dark: 0.6 } }
+    expect(() =>
+      buildDerivedRules({
+        light,
+        dark: dark.map((token) =>
+          token.name === "art-tone-2" ? { ...token, recipe: drifted } : token
+        ),
+      })
+    ).toThrow(/art-tone-2/)
   })
 })

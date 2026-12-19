@@ -3,40 +3,42 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "29a2ce8e0531bd91121faa649de4713ac3ee1bf0fe6196c3655aa6f7274d9c98",
+      "fingerprint": "c5f3d4b476143d4cf52c0359296235cefbdec29bf1712a19748b205a4520c9cd",
       "snapshot": {
-        "DESIGN.md": "53790e2b87d6215d6b69e018e5f3b1710aea281ea5bdd878c5648e6cee8c20bd",
+        "DESIGN.md": "317b34d605b66b49fdf9b68eef9b0037975d62b6477b32eb2cb3ed3753bf93c2",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
-        "docs/contexts/design-rules.md": "367ddb4247e30b677e7aebdf2b56fc384cb5ee948af4b77798c3d76ae59c2295",
-        "registry/registry.json": "f1a163b3d34d682034aa12fe06c50cacade396d5127c713dd1a17952e431f6b0",
-        "skills/using-design-system/SKILL.md": "dd3ad2c363054fc498879c6f3e4d81e7d21a7c5de1bb0019022096d0bb55a7f3",
+        "docs/contexts/design-rules.md": "6d776f00f67a9dcedc0e17adf889ed9424f6617d07a18f8893c3b26d6f21bdbd",
+        "registry/registry.json": "de897b9f006e0da5679390eb822bd7ccc0cb4423956634bf43cac167e35636be",
+        "skills/using-design-system/SKILL.md": "68a995e9998e31e787d36c0235614281317ee487ab95def19100377de62b7577",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "f4b0296e553f09862adc3deede75fdb060bc7d73",
-      "outcome": "no-change",
-      "reason": "registry.json changed only toast meta.critiqued; the skill already teaches bg-state-hover and bg-state-active",
+      "head": "cd70c46c56ccb55fed4fbbcd8ba6729c13650501",
+      "outcome": "updated",
+      "reason": "design-rules.md now exempts a person's picture from the 0.04 chroma rule; the skill's colour principle and its test row repeat that rule, so both now carry the exception.",
       "evidence": [
-        "Changed: registry/registry.json at f4b0296e553f09862adc3deede75fdb060bc7d73"
+        "docs/contexts/design-rules.md",
+        "skills/using-design-system/SKILL.md"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "45758715e84f1e360444f46f620210e67c61e204770a30eedfde7631beb0bd60",
+      "fingerprint": "d7c1c06a5c37ffae2a07603b0b5bd2ce269425697693549f4e1638ceae986251",
       "snapshot": {
-        "DESIGN.md": "53790e2b87d6215d6b69e018e5f3b1710aea281ea5bdd878c5648e6cee8c20bd",
+        "DESIGN.md": "317b34d605b66b49fdf9b68eef9b0037975d62b6477b32eb2cb3ed3753bf93c2",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
-        "docs/contexts/design-rules.md": "367ddb4247e30b677e7aebdf2b56fc384cb5ee948af4b77798c3d76ae59c2295",
-        "registry/registry.json": "f1a163b3d34d682034aa12fe06c50cacade396d5127c713dd1a17952e431f6b0",
-        "skills/using-design-system/SKILL.md": "dd3ad2c363054fc498879c6f3e4d81e7d21a7c5de1bb0019022096d0bb55a7f3",
+        "docs/contexts/design-rules.md": "6d776f00f67a9dcedc0e17adf889ed9424f6617d07a18f8893c3b26d6f21bdbd",
+        "registry/registry.json": "de897b9f006e0da5679390eb822bd7ccc0cb4423956634bf43cac167e35636be",
+        "skills/using-design-system/SKILL.md": "68a995e9998e31e787d36c0235614281317ee487ab95def19100377de62b7577",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "f4b0296e553f09862adc3deede75fdb060bc7d73",
+      "head": "cd70c46c56ccb55fed4fbbcd8ba6729c13650501",
       "outcome": "no-change",
-      "reason": "registry.json changed only toast meta.critiqued; the skill already teaches bg-state-hover and bg-state-active",
+      "reason": "No skill is added, split or renamed; the change edits one existing rule the using-design-system skill already covers, so the domain map, spec and tree stay accurate.",
       "evidence": [
-        "Changed: registry/registry.json at f4b0296e553f09862adc3deede75fdb060bc7d73"
+        "_artifacts/skill_tree.yaml",
+        "skills/using-design-system/SKILL.md"
       ]
     },
     "source:.github/workflows/ci.yml": {

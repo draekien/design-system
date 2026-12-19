@@ -230,6 +230,111 @@
             }
           }
         }
+      },
+      "art-avatar-start": {
+        "$type": "color",
+        "$value": "{color.zinc.500}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "art",
+            "hue": 1,
+            "chroma": 0.11,
+            "lightness": {
+              "light": 0.86,
+              "dark": 0.5
+            }
+          }
+        }
+      },
+      "art-avatar-mid": {
+        "$type": "color",
+        "$value": "{color.zinc.800}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "art",
+            "hue": 2,
+            "chroma": 0.11,
+            "lightness": {
+              "light": 0.77,
+              "dark": 0.42
+            }
+          }
+        }
+      },
+      "art-avatar-end": {
+        "$type": "color",
+        "$value": "{color.zinc.900}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "art",
+            "hue": 3,
+            "chroma": 0.11,
+            "lightness": {
+              "light": 0.68,
+              "dark": 0.34
+            }
+          }
+        }
+      },
+      "art-surface": {
+        "$type": "color",
+        "$value": "{color.zinc.950}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "art",
+            "hue": 1,
+            "chroma": 0.05,
+            "lightness": {
+              "light": 0.96,
+              "dark": 0.22
+            }
+          }
+        }
+      },
+      "art-tone-1": {
+        "$type": "color",
+        "$value": "{color.zinc.900}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "art",
+            "hue": 1,
+            "chroma": 0.11,
+            "lightness": {
+              "light": 0.86,
+              "dark": 0.33
+            }
+          }
+        }
+      },
+      "art-tone-2": {
+        "$type": "color",
+        "$value": "{color.zinc.800}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "art",
+            "hue": 2,
+            "chroma": 0.11,
+            "lightness": {
+              "light": 0.76,
+              "dark": 0.42
+            }
+          }
+        }
+      },
+      "art-tone-3": {
+        "$type": "color",
+        "$value": "{color.zinc.500}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "art",
+            "hue": 3,
+            "chroma": 0.11,
+            "lightness": {
+              "light": 0.66,
+              "dark": 0.52
+            }
+          }
+        }
       }
     }
   }

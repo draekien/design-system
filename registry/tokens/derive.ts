@@ -4,6 +4,7 @@ export type Recipe =
   | { kind: "on-accent" }
   | { kind: "neutral"; chroma: number }
   | { kind: "state"; alpha: number; tint: Readonly<Record<Mode, StateTint>> }
+  | { kind: "art"; hue: 1 | 2 | 3; chroma: number; lightness: Readonly<Record<Mode, number>> }
 
 type StateTint = { lightness: number; chroma: number; alpha: number }
 
@@ -79,6 +80,28 @@ export function parseRecipe(name: string, value: unknown): Recipe | null {
             if (light !== null && dark !== null) {
               return { kind: "state", alpha: value.alpha, tint: { light, dark } }
             }
+          }
+        }
+        break
+      case "art":
+        if (
+          "hue" in value &&
+          (value.hue === 1 || value.hue === 2 || value.hue === 3) &&
+          "chroma" in value &&
+          typeof value.chroma === "number" &&
+          "lightness" in value &&
+          typeof value.lightness === "object" &&
+          value.lightness !== null &&
+          "light" in value.lightness &&
+          typeof value.lightness.light === "number" &&
+          "dark" in value.lightness &&
+          typeof value.lightness.dark === "number"
+        ) {
+          return {
+            kind: "art",
+            hue: value.hue,
+            chroma: value.chroma,
+            lightness: { light: value.lightness.light, dark: value.lightness.dark },
           }
         }
     }
@@ -182,6 +205,7 @@ function modeRules(mode: Mode, tokens: ReadonlyArray<SourceToken>) {
       case "state":
         return [[`--${token.name}`, state(recipe.alpha, recipe.tint[mode])]]
       case "neutral":
+      case "art":
         return []
       default:
         return assertNever(recipe)
@@ -194,7 +218,19 @@ function modeRules(mode: Mode, tokens: ReadonlyArray<SourceToken>) {
     ({ token, recipe }): Declarations =>
       recipe.kind === "on-accent" ? [[`--${token.name}`, onAccentByContrast]] : []
   )
+  const art = recipes.flatMap(
+    ({ token, recipe }): Declarations =>
+      recipe.kind === "art"
+        ? [
+            [
+              `--${token.name}`,
+              `oklch(${recipe.lightness[mode]} ${recipe.chroma} var(--art-hue-${recipe.hue}))`,
+            ],
+          ]
+        : []
+  )
   return {
+    art: rule(select(["[data-art]"]), art),
     supported: [
       rule(select(accentSelectors), accentDeclarations),
       rule(
@@ -221,10 +257,23 @@ export function buildDerivedRules({
   if (seed === undefined) {
     throw new Error("No light token has an accent recipe to take the default --seed from.")
   }
+  const darkRecipes = new Map(withRecipes(dark).map(({ token, recipe }) => [token.name, recipe]))
+  for (const { token, recipe } of withRecipes(light)) {
+    const other = darkRecipes.get(token.name)
+    if (recipe.kind === "art" && JSON.stringify(other) !== JSON.stringify(recipe)) {
+      throw new Error(`${token.name} has different art recipes in the light and dark token files.`)
+    }
+  }
   const lightRules = modeRules("light", light)
   const darkRules = modeRules("dark", dark)
   return [
-    { condition: null, rules: [rule([":where(:root)"], [["--seed", seed.token.css]])] },
+    {
+      condition: null,
+      rules: [
+        rule([":where(:root)"], [["--seed", seed.token.css]]),
+        ...[lightRules.art, darkRules.art].filter((candidate) => candidate.declarations.length > 0),
+      ],
+    },
     {
       condition: `@supports ${relativeColour}`,
       rules: [

@@ -2,6 +2,26 @@
   --seed: oklch(0.6895 0.181 45.98);
 }
 
+[data-art] {
+  --art-avatar-end: oklch(0.68 0.11 var(--art-hue-3));
+  --art-avatar-mid: oklch(0.77 0.11 var(--art-hue-2));
+  --art-avatar-start: oklch(0.86 0.11 var(--art-hue-1));
+  --art-surface: oklch(0.96 0.05 var(--art-hue-1));
+  --art-tone-1: oklch(0.86 0.11 var(--art-hue-1));
+  --art-tone-2: oklch(0.76 0.11 var(--art-hue-2));
+  --art-tone-3: oklch(0.66 0.11 var(--art-hue-3));
+}
+
+.dark[data-art], .dark [data-art] {
+  --art-avatar-end: oklch(0.34 0.11 var(--art-hue-3));
+  --art-avatar-mid: oklch(0.42 0.11 var(--art-hue-2));
+  --art-avatar-start: oklch(0.5 0.11 var(--art-hue-1));
+  --art-surface: oklch(0.22 0.05 var(--art-hue-1));
+  --art-tone-1: oklch(0.33 0.11 var(--art-hue-1));
+  --art-tone-2: oklch(0.42 0.11 var(--art-hue-2));
+  --art-tone-3: oklch(0.52 0.11 var(--art-hue-3));
+}
+
 @supports (color: oklch(from red l c h)) {
   [data-mood="neutral"] {
     --mood-chroma: 0;

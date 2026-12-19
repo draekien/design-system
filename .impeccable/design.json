@@ -73,6 +73,41 @@
         "role": "neutral",
         "displayName": "State Active",
         "canonical": "oklch(0.145 0 0 / 7%)"
+      },
+      "art-avatar-start": {
+        "role": "person-picture",
+        "displayName": "Art Avatar Start",
+        "canonical": "oklch(0.86 0.11 var(--art-hue-1))"
+      },
+      "art-avatar-mid": {
+        "role": "person-picture",
+        "displayName": "Art Avatar Mid",
+        "canonical": "oklch(0.77 0.11 var(--art-hue-2))"
+      },
+      "art-avatar-end": {
+        "role": "person-picture",
+        "displayName": "Art Avatar End",
+        "canonical": "oklch(0.68 0.11 var(--art-hue-3))"
+      },
+      "art-surface": {
+        "role": "person-picture",
+        "displayName": "Art Surface",
+        "canonical": "oklch(0.96 0.05 var(--art-hue-1))"
+      },
+      "art-tone-1": {
+        "role": "person-picture",
+        "displayName": "Art Tone 1",
+        "canonical": "oklch(0.86 0.11 var(--art-hue-1))"
+      },
+      "art-tone-2": {
+        "role": "person-picture",
+        "displayName": "Art Tone 2",
+        "canonical": "oklch(0.76 0.11 var(--art-hue-2))"
+      },
+      "art-tone-3": {
+        "role": "person-picture",
+        "displayName": "Art Tone 3",
+        "canonical": "oklch(0.66 0.11 var(--art-hue-3))"
       }
     },
     "typographyMeta": {
