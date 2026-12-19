@@ -191,9 +191,9 @@ A record card shows a picture only when its callers recognise records by their p
 
 `CardMedia` runs to the card's top and side edges inside its border, and the card's corner rounds its top corners. It is cropped to 16:9, or to 3:1 as the cover of a person card. Every card in a grid row then starts its ID at the same height. The 16:9 and 3:1 ratios are this design system's own decisions. Stories: record-card, profile-card.
 
-A card whose subject is one person leads `CardSubject` with a 40px `Avatar`, before the name and their role. Under a cover, the avatar sits half over the cover's bottom edge with a 2px ring in the card colour, and a missing cover draws an empty banner, because the avatar names the person. This is this design system's own decision. Stories: profile-card.
+A card whose subject is one person leads `CardSubject` with a 40px `Avatar`, before the name and their role. Under a cover, the avatar sits half over the cover's bottom edge with a 2px ring in the card colour, and a missing cover draws a cover generated from the person's seed, or an empty banner when there is no seed, because the avatar names the person. This is this design system's own decision. Stories: profile-card.
 
-A card in a run of cards with pictures draws an empty 16:9 box when it has no picture to show. The box shows an image icon and one word: No picture when the record has none, Hidden when the caller may not see it, and Unavailable when it fails to load. A picture's alt text is empty unless the picture shows something the name does not. A person card's empty cover shows neither, because the avatar names the person. The empty box is this design system's own decision. Stories: record-card, profile-card.
+A card in a run of cards with pictures draws an empty 16:9 box when it has no picture to show. The box shows an image icon and one word: No picture when the record has none, Hidden when the caller may not see it, and Unavailable when it fails to load. A picture's alt text is empty unless the picture shows something the name does not. A person card's empty cover shows neither icon nor word, because the avatar names the person. The empty box is this design system's own decision. Stories: record-card, profile-card.
 
 The top right of a card holds `CardAside`: a change, a status word, an icon or actions. `CardAside` sits beside the card's first part, which narrows to make room. The two never overlap. Every later part spans the card's full width. When the card has a picture, the picture keeps the full width and `CardAside` sits below it, beside the ID, or beside the avatar on a person card. This is this design system's own decision. Stories: record-card, metric-card, popover-card, profile-card.
 
@@ -227,7 +227,7 @@ A control, group or field draws no supporting text. Add one line only when it st
 
 Every error or refusal states what went wrong, then how the caller fixes it; apologise only when the product itself failed. Stories: every story.
 
-Draw surfaces in neutrals that may carry the accent's hue at chroma 0.04 or less, plus one full-chroma accent; the accent marks only what can be acted on, and a hovered or selected state may carry a hue within 30° of the accent at chroma 0.04 or less. This follows the Von Restorff Effect. Stories: every story.
+Draw surfaces in neutrals that may carry the accent's hue at chroma 0.04 or less, plus one full-chroma accent; the accent marks only what can be acted on, and a hovered or selected state may carry a hue within 30° of the accent at chroma 0.04 or less. A person's picture, a photo or one generated from a seed, is exempt and may carry any hue at chroma 0.11 or less. This follows the Von Restorff Effect. Stories: every story.
 
 Syntax highlighting in a code block is the one exception to monochrome. Stories: none; it governs the docs site's Code views, the one rule kept without a story.
 
@@ -248,7 +248,7 @@ Each row checks one law from Laws of UX against the rule it backs: the micro tes
 | Chunking | Grouping and nesting: the group header | A group header holds the group's name and record count, and in a table its column sums. | Collapse every group: each still shows its name and count, and in a table its sums. |
 | Hick's Law | Selecting records: the selection bar | A bar or `CardAside` shows at most two actions, then a menu. | No bar, row or card on the page shows more than two actions outside a menu; a segmented group or select that picks one value counts as one control. |
 | Fitts's Law | Rules adopted without a component yet: hit areas | Every control's hit area is at least 24×24px. | At the narrowest width with a coarse pointer, no two hit areas overlap. |
-| Von Restorff Effect | Rules adopted without a component yet: one accent colour | The accent colour appears at full chroma only on a part that can be acted on, or on the focus ring. | Every element in a screenshot of the page with chroma above 0.04 can be acted on. |
+| Von Restorff Effect | Rules adopted without a component yet: one accent colour | The accent colour appears at full chroma only on a part that can be acted on, or on the focus ring. | Every element in a screenshot of the page with chroma above 0.04 can be acted on, or is a person's picture. |
 | Doherty Threshold | Loading, results and help: loading | Render the component in its `loading` fixture state: every rank 1 and 2 slot has a placeholder, and a pressed control shows its pending state. | Switch the lockup from `loading` to `loaded`: no part moves. |
 | Peak-End Rule | Loading, results and help: results | Run each action: success names what changed and how many; failure follows the error rule. | After each action its result shows on the surface it started from. |
 | Paradox of the Active User | Loading, results and help: help | Every icon-only control has a tooltip naming its action, and its key when it has one. | The story's primary action completes with no link to a separate guide. |

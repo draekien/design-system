@@ -7,6 +7,13 @@
   --font-sans: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-art-avatar-end: var(--art-avatar-end);
+  --color-art-avatar-mid: var(--art-avatar-mid);
+  --color-art-avatar-start: var(--art-avatar-start);
+  --color-art-surface: var(--art-surface);
+  --color-art-tone-1: var(--art-tone-1);
+  --color-art-tone-2: var(--art-tone-2);
+  --color-art-tone-3: var(--art-tone-3);
   --color-background: var(--background);
   --color-border: var(--border);
   --color-card: var(--card);

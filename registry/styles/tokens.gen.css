@@ -5,6 +5,13 @@
 :root {
   --accent: oklch(0.967 0.001 286.375);
   --accent-foreground: oklch(0.21 0.006 285.885);
+  --art-avatar-end: oklch(0.64 0.012 286);
+  --art-avatar-mid: oklch(0.705 0.015 286.067);
+  --art-avatar-start: oklch(0.925 0.003 286);
+  --art-surface: oklch(0.967 0.001 286.375);
+  --art-tone-1: oklch(0.925 0.003 286);
+  --art-tone-2: oklch(0.705 0.015 286.067);
+  --art-tone-3: oklch(0.64 0.012 286);
   --avatar-overlap: 0.5;
   --background: oklch(0.985 0 0);
   --border: oklch(0.925 0.003 286);
@@ -38,6 +45,13 @@
 .dark {
   --accent: oklch(0.274 0.006 286.033);
   --accent-foreground: oklch(0.985 0 0);
+  --art-avatar-end: oklch(0.21 0.006 285.885);
+  --art-avatar-mid: oklch(0.274 0.006 286.033);
+  --art-avatar-start: oklch(0.49 0.012 286);
+  --art-surface: oklch(0.141 0.005 285.823);
+  --art-tone-1: oklch(0.21 0.006 285.885);
+  --art-tone-2: oklch(0.274 0.006 286.033);
+  --art-tone-3: oklch(0.49 0.012 286);
   --background: oklch(0.141 0.005 285.823);
   --border: oklch(1 0 0 / 10%);
   --card: oklch(0.21 0.006 285.885);

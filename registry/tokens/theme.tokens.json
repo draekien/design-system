@@ -104,6 +104,34 @@
       "state-active": {
         "$type": "color",
         "$value": "{semantic.color.state-active}"
+      },
+      "art-avatar-start": {
+        "$type": "color",
+        "$value": "{semantic.color.art-avatar-start}"
+      },
+      "art-avatar-mid": {
+        "$type": "color",
+        "$value": "{semantic.color.art-avatar-mid}"
+      },
+      "art-avatar-end": {
+        "$type": "color",
+        "$value": "{semantic.color.art-avatar-end}"
+      },
+      "art-surface": {
+        "$type": "color",
+        "$value": "{semantic.color.art-surface}"
+      },
+      "art-tone-1": {
+        "$type": "color",
+        "$value": "{semantic.color.art-tone-1}"
+      },
+      "art-tone-2": {
+        "$type": "color",
+        "$value": "{semantic.color.art-tone-2}"
+      },
+      "art-tone-3": {
+        "$type": "color",
+        "$value": "{semantic.color.art-tone-3}"
       }
     },
     "radius": {

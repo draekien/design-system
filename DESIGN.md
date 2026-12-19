@@ -16,6 +16,13 @@ colors:
   streak-white: "oklch(1 0 0 / 28%)"
   state-hover: "oklch(0.145 0 0 / 4%)"
   state-active: "oklch(0.145 0 0 / 7%)"
+  art-avatar-start: "oklch(0.86 0.11 var(--art-hue-1))"
+  art-avatar-mid: "oklch(0.77 0.11 var(--art-hue-2))"
+  art-avatar-end: "oklch(0.68 0.11 var(--art-hue-3))"
+  art-surface: "oklch(0.96 0.05 var(--art-hue-1))"
+  art-tone-1: "oklch(0.86 0.11 var(--art-hue-1))"
+  art-tone-2: "oklch(0.76 0.11 var(--art-hue-2))"
+  art-tone-3: "oklch(0.66 0.11 var(--art-hue-3))"
 typography:
   display:
     fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
@@ -276,8 +283,14 @@ The values below are the default seed's results.
 - **Alert Red** (`{colors.alert-red}`): destructive actions and invalid inputs only.
 - **Streak White** (`{colors.streak-white}`, the same in dark mode): the hero button's streak, blended soft-light over Signal Orange; never a fill or text.
 
+### Generated art
+A person with no picture gets one generated from a seed string, such as their id. `artPalette(seed)` and `artCover(seed)` in `registry/lib/generated-art.ts` return a tier and the style `--art-hue-1`, `--art-hue-2` and `--art-hue-3`; spread it on an element marked `data-art`, and the art colours below draw in those hues at chroma 0.11. Most seeds draw one hue; 1 in 8 draw two, the third hue turned 60°; 1 in 256 draw three, 60° apart. No hue lands on a yellow from 75° to 115°: a hue there moves 41° past it. Outside `data-art` the art colours fall back to zinc greys. `registry/tokens/derive.ts` (`art` recipe) generates the rules into `registry/styles/seed.gen.css`.
+- **Art Avatar Start, Mid, End** (`{colors.art-avatar-start}`, `{colors.art-avatar-mid}`, `{colors.art-avatar-end}`; dark mode lightness 0.5, 0.42, 0.34): the stops of a generated avatar's 135° gradient. Initials on it in black or white clear 4.5:1 at every hue.
+- **Art Surface** (`{colors.art-surface}`, oklch(0.22 0.05 h) in dark mode): a generated cover's background.
+- **Art Tone 1, 2, 3** (`{colors.art-tone-1}` to `{colors.art-tone-3}`; dark mode lightness 0.33, 0.42, 0.52): a cover's shapes from least to most emphasis; light mode gets darker with emphasis, dark mode lighter. A cover draws one of four patterns: hills, contours, dots or waves.
+
 ### Named Rules
-**The Act-Only Accent Rule.** Neutrals may carry the accent's hue at chroma 0.04 or less; full chroma appears only on something the caller can act on, or on the focus ring. A status, a count or a heading is never drawn in the accent. With the default seed the accent is Signal Orange.
+**The Act-Only Accent Rule.** Neutrals may carry the accent's hue at chroma 0.04 or less; full chroma appears only on something the caller can act on, or on the focus ring. A person's picture, a photo or one generated from a seed, is exempt and may carry any hue at chroma 0.11 or less. A status, a count or a heading is never drawn in the accent. With the default seed the accent is Signal Orange.
 
 **The No-Colour-Alone Rule.** A state is carried by a shape and a word (the status's filled, half or hollow dot and its name), so it reads in greyscale and to colour-blind callers. The word is drawn beside the shape or disclosed by it: a dot drawn alone keeps its word in the accessible name, shows it in a preview card on hover, and peek or the record's page reaches it by keyboard.
 

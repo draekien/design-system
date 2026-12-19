@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-19",
+    "description": "Adds the art colours for a person's generated picture, each drawn on the hue its element marked data-art sets through --art-hue-1, --art-hue-2 or --art-hue-3 at chroma 0.11: --art-avatar-start, --art-avatar-mid and --art-avatar-end (bg-art-avatar-start and the rest), the avatar gradient's stops, light 0.86 to 0.68 and dark 0.5 to 0.34 so initials in black or white clear 4.5:1; --art-surface, the cover background at chroma 0.05, light 0.96 and dark 0.22; and --art-tone-1, --art-tone-2 and --art-tone-3, the cover's shapes from least to most emphasis, light 0.86 to 0.66 and dark 0.33 to 0.52. Outside data-art they fall back to zinc greys."
+  },
+  {
+    "date": "2026-12-19",
     "description": "Adds --state-hover (bg-state-hover), the foreground at 4%, for a hovered or selected row, and --state-active (bg-state-active), the foreground at 7%, for a hovered selected row or a hovered icon button; with no data-harmony they draw exactly as foreground/4 and foreground/7. Adds data-harmony: \"analogous-next\" or \"analogous-previous\" tints both with the seed's hue turned 30° forward or back, at the same lightness and chroma 0.02 or less; \"monochrome\" restores the foreground overlay."
   },
   {
