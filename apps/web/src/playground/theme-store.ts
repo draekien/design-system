@@ -4,6 +4,10 @@ import { z } from "zod"
 
 export const themeStorageKey = "design-system:playground-theme"
 
+export const themeOverrideStorageKey = "design-system:playground-theme-override"
+
+export const themeOverrideStyleId = "site-theme-override"
+
 const changeEvent = "design-system:playground-theme-change"
 
 const [firstPreset, ...otherPresets] = Object.keys(presets.preset)
@@ -51,8 +55,8 @@ export const defaultPlaygroundTheme: PlaygroundTheme = {
   harmony: "monochrome",
 }
 
-/** Sets the stored mode on `<html>` before first paint; run once from the document head. */
-export const themeModeScript = `try{document.documentElement.classList.toggle("dark",JSON.parse(localStorage.getItem(${JSON.stringify(themeStorageKey)})??"{}").mode==="dark")}catch{}`
+/** Draws the stored theme and its token overrides before first paint, as `SiteTheme` does; run once from the document head. */
+export const themeModeScript = `try{const t=JSON.parse(localStorage.getItem(${JSON.stringify(themeStorageKey)})??"{}")??{},a=t.accent??{},r=document.documentElement,c=a.kind==="custom"&&typeof a.seed==="string",m=${JSON.stringify(moods.slice(1))}.includes(t.mood)?t.mood:null,h=${JSON.stringify(harmonies.slice(1))}.includes(t.harmony)?t.harmony:null;r.classList.toggle("dark",t.mode==="dark");r.setAttribute("data-theme",c?"custom":${JSON.stringify(presetNames)}.includes(a.name)?a.name:${JSON.stringify(defaultPreset)});m?r.setAttribute("data-mood",m):r.removeAttribute("data-mood");h?r.setAttribute("data-harmony",h):r.removeAttribute("data-harmony");c?r.style.setProperty("--seed",a.seed):r.style.removeProperty("--seed");const o=localStorage.getItem(${JSON.stringify(themeOverrideStorageKey)});if(o){const s=document.createElement("style");s.id=${JSON.stringify(themeOverrideStyleId)};s.textContent=o;document.head.append(s)}}catch{}`
 
 function subscribe(onChange: () => void) {
   window.addEventListener("storage", onChange)
@@ -97,11 +101,16 @@ export function savePlaygroundTheme(theme: PlaygroundTheme): boolean {
   return true
 }
 
+/** Saves the default theme in `mode`, keeping the visitor's light or dark choice. */
+export function resetPlaygroundTheme(mode: PlaygroundTheme["mode"]): boolean {
+  return savePlaygroundTheme({ ...defaultPlaygroundTheme, mode })
+}
+
 export function countCustomProperties(css: string): number {
   return css.match(/--[\w-]+\s*:/g)?.length ?? 0
 }
 
-export function usesSiteTheme(theme: PlaygroundTheme): boolean {
+export function usesDefaultTheme(theme: PlaygroundTheme): boolean {
   return (
     theme.css === "" &&
     theme.accent.kind === "preset" &&
@@ -111,22 +120,27 @@ export function usesSiteTheme(theme: PlaygroundTheme): boolean {
   )
 }
 
-type CanvasThemeAttributes = {
-  "data-theme"?: string
-  "data-mood"?: Mood
-  "data-harmony"?: Harmony
-  style?: React.CSSProperties & { "--seed": string }
+function setOptionalAttribute(root: HTMLElement, name: string, value: string | null) {
+  if (value === null) {
+    root.removeAttribute(name)
+  } else {
+    root.setAttribute(name, value)
+  }
 }
 
-export function canvasThemeAttributes(theme: PlaygroundTheme): CanvasThemeAttributes {
-  const mood = {
-    ...(theme.mood === "neutral" ? {} : { "data-mood": theme.mood }),
-    ...(theme.harmony === "monochrome" ? {} : { "data-harmony": theme.harmony }),
-  }
+/** Draws `theme` on `root`, replacing whatever theme it drew before. */
+export function applyTheme(root: HTMLElement, theme: PlaygroundTheme): void {
+  root.classList.toggle("dark", theme.mode === "dark")
+  setOptionalAttribute(root, "data-mood", theme.mood === "neutral" ? null : theme.mood)
+  setOptionalAttribute(root, "data-harmony", theme.harmony === "monochrome" ? null : theme.harmony)
   switch (theme.accent.kind) {
     case "preset":
-      return { "data-theme": theme.accent.name, ...mood }
+      root.setAttribute("data-theme", theme.accent.name)
+      root.style.removeProperty("--seed")
+      return
     case "custom":
-      return { "data-theme": "custom", ...mood, style: { "--seed": theme.accent.seed } }
+      root.setAttribute("data-theme", "custom")
+      root.style.setProperty("--seed", theme.accent.seed)
+      return
   }
 }

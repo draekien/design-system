@@ -3,6 +3,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { Link } from "@tanstack/react-router"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
 import { Mark } from "./mark.tsx"
+import { SiteThemeStatus } from "./playground/site-theme.tsx"
 import { RecordDemo } from "./record-demo.tsx"
 import { siteName } from "./site.ts"
 import { stateRules } from "./state-rules.ts"
@@ -22,6 +23,7 @@ export function Home({ state }: { state: FixtureState }) {
           <span className="sr-only">William Pei</span>
         </a>
         <Wordmark />
+        <SiteThemeStatus className="ml-auto" />
       </header>
 
       <main className="grid flex-1 items-start gap-page py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-16">
@@ -37,7 +39,9 @@ export function Home({ state }: { state: FixtureState }) {
           <div className="mt-9 flex flex-wrap items-start gap-x-5 gap-y-4">
             <a
               href={repositoryUrl}
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 font-semibold text-primary-foreground shadow-[0_1px_0_rgb(255_255_255/0.25)_inset,0_6px_16px_-6px_rgb(242_111_33/0.6)] transition-[background-color,box-shadow] hover:bg-[#e4621a] focus-visible:outline-2 focus-visible:outline-foreground focus-visible:outline-offset-3"
+              data-slot="button"
+              data-variant="primary"
+              className="relative isolate inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 font-semibold text-primary-foreground shadow-[0_1px_0_rgb(255_255_255/0.25)_inset,0_6px_16px_-6px_color-mix(in_oklab,var(--primary)_60%,transparent)] focus-visible:outline-2 focus-visible:outline-foreground focus-visible:outline-offset-3"
             >
               <HugeiconsIcon icon={GithubIcon} size={18} strokeWidth={1.75} aria-hidden="true" />
               Watch on GitHub

@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest"
 import {
-  canvasOverrideCss,
   formatOklch,
   isColorValue,
   parseOklch,
   readThemeTokens,
   setThemeToken,
   siteThemeCss,
+  themeOverrideCss,
 } from "./theme-css.ts"
 
 const css = `:root {
@@ -65,7 +65,7 @@ describe("colour values", () => {
   })
 })
 
-describe("canvasOverrideCss", () => {
+describe("themeOverrideCss", () => {
   it("keeps only the tokens that differ from this site's theme, each in its own mode", () => {
     const edited = setThemeToken(
       setThemeToken(siteThemeCss, "light", "--primary", "red"),
@@ -74,18 +74,36 @@ describe("canvasOverrideCss", () => {
       "blue"
     )
 
-    expect(canvasOverrideCss(edited)).toBe(
+    expect(themeOverrideCss(edited)).toBe(
       ":root:not(.dark) { --primary: red; }\n\n:root.dark { --ring: blue; }"
     )
   })
 
   it("returns nothing for this site's own theme", () => {
-    expect(canvasOverrideCss(siteThemeCss)).toBe("")
+    expect(themeOverrideCss(siteThemeCss)).toBe("")
   })
 
-  it("keeps every other rule as written", () => {
-    expect(canvasOverrideCss(":root, .light { --primary: red; }")).toBe(
+  it("keeps the custom properties of every other rule", () => {
+    expect(themeOverrideCss(":root, .light { --primary: red; }")).toBe(
       ":root, .light { --primary: red; }"
+    )
+  })
+
+  it("drops the imports, variants and comments of a pasted globals.css", () => {
+    const pasted = [
+      '@import "tailwindcss";',
+      "@import url(https://example.com/x.css);",
+      "/* brand */",
+      "@custom-variant dark (&:is(.dark *));",
+      ":root { --primary: red; }",
+    ].join(" ")
+
+    expect(themeOverrideCss(pasted)).toBe(":root:not(.dark) { --primary: red; }")
+  })
+
+  it("drops every declaration that is not a custom property, so a paste cannot restyle the site", () => {
+    expect(themeOverrideCss("aside { display: none; } .card { color: red; --gap: 1px; }")).toBe(
+      ".card { --gap: 1px; }"
     )
   })
 })

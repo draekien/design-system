@@ -9,8 +9,9 @@ import {
   Scripts,
 } from "@tanstack/react-router"
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
-import * as React from "react"
-import { themeModeScript, usePlaygroundTheme } from "../playground/theme-store.ts"
+import type * as React from "react"
+import { SiteTheme } from "../playground/site-theme.tsx"
+import { themeModeScript } from "../playground/theme-store.ts"
 import { siteName } from "../site.ts"
 // biome-ignore lint/correctness/noUnresolvedImports: vite ?url query resolves to the stylesheet url, which Biome cannot resolve
 import appCss from "../styles.css?url"
@@ -48,7 +49,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <ThemeMode />
+        <SiteTheme />
         {children}
         <TanStackDevtools
           plugins={[
@@ -61,14 +62,4 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </body>
     </html>
   )
-}
-
-function ThemeMode() {
-  const theme = usePlaygroundTheme()
-
-  React.useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme.mode === "dark")
-  }, [theme.mode])
-
-  return null
 }

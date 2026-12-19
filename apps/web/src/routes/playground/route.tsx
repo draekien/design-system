@@ -5,6 +5,7 @@ import { type Lockup, lockupNav } from "../../lockups/lockups.ts"
 import { Mark } from "../../mark.tsx"
 import { focusRing } from "../../playground/playground-styles.ts"
 import { componentItems, libItems } from "../../playground/registry-items.ts"
+import { SiteThemeStatus } from "../../playground/site-theme.tsx"
 import { siteName } from "../../site.ts"
 
 export const Route = createFileRoute("/playground")({
@@ -37,6 +38,7 @@ function PlaygroundLayout() {
             </span>
           </Link>
         </div>
+        <SiteThemeStatus className="px-5 pt-1 pb-2" />
         <nav
           aria-label="Playground"
           className="flex gap-x-6 overflow-x-auto px-3 pb-3 lg:flex-col lg:gap-y-6 lg:px-3 lg:pt-4"
@@ -103,7 +105,7 @@ function PlaygroundLayout() {
           </NavGroup>
           <NavGroup label="Settings">
             <Link to="/playground/theme" className={navLink}>
-              Canvas theme
+              Theme
             </Link>
           </NavGroup>
         </nav>

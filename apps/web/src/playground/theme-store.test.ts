@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest"
 import {
-  canvasThemeAttributes,
   defaultPlaygroundTheme,
   type PlaygroundTheme,
   parsePlaygroundTheme,
   presetNames,
-  usesSiteTheme,
+  usesDefaultTheme,
 } from "./theme-store.ts"
 
 const theme = (overrides: Partial<PlaygroundTheme>): PlaygroundTheme => ({
@@ -66,38 +65,12 @@ describe("presetNames", () => {
   })
 })
 
-describe("canvasThemeAttributes", () => {
-  it("names the default ember preset and no mood for the site theme", () => {
-    expect(canvasThemeAttributes(defaultPlaygroundTheme)).toEqual({ "data-theme": "ember" })
-  })
-
-  it("names the preset and the mood", () => {
-    expect(
-      canvasThemeAttributes(theme({ accent: { kind: "preset", name: "ocean" }, mood: "tinted" }))
-    ).toEqual({ "data-theme": "ocean", "data-mood": "tinted" })
-  })
-
-  it("names the harmony unless it is monochrome", () => {
-    expect(canvasThemeAttributes(theme({ harmony: "analogous-next" }))).toEqual({
-      "data-theme": "ember",
-      "data-harmony": "analogous-next",
-    })
-  })
-
-  it("sets a custom seed inline on a custom data-theme", () => {
-    expect(canvasThemeAttributes(theme({ accent: { kind: "custom", seed: "#0f766e" } }))).toEqual({
-      "data-theme": "custom",
-      style: { "--seed": "#0f766e" },
-    })
-  })
-})
-
-describe("usesSiteTheme", () => {
+describe("usesDefaultTheme", () => {
   it("is true only with no CSS, the ember preset and the neutral mood", () => {
-    expect(usesSiteTheme(defaultPlaygroundTheme)).toBe(true)
-    expect(usesSiteTheme(theme({ mood: "tinted" }))).toBe(false)
-    expect(usesSiteTheme(theme({ harmony: "analogous-next" }))).toBe(false)
-    expect(usesSiteTheme(theme({ accent: { kind: "preset", name: "iris" } }))).toBe(false)
-    expect(usesSiteTheme(theme({ css: ":root { --primary: red; }" }))).toBe(false)
+    expect(usesDefaultTheme(defaultPlaygroundTheme)).toBe(true)
+    expect(usesDefaultTheme(theme({ mood: "tinted" }))).toBe(false)
+    expect(usesDefaultTheme(theme({ harmony: "analogous-next" }))).toBe(false)
+    expect(usesDefaultTheme(theme({ accent: { kind: "preset", name: "iris" } }))).toBe(false)
+    expect(usesDefaultTheme(theme({ css: ":root { --primary: red; }" }))).toBe(false)
   })
 })
