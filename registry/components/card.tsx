@@ -12,8 +12,8 @@ const cardClass = cn(
   "[--card-aside-offset:calc(var(--card-media-height)+--spacing(5.5)*9/16-(--spacing(2.75)))] has-data-[slot=card-media]:*:data-[slot=card-aside]:mt-(--card-aside-offset) has-data-[slot=card-media]:*:data-[slot=card-aside]:pt-1 [&:has(>[data-slot=card-subject]>[data-slot=avatar])]:[--card-aside-offset:calc(var(--card-media-width)/3+--spacing(5.5)/3-(--spacing(2.75)))] not-has-data-[slot=card-id]:not-has-data-[slot=card-media]:*:self-baseline",
   "has-data-[slot=card-aside]:*:not-data-[slot=card-aside]:first:col-[1] [&>[data-slot=card-aside]:first-child+*]:col-[1]",
   "before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-lg",
-  "has-data-[slot=card-link]:hover:before:bg-foreground/4",
-  "has-[[data-slot=card-link]:focus-visible]:before:bg-foreground/4 has-[[data-slot=card-link]:focus-visible]:inset-ring has-[[data-slot=card-link]:focus-visible]:inset-ring-ring/40"
+  "has-data-[slot=card-link]:hover:before:bg-state-hover",
+  "has-[[data-slot=card-link]:focus-visible]:before:bg-state-hover has-[[data-slot=card-link]:focus-visible]:inset-ring has-[[data-slot=card-link]:focus-visible]:inset-ring-ring/40"
 )
 
 /**
@@ -168,7 +168,7 @@ export function CardAction({
       data-slot="card-action"
       type={type}
       className={cn(
-        "relative inline-flex h-hit-min min-w-hit-min shrink-0 cursor-pointer items-center justify-center rounded-sm px-1.5 font-medium text-muted-foreground text-xs hover:bg-foreground/7 hover:text-foreground has-[>svg:only-child]:px-0 [&>svg]:size-4",
+        "relative inline-flex h-hit-min min-w-hit-min shrink-0 cursor-pointer items-center justify-center rounded-sm px-1.5 font-medium text-muted-foreground text-xs hover:bg-state-active hover:text-foreground has-[>svg:only-child]:px-0 [&>svg]:size-4",
         "focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
         "pointer-coarse:after:absolute pointer-coarse:after:-inset-hit-outset",
         className

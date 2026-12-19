@@ -3,24 +3,24 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "4b593b155aedb730faf789b8e546cae1aa7072714dc01ee144f6568b8cca2d26",
+      "fingerprint": "d9aad723480f2e32941aaf01e46ccece3ae713fa15861677e9f6637ebac971ef",
       "snapshot": {
         "DESIGN.md": "53790e2b87d6215d6b69e018e5f3b1710aea281ea5bdd878c5648e6cee8c20bd",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "367ddb4247e30b677e7aebdf2b56fc384cb5ee948af4b77798c3d76ae59c2295",
-        "registry/registry.json": "8c8900bacaf100d6968022fa57e8d717768a05b1c3baad3dd5b5dc8512f7a783",
+        "registry/registry.json": "1c208b52aa50f901964183daa3e58bd15f2cb2448bf07ef8d516ca83bd351c36",
         "skills/using-design-system/SKILL.md": "dd3ad2c363054fc498879c6f3e4d81e7d21a7c5de1bb0019022096d0bb55a7f3",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "ee4f1f695b60e1af426257964064005270f81881",
+      "head": "d95f139aedc664cc3e1e1d632f3171adcef486d2",
       "outcome": "no-change",
-      "reason": "Tint chroma now capped by the seed's chroma, and token descriptions removed; SKILL.md guidance from the previous review still holds.",
+      "reason": "registry.json changed only card meta.critiqued; the skill already teaches bg-state-hover and bg-state-active",
       "evidence": [
-        "Changed: DESIGN.md, registry/registry.json at ee4f1f695b60e1af426257964064005270f81881"
+        "Changed: registry/registry.json at d95f139aedc664cc3e1e1d632f3171adcef486d2"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "66a571fbe5aefac9aa51a13de5070245be7b19ea7cf542610ab6eb9cd8b59d31",
+      "fingerprint": "8c4d28b7e8ee3251bdbf9fa1915719c3ac6fa201b9bdfb3932279c9d830ae5f7",
       "snapshot": {
         "DESIGN.md": "53790e2b87d6215d6b69e018e5f3b1710aea281ea5bdd878c5648e6cee8c20bd",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
@@ -28,15 +28,15 @@
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "367ddb4247e30b677e7aebdf2b56fc384cb5ee948af4b77798c3d76ae59c2295",
-        "registry/registry.json": "8c8900bacaf100d6968022fa57e8d717768a05b1c3baad3dd5b5dc8512f7a783",
+        "registry/registry.json": "1c208b52aa50f901964183daa3e58bd15f2cb2448bf07ef8d516ca83bd351c36",
         "skills/using-design-system/SKILL.md": "dd3ad2c363054fc498879c6f3e4d81e7d21a7c5de1bb0019022096d0bb55a7f3",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "ee4f1f695b60e1af426257964064005270f81881",
+      "head": "d95f139aedc664cc3e1e1d632f3171adcef486d2",
       "outcome": "no-change",
-      "reason": "Tint chroma now capped by the seed's chroma, and token descriptions removed; SKILL.md guidance from the previous review still holds.",
+      "reason": "registry.json changed only card meta.critiqued; the skill already teaches bg-state-hover and bg-state-active",
       "evidence": [
-        "Changed: DESIGN.md, registry/registry.json at ee4f1f695b60e1af426257964064005270f81881"
+        "Changed: registry/registry.json at d95f139aedc664cc3e1e1d632f3171adcef486d2"
       ]
     },
     "source:.github/workflows/ci.yml": {
