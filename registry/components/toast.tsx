@@ -79,7 +79,7 @@ const contentClass = cn(
 )
 
 const buttonClass = cn(
-  "relative inline-flex h-hit-min min-w-hit-min shrink-0 cursor-pointer items-center justify-center rounded-sm font-medium text-xs transition-colors duration-quick ease-out hover:bg-foreground/7 hover:text-foreground",
+  "relative inline-flex h-hit-min min-w-hit-min shrink-0 cursor-pointer items-center justify-center rounded-sm font-medium text-xs transition-colors duration-quick ease-out hover:bg-state-active hover:text-foreground",
   "focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
   "pointer-coarse:after:absolute pointer-coarse:after:-inset-hit-outset"
 )

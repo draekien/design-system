@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-19",
+    "description": "Draws the hover fill of the Close and action buttons with the state-active token, so data-harmony can tint it. Default themes look the same."
+  },
+  {
     "date": "2026-12-12",
     "description": "Added: a toast stack on Base UI Toast, placed by the Toast position prop at a corner or the centre of an edge. The newest toast is in front with up to two behind it, and the stack spreads out while hovered or focused. Each toast draws a mark for info, success, warning or error, a title, a description, an action, then a Close button whose tooltip names its key, Esc."
   }
