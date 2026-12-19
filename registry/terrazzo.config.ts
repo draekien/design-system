@@ -3,17 +3,11 @@ import type { Config } from "@terrazzo/parser"
 import css from "@terrazzo/plugin-css"
 import tailwind from "@terrazzo/plugin-tailwind"
 import { type CnGroups, cnConfig } from "./tokens/cn-config.ts"
+import { toRegistryCss } from "./tokens/derive.ts"
 import { registryTheme } from "./tokens/registry-theme.ts"
+import { oklch, presetRules, seedRules, seedTheme } from "./tokens/seed-theme.ts"
 
-type Color = { colorSpace: string; components: ReadonlyArray<number | null>; alpha: number }
-
-const oklch = ({ colorSpace, components, alpha }: Color) => {
-  if (colorSpace !== "oklch") {
-    throw new Error(`Expected an oklch colour, received ${colorSpace}`)
-  }
-  const channels = components.map((component) => component ?? "none").join(" ")
-  return `oklch(${channels}${alpha < 1 ? ` / ${Number((alpha * 100).toFixed(4))}%` : ""})`
-}
+const presets = new URL("./tokens/presets.tokens.json", import.meta.url)
 
 const dimension = ({ value, unit }: { value: number; unit: string }) => `${value}${unit}`
 
@@ -90,7 +84,15 @@ export const tokensConfig = {
         Object.keys(themeGroups).map((group) => [group, [`theme.${group}.*`]])
       ),
     }),
-    registryTheme({ registry: new URL("./registry.json", import.meta.url), item: "tokens" }),
+    seedTheme({ presets }),
+    registryTheme({
+      registry: new URL("./registry.json", import.meta.url),
+      item: "tokens",
+      css: ({ getTransforms }) => ({
+        tokens: toRegistryCss(seedRules(getTransforms)),
+        "theme-presets": toRegistryCss(presetRules(presets)),
+      }),
+    }),
     cnConfig({ file: new URL("./lib/cn.ts", import.meta.url), groups: themeGroups }),
   ],
 } satisfies Config

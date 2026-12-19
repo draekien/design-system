@@ -54,3 +54,4 @@ We will author tokens as DTCG 2025.10 JSON in `registry/tokens/`, with a resolve
 ## Amendments
 
 - 2026-10-21: Token sources moved from `packages/tokens/src/` to `registry/tokens/`, and generated CSS from `packages/ui/src/styles/` to `registry/styles/`. `packages/tokens` and `packages/ui` merged into one top-level `registry` workspace, so token generation writes into its own workspace instead of a sibling package. The decision to author DTCG and generate with Terrazzo is unchanged.
+- 2026-12-19: Colour tokens may carry a derivation recipe in `$extensions["me.wpei.derive"]`. A second custom Terrazzo plugin, `registry/tokens/seed-theme.ts`, reads it and writes `registry/styles/seed.gen.css`, `registry/styles/theme-presets.gen.css` and the `css` fields of the `tokens` and `theme-presets` registry items, as ADR 0007 decides. The static values stay the source of truth for browsers without relative colour.

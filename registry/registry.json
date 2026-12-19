@@ -10,7 +10,107 @@
         "@fontsource-variable/mona-sans@5.3.0"
       ],
       "css": {
-        "@import \"@fontsource-variable/mona-sans/wdth.css\"": {}
+        "@import \"@fontsource-variable/mona-sans/wdth.css\"": {},
+        ":where(:root)": {
+          "--seed": "oklch(0.6895 0.181 45.98)"
+        },
+        "@supports (color: oklch(from red l c h))": {
+          "[data-mood=\"neutral\"]": {
+            "--mood-chroma": "0"
+          },
+          "[data-mood=\"tinted\"]": {
+            "--mood-chroma": "0.012"
+          },
+          "[data-mood=\"vivid\"]": {
+            "--mood-chroma": "0.03"
+          },
+          ":root, [data-theme], [data-mood]": {
+            "--primary": "oklch(from var(--seed) clamp(0.4, l, 0.72) calc(c + max(0, l - 0.72) * 0.25) calc(h - max(0, l - 0.72) * 140 * clamp(0, 1 - max(h - 95, 95 - h) / 40, 1)))",
+            "--primary-foreground": "oklch(from var(--primary) calc(0.145 + clamp(0, (0.565 - l) * 1000, 1) * 0.84) 0 0)",
+            "--ring": "oklch(from var(--primary) min(calc(l - 0.0495), 0.64) calc(c + 0.019) calc(h - 5.98))"
+          },
+          ":is([data-mood=\"tinted\"], [data-mood=\"vivid\"]), :is([data-mood=\"tinted\"], [data-mood=\"vivid\"]) :is([data-theme], [data-mood])": {
+            "--accent": "oklch(from var(--seed) 0.967 calc(var(--mood-chroma) * 1) h)",
+            "--accent-foreground": "oklch(from var(--seed) 0.21 calc(var(--mood-chroma) * 0.5) h)",
+            "--background": "oklch(from var(--seed) 0.985 calc(var(--mood-chroma) * 0.67) h)",
+            "--border": "oklch(from var(--seed) 0.925 calc(var(--mood-chroma) * 1) h)",
+            "--card": "oklch(from var(--seed) 1 calc(var(--mood-chroma) * 0.25) h)",
+            "--card-foreground": "oklch(from var(--seed) 0.145 calc(var(--mood-chroma) * 0.5) h)",
+            "--control-border": "oklch(from var(--seed) 0.64 calc(var(--mood-chroma) * 1) h)",
+            "--foreground": "oklch(from var(--seed) 0.145 calc(var(--mood-chroma) * 0.5) h)",
+            "--input": "oklch(from var(--seed) 0.925 calc(var(--mood-chroma) * 1) h)",
+            "--muted": "oklch(from var(--seed) 0.967 calc(var(--mood-chroma) * 1) h)",
+            "--muted-foreground": "oklch(from var(--seed) 0.49 calc(var(--mood-chroma) * 1.25) h)",
+            "--popover": "oklch(from var(--seed) 1 calc(var(--mood-chroma) * 0.25) h)",
+            "--popover-foreground": "oklch(from var(--seed) 0.145 calc(var(--mood-chroma) * 0.5) h)",
+            "--secondary": "oklch(from var(--seed) 0.967 calc(var(--mood-chroma) * 1) h)",
+            "--secondary-foreground": "oklch(from var(--seed) 0.21 calc(var(--mood-chroma) * 0.5) h)"
+          },
+          "[data-mood=\"neutral\"], :is([data-mood=\"tinted\"], [data-mood=\"vivid\"]) [data-mood=\"neutral\"]": {
+            "--accent": "oklch(0.967 0.001 286.375)",
+            "--accent-foreground": "oklch(0.21 0.006 285.885)",
+            "--background": "oklch(0.985 0 0)",
+            "--border": "oklch(0.925 0.003 286)",
+            "--card": "oklch(1 0 0)",
+            "--card-foreground": "oklch(0.145 0 0)",
+            "--control-border": "oklch(0.64 0.012 286)",
+            "--foreground": "oklch(0.145 0 0)",
+            "--input": "oklch(0.925 0.003 286)",
+            "--muted": "oklch(0.967 0.001 286.375)",
+            "--muted-foreground": "oklch(0.49 0.012 286)",
+            "--popover": "oklch(1 0 0)",
+            "--popover-foreground": "oklch(0.145 0 0)",
+            "--secondary": "oklch(0.967 0.001 286.375)",
+            "--secondary-foreground": "oklch(0.21 0.006 285.885)"
+          },
+          ".dark, .dark[data-theme], .dark [data-theme], .dark[data-mood], .dark [data-mood]": {
+            "--primary": "oklch(from var(--seed) clamp(0.65, l, 0.8) min(calc(c + max(0, l - 0.8) * 0.25), 0.2) calc(h - max(0, l - 0.8) * 140 * clamp(0, 1 - max(h - 95, 95 - h) / 40, 1)))",
+            "--primary-foreground": "oklch(from var(--primary) calc(0.145 + clamp(0, (0.565 - l) * 1000, 1) * 0.84) 0 0)",
+            "--ring": "var(--primary)"
+          },
+          ".dark:is([data-mood=\"tinted\"], [data-mood=\"vivid\"]), .dark :is([data-mood=\"tinted\"], [data-mood=\"vivid\"]), .dark:is([data-mood=\"tinted\"], [data-mood=\"vivid\"]) :is([data-theme], [data-mood]), .dark :is([data-mood=\"tinted\"], [data-mood=\"vivid\"]) :is([data-theme], [data-mood])": {
+            "--accent": "oklch(from var(--seed) 0.274 calc(var(--mood-chroma) * 1) h)",
+            "--accent-foreground": "oklch(from var(--seed) 0.985 calc(var(--mood-chroma) * 0.5) h)",
+            "--background": "oklch(from var(--seed) 0.141 calc(var(--mood-chroma) * 0.67) h)",
+            "--border": "oklch(from var(--seed) 1 calc(var(--mood-chroma) * 1) h / 10%)",
+            "--card": "oklch(from var(--seed) 0.21 calc(var(--mood-chroma) * 0.25) h)",
+            "--card-foreground": "oklch(from var(--seed) 0.985 calc(var(--mood-chroma) * 0.5) h)",
+            "--control-border": "oklch(from var(--seed) 0.49 calc(var(--mood-chroma) * 1) h)",
+            "--foreground": "oklch(from var(--seed) 0.985 calc(var(--mood-chroma) * 0.5) h)",
+            "--input": "oklch(from var(--seed) 1 calc(var(--mood-chroma) * 1) h / 15%)",
+            "--muted": "oklch(from var(--seed) 0.274 calc(var(--mood-chroma) * 1) h)",
+            "--muted-foreground": "oklch(from var(--seed) 0.705 calc(var(--mood-chroma) * 1.25) h)",
+            "--popover": "oklch(from var(--seed) 0.21 calc(var(--mood-chroma) * 0.25) h)",
+            "--popover-foreground": "oklch(from var(--seed) 0.985 calc(var(--mood-chroma) * 0.5) h)",
+            "--secondary": "oklch(from var(--seed) 0.274 calc(var(--mood-chroma) * 1) h)",
+            "--secondary-foreground": "oklch(from var(--seed) 0.985 calc(var(--mood-chroma) * 0.5) h)"
+          },
+          ".dark[data-mood=\"neutral\"], .dark [data-mood=\"neutral\"], .dark:is([data-mood=\"tinted\"], [data-mood=\"vivid\"]) [data-mood=\"neutral\"], .dark :is([data-mood=\"tinted\"], [data-mood=\"vivid\"]) [data-mood=\"neutral\"]": {
+            "--accent": "oklch(0.274 0.006 286.033)",
+            "--accent-foreground": "oklch(0.985 0 0)",
+            "--background": "oklch(0.141 0.005 285.823)",
+            "--border": "oklch(1 0 0 / 10%)",
+            "--card": "oklch(0.21 0.006 285.885)",
+            "--card-foreground": "oklch(0.985 0 0)",
+            "--control-border": "oklch(0.49 0.012 286)",
+            "--foreground": "oklch(0.985 0 0)",
+            "--input": "oklch(1 0 0 / 15%)",
+            "--muted": "oklch(0.274 0.006 286.033)",
+            "--muted-foreground": "oklch(0.705 0.015 286.067)",
+            "--popover": "oklch(0.21 0.006 285.885)",
+            "--popover-foreground": "oklch(0.985 0 0)",
+            "--secondary": "oklch(0.274 0.006 286.033)",
+            "--secondary-foreground": "oklch(0.985 0 0)"
+          }
+        },
+        "@supports (color: contrast-color(red)) and (color: oklch(from red l c h))": {
+          ":root, [data-theme], [data-mood]": {
+            "--primary-foreground": "oklch(from contrast-color(var(--primary)) calc(0.145 + l * 0.84) 0 0)"
+          },
+          ".dark, .dark[data-theme], .dark [data-theme], .dark[data-mood], .dark [data-mood]": {
+            "--primary-foreground": "oklch(from contrast-color(var(--primary)) calc(0.145 + l * 0.84) 0 0)"
+          }
+        }
       },
       "cssVars": {
         "theme": {
@@ -149,11 +249,67 @@
           "streak": "oklch(1 0 0 / 28%)"
         }
       },
-      "docs": "Adds the light and dark colour variables, the radius, spacing and type scales, the popover shadow, the motion, z-index and container tokens, and the Mona Sans font to your CSS file. Every component item in this registry depends on it. Install it once, before your first component: shadcn replaces the variables you already have with these only when a theme item is named in the command, not when it arrives as a dependency, so installing it again later replaces any of these variables you have edited. The colour variables use the shadcn/ui names. Playground: https://design-system.wpei.me/playground/tokens",
+      "docs": "Adds the light and dark colour variables, the radius, spacing and type scales, the popover shadow, the motion, z-index and container tokens, and the Mona Sans font to your CSS file. Every component item in this registry depends on it. Install it once, before your first component: shadcn replaces the variables you already have with these only when a theme item is named in the command, not when it arrives as a dependency, so installing it again later replaces any of these variables you have edited. The colour variables use the shadcn/ui names. Set --seed in your CSS to any colour to derive the primary, ring and text on primary from it; add data-mood=\"tinted\" or \"vivid\" to an element to tint its neutrals with that colour. Browsers without relative colour keep the default theme. Playground: https://design-system.wpei.me/playground/tokens",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
-        "critiqued": null
+        "critiqued": "2026-12-19"
+      }
+    },
+    {
+      "name": "theme-presets",
+      "type": "registry:theme",
+      "title": "Theme presets",
+      "description": "Named seed colours, such as ocean, nord and catppuccin, that you pick with a data-theme attribute.",
+      "registryDependencies": [
+        "draekien/design-system/tokens"
+      ],
+      "css": {
+        "[data-theme=\"ember\"]": {
+          "--seed": "oklch(0.6895 0.181 45.98)"
+        },
+        "[data-theme=\"ocean\"]": {
+          "--seed": "oklch(0.6 0.15 240)"
+        },
+        "[data-theme=\"forest\"]": {
+          "--seed": "oklch(0.58 0.13 150)"
+        },
+        "[data-theme=\"iris\"]": {
+          "--seed": "oklch(0.55 0.2 290)"
+        },
+        "[data-theme=\"rose\"]": {
+          "--seed": "oklch(0.62 0.2 10)"
+        },
+        "[data-theme=\"slate\"]": {
+          "--seed": "oklch(0.45 0.06 260)"
+        },
+        "[data-theme=\"stone\"]": {
+          "--seed": "oklch(0.5 0.06 60)"
+        },
+        "[data-theme=\"sage\"]": {
+          "--seed": "oklch(0.5 0.06 150)"
+        },
+        "[data-theme=\"heather\"]": {
+          "--seed": "oklch(0.5 0.06 320)"
+        },
+        "[data-theme=\"catppuccin\"]": {
+          "--seed": "oklch(0.555 0.25 297)"
+        },
+        "[data-theme=\"nord\"]": {
+          "--seed": "oklch(0.594 0.077 254)"
+        },
+        "[data-theme=\"tokyo-night\"]": {
+          "--seed": "oklch(0.719 0.132 264.2)"
+        },
+        "[data-theme=\"rose-pine\"]": {
+          "--seed": "oklch(0.696 0.106 23)"
+        }
+      },
+      "docs": "Adds a [data-theme] rule for each preset to your CSS file: ember, ocean, forest, iris, rose, slate, stone, sage, heather, catppuccin, nord, tokyo-night and rose-pine. Put data-theme=\"ocean\" on <html> or on any element to theme it. Needs the tokens item. Playground: https://design-system.wpei.me/playground/tokens",
+      "meta": {
+        "status": "beta",
+        "a11yReviewed": null,
+        "critiqued": "2026-12-19"
       }
     },
     {

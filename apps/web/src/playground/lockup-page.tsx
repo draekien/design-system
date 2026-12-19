@@ -31,7 +31,7 @@ import {
 } from "./playground-search.ts"
 import { focusRing, frameSurface, segmentItem } from "./playground-styles.ts"
 import { type Rule, RuleNotes, StoryNotes } from "./rule-notes.tsx"
-import { savePlaygroundTheme, usePlaygroundTheme } from "./theme-store.ts"
+import { savePlaygroundTheme, usePlaygroundTheme, usesSiteTheme } from "./theme-store.ts"
 
 const stateLabel = {
   loaded: "Loaded",
@@ -392,7 +392,7 @@ function CanvasToolbar({
             Code
           </button>
         </Segmented>
-        {theme.css === "" ? null : (
+        {usesSiteTheme(theme) ? null : (
           <Link
             to="/playground/theme"
             className={cn(

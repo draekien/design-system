@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 import {
+  canvasOverrideCss,
   formatOklch,
   isColorValue,
   parseOklch,
@@ -61,5 +62,30 @@ describe("colour values", () => {
 
     expect(color).toEqual({ l: 1, c: 0, h: 0, alpha: 0.1 })
     expect(color === null ? null : formatOklch(color)).toBe("oklch(1 0 0 / 10%)")
+  })
+})
+
+describe("canvasOverrideCss", () => {
+  it("keeps only the tokens that differ from this site's theme, each in its own mode", () => {
+    const edited = setThemeToken(
+      setThemeToken(siteThemeCss, "light", "--primary", "red"),
+      "dark",
+      "--ring",
+      "blue"
+    )
+
+    expect(canvasOverrideCss(edited)).toBe(
+      ":root:not(.dark) { --primary: red; }\n\n:root.dark { --ring: blue; }"
+    )
+  })
+
+  it("returns nothing for this site's own theme", () => {
+    expect(canvasOverrideCss(siteThemeCss)).toBe("")
+  })
+
+  it("keeps every other rule as written", () => {
+    expect(canvasOverrideCss(":root, .light { --primary: red; }")).toBe(
+      ":root, .light { --primary: red; }"
+    )
   })
 })

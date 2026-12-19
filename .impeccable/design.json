@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-12T00:00:00Z",
+  "generatedAt": "2026-12-19T00:00:00Z",
   "title": "Design System: design-system",
   "extensions": {
     "colorMeta": {
       "signal-orange": {
-        "role": "primary",
+        "role": "primary (default seed)",
         "displayName": "Signal Orange",
         "canonical": "oklch(0.6895 0.181 45.98)"
       },
@@ -277,11 +277,11 @@
   ],
   "narrative": {
     "northStar": "Rules Between Components",
-    "overview": "The system is defined by the relationships between components, not by the components alone: how data is ranked, which parts fit into which slots, which components render on which surface, which sit next to each other, how much space separates one type from another, and how a radius builds outward from its content. Each component encodes the relationships it takes part in, so callers assemble new surfaces freely and every assembly stays consistent. The palette is monochrome with one orange that marks only what can be acted on; density is high and depth is flat. Four principles decide any case no rule covers, in this order: Quiet, Clear, Precise and Sleek.",
+    "overview": "The system is defined by the relationships between components, not by the components alone: how data is ranked, which parts fit into which slots, which components render on which surface, which sit next to each other, how much space separates one type from another, and how a radius builds outward from its content. Each component encodes the relationships it takes part in, so callers assemble new surfaces freely and every assembly stays consistent. The palette is monochrome with one accent, Signal Orange by default, that marks only what can be acted on; density is high and depth is flat. Four principles decide any case no rule covers, in this order: Quiet, Clear, Precise and Sleek.",
     "keyCharacteristics": [
       "Quiet, Clear, Precise and Sleek, in that order, decide what the rules do not.",
       "Components declare which components they contain, sit beside and sit inside.",
-      "One accent, used only on actionable elements and the focus ring.",
+      "One accent, derived from a seed colour (Signal Orange by default), used only on actionable elements and the focus ring.",
       "44px rows with 24×24px hit areas that grow to 44×44px on a coarse pointer.",
       "State shown by shape and word, never by colour alone; a shape drawn alone discloses its word.",
       "Rows separated by nothing; a hover, focus or peek tint marks a row. A list and a table draw no surface of their own; shadows only on floating layers.",
@@ -311,7 +311,7 @@
       },
       {
         "name": "The Act-Only Accent Rule",
-        "body": "Signal Orange appears only on something the caller can act on, or on the focus ring.",
+        "body": "Neutrals may carry the accent's hue at chroma 0.04 or less; full chroma appears only on something the caller can act on, or on the focus ring. A status, a count or a heading is never drawn in the accent. With the default seed the accent is Signal Orange.",
         "section": "colors"
       },
       {
@@ -347,7 +347,7 @@
     ],
     "donts": [
       "**Don't** draw a line, border, fill or hint at rest that the caller does not need at rest.",
-      "**Don't** use Signal Orange on anything the caller cannot act on.",
+      "**Don't** draw the accent (Signal Orange by default) at full chroma on anything the caller cannot act on.",
       "**Don't** show a state by colour alone, or draw a shape alone that does not disclose its word.",
       "**Don't** put a shadow on a surface that sits in the page flow.",
       "**Don't** add a second typeface; use Mona Sans weights and widths.",

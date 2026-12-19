@@ -1,0 +1,111 @@
+:where(:root) {
+  --seed: oklch(0.6895 0.181 45.98);
+}
+
+@supports (color: oklch(from red l c h)) {
+  [data-mood="neutral"] {
+    --mood-chroma: 0;
+  }
+
+  [data-mood="tinted"] {
+    --mood-chroma: 0.012;
+  }
+
+  [data-mood="vivid"] {
+    --mood-chroma: 0.03;
+  }
+
+  :root, [data-theme], [data-mood] {
+    --primary: oklch(from var(--seed) clamp(0.4, l, 0.72) calc(c + max(0, l - 0.72) * 0.25) calc(h - max(0, l - 0.72) * 140 * clamp(0, 1 - max(h - 95, 95 - h) / 40, 1)));
+    --primary-foreground: oklch(from var(--primary) calc(0.145 + clamp(0, (0.565 - l) * 1000, 1) * 0.84) 0 0);
+    --ring: oklch(from var(--primary) min(calc(l - 0.0495), 0.64) calc(c + 0.019) calc(h - 5.98));
+  }
+
+  :is([data-mood="tinted"], [data-mood="vivid"]), :is([data-mood="tinted"], [data-mood="vivid"]) :is([data-theme], [data-mood]) {
+    --accent: oklch(from var(--seed) 0.967 calc(var(--mood-chroma) * 1) h);
+    --accent-foreground: oklch(from var(--seed) 0.21 calc(var(--mood-chroma) * 0.5) h);
+    --background: oklch(from var(--seed) 0.985 calc(var(--mood-chroma) * 0.67) h);
+    --border: oklch(from var(--seed) 0.925 calc(var(--mood-chroma) * 1) h);
+    --card: oklch(from var(--seed) 1 calc(var(--mood-chroma) * 0.25) h);
+    --card-foreground: oklch(from var(--seed) 0.145 calc(var(--mood-chroma) * 0.5) h);
+    --control-border: oklch(from var(--seed) 0.64 calc(var(--mood-chroma) * 1) h);
+    --foreground: oklch(from var(--seed) 0.145 calc(var(--mood-chroma) * 0.5) h);
+    --input: oklch(from var(--seed) 0.925 calc(var(--mood-chroma) * 1) h);
+    --muted: oklch(from var(--seed) 0.967 calc(var(--mood-chroma) * 1) h);
+    --muted-foreground: oklch(from var(--seed) 0.49 calc(var(--mood-chroma) * 1.25) h);
+    --popover: oklch(from var(--seed) 1 calc(var(--mood-chroma) * 0.25) h);
+    --popover-foreground: oklch(from var(--seed) 0.145 calc(var(--mood-chroma) * 0.5) h);
+    --secondary: oklch(from var(--seed) 0.967 calc(var(--mood-chroma) * 1) h);
+    --secondary-foreground: oklch(from var(--seed) 0.21 calc(var(--mood-chroma) * 0.5) h);
+  }
+
+  [data-mood="neutral"], :is([data-mood="tinted"], [data-mood="vivid"]) [data-mood="neutral"] {
+    --accent: oklch(0.967 0.001 286.375);
+    --accent-foreground: oklch(0.21 0.006 285.885);
+    --background: oklch(0.985 0 0);
+    --border: oklch(0.925 0.003 286);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --control-border: oklch(0.64 0.012 286);
+    --foreground: oklch(0.145 0 0);
+    --input: oklch(0.925 0.003 286);
+    --muted: oklch(0.967 0.001 286.375);
+    --muted-foreground: oklch(0.49 0.012 286);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --secondary: oklch(0.967 0.001 286.375);
+    --secondary-foreground: oklch(0.21 0.006 285.885);
+  }
+
+  .dark, .dark[data-theme], .dark [data-theme], .dark[data-mood], .dark [data-mood] {
+    --primary: oklch(from var(--seed) clamp(0.65, l, 0.8) min(calc(c + max(0, l - 0.8) * 0.25), 0.2) calc(h - max(0, l - 0.8) * 140 * clamp(0, 1 - max(h - 95, 95 - h) / 40, 1)));
+    --primary-foreground: oklch(from var(--primary) calc(0.145 + clamp(0, (0.565 - l) * 1000, 1) * 0.84) 0 0);
+    --ring: var(--primary);
+  }
+
+  .dark:is([data-mood="tinted"], [data-mood="vivid"]), .dark :is([data-mood="tinted"], [data-mood="vivid"]), .dark:is([data-mood="tinted"], [data-mood="vivid"]) :is([data-theme], [data-mood]), .dark :is([data-mood="tinted"], [data-mood="vivid"]) :is([data-theme], [data-mood]) {
+    --accent: oklch(from var(--seed) 0.274 calc(var(--mood-chroma) * 1) h);
+    --accent-foreground: oklch(from var(--seed) 0.985 calc(var(--mood-chroma) * 0.5) h);
+    --background: oklch(from var(--seed) 0.141 calc(var(--mood-chroma) * 0.67) h);
+    --border: oklch(from var(--seed) 1 calc(var(--mood-chroma) * 1) h / 10%);
+    --card: oklch(from var(--seed) 0.21 calc(var(--mood-chroma) * 0.25) h);
+    --card-foreground: oklch(from var(--seed) 0.985 calc(var(--mood-chroma) * 0.5) h);
+    --control-border: oklch(from var(--seed) 0.49 calc(var(--mood-chroma) * 1) h);
+    --foreground: oklch(from var(--seed) 0.985 calc(var(--mood-chroma) * 0.5) h);
+    --input: oklch(from var(--seed) 1 calc(var(--mood-chroma) * 1) h / 15%);
+    --muted: oklch(from var(--seed) 0.274 calc(var(--mood-chroma) * 1) h);
+    --muted-foreground: oklch(from var(--seed) 0.705 calc(var(--mood-chroma) * 1.25) h);
+    --popover: oklch(from var(--seed) 0.21 calc(var(--mood-chroma) * 0.25) h);
+    --popover-foreground: oklch(from var(--seed) 0.985 calc(var(--mood-chroma) * 0.5) h);
+    --secondary: oklch(from var(--seed) 0.274 calc(var(--mood-chroma) * 1) h);
+    --secondary-foreground: oklch(from var(--seed) 0.985 calc(var(--mood-chroma) * 0.5) h);
+  }
+
+  .dark[data-mood="neutral"], .dark [data-mood="neutral"], .dark:is([data-mood="tinted"], [data-mood="vivid"]) [data-mood="neutral"], .dark :is([data-mood="tinted"], [data-mood="vivid"]) [data-mood="neutral"] {
+    --accent: oklch(0.274 0.006 286.033);
+    --accent-foreground: oklch(0.985 0 0);
+    --background: oklch(0.141 0.005 285.823);
+    --border: oklch(1 0 0 / 10%);
+    --card: oklch(0.21 0.006 285.885);
+    --card-foreground: oklch(0.985 0 0);
+    --control-border: oklch(0.49 0.012 286);
+    --foreground: oklch(0.985 0 0);
+    --input: oklch(1 0 0 / 15%);
+    --muted: oklch(0.274 0.006 286.033);
+    --muted-foreground: oklch(0.705 0.015 286.067);
+    --popover: oklch(0.21 0.006 285.885);
+    --popover-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.274 0.006 286.033);
+    --secondary-foreground: oklch(0.985 0 0);
+  }
+}
+
+@supports (color: contrast-color(red)) and (color: oklch(from red l c h)) {
+  :root, [data-theme], [data-mood] {
+    --primary-foreground: oklch(from contrast-color(var(--primary)) calc(0.145 + l * 0.84) 0 0);
+  }
+
+  .dark, .dark[data-theme], .dark [data-theme], .dark[data-mood], .dark [data-mood] {
+    --primary-foreground: oklch(from contrast-color(var(--primary)) calc(0.145 + l * 0.84) 0 0);
+  }
+}

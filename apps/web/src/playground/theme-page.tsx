@@ -8,6 +8,7 @@ import { ColorToken } from "./color-token.tsx"
 import { Segmented } from "./playground-controls.tsx"
 import { playgroundSearch } from "./playground-search.ts"
 import { focusRing, inlineCode, segmentItem } from "./playground-styles.ts"
+import { SeedControls } from "./seed-controls.tsx"
 import {
   isColorValue,
   readThemeTokens,
@@ -24,6 +25,7 @@ import {
   type PlaygroundTheme,
   savePlaygroundTheme,
   usePlaygroundTheme,
+  usesSiteTheme,
 } from "./theme-store.ts"
 
 type SaveResult =
@@ -57,6 +59,7 @@ export function ThemePage(): React.ReactElement {
   const cssId = React.useId()
   const statusId = React.useId()
   const tokensId = React.useId()
+  const seedId = React.useId()
 
   if (saved !== syncedFrom) {
     setSyncedFrom(saved)
@@ -106,11 +109,23 @@ export function ThemePage(): React.ReactElement {
           Canvas theme
         </h1>
         <p className="mt-2 text-pretty text-muted-foreground leading-relaxed">
-          Pick a colour for any token, or paste the CSS variables from your app's{" "}
-          <code className={cn(inlineCode, "text-foreground")}>globals.css</code>, to see every
-          component in your theme. Only the playground canvases use it; the rest of this site keeps
-          its own. It is stored in this browser and shared by every playground page.
+          Pick a seed colour and a mood, pick a colour for any token, or paste the CSS variables
+          from your app's <code className={cn(inlineCode, "text-foreground")}>globals.css</code>, to
+          see every component in your theme. Only the playground canvases use it; the rest of this
+          site keeps its own. It is stored in this browser and shared by every playground page.
         </p>
+
+        <section aria-labelledby={seedId} className="mt-7 flex flex-col gap-2">
+          <h2 id={seedId} className="font-medium text-sm">
+            Theme from a seed
+          </h2>
+          <SeedControls
+            accent={theme.accent}
+            mood={theme.mood}
+            onAccentChange={(accent) => save({ ...theme, accent }, { kind: "idle" })}
+            onMoodChange={(mood) => save({ ...theme, mood }, { kind: "idle" })}
+          />
+        </section>
 
         <section aria-labelledby={tokensId} className="mt-7 flex flex-col gap-2">
           <div className="flex items-center justify-between gap-3">
@@ -118,9 +133,13 @@ export function ThemePage(): React.ReactElement {
               Colour tokens
             </h2>
             <span className="text-muted-foreground text-xs">
-              {theme.css === "" ? "Using this site's theme" : "Using your theme"}
+              {usesSiteTheme(theme) ? "Using this site's theme" : "Using your theme"}
             </span>
           </div>
+          <p className="text-muted-foreground text-xs">
+            Values are this site's. A value you change to differ from this site's replaces the one
+            the seed and mood derive.
+          </p>
           <table className="w-full table-fixed border-separate border-spacing-0 rounded-xl border bg-card">
             <thead>
               <tr className="text-left text-muted-foreground text-xs">
@@ -203,7 +222,7 @@ export function ThemePage(): React.ReactElement {
               variant="outline"
               focusableWhenDisabled
               onClick={handleReset}
-              disabled={theme.css === "" && draft === siteThemeCss}
+              disabled={usesSiteTheme(theme) && draft === siteThemeCss}
             >
               Reset to this site's theme
             </Button>

@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-19",
+    "description": "Adds --seed, the colour the primary, ring and text on primary derive from in browsers with relative colour; it defaults to today's primary, so the default theme is unchanged. If your app sets --primary, --ring or --primary-foreground itself, set --seed instead, or declare yours after the tokens CSS, because the derived values replace earlier declarations. The light primary keeps lightness between 0.4 and 0.72 and turns light yellows towards amber with more chroma; the dark primary keeps lightness between 0.65 and 0.8. The light ring is the primary 0.05 darker, at most 0.64 lightness. Text on primary is ink or paper, chosen by contrast-color() where supported and by the primary's lightness elsewhere. Adds data-mood: \"tinted\" or \"vivid\" tints every neutral with the seed's hue at chroma 0.012 or 0.03, keeping each lightness; \"neutral\" restores the zinc neutrals, including inside a tinted or vivid element."
+  },
+  {
     "date": "2026-12-13",
     "description": "Adds --transition-duration-streak (duration-streak), 700ms: how long a hero button's streak takes to cross its face; --transition-duration-hold (duration-hold), 1200ms: how long a hold button must be held; and --transition-duration-shimmer (duration-shimmer), 2000ms: one cycle of a loading button's shimmer, 1500ms moving and 500ms still. Adds --streak (color-streak), white at 28% in both themes: the colour of a hero button's streak, drawn with soft-light blending."
   },

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "preset": {
+    "ember": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.6895, 0.181, 45.98]
+      },
+      "$description": "The default accent."
+    },
+    "ocean": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.6, 0.15, 240]
+      }
+    },
+    "forest": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.58, 0.13, 150]
+      }
+    },
+    "iris": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.55, 0.2, 290]
+      }
+    },
+    "rose": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.62, 0.2, 10]
+      }
+    },
+    "slate": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.45, 0.06, 260]
+      }
+    },
+    "stone": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.5, 0.06, 60]
+      }
+    },
+    "sage": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.5, 0.06, 150]
+      }
+    },
+    "heather": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.5, 0.06, 320]
+      }
+    },
+    "catppuccin": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.555, 0.25, 297]
+      },
+      "$description": "Catppuccin Latte Mauve #8839ef (MIT), https://github.com/catppuccin/palette"
+    },
+    "nord": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.594, 0.077, 254]
+      },
+      "$description": "Nord nord10 #5e81ac (MIT), https://www.nordtheme.com/docs/colors-and-palettes"
+    },
+    "tokyo-night": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.719, 0.132, 264.2]
+      },
+      "$description": "Tokyo Night Blue #7aa2f7 (Apache-2.0), https://github.com/folke/tokyonight.nvim"
+    },
+    "rose-pine": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.696, 0.106, 23]
+      },
+      "$description": "Rosé Pine Dawn Rose #d7827e (MIT), https://github.com/rose-pine/rose-pine-palette"
+    }
+  }
+}

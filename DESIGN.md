@@ -230,12 +230,12 @@ Four principles decide any case no rule covers, in this order, and the reading t
 
 Clear overrules Quiet: a unit, a state's word or an action's name is never hidden to draw less.
 
-The palette is monochrome with a single orange that marks only what can be acted on. Density is high: 44px rows, 10–14px type, no line between rows and no decorative fills, so a list of hundreds of records stays scannable. Depth is flat; only layers that float above the page (hover cards, menus, the list peek card, the table peek panel and toasts) cast a shadow.
+The palette is monochrome with a single accent, Signal Orange by default, that marks only what can be acted on. Density is high: 44px rows, 10–14px type, no line between rows and no decorative fills, so a list of hundreds of records stays scannable. Depth is flat; only layers that float above the page (hover cards, menus, the list peek card, the table peek panel and toasts) cast a shadow.
 
 **Key Characteristics:**
 - Quiet, Clear, Precise and Sleek, in that order, decide what the rules do not.
 - Components declare which components they contain, sit beside and sit inside.
-- One accent, used only on actionable elements and the focus ring.
+- One accent, derived from a seed colour (Signal Orange by default), used only on actionable elements and the focus ring.
 - 44px rows with 24×24px hit areas that grow to 44×44px on a coarse pointer.
 - State shown by shape and word, never by colour alone; a shape drawn alone discloses its word.
 - Rows separated by nothing; a hover, focus or peek tint marks a row. A list and a table draw no surface of their own; shadows only on floating layers.
@@ -244,10 +244,19 @@ The palette is monochrome with a single orange that marks only what can be acted
 
 ## Colors
 
-Monochrome neutrals with a faint cool cast, plus one orange accent.
+Monochrome neutrals with a faint cool cast, plus one accent derived from a seed colour; the default seed is Signal Orange.
+
+### Seed
+A consumer sets `--seed` to any CSS colour, and `--primary`, `--ring`, `--primary-foreground` and the neutrals derive from it at runtime with CSS relative colour (`registry/tokens/derive.ts`, generated into `registry/styles/seed.gen.css`). With no `--seed` set, the seed is Signal Orange (`{colors.signal-orange}`), so the default theme is unchanged.
+- **Light primary:** the seed's lightness clamps to 0.4–0.72; hues in the yellow range rotate toward amber and gain chroma.
+- **Dark primary:** the seed's lightness clamps to 0.65–0.8 and chroma to at most 0.2.
+- **Ring and primary foreground:** the ring derives from primary. The primary foreground is Ink or Paper chosen with `contrast-color()`, falling back to a lightness threshold at L 0.565 where it is unsupported.
+- **Mood:** `data-mood` sets how much of the seed's hue the neutrals carry: `neutral` (zinc, chroma 0), `tinted` (the seed's hue at chroma 0.012) and `vivid` (chroma 0.03), each scaled per token.
+- **Theme presets:** `data-theme` sets a preset's seed. The 13 presets are ember (the default), ocean, forest, iris, rose, slate, stone, sage, heather, catppuccin, nord, tokyo-night and rose-pine, shipped as the separate `theme-presets` registry item (`registry/styles/theme-presets.gen.css`).
 
 ### Primary
-- **Signal Orange** (`{colors.signal-orange}`): fills the primary button, the checked selection checkbox and text selection (at 25%). It marks what can be acted on and nothing else.
+The values below are the default seed's results.
+- **Signal Orange** (`{colors.signal-orange}`): the default seed. It fills the primary button, the checked selection checkbox and text selection (at 25%). It marks what can be acted on and nothing else.
 - **Signal Ring** (`{colors.signal-ring}`): the focus ring, and the 1px ring at 40% around a focused or peeked row; dark mode uses Signal Orange.
 
 ### Neutral
@@ -263,7 +272,7 @@ Monochrome neutrals with a faint cool cast, plus one orange accent.
 - **Streak White** (`{colors.streak-white}`, the same in dark mode): the hero button's streak, blended soft-light over Signal Orange; never a fill or text.
 
 ### Named Rules
-**The Act-Only Accent Rule.** Signal Orange appears only on something the caller can act on, or on the focus ring. A status, a count or a heading is never orange.
+**The Act-Only Accent Rule.** Neutrals may carry the accent's hue at chroma 0.04 or less; full chroma appears only on something the caller can act on, or on the focus ring. A status, a count or a heading is never drawn in the accent. With the default seed the accent is Signal Orange.
 
 **The No-Colour-Alone Rule.** A state is carried by a shape and a word (the status's filled, half or hollow dot and its name), so it reads in greyscale and to colour-blind callers. The word is drawn beside the shape or disclosed by it: a dot drawn alone keeps its word in the accessible name, shows it in a preview card on hover, and peek or the record's page reaches it by keyboard.
 
@@ -452,7 +461,7 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** take every colour, radius, spacing, type, shadow, motion, layer and breakpoint value from a token; tokens are authored in `registry/tokens` and generated into `registry/styles/tokens.gen.css` and `theme.gen.css`.
+- **Do** take every colour, radius, spacing, type, shadow, motion, layer and breakpoint value from a token; tokens are authored in `registry/tokens` and generated into `registry/styles/tokens.gen.css`, `theme.gen.css`, `seed.gen.css` and `theme-presets.gen.css`.
 - **Do** give a container of content `{rounded.lg}` and run its media to its edges.
 - **Do** pad a container of controls by 4px with `{rounded.lg}`, and a container of content by 12px with `{rounded.lg}`.
 - **Do** name a figure's unit in its column header, such as Amount (AUD).
@@ -463,7 +472,7 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 
 ### Don't:
 - **Don't** draw a line, border, fill or hint at rest that the caller does not need at rest.
-- **Don't** use Signal Orange on anything the caller cannot act on.
+- **Don't** draw the accent (Signal Orange by default) at full chroma on anything the caller cannot act on.
 - **Don't** show a state by colour alone, or draw a shape alone that does not disclose its word.
 - **Don't** put a shadow on a surface that sits in the page flow.
 - **Don't** add a second typeface; use Mona Sans weights and widths.

@@ -4,59 +4,141 @@
     "color": {
       "background": {
         "$type": "color",
-        "$value": "{color.neutral.50}"
+        "$value": "{color.neutral.50}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "neutral",
+            "chroma": 0.67
+          }
+        }
       },
       "foreground": {
         "$type": "color",
-        "$value": "{color.neutral.950}"
+        "$value": "{color.neutral.950}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "neutral",
+            "chroma": 0.5
+          }
+        }
       },
       "card": {
         "$type": "color",
-        "$value": "{color.neutral.white}"
+        "$value": "{color.neutral.white}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "neutral",
+            "chroma": 0.25
+          }
+        }
       },
       "card-foreground": {
         "$type": "color",
-        "$value": "{color.neutral.950}"
+        "$value": "{color.neutral.950}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "neutral",
+            "chroma": 0.5
+          }
+        }
       },
       "popover": {
         "$type": "color",
-        "$value": "{color.neutral.white}"
+        "$value": "{color.neutral.white}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "neutral",
+            "chroma": 0.25
+          }
+        }
       },
       "popover-foreground": {
         "$type": "color",
-        "$value": "{color.neutral.950}"
+        "$value": "{color.neutral.950}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "neutral",
+            "chroma": 0.5
+          }
+        }
       },
       "primary": {
         "$type": "color",
-        "$value": "{color.accent.500}"
+        "$value": "{color.accent.500}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "accent"
+          }
+        }
       },
       "primary-foreground": {
         "$type": "color",
-        "$value": "{color.neutral.950}"
+        "$value": "{color.neutral.950}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "on-accent"
+          }
+        }
       },
       "secondary": {
         "$type": "color",
-        "$value": "{color.zinc.100}"
+        "$value": "{color.zinc.100}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "neutral",
+            "chroma": 1
+          }
+        }
       },
       "secondary-foreground": {
         "$type": "color",
-        "$value": "{color.zinc.900}"
+        "$value": "{color.zinc.900}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "neutral",
+            "chroma": 0.5
+          }
+        }
       },
       "muted": {
         "$type": "color",
-        "$value": "{color.zinc.100}"
+        "$value": "{color.zinc.100}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "neutral",
+            "chroma": 1
+          }
+        }
       },
       "muted-foreground": {
         "$type": "color",
-        "$value": "{color.zinc.500}"
+        "$value": "{color.zinc.500}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "neutral",
+            "chroma": 1.25
+          }
+        }
       },
       "accent": {
         "$type": "color",
-        "$value": "{color.zinc.100}"
+        "$value": "{color.zinc.100}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "neutral",
+            "chroma": 1
+          }
+        }
       },
       "accent-foreground": {
         "$type": "color",
-        "$value": "{color.zinc.900}"
+        "$value": "{color.zinc.900}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "neutral",
+            "chroma": 0.5
+          }
+        }
       },
       "destructive": {
         "$type": "color",
@@ -64,19 +146,42 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.zinc.200}"
+        "$value": "{color.zinc.200}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "neutral",
+            "chroma": 1
+          }
+        }
       },
       "input": {
         "$type": "color",
-        "$value": "{color.zinc.200}"
+        "$value": "{color.zinc.200}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "neutral",
+            "chroma": 1
+          }
+        }
       },
       "control-border": {
         "$type": "color",
-        "$value": "{color.zinc.450}"
+        "$value": "{color.zinc.450}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "neutral",
+            "chroma": 1
+          }
+        }
       },
       "ring": {
         "$type": "color",
-        "$value": "{color.accent.600}"
+        "$value": "{color.accent.600}",
+        "$extensions": {
+          "me.wpei.derive": {
+            "kind": "edge"
+          }
+        }
       },
       "streak": {
         "$type": "color",
