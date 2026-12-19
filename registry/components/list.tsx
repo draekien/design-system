@@ -451,7 +451,7 @@ export function ListRow({ value, render, className, ...props }: ListRowProps): R
       {
         className: cn(
           rowClass,
-          "hover:bg-foreground/4 data-[selected]:bg-foreground/4 data-[selected]:hover:bg-foreground/7 has-[[data-slot=list-row-link]:focus-visible]:bg-foreground/4 has-[[data-slot=list-row-link]:focus-visible]:inset-ring has-[[data-slot=list-row-link]:focus-visible]:inset-ring-ring/40 has-[[data-list-row-action]:focus-visible]:bg-foreground/4 data-peeked:bg-foreground/4 data-peeked:inset-ring data-peeked:inset-ring-ring/40",
+          "hover:bg-state-hover data-[selected]:bg-state-hover data-[selected]:hover:bg-state-active has-[[data-slot=list-row-link]:focus-visible]:bg-state-hover has-[[data-slot=list-row-link]:focus-visible]:inset-ring has-[[data-slot=list-row-link]:focus-visible]:inset-ring-ring/40 has-[[data-list-row-action]:focus-visible]:bg-state-hover data-peeked:bg-state-hover data-peeked:inset-ring data-peeked:inset-ring-ring/40",
           className
         ),
       },
@@ -586,7 +586,7 @@ export function ListRowPeek({ className, ...props }: ListRowPeekProps): React.Re
                 onClick: () => list.onTogglePeek(row.value),
                 className: cn(
                   peekClass,
-                  "invisible cursor-pointer text-muted-foreground outline-none transition-colors hover:bg-foreground/7 hover:text-foreground aria-expanded:visible aria-expanded:text-foreground pointer-coarse:visible group-hover/list-row:visible group-has-[[data-slot=list-row-link]:focus-visible]/list-row:visible group-has-[[data-list-row-action]:focus-visible]/list-row:visible",
+                  "invisible cursor-pointer text-muted-foreground outline-none transition-colors hover:bg-state-active hover:text-foreground aria-expanded:visible aria-expanded:text-foreground pointer-coarse:visible group-hover/list-row:visible group-has-[[data-slot=list-row-link]:focus-visible]/list-row:visible group-has-[[data-list-row-action]:focus-visible]/list-row:visible",
                   className
                 ),
               },
@@ -1040,7 +1040,7 @@ export function ListGroupHeader({
       {
         className: cn(
           rowClass,
-          "sticky top-0 z-raised bg-background before:pointer-events-none before:absolute before:inset-0 before:rounded-sm hover:before:bg-foreground/4 has-[[data-slot=list-group-trigger]:focus-visible]:before:bg-foreground/4 has-[[data-slot=list-group-trigger]:focus-visible]:before:inset-ring has-[[data-slot=list-group-trigger]:focus-visible]:before:inset-ring-ring/40",
+          "sticky top-0 z-raised bg-background before:pointer-events-none before:absolute before:inset-0 before:rounded-sm hover:before:bg-state-hover has-[[data-slot=list-group-trigger]:focus-visible]:before:bg-state-hover has-[[data-slot=list-group-trigger]:focus-visible]:before:inset-ring has-[[data-slot=list-group-trigger]:focus-visible]:before:inset-ring-ring/40",
           className
         ),
       },
@@ -1200,7 +1200,7 @@ export function ListGroupAdd({ className, ...props }: ListGroupAddProps): React.
                 "aria-labelledby": `${labelId} ${group.nameId}`,
                 className: cn(
                   peekClass,
-                  "cursor-pointer text-muted-foreground opacity-0 outline-none transition-colors hover:bg-foreground/7 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:opacity-100 group-hover/list-row:opacity-100 group-has-[[data-slot=list-group-trigger]:focus-visible]/list-row:opacity-100",
+                  "cursor-pointer text-muted-foreground opacity-0 outline-none transition-colors hover:bg-state-active hover:text-foreground focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:opacity-100 group-hover/list-row:opacity-100 group-has-[[data-slot=list-group-trigger]:focus-visible]/list-row:opacity-100",
                   className
                 ),
               },
