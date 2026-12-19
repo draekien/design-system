@@ -781,7 +781,7 @@ function BodyRow({
           "has-data-[slot=table-row-link]:cursor-pointer data-opens:cursor-pointer outline-none focus-visible:*:first:before:inset-ring focus-visible:*:first:before:inset-ring-ring/40 data-peeked:*:first:before:inset-ring data-peeked:*:first:before:inset-ring-ring/40",
           kind === "group"
             ? "h-9 *:first:before:bg-muted/40 hover:*:first:before:bg-muted/70 pointer-coarse:h-11"
-            : "h-11 hover:*:first:before:bg-foreground/4 focus-visible:*:first:before:bg-foreground/4 data-peeked:*:first:before:bg-foreground/4 aria-selected:*:first:before:bg-foreground/4 aria-selected:hover:*:first:before:bg-foreground/7 has-[[data-table-row-action]:focus-visible]:*:first:before:bg-foreground/4",
+            : "h-11 hover:*:first:before:bg-state-hover focus-visible:*:first:before:bg-state-hover data-peeked:*:first:before:bg-state-hover aria-selected:*:first:before:bg-state-hover aria-selected:hover:*:first:before:bg-state-active has-[[data-table-row-action]:focus-visible]:*:first:before:bg-state-hover",
           className
         ),
       },
@@ -1191,7 +1191,7 @@ export function TableRowExpand({ className, ...props }: TableRowExpandProps): Re
                 onClick: () => store.getState().onToggleExpanded(row.value),
                 className: cn(
                   controlClass,
-                  "cursor-pointer rounded-sm text-muted-foreground transition-colors hover:bg-foreground/7 hover:text-foreground",
+                  "cursor-pointer rounded-sm text-muted-foreground transition-colors hover:bg-state-active hover:text-foreground",
                   className
                 ),
               },
