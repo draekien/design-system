@@ -10,10 +10,12 @@ const sources = import.meta.glob<string>("./*.tsx", {
 export const usePeekDocs: LibDocs = {
   kind: "lib",
   usage: {
-    imports: `import { peekKeys, usePeek } from "@/hooks/use-peek"`,
+    imports: `import { peekKeys, usePeek, usePeekTrigger, usePeekValue } from "@/hooks/use-peek"`,
     code: `const peek = usePeek()
 
-<Button {...peek.getTriggerProps(record.id)}>Peek</Button>`,
+function RecordRow({ peek, record }) {
+  return <Button {...usePeekTrigger(peek, record.id)}>Peek</Button>
+}`,
     description: `peekKeys holds the design rules' keys: Space toggles peek on the focused item, Esc closes it. Bind them with useKeyBindings.`,
   },
   examples: [
@@ -30,7 +32,7 @@ export const usePeekDocs: LibDocs = {
       kind: "function",
       name: "usePeek",
       signature: `usePeek({ peekValue?, defaultPeekValue?, onPeekValueChange? }): Peek`,
-      description: `Holds the one peeked value, or null while peek is closed, with isPeeked, open, close and toggle.`,
+      description: `Returns one object that never changes, holding the one peeked value, or null while peek is closed, with isPeeked, open, close and toggle. Reading it does not re-render the component that called usePeek.`,
     },
     {
       kind: "function",
@@ -40,9 +42,21 @@ export const usePeekDocs: LibDocs = {
     },
     {
       kind: "function",
-      name: "getTriggerProps",
-      signature: `peek.getTriggerProps(value: string): { aria-expanded, onClick }`,
-      description: `Props for the button that toggles peek on value.`,
+      name: "usePeekTrigger",
+      signature: `usePeekTrigger(peek: Peek, value: string): { aria-expanded, onClick }`,
+      description: `Props for the button that toggles peek on value; re-renders only when value opens or closes.`,
+    },
+    {
+      kind: "function",
+      name: "usePeekValue",
+      signature: `usePeekValue(peek: Peek): string | null`,
+      description: `The peeked value, or null while peek is closed; call it in the component that renders the preview.`,
+    },
+    {
+      kind: "function",
+      name: "useIsPeeked",
+      signature: `useIsPeeked(peek: Peek, value: string): boolean`,
+      description: `Whether value is peeked; re-renders only when that changes.`,
     },
   ],
 }

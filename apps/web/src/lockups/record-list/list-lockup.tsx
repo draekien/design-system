@@ -27,12 +27,24 @@ import {
 import { Status, StatusMedia, StatusName } from "@workspace/registry/components/status.tsx"
 import * as React from "react"
 import { flushSync } from "react-dom"
+import { useExpansion } from "@/hooks/use-expansion.ts"
 import {
   type ListGroupTriggerStateProps,
+  type ListInstance,
   type ListRowLinkStateProps,
   useList,
+  useListGroup,
+  useListPeek,
+  useListRow,
 } from "@/hooks/use-list.ts"
-import type { SelectionCheckboxProps } from "@/hooks/use-selection.ts"
+import { type Peek, usePeek, usePeekValue } from "@/hooks/use-peek.ts"
+import {
+  type Selection,
+  type SelectionCheckboxProps,
+  useSelectedValues,
+  useSelection,
+  useSelectionCheckbox,
+} from "@/hooks/use-selection.ts"
 import { cn } from "@/lib/cn.ts"
 import { Kbd } from "../kbd.tsx"
 import { textLink } from "../lockup-styles.ts"
@@ -62,18 +74,22 @@ export function ListLockup<TItem>({
   items: ReadonlyArray<TItem>
   hidden: Hidden
 }) {
-  const list = useList({ defaultExpandedValues: dataset.groups.map((group) => group.value) })
+  const selection = useSelection()
+  const peek = usePeek()
+  const expansion = useExpansion({
+    defaultExpandedValues: dataset.groups.map((group) => group.value),
+  })
+  const list = useList({ selection, peek, expansion })
   const [openValue, setOpenValue] = React.useState<string | null>(null)
   const [added, setAdded] = React.useState<ReadonlyArray<TItem>>([])
   const hintId = React.useId()
   const peekId = React.useId()
   const allItems = [...added, ...items]
   const groups = groupItems(dataset, allItems)
-  const peeked = allItems.find((item) => dataset.value(item) === list.peek.peekValue) ?? null
   const opened = allItems.find((item) => dataset.value(item) === openValue) ?? null
 
   function handleOpen(value: string) {
-    list.peek.close()
+    peek.close()
     setOpenValue(value)
   }
 
@@ -86,7 +102,7 @@ export function ListLockup<TItem>({
     const draft = dataset.draft(group, allItems)
     flushSync(() => {
       setAdded((previous) => [draft, ...previous])
-      list.expansion.setExpanded(group, true)
+      list.setExpanded(group, true)
     })
     list.rovingFocus.focus(dataset.value(draft))
   }
@@ -121,57 +137,177 @@ export function ListLockup<TItem>({
             aria-describedby={hintId}
             {...list.getListProps()}
           >
-            {groups.map((group) => {
-              const values = group.items.map((item) => dataset.value(item))
-              return (
-                <ListGroup key={group.value} {...list.getGroupProps(group.value)}>
-                  <GroupHeader
-                    group={group}
-                    hidden={hidden}
-                    selectProps={list.selection.getCheckboxProps(values)}
-                    triggerProps={list.getGroupTriggerProps(group.value, values)}
-                    onAdd={() => handleAdd(group.value)}
-                  />
-                  <ListGroupRows>
-                    {group.items.map((item) => {
-                      const value = dataset.value(item)
-                      return (
-                        <ListRow key={value} {...list.getRowProps(value)}>
-                          <RowParts
-                            dataset={dataset}
-                            item={item}
-                            state={state}
-                            hidden={hidden}
-                            selectProps={list.selection.getCheckboxProps([value])}
-                            linkProps={list.getRowLinkProps(value)}
-                            peekId={list.peek.isPeeked(value) ? peekId : undefined}
-                            onOpen={handleOpen}
-                          />
-                        </ListRow>
-                      )
-                    })}
-                  </ListGroupRows>
-                </ListGroup>
-              )
-            })}
-            <ListPeek id={peekId} aria-label="Peek" {...list.getPeekProps()}>
-              {peeked !== null && (
-                <PeekContent dataset={dataset} item={peeked} state={state} onOpen={handleOpen} />
-              )}
-            </ListPeek>
+            {groups.map((group) => (
+              <LockupGroup
+                key={group.value}
+                list={list}
+                selection={selection}
+                dataset={dataset}
+                group={group}
+                state={state}
+                hidden={hidden}
+                peekId={peekId}
+                onAdd={() => handleAdd(group.value)}
+                onOpen={handleOpen}
+              />
+            ))}
+            <LockupPeek
+              list={list}
+              peek={peek}
+              id={peekId}
+              dataset={dataset}
+              items={allItems}
+              state={state}
+              onOpen={handleOpen}
+            />
           </List>
         )}
-        <ListFooter
+        <SelectionFooter
+          selection={selection}
           dataset={dataset}
           state={state}
           count={allItems.length}
           hintId={hintId}
-          selectedCount={list.selection.selectedValues.length}
           isSelectable={!hidden.has("select")}
-          onClearSelection={list.selection.clear}
         />
       </div>
     </>
+  )
+}
+
+function LockupGroup<TItem>({
+  list,
+  selection,
+  dataset,
+  group,
+  state,
+  hidden,
+  peekId,
+  onAdd,
+  onOpen,
+}: {
+  list: ListInstance
+  selection: Selection
+  dataset: Dataset<TItem>
+  group: ItemGroup<TItem>
+  state: RowState
+  hidden: Hidden
+  peekId: string
+  onAdd: () => void
+  onOpen: (value: string) => void
+}): React.ReactElement {
+  const values = group.items.map((item) => dataset.value(item))
+  const { groupProps, triggerProps } = useListGroup(list, group.value, values)
+  return (
+    <ListGroup {...groupProps}>
+      <GroupHeader
+        group={group}
+        hidden={hidden}
+        selectProps={useSelectionCheckbox(selection, values)}
+        triggerProps={triggerProps}
+        onAdd={onAdd}
+      />
+      <ListGroupRows>
+        {group.items.map((item) => (
+          <LockupRow
+            key={dataset.value(item)}
+            list={list}
+            selection={selection}
+            dataset={dataset}
+            item={item}
+            state={state}
+            hidden={hidden}
+            peekId={peekId}
+            onOpen={onOpen}
+          />
+        ))}
+      </ListGroupRows>
+    </ListGroup>
+  )
+}
+
+function LockupRow<TItem>({
+  list,
+  selection,
+  dataset,
+  item,
+  state,
+  hidden,
+  peekId,
+  onOpen,
+}: {
+  list: ListInstance
+  selection: Selection
+  dataset: Dataset<TItem>
+  item: TItem
+  state: RowState
+  hidden: Hidden
+  peekId: string
+  onOpen: (value: string) => void
+}): React.ReactElement {
+  const value = dataset.value(item)
+  const row = useListRow(list, value)
+  return (
+    <ListRow {...row.rowProps}>
+      <RowParts
+        dataset={dataset}
+        item={item}
+        state={state}
+        hidden={hidden}
+        selectProps={useSelectionCheckbox(selection, [value])}
+        linkProps={row.linkProps}
+        peekId={row.rowProps.peeked ? peekId : undefined}
+        onOpen={onOpen}
+      />
+    </ListRow>
+  )
+}
+
+function LockupPeek<TItem>({
+  list,
+  peek,
+  id,
+  dataset,
+  items,
+  state,
+  onOpen,
+}: {
+  list: ListInstance
+  peek: Peek
+  id: string
+  dataset: Dataset<TItem>
+  items: ReadonlyArray<TItem>
+  state: RowState
+  onOpen: (value: string) => void
+}): React.ReactElement {
+  const peekValue = usePeekValue(peek)
+  const peeked = items.find((item) => dataset.value(item) === peekValue) ?? null
+  return (
+    <ListPeek id={id} aria-label="Peek" {...useListPeek(list)}>
+      {peeked !== null && (
+        <PeekContent dataset={dataset} item={peeked} state={state} onOpen={onOpen} />
+      )}
+    </ListPeek>
+  )
+}
+
+function SelectionFooter<TItem>({
+  selection,
+  ...props
+}: {
+  selection: Selection
+  dataset: Dataset<TItem>
+  state: ListState
+  count: number
+  hintId: string
+  isSelectable: boolean
+}): React.ReactElement {
+  return (
+    <ListFooter
+      {...props}
+      selectedCount={useSelectedValues(selection).length}
+      onClearSelection={selection.clear}
+    />
   )
 }
 

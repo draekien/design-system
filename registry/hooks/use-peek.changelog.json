@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-20",
+    "description": "usePeek returns one stable object that does not re-render its owner. Read state with usePeekValue and useIsPeeked and spread usePeekTrigger on the trigger. Removed peekValue and getTriggerProps."
+  },
+  {
+    "date": "2026-12-20",
     "description": "Adds follow(value), which moves an open peek to value and does nothing while peek is closed."
   },
   {

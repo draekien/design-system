@@ -1,6 +1,11 @@
 import type * as React from "react"
 import { useKeyBindings } from "@/hooks/use-key-bindings.ts"
-import { rovingFocusKeys, useRovingFocus } from "@/hooks/use-roving-focus.ts"
+import {
+  type RovingFocus,
+  rovingFocusKeys,
+  useRovingFocus,
+  useRovingItem,
+} from "@/hooks/use-roving-focus.ts"
 
 const records = [
   { id: "REC-104", title: "Quarterly access review" },
@@ -24,12 +29,24 @@ export function UseRovingFocusLinks(): React.ReactElement {
       {...keys}
     >
       {records.map((record) => (
-        <li key={record.id}>
-          <a href={`#${record.id}`} className="underline" {...roving.getItemProps(record.id)}>
-            {record.title}
-          </a>
-        </li>
+        <RecordLink key={record.id} roving={roving} record={record} />
       ))}
     </ul>
+  )
+}
+
+function RecordLink({
+  roving,
+  record,
+}: {
+  roving: RovingFocus
+  record: (typeof records)[number]
+}): React.ReactElement {
+  return (
+    <li>
+      <a href={`#${record.id}`} className="underline" {...useRovingItem(roving, record.id)}>
+        {record.title}
+      </a>
+    </li>
   )
 }

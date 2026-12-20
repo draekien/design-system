@@ -1,6 +1,7 @@
 import { Menu } from "@base-ui/react/menu"
-import { render, screen, within } from "@testing-library/react"
+import { render, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
+import type * as React from "react"
 import { describe, expect, it, vi } from "vitest"
 import {
   List,
@@ -20,7 +21,22 @@ import {
   ListRowSelect,
   ListRowSubject,
 } from "@/components/list.tsx"
-import { type UseListOptions, useList } from "@/hooks/use-list.ts"
+import { type UseExpansionOptions, useExpansion } from "@/hooks/use-expansion.ts"
+import {
+  type ListInstance,
+  type ListKeys,
+  useList,
+  useListGroup,
+  useListPeek,
+  useListRow,
+} from "@/hooks/use-list.ts"
+import { type UsePeekOptions, usePeek, usePeekValue } from "@/hooks/use-peek.ts"
+import {
+  type Selection,
+  type UseSelectionOptions,
+  useSelection,
+  useSelectionCheckbox,
+} from "@/hooks/use-selection.ts"
 
 const records = [
   { id: "REC-104", title: "Quarterly access review" },
@@ -34,14 +50,40 @@ const bell = (
   </svg>
 )
 
-type RecordsProps = UseListOptions & {
+type StateOptions = UseSelectionOptions &
+  UsePeekOptions &
+  UseExpansionOptions & {
+    keys?: Partial<ListKeys>
+    without?: ReadonlyArray<"selection" | "peek" | "expansion">
+  }
+
+function useStates({ keys, without = [], ...options }: StateOptions) {
+  const selection = useSelection(options)
+  const peek = usePeek(options)
+  const expansion = useExpansion(options)
+  const list = useList({
+    selection: without.includes("selection") ? undefined : selection,
+    peek: without.includes("peek") ? undefined : peek,
+    expansion: without.includes("expansion") ? undefined : expansion,
+    keys,
+  })
+  return { list, selection, peek }
+}
+
+type RecordsProps = StateOptions & {
   withSelect?: boolean
   withPeekButton?: boolean
   withAction?: boolean
   withPeekCard?: boolean
   onRun?: (value: string) => void
   asMenuTrigger?: boolean
+  onRowRender?: (value: string) => void
 }
+
+type RowOptions = Pick<
+  RecordsProps,
+  "withSelect" | "withPeekButton" | "withAction" | "onRun" | "asMenuTrigger" | "onRowRender"
+>
 
 function Records({
   withSelect = false,
@@ -50,51 +92,96 @@ function Records({
   withPeekCard = false,
   asMenuTrigger = false,
   onRun,
+  onRowRender,
   ...options
 }: RecordsProps) {
-  const list = useList(options)
-  const peeked = records.find((record) => record.id === list.peek.peekValue)
+  const { list, selection, peek } = useStates(options)
+  const rowOptions = { withSelect, withPeekButton, withAction, onRun, asMenuTrigger, onRowRender }
   return (
     <>
       <List aria-label="Records" {...list.getListProps()}>
         {records.map((record) => (
-          <ListRow key={record.id} {...list.getRowProps(record.id)}>
-            {withSelect ? (
-              <ListRowSelect
-                label="Select"
-                shortcut="X"
-                {...list.selection.getCheckboxProps([record.id])}
-              />
-            ) : null}
-            <ListRowLink href={`/records/${record.id}`} {...list.getRowLinkProps(record.id)}>
-              <ListRowSubject>
-                <ListRowName>{record.title}</ListRowName>
-              </ListRowSubject>
-            </ListRowLink>
-            {withPeekButton ? (
-              <ListRowPeek label="Peek" shortcut="Space" {...list.getPeekTriggerProps(record.id)} />
-            ) : null}
-            {withAction ? (
-              <ListRowAction label="Send reminder" onClick={() => onRun?.(record.id)}>
-                {bell}
-              </ListRowAction>
-            ) : null}
-            {asMenuTrigger ? (
-              <Menu.Root>
-                <Menu.Trigger render={<ListRowAction label="More actions">{bell}</ListRowAction>} />
-              </Menu.Root>
-            ) : null}
-          </ListRow>
+          <RecordRow
+            key={record.id}
+            list={list}
+            selection={selection}
+            record={record}
+            {...rowOptions}
+          />
         ))}
         {withPeekCard ? (
-          <ListPeek aria-label="Peek" {...list.getPeekProps()}>
-            <p>{peeked?.title}</p>
-            <a href={`/records/${peeked?.id}`}>Open {peeked?.id}</a>
-          </ListPeek>
+          <PeekCard list={list} peek={peek}>
+            {(peeked) => (
+              <>
+                <p>{peeked?.title}</p>
+                <a href={`/records/${peeked?.id}`}>Open {peeked?.id}</a>
+              </>
+            )}
+          </PeekCard>
         ) : null}
       </List>
       <button type="button">After the list</button>
     </>
+  )
+}
+
+function RecordRow({
+  list,
+  selection,
+  record,
+  withSelect,
+  withPeekButton,
+  withAction,
+  onRun,
+  asMenuTrigger,
+  onRowRender,
+}: RowOptions & {
+  list: ListInstance
+  selection: Selection
+  record: (typeof records)[number]
+}) {
+  onRowRender?.(record.id)
+  const row = useListRow(list, record.id)
+  const checkbox = useSelectionCheckbox(selection, [record.id])
+  return (
+    <ListRow {...row.rowProps}>
+      {withSelect ? <ListRowSelect label="Select" shortcut="X" {...checkbox} /> : null}
+      <ListRowLink href={`/records/${record.id}`} {...row.linkProps}>
+        <ListRowSubject>
+          <ListRowName>{record.title}</ListRowName>
+        </ListRowSubject>
+      </ListRowLink>
+      {withPeekButton ? (
+        <ListRowPeek label="Peek" shortcut="Space" {...row.peekTriggerProps} />
+      ) : null}
+      {withAction ? (
+        <ListRowAction label="Send reminder" onClick={() => onRun?.(record.id)}>
+          {bell}
+        </ListRowAction>
+      ) : null}
+      {asMenuTrigger ? (
+        <Menu.Root>
+          <Menu.Trigger render={<ListRowAction label="More actions">{bell}</ListRowAction>} />
+        </Menu.Root>
+      ) : null}
+    </ListRow>
+  )
+}
+
+function PeekCard({
+  list,
+  peek,
+  children,
+}: {
+  list: ListInstance
+  peek: ReturnType<typeof usePeek>
+  children: (peeked: (typeof records)[number] | undefined) => React.ReactNode
+}) {
+  const peekValue = usePeekValue(peek)
+  return (
+    <ListPeek aria-label="Peek" {...useListPeek(list)}>
+      {children(records.find((record) => record.id === peekValue))}
+    </ListPeek>
   )
 }
 
@@ -122,66 +209,84 @@ function Groups({
   onAdd,
   addDisabled = false,
   ...options
-}: UseListOptions & { onAdd: (value: string) => void; addDisabled?: boolean }) {
-  const list = useList(options)
-  const peeked = records.find((record) => record.id === list.peek.peekValue)
+}: StateOptions & { onAdd: (value: string) => void; addDisabled?: boolean }) {
+  const { list, selection, peek } = useStates(options)
   return (
     <>
       <List aria-label="Records" {...list.getListProps()}>
-        {groups.map((group) => {
-          const values = group.records.flatMap((record) =>
-            record === undefined ? [] : [record.id]
-          )
-          return (
-            <ListGroup key={group.value} {...list.getGroupProps(group.value)}>
-              <ListGroupHeader>
-                <ListRowSelect
-                  label="Select"
-                  shortcut="X"
-                  {...list.selection.getCheckboxProps(values)}
-                />
-                <ListGroupTrigger {...list.getGroupTriggerProps(group.value, values)}>
-                  <ListGroupName>{group.name}</ListGroupName>
-                  <ListGroupCount>{group.records.length}</ListGroupCount>
-                </ListGroupTrigger>
-                <ListGroupAdd
-                  label="Add"
-                  disabled={addDisabled}
-                  onClick={() => onAdd(group.value)}
-                />
-              </ListGroupHeader>
-              <ListGroupRows>
-                {group.records.flatMap((record) =>
-                  record === undefined
-                    ? []
-                    : [
-                        <ListRow key={record.id} {...list.getRowProps(record.id)}>
-                          <ListRowSelect
-                            label="Select"
-                            shortcut="X"
-                            {...list.selection.getCheckboxProps([record.id])}
-                          />
-                          <ListRowLink
-                            href={`/records/${record.id}`}
-                            {...list.getRowLinkProps(record.id)}
-                          >
-                            <ListRowSubject>
-                              <ListRowName>{record.title}</ListRowName>
-                            </ListRowSubject>
-                          </ListRowLink>
-                        </ListRow>,
-                      ]
-                )}
-              </ListGroupRows>
-            </ListGroup>
-          )
-        })}
-        <ListPeek aria-label="Peek" {...list.getPeekProps()}>
-          <p>{peeked?.title}</p>
-        </ListPeek>
+        {groups.map((group) => (
+          <RecordGroup
+            key={group.value}
+            list={list}
+            selection={selection}
+            group={group}
+            addDisabled={addDisabled}
+            onAdd={onAdd}
+          />
+        ))}
+        <PeekCard list={list} peek={peek}>
+          {(peeked) => <p>{peeked?.title}</p>}
+        </PeekCard>
       </List>
       <button type="button">After the list</button>
     </>
+  )
+}
+
+function RecordGroup({
+  list,
+  selection,
+  group,
+  addDisabled,
+  onAdd,
+}: {
+  list: ListInstance
+  selection: Selection
+  group: (typeof groups)[number]
+  addDisabled: boolean
+  onAdd: (value: string) => void
+}) {
+  const values = group.records.flatMap((record) => (record === undefined ? [] : [record.id]))
+  const { groupProps, triggerProps } = useListGroup(list, group.value, values)
+  return (
+    <ListGroup {...groupProps}>
+      <ListGroupHeader>
+        <ListRowSelect label="Select" shortcut="X" {...useSelectionCheckbox(selection, values)} />
+        <ListGroupTrigger {...triggerProps}>
+          <ListGroupName>{group.name}</ListGroupName>
+          <ListGroupCount>{group.records.length}</ListGroupCount>
+        </ListGroupTrigger>
+        <ListGroupAdd label="Add" disabled={addDisabled} onClick={() => onAdd(group.value)} />
+      </ListGroupHeader>
+      <ListGroupRows>
+        {group.records.flatMap((record) =>
+          record === undefined
+            ? []
+            : [
+                <RecordRow
+                  key={record.id}
+                  list={list}
+                  selection={selection}
+                  record={record}
+                  withSelect
+                />,
+              ]
+        )}
+      </ListGroupRows>
+    </ListGroup>
+  )
+}
+
+function QuarterlyRow({ list }: { list: ListInstance }) {
+  const row = useListRow(list, "REC-104")
+  return (
+    <ListRow {...row.rowProps}>
+      <ListRowLink href="/records/REC-104" {...row.linkProps}>
+        <ListRowSubject>
+          <ListRowName>Quarterly access review</ListRowName>
+        </ListRowSubject>
+      </ListRowLink>
+    </ListRow>
   )
 }
 
@@ -621,27 +726,64 @@ describe("useList groups", () => {
     expect(onPeekValueChange).toHaveBeenLastCalledWith(null)
   })
 
+  it("hides the peek card when the caller collapses the peeked row's group through expandedValues", async () => {
+    const user = userEvent.setup()
+    function Collapsible({ expanded }: { expanded: ReadonlyArray<string> }) {
+      const peek = usePeek()
+      const expansion = useExpansion({ expandedValues: expanded })
+      const list = useList({ peek, expansion })
+      return (
+        <List aria-label="Records" {...list.getListProps()}>
+          <CollapsibleGroup list={list} />
+          <PeekCard list={list} peek={peek}>
+            {(peeked) => <p>{peeked?.title}</p>}
+          </PeekCard>
+        </List>
+      )
+    }
+    function CollapsibleGroup({ list }: { list: ListInstance }) {
+      const group = useListGroup(list, "in-review", ["REC-104"])
+      return (
+        <ListGroup {...group.groupProps}>
+          <ListGroupHeader>
+            <ListGroupTrigger {...group.triggerProps}>
+              <ListGroupName>In review</ListGroupName>
+            </ListGroupTrigger>
+          </ListGroupHeader>
+          <ListGroupRows>
+            <QuarterlyRow list={list} />
+          </ListGroupRows>
+        </ListGroup>
+      )
+    }
+    const { rerender } = render(<Collapsible expanded={["in-review"]} />)
+    link("Quarterly access review").focus()
+    await user.keyboard(" ")
+    await screen.findByRole("dialog", { name: "Peek" })
+
+    rerender(<Collapsible expanded={[]} />)
+
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Peek" })).toBeNull())
+  })
+
   it("closes peek when the peeked row's group has an empty value and collapses", async () => {
     const user = userEvent.setup()
     const onPeekValueChange = vi.fn()
     function Unassigned() {
-      const list = useList({ defaultExpandedValues: [""], onPeekValueChange })
+      const peek = usePeek({ onPeekValueChange })
+      const expansion = useExpansion({ defaultExpandedValues: [""] })
+      const list = useList({ peek, expansion })
+      const group = useListGroup(list, "", ["REC-104"])
       return (
         <List aria-label="Records" {...list.getListProps()}>
-          <ListGroup {...list.getGroupProps("")}>
+          <ListGroup {...group.groupProps}>
             <ListGroupHeader>
-              <ListGroupTrigger {...list.getGroupTriggerProps("", ["REC-104"])}>
+              <ListGroupTrigger {...group.triggerProps}>
                 <ListGroupName>Unassigned</ListGroupName>
               </ListGroupTrigger>
             </ListGroupHeader>
             <ListGroupRows>
-              <ListRow {...list.getRowProps("REC-104")}>
-                <ListRowLink href="/records/REC-104" {...list.getRowLinkProps("REC-104")}>
-                  <ListRowSubject>
-                    <ListRowName>Quarterly access review</ListRowName>
-                  </ListRowSubject>
-                </ListRowLink>
-              </ListRow>
+              <QuarterlyRow list={list} />
             </ListGroupRows>
           </ListGroup>
         </List>
@@ -735,5 +877,70 @@ describe("useList actions", () => {
     )
     await user.tab()
     expect(document.activeElement).toBe(afterTheList())
+  })
+})
+
+describe("useList states", () => {
+  it("renders again only the row whose selection changes", async () => {
+    const user = userEvent.setup()
+    const onRowRender = vi.fn()
+    renderRecords({ withSelect: true, onRowRender })
+    onRowRender.mockClear()
+
+    await user.click(checkbox("Retention policy update"))
+
+    expect(onRowRender.mock.calls).toEqual([["REC-103"]])
+  })
+
+  it("renders again only the rows peek moves between", async () => {
+    const user = userEvent.setup()
+    const onRowRender = vi.fn()
+    renderRecords({ onRowRender })
+    link("Quarterly access review").focus()
+    await user.keyboard(" ")
+    onRowRender.mockClear()
+
+    await user.keyboard("{ArrowDown}")
+
+    expect(onRowRender.mock.calls.flat().sort()).toEqual(["REC-103", "REC-104"])
+  })
+
+  it("leaves peek's key, shortcut and state off the rows without a peek", async () => {
+    const user = userEvent.setup()
+    const { onPeekValueChange } = renderRecords({ without: ["peek"] })
+
+    link("Quarterly access review").focus()
+    await user.keyboard(" ")
+
+    expect(onPeekValueChange).not.toHaveBeenCalled()
+    expect(link("Quarterly access review").hasAttribute("aria-expanded")).toBe(false)
+    expect(
+      link("Quarterly access review").getAttribute("aria-keyshortcuts")?.split(" ")
+    ).not.toContain("Space")
+  })
+
+  it("leaves selection's key and shortcut off the rows without a selection", async () => {
+    const user = userEvent.setup()
+    const { onSelectedValuesChange } = renderRecords({ withSelect: true, without: ["selection"] })
+
+    link("Quarterly access review").focus()
+    await user.keyboard("x")
+
+    expect(onSelectedValuesChange).not.toHaveBeenCalled()
+    expect(
+      link("Quarterly access review").getAttribute("aria-keyshortcuts")?.split(" ")
+    ).not.toContain("X")
+  })
+
+  it("shows every group's rows and keeps its header a plain focus target without an expansion", async () => {
+    const user = userEvent.setup()
+    render(<Groups without={["expansion"]} onAdd={vi.fn()} />)
+
+    await user.click(groupButton("Approved"))
+    groupButton("Approved").focus()
+    await user.keyboard("{ArrowLeft}")
+
+    expect(groupButton("Approved").hasAttribute("aria-expanded")).toBe(false)
+    expect(link("Vendor contract renewal")).toBeTruthy()
   })
 })

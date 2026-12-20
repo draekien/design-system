@@ -16,7 +16,7 @@ import {
   ListRowSubject,
 } from "@/components/list.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
-import { useList } from "@/hooks/use-list.ts"
+import { type ListInstance, useList, useListRow } from "@/hooks/use-list.ts"
 import { cn } from "@/lib/cn.ts"
 import { RetryLink } from "../../experiments/wireframe-parts.tsx"
 import { textLink } from "../lockup-styles.ts"
@@ -156,39 +156,61 @@ export function LabelList({
       {sampleRecords.map((record, index) => {
         const missing = shown.includes("labels") ? missingOf(state, record.id) : null
         return (
-          <ListRow key={record.id} {...list.getRowProps(record.id)}>
-            <ListRowLink
-              {...list.getRowLinkProps(record.id)}
-              href={`#${record.id}`}
-              aria-describedby={missing === null ? undefined : reasonId}
-            >
-              <RowCells
-                record={record}
-                shown={shown}
-                labels={
-                  missing === null ? (
-                    <ListRowFact
-                      narrow="abbreviate"
-                      data-anchor={index === 0 ? anchors?.fact : undefined}
-                    >
-                      <LabelChips
-                        labels={labelsOf(record.id)}
-                        anchors={{
-                          chip: index === 0 ? anchors?.chip : undefined,
-                          more: record.id === firstWithMore ? anchors?.more : undefined,
-                        }}
-                      />
-                    </ListRowFact>
-                  ) : (
-                    <ListRowFact missing={missing} data-anchor={anchors?.missing} />
-                  )
-                }
-              />
-            </ListRowLink>
-          </ListRow>
+          <PolicyRow
+            key={record.id}
+            list={list}
+            value={record.id}
+            href={`#${record.id}`}
+            aria-describedby={missing === null ? undefined : reasonId}
+          >
+            <RowCells
+              record={record}
+              shown={shown}
+              labels={
+                missing === null ? (
+                  <ListRowFact
+                    narrow="abbreviate"
+                    data-anchor={index === 0 ? anchors?.fact : undefined}
+                  >
+                    <LabelChips
+                      labels={labelsOf(record.id)}
+                      anchors={{
+                        chip: index === 0 ? anchors?.chip : undefined,
+                        more: record.id === firstWithMore ? anchors?.more : undefined,
+                      }}
+                    />
+                  </ListRowFact>
+                ) : (
+                  <ListRowFact missing={missing} data-anchor={anchors?.missing} />
+                )
+              }
+            />
+          </PolicyRow>
         )
       })}
     </List>
+  )
+}
+
+function PolicyRow({
+  list,
+  value,
+  children,
+  ...linkProps
+}: {
+  list: ListInstance
+  value: string
+  href: string
+  "aria-describedby": string | undefined
+  children: React.ReactNode
+}): React.ReactElement {
+  const row = useListRow(list, value)
+  return (
+    <ListRow {...row.rowProps}>
+      <ListRowLink {...row.linkProps} {...linkProps}>
+        {children}
+      </ListRowLink>
+    </ListRow>
   )
 }
 

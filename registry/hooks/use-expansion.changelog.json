@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-20",
+    "description": "useExpansion returns one stable object that does not re-render its owner. Read state with useIsExpanded and spread useExpansionTrigger on the trigger. Removed expandedValues and getTriggerProps."
+  },
+  {
+    "date": "2026-12-20",
     "description": "Item introduced."
   }
 ]

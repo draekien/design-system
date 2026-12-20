@@ -10,11 +10,16 @@ const sources = import.meta.glob<string>("./*.tsx", {
 export const useSortDocs: LibDocs = {
   kind: "lib",
   usage: {
-    imports: `import { useSort } from "@/hooks/use-sort"`,
-    code: `<th {...sort.getHeaderProps("amount")}>
-  <Button {...sort.getButtonProps("amount")}>Amount</Button>
-</th>`,
-    description: `The hook holds only the sort; order the rows by sort yourself, or with TanStack Table.`,
+    imports: `import { useSort, useSortHeader, useSortValue } from "@/hooks/use-sort"`,
+    code: `function HeaderCell({ sortState, column }) {
+  const { headerProps, buttonProps } = useSortHeader(sortState, column.key)
+  return (
+    <th {...headerProps}>
+      <Button {...buttonProps}>{column.name}</Button>
+    </th>
+  )
+}`,
+    description: `The hook holds only the sort; order the rows by useSortValue(sortState) yourself, or with TanStack Table.`,
   },
   examples: [
     {
@@ -30,19 +35,19 @@ export const useSortDocs: LibDocs = {
       kind: "function",
       name: "useSort",
       signature: `useSort({ sort?, defaultSort?, onSortChange? }): SortState`,
-      description: `Holds the sorted column and direction; sortBy(column) sorts a new column ascending and flips one already sorted ascending.`,
+      description: `Returns one object that never changes, holding the sorted column and direction; sortBy(column) sorts a new column ascending and flips one already sorted ascending.`,
     },
     {
       kind: "function",
-      name: "getHeaderProps",
-      signature: `sort.getHeaderProps(column: string): { aria-sort? }`,
-      description: `Props for the header cell of column: aria-sort while it is the sorted column.`,
+      name: "useSortHeader",
+      signature: `useSortHeader(sortState: SortState, column: string): { direction, headerProps, buttonProps }`,
+      description: `The direction column is sorted in, or null; headerProps holds aria-sort for the header cell and buttonProps the onClick for its button.`,
     },
     {
       kind: "function",
-      name: "getButtonProps",
-      signature: `sort.getButtonProps(column: string): { onClick }`,
-      description: `Props for the button that sorts by column.`,
+      name: "useSortValue",
+      signature: `useSortValue(sortState: SortState): { column, direction } | null`,
+      description: `The sort, for ordering the rows; re-renders on each change to it.`,
     },
   ],
 }

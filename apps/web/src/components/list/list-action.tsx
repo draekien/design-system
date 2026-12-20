@@ -13,7 +13,8 @@ import {
   ListRowPeek,
   ListRowSubject,
 } from "@/components/list.tsx"
-import { useList } from "@/hooks/use-list.ts"
+import { type ListInstance, useList, useListRow } from "@/hooks/use-list.ts"
+import { usePeek } from "@/hooks/use-peek.ts"
 
 const invoices = [
   { id: "INV-2041", name: "Harbour Print Co.", total: 12_840.5 },
@@ -22,36 +23,19 @@ const invoices = [
 ] as const
 
 export function ListAction(): React.ReactElement {
-  const list = useList()
+  const peek = usePeek()
+  const list = useList({ peek })
   const hintId = React.useId()
   const [sent, setSent] = React.useState<{ id: string; count: number } | null>(null)
 
-  function send(id: string) {
+  function handleSend(id: string) {
     setSent((previous) => ({ id, count: previous?.id === id ? previous.count + 1 : 1 }))
   }
   return (
     <div className="w-full">
       <List aria-label="Overdue invoices" aria-describedby={hintId} {...list.getListProps()}>
         {invoices.map((invoice) => (
-          <ListRow key={invoice.id} {...list.getRowProps(invoice.id)}>
-            <ListRowLink href={`#${invoice.id}`} {...list.getRowLinkProps(invoice.id)}>
-              <ListRowSubject>
-                <ListRowId narrow="hide">{invoice.id}</ListRowId>
-                <ListRowName>{invoice.name}</ListRowName>
-              </ListRowSubject>
-              <ListRowFact>
-                <Figure
-                  value={invoice.total}
-                  format={{ style: "currency", currency: "AUD" }}
-                  locale="en-AU"
-                />
-              </ListRowFact>
-            </ListRowLink>
-            <ListRowPeek label="Peek" shortcut="Space" {...list.getPeekTriggerProps(invoice.id)} />
-            <ListRowAction label="Send reminder" onClick={() => send(invoice.id)}>
-              <HugeiconsIcon icon={MailSend01Icon} />
-            </ListRowAction>
-          </ListRow>
+          <InvoiceRow key={invoice.id} list={list} invoice={invoice} onSend={handleSend} />
         ))}
       </List>
       <p id={hintId} className="px-2 pt-3 text-muted-foreground text-xs pointer-coarse:hidden">
@@ -63,5 +47,38 @@ export function ListAction(): React.ReactElement {
           : `${sent.count} ${sent.count === 1 ? "reminder" : "reminders"} sent for ${sent.id}`}
       </p>
     </div>
+  )
+}
+
+function InvoiceRow({
+  list,
+  invoice,
+  onSend,
+}: {
+  list: ListInstance
+  invoice: (typeof invoices)[number]
+  onSend: (id: string) => void
+}): React.ReactElement {
+  const row = useListRow(list, invoice.id)
+  return (
+    <ListRow {...row.rowProps}>
+      <ListRowLink href={`#${invoice.id}`} {...row.linkProps}>
+        <ListRowSubject>
+          <ListRowId narrow="hide">{invoice.id}</ListRowId>
+          <ListRowName>{invoice.name}</ListRowName>
+        </ListRowSubject>
+        <ListRowFact>
+          <Figure
+            value={invoice.total}
+            format={{ style: "currency", currency: "AUD" }}
+            locale="en-AU"
+          />
+        </ListRowFact>
+      </ListRowLink>
+      <ListRowPeek label="Peek" shortcut="Space" {...row.peekTriggerProps} />
+      <ListRowAction label="Send reminder" onClick={() => onSend(invoice.id)}>
+        <HugeiconsIcon icon={MailSend01Icon} />
+      </ListRowAction>
+    </ListRow>
   )
 }
