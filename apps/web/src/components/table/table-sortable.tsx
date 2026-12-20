@@ -9,8 +9,16 @@ import {
   TableRow,
   TableRowLink,
   TableRowSelect,
-  type TableSort,
+  TableSortButton,
 } from "@/components/table.tsx"
+import { useSelection } from "@/hooks/use-selection.ts"
+import { type SortState, useSort, useSortHeader, useSortValue } from "@/hooks/use-sort.ts"
+import {
+  type Treegrid,
+  useTreegrid,
+  useTreegridRow,
+  useTreegridSortButton,
+} from "@/hooks/use-treegrid.ts"
 
 const invoices = [
   { id: "INV-2041", customer: "Harbour Print Co.", amount: 12_840.5 },
@@ -20,46 +28,107 @@ const invoices = [
 
 const aud = new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD" })
 
-export function TableSortable(): React.ReactElement {
-  const [sort, setSort] = React.useState<TableSort>({ column: "amount", direction: "descending" })
-  const sign = sort.direction === "ascending" ? 1 : -1
+function SortableHead({
+  grid,
+  sort,
+  column,
+  align,
+  className,
+  children,
+}: {
+  grid: Treegrid
+  sort: SortState
+  column: string
+  align?: "end"
+  className?: string
+  children: React.ReactNode
+}): React.ReactElement {
+  const header = useSortHeader(sort, column)
+  const sortButtonProps = useTreegridSortButton(grid)
+
+  return (
+    <TableHead {...header.headerProps} align={align} className={className}>
+      <TableSortButton direction={header.direction} {...header.buttonProps} {...sortButtonProps}>
+        {children}
+      </TableSortButton>
+    </TableHead>
+  )
+}
+
+function InvoiceRow({
+  grid,
+  invoice,
+}: {
+  grid: Treegrid
+  invoice: (typeof invoices)[number]
+}): React.ReactElement {
+  const row = useTreegridRow(grid, invoice.id)
+
+  return (
+    <TableRow {...row.rowProps}>
+      <TableCell className="w-0 px-1 first:pl-2">
+        <TableRowSelect label="Select" {...row.selectProps} />
+      </TableCell>
+      <TableHead>
+        <TableRowLink href={`#${invoice.id}`}>{invoice.customer}</TableRowLink>
+      </TableHead>
+      <TableCell align="end" className="pr-3">
+        {aud.format(invoice.amount)}
+      </TableCell>
+    </TableRow>
+  )
+}
+
+function SortedRows({ grid, sort }: { grid: Treegrid; sort: SortState }): React.ReactElement {
+  const current = useSortValue(sort)
+  const sign = current?.direction === "ascending" ? 1 : -1
   const rows = [...invoices].sort((a, b) =>
-    sort.column === "customer"
+    current?.column === "customer"
       ? sign * a.customer.localeCompare(b.customer)
       : sign * (a.amount - b.amount)
   )
 
   return (
-    <div className="w-full max-w-lg overflow-hidden rounded-lg border bg-card text-card-foreground">
-      <Table sort={sort} onSortChange={setSort} defaultSelectedValues={[]}>
-        <TableCaption className="sr-only">Invoices</TableCaption>
-        <TableHeader>
-          <TableRow>
-            <TableHead className="w-0 px-1 first:pl-2">
-              <span className="sr-only">Selected</span>
-            </TableHead>
-            <TableHead column="customer">Customer</TableHead>
-            <TableHead column="amount" align="end" className="pr-3">
-              Amount
-            </TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {rows.map((invoice) => (
-            <TableRow key={invoice.id} value={invoice.id}>
-              <TableCell className="w-0 px-1 first:pl-2">
-                <TableRowSelect label="Select" shortcut="X" />
-              </TableCell>
-              <TableHead>
-                <TableRowLink href={`#${invoice.id}`}>{invoice.customer}</TableRowLink>
+    <>
+      {rows.map((invoice) => (
+        <InvoiceRow key={invoice.id} grid={grid} invoice={invoice} />
+      ))}
+    </>
+  )
+}
+
+export function TableSortable(): React.ReactElement {
+  const selection = useSelection()
+  const sort = useSort({ defaultSort: { column: "amount", direction: "descending" } })
+  const grid = useTreegrid({ selection })
+  const hintId = React.useId()
+
+  return (
+    <div className="w-full max-w-lg">
+      <div className="overflow-hidden rounded-lg border bg-card text-card-foreground">
+        <Table {...grid.getTableProps()} aria-describedby={hintId}>
+          <TableCaption className="sr-only">Invoices</TableCaption>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-0 px-1 first:pl-2">
+                <span className="sr-only">Selected</span>
               </TableHead>
-              <TableCell align="end" className="pr-3">
-                {aud.format(invoice.amount)}
-              </TableCell>
+              <SortableHead grid={grid} sort={sort} column="customer">
+                Customer
+              </SortableHead>
+              <SortableHead grid={grid} sort={sort} column="amount" align="end" className="pr-3">
+                Amount
+              </SortableHead>
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+          </TableHeader>
+          <TableBody>
+            <SortedRows grid={grid} sort={sort} />
+          </TableBody>
+        </Table>
+      </div>
+      <p id={hintId} className="px-2 pt-3 text-muted-foreground text-xs">
+        ↑ from the first row moves to the headers
+      </p>
     </div>
   )
 }

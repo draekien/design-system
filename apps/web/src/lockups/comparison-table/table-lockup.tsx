@@ -34,19 +34,29 @@ import {
   TableGroupRow,
   TableHead,
   TableHeader,
+  type TableHeadProps,
   TableRow,
   TableRowExpand,
   TableRowLink,
   TableRowLoading,
   TableRowSelect,
+  TableSortButton,
 } from "@workspace/registry/components/table.tsx"
 import * as React from "react"
 import { flushSync } from "react-dom"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
+import { useSortHeader } from "@/hooks/use-sort.ts"
+import {
+  type TreegridRowState,
+  useTreegridGroupRow,
+  useTreegridRow,
+  useTreegridSortButton,
+} from "@/hooks/use-treegrid.ts"
 import { cn } from "@/lib/cn.ts"
 import { Kbd } from "../kbd.tsx"
 import { textLink } from "../lockup-styles.ts"
 import {
+  type Column,
   columnLabel,
   compareLines,
   dueClass,
@@ -78,6 +88,7 @@ import {
   menuSurface,
   tableSurface,
 } from "./table-styles.ts"
+import { type TableWiring, useTableWiring } from "./table-wiring.ts"
 
 const defaultSort: Sort = { column: "due", direction: "ascending" }
 
@@ -146,7 +157,6 @@ function Invoices({
   const [retriedValues, setRetriedValues] = React.useState<ReadonlyArray<string>>([])
   const [announcement, setAnnouncement] = React.useState("")
   const [result, setResult] = React.useState("")
-  const tableRef = React.useRef<HTMLDivElement>(null)
   const sortId = React.useId()
   const hintId = React.useId()
   const inlinePeekId = React.useId()
@@ -156,6 +166,17 @@ function Invoices({
   const groups = statusGroups(invoices, sort)
   const peeked = invoices.find((invoice) => invoice.id === peekValue) ?? null
   const opened = invoices.find((invoice) => invoice.id === openValue) ?? null
+  const table = useTableWiring({
+    isSelectable,
+    sort,
+    onSortChange: handleSortChange,
+    expandedValues,
+    onExpandedValuesChange: handleExpandedValuesChange,
+    selectedValues,
+    onSelectedValuesChange: handleSelectedValuesChange,
+    peekValue,
+    onPeekValueChange: handlePeekValueChange,
+  })
 
   function handleSelectedValuesChange(values: ReadonlyArray<string>) {
     setSelectedValues(values)
@@ -163,7 +184,7 @@ function Invoices({
   }
 
   function focusRow(value: string) {
-    tableRef.current?.querySelector<HTMLElement>(`tr[data-value="${value}"]`)?.focus()
+    table.grid.rovingFocus.focus(value)
   }
 
   function handleBack(value: string) {
@@ -218,7 +239,10 @@ function Invoices({
 
   function handleClearSelection() {
     setSelectedValues([])
-    tableRef.current?.querySelector<HTMLElement>('tbody tr[tabindex="0"]')?.focus()
+    const activeValue = table.grid.rovingFocus.getActiveValue()
+    if (activeValue !== null) {
+      focusRow(activeValue)
+    }
   }
 
   return (
@@ -238,30 +262,21 @@ function Invoices({
           peeked !== null && "lg:grid-cols-[minmax(0,1fr)_20rem]"
         )}
       >
-        <div ref={tableRef} className={tableSurface}>
-          <Table
-            aria-describedby={`${sortId} ${hintId}`}
-            sort={sort}
-            onSortChange={handleSortChange}
-            expandedValues={expandedValues}
-            onExpandedValuesChange={handleExpandedValuesChange}
-            selectedValues={isSelectable ? selectedValues : undefined}
-            onSelectedValuesChange={isSelectable ? handleSelectedValuesChange : undefined}
-            peekValue={peekValue}
-            onPeekValueChange={handlePeekValueChange}
-          >
+        <div className={tableSurface}>
+          <Table {...table.grid.getTableProps()} aria-describedby={`${sortId} ${hintId}`}>
             <TableCaption className="sr-only">Invoices</TableCaption>
             <TableHeader>
-              <InvoiceHeaderRow isSelectable={isSelectable} />
+              <InvoiceHeaderRow table={table} isSelectable={isSelectable} />
             </TableHeader>
             <TableBody>
               {groups.map((group) => (
                 <React.Fragment key={group.status}>
-                  <InvoiceGroupRow group={group} isSelectable={isSelectable} />
+                  <InvoiceGroupRow table={table} group={group} isSelectable={isSelectable} />
                   {expandedValues.includes(groupValue(group.status))
                     ? group.invoices.map((invoice) => (
                         <React.Fragment key={invoice.id}>
                           <InvoiceRow
+                            table={table}
                             invoice={invoice}
                             isSelectable={isSelectable}
                             peekIds={
@@ -273,6 +288,7 @@ function Invoices({
                           />
                           {shown("child-rows") && expandedValues.includes(invoice.id) ? (
                             <InvoiceChildRows
+                              table={table}
                               invoice={invoice}
                               sort={sort}
                               state={linesState(invoice.id)}
@@ -347,12 +363,17 @@ function handleLoadingSortChange() {}
 
 function LoadingInvoices({ invoices }: { invoices: ReadonlyArray<SampleInvoice> }) {
   const isSelectable = useShown()("select")
+  const table = useTableWiring({
+    isSelectable: false,
+    sort: defaultSort,
+    onSortChange: handleLoadingSortChange,
+  })
   return (
     <div className={tableSurface}>
-      <Table aria-busy="true" sort={defaultSort} onSortChange={handleLoadingSortChange}>
+      <Table {...table.grid.getTableProps()} aria-busy="true">
         <TableCaption className="sr-only">Invoices, loading</TableCaption>
         <TableHeader>
-          <InvoiceHeaderRow isSelectable={isSelectable} />
+          <InvoiceHeaderRow table={table} isSelectable={isSelectable} />
         </TableHeader>
         <TableBody>
           {statusGroups(invoices, defaultSort).map((group) => (
@@ -378,11 +399,45 @@ function LoadingInvoices({ invoices }: { invoices: ReadonlyArray<SampleInvoice> 
   )
 }
 
-/** The column header row: one sortable header per column. */
+type ColumnHeadProps = Omit<TableHeadProps, "children"> & { column: Column }
+
+function ColumnHead({
+  table,
+  column,
+  ...props
+}: ColumnHeadProps & { table: TableWiring | undefined }) {
+  return table === undefined ? (
+    <TableHead {...props}>{columnLabel[column]}</TableHead>
+  ) : (
+    <WiredColumnHead table={table} column={column} {...props} />
+  )
+}
+
+function WiredColumnHead({ table, column, ...props }: ColumnHeadProps & { table: TableWiring }) {
+  const header = useSortHeader(table.sort, column)
+  const sortButtonProps = useTreegridSortButton(table.grid)
+  return (
+    <TableHead {...header.headerProps} {...props}>
+      <TableSortButton direction={header.direction} {...header.buttonProps} {...sortButtonProps}>
+        {columnLabel[column]}
+      </TableSortButton>
+    </TableHead>
+  )
+}
+
+function expandLabel(isExpanded: boolean) {
+  return isExpanded
+    ? { label: "Collapse", shortcut: "ArrowLeft" }
+    : { label: "Expand", shortcut: "ArrowRight" }
+}
+
+/** The column header row: one header per column, sortable when `table` is passed. */
 export function InvoiceHeaderRow({
+  table,
   isSelectable,
   anchors,
 }: {
+  table?: TableWiring
   isSelectable: boolean
   anchors?: { column?: number }
 }): React.ReactElement {
@@ -395,33 +450,27 @@ export function InvoiceHeaderRow({
         </TableHead>
       ) : null}
       <TableHead className={controlCell}>
-        <span className="sr-only">Lines</span>
+        <span className="sr-only">Expand</span>
       </TableHead>
       {shown("invoice") ? (
-        <TableHead column="invoice" narrow="hide" className="min-w-20">
-          {columnLabel.invoice}
-        </TableHead>
+        <ColumnHead table={table} column="invoice" narrow="hide" className="min-w-20" />
       ) : null}
-      <TableHead column="customer" className="w-full">
-        {columnLabel.customer}
-      </TableHead>
+      <ColumnHead table={table} column="customer" className="w-full" />
       {shown("lines") ? (
-        <TableHead column="lines" align="end" narrow="hide" className="min-w-20">
-          {columnLabel.lines}
-        </TableHead>
+        <ColumnHead table={table} column="lines" align="end" narrow="hide" className="min-w-20" />
       ) : null}
-      <TableHead column="amount" align="end" className="min-w-32" data-anchor={anchors?.column}>
-        {columnLabel.amount}
-      </TableHead>
+      <ColumnHead
+        table={table}
+        column="amount"
+        align="end"
+        className="min-w-32"
+        data-anchor={anchors?.column}
+      />
       {shown("paid") ? (
-        <TableHead column="paid" align="end" narrow="hide" className="min-w-20">
-          {columnLabel.paid}
-        </TableHead>
+        <ColumnHead table={table} column="paid" align="end" narrow="hide" className="min-w-20" />
       ) : null}
       {shown("due") ? (
-        <TableHead column="due" narrow="hide" className="min-w-32 pr-3">
-          {columnLabel.due}
-        </TableHead>
+        <ColumnHead table={table} column="due" narrow="hide" className="min-w-32 pr-3" />
       ) : null}
     </TableRow>
   )
@@ -441,33 +490,53 @@ const statusFill: Readonly<Record<InvoiceStatus, StatusMediaProps["fill"]>> = {
   paid: "full",
 }
 
-/** A status group's header row: its status and count, and its line and amount sums. */
-export function InvoiceGroupRow({
-  group,
-  isSelectable,
-  anchors,
-  className,
-}: {
+type GroupRowProps = {
   group: StatusGroup
   isSelectable: boolean
   anchors?: GroupAnchors
   className?: string
+}
+
+/** A status group's header row: its status and count, and its line and amount sums. */
+export function InvoiceGroupRow({
+  table,
+  ...props
+}: GroupRowProps & { table?: TableWiring }): React.ReactElement {
+  return table === undefined ? (
+    <GroupRowView {...props} />
+  ) : (
+    <WiredGroupRow table={table} {...props} />
+  )
+}
+
+function WiredGroupRow({ table, ...props }: GroupRowProps & { table: TableWiring }) {
+  const value = groupValue(props.group.status)
+  const values = props.group.invoices.map((invoice) => invoice.id)
+  const row = useTreegridGroupRow(table.grid, value, values, {
+    selectable: props.isSelectable,
+  })
+  return <GroupRowView {...props} row={row} />
+}
+
+function GroupRowView({
+  group,
+  isSelectable,
+  anchors,
+  className,
+  row,
+}: GroupRowProps & {
+  row?: TreegridRowState
 }): React.ReactElement {
   const shown = useShown()
   return (
-    <TableGroupRow
-      value={groupValue(group.status)}
-      values={group.invoices.map((invoice) => invoice.id)}
-      data-anchor={anchors?.row}
-      className={className}
-    >
+    <TableGroupRow {...row?.rowProps} data-anchor={anchors?.row} className={className}>
       {isSelectable ? (
         <TableCell className={controlCell} data-anchor={anchors?.select}>
-          <TableRowSelect label="Select group" shortcut="X" />
+          <TableRowSelect label="Select group" {...row?.selectProps} />
         </TableCell>
       ) : null}
       <TableCell className={controlCell} data-anchor={anchors?.toggle}>
-        <TableRowExpand />
+        <TableRowExpand {...(row?.expandProps ?? expandLabel(false))} />
       </TableCell>
       <TableHead data-anchor={anchors?.name} className="relative w-0">
         <span className="absolute inset-y-0 left-2 flex items-center gap-related whitespace-nowrap">
@@ -506,17 +575,7 @@ export type InvoiceAnchors = {
   reads?: number
 }
 
-/** One invoice: its ID, customer, line count, amount, paid share and due date. */
-export function InvoiceRow({
-  invoice,
-  isSelectable,
-  peekIds,
-  cardOpen,
-  cardContainer,
-  anchors,
-  className,
-  onOpen,
-}: {
+type InvoiceRowProps = {
   invoice: SampleInvoice
   isSelectable: boolean
   peekIds?: string
@@ -525,13 +584,50 @@ export function InvoiceRow({
   anchors?: InvoiceAnchors
   className?: string
   onOpen?: (value: string) => void
+}
+
+/** One invoice: its ID, customer, line count, amount, paid share and due date. */
+export function InvoiceRow({
+  table,
+  ...props
+}: InvoiceRowProps & { table?: TableWiring }): React.ReactElement {
+  return table === undefined ? (
+    <InvoiceRowView {...props} />
+  ) : (
+    <WiredInvoiceRow table={table} {...props} />
+  )
+}
+
+function WiredInvoiceRow({ table, ...props }: InvoiceRowProps & { table: TableWiring }) {
+  const { invoice, isSelectable } = props
+  const shown = useShown()
+  const row = useTreegridRow(table.grid, invoice.id, {
+    expandable: shown("child-rows") && linesOf(invoice).length > 0,
+    selectable: isSelectable,
+  })
+  return <InvoiceRowView {...props} row={row} />
+}
+
+function InvoiceRowView({
+  invoice,
+  isSelectable,
+  peekIds,
+  cardOpen,
+  cardContainer,
+  anchors,
+  className,
+  onOpen,
+  row,
+}: InvoiceRowProps & {
+  row?: TreegridRowState
 }): React.ReactElement {
   const shown = useShown()
   const lineCount = linesOf(invoice).length
+  const isExpandable = shown("child-rows") && lineCount > 0
   const customer = <span className="truncate">{invoice.customer}</span>
   return (
     <TableRow
-      value={invoice.id}
+      {...row?.rowProps}
       level={2}
       aria-controls={peekIds}
       data-anchor={anchors?.row}
@@ -539,11 +635,11 @@ export function InvoiceRow({
     >
       {isSelectable ? (
         <TableCell className={controlCell} data-anchor={anchors?.select}>
-          <TableRowSelect label="Select" shortcut="X" />
+          <TableRowSelect label="Select" {...row?.selectProps} />
         </TableCell>
       ) : null}
       <TableCell className={controlCell} data-anchor={anchors?.expand}>
-        {shown("child-rows") && lineCount > 0 ? <TableRowExpand /> : null}
+        {isExpandable ? <TableRowExpand {...(row?.expandProps ?? expandLabel(false))} /> : null}
       </TableCell>
       {shown("invoice") ? (
         <TableCell narrow="hide" className="text-muted-foreground text-xs tabular-nums">
@@ -594,12 +690,14 @@ export function InvoiceRow({
 }
 
 function InvoiceChildRows({
+  table,
   invoice,
   sort,
   state,
   isSelectable,
   onRetry,
 }: {
+  table: TableWiring
   invoice: SampleInvoice
   sort: Sort
   state: RowState
@@ -607,10 +705,10 @@ function InvoiceChildRows({
   onRetry: () => void
 }) {
   return state === "partial" ? (
-    <LinesErrorRow invoice={invoice} isSelectable={isSelectable} onRetry={onRetry} />
+    <LinesErrorRow table={table} invoice={invoice} isSelectable={isSelectable} onRetry={onRetry} />
   ) : (
     sorted(linesOf(invoice), sort, compareLines).map((line) => (
-      <LineRow key={line.id} line={line} isSelectable={isSelectable} />
+      <LineRow key={line.id} table={table} line={line} isSelectable={isSelectable} />
     ))
   )
 }
@@ -619,17 +717,48 @@ const childRowClass = "h-9 pointer-coarse:h-11"
 
 /** One line of an invoice, drawn under it in the invoice's columns. */
 export function LineRow({
-  line,
-  isSelectable,
-  anchor,
+  table,
+  ...props
 }: {
+  table?: TableWiring
   line: SampleInvoiceLine
   isSelectable: boolean
   anchor?: number
 }): React.ReactElement {
+  return table === undefined ? (
+    <LineRowView {...props} />
+  ) : (
+    <WiredLineRow table={table} {...props} />
+  )
+}
+
+function WiredLineRow({
+  table,
+  ...props
+}: {
+  table: TableWiring
+  line: SampleInvoiceLine
+  isSelectable: boolean
+  anchor?: number
+}) {
+  const row = useTreegridRow(table.grid, props.line.id, { selectable: false })
+  return <LineRowView {...props} row={row} />
+}
+
+function LineRowView({
+  line,
+  isSelectable,
+  anchor,
+  row,
+}: {
+  line: SampleInvoiceLine
+  isSelectable: boolean
+  anchor?: number
+  row?: TreegridRowState
+}): React.ReactElement {
   const shown = useShown()
   return (
-    <TableRow value={line.id} level={3} data-anchor={anchor} className={childRowClass}>
+    <TableRow {...row?.rowProps} level={3} data-anchor={anchor} className={childRowClass}>
       {isSelectable ? <TableCell className={controlCell} /> : null}
       <TableCell className={controlCell} />
       {shown("invoice") ? <TableCell narrow="hide" /> : null}
@@ -648,24 +777,54 @@ export function LineRow({
 
 /** Drawn in place of an invoice's lines when they fail to load; its button retries them. */
 export function LinesErrorRow({
-  invoice,
-  isSelectable,
-  anchor,
-  onRetry,
+  table,
+  ...props
 }: {
+  table?: TableWiring
   invoice: SampleInvoice
   isSelectable: boolean
   anchor?: number
   onRetry: () => void
 }): React.ReactElement {
+  return table === undefined ? (
+    <LinesErrorRowView {...props} />
+  ) : (
+    <WiredLinesErrorRow table={table} {...props} />
+  )
+}
+
+function WiredLinesErrorRow({
+  table,
+  ...props
+}: {
+  table: TableWiring
+  invoice: SampleInvoice
+  isSelectable: boolean
+  anchor?: number
+  onRetry: () => void
+}) {
+  const row = useTreegridRow(table.grid, `${props.invoice.id}:lines-error`, {
+    selectable: false,
+  })
+  return <LinesErrorRowView {...props} row={row} />
+}
+
+function LinesErrorRowView({
+  invoice,
+  isSelectable,
+  anchor,
+  onRetry,
+  row,
+}: {
+  invoice: SampleInvoice
+  isSelectable: boolean
+  anchor?: number
+  onRetry: () => void
+  row?: TreegridRowState
+}): React.ReactElement {
   const shown = useShown()
   return (
-    <TableRow
-      value={`${invoice.id}:lines-error`}
-      level={3}
-      data-anchor={anchor}
-      className={childRowClass}
-    >
+    <TableRow {...row?.rowProps} level={3} data-anchor={anchor} className={childRowClass}>
       {isSelectable ? <TableCell className={controlCell} /> : null}
       <TableCell className={controlCell} />
       {shown("invoice") ? <TableCell narrow="hide" /> : null}
@@ -697,7 +856,7 @@ export function LoadingGroupRow(): React.ReactElement {
         </TableCell>
       ) : null}
       <TableCell className={controlCell}>
-        <TableRowExpand />
+        <TableRowExpand label="Expand" />
       </TableCell>
       <TableHead className="relative w-0 *:absolute *:inset-y-0 *:left-2 *:my-auto">
         Status
@@ -726,7 +885,7 @@ export function LoadingInvoiceRow(): React.ReactElement {
         </TableCell>
       ) : null}
       <TableCell className={controlCell}>
-        <TableRowExpand />
+        <TableRowExpand label="Expand" />
       </TableCell>
       {shown("invoice") ? <TableCell narrow="hide">ID</TableCell> : null}
       <TableHead>Customer</TableHead>
@@ -817,13 +976,33 @@ export function InvoicesFooter({
         </span>
       )}
       <span id={hintId} className="ml-auto pointer-coarse:hidden">
-        <Kbd>↑</Kbd> <Kbd>↓</Kbd> move · <Kbd>←</Kbd> <Kbd>→</Kbd> lines · <Kbd>Space</Kbd> peek ·{" "}
+        <span className="whitespace-nowrap">
+          <Kbd>↑</Kbd> <Kbd>↓</Kbd> move
+        </span>{" "}
+        ·{" "}
+        <span className="whitespace-nowrap">
+          <Kbd>↑</Kbd> from the first row to the headers
+        </span>{" "}
+        ·{" "}
+        <span className="whitespace-nowrap">
+          <Kbd>←</Kbd> <Kbd>→</Kbd> lines
+        </span>{" "}
+        ·{" "}
+        <span className="whitespace-nowrap">
+          <Kbd>Space</Kbd> peek
+        </span>{" "}
+        ·{" "}
         {isSelectable ? (
           <>
-            <Kbd>X</Kbd> select ·{" "}
+            <span className="whitespace-nowrap">
+              <Kbd>X</Kbd> select
+            </span>{" "}
+            ·{" "}
           </>
         ) : null}
-        <Kbd>Enter</Kbd> open
+        <span className="whitespace-nowrap">
+          <Kbd>Enter</Kbd> open
+        </span>
       </span>
     </div>
   )

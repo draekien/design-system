@@ -35,7 +35,7 @@ export function TableLoading(): React.ReactElement {
           {["first", "second", "third"].map((key) => (
             <TableRowLoading key={key}>
               <TableCell className={controlCell}>
-                <TableRowExpand />
+                <TableRowExpand label="Expand" />
               </TableCell>
               <TableHead>
                 <TableRowLink>Customer</TableRowLink>

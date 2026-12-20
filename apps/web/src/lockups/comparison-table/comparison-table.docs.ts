@@ -46,8 +46,13 @@ import {
   TableRowExpand,
   TableRowLink,
   TableRowSelect,
-} from "@/components/table"`,
-    code: `<Table expandedValues={expanded} onExpandedValuesChange={setExpanded}>
+} from "@/components/table"
+import { useExpansion } from "@/hooks/use-expansion"
+import { useTreegrid, useTreegridGroupRow, useTreegridRow } from "@/hooks/use-treegrid"`,
+    code: `const expansion = useExpansion({ defaultExpandedValues: ["sent"] })
+const grid = useTreegrid({ expansion })
+
+<Table {...grid.getTableProps()}>
   <TableCaption>Invoices by status</TableCaption>
   <TableHeader>
     <TableRow>
@@ -57,12 +62,30 @@ import {
     </TableRow>
   </TableHeader>
   <TableBody>
-    <TableGroupRow value="sent" values={["INV-2041"]}>
-      <TableCell><TableRowExpand /></TableCell>
-      <TableHead>Sent · 1</TableHead>
-      <TableCell align="end">$12,840.50</TableCell>
-    </TableGroupRow>
-    <TableRow value="INV-2041" level={2}>
+    <SentRows grid={grid} />
+  </TableBody>
+</Table>
+
+function SentRows({ grid }) {
+  const row = useTreegridGroupRow(grid, "sent", ["INV-2041"])
+  return (
+    <>
+      <TableGroupRow {...row.rowProps}>
+        <TableCell>
+          <TableRowExpand {...row.expandProps} />
+        </TableCell>
+        <TableHead>Sent · 1</TableHead>
+        <TableCell align="end">$12,840.50</TableCell>
+      </TableGroupRow>
+      {row.rowProps.expanded ? <InvoiceRow grid={grid} /> : null}
+    </>
+  )
+}
+
+function InvoiceRow({ grid }) {
+  const row = useTreegridRow(grid, "INV-2041")
+  return (
+    <TableRow {...row.rowProps} level={2}>
       <TableCell />
       <TableHead>
         <TableRowLink href="/invoices/INV-2041">
@@ -79,8 +102,8 @@ import {
       </TableHead>
       <TableCell align="end">$12,840.50</TableCell>
     </TableRow>
-  </TableBody>
-</Table>`,
+  )
+}`,
     description:
       "Use a table when people compare values down a column, and a list when they scan for one record. On a coarse pointer there is no peek, so a hidden column is read on the row's page.",
   },

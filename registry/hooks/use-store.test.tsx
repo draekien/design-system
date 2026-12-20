@@ -122,6 +122,19 @@ describe("useControllableStore", () => {
     expect(result.current.get()).toEqual(["REC-104", "REC-105"])
   })
 
+  it("drops a change the caller did not take before the next event updates", async () => {
+    const onChange = vi.fn()
+    const { result } = renderHook(() =>
+      useControllableStore<string | null>({ value: "INV-2038", defaultValue: null, onChange })
+    )
+
+    act(() => result.current.set("INV-2038:lines-error"))
+    await Promise.resolve()
+    act(() => result.current.set((previous) => (previous === "INV-2038" ? null : "INV-2038")))
+
+    expect(onChange).toHaveBeenLastCalledWith(null)
+  })
+
   it("takes a controlled array built in render without rendering again forever", () => {
     function Selected({ ids }: { ids: ReadonlyArray<string> }) {
       const store = useControllableStore({ value: [...ids], defaultValue: [] })

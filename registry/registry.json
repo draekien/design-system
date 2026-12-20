@@ -604,6 +604,32 @@
       }
     },
     {
+      "name": "use-treegrid",
+      "type": "registry:hook",
+      "title": "useTreegrid",
+      "description": "Binds a table's keys and single tab stop to the selection, expanded rows and peek you pass, from these hooks or TanStack Table.",
+      "registryDependencies": [
+        "draekien/design-system/use-store",
+        "draekien/design-system/use-selection",
+        "draekien/design-system/use-peek",
+        "draekien/design-system/use-expansion",
+        "draekien/design-system/use-roving-focus",
+        "draekien/design-system/use-key-bindings"
+      ],
+      "files": [
+        {
+          "path": "hooks/use-treegrid.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Import useTreegrid, useTreegridRow, useTreegridGroupRow and useTreegridSortButton from @/hooks/use-treegrid. Pass useTreegrid the selection, expansion and peek from useSelection, useExpansion and usePeek, or objects with the same methods over a TanStack Table's atoms, and spread getTableProps() on Table. Render each body row in its own component and call useTreegridRow(grid, value, { expandable }), or useTreegridGroupRow(grid, value, values) for a group: spread its rowProps on the row, selectProps after your label on TableRowSelect and expandProps on TableRowExpand, which carry the key the grid binds. Spread useTreegridSortButton(grid) on each TableSortButton after the sort's buttonProps, render aria-sort on the sorted TableHead, and tell the user that ↑ from the first row reaches the headers. Leave a state out to leave its keys out; replace any key through keys. Playground: https://design-system.wpei.me/playground/hooks/use-treegrid",
+      "meta": {
+        "status": "beta",
+        "a11yReviewed": null,
+        "critiqued": null
+      }
+    },
+    {
       "name": "list",
       "type": "registry:ui",
       "title": "List",
@@ -655,11 +681,11 @@
           "target": "@components/table.tsx"
         }
       ],
-      "docs": "Install tokens first. Table holds TableCaption, then TableHeader, TableBody and TableFooter of TableRow with TableHead and TableCell. Set sort, expandedValues, selectedValues or peekValue for a treegrid with one tab stop, and give every body TableRow a value. You sort the rows and render peek yourself. Put a row's action in TableRowAction in its last cell, with a label and an icon; put more actions in a menu it triggers. Mark a column's head and cells alike with narrow. Playground: https://design-system.wpei.me/playground/components/table",
+      "docs": "Install tokens first, use-sort for sorting, and use-treegrid for selection, peek, expanded rows and the keyboard model. Table holds TableCaption, then TableHeader, TableBody and TableFooter of TableRow with TableHead and TableCell. Put a TableSortButton in each sortable column's TableHead. You sort the rows and render peek yourself. Put a row's action in TableRowAction in its last cell, with a label and an icon; put more actions in a menu it triggers. Mark a column's head and cells alike with narrow. Playground: https://design-system.wpei.me/playground/components/table",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
-        "critiqued": "2026-12-19"
+        "critiqued": "2026-12-20"
       }
     },
     {

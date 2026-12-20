@@ -110,7 +110,8 @@ export function useStoreValue<TValue>(source: Subscribable, read: () => TValue):
  * `value` whose items or fields equal the current ones by `Object.is`, such as an array built in
  * render, tells no listener.
  * Pass the setter a function to update from the latest value, so two updates in one event both
- * apply.
+ * apply; once the event ends, an update starts from the controlled value again, so a change the
+ * caller did not take is dropped.
  */
 export function useControllableStore<TValue>({
   value,
@@ -139,7 +140,11 @@ export function useControllableStore<TValue>({
       set: (next) => {
         const resolved = isUpdater(next) ? next(latest.current.value) : next
         latest.current.value = resolved
-        if (!latest.current.isControlled) {
+        if (latest.current.isControlled) {
+          queueMicrotask(() => {
+            latest.current.value = store.get()
+          })
+        } else {
           store.set(resolved)
         }
         latest.current.onChange?.(resolved)

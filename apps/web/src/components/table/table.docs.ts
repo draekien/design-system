@@ -17,6 +17,7 @@ import type {
   TableRowLink,
   TableRowLoading,
   TableRowSelect,
+  TableSortButton,
 } from "@/components/table.tsx"
 import {
   type ApiTable,
@@ -30,6 +31,7 @@ import { TableChildRows } from "./table-child-rows.tsx"
 import { TableGroups } from "./table-groups.tsx"
 import { TableRowActions } from "./table-row-actions.tsx"
 import { TableSortable } from "./table-sortable.tsx"
+import { TableTanstack } from "./table-tanstack.tsx"
 import { TableTotals } from "./table-totals.tsx"
 
 export const tableSources = import.meta.glob<string>("./*.tsx", {
@@ -73,24 +75,52 @@ export const tableDocs: ComponentDocs = {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/table"`,
-    code: `<Table>
+  TableSortButton,
+} from "@/components/table"
+import { useSort, useSortHeader } from "@/hooks/use-sort"
+import { useTreegrid, useTreegridRow, useTreegridSortButton } from "@/hooks/use-treegrid"`,
+    code: `const sort = useSort({ defaultSort: { column: "amount", direction: "descending" } })
+const grid = useTreegrid()
+
+<Table {...grid.getTableProps()}>
   <TableCaption>Invoices</TableCaption>
   <TableHeader>
     <TableRow>
       <TableHead>Customer</TableHead>
-      <TableHead align="end">Amount</TableHead>
+      <AmountHead grid={grid} sort={sort} />
     </TableRow>
   </TableHeader>
   <TableBody>
-    <TableRow>
-      <TableHead>Harbour Print Co.</TableHead>
-      <TableCell align="end">$12,840.50</TableCell>
-    </TableRow>
+    <InvoiceRow grid={grid} invoice={invoice} />
   </TableBody>
-</Table>`,
+</Table>
+
+function AmountHead({ grid, sort }) {
+  const header = useSortHeader(sort, "amount")
+  return (
+    <TableHead {...header.headerProps} align="end">
+      <TableSortButton
+        direction={header.direction}
+        {...header.buttonProps}
+        {...useTreegridSortButton(grid)}
+      >
+        Amount
+      </TableSortButton>
+    </TableHead>
+  )
+}
+
+function InvoiceRow({ grid, invoice }) {
+  const row = useTreegridRow(grid, invoice.id)
+  return (
+    <TableRow {...row.rowProps}>
+      <TableHead>{invoice.customer}</TableHead>
+      <TableCell align="end">{invoice.amount}</TableCell>
+    </TableRow>
+  )
+}`,
     description:
-      "Name every table with TableCaption and each body row with a TableHead. Setting sort, expandedValues, selectedValues or peekValue makes the table a treegrid; give every body row a value then.",
+      "Table holds no state: useTreegrid makes the table a treegrid and binds its keys to the selection, expansion and peek you pass. Render each body row in its own component. Name every table with TableCaption and each body row with a TableHead.",
   },
   composition: {
     name: "Table",
@@ -109,7 +139,13 @@ export const tableDocs: ComponentDocs = {
           {
             name: "TableRow",
             item: null,
-            children: [{ name: "TableHead", item: null, children: [] }],
+            children: [
+              {
+                name: "TableHead",
+                item: null,
+                children: [{ name: "TableSortButton", item: null, children: [] }],
+              },
+            ],
           },
         ],
       },
@@ -218,6 +254,14 @@ export const tableDocs: ComponentDocs = {
       Preview: TableRowActions,
       source: requireSource(tableSources, "./table-row-actions.tsx"),
     },
+    {
+      name: "table-tanstack",
+      title: "TanStack Table",
+      description:
+        "Use when TanStack Table already holds the sort, selection and expanded rows: wire useTreegrid to its atoms.",
+      Preview: TableTanstack,
+      source: requireSource(tableSources, "./table-tanstack.tsx"),
+    },
   ],
   api: [
     {
@@ -226,66 +270,6 @@ export const tableDocs: ComponentDocs = {
       spreads: { label: "<table>", href: null },
       props: {
         render: renderProp,
-        sort: {
-          type: "TableSort | null",
-          required: false,
-          default: null,
-        },
-        defaultSort: {
-          type: "TableSort | null",
-          required: false,
-          default: "null",
-        },
-        onSortChange: {
-          type: "(sort: TableSort) => void",
-          required: false,
-          default: null,
-        },
-        expandedValues: {
-          type: "ReadonlyArray<string>",
-          required: false,
-          default: null,
-        },
-        defaultExpandedValues: {
-          type: "ReadonlyArray<string>",
-          required: false,
-          default: "[]",
-        },
-        onExpandedValuesChange: {
-          type: "(values: ReadonlyArray<string>) => void",
-          required: false,
-          default: null,
-        },
-        selectedValues: {
-          type: "ReadonlyArray<string>",
-          required: false,
-          default: null,
-        },
-        defaultSelectedValues: {
-          type: "ReadonlyArray<string>",
-          required: false,
-          default: "[]",
-        },
-        onSelectedValuesChange: {
-          type: "(values: ReadonlyArray<string>) => void",
-          required: false,
-          default: null,
-        },
-        peekValue: {
-          type: "string | null",
-          required: false,
-          default: null,
-        },
-        defaultPeekValue: {
-          type: "string | null",
-          required: false,
-          default: "null",
-        },
-        onPeekValueChange: {
-          type: "(value: string | null) => void",
-          required: false,
-          default: null,
-        },
       } satisfies ApiTable<typeof Table, "table">,
     },
     {
@@ -330,12 +314,22 @@ export const tableDocs: ComponentDocs = {
       spreads: tr,
       props: {
         render: renderProp,
-        value: {
-          type: "string",
+        level: levelProp,
+        selected: {
+          type: "boolean",
           required: false,
           default: null,
         },
-        level: levelProp,
+        expanded: {
+          type: "boolean",
+          required: false,
+          default: null,
+        },
+        peeked: {
+          type: "boolean",
+          required: false,
+          default: "false",
+        },
       } satisfies ApiTable<typeof TableRow, "tr">,
     },
     {
@@ -344,17 +338,22 @@ export const tableDocs: ComponentDocs = {
       spreads: tr,
       props: {
         render: renderProp,
-        value: {
-          type: "string",
-          required: true,
-          default: null,
-        },
-        values: {
-          type: "ReadonlyArray<string>",
-          required: true,
-          default: null,
-        },
         level: levelProp,
+        selected: {
+          type: "boolean",
+          required: false,
+          default: null,
+        },
+        expanded: {
+          type: "boolean",
+          required: false,
+          default: null,
+        },
+        peeked: {
+          type: "boolean",
+          required: false,
+          default: "false",
+        },
       } satisfies ApiTable<typeof TableGroupRow, "tr">,
     },
     {
@@ -371,12 +370,20 @@ export const tableDocs: ComponentDocs = {
         render: renderProp,
         align: alignProp,
         narrow: narrowProp,
-        column: {
-          type: "string",
-          required: false,
-          default: null,
-        },
       } satisfies ApiTable<typeof TableHead, "th">,
+    },
+    {
+      kind: "part",
+      name: "TableSortButton",
+      spreads: { label: "<button>", href: null },
+      props: {
+        render: renderProp,
+        direction: {
+          type: '"ascending" | "descending" | null',
+          required: false,
+          default: "null",
+        },
+      } satisfies ApiTable<typeof TableSortButton, "button">,
     },
     {
       kind: "part",
@@ -412,6 +419,8 @@ export const tableDocs: ComponentDocs = {
       spreads: { label: "<button>", href: null },
       props: {
         render: renderProp,
+        label: labelProp,
+        shortcut: shortcutProp,
       } satisfies ApiTable<typeof TableRowExpand, "button">,
     },
     {
