@@ -1,6 +1,6 @@
 import { type LinkOptions, linkOptions } from "@tanstack/react-router"
 import { type Lockup, lockups } from "../lockups/lockups.ts"
-import { componentItems, libItems } from "./registry-items.ts"
+import { componentItems, hookItems, libItems } from "./registry-items.ts"
 
 export type NavFile = {
   kind: "file"
@@ -69,6 +69,15 @@ export const navTree: ReadonlyArray<NavNode> = [
         file(
           `registry/components/${item.name}.tsx`,
           linkOptions({ to: "/playground/components/$component", params: { component: item.name } })
+        )
+      )
+    ),
+    folder(
+      "registry/hooks",
+      hookItems.map((item) =>
+        file(
+          `registry/hooks/${item.name}.ts`,
+          linkOptions({ to: "/playground/hooks/$item", params: { item: item.name } })
         )
       )
     ),

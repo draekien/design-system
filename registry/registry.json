@@ -415,6 +415,144 @@
       }
     },
     {
+      "name": "use-controllable-state",
+      "type": "registry:hook",
+      "title": "useControllableState",
+      "description": "Holds a value the caller can control, keeping it itself until the caller passes one.",
+      "files": [
+        {
+          "path": "hooks/use-controllable-state.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Import useControllableState from @/hooks/use-controllable-state and pass value, defaultValue and onChange; it returns the value and a setter. While value is undefined the hook holds the value itself. Playground: https://design-system.wpei.me/playground/hooks/use-controllable-state",
+      "meta": {
+        "status": "beta",
+        "a11yReviewed": null,
+        "critiqued": null
+      }
+    },
+    {
+      "name": "use-selection",
+      "type": "registry:hook",
+      "title": "useSelection",
+      "description": "Holds which items are selected in a list, a table or any set of items, with a group checkbox's checked and indeterminate states.",
+      "registryDependencies": [
+        "draekien/design-system/use-controllable-state"
+      ],
+      "files": [
+        {
+          "path": "hooks/use-selection.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Import useSelection from @/hooks/use-selection, spread getCheckboxProps(values) on a Checkbox, and bind selectionKeys.toggle and selectionKeys.clear with useKeyBindings to give the design rules' X, Shift+Space and Esc. Playground: https://design-system.wpei.me/playground/hooks/use-selection",
+      "meta": {
+        "status": "beta",
+        "a11yReviewed": null,
+        "critiqued": null
+      }
+    },
+    {
+      "name": "use-expansion",
+      "type": "registry:hook",
+      "title": "useExpansion",
+      "description": "Holds which groups, rows or sections are expanded.",
+      "registryDependencies": [
+        "draekien/design-system/use-controllable-state"
+      ],
+      "files": [
+        {
+          "path": "hooks/use-expansion.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Import useExpansion from @/hooks/use-expansion and spread getTriggerProps(value) on the button that expands value; render the value's contents only while isExpanded(value). Bind expansionKeys with useKeyBindings for the arrow keys. Playground: https://design-system.wpei.me/playground/hooks/use-expansion",
+      "meta": {
+        "status": "beta",
+        "a11yReviewed": null,
+        "critiqued": null
+      }
+    },
+    {
+      "name": "use-peek",
+      "type": "registry:hook",
+      "title": "usePeek",
+      "description": "Holds the one item whose preview is open, so a click can still open the item's own page.",
+      "registryDependencies": [
+        "draekien/design-system/use-controllable-state"
+      ],
+      "files": [
+        {
+          "path": "hooks/use-peek.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Import usePeek from @/hooks/use-peek, spread getTriggerProps(value) on a peek button, and render the preview of peekValue. Bind peekKeys with useKeyBindings to give the design rules' Space and Esc. Playground: https://design-system.wpei.me/playground/hooks/use-peek",
+      "meta": {
+        "status": "beta",
+        "a11yReviewed": null,
+        "critiqued": null
+      }
+    },
+    {
+      "name": "use-sort",
+      "type": "registry:hook",
+      "title": "useSort",
+      "description": "Holds which column a table is sorted by and in which direction; it never sorts the rows.",
+      "registryDependencies": [
+        "draekien/design-system/use-controllable-state"
+      ],
+      "files": [
+        {
+          "path": "hooks/use-sort.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Import useSort from @/hooks/use-sort, spread getHeaderProps(column) on the header cell and getButtonProps(column) on its button, and sort your rows by sort yourself. Playground: https://design-system.wpei.me/playground/hooks/use-sort",
+      "meta": {
+        "status": "beta",
+        "a11yReviewed": null,
+        "critiqued": null
+      }
+    },
+    {
+      "name": "use-roving-focus",
+      "type": "registry:hook",
+      "title": "useRovingFocus",
+      "description": "Makes a set of items one tab stop and moves focus between them.",
+      "files": [
+        {
+          "path": "hooks/use-roving-focus.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Import useRovingFocus from @/hooks/use-roving-focus, spread getContainerProps() on the element that holds the items and getItemProps(value) on each item, and call move from the keys in rovingFocusKeys through useKeyBindings. Playground: https://design-system.wpei.me/playground/hooks/use-roving-focus",
+      "meta": {
+        "status": "beta",
+        "a11yReviewed": null,
+        "critiqued": null
+      }
+    },
+    {
+      "name": "use-key-bindings",
+      "type": "registry:hook",
+      "title": "useKeyBindings",
+      "description": "Runs an action when a key press matches one of its shortcuts, written as aria-keyshortcuts names.",
+      "files": [
+        {
+          "path": "hooks/use-key-bindings.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Import useKeyBindings from @/hooks/use-key-bindings, pass bindings of keys and run, and spread the result on the element that takes the key presses. Use the key constants the other hooks export, or your own keys. Playground: https://design-system.wpei.me/playground/hooks/use-key-bindings",
+      "meta": {
+        "status": "beta",
+        "a11yReviewed": null,
+        "critiqued": null
+      }
+    },
+    {
       "name": "list",
       "type": "registry:ui",
       "title": "List",

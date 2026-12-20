@@ -31,6 +31,7 @@ import { Route as CanvasLockupsRecordListRouteImport } from './routes/canvas/loc
 import { Route as CanvasLockupsSummaryCardRouteImport } from './routes/canvas/lockups/summary-card'
 import { Route as PlaygroundComponentsComponentRouteImport } from './routes/playground/components/$component'
 import { Route as PlaygroundExperimentsPopoverCardRouteImport } from './routes/playground/experiments/popover-card'
+import { Route as PlaygroundHooksItemRouteImport } from './routes/playground/hooks/$item'
 import { Route as PlaygroundLibItemRouteImport } from './routes/playground/lib/$item'
 import { Route as PlaygroundLockupsComparisonTableRouteImport } from './routes/playground/lockups/comparison-table'
 import { Route as PlaygroundLockupsDetailsPanelRouteImport } from './routes/playground/lockups/details-panel'
@@ -166,6 +167,11 @@ const PlaygroundExperimentsPopoverCardRoute =
     path: '/experiments/popover-card',
     getParentRoute: () => PlaygroundRouteRoute,
   } as any)
+const PlaygroundHooksItemRoute = PlaygroundHooksItemRouteImport.update({
+  id: '/hooks/$item',
+  path: '/hooks/$item',
+  getParentRoute: () => PlaygroundRouteRoute,
+} as any)
 const PlaygroundLibItemRoute = PlaygroundLibItemRouteImport.update({
   id: '/lib/$item',
   path: '/lib/$item',
@@ -261,6 +267,7 @@ export interface FileRoutesByFullPath {
   '/canvas/lockups/summary-card': typeof CanvasLockupsSummaryCardRoute
   '/playground/components/$component': typeof PlaygroundComponentsComponentRoute
   '/playground/experiments/popover-card': typeof PlaygroundExperimentsPopoverCardRoute
+  '/playground/hooks/$item': typeof PlaygroundHooksItemRoute
   '/playground/lib/$item': typeof PlaygroundLibItemRoute
   '/playground/lockups/comparison-table': typeof PlaygroundLockupsComparisonTableRoute
   '/playground/lockups/details-panel': typeof PlaygroundLockupsDetailsPanelRoute
@@ -296,6 +303,7 @@ export interface FileRoutesByTo {
   '/canvas/lockups/summary-card': typeof CanvasLockupsSummaryCardRoute
   '/playground/components/$component': typeof PlaygroundComponentsComponentRoute
   '/playground/experiments/popover-card': typeof PlaygroundExperimentsPopoverCardRoute
+  '/playground/hooks/$item': typeof PlaygroundHooksItemRoute
   '/playground/lib/$item': typeof PlaygroundLibItemRoute
   '/playground/lockups/comparison-table': typeof PlaygroundLockupsComparisonTableRoute
   '/playground/lockups/details-panel': typeof PlaygroundLockupsDetailsPanelRoute
@@ -333,6 +341,7 @@ export interface FileRoutesById {
   '/canvas/lockups/summary-card': typeof CanvasLockupsSummaryCardRoute
   '/playground/components/$component': typeof PlaygroundComponentsComponentRoute
   '/playground/experiments/popover-card': typeof PlaygroundExperimentsPopoverCardRoute
+  '/playground/hooks/$item': typeof PlaygroundHooksItemRoute
   '/playground/lib/$item': typeof PlaygroundLibItemRoute
   '/playground/lockups/comparison-table': typeof PlaygroundLockupsComparisonTableRoute
   '/playground/lockups/details-panel': typeof PlaygroundLockupsDetailsPanelRoute
@@ -371,6 +380,7 @@ export interface FileRouteTypes {
     | '/canvas/lockups/summary-card'
     | '/playground/components/$component'
     | '/playground/experiments/popover-card'
+    | '/playground/hooks/$item'
     | '/playground/lib/$item'
     | '/playground/lockups/comparison-table'
     | '/playground/lockups/details-panel'
@@ -406,6 +416,7 @@ export interface FileRouteTypes {
     | '/canvas/lockups/summary-card'
     | '/playground/components/$component'
     | '/playground/experiments/popover-card'
+    | '/playground/hooks/$item'
     | '/playground/lib/$item'
     | '/playground/lockups/comparison-table'
     | '/playground/lockups/details-panel'
@@ -442,6 +453,7 @@ export interface FileRouteTypes {
     | '/canvas/lockups/summary-card'
     | '/playground/components/$component'
     | '/playground/experiments/popover-card'
+    | '/playground/hooks/$item'
     | '/playground/lib/$item'
     | '/playground/lockups/comparison-table'
     | '/playground/lockups/details-panel'
@@ -629,6 +641,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlaygroundExperimentsPopoverCardRouteImport
       parentRoute: typeof PlaygroundRouteRoute
     }
+    '/playground/hooks/$item': {
+      id: '/playground/hooks/$item'
+      path: '/hooks/$item'
+      fullPath: '/playground/hooks/$item'
+      preLoaderRoute: typeof PlaygroundHooksItemRouteImport
+      parentRoute: typeof PlaygroundRouteRoute
+    }
     '/playground/lib/$item': {
       id: '/playground/lib/$item'
       path: '/lib/$item'
@@ -724,6 +743,7 @@ interface PlaygroundRouteRouteChildren {
   PlaygroundIndexRoute: typeof PlaygroundIndexRoute
   PlaygroundComponentsComponentRoute: typeof PlaygroundComponentsComponentRoute
   PlaygroundExperimentsPopoverCardRoute: typeof PlaygroundExperimentsPopoverCardRoute
+  PlaygroundHooksItemRoute: typeof PlaygroundHooksItemRoute
   PlaygroundLibItemRoute: typeof PlaygroundLibItemRoute
   PlaygroundLockupsComparisonTableRoute: typeof PlaygroundLockupsComparisonTableRoute
   PlaygroundLockupsDetailsPanelRoute: typeof PlaygroundLockupsDetailsPanelRoute
@@ -746,6 +766,7 @@ const PlaygroundRouteRouteChildren: PlaygroundRouteRouteChildren = {
   PlaygroundIndexRoute: PlaygroundIndexRoute,
   PlaygroundComponentsComponentRoute: PlaygroundComponentsComponentRoute,
   PlaygroundExperimentsPopoverCardRoute: PlaygroundExperimentsPopoverCardRoute,
+  PlaygroundHooksItemRoute: PlaygroundHooksItemRoute,
   PlaygroundLibItemRoute: PlaygroundLibItemRoute,
   PlaygroundLockupsComparisonTableRoute: PlaygroundLockupsComparisonTableRoute,
   PlaygroundLockupsDetailsPanelRoute: PlaygroundLockupsDetailsPanelRoute,

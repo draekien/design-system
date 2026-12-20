@@ -39,7 +39,7 @@ export function changelogByDate(changelog: Changelog): ReadonlyArray<ChangelogDa
   return Array.from(days, ([date, descriptions]) => ({ date, descriptions }))
 }
 
-const itemTypeSchema = z.enum(["registry:ui", "registry:theme", "registry:lib"])
+const itemTypeSchema = z.enum(["registry:ui", "registry:theme", "registry:lib", "registry:hook"])
 
 export type RegistryItem = {
   name: string
@@ -136,6 +136,10 @@ export const componentItems: ReadonlyArray<RegistryItem> = registryItems.filter(
 
 export const libItems: ReadonlyArray<RegistryItem> = registryItems.filter(
   (item) => item.type === "registry:lib"
+)
+
+export const hookItems: ReadonlyArray<RegistryItem> = registryItems.filter(
+  (item) => item.type === "registry:hook"
 )
 
 export function usageText(docs: string): string {
