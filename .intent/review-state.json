@@ -3,26 +3,24 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "62d308661b75d61e4296559485dee3bf8976e8c8f21d9e6221ff77f847534f92",
+      "fingerprint": "0f1e8d325e62ebfe7ef6885b7b491f3fb1b1c6212e8e1e328f4d907debe0614d",
       "snapshot": {
         "DESIGN.md": "0fff1c67047afb1188a5a64d32dbdb1ffbb36b0b269be326013915242eb1da39",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "1232245cf7693b8e8d1994a6321342d22b544501b88ce4b7ba8925894c907d68",
-        "registry/registry.json": "b264fffed7c2f0ae26170a7af5826311aad27640dfe82de58c6dcf2283f567a7",
-        "skills/using-design-system/SKILL.md": "06b06d80d54f3e8c5b31493b063b51df0a321bd11c35d3a2281b3745745d8e91",
+        "registry/registry.json": "8ff6df2fd436c9bab24f459be0ba02a614d0f412efe7108386b3e8676d646c4b",
+        "skills/using-design-system/SKILL.md": "6da0bbce2b2011f3445c10bb8c2225cff1974a720b8fe89f2c317b5b0c22e9f3",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "e0dd994e6f1be398ae4bfb45ee04bcb0ad1fdbe5",
+      "head": "0badec301d30ab9146a1dcf89ab777fc85fbd31f",
       "outcome": "updated",
-      "reason": "Step 3 makes label required and adds shortcut on every icon-only list, table and chip part; the skill now tells consumers to pass both.",
+      "reason": "List no longer holds state; the skill now tells an agent to wire a List with useList from @/hooks/use-list and spread its getters on the parts.",
       "evidence": [
-        "skills/using-design-system/SKILL.md line 57",
-        "registry/registry.json tooltip item",
-        "registry/components/list.tsx ControlLabelProps"
+        "skills/using-design-system/SKILL.md:57; registry/registry.json use-list item and list docs field; registry/hooks/use-list.ts"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "bbae19082802ef0a72a6507569d71d6b5a1bcf951c79fc8afa48440c9da6dba2",
+      "fingerprint": "1d123ebafb0c0437f992b760da770c5495c9a6505b62218afdc89f8d5c4f1c76",
       "snapshot": {
         "DESIGN.md": "0fff1c67047afb1188a5a64d32dbdb1ffbb36b0b269be326013915242eb1da39",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
@@ -30,17 +28,15 @@
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "1232245cf7693b8e8d1994a6321342d22b544501b88ce4b7ba8925894c907d68",
-        "registry/registry.json": "b264fffed7c2f0ae26170a7af5826311aad27640dfe82de58c6dcf2283f567a7",
-        "skills/using-design-system/SKILL.md": "06b06d80d54f3e8c5b31493b063b51df0a321bd11c35d3a2281b3745745d8e91",
+        "registry/registry.json": "8ff6df2fd436c9bab24f459be0ba02a614d0f412efe7108386b3e8676d646c4b",
+        "skills/using-design-system/SKILL.md": "6da0bbce2b2011f3445c10bb8c2225cff1974a720b8fe89f2c317b5b0c22e9f3",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "e0dd994e6f1be398ae4bfb45ee04bcb0ad1fdbe5",
+      "head": "0badec301d30ab9146a1dcf89ab777fc85fbd31f",
       "outcome": "no-change",
-      "reason": "The tooltip item adds no skill and no domain: it falls under the existing composition guidance, so domain_map, skill_spec and skill_tree stay as they are.",
+      "reason": "The artifacts name no individual item or hook; the docs index already routes every behaviour hook, use-list included, through /playground/hooks/{item}/.",
       "evidence": [
-        "_artifacts/skill_tree.yaml",
-        "_artifacts/domain_map.yaml",
-        "skills/using-design-system/references/docs-index.md /playground/components/{item}/ row"
+        "grep of _artifacts for hooks and item names returns nothing; skills/using-design-system/references/docs-index.md hooks row"
       ]
     },
     "source:.github/workflows/ci.yml": {
