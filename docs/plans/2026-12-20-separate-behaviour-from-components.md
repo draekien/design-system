@@ -12,6 +12,23 @@ Follows [the composition audit](../explorations/2026-12-20-composition-audit.md)
 
 No file in `registry/components` holds state, an effect, or a key or pointer handler of its own; every behaviour is a `registry:hook` item in `registry/hooks` that the consumer wires; every part holding consumer content is an exported component that accepts `render`; and every lockup, example and docs page uses the new API.
 
+## Decisions
+
+Made with the owner on 2026-12-20. A row whose rule is "none" is this plan's own decision and was not put to the owner.
+
+| Decision | Chosen | Rule it follows | Rejected (why) |
+| --- | --- | --- | --- |
+| Where behaviour lives | Hooks in `registry/hooks` that the consumer wires | ADR 0008 | Built into components (keys could not be replaced) |
+| Hook shape | Small hooks, plus `useList` and `useTable` built from them | ADR 0008 | Instance only (a chip would need a whole list); small hooks only (every consumer rewrites the coordination) |
+| Engine | This system's own code; TanStack Table as an example on the table page | ADR 0008 | `useTable` on TanStack (two selection APIs and a runtime dependency) |
+| Icon-only tooltips | New `tooltip` item; icon parts require `label` and take `shortcut` | `docs/contexts/design-rules.md` "Help sits on the control it explains" | Consumer adds the tooltip (the rule would not be enforced) |
+| `CardAside` actions | `CardAsideActions` part that throws on a third action | `docs/contexts/design-rules.md` "`CardAside` holds at most two actions" | Keep the `actions` prop (an exception to "Encoding a rule") |
+| `Meter`, `Switch`, `Checkbox` | Stay whole; `Switch` gains `offLabel` and `onLabel` | `docs/contexts/design-rules.md` "Encoding a rule" | Split into parts (no consumer needs it) |
+| `Switch` pending, `Button` shimmer, `PreviewCardContent` click | Base UI `readOnly`; no `MutationObserver`; the row hook ignores clicks from outside the row | none | A hook for each (more API for one consumer) |
+| Order of work | `render` first, then hooks, `tooltip`, List, Table, Button, Card, the remaining items | none | Collections first (the largest change before the hooks exist) |
+
+The prop changes in steps 1 to 8 were approved by the owner on 2026-12-20, as `docs/contexts/component-lifecycle.md` allows for `beta` items.
+
 ## Steps
 
 Each step is one pull request. Each changes the registry items it names, adds a dated entry to each item's `<name>.changelog.json`, updates the `<name>.docs.ts` usage, composition, examples and API tables, re-runs the impeccable critique on each changed component, and runs `/simplify` and `/code-review` before committing.
