@@ -10,7 +10,11 @@ A rule applies at a single surface and the components inside it, never to a jour
 
 ## Encoding a rule
 
-Encode a rule through component composition and Base UI capabilities, so the layout the rule forbids cannot be composed from the parts.
+Encode a layout rule through component composition and Base UI capabilities, so the layout the rule forbids cannot be composed from the parts.
+
+Encode a behaviour rule, such as a key binding, as the default of a hook in `registry/hooks`; a component holds no state, effect, or key or pointer handler (ADR 0008).
+
+Every part that holds content the consumer supplies is its own exported component that accepts `render`; no part takes another part or an icon through a prop. A string prop is not a part, and a control's own drawing, such as a check mark or a switch's track, is not content.
 
 Every rule applies at every scale: the parts inside one component follow it as the components inside a lockup do, and every specimen, example and page on the docs site follows it as a lockup does. This is this design system's own decision.
 
