@@ -1,7 +1,7 @@
 // biome-ignore lint/correctness/noUnresolvedImports: the registry-jsdoc Vite plugin serves this virtual module
 import registryJsdoc from "virtual:registry-jsdoc"
 import { describe, expect, it } from "vitest"
-import { componentItems, libItems, registryItems } from "../playground/registry-items.ts"
+import { componentItems, hookItems, libItems, registryItems } from "../playground/registry-items.ts"
 import { itemDocs } from "./docs-index.ts"
 import type { CompositionNode, ItemDocs, LockupDocs } from "./item-docs.ts"
 
@@ -40,8 +40,12 @@ describe("itemDocs", () => {
     expect(itemDocs[name]?.kind).toBe("lib")
   })
 
+  it.each(hookItems.map((item) => item.name))("has hook docs for %s", (name) => {
+    expect(itemDocs[name]?.kind).toBe("lib")
+  })
+
   it("has no docs for an item the registry does not publish", () => {
-    const published = [...componentItems, ...libItems].map((item) => item.name)
+    const published = [...componentItems, ...hookItems, ...libItems].map((item) => item.name)
 
     expect(Object.keys(itemDocs).filter((name) => !published.includes(name))).toEqual([])
   })

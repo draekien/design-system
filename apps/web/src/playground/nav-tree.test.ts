@@ -42,9 +42,9 @@ describe("navTree", () => {
     expect(cards).toContain("profile-card")
   })
 
-  it("names each component and lib leaf for the file registry.json installs", () => {
+  it("names each component, hook and lib leaf for the file registry.json installs", () => {
     const installed = registry.items.flatMap((item) =>
-      item.type === "registry:ui" || item.type === "registry:lib"
+      item.type === "registry:ui" || item.type === "registry:hook" || item.type === "registry:lib"
         ? (item.files ?? []).map((file) => `registry/${file.path}`)
         : []
     )
@@ -53,8 +53,8 @@ describe("navTree", () => {
     expect(filePaths(navTree)).toEqual(expect.arrayContaining(installed))
   })
 
-  it("lists the registry's component and lib folders before the tokens page", () => {
-    expect(childNames("registry")).toEqual(["components", "lib", "tokens"])
+  it("lists the registry's component, hook and lib folders before the tokens page", () => {
+    expect(childNames("registry")).toEqual(["components", "hooks", "lib", "tokens"])
   })
 })
 

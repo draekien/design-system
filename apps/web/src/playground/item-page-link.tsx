@@ -18,6 +18,9 @@ export function ItemPageLink({
   if (item.type === "registry:lib") {
     return <Link to="/playground/lib/$item" params={{ item: item.name }} {...props} />
   }
+  if (item.type === "registry:hook") {
+    return <Link to="/playground/hooks/$item" params={{ item: item.name }} {...props} />
+  }
   return (
     <Link to="/playground/components/$component" params={{ component: item.name }} {...props} />
   )
