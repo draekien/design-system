@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-20",
+    "description": "The close button's tooltip comes from the tooltip item and sits on the tooltip layer; the close button sets aria-keyshortcuts to Escape. Installing toast now also installs tooltip."
+  },
+  {
     "date": "2026-12-19",
     "description": "Draws the hover fill of the Close and action buttons with the state-active token, so data-harmony can tint it. Default themes look the same."
   },

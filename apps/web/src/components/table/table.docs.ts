@@ -18,7 +18,14 @@ import type {
   TableRowLoading,
   TableRowSelect,
 } from "@/components/table.tsx"
-import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
+import {
+  type ApiTable,
+  type ComponentDocs,
+  labelProp,
+  renderProp,
+  requireSource,
+  shortcutProp,
+} from "../item-docs.ts"
 import { TableChildRows } from "./table-child-rows.tsx"
 import { TableGroups } from "./table-groups.tsx"
 import { TableRowActions } from "./table-row-actions.tsx"
@@ -394,7 +401,10 @@ export const tableDocs: ComponentDocs = {
         label: "Base UI Checkbox.Root",
         href: "https://base-ui.com/react/components/checkbox#api-reference",
       },
-      props: {} satisfies ApiTable<typeof TableRowSelect, typeof Checkbox.Root>,
+      props: {
+        label: labelProp,
+        shortcut: shortcutProp,
+      } satisfies ApiTable<typeof TableRowSelect, typeof Checkbox.Root>,
     },
     {
       kind: "part",
@@ -416,11 +426,8 @@ export const tableDocs: ComponentDocs = {
       spreads: { label: "<button>", href: null },
       props: {
         render: renderProp,
-        label: {
-          type: "string",
-          required: true,
-          default: null,
-        },
+        label: labelProp,
+        shortcut: shortcutProp,
       } satisfies ApiTable<typeof TableRowAction, "button">,
     },
   ],

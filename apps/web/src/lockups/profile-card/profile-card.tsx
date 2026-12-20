@@ -16,9 +16,9 @@ import {
   CardName,
   CardSubject,
 } from "@/components/card.tsx"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
 import { Bar, ErrorMessage, RetryLink } from "../../experiments/wireframe-parts.tsx"
-import { ActionTooltip } from "../action-tooltip.tsx"
 import { retryClass } from "../record-card/card-styles.ts"
 import { Note } from "../record-card/record-card.tsx"
 import {
@@ -93,18 +93,28 @@ export function ProfileCard({
         data-anchor={anchors?.aside}
         actions={
           loading ? null : (
-            <ActionTooltip label={label}>
-              <CardAction
-                aria-label={label}
-                data-anchor={anchors?.email}
-                data-popup-open={showActions ? "" : undefined}
-                onClick={() => {
-                  window.location.href = `mailto:${profile.email}`
-                }}
-              >
-                <HugeiconsIcon icon={Mail01Icon} size={16} strokeWidth={1.75} aria-hidden="true" />
-              </CardAction>
-            </ActionTooltip>
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <CardAction
+                    aria-label={label}
+                    data-anchor={anchors?.email}
+                    data-popup-open={showActions ? "" : undefined}
+                    onClick={() => {
+                      window.location.href = `mailto:${profile.email}`
+                    }}
+                  >
+                    <HugeiconsIcon
+                      icon={Mail01Icon}
+                      size={16}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                  </CardAction>
+                }
+              />
+              <TooltipContent>{label}</TooltipContent>
+            </Tooltip>
           )
         }
       />

@@ -1,9 +1,9 @@
 import { mergeProps } from "@base-ui/react/merge-props"
-import { Tooltip } from "@base-ui/react/tooltip"
 import { useRender } from "@base-ui/react/use-render"
 import * as React from "react"
 import { Button, buttonClass } from "@/components/button"
 import { Checkbox, type CheckboxProps } from "@/components/checkbox"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"
 import { cn } from "@/lib/cn"
 
 /** The order of a sorted column. */
@@ -1094,13 +1094,27 @@ const controlClass = "flex size-6 shrink-0 items-center justify-center pointer-c
 export type TableRowSelectProps = Omit<
   CheckboxProps,
   "checked" | "defaultChecked" | "indeterminate" | "onCheckedChange"
->
+> &
+  ControlLabelProps
+
+type ControlLabelProps = Readonly<{
+  /** The action in words, such as "Select"; screen readers hear it followed by the row's name, and its tooltip shows it. */
+  label: string
+  /** The key that does the same on the focused row, in `aria-keyshortcuts` syntax, such as "X"; its tooltip shows it. */
+  shortcut?: string | undefined
+}>
 
 /**
- * The row's selection checkbox; a row without one cannot be selected. Screen readers hear "Select"
- * and the row's name. It is not a tab stop: X or Shift+Space on the focused row toggles it.
+ * The row's selection checkbox; a row without one cannot be selected. Screen readers hear its
+ * `label`, such as "Select" or "Select group", and the row's name. It is not a tab stop: X or
+ * Shift+Space on the focused row toggles it.
  */
-export function TableRowSelect({ className, ...props }: TableRowSelectProps): React.ReactElement {
+export function TableRowSelect({
+  label,
+  shortcut,
+  className,
+  ...props
+}: TableRowSelectProps): React.ReactElement {
   const row = useBodyRowPart("TableRowSelect")
   const { store } = useTableConfig()
   const labelId = React.useId()
@@ -1125,14 +1139,14 @@ export function TableRowSelect({ className, ...props }: TableRowSelectProps): Re
       )}
     >
       <span id={labelId} className="sr-only">
-        Select
+        {label}
       </span>
-      <Tooltip.Root>
-        <Tooltip.Trigger
-          delay={300}
+      <Tooltip>
+        <TooltipTrigger
           render={
             <Checkbox
               tabIndex={-1}
+              aria-keyshortcuts={shortcut}
               checked={row.values.length > 0 && selectedCount === row.values.length}
               indeterminate={selectedCount > 0 && selectedCount < row.values.length}
               onCheckedChange={() => store.getState().onToggleSelected(row.values)}
@@ -1142,14 +1156,8 @@ export function TableRowSelect({ className, ...props }: TableRowSelectProps): Re
             />
           }
         />
-        <Tooltip.Portal>
-          <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
-            <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
-              {row.kind === "group" ? "Select group · X" : "Select · X"}
-            </Tooltip.Popup>
-          </Tooltip.Positioner>
-        </Tooltip.Portal>
-      </Tooltip.Root>
+        <TooltipContent shortcut={shortcut}>{label}</TooltipContent>
+      </Tooltip>
     </span>
   )
 }
@@ -1181,15 +1189,18 @@ export function TableRowExpand({
     return <span data-slot="table-row-expand" className={controlClass} />
   }
 
+  const label = row.isExpanded ? "Collapse" : "Expand"
+  const shortcut = row.isExpanded ? "ArrowLeft" : "ArrowRight"
   return (
-    <Tooltip.Root>
-      <Tooltip.Trigger
-        delay={300}
-        render={render ?? <button type="button" disabled={disabled} />}
+    <Tooltip>
+      <TooltipTrigger
+        render={render}
+        disabled={disabled}
         {...mergeProps<"button">(
           {
             tabIndex: -1,
-            "aria-label": row.isExpanded ? "Collapse" : "Expand",
+            "aria-label": label,
+            "aria-keyshortcuts": shortcut,
             "aria-describedby": row.nameId,
             onClick: () => store.getState().onToggleExpanded(row.value),
             className: cn(
@@ -1216,15 +1227,9 @@ export function TableRowExpand({
             strokeLinejoin="round"
           />
         </svg>
-      </Tooltip.Trigger>
-      <Tooltip.Portal>
-        <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
-          <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
-            {row.isExpanded ? "Collapse · ←" : "Expand · →"}
-          </Tooltip.Popup>
-        </Tooltip.Positioner>
-      </Tooltip.Portal>
-    </Tooltip.Root>
+      </TooltipTrigger>
+      <TooltipContent shortcut={shortcut}>{label}</TooltipContent>
+    </Tooltip>
   )
 }
 
@@ -1236,13 +1241,9 @@ const actionClass = cn(
 )
 
 /** Props for {@link TableRowAction}. */
-export type TableRowActionProps = Omit<
-  useRender.ComponentProps<"button">,
-  "render" | "disabled"
-> & {
-  /** What the action does, such as "Send reminder"; its tooltip shows it. */
-  label: string
-} & (
+export type TableRowActionProps = Omit<useRender.ComponentProps<"button">, "render" | "disabled"> &
+  ControlLabelProps &
+  (
     | { render?: undefined; disabled?: boolean | undefined }
     | {
         /** Set `disabled` on this element, not on the action. */
@@ -1260,6 +1261,7 @@ export type TableRowActionProps = Omit<
  */
 export function TableRowAction({
   label,
+  shortcut,
   render,
   disabled,
   className,
@@ -1279,16 +1281,15 @@ export function TableRowAction({
   }
 
   return (
-    <Tooltip.Root disabled={props["aria-expanded"] === true}>
-      <Tooltip.Trigger
-        delay={300}
-        render={
-          render ?? <Button variant="ghost" size="icon-sm" aria-label={label} disabled={disabled} />
-        }
+    <Tooltip disabled={props["aria-expanded"] === true}>
+      <TooltipTrigger
+        render={render ?? <Button variant="ghost" size="icon-sm" aria-label={label} />}
+        disabled={disabled}
         ref={ref}
         {...mergeProps<"button">(
           {
             "aria-labelledby": `${labelId} ${row.nameId}`,
+            "aria-keyshortcuts": shortcut,
             className: cn(actionClass, className),
           },
           props,
@@ -1300,15 +1301,9 @@ export function TableRowAction({
           {label}
         </span>
         {children}
-      </Tooltip.Trigger>
-      <Tooltip.Portal>
-        <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
-          <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
-            {label}
-          </Tooltip.Popup>
-        </Tooltip.Positioner>
-      </Tooltip.Portal>
-    </Tooltip.Root>
+      </TooltipTrigger>
+      <TooltipContent shortcut={shortcut}>{label}</TooltipContent>
+    </Tooltip>
   )
 }
 

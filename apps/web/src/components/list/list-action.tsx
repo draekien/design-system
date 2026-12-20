@@ -45,7 +45,7 @@ export function ListAction(): React.ReactElement {
                 />
               </ListRowFact>
             </ListRowLink>
-            <ListRowPeek />
+            <ListRowPeek label="Peek" shortcut="Space" />
             <ListRowAction label="Send reminder" onClick={() => send(invoice.id)}>
               <HugeiconsIcon icon={MailSend01Icon} />
             </ListRowAction>

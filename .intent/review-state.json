@@ -3,43 +3,44 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "59af2ddb3179ab00b1892a941834069132c842ce291047513d85d1524f46b73b",
+      "fingerprint": "62d308661b75d61e4296559485dee3bf8976e8c8f21d9e6221ff77f847534f92",
       "snapshot": {
-        "DESIGN.md": "49b73bae29c02c06059b99c0a8b43d600738f7d0be763f947f125d4fdc55e816",
+        "DESIGN.md": "0fff1c67047afb1188a5a64d32dbdb1ffbb36b0b269be326013915242eb1da39",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "1232245cf7693b8e8d1994a6321342d22b544501b88ce4b7ba8925894c907d68",
-        "registry/registry.json": "5a06de862131c2ed953812e51f4e836589529ed3bfb7f9fb5d0743f1aa9f6afd",
-        "skills/using-design-system/SKILL.md": "68a995e9998e31e787d36c0235614281317ee487ab95def19100377de62b7577",
+        "registry/registry.json": "b264fffed7c2f0ae26170a7af5826311aad27640dfe82de58c6dcf2283f567a7",
+        "skills/using-design-system/SKILL.md": "06b06d80d54f3e8c5b31493b063b51df0a321bd11c35d3a2281b3745745d8e91",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "bc427507b4b53e9821d1cb1c2290984a2483a66d",
+      "head": "e0dd994e6f1be398ae4bfb45ee04bcb0ad1fdbe5",
       "outcome": "updated",
-      "reason": "Step 2 (bc42750) publishes seven registry:hook items at /playground/hooks/<name>; references/docs-index.md gains a row pointing hook lookups at that URL pattern. SKILL.md names no tier and states no key binding the hooks change.",
+      "reason": "Step 3 makes label required and adds shortcut on every icon-only list, table and chip part; the skill now tells consumers to pass both.",
       "evidence": [
-        "skills/using-design-system/references/docs-index.md",
-        "registry/registry.json"
+        "skills/using-design-system/SKILL.md line 57",
+        "registry/registry.json tooltip item",
+        "registry/components/list.tsx ControlLabelProps"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "717061eaf52f4c8ac2265434619793f22765204201c1ec94067e2cf187602a0a",
+      "fingerprint": "bbae19082802ef0a72a6507569d71d6b5a1bcf951c79fc8afa48440c9da6dba2",
       "snapshot": {
-        "DESIGN.md": "49b73bae29c02c06059b99c0a8b43d600738f7d0be763f947f125d4fdc55e816",
+        "DESIGN.md": "0fff1c67047afb1188a5a64d32dbdb1ffbb36b0b269be326013915242eb1da39",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "1232245cf7693b8e8d1994a6321342d22b544501b88ce4b7ba8925894c907d68",
-        "registry/registry.json": "5a06de862131c2ed953812e51f4e836589529ed3bfb7f9fb5d0743f1aa9f6afd",
-        "skills/using-design-system/SKILL.md": "68a995e9998e31e787d36c0235614281317ee487ab95def19100377de62b7577",
+        "registry/registry.json": "b264fffed7c2f0ae26170a7af5826311aad27640dfe82de58c6dcf2283f567a7",
+        "skills/using-design-system/SKILL.md": "06b06d80d54f3e8c5b31493b063b51df0a321bd11c35d3a2281b3745745d8e91",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "bc427507b4b53e9821d1cb1c2290984a2483a66d",
+      "head": "e0dd994e6f1be398ae4bfb45ee04bcb0ad1fdbe5",
       "outcome": "no-change",
-      "reason": "domain_map.yaml, skill_spec.md and skill_tree.yaml describe disclosure and composition rules and name no registry tier or item type, so a new hooks tier changes none of their entries.",
+      "reason": "The tooltip item adds no skill and no domain: it falls under the existing composition guidance, so domain_map, skill_spec and skill_tree stay as they are.",
       "evidence": [
+        "_artifacts/skill_tree.yaml",
         "_artifacts/domain_map.yaml",
-        "_artifacts/skill_spec.md",
-        "_artifacts/skill_tree.yaml"
+        "skills/using-design-system/references/docs-index.md /playground/components/{item}/ row"
       ]
     },
     "source:.github/workflows/ci.yml": {

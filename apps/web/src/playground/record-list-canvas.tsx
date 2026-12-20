@@ -426,7 +426,7 @@ function rowDrawing<TItem>({
       note: "24×24, 44×44 on a coarse pointer; not a tab stop",
       specimen: (
         <PartRow dataset={dataset} item={item} selected>
-          <ListRowSelect className="visible" />
+          <ListRowSelect label="Select" shortcut="X" className="visible" />
         </PartRow>
       ),
     })

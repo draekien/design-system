@@ -54,7 +54,7 @@ export function ListGroups(): React.ReactElement {
             values={group.records.map((record) => record.id)}
           >
             <ListGroupHeader>
-              <ListRowSelect />
+              <ListRowSelect label="Select group" shortcut="X" />
               <ListGroupTrigger>
                 <ListGroupName>
                   <Status>
@@ -64,12 +64,12 @@ export function ListGroups(): React.ReactElement {
                 </ListGroupName>
                 <ListGroupCount>{group.records.length}</ListGroupCount>
               </ListGroupTrigger>
-              <ListGroupAdd />
+              <ListGroupAdd label="Add" />
             </ListGroupHeader>
             <ListGroupRows>
               {group.records.map((record) => (
                 <ListRow key={record.id} value={record.id}>
-                  <ListRowSelect />
+                  <ListRowSelect label="Select" shortcut="X" />
                   <ListRowLink href={`#${record.id}`}>
                     <ListRowSubject>
                       <ListRowMedia>

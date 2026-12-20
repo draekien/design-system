@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-20",
+    "description": "Adds --z-index-tooltip (z-tooltip), 70: the layer a tooltip sits on, above a toast and above an open hover card or menu, so the tooltip on a toast's close button or a menu item stays visible."
+  },
+  {
     "date": "2026-12-19",
     "description": "Adds the art colours for a person's generated picture, each drawn on the hue its element marked data-art sets through --art-hue-1, --art-hue-2 or --art-hue-3 at chroma 0.11: --art-avatar-start, --art-avatar-mid and --art-avatar-end (bg-art-avatar-start and the rest), the avatar gradient's stops, light 0.86 to 0.68 and dark 0.5 to 0.34 so initials in black or white clear 4.5:1; --art-surface, the cover background at chroma 0.05, light 0.96 and dark 0.22; and --art-tone-1, --art-tone-2 and --art-tone-3, the cover's shapes from least to most emphasis, light 0.86 to 0.66 and dark 0.33 to 0.52. Outside data-art they fall back to zinc greys."
   },

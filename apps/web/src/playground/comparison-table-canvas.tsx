@@ -561,7 +561,7 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       note: "Selects every invoice in the group; mixed while only some are",
       specimen: (
         <ControlSpecimen label="Group checkbox" row="group">
-          <TableRowSelect />
+          <TableRowSelect label="Select group" shortcut="X" />
         </ControlSpecimen>
       ),
     },
@@ -614,7 +614,7 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       note: "24×24, 44×44 on a coarse pointer; drawn on hover, focus or selection; X or Shift+Space",
       specimen: (
         <ControlSpecimen label="Invoice checkbox" row="invoice">
-          <TableRowSelect />
+          <TableRowSelect label="Select" shortcut="X" />
         </ControlSpecimen>
       ),
     },

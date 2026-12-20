@@ -48,7 +48,7 @@ export function TableSortable(): React.ReactElement {
           {rows.map((invoice) => (
             <TableRow key={invoice.id} value={invoice.id}>
               <TableCell className="w-0 px-1 first:pl-2">
-                <TableRowSelect />
+                <TableRowSelect label="Select" shortcut="X" />
               </TableCell>
               <TableHead>
                 <TableRowLink href={`#${invoice.id}`}>{invoice.customer}</TableRowLink>

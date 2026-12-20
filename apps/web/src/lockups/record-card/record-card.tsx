@@ -10,7 +10,7 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react"
 import { fixtureNow, type SampleRecord, sampleRecords } from "@workspace/fixtures/records.ts"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
-import type * as React from "react"
+import * as React from "react"
 import {
   Card,
   CardAction,
@@ -27,9 +27,9 @@ import {
 } from "@/components/card.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
 import { RelativeTime } from "@/components/relative-time.tsx"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
 import { Bar, ErrorMessage, RetryLink } from "../../experiments/wireframe-parts.tsx"
-import { ActionTooltip } from "../action-tooltip.tsx"
 import { menuDivider, menuItem, menuSurface } from "../comparison-table/table-styles.ts"
 import { ownerEntity, recordStatus } from "../record-list/datasets.tsx"
 import { belowTrigger, retryClass } from "./card-styles.ts"
@@ -313,22 +313,38 @@ export function RecordCardStates({ state }: { state: FixtureState }): React.Reac
 
 function IconAction({ label, icon }: { label: string; icon: typeof PinIcon }) {
   return (
-    <ActionTooltip label={label}>
-      <CardAction aria-label={label}>
-        <HugeiconsIcon icon={icon} size={16} strokeWidth={1.75} aria-hidden="true" />
-      </CardAction>
-    </ActionTooltip>
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <CardAction aria-label={label}>
+            <HugeiconsIcon icon={icon} size={16} strokeWidth={1.75} aria-hidden="true" />
+          </CardAction>
+        }
+      />
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
   )
 }
 
 function MoreActions({ actions }: { actions: ReadonlyArray<string> }) {
+  const [open, setOpen] = React.useState(false)
   return (
-    <Menu.Root>
-      <ActionTooltip label="More actions">
-        <Menu.Trigger aria-label="More actions" render={<CardAction />}>
-          <HugeiconsIcon icon={MoreVerticalIcon} size={16} strokeWidth={1.75} aria-hidden="true" />
-        </Menu.Trigger>
-      </ActionTooltip>
+    <Menu.Root open={open} onOpenChange={setOpen}>
+      <Tooltip disabled={open}>
+        <TooltipTrigger
+          render={
+            <Menu.Trigger aria-label="More actions" render={<CardAction />}>
+              <HugeiconsIcon
+                icon={MoreVerticalIcon}
+                size={16}
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+            </Menu.Trigger>
+          }
+        />
+        <TooltipContent>More actions</TooltipContent>
+      </Tooltip>
       <Menu.Portal>
         <Menu.Positioner {...belowTrigger} className="z-popover">
           <Menu.Popup className={menuSurface}>

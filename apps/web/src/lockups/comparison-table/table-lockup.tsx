@@ -42,8 +42,8 @@ import {
 } from "@workspace/registry/components/table.tsx"
 import * as React from "react"
 import { flushSync } from "react-dom"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
-import { ActionTooltip } from "../action-tooltip.tsx"
 import { Kbd } from "../kbd.tsx"
 import { textLink } from "../lockup-styles.ts"
 import {
@@ -463,7 +463,7 @@ export function InvoiceGroupRow({
     >
       {isSelectable ? (
         <TableCell className={controlCell} data-anchor={anchors?.select}>
-          <TableRowSelect />
+          <TableRowSelect label="Select group" shortcut="X" />
         </TableCell>
       ) : null}
       <TableCell className={controlCell} data-anchor={anchors?.toggle}>
@@ -539,7 +539,7 @@ export function InvoiceRow({
     >
       {isSelectable ? (
         <TableCell className={controlCell} data-anchor={anchors?.select}>
-          <TableRowSelect />
+          <TableRowSelect label="Select" shortcut="X" />
         </TableCell>
       ) : null}
       <TableCell className={controlCell} data-anchor={anchors?.expand}>
@@ -693,7 +693,7 @@ export function LoadingGroupRow(): React.ReactElement {
     <TableRowLoading className="h-9 *:first:before:bg-muted/40">
       {shown("select") ? (
         <TableCell className={controlCell}>
-          <TableRowSelect />
+          <TableRowSelect label="Select" />
         </TableCell>
       ) : null}
       <TableCell className={controlCell}>
@@ -722,7 +722,7 @@ export function LoadingInvoiceRow(): React.ReactElement {
     <TableRowLoading>
       {shown("select") ? (
         <TableCell className={controlCell}>
-          <TableRowSelect />
+          <TableRowSelect label="Select" />
         </TableCell>
       ) : null}
       <TableCell className={controlCell}>
@@ -1218,13 +1218,19 @@ function SelectionMenu({
   onMarkPaid: () => void
   onVoid: () => void
 }) {
+  const [open, setOpen] = React.useState(false)
   return (
-    <Menu.Root>
-      <ActionTooltip label="More actions">
-        <Menu.Trigger render={<Button variant="ghost" size="icon" aria-label="More actions" />}>
-          <MoreIcon />
-        </Menu.Trigger>
-      </ActionTooltip>
+    <Menu.Root open={open} onOpenChange={setOpen}>
+      <Tooltip disabled={open}>
+        <TooltipTrigger
+          render={
+            <Menu.Trigger render={<Button variant="ghost" size="icon" aria-label="More actions" />}>
+              <MoreIcon />
+            </Menu.Trigger>
+          }
+        />
+        <TooltipContent>More actions</TooltipContent>
+      </Tooltip>
       <Menu.Portal>
         <Menu.Positioner side="top" align="end" sideOffset={8} className="z-popover">
           <Menu.Popup className={menuSurface}>

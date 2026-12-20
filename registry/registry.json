@@ -233,6 +233,7 @@
           "z-index-popover": "50",
           "z-index-raised": "1",
           "z-index-toast": "60",
+          "z-index-tooltip": "70",
           "container-abbreviate": "48rem",
           "container-card-abbreviate": "16rem",
           "container-card-hide": "13rem",
@@ -565,7 +566,8 @@
         "draekien/design-system/cn",
         "draekien/design-system/card",
         "draekien/design-system/checkbox",
-        "draekien/design-system/button"
+        "draekien/design-system/button",
+        "draekien/design-system/tooltip"
       ],
       "files": [
         {
@@ -593,7 +595,8 @@
         "draekien/design-system/tokens",
         "draekien/design-system/cn",
         "draekien/design-system/checkbox",
-        "draekien/design-system/button"
+        "draekien/design-system/button",
+        "draekien/design-system/tooltip"
       ],
       "files": [
         {
@@ -821,6 +824,32 @@
       }
     },
     {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Names an icon-only control's action, and its key when it has one, in a small label above the control after a short delay.",
+      "dependencies": [
+        "@base-ui/react@1.8.0"
+      ],
+      "registryDependencies": [
+        "draekien/design-system/tokens",
+        "draekien/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "@components/tooltip.tsx"
+        }
+      ],
+      "docs": "Install tokens first. Compose Tooltip, TooltipTrigger around the control, then TooltipContent holding the action, with shortcut when the control has a key. Give the trigger an aria-label matching the text and aria-keyshortcuts matching the key. Playground: https://design-system.wpei.me/playground/components/tooltip",
+      "meta": {
+        "status": "beta",
+        "a11yReviewed": null,
+        "critiqued": "2026-12-20"
+      }
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -964,7 +993,8 @@
         "draekien/design-system/tokens",
         "draekien/design-system/cn",
         "draekien/design-system/card",
-        "draekien/design-system/preview-card"
+        "draekien/design-system/preview-card",
+        "draekien/design-system/tooltip"
       ],
       "files": [
         {
@@ -1043,7 +1073,8 @@
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
-        "draekien/design-system/cn"
+        "draekien/design-system/cn",
+        "draekien/design-system/tooltip"
       ],
       "files": [
         {

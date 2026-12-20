@@ -7,7 +7,14 @@ import type {
   ChipSegment,
 } from "@/components/chip.tsx"
 import type { PreviewCardTrigger } from "@/components/preview-card.tsx"
-import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
+import {
+  type ApiTable,
+  type ComponentDocs,
+  labelProp,
+  renderProp,
+  requireSource,
+  shortcutProp,
+} from "../item-docs.ts"
 import { ChipBadge } from "./chip-badge.tsx"
 import { ChipFilter } from "./chip-filter.tsx"
 import { ChipInput } from "./chip-input.tsx"
@@ -138,11 +145,8 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
       name: "ChipAction",
       spreads: { label: "<button>", href: null },
       props: {
-        label: {
-          type: "string",
-          required: true,
-          default: null,
-        },
+        label: labelProp,
+        shortcut: shortcutProp,
         render: renderProp,
       } satisfies ApiTable<typeof ChipAction, "button">,
     },
@@ -156,6 +160,7 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
           required: false,
           default: null,
         },
+        shortcut: shortcutProp,
         render: renderProp,
       } satisfies ApiTable<typeof ChipSegment, "button">,
     },

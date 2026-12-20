@@ -32,9 +32,9 @@ export const recordListLockup: Lockup = {
   description: "For records the user scans to find the ones that need action.",
   page: "/playground/lockups/record-list",
   story: recordListStory,
-  components: [...new Set(["list", "checkbox", "button", ...Object.values(componentModule)])].map(
-    requireRegistryItem
-  ),
+  components: [
+    ...new Set(["list", "checkbox", "button", "tooltip", ...Object.values(componentModule)]),
+  ].map(requireRegistryItem),
 }
 
 export const comparisonTableLockup: Lockup = {
@@ -44,9 +44,16 @@ export const comparisonTableLockup: Lockup = {
   description: "For records the user compares value by value down a column.",
   page: "/playground/lockups/comparison-table",
   story: comparisonTableStory,
-  components: ["table", "checkbox", "status", "meter", "card", "preview-card", "button"].map(
-    requireRegistryItem
-  ),
+  components: [
+    "table",
+    "checkbox",
+    "status",
+    "meter",
+    "card",
+    "preview-card",
+    "button",
+    "tooltip",
+  ].map(requireRegistryItem),
 }
 
 export const peoplePanelLockup: Lockup = {
@@ -98,7 +105,7 @@ export const recordCardLockup: Lockup = {
   description: "For records the user compares side by side to pick one.",
   page: "/playground/lockups/record-card",
   story: recordCardStory,
-  components: ["card", "status", "entity", "relative-time", "preview-card"].map(
+  components: ["card", "status", "entity", "relative-time", "preview-card", "tooltip"].map(
     requireRegistryItem
   ),
 }
@@ -130,7 +137,7 @@ export const profileCardLockup: Lockup = {
   description: "For one person: who they are, how to reach them and how busy they are.",
   page: "/playground/lockups/profile-card",
   story: profileCardStory,
-  components: ["card", "avatar"].map(requireRegistryItem),
+  components: ["card", "avatar", "tooltip"].map(requireRegistryItem),
 }
 
 export const notificationSettingsLockup: Lockup = {

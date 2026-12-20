@@ -1,6 +1,6 @@
 import { Toast as BaseToast } from "@base-ui/react/toast"
-import { Tooltip } from "@base-ui/react/tooltip"
 import type * as React from "react"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"
 import { cn } from "@/lib/cn"
 
 /** The kind of message a toast carries; each draws its own mark. A toast with no type draws `info`. */
@@ -110,13 +110,13 @@ function ToastMark({ type }: { type: ToastType }): React.ReactElement {
 
 function ToastClose(): React.ReactElement {
   return (
-    <Tooltip.Root>
-      <Tooltip.Trigger
-        delay={300}
+    <Tooltip>
+      <TooltipTrigger
         render={
           <BaseToast.Close
             data-slot="toast-close"
             aria-label="Close"
+            aria-keyshortcuts="Escape"
             className={cn(
               buttonClass,
               "col-start-3 row-start-1 -mt-0.5 -mr-1 text-muted-foreground"
@@ -135,16 +135,9 @@ function ToastClose(): React.ReactElement {
         >
           <path d="m5 5 6 6m0-6-6 6" />
         </svg>
-      </Tooltip.Trigger>
-      <Tooltip.Portal>
-        <Tooltip.Positioner side="top" sideOffset={4} className="z-toast">
-          <Tooltip.Popup className="flex items-center gap-related rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
-            Close
-            <kbd className="font-sans text-background/70">Esc</kbd>
-          </Tooltip.Popup>
-        </Tooltip.Positioner>
-      </Tooltip.Portal>
-    </Tooltip.Root>
+      </TooltipTrigger>
+      <TooltipContent shortcut="Escape">Close</TooltipContent>
+    </Tooltip>
   )
 }
 

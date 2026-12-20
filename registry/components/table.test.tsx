@@ -65,7 +65,7 @@ function InvoiceTable({
       <TableBody>
         <TableGroupRow value="sent" values={invoices.map((invoice) => invoice.id)}>
           <TableCell>
-            <TableRowSelect />
+            <TableRowSelect label="Select" shortcut="X" />
           </TableCell>
           <TableHead>
             <TableRowExpand />
@@ -78,7 +78,7 @@ function InvoiceTable({
               <React.Fragment key={invoice.id}>
                 <TableRow value={invoice.id} level={2}>
                   <TableCell>
-                    <TableRowSelect />
+                    <TableRowSelect label="Select" shortcut="X" />
                   </TableCell>
                   <TableHead>
                     {invoice.lines.length > 0 ? <TableRowExpand /> : null}
@@ -474,7 +474,7 @@ describe("Table", () => {
         <TableBody>
           <TableRowLoading>
             <TableCell>
-              <TableRowSelect />
+              <TableRowSelect label="Select" shortcut="X" />
             </TableCell>
             <TableHead>
               <TableRowLink href="/invoices">Customer</TableRowLink>
