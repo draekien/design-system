@@ -6,6 +6,12 @@ export type PropDoc = {
   default: string | null
 }
 
+export const renderProp = {
+  type: "ReactElement | ((props, state) => ReactElement)",
+  required: false,
+  default: null,
+} as const satisfies PropDoc
+
 type AllKeys<T> = T extends unknown ? keyof T : never
 
 type PropType<T, K extends PropertyKey> = T extends unknown

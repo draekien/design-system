@@ -1,5 +1,5 @@
 import type { Bullet, BulletLabel, BulletMedia } from "@/components/bullet.tsx"
-import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
+import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
 import { BulletAsTrigger } from "./bullet-as-trigger.tsx"
 import { BulletSizes } from "./bullet-sizes.tsx"
 
@@ -61,11 +61,7 @@ export const bulletDocs: ComponentDocs = {
           required: false,
           default: '"default"',
         },
-        render: {
-          type: "ReactElement | ((props, state) => ReactElement)",
-          required: false,
-          default: null,
-        },
+        render: renderProp,
       } satisfies ApiTable<typeof Bullet, "span">,
     },
     {
@@ -78,13 +74,16 @@ export const bulletDocs: ComponentDocs = {
           required: false,
           default: null,
         },
+        render: renderProp,
       } satisfies ApiTable<typeof BulletMedia, "span">,
     },
     {
       kind: "part",
       name: "BulletLabel",
       spreads: { label: "<span>", href: null },
-      props: {} satisfies ApiTable<typeof BulletLabel, "span">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof BulletLabel, "span">,
     },
   ],
 }

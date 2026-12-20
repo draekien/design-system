@@ -23,7 +23,7 @@ import type {
   ListRowSelect,
   ListRowSubject,
 } from "@/components/list.tsx"
-import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
+import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
 import { ListAction } from "./list-action.tsx"
 import { ListFigures } from "./list-figures.tsx"
 import { ListGroups } from "./list-groups.tsx"
@@ -39,13 +39,6 @@ const sources = import.meta.glob<string>("./*.tsx", {
 const li = { label: "<li>", href: null }
 const span = { label: "<span>", href: null }
 const button = { label: "<button>", href: null }
-
-const renderProp = {
-  type: "React.ReactElement | ((props, state) => React.ReactElement)",
-  required: false,
-  default: null,
-  description: "Replaces the rendered element, or receives its props and state to render it.",
-} as const
 
 const narrowProp = {
   type: '"keep" | "abbreviate" | "hide"',
@@ -334,9 +327,7 @@ export const listDocs: ComponentDocs = {
       name: "ListRowFact",
       spreads: span,
       props: {
-        render: {
-          ...renderProp,
-        },
+        render: renderProp,
         narrow: narrowProp,
         missing: {
           type: '"unavailable" | "hidden"',
@@ -349,7 +340,9 @@ export const listDocs: ComponentDocs = {
       kind: "part",
       name: "ListRowPeek",
       spreads: { label: "<button>", href: null },
-      props: {} satisfies ApiTable<typeof ListRowPeek, "button">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof ListRowPeek, "button">,
     },
     {
       kind: "part",
@@ -407,7 +400,9 @@ export const listDocs: ComponentDocs = {
       kind: "part",
       name: "ListGroupTrigger",
       spreads: button,
-      props: {} satisfies ApiTable<typeof ListGroupTrigger, "button">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof ListGroupTrigger, "button">,
     },
     {
       kind: "part",
@@ -425,7 +420,9 @@ export const listDocs: ComponentDocs = {
       kind: "part",
       name: "ListGroupAdd",
       spreads: button,
-      props: {} satisfies ApiTable<typeof ListGroupAdd, "button">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof ListGroupAdd, "button">,
     },
     {
       kind: "part",

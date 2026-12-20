@@ -554,7 +554,7 @@ const peekClass =
   "ml-1 flex size-6 shrink-0 items-center justify-center rounded-sm pointer-coarse:size-11"
 
 /** Props for {@link ListRowPeek}. */
-export type ListRowPeekProps = Omit<React.ComponentProps<"button">, "children" | "type">
+export type ListRowPeekProps = Omit<useRender.ComponentProps<"button">, "children" | "type">
 
 /**
  * A button at the end of the row that toggles peek, so a pointer reaches peek while a click on
@@ -562,7 +562,12 @@ export type ListRowPeekProps = Omit<React.ComponentProps<"button">, "children" |
  * peek. Its accessible name is "Peek" followed by the row's name; pass `aria-controls` the id of
  * the element that renders peek.
  */
-export function ListRowPeek({ className, ...props }: ListRowPeekProps): React.ReactElement {
+export function ListRowPeek({
+  render,
+  disabled,
+  className,
+  ...props
+}: ListRowPeekProps): React.ReactElement {
   const row = useListRow("ListRowPeek")
   const list = useList()
   const labelId = React.useId()
@@ -575,26 +580,22 @@ export function ListRowPeek({ className, ...props }: ListRowPeekProps): React.Re
     <Tooltip.Root>
       <Tooltip.Trigger
         delay={300}
-        render={
-          <button
-            {...mergeProps<"button">(
-              {
-                type: "button",
-                tabIndex: -1,
-                "aria-expanded": row.isPeeked,
-                "aria-labelledby": `${labelId} ${row.nameId}`,
-                onClick: () => list.onTogglePeek(row.value),
-                className: cn(
-                  peekClass,
-                  "invisible cursor-pointer text-muted-foreground outline-none transition-colors hover:bg-state-active hover:text-foreground aria-expanded:visible aria-expanded:text-foreground pointer-coarse:visible group-hover/list-row:visible group-has-[[data-slot=list-row-link]:focus-visible]/list-row:visible group-has-[[data-list-row-action]:focus-visible]/list-row:visible",
-                  className
-                ),
-              },
-              props
-            )}
-            data-slot="list-row-peek"
-          />
-        }
+        render={render ?? <button type="button" disabled={disabled} />}
+        {...mergeProps<"button">(
+          {
+            tabIndex: -1,
+            "aria-expanded": row.isPeeked,
+            "aria-labelledby": `${labelId} ${row.nameId}`,
+            onClick: () => list.onTogglePeek(row.value),
+            className: cn(
+              peekClass,
+              "invisible cursor-pointer text-muted-foreground outline-none transition-colors hover:bg-state-active hover:text-foreground aria-expanded:visible aria-expanded:text-foreground pointer-coarse:visible group-hover/list-row:visible group-has-[[data-slot=list-row-link]:focus-visible]/list-row:visible group-has-[[data-list-row-action]:focus-visible]/list-row:visible",
+              className
+            ),
+          },
+          props
+        )}
+        data-slot="list-row-peek"
       >
         <span id={labelId} className="sr-only">
           Peek
@@ -1054,21 +1055,59 @@ export function ListGroupHeader({
 }
 
 /** Props for {@link ListGroupTrigger}. */
-export type ListGroupTriggerProps = Omit<React.ComponentProps<"button">, "type">
+export type ListGroupTriggerProps = Omit<useRender.ComponentProps<"button">, "type">
 
 /**
  * The button that shows or hides the group's rows, holding the group's `ListGroupName` and
  * `ListGroupCount`. It is the header's one focus target and handles the `List` keys.
  */
 export function ListGroupTrigger({
+  render,
   className,
   children,
   ...props
 }: ListGroupTriggerProps): React.ReactElement {
   const group = useGroupPart("ListGroupTrigger")
   const list = useList()
+  const button = useRender({
+    enabled: group !== null,
+    defaultTagName: "button",
+    render,
+    state: { slot: "list-group-trigger", value: group?.value },
+    stateAttributesMapping: {
+      value: (value) => (value === undefined ? null : { "data-value": value }),
+    },
+    props:
+      group === null
+        ? {}
+        : mergeProps<"button">(
+            {
+              type: "button",
+              tabIndex: list.activeValue === group.value ? 0 : -1,
+              "aria-expanded": group.isExpanded,
+              "aria-keyshortcuts":
+                "Enter Space X ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape Tab",
+              onFocus: () => list.onLinkFocus(group.value),
+              onKeyDown: (event) => list.onGroupKeyDown(event, group.value, group.values),
+              onClick: () => list.onToggleExpanded(group.value),
+              className: cn(
+                linkClass,
+                "cursor-pointer text-start outline-none [&>svg]:text-muted-foreground",
+                className
+              ),
 
-  if (group === null) {
+              children: (
+                <>
+                  <Chevron isExpanded={group.isExpanded} />
+                  {children}
+                </>
+              ),
+            },
+            props
+          ),
+  })
+
+  if (button === null) {
     return (
       <span data-slot="list-group-trigger" className={cn(linkClass, className)}>
         <Chevron isExpanded className="text-muted-foreground/40" />
@@ -1076,33 +1115,7 @@ export function ListGroupTrigger({
       </span>
     )
   }
-  return (
-    <button
-      {...mergeProps<"button">(
-        {
-          type: "button",
-          tabIndex: list.activeValue === group.value ? 0 : -1,
-          "aria-expanded": group.isExpanded,
-          "aria-keyshortcuts":
-            "Enter Space X ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape Tab",
-          onFocus: () => list.onLinkFocus(group.value),
-          onKeyDown: (event) => list.onGroupKeyDown(event, group.value, group.values),
-          onClick: () => list.onToggleExpanded(group.value),
-          className: cn(
-            linkClass,
-            "cursor-pointer text-start outline-none [&>svg]:text-muted-foreground",
-            className
-          ),
-        },
-        props
-      )}
-      data-slot="list-group-trigger"
-      data-value={group.value}
-    >
-      <Chevron isExpanded={group.isExpanded} />
-      {children}
-    </button>
-  )
+  return button
 }
 
 function Chevron({ isExpanded, className }: { isExpanded: boolean; className?: string }) {
@@ -1176,14 +1189,19 @@ export function ListGroupCount({
 }
 
 /** Props for {@link ListGroupAdd}. */
-export type ListGroupAddProps = Omit<React.ComponentProps<"button">, "children" | "type">
+export type ListGroupAddProps = Omit<useRender.ComponentProps<"button">, "children" | "type">
 
 /**
  * A button at the end of the header that adds a row to the group; handle `onClick`. It is not a
  * tab stop: Tab on the focused header moves to it. Its accessible name is "Add to" followed by the
  * group's name.
  */
-export function ListGroupAdd({ className, ...props }: ListGroupAddProps): React.ReactElement {
+export function ListGroupAdd({
+  render,
+  disabled,
+  className,
+  ...props
+}: ListGroupAddProps): React.ReactElement {
   const group = useListGroup("ListGroupAdd")
   const labelId = React.useId()
 
@@ -1191,24 +1209,20 @@ export function ListGroupAdd({ className, ...props }: ListGroupAddProps): React.
     <Tooltip.Root>
       <Tooltip.Trigger
         delay={300}
-        render={
-          <button
-            {...mergeProps<"button">(
-              {
-                type: "button",
-                tabIndex: -1,
-                "aria-labelledby": `${labelId} ${group.nameId}`,
-                className: cn(
-                  peekClass,
-                  "cursor-pointer text-muted-foreground opacity-0 outline-none transition-colors hover:bg-state-active hover:text-foreground focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:opacity-100 group-hover/list-row:opacity-100 group-has-[[data-slot=list-group-trigger]:focus-visible]/list-row:opacity-100",
-                  className
-                ),
-              },
-              props
-            )}
-            data-slot="list-group-add"
-          />
-        }
+        render={render ?? <button type="button" disabled={disabled} />}
+        {...mergeProps<"button">(
+          {
+            tabIndex: -1,
+            "aria-labelledby": `${labelId} ${group.nameId}`,
+            className: cn(
+              peekClass,
+              "cursor-pointer text-muted-foreground opacity-0 outline-none transition-colors hover:bg-state-active hover:text-foreground focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:opacity-100 group-hover/list-row:opacity-100 group-has-[[data-slot=list-group-trigger]:focus-visible]/list-row:opacity-100",
+              className
+            ),
+          },
+          props
+        )}
+        data-slot="list-group-add"
       >
         <span id={labelId} className="sr-only">
           Add to

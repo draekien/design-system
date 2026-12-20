@@ -1,4 +1,6 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
+import { mergeProps } from "@base-ui/react/merge-props"
+import { useRender } from "@base-ui/react/use-render"
 import * as React from "react"
 import { cn } from "@/lib/cn"
 
@@ -229,7 +231,7 @@ function PlainButton({
 }
 
 /** Props for {@link ButtonCount}. */
-export type ButtonCountProps = {
+export type ButtonCountProps = Omit<useRender.ComponentProps<"span">, "children"> & {
   icon: React.ReactElement
   value: number
   /** The unit screen readers hear after the full value, such as `stars`; singular when the value is 1. */
@@ -260,31 +262,40 @@ export function ButtonCount({
   value,
   unit,
   locale = "en",
+  render,
+  className,
+  ...props
 }: ButtonCountProps): React.ReactElement {
   const [standardFormat, compactFormat] = formatsFor(locale)
   const full = standardFormat.format(value)
   const shown = value >= compactFrom ? compactFormat.format(value) : full
+  const count = useRender({
+    defaultTagName: "span",
+    render,
+    state: { slot: "button-count" },
+    props: mergeProps<"span">(
+      {
+        className: cn("inline-flex items-center gap-1 font-normal tabular-nums", className),
+        children: (
+          <>
+            <span
+              aria-hidden="true"
+              className="inline-flex text-current/55 transition-colors duration-quick ease-out group-hover/button:text-current"
+            >
+              {icon}
+            </span>
+            <span aria-hidden="true">{shown}</span>
+            <span className="sr-only">
+              {full} {unit}
+            </span>
+          </>
+        ),
+      },
+      props
+    ),
+  })
 
-  return (
-    <>
-      {" "}
-      <span
-        data-slot="button-count"
-        className="inline-flex items-center gap-1 font-normal tabular-nums"
-      >
-        <span
-          aria-hidden="true"
-          className="inline-flex text-current/55 transition-colors duration-quick ease-out group-hover/button:text-current"
-        >
-          {icon}
-        </span>
-        <span aria-hidden="true">{shown}</span>
-        <span className="sr-only">
-          {full} {unit}
-        </span>
-      </span>
-    </>
-  )
+  return <> {count}</>
 }
 
 const armTimeout = 4000

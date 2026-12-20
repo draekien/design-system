@@ -13,7 +13,7 @@ import type {
   CardName,
   CardSubject,
 } from "@/components/card.tsx"
-import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
+import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
 import { CardAsideActions } from "./card-aside-actions.tsx"
 import { CardGenerated } from "./card-generated.tsx"
 import { CardIndexTab } from "./card-index-tab.tsx"
@@ -159,18 +159,16 @@ export const cardDocs: ComponentDocs = {
       name: "Card",
       spreads: { label: "<div>", href: null },
       props: {
-        render: {
-          type: "ReactElement | ((props, state) => ReactElement)",
-          required: false,
-          default: null,
-        },
+        render: renderProp,
       } satisfies ApiTable<typeof Card, "div">,
     },
     {
       kind: "part",
       name: "CardSubject",
       spreads: { label: "<div>", href: null },
-      props: {} satisfies ApiTable<typeof CardSubject, "div">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof CardSubject, "div">,
     },
     {
       kind: "part",
@@ -209,19 +207,25 @@ export const cardDocs: ComponentDocs = {
       kind: "part",
       name: "CardId",
       spreads: { label: "<span>", href: null },
-      props: {} satisfies ApiTable<typeof CardId, "span">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof CardId, "span">,
     },
     {
       kind: "part",
       name: "CardName",
       spreads: { label: "<h3>", href: null },
-      props: {} satisfies ApiTable<typeof CardName, "h3">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof CardName, "h3">,
     },
     {
       kind: "part",
       name: "CardLink",
       spreads: { label: "<a>", href: null },
-      props: {} satisfies ApiTable<typeof CardLink, "a">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof CardLink, "a">,
     },
     {
       kind: "part",
@@ -233,6 +237,7 @@ export const cardDocs: ComponentDocs = {
           required: false,
           default: null,
         },
+        render: renderProp,
       } satisfies ApiTable<typeof CardDescription, "p">,
     },
     {
@@ -245,13 +250,16 @@ export const cardDocs: ComponentDocs = {
           required: false,
           default: null,
         },
+        render: renderProp,
       } satisfies ApiTable<typeof CardAside, "div">,
     },
     {
       kind: "part",
       name: "CardAction",
       spreads: { label: "<button>", href: null },
-      props: {} satisfies ApiTable<typeof CardAction, "button">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof CardAction, "button">,
     },
     {
       kind: "part",
@@ -263,6 +271,7 @@ export const cardDocs: ComponentDocs = {
           required: false,
           default: '"row"',
         },
+        render: renderProp,
       } satisfies ApiTable<typeof CardFacts, "dl">,
     },
     {
@@ -281,6 +290,7 @@ export const cardDocs: ComponentDocs = {
           default: '"keep"',
         },
         icon: { ...icon },
+        render: renderProp,
       } satisfies ApiTable<typeof CardFact, "div">,
     },
     {
@@ -293,13 +303,16 @@ export const cardDocs: ComponentDocs = {
           required: true,
           default: null,
         },
+        render: renderProp,
       } satisfies ApiTable<typeof CardMissing, "span">,
     },
     {
       kind: "part",
       name: "CardFooter",
       spreads: { label: "<div>", href: null },
-      props: {} satisfies ApiTable<typeof CardFooter, "div">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof CardFooter, "div">,
     },
   ],
 }

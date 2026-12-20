@@ -60,10 +60,16 @@ export function Chip({
 
 /** The value in words, such as "Security"; it truncates when the chip is narrower than its text. */
 export function ChipName({
+  render,
   className,
   ...props
-}: React.ComponentProps<"span">): React.ReactElement {
-  return <span data-slot="chip-name" className={cn("min-w-0 truncate", className)} {...props} />
+}: useRender.ComponentProps<"span">): React.ReactElement {
+  return useRender({
+    defaultTagName: "span",
+    render,
+    state: { slot: "chip-name" },
+    props: mergeProps<"span">({ className: cn("min-w-0 truncate", className) }, props),
+  })
 }
 
 /**
@@ -71,20 +77,25 @@ export function ChipName({
  * the name says what the value is. Never a colour dot alone.
  */
 export function ChipMedia({
+  render,
   className,
   ...props
-}: React.ComponentProps<"span">): React.ReactElement {
-  return (
-    <span
-      data-slot="chip-media"
-      aria-hidden="true"
-      className={cn(
-        "flex size-3.5 shrink-0 items-center justify-center text-muted-foreground has-data-[slot=avatar]:size-4 *:data-[slot=avatar]:[--avatar-size:--spacing(4)] [&_svg]:size-full",
-        className
-      )}
-      {...props}
-    />
-  )
+}: useRender.ComponentProps<"span">): React.ReactElement {
+  return useRender({
+    defaultTagName: "span",
+    render,
+    state: { slot: "chip-media" },
+    props: mergeProps<"span">(
+      {
+        "aria-hidden": true,
+        className: cn(
+          "flex size-3.5 shrink-0 items-center justify-center text-muted-foreground has-data-[slot=avatar]:size-4 *:data-[slot=avatar]:[--avatar-size:--spacing(4)] [&_svg]:size-full",
+          className
+        ),
+      },
+      props
+    ),
+  })
 }
 
 function ChipTooltipPopup({ children }: { children: string }): React.ReactElement {
@@ -100,7 +111,7 @@ function ChipTooltipPopup({ children }: { children: string }): React.ReactElemen
 }
 
 /** Props for {@link ChipSegment}. */
-export type ChipSegmentProps = Omit<React.ComponentProps<"button">, "aria-label"> &
+export type ChipSegmentProps = Omit<useRender.ComponentProps<"button">, "aria-label"> &
   Readonly<{
     /** The choice in words, such as "includes any of", when the segment draws a symbol such as ∪; read by screen readers and shown in a tooltip. */
     label?: string
@@ -116,37 +127,43 @@ export type ChipSegmentProps = Omit<React.ComponentProps<"button">, "aria-label"
 export function ChipSegment({
   label,
   type = "button",
+  render,
   className,
   children,
   ...props
 }: ChipSegmentProps): React.ReactElement {
-  const segment = {
-    "data-slot": "chip-segment",
-    type,
-    "aria-label": label,
-    className: cn(
-      "relative inline-flex h-5.5 min-w-hit-min pointer-coarse:min-w-hit-coarse items-center justify-center gap-1 whitespace-nowrap border-control-border border-s px-1.5 text-muted-foreground last:rounded-e-sm enabled:cursor-pointer enabled:hover:bg-state-active enabled:hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:size-3.5 data-popup-open:bg-state-active data-popup-open:text-foreground [&_[data-slot=chip-name]]:text-foreground",
-      "focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
-      "after:absolute after:inset-x-0 after:top-1/2 after:h-hit-min after:-translate-y-1/2 pointer-coarse:after:h-hit-coarse",
-      className
+  const segment = useRender({
+    defaultTagName: "button",
+    render,
+    state: { slot: "chip-segment" },
+    props: mergeProps<"button">(
+      {
+        type,
+        "aria-label": label,
+        className: cn(
+          "relative inline-flex h-5.5 min-w-hit-min pointer-coarse:min-w-hit-coarse items-center justify-center gap-1 whitespace-nowrap border-control-border border-s px-1.5 text-muted-foreground last:rounded-e-sm enabled:cursor-pointer enabled:hover:bg-state-active enabled:hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:size-3.5 data-popup-open:bg-state-active data-popup-open:text-foreground [&_[data-slot=chip-name]]:text-foreground",
+          "focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
+          "after:absolute after:inset-x-0 after:top-1/2 after:h-hit-min after:-translate-y-1/2 pointer-coarse:after:h-hit-coarse",
+          className
+        ),
+        children,
+      },
+      props
     ),
-    ...props,
-  }
+  })
   if (label === undefined) {
-    return <button {...segment}>{children}</button>
+    return segment
   }
   return (
     <Tooltip.Root>
-      <Tooltip.Trigger delay={300} render={<button {...segment} />}>
-        {children}
-      </Tooltip.Trigger>
+      <Tooltip.Trigger delay={300} render={segment} />
       <ChipTooltipPopup>{label}</ChipTooltipPopup>
     </Tooltip.Root>
   )
 }
 
 /** Props for {@link ChipAction}. */
-export type ChipActionProps = Omit<React.ComponentProps<"button">, "aria-label"> &
+export type ChipActionProps = Omit<useRender.ComponentProps<"button">, "aria-label"> &
   Readonly<{
     /** The action and the value it acts on, such as "Remove Security"; read by screen readers and shown in a tooltip. */
     label: string
@@ -160,29 +177,32 @@ export type ChipActionProps = Omit<React.ComponentProps<"button">, "aria-label">
 export function ChipAction({
   label,
   type = "button",
+  render,
   className,
   children,
   ...props
 }: ChipActionProps): React.ReactElement {
+  const action = useRender({
+    defaultTagName: "button",
+    render,
+    state: { slot: "chip-action" },
+    props: mergeProps<"button">(
+      {
+        type,
+        "aria-label": label,
+        className: cn(
+          "relative inline-flex size-5.5 shrink-0 items-center justify-center rounded-sm text-muted-foreground enabled:cursor-pointer enabled:hover:bg-state-active enabled:hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:size-3",
+          "focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
+          "after:absolute after:top-1/2 after:left-1/2 after:size-hit-min after:-translate-1/2 pointer-coarse:after:size-hit-coarse",
+          className
+        ),
+      },
+      props
+    ),
+  })
   return (
     <Tooltip.Root>
-      <Tooltip.Trigger
-        delay={300}
-        render={
-          <button
-            data-slot="chip-action"
-            type={type}
-            aria-label={label}
-            className={cn(
-              "relative inline-flex size-5.5 shrink-0 items-center justify-center rounded-sm text-muted-foreground enabled:cursor-pointer enabled:hover:bg-state-active enabled:hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:size-3",
-              "focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
-              "after:absolute after:top-1/2 after:left-1/2 after:size-hit-min after:-translate-1/2 pointer-coarse:after:size-hit-coarse",
-              className
-            )}
-            {...props}
-          />
-        }
-      >
+      <Tooltip.Trigger delay={300} render={action}>
         {children ?? (
           <svg
             viewBox="0 0 12 12"

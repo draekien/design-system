@@ -476,6 +476,9 @@
       "type": "registry:ui",
       "title": "Status",
       "description": "A state shown as a shape-coded dot and its name, with an optional line of detail.",
+      "dependencies": [
+        "@base-ui/react@1.8.0"
+      ],
       "registryDependencies": [
         "draekien/design-system/tokens",
         "draekien/design-system/cn"
@@ -579,6 +582,9 @@
       "type": "registry:ui",
       "title": "Figure",
       "description": "A number the user compares down a list, formatted with Intl.NumberFormat, with a compact short form.",
+      "dependencies": [
+        "@base-ui/react@1.8.0"
+      ],
       "registryDependencies": [
         "draekien/design-system/tokens",
         "draekien/design-system/cn"
@@ -628,6 +634,9 @@
       "type": "registry:ui",
       "title": "Relative time",
       "description": "A moment stated relative to a reference time, such as \"2 hours ago\", with a narrow form for abbreviated rows.",
+      "dependencies": [
+        "@base-ui/react@1.8.0"
+      ],
       "registryDependencies": [
         "draekien/design-system/tokens",
         "draekien/design-system/cn"
@@ -838,6 +847,9 @@
       "type": "registry:ui",
       "title": "Spinner",
       "description": "A turning ring that shows work is in progress, such as a setting saving.",
+      "dependencies": [
+        "@base-ui/react@1.8.0"
+      ],
       "registryDependencies": [
         "draekien/design-system/tokens",
         "draekien/design-system/cn"

@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-20",
+    "description": "TableRowExpand accepts render, and keeps its expand action on the element it renders as."
+  },
+  {
     "date": "2026-12-19",
     "description": "Hovered, selected and peeked rows and the hovered row menu button draw with bg-state-hover and bg-state-active instead of foreground/4 and foreground/7. They render the same; data-harmony on an ancestor now tints them. Install tokens again to get the two variables."
   },

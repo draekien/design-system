@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-20",
+    "description": "Entity, EntityName and EntityDescription accept render."
+  },
+  {
+    "date": "2026-12-20",
     "description": "EntityMedia takes Avatar's new seed prop, so an entity with no picture draws a gradient from it behind the initials."
   },
   {

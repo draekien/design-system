@@ -1155,14 +1155,19 @@ export function TableRowSelect({ className, ...props }: TableRowSelectProps): Re
 }
 
 /** Props for {@link TableRowExpand}. */
-export type TableRowExpandProps = Omit<React.ComponentProps<"button">, "children" | "type">
+export type TableRowExpandProps = Omit<useRender.ComponentProps<"button">, "children" | "type">
 
 /**
  * The chevron that shows or hides the row's children; render it only on a row that has children.
  * Screen readers hear "Expand" or "Collapse", described by the row's name. It is not a tab stop: →
  * and ← on the focused row expand and collapse it.
  */
-export function TableRowExpand({ className, ...props }: TableRowExpandProps): React.ReactElement {
+export function TableRowExpand({
+  render,
+  disabled,
+  className,
+  ...props
+}: TableRowExpandProps): React.ReactElement {
   const row = useBodyRowPart("TableRowExpand")
   const { store } = useTableConfig()
   const setHasExpand = row.kind === "loading" ? null : row.setHasExpand
@@ -1180,26 +1185,22 @@ export function TableRowExpand({ className, ...props }: TableRowExpandProps): Re
     <Tooltip.Root>
       <Tooltip.Trigger
         delay={300}
-        render={
-          <button
-            {...mergeProps<"button">(
-              {
-                type: "button",
-                tabIndex: -1,
-                "aria-label": row.isExpanded ? "Collapse" : "Expand",
-                "aria-describedby": row.nameId,
-                onClick: () => store.getState().onToggleExpanded(row.value),
-                className: cn(
-                  controlClass,
-                  "cursor-pointer rounded-sm text-muted-foreground transition-colors hover:bg-state-active hover:text-foreground",
-                  className
-                ),
-              },
-              props
-            )}
-            data-slot="table-row-expand"
-          />
-        }
+        render={render ?? <button type="button" disabled={disabled} />}
+        {...mergeProps<"button">(
+          {
+            tabIndex: -1,
+            "aria-label": row.isExpanded ? "Collapse" : "Expand",
+            "aria-describedby": row.nameId,
+            onClick: () => store.getState().onToggleExpanded(row.value),
+            className: cn(
+              controlClass,
+              "cursor-pointer rounded-sm text-muted-foreground transition-colors hover:bg-state-active hover:text-foreground",
+              className
+            ),
+          },
+          props
+        )}
+        data-slot="table-row-expand"
       >
         <svg
           viewBox="0 0 16 16"

@@ -7,7 +7,7 @@ import type {
   ChipSegment,
 } from "@/components/chip.tsx"
 import type { PreviewCardTrigger } from "@/components/preview-card.tsx"
-import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
+import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
 import { ChipBadge } from "./chip-badge.tsx"
 import { ChipFilter } from "./chip-filter.tsx"
 import { ChipInput } from "./chip-input.tsx"
@@ -109,11 +109,7 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
       name: "Chip",
       spreads: { label: "<span>", href: null },
       props: {
-        render: {
-          type: "ReactElement | ((props, state) => ReactElement)",
-          required: false,
-          default: null,
-        },
+        render: renderProp,
         shape: {
           type: '"pill" | "badge"',
           required: false,
@@ -125,13 +121,17 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
       kind: "part",
       name: "ChipName",
       spreads: { label: "<span>", href: null },
-      props: {} satisfies ApiTable<typeof ChipName, "span">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof ChipName, "span">,
     },
     {
       kind: "part",
       name: "ChipMedia",
       spreads: { label: "<span>", href: null },
-      props: {} satisfies ApiTable<typeof ChipMedia, "span">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof ChipMedia, "span">,
     },
     {
       kind: "part",
@@ -143,6 +143,7 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
           required: true,
           default: null,
         },
+        render: renderProp,
       } satisfies ApiTable<typeof ChipAction, "button">,
     },
     {
@@ -155,6 +156,7 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
           required: false,
           default: null,
         },
+        render: renderProp,
       } satisfies ApiTable<typeof ChipSegment, "button">,
     },
     {

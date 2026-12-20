@@ -44,21 +44,26 @@ const NameIdContext = React.createContext<string | undefined>(undefined)
  * whose subject is one person, place an `Avatar` after `CardMedia` in place of `CardId`.
  */
 export function CardSubject({
+  render,
   className,
   ...props
-}: React.ComponentProps<"div">): React.ReactElement {
-  return (
-    <div
-      data-slot="card-subject"
-      className={cn(
-        "flex min-w-0 flex-col *:data-[slot=card-media]:mb-related",
-        "*:data-[slot=avatar]:mb-related *:data-[slot=avatar]:text-xs *:data-[slot=avatar]:ring-0 *:data-[slot=avatar]:ring-offset-2 *:data-[slot=avatar]:ring-offset-(--card-tint) *:data-[slot=avatar]:ring-card *:data-[slot=avatar]:[--avatar-size:--spacing(10)]",
-        "[&>[data-slot=card-media]+[data-slot=avatar]]:-mt-7 [&:has(>[data-slot=avatar])>[data-slot=card-media]]:aspect-3/1 [&:has(>[data-slot=avatar])>[data-slot=card-media]:not([data-art])>*]:hidden",
-        className
-      )}
-      {...props}
-    />
-  )
+}: useRender.ComponentProps<"div">): React.ReactElement {
+  return useRender({
+    defaultTagName: "div",
+    render,
+    state: { slot: "card-subject" },
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "flex min-w-0 flex-col *:data-[slot=card-media]:mb-related",
+          "*:data-[slot=avatar]:mb-related *:data-[slot=avatar]:text-xs *:data-[slot=avatar]:ring-0 *:data-[slot=avatar]:ring-offset-2 *:data-[slot=avatar]:ring-offset-(--card-tint) *:data-[slot=avatar]:ring-card *:data-[slot=avatar]:[--avatar-size:--spacing(10)]",
+          "[&>[data-slot=card-media]+[data-slot=avatar]]:-mt-7 [&:has(>[data-slot=avatar])>[data-slot=card-media]]:aspect-3/1 [&:has(>[data-slot=avatar])>[data-slot=card-media]:not([data-art])>*]:hidden",
+          className
+        ),
+      },
+      props
+    ),
+  })
 }
 
 const HoverOnlyContext = React.createContext(false)
@@ -85,7 +90,7 @@ const revealedActions =
   "grid grid-cols-[0fr] opacity-0 transition-[grid-template-columns,opacity] duration-quick ease-out group-hover/card:grid-cols-[1fr] group-hover/card:opacity-100 group-focus-within/card:grid-cols-[1fr] group-focus-within/card:opacity-100 has-data-popup-open:grid-cols-[1fr] has-data-popup-open:opacity-100 pointer-coarse:grid-cols-[1fr] pointer-coarse:opacity-100 motion-reduce:transition-none"
 
 /** Props for {@link CardAside}. */
-export type CardAsideProps = React.ComponentProps<"div"> & {
+export type CardAsideProps = useRender.ComponentProps<"div"> & {
   /**
    * At most two `CardAction`s, then a ⋮ menu holding the rest. They mount twice: a hidden, inert
    * copy reserves their width, so each menu or tooltip root exists twice.
@@ -100,6 +105,7 @@ export type CardAsideProps = React.ComponentProps<"div"> & {
  */
 export function CardAside({
   actions,
+  render,
   className,
   children,
   ...props
@@ -117,43 +123,50 @@ export function CardAside({
     </div>
   )
   const hasActions = actions !== undefined && actions !== null && actions !== false
-  return (
-    <div
-      data-slot="card-aside"
-      className={cn(
-        "pointer-events-none relative z-raised grid min-h-hit-min min-w-0 text-end",
-        className
-      )}
-      {...props}
-    >
-      {hasActions ? (
-        <div
-          aria-hidden="true"
-          inert
-          className="invisible col-start-1 row-start-1 flex min-w-0 items-start"
-        >
-          {shown}
-          <div className={cn("flex shrink-0", actionsGap, gap)}>{actions}</div>
-        </div>
-      ) : null}
-      <div className="col-start-1 row-start-1 flex min-w-0 items-start justify-end *:pointer-events-auto">
-        {shown}
-        {hasActions ? (
-          <div className={revealedActions}>
-            <div
-              className={cn(
-                "flex min-w-0 overflow-clip pointer-coarse:overflow-visible",
-                actionsGap,
-                gap
-              )}
-            >
-              {actions}
+  return useRender({
+    defaultTagName: "div",
+    render,
+    state: { slot: "card-aside" },
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "pointer-events-none relative z-raised grid min-h-hit-min min-w-0 text-end",
+          className
+        ),
+        children: (
+          <>
+            {hasActions ? (
+              <div
+                aria-hidden="true"
+                inert
+                className="invisible col-start-1 row-start-1 flex min-w-0 items-start"
+              >
+                {shown}
+                <div className={cn("flex shrink-0", actionsGap, gap)}>{actions}</div>
+              </div>
+            ) : null}
+            <div className="col-start-1 row-start-1 flex min-w-0 items-start justify-end *:pointer-events-auto">
+              {shown}
+              {hasActions ? (
+                <div className={revealedActions}>
+                  <div
+                    className={cn(
+                      "flex min-w-0 overflow-clip pointer-coarse:overflow-visible",
+                      actionsGap,
+                      gap
+                    )}
+                  >
+                    {actions}
+                  </div>
+                </div>
+              ) : null}
             </div>
-          </div>
-        ) : null}
-      </div>
-    </div>
-  )
+          </>
+        ),
+      },
+      props
+    ),
+  })
 }
 
 /**
@@ -161,24 +174,29 @@ export function CardAside({
  * a Base UI trigger's `render` to open a menu or a tooltip.
  */
 export function CardAction({
+  render,
   className,
   type = "button",
   ...props
-}: React.ComponentProps<"button">): React.ReactElement {
+}: useRender.ComponentProps<"button">): React.ReactElement {
   useRefuseInHoverCard("CardAction")
-  return (
-    <button
-      data-slot="card-action"
-      type={type}
-      className={cn(
-        "relative inline-flex h-hit-min min-w-hit-min shrink-0 cursor-pointer items-center justify-center rounded-sm px-1.5 font-medium text-muted-foreground text-xs hover:bg-state-active hover:text-foreground has-[>svg:only-child]:px-0 [&>svg]:size-4",
-        "focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
-        "pointer-coarse:after:absolute pointer-coarse:after:-inset-hit-outset",
-        className
-      )}
-      {...props}
-    />
-  )
+  return useRender({
+    defaultTagName: "button",
+    render,
+    state: { slot: "card-action" },
+    props: mergeProps<"button">(
+      {
+        type,
+        className: cn(
+          "relative inline-flex h-hit-min min-w-hit-min shrink-0 cursor-pointer items-center justify-center rounded-sm px-1.5 font-medium text-muted-foreground text-xs hover:bg-state-active hover:text-foreground has-[>svg:only-child]:px-0 [&>svg]:size-4",
+          "focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
+          "pointer-coarse:after:absolute pointer-coarse:after:-inset-hit-outset",
+          className
+        ),
+      },
+      props
+    ),
+  })
 }
 
 const iconSlot = "inline-flex size-4 shrink-0 items-center justify-center *:size-4"
@@ -485,14 +503,20 @@ export function CardMedia(props: CardMediaProps): React.ReactElement {
 }
 
 /** The record's ID. */
-export function CardId({ className, ...props }: React.ComponentProps<"span">): React.ReactElement {
-  return (
-    <span
-      data-slot="card-id"
-      className={cn("font-medium text-muted-foreground text-xs tabular-nums", className)}
-      {...props}
-    />
-  )
+export function CardId({
+  render,
+  className,
+  ...props
+}: useRender.ComponentProps<"span">): React.ReactElement {
+  return useRender({
+    defaultTagName: "span",
+    render,
+    state: { slot: "card-id" },
+    props: mergeProps<"span">(
+      { className: cn("font-medium text-muted-foreground text-xs tabular-nums", className) },
+      props
+    ),
+  })
 }
 
 /**
@@ -500,25 +524,29 @@ export function CardId({ className, ...props }: React.ComponentProps<"span">): R
  * so a screen reader tells each card's button apart.
  */
 export function CardName({
+  render,
   className,
   children,
   ...props
-}: React.ComponentProps<"h3">): React.ReactElement {
+}: useRender.ComponentProps<"h3">): React.ReactElement {
   const nameId = React.use(NameIdContext)
-  return (
-    <h3
-      data-slot="card-name"
-      dir="auto"
-      className={cn("line-clamp-2 wrap-break-word font-semibold text-base leading-6", className)}
-      {...props}
-    >
-      <span id={nameId}>{children}</span>
-    </h3>
-  )
+  return useRender({
+    defaultTagName: "h3",
+    render,
+    state: { slot: "card-name" },
+    props: mergeProps<"h3">(
+      {
+        dir: "auto",
+        className: cn("line-clamp-2 wrap-break-word font-semibold text-base leading-6", className),
+        children: <span id={nameId}>{children}</span>,
+      },
+      props
+    ),
+  })
 }
 
 /** Props for {@link CardDescription}. */
-export type CardDescriptionProps = React.ComponentProps<"p"> & {
+export type CardDescriptionProps = useRender.ComponentProps<"p"> & {
   /**
    * Content read on some visits, such as a summary. Find in page opens it. Throws inside
    * `CardHoverOnly`.
@@ -529,26 +557,32 @@ export type CardDescriptionProps = React.ComponentProps<"p"> & {
 const descriptionClass = "text-muted-foreground text-xs"
 
 /** One line after the name. */
-export function CardDescription({
-  more,
+export function CardDescription({ more, ...props }: CardDescriptionProps): React.ReactElement {
+  if (more == null || more === false || more === true || more === "") {
+    return <PlainDescription {...props} />
+  }
+  return <DescriptionWithMore more={more} {...props} />
+}
+
+function PlainDescription({
+  render,
   className,
   ...props
-}: CardDescriptionProps): React.ReactElement {
-  if (more == null || more === false || more === true || more === "") {
-    return (
-      <p
-        data-slot="card-description"
-        dir="auto"
-        className={cn("truncate", descriptionClass, className)}
-        {...props}
-      />
-    )
-  }
-  return <DescriptionWithMore more={more} className={className} {...props} />
+}: Omit<CardDescriptionProps, "more">): React.ReactElement {
+  return useRender({
+    defaultTagName: "p",
+    render,
+    state: { slot: "card-description" },
+    props: mergeProps<"p">(
+      { dir: "auto", className: cn("truncate", descriptionClass, className) },
+      props
+    ),
+  })
 }
 
 function DescriptionWithMore({
   more,
+  render,
   className,
   children,
   ...props
@@ -556,30 +590,40 @@ function DescriptionWithMore({
   useRefuseInHoverCard("CardDescription's more")
   const [open, setOpen] = React.useState(false)
   const nameId = React.use(NameIdContext)
+  const description = useRender({
+    defaultTagName: "p",
+    render,
+    state: { slot: "card-description" },
+    props: mergeProps<"p">(
+      {
+        dir: "auto",
+        className: cn(
+          "flex min-w-0 items-baseline gap-related group-data-open/more:block",
+          descriptionClass,
+          className
+        ),
+        children: (
+          <>
+            <span className="truncate group-data-open/more:whitespace-normal">{children}</span>
+            <Collapsible.Trigger
+              aria-describedby={nameId}
+              className="relative z-raised -mb-2 inline-flex min-h-hit-min min-w-hit-min shrink-0 cursor-pointer items-start justify-center rounded-sm font-medium text-foreground underline decoration-foreground/25 underline-offset-2 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-ring group-data-open/more:ms-related pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:-top-3.5 pointer-coarse:after:bottom-0"
+            >
+              {open ? "less" : "more"}
+            </Collapsible.Trigger>
+          </>
+        ),
+      },
+      props
+    ),
+  })
   return (
     <Collapsible.Root
       open={open}
       onOpenChange={setOpen}
       className="group/more flex min-w-0 flex-col"
     >
-      <p
-        data-slot="card-description"
-        dir="auto"
-        className={cn(
-          "flex min-w-0 items-baseline gap-related group-data-open/more:block",
-          descriptionClass,
-          className
-        )}
-        {...props}
-      >
-        <span className="truncate group-data-open/more:whitespace-normal">{children}</span>
-        <Collapsible.Trigger
-          aria-describedby={nameId}
-          className="relative z-raised -mb-2 inline-flex min-h-hit-min min-w-hit-min shrink-0 cursor-pointer items-start justify-center rounded-sm font-medium text-foreground underline decoration-foreground/25 underline-offset-2 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-ring group-data-open/more:ms-related pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:-top-3.5 pointer-coarse:after:bottom-0"
-        >
-          {open ? "less" : "more"}
-        </Collapsible.Trigger>
-      </p>
+      {description}
       <Collapsible.Panel
         dir="auto"
         hiddenUntilFound
@@ -595,23 +639,31 @@ function DescriptionWithMore({
  * The link to the record's own page, inside `CardName`. Its hit area covers the card, so a click
  * anywhere on the card except a control follows it.
  */
-export function CardLink({ className, ...props }: React.ComponentProps<"a">): React.ReactElement {
-  return (
-    <a
-      data-slot="card-link"
-      className={cn(
-        "outline-hidden after:absolute after:inset-0 after:rounded-lg hover:underline hover:underline-offset-2",
-        className
-      )}
-      {...props}
-    />
-  )
+export function CardLink({
+  render,
+  className,
+  ...props
+}: useRender.ComponentProps<"a">): React.ReactElement {
+  return useRender({
+    defaultTagName: "a",
+    render,
+    state: { slot: "card-link" },
+    props: mergeProps<"a">(
+      {
+        className: cn(
+          "outline-hidden after:absolute after:inset-0 after:rounded-lg hover:underline hover:underline-offset-2",
+          className
+        ),
+      },
+      props
+    ),
+  })
 }
 
 const FactsLayoutContext = React.createContext<"row" | "labelled" | "bullets">("row")
 
 /** Props for {@link CardFacts}. */
-export type CardFactsProps = React.ComponentProps<"dl"> & {
+export type CardFactsProps = useRender.ComponentProps<"dl"> & {
   /**
    * `"row"` and `"bullets"` hide each label from sight and leave it to screen readers, so the value
    * names itself, such as "4 open records". Use `"labelled"` when the label is the information, such
@@ -629,14 +681,17 @@ const factsLayoutClass = {
 /** The facts the surface compares, as `CardFact`s. */
 export function CardFacts({
   layout = "row",
+  render,
   className,
   ...props
 }: CardFactsProps): React.ReactElement {
-  return (
-    <FactsLayoutContext.Provider value={layout}>
-      <dl data-slot="card-facts" className={cn(factsLayoutClass[layout], className)} {...props} />
-    </FactsLayoutContext.Provider>
-  )
+  const element = useRender({
+    defaultTagName: "dl",
+    render,
+    state: { slot: "card-facts" },
+    props: mergeProps<"dl">({ className: cn(factsLayoutClass[layout], className) }, props),
+  })
+  return <FactsLayoutContext.Provider value={layout}>{element}</FactsLayoutContext.Provider>
 }
 
 const abbreviateClass =
@@ -649,7 +704,7 @@ const narrowClass = {
 } as const
 
 /** Props for {@link CardFact}. */
-export type CardFactProps = Omit<React.ComponentProps<"div">, "children"> & {
+export type CardFactProps = Omit<useRender.ComponentProps<"div">, "children"> & {
   /** The property's name; screen readers read it in `row` and `bullets`. */
   label: string
   /**
@@ -669,41 +724,49 @@ export function CardFact({
   label,
   narrow = "keep",
   icon,
+  render,
   className,
   children,
   ...props
 }: CardFactProps): React.ReactElement {
   const layout = React.use(FactsLayoutContext)
-  if (layout === "bullets") {
-    return (
-      <div data-slot="card-fact" className={cn("flex min-w-0", className)} {...props}>
-        <dt className="sr-only">{label}</dt>
-        <dd className="flex min-w-0">
-          <Bullet size="lg">
-            {icon === undefined ? null : <BulletMedia>{icon}</BulletMedia>}
-            <BulletLabel>{children}</BulletLabel>
-          </Bullet>
-        </dd>
-      </div>
-    )
-  }
   const value =
-    typeof children === "string" ? <span className="truncate">{children}</span> : children
-  return (
-    <div
-      data-slot="card-fact"
-      className={cn(
-        layout === "row"
-          ? cn("flex min-h-hit-min items-center", narrowClass[narrow])
-          : "col-span-2 grid h-hit-min grid-cols-subgrid items-center *:last:overflow-clip *:last:whitespace-nowrap",
-        className
-      )}
-      {...props}
-    >
-      <dt className={layout === "row" ? "sr-only" : "text-muted-foreground text-xs"}>{label}</dt>
-      <dd className="flex min-w-0">{value}</dd>
-    </div>
-  )
+    layout === "bullets" ? (
+      <Bullet size="lg">
+        {icon === undefined ? null : <BulletMedia>{icon}</BulletMedia>}
+        <BulletLabel>{children}</BulletLabel>
+      </Bullet>
+    ) : typeof children === "string" ? (
+      <span className="truncate">{children}</span>
+    ) : (
+      children
+    )
+  return useRender({
+    defaultTagName: "div",
+    render,
+    state: { slot: "card-fact" },
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          layout === "bullets"
+            ? "flex min-w-0"
+            : layout === "row"
+              ? cn("flex min-h-hit-min items-center", narrowClass[narrow])
+              : "col-span-2 grid h-hit-min grid-cols-subgrid items-center *:last:overflow-clip *:last:whitespace-nowrap",
+          className
+        ),
+        children: (
+          <>
+            <dt className={layout === "labelled" ? "text-muted-foreground text-xs" : "sr-only"}>
+              {label}
+            </dt>
+            <dd className="flex min-w-0">{value}</dd>
+          </>
+        ),
+      },
+      props
+    ),
+  })
 }
 
 /**
@@ -711,10 +774,11 @@ export function CardFact({
  * link or a button among its children, which belong in `CardAside`.
  */
 export function CardFooter({
+  render,
   className,
   children,
   ...props
-}: React.ComponentProps<"div">): React.ReactElement {
+}: useRender.ComponentProps<"div">): React.ReactElement {
   const hasAction = React.Children.toArray(children).some(
     (child) =>
       React.isValidElement(child) &&
@@ -728,18 +792,29 @@ export function CardFooter({
       "CardFooter cannot hold an action, because a card's actions show at its top right. Move the link or button to CardAside."
     )
   }
-  return (
-    <div
-      data-slot="card-footer"
-      className={cn("min-w-0 truncate text-muted-foreground text-xs leading-6", className)}
-      {...props}
-    >
-      {children}
-    </div>
-  )
+  return useRender({
+    defaultTagName: "div",
+    render,
+    state: { slot: "card-footer" },
+    props: mergeProps<"div">(
+      {
+        className: cn("min-w-0 truncate text-muted-foreground text-xs leading-6", className),
+        children,
+      },
+      props
+    ),
+  })
 }
 
 /** A value that failed to load, or that the caller may not see, in its slot. */
-export function CardMissing({ children }: { children: string }): React.ReactElement {
-  return <span className="text-muted-foreground">{children}</span>
+export function CardMissing({
+  render,
+  className,
+  ...props
+}: Omit<useRender.ComponentProps<"span">, "children"> & { children: string }): React.ReactElement {
+  return useRender({
+    defaultTagName: "span",
+    render,
+    props: mergeProps<"span">({ className: cn("text-muted-foreground", className) }, props),
+  })
 }

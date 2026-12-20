@@ -36,7 +36,7 @@ export function Bullet({
 }
 
 /** Props for {@link BulletMedia}. */
-export type BulletMediaProps = React.ComponentProps<"span"> & {
+export type BulletMediaProps = useRender.ComponentProps<"span"> & {
   /** What the icon adds for screen readers, such as ", restricted"; omit it for an icon that repeats the label. */
   label?: string
 }
@@ -44,25 +44,33 @@ export type BulletMediaProps = React.ComponentProps<"span"> & {
 /** One icon before or after the label. */
 export function BulletMedia({
   label,
+  render,
   className,
   children,
   ...props
 }: BulletMediaProps): React.ReactElement {
-  return (
-    <span
-      data-slot="bullet-media"
-      className={cn(
-        "flex size-3.5 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-full",
-        className
-      )}
-      {...props}
-    >
-      <span aria-hidden="true" className="contents">
-        {children}
-      </span>
-      {label === undefined ? null : <span className="sr-only">{label}</span>}
-    </span>
-  )
+  return useRender({
+    defaultTagName: "span",
+    render,
+    state: { slot: "bullet-media" },
+    props: mergeProps<"span">(
+      {
+        className: cn(
+          "flex size-3.5 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-full",
+          className
+        ),
+        children: (
+          <>
+            <span aria-hidden="true" className="contents">
+              {children}
+            </span>
+            {label === undefined ? null : <span className="sr-only">{label}</span>}
+          </>
+        ),
+      },
+      props
+    ),
+  })
 }
 
 /**
@@ -70,15 +78,19 @@ export function BulletMedia({
  * moves to screen readers only and the media stays.
  */
 export function BulletLabel({
+  render,
   className,
   ...props
-}: React.ComponentProps<"span">): React.ReactElement {
-  return (
-    <span
-      data-slot="bullet-label"
-      data-abbreviation="long"
-      className={cn("min-w-0 truncate", className)}
-      {...props}
-    />
-  )
+}: useRender.ComponentProps<"span">): React.ReactElement {
+  return useRender({
+    defaultTagName: "span",
+    render,
+    state: { slot: "bullet-label", abbreviation: "long" },
+    props: mergeProps<"span">(
+      {
+        className: cn("min-w-0 truncate", className),
+      },
+      props
+    ),
+  })
 }

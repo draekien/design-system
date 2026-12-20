@@ -1,5 +1,5 @@
 import type { Spinner } from "@/components/spinner.tsx"
-import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
+import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
 import { SpinnerSaving } from "./spinner-saving.tsx"
 import { SpinnerStatus } from "./spinner-status.tsx"
 
@@ -50,7 +50,9 @@ export const spinnerDocs: ComponentDocs = {
       kind: "part",
       name: "Spinner",
       spreads: { label: "<span>", href: null },
-      props: {} satisfies ApiTable<typeof Spinner, "span">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof Spinner, "span">,
     },
   ],
 }

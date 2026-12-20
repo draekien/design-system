@@ -18,7 +18,7 @@ import type {
   TableRowLoading,
   TableRowSelect,
 } from "@/components/table.tsx"
-import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
+import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
 import { TableChildRows } from "./table-child-rows.tsx"
 import { TableGroups } from "./table-groups.tsx"
 import { TableRowActions } from "./table-row-actions.tsx"
@@ -32,13 +32,6 @@ export const tableSources = import.meta.glob<string>("./*.tsx", {
 })
 
 const tr = { label: "<tr>", href: null }
-
-const renderProp = {
-  type: "React.ReactElement | ((props, state) => React.ReactElement)",
-  required: false,
-  default: null,
-  description: "Replaces the rendered element, or receives its props and state to render it.",
-} as const
 
 const alignProp = {
   type: '"start" | "end"',
@@ -407,7 +400,9 @@ export const tableDocs: ComponentDocs = {
       kind: "part",
       name: "TableRowExpand",
       spreads: { label: "<button>", href: null },
-      props: {} satisfies ApiTable<typeof TableRowExpand, "button">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof TableRowExpand, "button">,
     },
     {
       kind: "part",

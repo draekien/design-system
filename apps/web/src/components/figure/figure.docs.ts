@@ -1,5 +1,5 @@
 import type { Figure } from "@/components/figure.tsx"
-import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
+import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
 import { FigureColumn } from "./figure-column.tsx"
 import { FigureFormats } from "./figure-formats.tsx"
 
@@ -58,6 +58,7 @@ export const figureDocs: ComponentDocs = {
           required: false,
           default: '"en"',
         },
+        render: renderProp,
       } satisfies ApiTable<typeof Figure, "data">,
     },
   ],
