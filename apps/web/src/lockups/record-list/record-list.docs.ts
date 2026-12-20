@@ -38,10 +38,13 @@ import {
   ListRowName,
   ListRowSubject,
 } from "@/components/list"
-import { Status, StatusMedia, StatusName } from "@/components/status"`,
-    code: `<List aria-label="Records">
-  <ListRow value="REC-104">
-    <ListRowLink href="/records/REC-104">
+import { Status, StatusMedia, StatusName } from "@/components/status"
+import { useList } from "@/hooks/use-list"`,
+    code: `const list = useList()
+
+<List aria-label="Records" {...list.getListProps()}>
+  <ListRow {...list.getRowProps("REC-104")}>
+    <ListRowLink href="/records/REC-104" {...list.getRowLinkProps("REC-104")}>
       <ListRowSubject>
         <ListRowMedia>
           <PreviewCard>

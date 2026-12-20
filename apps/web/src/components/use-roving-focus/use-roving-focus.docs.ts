@@ -16,7 +16,7 @@ export const useRovingFocusDocs: LibDocs = {
 <ul {...roving.getContainerProps()}>
   <li><a {...roving.getItemProps(record.id)}>{record.title}</a></li>
 </ul>`,
-    description: `rovingFocusKeys holds ↑ ↓ Home End. Bind them to move with useKeyBindings.`,
+    description: `rovingFocusKeys holds ↑ ↓ Home End, ← to the parent and Tab to the action. Bind them with useKeyBindings.`,
   },
   examples: [
     {
@@ -37,8 +37,20 @@ export const useRovingFocusDocs: LibDocs = {
     {
       kind: "function",
       name: "move",
-      signature: `roving.move(to: "next" | "previous" | "first" | "last"): string | null`,
-      description: `Focuses that item in document order and returns its value, or null past either end.`,
+      signature: `roving.move(to: "next" | "previous" | "first" | "last", from?: string): string | null`,
+      description: `Focuses that item in document order, counting next and previous from the item with from or else the active item, and returns its value, or null past either end.`,
+    },
+    {
+      kind: "function",
+      name: "focus",
+      signature: `roving.focus(value: string): string | null`,
+      description: `Focuses the item with value and returns it, or null when no item has it.`,
+    },
+    {
+      kind: "function",
+      name: "setActive",
+      signature: `roving.setActive(value: string): void`,
+      description: `Makes the item with value take Tab without focusing it, such as while focus is on its action.`,
     },
     {
       kind: "function",

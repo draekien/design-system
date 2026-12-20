@@ -11,6 +11,8 @@ export type KeyBinding = {
   run: (event: React.KeyboardEvent<HTMLElement>) => void
   /** Whether a matching key press also calls `preventDefault`. Defaults to `true`. */
   preventDefault?: boolean
+  /** Return `false` to decline a matching key press, so a later binding for the same key can take it. */
+  when?: ((event: React.KeyboardEvent<HTMLElement>) => boolean) | undefined
 }
 
 type KeyPress = Pick<KeyboardEvent, "key" | "altKey" | "ctrlKey" | "metaKey" | "shiftKey">
@@ -36,27 +38,39 @@ export function matchesKey(event: KeyPress, shortcut: string): boolean {
 }
 
 /**
- * Runs the first binding whose keys match a key press, and skips key presses another handler has
- * already prevented. Pass the design rules' keys, such as `selectionKeys.toggle`, or your own.
+ * Returns a key-down handler that runs the first binding whose keys match a key press and whose
+ * `when` accepts it, and skips key presses another handler has already prevented. Call it where a
+ * hook cannot be called, such as inside a prop getter.
+ */
+export function createKeyDownHandler(
+  bindings: ReadonlyArray<KeyBinding>
+): (event: React.KeyboardEvent<HTMLElement>) => void {
+  return (event) => {
+    if (event.defaultPrevented) {
+      return
+    }
+    const binding = bindings.find(
+      (candidate) =>
+        candidate.keys.some((shortcut) => matchesKey(event, shortcut)) &&
+        (candidate.when?.(event) ?? true)
+    )
+    if (binding === undefined) {
+      return
+    }
+    if (binding.preventDefault !== false) {
+      event.preventDefault()
+    }
+    binding.run(event)
+  }
+}
+
+/**
+ * Runs the first binding whose keys match a key press and whose `when` accepts it, and skips key
+ * presses another handler has already prevented. Pass the design rules' keys, such as
+ * `selectionKeys.toggle`, or your own.
  */
 export function useKeyBindings(bindings: ReadonlyArray<KeyBinding>): {
   onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => void
 } {
-  return {
-    onKeyDown: (event) => {
-      if (event.defaultPrevented) {
-        return
-      }
-      const binding = bindings.find((candidate) =>
-        candidate.keys.some((shortcut) => matchesKey(event, shortcut))
-      )
-      if (binding === undefined) {
-        return
-      }
-      if (binding.preventDefault !== false) {
-        event.preventDefault()
-      }
-      binding.run(event)
-    },
-  }
+  return { onKeyDown: createKeyDownHandler(bindings) }
 }

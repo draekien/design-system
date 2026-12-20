@@ -16,6 +16,7 @@ import {
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
 import { RelativeTime } from "@/components/relative-time.tsx"
 import { Status, StatusDescription, StatusMedia, StatusName } from "@/components/status.tsx"
+import { useList } from "@/hooks/use-list.ts"
 
 const records = [
   {
@@ -51,14 +52,19 @@ const records = [
 ] as const
 
 export function ListRecords(): React.ReactElement {
+  const list = useList()
   const hintId = React.useId()
   return (
     <div className="w-full">
-      <List aria-label="Records" aria-describedby={hintId}>
+      <List aria-label="Records" aria-describedby={hintId} {...list.getListProps()}>
         {records.map((record) => (
-          <ListRow key={record.id} value={record.id}>
-            <ListRowSelect label="Select" shortcut="X" />
-            <ListRowLink href={`#${record.id}`}>
+          <ListRow key={record.id} {...list.getRowProps(record.id)}>
+            <ListRowSelect
+              label="Select"
+              shortcut="X"
+              {...list.selection.getCheckboxProps([record.id])}
+            />
+            <ListRowLink href={`#${record.id}`} {...list.getRowLinkProps(record.id)}>
               <ListRowSubject>
                 <ListRowMedia>
                   <PreviewCard>

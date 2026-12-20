@@ -34,6 +34,12 @@ export const usePeekDocs: LibDocs = {
     },
     {
       kind: "function",
+      name: "follow",
+      signature: `peek.follow(value: string): void`,
+      description: `Moves an open peek to value, such as when focus moves to another item; does nothing while peek is closed.`,
+    },
+    {
+      kind: "function",
       name: "getTriggerProps",
       signature: `peek.getTriggerProps(value: string): { aria-expanded, onClick }`,
       description: `Props for the button that toggles peek on value.`,

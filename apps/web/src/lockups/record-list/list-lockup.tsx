@@ -27,6 +27,12 @@ import {
 import { Status, StatusMedia, StatusName } from "@workspace/registry/components/status.tsx"
 import * as React from "react"
 import { flushSync } from "react-dom"
+import {
+  type ListGroupTriggerStateProps,
+  type ListRowLinkStateProps,
+  useList,
+} from "@/hooks/use-list.ts"
+import type { SelectionCheckboxProps } from "@/hooks/use-selection.ts"
 import { cn } from "@/lib/cn.ts"
 import { Kbd } from "../kbd.tsx"
 import { textLink } from "../lockup-styles.ts"
@@ -56,44 +62,33 @@ export function ListLockup<TItem>({
   items: ReadonlyArray<TItem>
   hidden: Hidden
 }) {
-  const [peekValue, setPeekValue] = React.useState<string | null>(null)
-  const [selectedValues, setSelectedValues] = React.useState<ReadonlyArray<string>>([])
+  const list = useList({ defaultExpandedValues: dataset.groups.map((group) => group.value) })
   const [openValue, setOpenValue] = React.useState<string | null>(null)
   const [added, setAdded] = React.useState<ReadonlyArray<TItem>>([])
-  const [expandedValues, setExpandedValues] = React.useState<ReadonlyArray<string>>(() =>
-    dataset.groups.map((group) => group.value)
-  )
-  const listRef = React.useRef<HTMLDivElement>(null)
   const hintId = React.useId()
   const peekId = React.useId()
   const allItems = [...added, ...items]
   const groups = groupItems(dataset, allItems)
-  const peeked = allItems.find((item) => dataset.value(item) === peekValue) ?? null
+  const peeked = allItems.find((item) => dataset.value(item) === list.peek.peekValue) ?? null
   const opened = allItems.find((item) => dataset.value(item) === openValue) ?? null
 
   function handleOpen(value: string) {
-    setPeekValue(null)
+    list.peek.close()
     setOpenValue(value)
-  }
-
-  function focusRow(value: string) {
-    listRef.current
-      ?.querySelector<HTMLElement>(`[data-slot="list-row-link"][data-value="${value}"]`)
-      ?.focus()
   }
 
   function handleBack(value: string) {
     flushSync(() => setOpenValue(null))
-    focusRow(value)
+    list.rovingFocus.focus(value)
   }
 
   function handleAdd(group: string) {
     const draft = dataset.draft(group, allItems)
     flushSync(() => {
       setAdded((previous) => [draft, ...previous])
-      setExpandedValues((previous) => (previous.includes(group) ? previous : [...previous, group]))
+      list.expansion.setExpanded(group, true)
     })
-    focusRow(dataset.value(draft))
+    list.rovingFocus.focus(dataset.value(draft))
   }
 
   return (
@@ -106,7 +101,7 @@ export function ListLockup<TItem>({
           onBack={() => handleBack(dataset.value(opened))}
         />
       )}
-      <div ref={listRef} hidden={opened !== null}>
+      <div hidden={opened !== null}>
         {state === "loading" ? (
           <List aria-label={`${capitalise(dataset.noun)}, loading`} aria-busy="true">
             {groupItems(dataset, items).map((group) => (
@@ -124,37 +119,42 @@ export function ListLockup<TItem>({
           <List
             aria-label={capitalise(dataset.noun)}
             aria-describedby={hintId}
-            peekValue={peekValue}
-            onPeekValueChange={setPeekValue}
-            selectedValues={selectedValues}
-            onSelectedValuesChange={setSelectedValues}
-            expandedValues={expandedValues}
-            onExpandedValuesChange={setExpandedValues}
+            {...list.getListProps()}
           >
-            {groups.map((group) => (
-              <ListGroup
-                key={group.value}
-                value={group.value}
-                values={group.items.map((item) => dataset.value(item))}
-              >
-                <GroupHeader group={group} hidden={hidden} onAdd={() => handleAdd(group.value)} />
-                <ListGroupRows>
-                  {group.items.map((item) => (
-                    <ListRow key={dataset.value(item)} value={dataset.value(item)}>
-                      <RowParts
-                        dataset={dataset}
-                        item={item}
-                        state={state}
-                        hidden={hidden}
-                        peekId={dataset.value(item) === peekValue ? peekId : undefined}
-                        onOpen={handleOpen}
-                      />
-                    </ListRow>
-                  ))}
-                </ListGroupRows>
-              </ListGroup>
-            ))}
-            <ListPeek id={peekId} aria-label="Peek">
+            {groups.map((group) => {
+              const values = group.items.map((item) => dataset.value(item))
+              return (
+                <ListGroup key={group.value} {...list.getGroupProps(group.value)}>
+                  <GroupHeader
+                    group={group}
+                    hidden={hidden}
+                    selectProps={list.selection.getCheckboxProps(values)}
+                    triggerProps={list.getGroupTriggerProps(group.value, values)}
+                    onAdd={() => handleAdd(group.value)}
+                  />
+                  <ListGroupRows>
+                    {group.items.map((item) => {
+                      const value = dataset.value(item)
+                      return (
+                        <ListRow key={value} {...list.getRowProps(value)}>
+                          <RowParts
+                            dataset={dataset}
+                            item={item}
+                            state={state}
+                            hidden={hidden}
+                            selectProps={list.selection.getCheckboxProps([value])}
+                            linkProps={list.getRowLinkProps(value)}
+                            peekId={list.peek.isPeeked(value) ? peekId : undefined}
+                            onOpen={handleOpen}
+                          />
+                        </ListRow>
+                      )
+                    })}
+                  </ListGroupRows>
+                </ListGroup>
+              )
+            })}
+            <ListPeek id={peekId} aria-label="Peek" {...list.getPeekProps()}>
               {peeked !== null && (
                 <PeekContent dataset={dataset} item={peeked} state={state} onOpen={handleOpen} />
               )}
@@ -166,9 +166,9 @@ export function ListLockup<TItem>({
           state={state}
           count={allItems.length}
           hintId={hintId}
-          selectedCount={selectedValues.length}
+          selectedCount={list.selection.selectedValues.length}
           isSelectable={!hidden.has("select")}
-          onClearSelection={() => setSelectedValues([])}
+          onClearSelection={list.selection.clear}
         />
       </div>
     </>
@@ -181,6 +181,8 @@ export function GroupHeader({
   anchors,
   className,
   revealClassName,
+  selectProps,
+  triggerProps,
   onAdd,
 }: {
   group: ItemGroup<unknown>
@@ -188,6 +190,8 @@ export function GroupHeader({
   anchors?: RowAnchors
   className?: string
   revealClassName?: string
+  selectProps?: SelectionCheckboxProps
+  triggerProps?: Partial<ListGroupTriggerStateProps>
   onAdd?: () => void
 }) {
   return (
@@ -198,9 +202,10 @@ export function GroupHeader({
           shortcut="X"
           className={revealClassName}
           data-anchor={anchors?.get("group-select")}
+          {...selectProps}
         />
       )}
-      <ListGroupTrigger data-anchor={anchors?.get("group-trigger")}>
+      <ListGroupTrigger data-anchor={anchors?.get("group-trigger")} {...triggerProps}>
         <GroupName group={group} anchor={anchors?.get("group-name")} />
         <ListGroupCount data-anchor={anchors?.get("group-count")}>
           {group.items.length}
@@ -254,6 +259,8 @@ export function RowParts<TItem>({
   hidden,
   peekId,
   selectClassName,
+  selectProps,
+  linkProps,
   cardOpen,
   cardContainer,
   anchors,
@@ -263,7 +270,9 @@ export function RowParts<TItem>({
   item: TItem
   state: RowState
   hidden: Hidden
-  peekId?: string
+  peekId?: string | undefined
+  selectProps?: SelectionCheckboxProps
+  linkProps?: Partial<ListRowLinkStateProps>
   selectClassName?: string
   cardOpen?: boolean
   cardContainer?: HTMLElement | null
@@ -280,9 +289,11 @@ export function RowParts<TItem>({
           shortcut="X"
           className={selectClassName}
           data-anchor={anchors?.get("select")}
+          {...selectProps}
         />
       )}
       <ListRowLink
+        {...linkProps}
         href={`#${value}`}
         data-anchor={anchors?.get("link")}
         aria-controls={peekId}

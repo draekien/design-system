@@ -3,6 +3,14 @@ import { recordsDataset } from "./datasets.tsx"
 import { listCode, listStatesCode } from "./list-code.ts"
 
 describe("listCode", () => {
+  it("wires the list, its groups and its rows through useList", () => {
+    const code = listCode(recordsDataset, new Set())
+
+    expect(code).toContain('import { useList } from "@/hooks/use-list"')
+    expect(code).toContain("{...list.getRowLinkProps(record.id)}")
+    expect(code).toContain('<ListPeek aria-label="Peek" {...list.getPeekProps()}>')
+  })
+
   it("renders the peeked record in a ListPeek inside the list", () => {
     const code = listCode(recordsDataset, new Set())
 
@@ -15,7 +23,8 @@ describe("listCode", () => {
   it("renders each group's header and rows inside a ListGroup", () => {
     const code = listCode(recordsDataset, new Set())
 
-    expect(code).toContain("values={group.records.map((record) => record.id)}")
+    expect(code).toContain("const values = group.records.map((record) => record.id)")
+    expect(code).toContain("<ListGroupTrigger {...list.getGroupTriggerProps(group.value, values)}>")
     expect(code).toContain("<ListGroupCount>{group.records.length}</ListGroupCount>")
     expect(code).toContain('<ListGroupAdd label="Add" onClick={() => onAdd(group.value)} />')
     expect(code).toContain("{group.records.map((record) => (")
@@ -61,11 +70,12 @@ describe("listStatesCode", () => {
     expect(code).not.toMatch(/\bListRow,/)
   })
 
-  it("renders selected and peeked rows through the uncontrolled list props", () => {
+  it("renders selected and peeked rows by passing the state to the row", () => {
     const code = listStatesCode(recordsDataset, new Set(), "loaded")
 
-    expect(code).toContain("defaultSelectedValues={[record.id]}")
-    expect(code).toContain("defaultPeekValue={record.id}")
+    expect(code).toContain("<ListRow selected={state.selected} peeked={state.peeked}>")
+    expect(code).toContain("{row({ selected: true })}")
+    expect(code).toContain("{row({ peeked: true })}")
     expect(code).toContain('<div className="w-[34rem]">')
   })
 

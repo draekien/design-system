@@ -554,6 +554,31 @@
       }
     },
     {
+      "name": "use-list",
+      "type": "registry:hook",
+      "title": "useList",
+      "description": "Wires a list's selection, peek, expanded groups, single tab stop and the design rules' keys, closing peek on Esc before clearing the selection.",
+      "registryDependencies": [
+        "draekien/design-system/use-selection",
+        "draekien/design-system/use-peek",
+        "draekien/design-system/use-expansion",
+        "draekien/design-system/use-roving-focus",
+        "draekien/design-system/use-key-bindings"
+      ],
+      "files": [
+        {
+          "path": "hooks/use-list.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Import useList from @/hooks/use-list and call it in the component that renders the List. Spread getListProps() on List, getRowProps(value) on each ListRow, getRowLinkProps(value) on its ListRowLink, getPeekTriggerProps(value) on its ListRowPeek, selection.getCheckboxProps(values) on each ListRowSelect, getGroupProps(value) and getGroupTriggerProps(value, values) on each ListGroup and its ListGroupTrigger, and getPeekProps() on ListPeek. Replace any key through keys, such as keys: { select: [\"X\"] }. Playground: https://design-system.wpei.me/playground/hooks/use-list",
+      "meta": {
+        "status": "beta",
+        "a11yReviewed": null,
+        "critiqued": null
+      }
+    },
+    {
       "name": "list",
       "type": "registry:ui",
       "title": "List",
@@ -576,11 +601,11 @@
           "target": "@components/list.tsx"
         }
       ],
-      "docs": "Install tokens first. Compose every row with the same parts: ListRowLink holding ListRowSubject and one ListRowFact per fact, at most eight. Put a row's action in ListRowAction with a label and an icon; put more actions in a menu it triggers. Render one ListPeek inside List with aria-label and the id the rows' aria-controls names. Show the key hints in text near the list and point aria-describedby at them. Playground: https://design-system.wpei.me/playground/components/list",
+      "docs": "Install tokens first, and use-list for selection, peek, expanded groups and the keyboard model; spread its getters on the parts. Compose every row with the same parts: ListRowLink holding ListRowSubject and one ListRowFact per fact, at most eight. Put a row's action in ListRowAction with a label and an icon; put more actions in a menu it triggers. Render one ListPeek inside List with aria-label and the id the rows' aria-controls names. Show the key hints in text near the list and point aria-describedby at them. Playground: https://design-system.wpei.me/playground/components/list",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
-        "critiqued": "2026-12-19"
+        "critiqued": "2026-12-20"
       }
     },
     {

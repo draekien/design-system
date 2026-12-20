@@ -13,6 +13,7 @@ import {
   ListRowPeek,
   ListRowSubject,
 } from "@/components/list.tsx"
+import { useList } from "@/hooks/use-list.ts"
 
 const invoices = [
   { id: "INV-2041", name: "Harbour Print Co.", total: 12_840.5 },
@@ -21,6 +22,7 @@ const invoices = [
 ] as const
 
 export function ListAction(): React.ReactElement {
+  const list = useList()
   const hintId = React.useId()
   const [sent, setSent] = React.useState<{ id: string; count: number } | null>(null)
 
@@ -29,10 +31,10 @@ export function ListAction(): React.ReactElement {
   }
   return (
     <div className="w-full">
-      <List aria-label="Overdue invoices" aria-describedby={hintId}>
+      <List aria-label="Overdue invoices" aria-describedby={hintId} {...list.getListProps()}>
         {invoices.map((invoice) => (
-          <ListRow key={invoice.id} value={invoice.id}>
-            <ListRowLink href={`#${invoice.id}`}>
+          <ListRow key={invoice.id} {...list.getRowProps(invoice.id)}>
+            <ListRowLink href={`#${invoice.id}`} {...list.getRowLinkProps(invoice.id)}>
               <ListRowSubject>
                 <ListRowId narrow="hide">{invoice.id}</ListRowId>
                 <ListRowName>{invoice.name}</ListRowName>
@@ -45,7 +47,7 @@ export function ListAction(): React.ReactElement {
                 />
               </ListRowFact>
             </ListRowLink>
-            <ListRowPeek label="Peek" shortcut="Space" />
+            <ListRowPeek label="Peek" shortcut="Space" {...list.getPeekTriggerProps(invoice.id)} />
             <ListRowAction label="Send reminder" onClick={() => send(invoice.id)}>
               <HugeiconsIcon icon={MailSend01Icon} />
             </ListRowAction>

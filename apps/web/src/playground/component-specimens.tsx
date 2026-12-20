@@ -30,6 +30,7 @@ import {
   StatusMedia,
   StatusName,
 } from "@workspace/registry/components/status.tsx"
+import { useList } from "@workspace/registry/hooks/use-list.ts"
 import * as React from "react"
 import { avatarSources } from "../components/avatar/avatar.docs.ts"
 import { AvatarPicture } from "../components/avatar/avatar-picture.tsx"
@@ -86,14 +87,19 @@ const listRecords = [
 ] as const
 
 function ListPreview() {
+  const list = useList()
   const hintId = React.useId()
   return (
     <div className="w-full">
-      <List aria-label="Records" aria-describedby={hintId}>
+      <List aria-label="Records" aria-describedby={hintId} {...list.getListProps()}>
         {listRecords.map((record) => (
-          <ListRow key={record.id} value={record.id}>
-            <ListRowSelect label="Select" shortcut="X" />
-            <ListRowLink href={`#${record.id}`}>
+          <ListRow key={record.id} {...list.getRowProps(record.id)}>
+            <ListRowSelect
+              label="Select"
+              shortcut="X"
+              {...list.selection.getCheckboxProps([record.id])}
+            />
+            <ListRowLink href={`#${record.id}`} {...list.getRowLinkProps(record.id)}>
               <ListRowSubject>
                 <ListRowMedia>
                   <PreviewCard>
@@ -145,6 +151,7 @@ import {
   ListRowSubject,
 } from "@/components/list"
 import { Status, StatusMedia, StatusName } from "@/components/status"
+import { useList } from "@/hooks/use-list"
 import * as React from "react"
 
 const records = [
@@ -172,14 +179,19 @@ const records = [
 ] as const
 
 export function ListExample() {
+  const list = useList()
   const hintId = React.useId()
   return (
     <>
-      <List aria-label="Records" aria-describedby={hintId}>
+      <List aria-label="Records" aria-describedby={hintId} {...list.getListProps()}>
         {records.map((record) => (
-          <ListRow key={record.id} value={record.id}>
-            <ListRowSelect label="Select" shortcut="X" />
-            <ListRowLink href={\`/records/\${record.id}\`}>
+          <ListRow key={record.id} {...list.getRowProps(record.id)}>
+            <ListRowSelect
+              label="Select"
+              shortcut="X"
+              {...list.selection.getCheckboxProps([record.id])}
+            />
+            <ListRowLink href={\`/records/\${record.id}\`} {...list.getRowLinkProps(record.id)}>
               <ListRowSubject>
                 <ListRowMedia>
                   <PreviewCard>

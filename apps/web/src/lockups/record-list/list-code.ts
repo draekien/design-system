@@ -32,7 +32,7 @@ type RowCode = {
 function rowCode<TItem>(
   dataset: Dataset<TItem>,
   hidden: Hidden,
-  key: boolean,
+  wiring: "useList" | "props",
   state: RowState
 ): RowCode {
   const item = dataset.item
@@ -87,10 +87,28 @@ function rowCode<TItem>(
       : [`<ListRowFact narrow="${fact.narrow}" missing="${factMissing}" />`]
   })
 
+  const isWired = wiring === "useList"
   const row = [
-    key ? `<ListRow key={${item}.id} value={${item}.id}>` : `<ListRow value={${item}.id}>`,
-    ...(hidden.has("select") ? [] : ['  <ListRowSelect label="Select" shortcut="X" />']),
-    `  <ListRowLink render={<Link to="/${dataset.noun}/$id" params={{ id: ${item}.id }} />}>`,
+    isWired
+      ? `<ListRow key={${item}.id} {...list.getRowProps(${item}.id)}>`
+      : "<ListRow selected={state.selected} peeked={state.peeked}>",
+    ...(hidden.has("select")
+      ? []
+      : isWired
+        ? [
+            "  <ListRowSelect",
+            '    label="Select"',
+            '    shortcut="X"',
+            `    {...list.selection.getCheckboxProps([${item}.id])}`,
+            "  />",
+          ]
+        : ['  <ListRowSelect label="Select" shortcut="X" checked={state.selected === true} />']),
+    "  <ListRowLink",
+    `    render={<Link to="/${dataset.noun}/$id" params={{ id: ${item}.id }} />}`,
+    isWired
+      ? `    {...list.getRowLinkProps(${item}.id)}`
+      : "    aria-expanded={state.peeked === true}",
+    "  >",
     "    <ListRowSubject>",
     ...indent(mediaLines, 3),
     ...indent(keyLine, 2),
@@ -130,7 +148,7 @@ function contentImports(contentModules: RowCode["contentModules"]) {
 
 export function listCode<TItem>(dataset: Dataset<TItem>, hidden: Hidden): string {
   const item = dataset.item
-  const { parts, contentModules, row } = rowCode(dataset, hidden, true, "loaded")
+  const { parts, contentModules, row } = rowCode(dataset, hidden, "useList", "loaded")
   const list = capitalise(dataset.noun)
   const modules = new Map(contentModules)
   modules.set("status", [...(modules.get("status") ?? []), "Status", "StatusMedia", "StatusName"])
@@ -147,56 +165,50 @@ export function listCode<TItem>(dataset: Dataset<TItem>, hidden: Hidden): string
 
   return [
     'import { Link } from "@tanstack/react-router"',
-    'import * as React from "react"',
     ...contentImports(modules),
     ...importLines("list", ["List", "ListPeek", ...parts, ...groupParts]),
+    'import { useList } from "@/hooks/use-list"',
     "",
     `export function ${list}({ groups, now, onAdd }: ${list}Props) {`,
-    "  const [peekValue, setPeekValue] = React.useState<string | null>(null)",
-    "  const [selectedValues, setSelectedValues] = React.useState<ReadonlyArray<string>>([])",
-    "  const [expandedValues, setExpandedValues] = React.useState<ReadonlyArray<string>>(() =>",
-    "    groups.map((group) => group.value)",
-    "  )",
+    "  const list = useList({ defaultExpandedValues: groups.map((group) => group.value) })",
+    "  const peekValue = list.peek.peekValue",
     "",
     "  return (",
-    "    <List",
-    `      aria-label="${list}"`,
-    "      peekValue={peekValue}",
-    "      onPeekValueChange={setPeekValue}",
-    "      selectedValues={selectedValues}",
-    "      onSelectedValuesChange={setSelectedValues}",
-    "      expandedValues={expandedValues}",
-    "      onExpandedValuesChange={setExpandedValues}",
-    "    >",
-    "      {groups.map((group) => (",
-    "        <ListGroup",
-    "          key={group.value}",
-    "          value={group.value}",
-    `          values={group.${dataset.noun}.map((${item}) => ${item}.id)}`,
-    "        >",
-    "          <ListGroupHeader>",
+    `    <List aria-label="${list}" {...list.getListProps()}>`,
+    "      {groups.map((group) => {",
+    `        const values = group.${dataset.noun}.map((${item}) => ${item}.id)`,
+    "        return (",
+    "          <ListGroup key={group.value} {...list.getGroupProps(group.value)}>",
+    "            <ListGroupHeader>",
     ...(hidden.has("select")
       ? []
-      : ['            <ListRowSelect label="Select group" shortcut="X" />']),
-    "            <ListGroupTrigger>",
-    "              <ListGroupName>",
-    "                <Status>",
-    "                  <StatusMedia fill={group.fill} />",
-    "                  <StatusName>{group.name}</StatusName>",
-    "                </Status>",
-    "              </ListGroupName>",
-    `              <ListGroupCount>{group.${dataset.noun}.length}</ListGroupCount>`,
-    "            </ListGroupTrigger>",
-    '            <ListGroupAdd label="Add" onClick={() => onAdd(group.value)} />',
-    "          </ListGroupHeader>",
-    "          <ListGroupRows>",
-    `            {group.${dataset.noun}.map((${item}) => (`,
-    ...indent(row, 7),
-    "            ))}",
-    "          </ListGroupRows>",
-    "        </ListGroup>",
-    "      ))}",
-    '      <ListPeek aria-label="Peek">',
+      : [
+          "              <ListRowSelect",
+          '                label="Select group"',
+          '                shortcut="X"',
+          "                {...list.selection.getCheckboxProps(values)}",
+          "              />",
+        ]),
+    "              <ListGroupTrigger {...list.getGroupTriggerProps(group.value, values)}>",
+    "                <ListGroupName>",
+    "                  <Status>",
+    "                    <StatusMedia fill={group.fill} />",
+    "                    <StatusName>{group.name}</StatusName>",
+    "                  </Status>",
+    "                </ListGroupName>",
+    `                <ListGroupCount>{group.${dataset.noun}.length}</ListGroupCount>`,
+    "              </ListGroupTrigger>",
+    '              <ListGroupAdd label="Add" onClick={() => onAdd(group.value)} />',
+    "            </ListGroupHeader>",
+    "            <ListGroupRows>",
+    `              {group.${dataset.noun}.map((${item}) => (`,
+    ...indent(row, 8),
+    "              ))}",
+    "            </ListGroupRows>",
+    "          </ListGroup>",
+    "        )",
+    "      })}",
+    '      <ListPeek aria-label="Peek" {...list.getPeekProps()}>',
     "        {peekValue !== null && (",
     `          <Link to="/${dataset.noun}/$id" params={{ id: peekValue }}>`,
     "            Open {peekValue}",
@@ -224,7 +236,7 @@ export function listStatesCode<TItem>(
   const { parts, contentModules, row, loadingRow } = rowCode(
     dataset,
     hidden,
-    false,
+    "props",
     state === "loading" || state === "error" ? "loaded" : state
   )
   const noun = capitalise(dataset.noun)
@@ -250,10 +262,9 @@ export function listStatesCode<TItem>(
   }
 
   const label = `${capitalise(item)} row`
-  const list = (name: string, props: ReadonlyArray<string>) =>
-    props.length === 0
-      ? [`<List aria-label="${label}, ${name}">{row}</List>`]
-      : [`<List aria-label="${label}, ${name}" ${props.join(" ")}>`, "  {row}", "</List>"]
+  const list = (name: string, state: string) => [
+    `<List aria-label="${label}, ${name}">{row(${state})}</List>`,
+  ]
 
   return [
     'import { Link } from "@tanstack/react-router"',
@@ -261,7 +272,7 @@ export function listStatesCode<TItem>(
     ...importLines("list", ["List", ...parts]),
     "",
     `export function ${capitalise(item)}RowStates({ ${item}, now }: ${capitalise(item)}RowStatesProps) {`,
-    "  const row = (",
+    "  const row = (state: { selected?: boolean; peeked?: boolean } = {}) => (",
     ...indent(row, 2),
     "  )",
     "",
@@ -269,12 +280,12 @@ export function listStatesCode<TItem>(
     "    <>",
     ...indent(
       [
-        ...list("at rest", []),
-        ...list("selected", [`defaultSelectedValues={[${item}.id]}`]),
-        ...list("peeked", [`defaultPeekValue={${item}.id}`]),
+        ...list("at rest", ""),
+        ...list("selected", "{ selected: true }"),
+        ...list("peeked", "{ peeked: true }"),
         ...narrowWidths.flatMap((narrow) => [
           `<div className="${narrow.width}">`,
-          ...indent(list(narrow.label, []), 1),
+          ...indent(list(narrow.label, ""), 1),
           "</div>",
         ]),
       ],

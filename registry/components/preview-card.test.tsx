@@ -18,7 +18,7 @@ describe("PreviewCardContent", () => {
     const handleRowClick = vi.fn()
     render(
       <List aria-label="Records">
-        <ListRow value="REC-104">
+        <ListRow>
           <ListRowLink href="#records/REC-104" onClick={handleRowClick}>
             <ListRowSubject>
               <ListRowName>Quarterly access review</ListRowName>

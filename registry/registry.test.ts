@@ -32,6 +32,7 @@ describe("registry.json", () => {
   })
 
   it.each(sourceFiles)("%s has behaviour tests beside %s", (_name, path) => {
-    expect(existsSync(join(packageDir, path.replace(/\.(tsx?)$/, ".test.$1")))).toBe(true)
+    const tests = [".test.ts", ".test.tsx"].map((suffix) => path.replace(/\.tsx?$/, suffix))
+    expect(tests.some((test) => existsSync(join(packageDir, test)))).toBe(true)
   })
 })

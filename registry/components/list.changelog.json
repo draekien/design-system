@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-20",
+    "description": "List holds no state and handles no keys: install use-list and spread its getters on the parts. List drops selectedValues, defaultSelectedValues, onSelectedValuesChange, peekValue, defaultPeekValue, onPeekValueChange, expandedValues, defaultExpandedValues and onExpandedValuesChange; pass them to useList. ListRow drops value and takes selected and peeked; ListGroup drops value and values and takes expanded. ListRowSelect takes checked, indeterminate and onCheckedChange; ListRowPeek, ListRowLink, ListGroupTrigger and ListPeek take their state and handlers as props. The useList context reader is removed; read peekValue and selectedValues from useList. X and Shift+Space now both toggle selection, as the design rules give. A ListRowLink no longer carries data-value, nor a ListGroupTrigger; useList marks them with data-roving-value."
+  },
+  {
+    "date": "2026-12-20",
     "description": "ListRowSelect, ListRowPeek and ListGroupAdd now require label, the action their tooltip and screen readers name, such as \"Select\", \"Select group\", \"Peek\" or \"Add\"; pass the words they used to supply. ListRowSelect, ListRowPeek, ListRowAction and ListGroupAdd take an optional shortcut in aria-keyshortcuts syntax, such as \"X\" or \"Space\", which sets aria-keyshortcuts and shows the key in the tooltip; they no longer show a key unless given one. ListGroupAdd's accessible name is its label and the group's name, \"Add Approved\" where it was \"Add to Approved\". Their tooltips come from the tooltip item, sit on the tooltip layer above toasts, and draw the key in lighter text in place of \"·\". ListRowPeek and ListGroupAdd keep disabled on an element passed through render, and a bare button passed through render gets type=\"button\". Installing list now also installs tooltip."
   },
   {

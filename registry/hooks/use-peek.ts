@@ -28,6 +28,8 @@ export type Peek = {
   open: (value: string) => void
   close: () => void
   toggle: (value: string) => void
+  /** Moves an open peek to `value`, such as when focus moves to another item; does nothing while peek is closed. */
+  follow: (value: string) => void
   getTriggerProps: (value: string) => PeekTriggerProps
 }
 
@@ -50,6 +52,11 @@ export function usePeek({
     open: (value) => setPeekValue(value),
     close: () => setPeekValue(null),
     toggle,
+    follow: (value) => {
+      if (peekValue !== null && peekValue !== value) {
+        setPeekValue(value)
+      }
+    },
     getTriggerProps: (value) => ({
       "aria-expanded": peekValue === value,
       onClick: () => toggle(value),

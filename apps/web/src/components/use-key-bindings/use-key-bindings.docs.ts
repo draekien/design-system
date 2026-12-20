@@ -32,8 +32,14 @@ export const useKeyBindingsDocs: LibDocs = {
     {
       kind: "function",
       name: "useKeyBindings",
-      signature: `useKeyBindings(bindings: ReadonlyArray<{ keys, run, preventDefault? }>): { onKeyDown }`,
-      description: `Runs the first binding whose keys match a key press, and skips a key press another handler already prevented.`,
+      signature: `useKeyBindings(bindings: ReadonlyArray<{ keys, run, preventDefault?, when? }>): { onKeyDown }`,
+      description: `Runs the first binding whose keys match a key press and whose when returns true, and skips a key press another handler already prevented.`,
+    },
+    {
+      kind: "function",
+      name: "createKeyDownHandler",
+      signature: `createKeyDownHandler(bindings: ReadonlyArray<KeyBinding>): (event) => void`,
+      description: `The handler useKeyBindings returns, for a prop getter, where a hook cannot be called.`,
     },
     {
       kind: "function",

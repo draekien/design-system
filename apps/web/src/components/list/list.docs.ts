@@ -64,10 +64,13 @@ export const listDocs: ComponentDocs = {
   ListRowLink,
   ListRowName,
   ListRowSubject,
-} from "@/components/list"`,
-    code: `<List aria-label="Records">
-  <ListRow value="REC-104">
-    <ListRowLink href="/records/REC-104">
+} from "@/components/list"
+import { useList } from "@/hooks/use-list"`,
+    code: `const list = useList()
+
+<List aria-label="Records" {...list.getListProps()}>
+  <ListRow {...list.getRowProps("REC-104")}>
+    <ListRowLink href="/records/REC-104" {...list.getRowLinkProps("REC-104")}>
       <ListRowSubject>
         <ListRowName>Quarterly access review</ListRowName>
       </ListRowSubject>
@@ -75,7 +78,7 @@ export const listDocs: ComponentDocs = {
   </ListRow>
 </List>`,
     description:
-      "Put one value in each ListRowFact, at most eight per row. Show the keyboard hints near the list and point aria-describedby at them.",
+      "List holds no state: useList gives selection, peek, groups and keys through getters. Put one value in each ListRowFact, at most eight per row. Show the keyboard hints near the list and point aria-describedby at them.",
   },
   composition: {
     name: "List",
@@ -208,51 +211,6 @@ export const listDocs: ComponentDocs = {
       spreads: { label: "<ul>", href: null },
       props: {
         render: renderProp,
-        selectedValues: {
-          type: "ReadonlyArray<string>",
-          required: false,
-          default: null,
-        },
-        defaultSelectedValues: {
-          type: "ReadonlyArray<string>",
-          required: false,
-          default: "[]",
-        },
-        onSelectedValuesChange: {
-          type: "(values: ReadonlyArray<string>) => void",
-          required: false,
-          default: null,
-        },
-        peekValue: {
-          type: "string | null",
-          required: false,
-          default: null,
-        },
-        defaultPeekValue: {
-          type: "string | null",
-          required: false,
-          default: "null",
-        },
-        onPeekValueChange: {
-          type: "(value: string | null) => void",
-          required: false,
-          default: null,
-        },
-        expandedValues: {
-          type: "ReadonlyArray<string>",
-          required: false,
-          default: null,
-        },
-        defaultExpandedValues: {
-          type: "ReadonlyArray<string>",
-          required: false,
-          default: "[]",
-        },
-        onExpandedValuesChange: {
-          type: "(values: ReadonlyArray<string>) => void",
-          required: false,
-          default: null,
-        },
       } satisfies ApiTable<typeof List, "ul">,
     },
     {
@@ -261,10 +219,15 @@ export const listDocs: ComponentDocs = {
       spreads: li,
       props: {
         render: renderProp,
-        value: {
-          type: "string",
-          required: true,
-          default: null,
+        selected: {
+          type: "boolean",
+          required: false,
+          default: "false",
+        },
+        peeked: {
+          type: "boolean",
+          required: false,
+          default: "false",
         },
       } satisfies ApiTable<typeof ListRow, "li">,
     },
@@ -373,7 +336,23 @@ export const listDocs: ComponentDocs = {
         label: "Base UI Popover.Popup",
         href: "https://base-ui.com/react/components/popover",
       },
-      props: {} satisfies ApiTable<typeof ListPeek, typeof Popover.Popup>,
+      props: {
+        open: {
+          type: "boolean",
+          required: true,
+          default: null,
+        },
+        anchor: {
+          type: "Element | null",
+          required: true,
+          default: null,
+        },
+        onOpenChange: {
+          type: "(open: boolean, details: Popover.Root.ChangeEventDetails) => void",
+          required: true,
+          default: null,
+        },
+      } satisfies ApiTable<typeof ListPeek, typeof Popover.Popup>,
     },
     {
       kind: "part",
@@ -387,15 +366,10 @@ export const listDocs: ComponentDocs = {
       spreads: li,
       props: {
         render: renderProp,
-        value: {
-          type: "string",
-          required: true,
-          default: null,
-        },
-        values: {
-          type: "ReadonlyArray<string>",
+        expanded: {
+          type: "boolean",
           required: false,
-          default: "[]",
+          default: "false",
         },
       } satisfies ApiTable<typeof ListGroup, "li">,
     },

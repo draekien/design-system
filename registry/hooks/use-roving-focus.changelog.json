@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-20",
+    "description": "focus returns the value it focused, or null; move takes an optional from, the value to count next and previous from; adds setActive(value), which makes an item take Tab without focusing it. rovingFocusKeys adds parent (ArrowLeft) and action (Tab)."
+  },
+  {
+    "date": "2026-12-20",
     "description": "Item introduced."
   }
 ]

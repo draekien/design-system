@@ -23,7 +23,7 @@ const rest = labels.slice(2)
 export function ChipRecordRow(): React.ReactElement {
   return (
     <List aria-label="Policy records" className="w-full">
-      <ListRow value="REC-104">
+      <ListRow>
         <ListRowLink href="#REC-104">
           <ListRowSubject>
             <ListRowId>REC-104</ListRowId>

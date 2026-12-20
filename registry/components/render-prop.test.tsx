@@ -46,6 +46,7 @@ import {
   TableHead,
   TableRowExpand,
 } from "@/components/table.tsx"
+import { useList } from "@/hooks/use-list.ts"
 
 function link(props: React.ComponentProps<"a">): React.ReactElement {
   return <a {...props} href="/records/42" />
@@ -253,32 +254,39 @@ describe("render", () => {
     const onPeekValueChange = vi.fn()
     const onExpandedValuesChange = vi.fn()
     const onAdd = vi.fn()
-    render(
-      <List
-        aria-label="Records"
-        onPeekValueChange={onPeekValueChange}
-        onExpandedValuesChange={onExpandedValuesChange}
-      >
-        <ListGroup value="approved" values={["r1"]}>
-          <ListGroupHeader>
-            <ListGroupTrigger render={<a href="#approved" />}>
-              <ListGroupName>Approved</ListGroupName>
-            </ListGroupTrigger>
-            <ListGroupAdd label="Add" render={<a href="#add" />} onClick={onAdd} />
-          </ListGroupHeader>
-          <ListGroupRows>
-            <ListRow value="r1">
-              <ListRowLink href="/records/r1">
-                <ListRowSubject>
-                  <ListRowName>Quarterly audit</ListRowName>
-                </ListRowSubject>
-              </ListRowLink>
-              <ListRowPeek label="Peek" render={<a href="#peek" />} />
-            </ListRow>
-          </ListGroupRows>
-        </ListGroup>
-      </List>
-    )
+    function Records() {
+      const list = useList({ onPeekValueChange, onExpandedValuesChange })
+      return (
+        <List aria-label="Records" {...list.getListProps()}>
+          <ListGroup {...list.getGroupProps("approved")}>
+            <ListGroupHeader>
+              <ListGroupTrigger
+                render={<a href="#approved" />}
+                {...list.getGroupTriggerProps("approved", ["r1"])}
+              >
+                <ListGroupName>Approved</ListGroupName>
+              </ListGroupTrigger>
+              <ListGroupAdd label="Add" render={<a href="#add" />} onClick={onAdd} />
+            </ListGroupHeader>
+            <ListGroupRows>
+              <ListRow {...list.getRowProps("r1")}>
+                <ListRowLink href="/records/r1" {...list.getRowLinkProps("r1")}>
+                  <ListRowSubject>
+                    <ListRowName>Quarterly audit</ListRowName>
+                  </ListRowSubject>
+                </ListRowLink>
+                <ListRowPeek
+                  label="Peek"
+                  render={<a href="#peek" />}
+                  {...list.getPeekTriggerProps("r1")}
+                />
+              </ListRow>
+            </ListGroupRows>
+          </ListGroup>
+        </List>
+      )
+    }
+    render(<Records />)
 
     await userEvent.click(screen.getByRole("link", { name: "Approved" }))
     await userEvent.click(screen.getByRole("link", { name: "Add Approved" }))

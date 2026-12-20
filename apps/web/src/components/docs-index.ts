@@ -22,6 +22,7 @@ import { tooltipDocs } from "./tooltip/tooltip.docs.ts"
 import { useControllableStateDocs } from "./use-controllable-state/use-controllable-state.docs.ts"
 import { useExpansionDocs } from "./use-expansion/use-expansion.docs.ts"
 import { useKeyBindingsDocs } from "./use-key-bindings/use-key-bindings.docs.ts"
+import { useListDocs } from "./use-list/use-list.docs.ts"
 import { usePeekDocs } from "./use-peek/use-peek.docs.ts"
 import { useRovingFocusDocs } from "./use-roving-focus/use-roving-focus.docs.ts"
 import { useSelectionDocs } from "./use-selection/use-selection.docs.ts"
@@ -49,6 +50,7 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   toast: toastDocs,
   tooltip: tooltipDocs,
   "use-key-bindings": useKeyBindingsDocs,
+  "use-list": useListDocs,
   "use-roving-focus": useRovingFocusDocs,
   "use-sort": useSortDocs,
   "use-peek": usePeekDocs,

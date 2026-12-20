@@ -85,4 +85,22 @@ describe("useKeyBindings", () => {
 
     expect(peek).not.toHaveBeenCalled()
   })
+
+  it("passes a key press a binding declines with when to the next binding for that key", () => {
+    const closePeek = vi.fn()
+    const clearSelection = vi.fn()
+    render(
+      React.createElement(Row, {
+        bindings: [
+          { keys: ["Escape"], when: () => false, run: closePeek },
+          { keys: ["Escape"], run: clearSelection },
+        ],
+      })
+    )
+
+    fireEvent.keyDown(screen.getByRole("button", { name: "Row" }), { key: "Escape" })
+
+    expect(closePeek).not.toHaveBeenCalled()
+    expect(clearSelection).toHaveBeenCalledOnce()
+  })
 })
