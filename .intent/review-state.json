@@ -3,40 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "ff29078da8b4cee2f3a0482fd5372655178ff4ca811da8d294e577eeae28dfd9",
+      "fingerprint": "16a902df0a8ff94f779850e0498f656f6cc03ff591a7243cb5dc88181e9c97db",
       "snapshot": {
         "DESIGN.md": "49b73bae29c02c06059b99c0a8b43d600738f7d0be763f947f125d4fdc55e816",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
-        "docs/contexts/design-rules.md": "6d776f00f67a9dcedc0e17adf889ed9424f6617d07a18f8893c3b26d6f21bdbd",
+        "docs/contexts/design-rules.md": "1232245cf7693b8e8d1994a6321342d22b544501b88ce4b7ba8925894c907d68",
         "registry/registry.json": "6249810c98f2250a2bbca1805d52add2e2027204ee7e30f38f59cebda9ae997d",
         "skills/using-design-system/SKILL.md": "68a995e9998e31e787d36c0235614281317ee487ab95def19100377de62b7577",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "6dc2fbe86f6f2f12aeed9103c416a6d50ae3901d",
+      "head": "76a4ecbb0592685ec06dd7ca5d291936f530116c",
       "outcome": "no-change",
-      "reason": "DESIGN.md now says a person card's missing cover is generated from the seed and a chip avatar shows one initial; SKILL.md line 57 already covers generated-art pictures and line 28 sends readers to each item's docs field, so the skill's guidance is unchanged.",
+      "reason": "design-rules.md change (699c71f) narrows 'cannot be composed from the parts' to layout rules and adds that behaviour lives in registry/hooks (ADR 0008) and that content parts accept render. skills/using-design-system names no component, prop or hook and states only consumer-side disclosure and composition decisions, none of which the edit changes; the planning records' claim that components encode disclosure and composition rules still holds for layout rules. Steps 4-6 of docs/plans/2026-12-20-separate-behaviour-from-components.md, which change how a consumer wires List, Table and Button, will need a new review.",
       "evidence": [
-        "skills/using-design-system/SKILL.md:28,57; DESIGN.md Card Picture and Chip Parts bullets"
+        "Changed: docs/contexts/design-rules.md at 76a4ecbb0592685ec06dd7ca5d291936f530116c"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "8b6b2cc134de97df3c4764f460764942c173f8a92b4981982e3dd604d6ad62c6",
+      "fingerprint": "6309b6ae240cfb1a761d4b13e916c246b6e3b8a73e4fb66ba2c0d63a6236db45",
       "snapshot": {
         "DESIGN.md": "49b73bae29c02c06059b99c0a8b43d600738f7d0be763f947f125d4fdc55e816",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
-        "docs/contexts/design-rules.md": "6d776f00f67a9dcedc0e17adf889ed9424f6617d07a18f8893c3b26d6f21bdbd",
+        "docs/contexts/design-rules.md": "1232245cf7693b8e8d1994a6321342d22b544501b88ce4b7ba8925894c907d68",
         "registry/registry.json": "6249810c98f2250a2bbca1805d52add2e2027204ee7e30f38f59cebda9ae997d",
         "skills/using-design-system/SKILL.md": "68a995e9998e31e787d36c0235614281317ee487ab95def19100377de62b7577",
         "skills/using-design-system/references/docs-index.md": "0dd6f3aa5b0f45c1c262cc860eadbb9ae84d71ee3d27de35c719e49f7cf4fc7b"
       },
-      "head": "6dc2fbe86f6f2f12aeed9103c416a6d50ae3901d",
+      "head": "76a4ecbb0592685ec06dd7ca5d291936f530116c",
       "outcome": "no-change",
-      "reason": "No new skill, task or domain: lockups pass fixture ids as seed to existing components.",
+      "reason": "design-rules.md change (699c71f) narrows 'cannot be composed from the parts' to layout rules and adds that behaviour lives in registry/hooks (ADR 0008) and that content parts accept render. skills/using-design-system names no component, prop or hook and states only consumer-side disclosure and composition decisions, none of which the edit changes; the planning records' claim that components encode disclosure and composition rules still holds for layout rules. Steps 4-6 of docs/plans/2026-12-20-separate-behaviour-from-components.md, which change how a consumer wires List, Table and Button, will need a new review.",
       "evidence": [
-        "git diff origin/main --stat: apps/web/src/lockups, packages/fixtures/src/record-details.ts, DESIGN.md"
+        "Changed: docs/contexts/design-rules.md at 76a4ecbb0592685ec06dd7ca5d291936f530116c"
       ]
     },
     "source:.github/workflows/ci.yml": {
