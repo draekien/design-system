@@ -1,6 +1,6 @@
 import type { Avatar as BaseAvatar } from "@base-ui/react/avatar"
 import type { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/avatar.tsx"
-import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
+import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
 import { AvatarGroupPopover } from "./avatar-group-popover.tsx"
 import { AvatarPicture } from "./avatar-picture.tsx"
 import { AvatarSeed } from "./avatar-seed.tsx"
@@ -115,11 +115,7 @@ export const avatarDocs: ComponentDocs = {
           required: false,
           default: null,
         },
-        render: {
-          type: "ReactElement | ((props, state) => ReactElement)",
-          required: false,
-          default: null,
-        },
+        render: renderProp,
       } satisfies ApiTable<typeof AvatarGroup, "span">,
     },
   ],

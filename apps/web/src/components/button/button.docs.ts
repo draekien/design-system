@@ -1,6 +1,6 @@
 import type { Button as BaseButton } from "@base-ui/react/button"
 import type { Button, ButtonCount } from "@/components/button.tsx"
-import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
+import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
 import { ButtonConfirm } from "./button-confirm.tsx"
 import { ButtonCountExample } from "./button-count.tsx"
 import { ButtonHero } from "./button-hero.tsx"
@@ -151,6 +151,7 @@ export const buttonDocs: ComponentDocs = {
         value: { type: "number", required: true, default: null },
         unit: { type: "string", required: true, default: null },
         locale: { type: "string", required: false, default: '"en"' },
+        render: renderProp,
       } satisfies ApiTable<typeof ButtonCount, "span">,
     },
   ],

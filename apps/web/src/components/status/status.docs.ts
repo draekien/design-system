@@ -1,5 +1,5 @@
 import type { Status, StatusDescription, StatusMedia, StatusName } from "@/components/status.tsx"
-import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
+import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
 import { StatusInRow } from "./status-in-row.tsx"
 import { StatusWithDescription } from "./status-with-description.tsx"
 
@@ -51,7 +51,9 @@ export const statusDocs: ComponentDocs = {
       kind: "part",
       name: "Status",
       spreads: span,
-      props: {} satisfies ApiTable<typeof Status, "span">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof Status, "span">,
     },
     {
       kind: "part",
@@ -63,19 +65,24 @@ export const statusDocs: ComponentDocs = {
           required: true,
           default: null,
         },
+        render: renderProp,
       } satisfies ApiTable<typeof StatusMedia, "span">,
     },
     {
       kind: "part",
       name: "StatusName",
       spreads: span,
-      props: {} satisfies ApiTable<typeof StatusName, "span">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof StatusName, "span">,
     },
     {
       kind: "part",
       name: "StatusDescription",
       spreads: span,
-      props: {} satisfies ApiTable<typeof StatusDescription, "span">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof StatusDescription, "span">,
     },
   ],
 }

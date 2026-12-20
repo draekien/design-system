@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-20",
+    "description": "CardSubject, CardAside, CardAction, CardId, CardName, CardDescription, CardLink, CardFacts, CardFact, CardFooter and CardMissing accept render, such as render={<h2 />} on CardName for another heading level or a router link on CardLink. CardMissing also accepts className and the other <span> props."
+  },
+  {
+    "date": "2026-12-20",
     "description": "CardMedia takes kind=\"generated\" with a seed and draws Hills, Contours, Dots or Waves in that seed's colours. The pattern moves while a mouse or pen is over the card, and stays still for touch, on a device whose primary pointer is coarse, and under reduced motion. On a hovered or focused person card, the avatar's ring takes the card's tint, and in forced colours the avatar draws as a circle with an outline over the cover's edge. Card now depends on generated-art, and installing it adds the cover's keyframes and rules to your CSS; and its root carries data-slot=\"card\"."
   },
   {

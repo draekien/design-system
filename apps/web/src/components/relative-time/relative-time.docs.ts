@@ -1,5 +1,5 @@
 import type { RelativeTime } from "@/components/relative-time.tsx"
-import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
+import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
 import { RelativeTimeLocale } from "./relative-time-locale.tsx"
 import { RelativeTimeRanges } from "./relative-time-ranges.tsx"
 
@@ -58,6 +58,7 @@ export const relativeTimeDocs: ComponentDocs = {
           required: false,
           default: '"en"',
         },
+        render: renderProp,
       } satisfies ApiTable<typeof RelativeTime, "time">,
     },
   ],

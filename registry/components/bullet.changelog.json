@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-20",
+    "description": "BulletMedia and BulletLabel accept render, so either can render as another element, such as a link."
+  },
+  {
     "date": "2026-12-19",
     "description": "Draws the hover and open fill of a trigger or link bullet with the state-hover and state-active tokens, so data-harmony can tint them. Default themes look the same."
   },

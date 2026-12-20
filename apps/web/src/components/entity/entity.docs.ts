@@ -1,6 +1,6 @@
 import type { Avatar } from "@/components/avatar.tsx"
 import type { Entity, EntityDescription, EntityMedia, EntityName } from "@/components/entity.tsx"
-import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
+import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
 import { EntityInRow } from "./entity-in-row.tsx"
 import { EntityPicture } from "./entity-picture.tsx"
 import { EntitySentence } from "./entity-sentence.tsx"
@@ -68,7 +68,9 @@ export const entityDocs: ComponentDocs = {
       kind: "part",
       name: "Entity",
       spreads: span,
-      props: {} satisfies ApiTable<typeof Entity, "span">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof Entity, "span">,
     },
     {
       kind: "part",
@@ -80,13 +82,17 @@ export const entityDocs: ComponentDocs = {
       kind: "part",
       name: "EntityName",
       spreads: span,
-      props: {} satisfies ApiTable<typeof EntityName, "span">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof EntityName, "span">,
     },
     {
       kind: "part",
       name: "EntityDescription",
       spreads: span,
-      props: {} satisfies ApiTable<typeof EntityDescription, "span">,
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof EntityDescription, "span">,
     },
   ],
 }

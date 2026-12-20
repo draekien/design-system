@@ -664,6 +664,38 @@ describe("ListGroup", () => {
     expect(onPeekValueChange).toHaveBeenLastCalledWith(null)
   })
 
+  it("closes peek when the peeked row's group has an empty value and collapses", async () => {
+    const user = userEvent.setup()
+    const onPeekValueChange = vi.fn()
+    render(
+      <List aria-label="Records" defaultExpandedValues={[""]} onPeekValueChange={onPeekValueChange}>
+        <ListGroup value="" values={["REC-104"]}>
+          <ListGroupHeader>
+            <ListGroupTrigger>
+              <ListGroupName>Unassigned</ListGroupName>
+            </ListGroupTrigger>
+          </ListGroupHeader>
+          <ListGroupRows>
+            <ListRow value="REC-104">
+              <ListRowLink href="/records/REC-104">
+                <ListRowSubject>
+                  <ListRowName>Quarterly access review</ListRowName>
+                </ListRowSubject>
+              </ListRowLink>
+            </ListRow>
+          </ListGroupRows>
+        </ListGroup>
+      </List>
+    )
+
+    screen.getByRole("link", { name: "Quarterly access review" }).focus()
+    await user.keyboard(" ")
+    expect(onPeekValueChange).toHaveBeenLastCalledWith("REC-104")
+
+    await user.click(groupButton("Unassigned"))
+    expect(onPeekValueChange).toHaveBeenLastCalledWith(null)
+  })
+
   it("moves Tab from a header to its add button while peek is open", async () => {
     const user = userEvent.setup()
     renderGroupedList()
