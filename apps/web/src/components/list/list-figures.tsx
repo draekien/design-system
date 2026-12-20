@@ -12,7 +12,7 @@ import {
 } from "@/components/list.tsx"
 import { Meter } from "@/components/meter.tsx"
 import { RelativeTime } from "@/components/relative-time.tsx"
-import { useList } from "@/hooks/use-list.ts"
+import { type ListInstance, useList, useListRow } from "@/hooks/use-list.ts"
 
 const invoices = [
   {
@@ -47,35 +47,43 @@ export function ListFigures(): React.ReactElement {
     <div className="w-full">
       <List aria-label="Invoices" {...list.getListProps()}>
         {invoices.map((invoice) => (
-          <ListRow key={invoice.id} {...list.getRowProps(invoice.id)}>
-            <ListRowLink href={`#${invoice.id}`} {...list.getRowLinkProps(invoice.id)}>
-              <ListRowSubject>
-                <ListRowId narrow="hide">{invoice.id}</ListRowId>
-                <ListRowName>{invoice.name}</ListRowName>
-                <ListRowDescription>{invoice.description}</ListRowDescription>
-              </ListRowSubject>
-              <ListRowFact narrow="abbreviate">
-                <Figure
-                  value={invoice.total}
-                  format={{ style: "currency", currency: "AUD" }}
-                  locale="en-AU"
-                />
-              </ListRowFact>
-              <ListRowFact narrow="abbreviate">
-                <Meter
-                  value={invoice.paid}
-                  max={1}
-                  format={{ style: "percent" }}
-                  aria-label="Paid"
-                />
-              </ListRowFact>
-              <ListRowFact narrow="hide">
-                <RelativeTime dateTime={invoice.issued} now="2026-10-15T11:12:00Z" />
-              </ListRowFact>
-            </ListRowLink>
-          </ListRow>
+          <InvoiceRow key={invoice.id} list={list} invoice={invoice} />
         ))}
       </List>
     </div>
+  )
+}
+
+function InvoiceRow({
+  list,
+  invoice,
+}: {
+  list: ListInstance
+  invoice: (typeof invoices)[number]
+}): React.ReactElement {
+  const row = useListRow(list, invoice.id)
+  return (
+    <ListRow {...row.rowProps}>
+      <ListRowLink href={`#${invoice.id}`} {...row.linkProps}>
+        <ListRowSubject>
+          <ListRowId narrow="hide">{invoice.id}</ListRowId>
+          <ListRowName>{invoice.name}</ListRowName>
+          <ListRowDescription>{invoice.description}</ListRowDescription>
+        </ListRowSubject>
+        <ListRowFact narrow="abbreviate">
+          <Figure
+            value={invoice.total}
+            format={{ style: "currency", currency: "AUD" }}
+            locale="en-AU"
+          />
+        </ListRowFact>
+        <ListRowFact narrow="abbreviate">
+          <Meter value={invoice.paid} max={1} format={{ style: "percent" }} aria-label="Paid" />
+        </ListRowFact>
+        <ListRowFact narrow="hide">
+          <RelativeTime dateTime={invoice.issued} now="2026-10-15T11:12:00Z" />
+        </ListRowFact>
+      </ListRowLink>
+    </ListRow>
   )
 }

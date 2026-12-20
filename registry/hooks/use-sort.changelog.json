@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-20",
+    "description": "useSort returns one stable object that does not re-render its owner. Read the sort with useSortValue and each header's direction, headerProps and buttonProps with useSortHeader. Removed sort, getHeaderProps and getButtonProps."
+  },
+  {
+    "date": "2026-12-20",
     "description": "Item introduced."
   }
 ]

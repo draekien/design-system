@@ -13,8 +13,9 @@ export type ListProps = useRender.ComponentProps<"ul">
 
 /**
  * A list of records, one `ListRow` per record, optionally in `ListGroup`s. It holds no state and
- * handles no keys: spread `useList`'s `getListProps()` on it, and its other getters on the parts,
- * for selection, peek, expanded groups and the keyboard model the design rules give a list. Render
+ * handles no keys: spread `useList`'s `getListProps()` on it, and the props of `useListRow`,
+ * `useListGroup` and `useListPeek` on the parts, for selection, peek, expanded groups and the
+ * keyboard model the design rules give a list. Render
  * a `ListPeek` inside it to draw the peeked row's preview in a floating card.
  */
 export function List({ render, className, ...props }: ListProps): React.ReactElement {
@@ -33,7 +34,7 @@ type ListRowContextValue =
 
 const ListRowContext = React.createContext<ListRowContextValue | null>(null)
 
-function useListRow(part: string): ListRowContextValue {
+function useRowContext(part: string): ListRowContextValue {
   const context = React.useContext(ListRowContext)
   if (context === null) {
     throw new Error(`${part} must be rendered inside a ListRow or ListRowLoading.`)
@@ -65,9 +66,9 @@ function Bar({ className }: { className: string }) {
 
 /** Props for {@link ListRow}. */
 export type ListRowProps = useRender.ComponentProps<"li"> & {
-  /** Draws the row selected and tells screen readers it is; `useList`'s `getRowProps` sets it. */
+  /** Draws the row selected and tells screen readers it is; `useListRow`'s `rowProps` sets it. */
   selected?: boolean | undefined
-  /** Draws the row as the one whose preview is open; `useList`'s `getRowProps` sets it. */
+  /** Draws the row as the one whose preview is open; `useListRow`'s `rowProps` sets it. */
   peeked?: boolean | undefined
 }
 
@@ -143,7 +144,7 @@ const selectClass = "flex size-6 shrink-0 items-center justify-center pointer-co
 
 /**
  * The row's selection checkbox; pass `checked` and `onCheckedChange`, or spread
- * `useList().selection.getCheckboxProps([value])`. In a `ListGroupHeader` pass the group's row
+ * `useSelectionCheckbox(selection, [value])`. In a `ListGroupHeader` pass the group's row
  * values, so it shows mixed while only some are selected. It is not a tab stop: X on the focused
  * row toggles it. Its accessible name is its `label`, such as "Select" or "Select group", followed
  * by the row's name.
@@ -154,7 +155,7 @@ export function ListRowSelect({
   className,
   ...props
 }: ListRowSelectProps): React.ReactElement {
-  const row = useListRow("ListRowSelect")
+  const row = useRowContext("ListRowSelect")
   const labelId = React.useId()
 
   if (row.kind === "loading") {
@@ -201,7 +202,7 @@ export type ListRowPeekProps = Omit<useRender.ComponentProps<"button">, "childre
 
 /**
  * A button at the end of the row that toggles peek, so a pointer reaches peek while a click on
- * `ListRowLink` opens the item's page; spread `useList`'s `getPeekTriggerProps(value)` on it. It
+ * `ListRowLink` opens the item's page; spread `useListRow`'s `peekTriggerProps` on it. It
  * is not a tab stop: Space on the focused row toggles peek. Its accessible name is its `label`,
  * such as "Peek", followed by the row's name; pass `aria-controls` the id of the element that
  * renders peek.
@@ -214,7 +215,7 @@ export function ListRowPeek({
   className,
   ...props
 }: ListRowPeekProps): React.ReactElement {
-  const row = useListRow("ListRowPeek")
+  const row = useRowContext("ListRowPeek")
   const labelId = React.useId()
 
   if (row.kind !== "record") {
@@ -295,7 +296,7 @@ export function ListRowAction({
   ref,
   ...props
 }: ListRowActionProps): React.ReactElement {
-  const row = useListRow("ListRowAction")
+  const row = useRowContext("ListRowAction")
   const labelId = React.useId()
 
   if (row.kind === "group") {
@@ -334,8 +335,8 @@ export function ListRowAction({
 
 /**
  * The link to the item's own page (rank 5), holding `ListRowSubject` and the `ListRowFact`s.
- * Pass your router's link through `render`. It is the row's one focus target; spread `useList`'s
- * `getRowLinkProps(value)` on it for the list's keys.
+ * Pass your router's link through `render`. It is the row's one focus target; spread `useListRow`'s
+ * `linkProps` on it for the list's keys.
  */
 export function ListRowLink({
   render,
@@ -343,7 +344,7 @@ export function ListRowLink({
   children,
   ...props
 }: useRender.ComponentProps<"a">): React.ReactElement {
-  const row = useListRow("ListRowLink")
+  const row = useRowContext("ListRowLink")
   const isRecord = row.kind === "record"
 
   return useRender({
@@ -400,7 +401,7 @@ function usePart(
   { render, className, children, ...props }: ListRowPartProps,
   sizeToChildren = false
 ) {
-  const row = useListRow(part)
+  const row = useRowContext(part)
   const isRecord = row.kind === "record"
   const loadingChildren = sizeToChildren ? loadingContent(children, placeholder) : placeholder
   return useRender({
@@ -505,7 +506,7 @@ export function ListRowMedia(props: ListRowMediaProps): React.ReactElement {
 
 /** The item's name, which is the row's accessible name; it is never hidden on a narrow list. */
 export function ListRowName(props: ListRowPartProps): React.ReactElement {
-  const row = useListRow("ListRowName")
+  const row = useRowContext("ListRowName")
   return usePart(
     "ListRowName",
     "list-row-name",
@@ -580,7 +581,7 @@ type ListGroupContextValue = { nameId: string; isExpanded: boolean }
 
 const ListGroupContext = React.createContext<ListGroupContextValue | null>(null)
 
-function useListGroup(part: string): ListGroupContextValue {
+function useGroupContext(part: string): ListGroupContextValue {
   const context = React.useContext(ListGroupContext)
   if (context === null) {
     throw new Error(`${part} must be rendered inside a ListGroup.`)
@@ -602,7 +603,7 @@ function useGroupPart(part: string): ListGroupContextValue | null {
 
 /** Props for {@link ListGroup}. */
 export type ListGroupProps = useRender.ComponentProps<"li"> & {
-  /** Draws the group's rows; `useList`'s `getGroupProps` sets it. */
+  /** Draws the group's rows; `useListGroup`'s `groupProps` sets it. */
   expanded?: boolean | undefined
 }
 
@@ -643,7 +644,7 @@ export function ListGroupHeader({
   className,
   ...props
 }: useRender.ComponentProps<"div">): React.ReactElement {
-  const group = useListGroup("ListGroupHeader")
+  const group = useGroupContext("ListGroupHeader")
 
   const element = useRender({
     defaultTagName: "div",
@@ -671,8 +672,8 @@ export type ListGroupTriggerProps = Omit<useRender.ComponentProps<"button">, "ty
 
 /**
  * The button that shows or hides the group's rows, holding the group's `ListGroupName` and
- * `ListGroupCount`. It is the header's one focus target; spread `useList`'s
- * `getGroupTriggerProps(value, values)` on it for the toggle and the list's keys.
+ * `ListGroupCount`. It is the header's one focus target; spread `useListGroup`'s
+ * `triggerProps` on it for the toggle and the list's keys.
  */
 export function ListGroupTrigger({
   render,
@@ -807,7 +808,7 @@ export function ListGroupAdd({
   className,
   ...props
 }: ListGroupAddProps): React.ReactElement {
-  const group = useListGroup("ListGroupAdd")
+  const group = useGroupContext("ListGroupAdd")
   const labelId = React.useId()
 
   return (
@@ -854,7 +855,7 @@ export function ListGroupRows({
   className,
   ...props
 }: useRender.ComponentProps<"ul">): React.ReactElement | null {
-  const group = useListGroup("ListGroupRows")
+  const group = useGroupContext("ListGroupRows")
   const element = useRender({
     defaultTagName: "ul",
     render,
@@ -872,7 +873,7 @@ export function ListGroupRows({
 
 /** Props for {@link ListPeek}. */
 export type ListPeekProps = Omit<Popover.Popup.Props, "initialFocus" | "finalFocus"> & {
-  /** Whether the card is drawn; `useList`'s `getPeekProps` sets it. */
+  /** Whether the card is drawn; `useListPeek` sets it. */
   open: boolean
   /** The row the card sits below. */
   anchor: Element | null
@@ -881,7 +882,7 @@ export type ListPeekProps = Omit<Popover.Popup.Props, "initialFocus" | "finalFoc
 
 /**
  * Peek: a floating card that previews part of the peeked row's page read-only. Render it inside
- * `List`, spread `useList`'s `getPeekProps()` on it and put the preview of `peek.peekValue` in it.
+ * `List`, spread `useListPeek(list)` on it and put the preview of `usePeekValue(peek)` in it.
  * Focus stays on the row, so ↑ ↓ move peek to the next row; Space, Esc or a press outside the list
  * closes it. Pass `aria-label`, and give it the `id` that the rows' `aria-controls` names.
  */

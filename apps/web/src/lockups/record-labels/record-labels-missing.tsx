@@ -8,7 +8,7 @@ import {
   ListRowName,
   ListRowSubject,
 } from "@/components/list.tsx"
-import { useList } from "@/hooks/use-list.ts"
+import { type ListInstance, useList, useListRow } from "@/hooks/use-list.ts"
 
 const records = [
   { id: "REC-103", name: "Retention policy update", missing: "unavailable" },
@@ -20,16 +20,29 @@ export function ChipMissing(): React.ReactElement {
   return (
     <List aria-label="Policy records" className="w-full" {...list.getListProps()}>
       {records.map((record) => (
-        <ListRow key={record.id} {...list.getRowProps(record.id)}>
-          <ListRowLink href={`#${record.id}`} {...list.getRowLinkProps(record.id)}>
-            <ListRowSubject>
-              <ListRowId>{record.id}</ListRowId>
-              <ListRowName>{record.name}</ListRowName>
-            </ListRowSubject>
-            <ListRowFact missing={record.missing} />
-          </ListRowLink>
-        </ListRow>
+        <RecordRow key={record.id} list={list} record={record} />
       ))}
     </List>
+  )
+}
+
+function RecordRow({
+  list,
+  record,
+}: {
+  list: ListInstance
+  record: (typeof records)[number]
+}): React.ReactElement {
+  const row = useListRow(list, record.id)
+  return (
+    <ListRow {...row.rowProps}>
+      <ListRowLink href={`#${record.id}`} {...row.linkProps}>
+        <ListRowSubject>
+          <ListRowId>{record.id}</ListRowId>
+          <ListRowName>{record.name}</ListRowName>
+        </ListRowSubject>
+        <ListRowFact missing={record.missing} />
+      </ListRowLink>
+    </ListRow>
   )
 }

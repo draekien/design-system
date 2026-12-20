@@ -10,12 +10,16 @@ const sources = import.meta.glob<string>("./*.tsx", {
 export const useRovingFocusDocs: LibDocs = {
   kind: "lib",
   usage: {
-    imports: `import { rovingFocusKeys, useRovingFocus } from "@/hooks/use-roving-focus"`,
+    imports: `import { rovingFocusKeys, useRovingFocus, useRovingItem } from "@/hooks/use-roving-focus"`,
     code: `const roving = useRovingFocus()
 
 <ul {...roving.getContainerProps()}>
-  <li><a {...roving.getItemProps(record.id)}>{record.title}</a></li>
-</ul>`,
+  {records.map((record) => <RecordLink key={record.id} roving={roving} record={record} />)}
+</ul>
+
+function RecordLink({ roving, record }) {
+  return <li><a {...useRovingItem(roving, record.id)}>{record.title}</a></li>
+}`,
     description: `rovingFocusKeys holds ↑ ↓ Home End, ← to the parent and Tab to the action. Bind them with useKeyBindings.`,
   },
   examples: [
@@ -32,7 +36,7 @@ export const useRovingFocusDocs: LibDocs = {
       kind: "function",
       name: "useRovingFocus",
       signature: `useRovingFocus(): RovingFocus`,
-      description: `Makes the items one tab stop; the first item takes Tab until another one takes focus.`,
+      description: `Returns one object that never changes and makes the items one tab stop; the first item takes Tab until another one takes focus. Every item takes Tab in server-rendered HTML, before the items mount.`,
     },
     {
       kind: "function",
@@ -54,9 +58,15 @@ export const useRovingFocusDocs: LibDocs = {
     },
     {
       kind: "function",
-      name: "getItemProps",
-      signature: `roving.getItemProps(value: string): { tabIndex, data-roving-value, onFocus }`,
-      description: `Props for one item; spread getContainerProps() on the element that holds the items.`,
+      name: "useRovingItem",
+      signature: `useRovingItem(roving: RovingFocus, value: string): { tabIndex, data-roving-value, onFocus }`,
+      description: `Props for one item; spread getContainerProps() on the element that holds the items. Moving the tab stop re-renders only the two items it moves between.`,
+    },
+    {
+      kind: "function",
+      name: "useActiveValue",
+      signature: `useActiveValue(roving: RovingFocus): string | null`,
+      description: `The value of the item that takes Tab, or null before the items mount.`,
     },
   ],
 }

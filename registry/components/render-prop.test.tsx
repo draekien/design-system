@@ -46,7 +46,9 @@ import {
   TableHead,
   TableRowExpand,
 } from "@/components/table.tsx"
-import { useList } from "@/hooks/use-list.ts"
+import { useExpansion } from "@/hooks/use-expansion.ts"
+import { type ListInstance, useList, useListGroup, useListRow } from "@/hooks/use-list.ts"
+import { usePeek } from "@/hooks/use-peek.ts"
 
 function link(props: React.ComponentProps<"a">): React.ReactElement {
   return <a {...props} href="/records/42" />
@@ -255,35 +257,37 @@ describe("render", () => {
     const onExpandedValuesChange = vi.fn()
     const onAdd = vi.fn()
     function Records() {
-      const list = useList({ onPeekValueChange, onExpandedValuesChange })
+      const peek = usePeek({ onPeekValueChange })
+      const expansion = useExpansion({ onExpandedValuesChange })
+      const list = useList({ peek, expansion })
+      const group = useListGroup(list, "approved", ["r1"])
       return (
         <List aria-label="Records" {...list.getListProps()}>
-          <ListGroup {...list.getGroupProps("approved")}>
+          <ListGroup {...group.groupProps}>
             <ListGroupHeader>
-              <ListGroupTrigger
-                render={<a href="#approved" />}
-                {...list.getGroupTriggerProps("approved", ["r1"])}
-              >
+              <ListGroupTrigger render={<a href="#approved" />} {...group.triggerProps}>
                 <ListGroupName>Approved</ListGroupName>
               </ListGroupTrigger>
               <ListGroupAdd label="Add" render={<a href="#add" />} onClick={onAdd} />
             </ListGroupHeader>
             <ListGroupRows>
-              <ListRow {...list.getRowProps("r1")}>
-                <ListRowLink href="/records/r1" {...list.getRowLinkProps("r1")}>
-                  <ListRowSubject>
-                    <ListRowName>Quarterly audit</ListRowName>
-                  </ListRowSubject>
-                </ListRowLink>
-                <ListRowPeek
-                  label="Peek"
-                  render={<a href="#peek" />}
-                  {...list.getPeekTriggerProps("r1")}
-                />
-              </ListRow>
+              <Record list={list} />
             </ListGroupRows>
           </ListGroup>
         </List>
+      )
+    }
+    function Record({ list }: { list: ListInstance }) {
+      const row = useListRow(list, "r1")
+      return (
+        <ListRow {...row.rowProps}>
+          <ListRowLink href="/records/r1" {...row.linkProps}>
+            <ListRowSubject>
+              <ListRowName>Quarterly audit</ListRowName>
+            </ListRowSubject>
+          </ListRowLink>
+          <ListRowPeek label="Peek" render={<a href="#peek" />} {...row.peekTriggerProps} />
+        </ListRow>
       )
     }
     render(<Records />)

@@ -1,6 +1,6 @@
 import type * as React from "react"
 import { Button } from "@/components/button.tsx"
-import { useSort } from "@/hooks/use-sort.ts"
+import { type SortState, useSort, useSortHeader, useSortValue } from "@/hooks/use-sort.ts"
 
 const invoices = [
   { id: "INV-2041", amount: 12_840.5 },
@@ -16,7 +16,8 @@ const columns = [
 ] as const
 
 export function UseSortTable(): React.ReactElement {
-  const { sort, getHeaderProps, getButtonProps } = useSort()
+  const sortState = useSort()
+  const sort = useSortValue(sortState)
   const rows = [...invoices].sort((a, b) => {
     if (sort === null) {
       return 0
@@ -29,11 +30,7 @@ export function UseSortTable(): React.ReactElement {
       <thead>
         <tr>
           {columns.map((column) => (
-            <th key={column.key} className="text-start" {...getHeaderProps(column.key)}>
-              <Button variant="ghost" size="sm" {...getButtonProps(column.key)}>
-                {column.name}
-              </Button>
-            </th>
+            <HeaderCell key={column.key} sortState={sortState} column={column} />
           ))}
         </tr>
       </thead>
@@ -46,5 +43,22 @@ export function UseSortTable(): React.ReactElement {
         ))}
       </tbody>
     </table>
+  )
+}
+
+function HeaderCell({
+  sortState,
+  column,
+}: {
+  sortState: SortState
+  column: (typeof columns)[number]
+}): React.ReactElement {
+  const { headerProps, buttonProps } = useSortHeader(sortState, column.key)
+  return (
+    <th className="text-start" {...headerProps}>
+      <Button variant="ghost" size="sm" {...buttonProps}>
+        {column.name}
+      </Button>
+    </th>
   )
 }

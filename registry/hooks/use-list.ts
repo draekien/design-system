@@ -1,25 +1,17 @@
 import * as React from "react"
-import {
-  type Expansion,
-  expansionKeys,
-  type UseExpansionOptions,
-  useExpansion,
-} from "@/hooks/use-expansion"
+import { type Expansion, expansionKeys, useIsExpanded } from "@/hooks/use-expansion"
 import { createKeyDownHandler, type KeyBinding } from "@/hooks/use-key-bindings"
-import { type Peek, peekKeys, type UsePeekOptions, usePeek } from "@/hooks/use-peek"
+import { type Peek, peekKeys, useIsPeeked, usePeekValue } from "@/hooks/use-peek"
 import {
   type RovingFocus,
   type RovingFocusItemProps,
   type RovingFocusMove,
   rovingFocusKeys,
   useRovingFocus,
+  useRovingItem,
 } from "@/hooks/use-roving-focus"
-import {
-  type Selection,
-  selectionKeys,
-  type UseSelectionOptions,
-  useSelection,
-} from "@/hooks/use-selection"
+import { type Selection, selectionKeys, useIsSelected } from "@/hooks/use-selection"
+import { silentSource, useIsoLayoutEffect, useStoreValue } from "@/hooks/use-store"
 
 /**
  * The keys `useList` binds by default, from the design rules: ↑ ↓ Home End move focus; ← moves from
@@ -45,41 +37,57 @@ export const listKeys = {
 /** Shortcuts, in `aria-keyshortcuts` syntax, for each action in {@link listKeys}. */
 export type ListKeys = { readonly [Action in keyof typeof listKeys]: ReadonlyArray<string> }
 
-/** Options for {@link useList}. */
-export type UseListOptions = UseSelectionOptions &
-  UsePeekOptions &
-  UseExpansionOptions & {
-    /** Replaces the keys of any action in {@link listKeys}; pass `[]` to turn an action off. */
-    keys?: Partial<ListKeys> | undefined
-  }
+/**
+ * Options for {@link useList}. Pass the state the list shows, from `useSelection`, `usePeek` and
+ * `useExpansion` or from objects of the same shape; leave one out to leave its behaviour and its
+ * keys out. Pass the same objects on every render.
+ */
+export type UseListOptions = {
+  selection?: Selection | undefined
+  peek?: Peek | undefined
+  /** Without it every group is expanded and its header only moves focus and selects. */
+  expansion?: Expansion | undefined
+  /** Replaces the keys of any action in {@link listKeys}; pass `[]` to turn an action off. */
+  keys?: Partial<ListKeys> | undefined
+}
 
 type KeyDownProps = {
   "aria-keyshortcuts": string
   onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => void
 }
 
-/** Props for `ListRowLink`, the row's one focus target. */
+/** Props for `ListRowLink`, the row's one focus target. `aria-expanded` is set while the list has a peek. */
 export type ListRowLinkStateProps = RovingFocusItemProps &
-  KeyDownProps & { "aria-expanded": boolean }
+  KeyDownProps & { "aria-expanded"?: boolean }
+
+/** What {@link useListRow} returns, one set of props per part of the row. */
+export type ListRowState = {
+  rowProps: { selected: boolean; peeked: boolean }
+  linkProps: ListRowLinkStateProps
+  /** Props for `ListRowPeek`: a press focuses the row, then toggles its peek. */
+  peekTriggerProps: { "aria-expanded": boolean; onClick: () => void }
+}
 
 /** Props for `ListGroupTrigger`, the group header's one focus target. */
 export type ListGroupTriggerStateProps = RovingFocusItemProps &
-  KeyDownProps & { "aria-expanded": boolean; onClick: () => void }
+  KeyDownProps & { "aria-expanded"?: boolean; onClick?: () => void }
+
+/** What {@link useListGroup} returns. */
+export type ListGroupState = {
+  groupProps: { expanded: boolean }
+  triggerProps: ListGroupTriggerStateProps
+}
 
 /** Props for `ListPeek`. */
 export type ListPeekStateProps = {
   open: boolean
   anchor: Element | null
   onOpenChange: (open: boolean, details: { event: Event }) => void
-  ref: React.RefObject<HTMLDivElement | null>
+  ref: (element: HTMLDivElement | null) => void
 }
 
-/** What {@link useList} returns. */
+/** What {@link useList} returns: the same object while its options stay the same. */
 export type ListInstance = {
-  selection: Selection
-  peek: Peek
-  /** Collapsing a group through it also closes peek on a row inside the group. */
-  expansion: Expansion
   /** Call `focus(value)` to move focus to a row or group header, such as after adding a row. */
   rovingFocus: RovingFocus
   getListProps: () => {
@@ -88,18 +96,28 @@ export type ListInstance = {
     onFocus: (event: React.FocusEvent<HTMLElement>) => void
     onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => void
   }
-  getRowProps: (value: string) => { selected: boolean; peeked: boolean }
-  getRowLinkProps: (value: string) => ListRowLinkStateProps
-  /** Props for `ListRowPeek`: a press focuses the row, then toggles its peek. */
-  getPeekTriggerProps: (value: string) => { "aria-expanded": boolean; onClick: () => void }
-  getGroupProps: (value: string) => { expanded: boolean }
-  /**
-   * `value` shares one namespace with the row values, so it must differ from each of them. `values`
-   * are the group's selectable rows, which X on its header selects together.
-   */
-  getGroupTriggerProps: (value: string, values: ReadonlyArray<string>) => ListGroupTriggerStateProps
-  getPeekProps: () => ListPeekStateProps
+  /** Expands or collapses a group; collapsing it closes peek on a row inside it. */
+  setExpanded: (value: string, expanded: boolean) => void
 }
+
+type ListCore = {
+  selection: Selection | undefined
+  peek: Peek | undefined
+  expansion: Expansion | undefined
+  setPeekElement: (element: HTMLDivElement | null) => void
+  rowShortcuts: string
+  groupShortcuts: string
+  rowKeyDown: (value: string) => (event: React.KeyboardEvent<HTMLElement>) => void
+  groupKeyDown: (
+    value: string,
+    values: ReadonlyArray<string>
+  ) => (event: React.KeyboardEvent<HTMLElement>) => void
+  findRow: (value: string) => Element | null
+  contains: (target: Node) => boolean
+  peekHasFocus: () => boolean
+}
+
+const cores = new WeakMap<ListInstance, ListCore>()
 
 const rowSelector = '[data-slot="list-row"]'
 const headerSelector = '[data-slot="list-group-header"]'
@@ -110,7 +128,19 @@ const addSelector = '[data-slot="list-group-add"]:not([disabled])'
 const actionSelector = "[data-list-row-action]:not([disabled])"
 const peekFocusSelector = "a[href], button:not([disabled]), input:not([disabled]), [tabindex='0']"
 
-const useIsoLayoutEffect = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect
+const noSelection: Pick<Selection, "subscribe" | "isSelected"> = {
+  ...silentSource,
+  isSelected: () => false,
+}
+const noPeek: Pick<Peek, "subscribe" | "isPeeked" | "getPeekValue"> = {
+  ...silentSource,
+  isPeeked: () => false,
+  getPeekValue: () => null,
+}
+const noExpansion: Pick<Expansion, "subscribe" | "isExpanded"> = {
+  ...silentSource,
+  isExpanded: () => true,
+}
 
 function byValue(selector: string, value: string): string {
   return `${selector}[data-roving-value="${CSS.escape(value)}"]`
@@ -138,237 +168,327 @@ function rovingValueOf(element: Element | null | undefined): string | undefined 
 
 const moves: ReadonlyArray<RovingFocusMove> = ["next", "previous", "first", "last"]
 
-function shortcuts(...groups: ReadonlyArray<ReadonlyArray<string>>): string {
-  return [...new Set(groups.flat())].join(" ")
+function shortcuts(...groups: ReadonlyArray<ReadonlyArray<string> | false>): string {
+  return [...new Set(groups.flatMap((group) => (group === false ? [] : group)))].join(" ")
+}
+
+function coreOf(list: ListInstance): ListCore {
+  const core = cores.get(list)
+  if (core === undefined) {
+    throw new Error("Pass the object useList returns.")
+  }
+  return core
+}
+
+function resolveKeys(serialized: string): ListKeys {
+  const overrides: Partial<ListKeys> = JSON.parse(serialized)
+  return { ...listKeys, ...overrides }
 }
 
 /**
- * Wires a `List`: holds its selection, peek and expanded groups, makes it one tab stop, and binds
- * the {@link listKeys}. It coordinates them: Esc closes peek before it clears the selection, an open
- * peek follows focus to the next row, and collapsing a group closes peek on a row inside it. Spread
- * each getter's props onto the part it names; leave a getter out to leave its behaviour out.
+ * Wires a `List`: makes it one tab stop and binds the {@link listKeys} to the selection, peek and
+ * expansion you pass. It coordinates them: Esc closes peek before it clears the selection, an open
+ * peek follows focus to the next row, and collapsing a group closes peek on a row inside it. It
+ * holds only the active row, so it never renders again when the selection, peek or expansion
+ * changes: render each row in its own component and call {@link useListRow} there, each group's
+ * header with {@link useListGroup}, and `ListPeek` with {@link useListPeek}.
  */
-export function useList({ keys: keysOption, ...options }: UseListOptions = {}): ListInstance {
-  const selection = useSelection(options)
-  const peek = usePeek(options)
-  const expansion = useExpansion(options)
+export function useList({
+  selection,
+  peek,
+  expansion,
+  keys: keysOption,
+}: UseListOptions = {}): ListInstance {
   const rovingFocus = useRovingFocus()
-  const keys: ListKeys = {
-    ...listKeys,
-    ...Object.fromEntries(
-      Object.entries(keysOption ?? {}).filter(([, value]) => value !== undefined)
-    ),
-  }
-  const rootRef = React.useRef<HTMLElement | null>(null)
-  const peekRef = React.useRef<HTMLDivElement | null>(null)
-  const [anchor, setAnchor] = React.useState<Element | null>(null)
-  const containerRef = rovingFocus.getContainerProps().ref
-  const setRoot = React.useCallback(
-    (element: HTMLElement | null) => {
-      rootRef.current = element
-      containerRef(element)
-    },
-    [containerRef]
+  const serializedKeys = JSON.stringify(keysOption ?? {})
+  const keys = React.useMemo(() => resolveKeys(serializedKeys), [serializedKeys])
+  const [elements] = React.useState<{ root: HTMLElement | null; peek: HTMLDivElement | null }>(
+    () => ({ root: null, peek: null })
   )
 
-  useIsoLayoutEffect(() => {
-    const row =
-      peek.peekValue === null
-        ? null
-        : (rootRef.current
-            ?.querySelector(byValue(linkSelector, peek.peekValue))
-            ?.closest(rowSelector) ?? null)
-    setAnchor((previous) => (previous === row ? previous : row))
-  })
+  return React.useMemo(() => {
+    const containerRef = rovingFocus.getContainerProps().ref
 
-  function peekTarget(): HTMLElement | null {
-    return peekRef.current?.querySelector<HTMLElement>(peekFocusSelector) ?? null
-  }
-
-  function followFocus(value: string | null) {
-    if (value !== null && rootRef.current?.querySelector(byValue(linkSelector, value)) != null) {
-      peek.follow(value)
+    function peekTarget(): HTMLElement | null {
+      return elements.peek?.querySelector<HTMLElement>(peekFocusSelector) ?? null
     }
-  }
 
-  function focusAndFollow(element: Element | null | undefined) {
-    const value = rovingValueOf(element)
-    if (value !== undefined) {
-      followFocus(rovingFocus.focus(value))
-    }
-  }
-
-  function setExpanded(value: string, expand: boolean) {
-    if (!expand) {
-      const group = groupOf(rootRef.current?.querySelector(byValue(triggerSelector, value)))
-      const holds = (rowValue: string | null) =>
-        rowValue !== null && group?.querySelector(byValue(linkSelector, rowValue)) != null
-      if (holds(peek.peekValue)) {
-        peek.close()
-      }
-      if (holds(rovingFocus.activeValue)) {
-        rovingFocus.setActive(value)
+    function followFocus(value: string | null) {
+      if (value !== null && elements.root?.querySelector(byValue(linkSelector, value)) != null) {
+        peek?.follow(value)
       }
     }
-    expansion.setExpanded(value, expand)
-  }
 
-  const toggleExpanded = (value: string) => setExpanded(value, !expansion.isExpanded(value))
-  const getExpansionTriggerProps = (value: string) => ({
-    "aria-expanded": expansion.isExpanded(value),
-    onClick: () => toggleExpanded(value),
-  })
+    function focusAndFollow(element: Element | null | undefined) {
+      const value = rovingValueOf(element)
+      if (value !== undefined) {
+        followFocus(rovingFocus.focus(value))
+      }
+    }
 
-  function moveBindings(from: string): ReadonlyArray<KeyBinding> {
-    return moves.map((to) => ({
-      keys: keys[to],
-      when: isOwn,
-      run: () => followFocus(rovingFocus.move(to, from)),
-    }))
-  }
-
-  const closeBindings: ReadonlyArray<KeyBinding> = [
-    {
-      keys: keys.close,
-      preventDefault: false,
-      when: (event) => isOwn(event) && peek.peekValue !== null,
-      run: peek.close,
-    },
-    {
-      keys: keys.close,
-      preventDefault: false,
-      when: (event) => isOwn(event) && selection.selectedValues.length > 0,
-      run: selection.clear,
-    },
-  ]
-
-  function rowTabTarget(event: React.KeyboardEvent<HTMLElement>): HTMLElement | null {
-    return lineOf(event.currentTarget)?.querySelector<HTMLElement>(actionSelector) ?? peekTarget()
-  }
-
-  function addTarget(event: React.KeyboardEvent<HTMLElement>): HTMLElement | null {
-    return lineOf(event.currentTarget)?.querySelector<HTMLElement>(addSelector) ?? null
-  }
-
-  const navKeys = [...keys.previous, ...keys.next, ...keys.first, ...keys.last, ...keys.close]
-  const rowShortcuts = shortcuts(keys.peek, keys.select, navKeys)
-  const groupShortcuts = shortcuts(
-    ["Enter", "Space"],
-    keys.select,
-    keys.collapse,
-    keys.expand,
-    navKeys,
-    keys.action
-  )
-
-  const onListKeyDown = createKeyDownHandler([
-    {
-      keys: keys.action,
-      when: (event) =>
-        event.target instanceof Element &&
-        event.target.matches(actionSelector) &&
-        peekTarget() !== null,
-      run: () => peekTarget()?.focus(),
-    },
-  ])
-
-  return {
-    selection,
-    peek,
-    expansion: {
-      ...expansion,
-      setExpanded,
-      toggle: toggleExpanded,
-      getTriggerProps: getExpansionTriggerProps,
-    },
-    rovingFocus,
-    getListProps: () => ({
-      ref: setRoot,
-      "data-roving-container": "",
-      onFocus: (event) => {
-        if (event.target instanceof Element && event.target.matches(actionSelector)) {
-          const value = rovingValueOf(
-            event.target.closest(rowSelector)?.querySelector(linkSelector)
-          )
-          if (value !== undefined) {
-            rovingFocus.setActive(value)
-          }
+    function setExpanded(value: string, expand: boolean) {
+      if (expansion === undefined) {
+        return
+      }
+      if (!expand) {
+        const group = groupOf(elements.root?.querySelector(byValue(triggerSelector, value)))
+        const holds = (rowValue: string | null | undefined) =>
+          rowValue != null && group?.querySelector(byValue(linkSelector, rowValue)) != null
+        if (holds(peek?.getPeekValue())) {
+          peek?.close()
         }
+        if (holds(rovingFocus.getActiveValue())) {
+          rovingFocus.setActive(value)
+        }
+      }
+      expansion.setExpanded(value, expand)
+    }
+
+    function moveBindings(from: string): ReadonlyArray<KeyBinding> {
+      return moves.map((to) => ({
+        keys: keys[to],
+        when: isOwn,
+        run: () => followFocus(rovingFocus.move(to, from)),
+      }))
+    }
+
+    const closeBindings: ReadonlyArray<KeyBinding> = [
+      {
+        keys: keys.close,
+        preventDefault: false,
+        when: (event) => isOwn(event) && peek !== undefined && peek.getPeekValue() !== null,
+        run: () => peek?.close(),
       },
-      onKeyDown: onListKeyDown,
-    }),
-    getRowProps: (value) => ({
-      selected: selection.isSelected(value),
-      peeked: peek.isPeeked(value),
-    }),
-    getRowLinkProps: (value) => ({
-      ...rovingFocus.getItemProps(value),
-      "aria-expanded": peek.isPeeked(value),
-      "aria-keyshortcuts": rowShortcuts,
-      onKeyDown: createKeyDownHandler([
-        { keys: keys.peek, when: isOwn, run: () => peek.toggle(value) },
-        { keys: keys.select, when: hasSelect, run: () => selection.toggle([value]) },
-        {
-          keys: keys.parent,
-          when: (event) => isOwn(event) && groupOf(event.currentTarget) !== null,
-          run: (event) =>
-            focusAndFollow(groupOf(event.currentTarget)?.querySelector(triggerSelector)),
+      {
+        keys: keys.close,
+        preventDefault: false,
+        when: (event) =>
+          isOwn(event) && selection !== undefined && selection.getSelectedValues().length > 0,
+        run: () => selection?.clear(),
+      },
+    ]
+
+    function rowTabTarget(event: React.KeyboardEvent<HTMLElement>): HTMLElement | null {
+      return lineOf(event.currentTarget)?.querySelector<HTMLElement>(actionSelector) ?? peekTarget()
+    }
+
+    function addTarget(event: React.KeyboardEvent<HTMLElement>): HTMLElement | null {
+      return lineOf(event.currentTarget)?.querySelector<HTMLElement>(addSelector) ?? null
+    }
+
+    const navKeys = [...keys.previous, ...keys.next, ...keys.first, ...keys.last]
+    const closeKeys = (peek !== undefined || selection !== undefined) && keys.close
+
+    function setRoot(element: HTMLElement | null) {
+      elements.root = element
+      containerRef(element)
+    }
+
+    const onListKeyDown = createKeyDownHandler([
+      {
+        keys: keys.action,
+        when: (event) =>
+          event.target instanceof Element &&
+          event.target.matches(actionSelector) &&
+          peekTarget() !== null,
+        run: () => peekTarget()?.focus(),
+      },
+    ])
+
+    const list: ListInstance = {
+      rovingFocus,
+      getListProps: () => ({
+        ref: setRoot,
+        "data-roving-container": "",
+        onFocus: (event) => {
+          if (event.target instanceof Element && event.target.matches(actionSelector)) {
+            const value = rovingValueOf(
+              event.target.closest(rowSelector)?.querySelector(linkSelector)
+            )
+            if (value !== undefined) {
+              rovingFocus.setActive(value)
+            }
+          }
         },
-        ...moveBindings(value),
-        ...closeBindings,
-        {
-          keys: keys.action,
-          when: (event) => isOwn(event) && rowTabTarget(event) !== null,
-          run: (event) => rowTabTarget(event)?.focus(),
-        },
-      ]),
-    }),
-    getPeekTriggerProps: (value) => ({
-      ...peek.getTriggerProps(value),
+        onKeyDown: onListKeyDown,
+      }),
+      setExpanded,
+    }
+
+    cores.set(list, {
+      selection,
+      peek,
+      expansion,
+      setPeekElement: (element) => {
+        elements.peek = element
+      },
+      rowShortcuts: shortcuts(
+        peek !== undefined && keys.peek,
+        selection !== undefined && keys.select,
+        navKeys,
+        closeKeys
+      ),
+      groupShortcuts: shortcuts(
+        expansion !== undefined && ["Enter", "Space"],
+        selection !== undefined && keys.select,
+        expansion !== undefined && keys.collapse,
+        expansion !== undefined && keys.expand,
+        navKeys,
+        closeKeys,
+        keys.action
+      ),
+      rowKeyDown: (value) =>
+        createKeyDownHandler([
+          {
+            keys: keys.peek,
+            when: (event) => isOwn(event) && peek !== undefined,
+            run: () => peek?.toggle(value),
+          },
+          {
+            keys: keys.select,
+            when: (event) => selection !== undefined && hasSelect(event),
+            run: () => selection?.toggle([value]),
+          },
+          {
+            keys: keys.parent,
+            when: (event) => isOwn(event) && groupOf(event.currentTarget) !== null,
+            run: (event) =>
+              focusAndFollow(groupOf(event.currentTarget)?.querySelector(triggerSelector)),
+          },
+          ...moveBindings(value),
+          ...closeBindings,
+          {
+            keys: keys.action,
+            when: (event) => isOwn(event) && rowTabTarget(event) !== null,
+            run: (event) => rowTabTarget(event)?.focus(),
+          },
+        ]),
+      groupKeyDown: (value, values) =>
+        createKeyDownHandler([
+          {
+            keys: keys.select,
+            when: (event) => selection !== undefined && hasSelect(event),
+            run: () => selection?.toggle(values),
+          },
+          {
+            keys: keys.expand,
+            when: (event) => isOwn(event) && expansion !== undefined,
+            run: (event) =>
+              expansion?.isExpanded(value)
+                ? focusAndFollow(groupOf(event.currentTarget)?.querySelector(linkSelector))
+                : setExpanded(value, true),
+          },
+          {
+            keys: keys.collapse,
+            when: (event) => isOwn(event) && expansion !== undefined,
+            run: () => setExpanded(value, false),
+          },
+          ...moveBindings(value),
+          ...closeBindings,
+          {
+            keys: keys.action,
+            when: (event) => isOwn(event) && addTarget(event) !== null,
+            run: (event) => addTarget(event)?.focus(),
+          },
+        ]),
+      findRow: (value) =>
+        elements.root?.querySelector(byValue(linkSelector, value))?.closest(rowSelector) ?? null,
+      contains: (target) => elements.root?.contains(target) === true,
+      peekHasFocus: () => elements.peek?.contains(document.activeElement) === true,
+    })
+    return list
+  }, [rovingFocus, elements, keys, selection, peek, expansion])
+}
+
+/**
+ * Props for the parts of the row with `value`: `rowProps` for `ListRow`, `linkProps` for
+ * `ListRowLink` and `peekTriggerProps` for `ListRowPeek`. Call it in the component that renders the
+ * row; it renders again only when the row's selection, peek or tab stop changes. For `ListRowSelect`,
+ * spread `useSelectionCheckbox(selection, [value])`.
+ */
+export function useListRow(list: ListInstance, value: string): ListRowState {
+  const core = coreOf(list)
+  const { selection, peek } = core
+  const { rovingFocus } = list
+  const selected = useIsSelected(selection ?? noSelection, value)
+  const peeked = useIsPeeked(peek ?? noPeek, value)
+  const item = useRovingItem(rovingFocus, value)
+  return {
+    rowProps: { selected, peeked },
+    linkProps: {
+      ...item,
+      ...(peek === undefined ? {} : { "aria-expanded": peeked }),
+      "aria-keyshortcuts": core.rowShortcuts,
+      onKeyDown: core.rowKeyDown(value),
+    },
+    peekTriggerProps: {
+      "aria-expanded": peeked,
       onClick: () => {
         rovingFocus.focus(value)
-        peek.toggle(value)
+        peek?.toggle(value)
       },
-    }),
-    getGroupProps: (value) => ({ expanded: expansion.isExpanded(value) }),
-    getGroupTriggerProps: (value, values) => ({
-      ...rovingFocus.getItemProps(value),
-      ...getExpansionTriggerProps(value),
-      "aria-keyshortcuts": groupShortcuts,
-      onKeyDown: createKeyDownHandler([
-        { keys: keys.select, when: hasSelect, run: () => selection.toggle(values) },
-        {
-          keys: keys.expand,
-          when: isOwn,
-          run: (event) =>
-            expansion.isExpanded(value)
-              ? focusAndFollow(groupOf(event.currentTarget)?.querySelector(linkSelector))
-              : setExpanded(value, true),
-        },
-        { keys: keys.collapse, when: isOwn, run: () => setExpanded(value, false) },
-        ...moveBindings(value),
-        ...closeBindings,
-        {
-          keys: keys.action,
-          when: (event) => isOwn(event) && addTarget(event) !== null,
-          run: (event) => addTarget(event)?.focus(),
-        },
-      ]),
-    }),
-    getPeekProps: () => ({
-      open: peek.peekValue !== null && anchor !== null,
-      anchor,
-      ref: peekRef,
-      onOpenChange: (open, details) => {
-        const target = details.event.target
-        if (open || (target instanceof Node && rootRef.current?.contains(target) === true)) {
-          return
-        }
-        if (peek.peekValue !== null && peekRef.current?.contains(document.activeElement) === true) {
-          rovingFocus.focus(peek.peekValue)
-        }
-        peek.close()
-      },
-    }),
+    },
+  }
+}
+
+/**
+ * Props for the group with `value`: `groupProps` for `ListGroup` and `triggerProps` for
+ * `ListGroupTrigger`. `value` shares one namespace with the row values, so it must differ from each
+ * of them; `values` are the group's selectable rows, which X on its header selects together. For
+ * the header's `ListRowSelect`, spread `useSelectionCheckbox(selection, values)`.
+ */
+export function useListGroup(
+  list: ListInstance,
+  value: string,
+  values: ReadonlyArray<string>
+): ListGroupState {
+  const core = coreOf(list)
+  const { expansion } = core
+  const expanded = useIsExpanded(expansion ?? noExpansion, value)
+  const item = useRovingItem(list.rovingFocus, value)
+  return {
+    groupProps: { expanded },
+    triggerProps: {
+      ...item,
+      ...(expansion === undefined
+        ? {}
+        : { "aria-expanded": expanded, onClick: () => list.setExpanded(value, !expanded) }),
+      "aria-keyshortcuts": core.groupShortcuts,
+      onKeyDown: core.groupKeyDown(value, values),
+    },
+  }
+}
+
+/**
+ * Props for `ListPeek`: open below the peeked row while it is in the list. A press outside the list
+ * closes it, returning focus to the row when focus was inside the card. Call it in the component
+ * that renders `ListPeek`, and read the peeked value there with `usePeekValue(peek)`.
+ */
+export function useListPeek(list: ListInstance): ListPeekStateProps {
+  const core = coreOf(list)
+  const { peek } = core
+  const peekValue = usePeekValue(peek ?? noPeek)
+  useStoreValue(core.expansion ?? silentSource, () => core.expansion?.getExpandedValues() ?? null)
+  const [anchor, setAnchor] = React.useState<Element | null>(null)
+
+  useIsoLayoutEffect(() => {
+    const row = peekValue === null ? null : core.findRow(peekValue)
+    setAnchor(row)
+  })
+
+  return {
+    open: peekValue !== null && anchor !== null,
+    anchor,
+    ref: core.setPeekElement,
+    onOpenChange: (open, details) => {
+      const target = details.event.target
+      if (open || (target instanceof Node && core.contains(target))) {
+        return
+      }
+      if (peekValue !== null && core.peekHasFocus()) {
+        list.rovingFocus.focus(peekValue)
+      }
+      peek?.close()
+    },
   }
 }

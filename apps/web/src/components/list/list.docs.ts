@@ -65,20 +65,27 @@ export const listDocs: ComponentDocs = {
   ListRowName,
   ListRowSubject,
 } from "@/components/list"
-import { useList } from "@/hooks/use-list"`,
+import { useList, useListRow } from "@/hooks/use-list"`,
     code: `const list = useList()
 
 <List aria-label="Records" {...list.getListProps()}>
-  <ListRow {...list.getRowProps("REC-104")}>
-    <ListRowLink href="/records/REC-104" {...list.getRowLinkProps("REC-104")}>
-      <ListRowSubject>
-        <ListRowName>Quarterly access review</ListRowName>
-      </ListRowSubject>
-    </ListRowLink>
-  </ListRow>
-</List>`,
+  <RecordRow list={list} />
+</List>
+
+function RecordRow({ list }) {
+  const row = useListRow(list, "REC-104")
+  return (
+    <ListRow {...row.rowProps}>
+      <ListRowLink href="/records/REC-104" {...row.linkProps}>
+        <ListRowSubject>
+          <ListRowName>Quarterly access review</ListRowName>
+        </ListRowSubject>
+      </ListRowLink>
+    </ListRow>
+  )
+}`,
     description:
-      "List holds no state: useList gives selection, peek, groups and keys through getters. Put one value in each ListRowFact, at most eight per row. Show the keyboard hints near the list and point aria-describedby at them.",
+      "List holds no state: useList gives the keys, and useListRow, useListGroup and useListPeek give each part its props. Put one value in each ListRowFact, at most eight per row. Show the keyboard hints near the list and point aria-describedby at them.",
   },
   composition: {
     name: "List",

@@ -420,6 +420,9 @@
       "type": "registry:hook",
       "title": "useControllableState",
       "description": "Holds a value the caller can control, keeping it itself until the caller passes one.",
+      "registryDependencies": [
+        "draekien/design-system/use-store"
+      ],
       "files": [
         {
           "path": "hooks/use-controllable-state.ts",
@@ -434,12 +437,30 @@
       }
     },
     {
+      "name": "use-store",
+      "type": "registry:hook",
+      "title": "useStore",
+      "description": "Holds a value outside React and re-renders only the components whose read of it changes.",
+      "files": [
+        {
+          "path": "hooks/use-store.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Import createStore, useStoreValue and useControllableStore from @/hooks/use-store. createStore(initial) returns a store with get, set and subscribe; useStoreValue(store, read) re-renders the component only when read() returns a different value; useControllableStore({ value, defaultValue, onChange }) returns a store the caller can control. Any object whose subscribe(listener) returns { unsubscribe }, such as a TanStack Table atom, can be read with useStoreValue. Playground: https://design-system.wpei.me/playground/hooks/use-store",
+      "meta": {
+        "status": "beta",
+        "a11yReviewed": null,
+        "critiqued": null
+      }
+    },
+    {
       "name": "use-selection",
       "type": "registry:hook",
       "title": "useSelection",
       "description": "Holds which items are selected in a list, a table or any set of items, with a group checkbox's checked and indeterminate states.",
       "registryDependencies": [
-        "draekien/design-system/use-controllable-state"
+        "draekien/design-system/use-store"
       ],
       "files": [
         {
@@ -447,7 +468,7 @@
           "type": "registry:hook"
         }
       ],
-      "docs": "Import useSelection from @/hooks/use-selection, spread getCheckboxProps(values) on a Checkbox, and bind selectionKeys.toggle and selectionKeys.clear with useKeyBindings to give the design rules' X, Shift+Space and Esc. Playground: https://design-system.wpei.me/playground/hooks/use-selection",
+      "docs": "Import useSelection from @/hooks/use-selection and pass the selection it returns to useIsSelected(selection, value) in each row and to useSelectionCheckbox(selection, values) for a group Checkbox, so only the rows whose state changed render again. Bind selectionKeys.toggle and selectionKeys.clear with useKeyBindings to give the design rules' X, Shift+Space and Esc. Playground: https://design-system.wpei.me/playground/hooks/use-selection",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
@@ -460,7 +481,7 @@
       "title": "useExpansion",
       "description": "Holds which groups, rows or sections are expanded.",
       "registryDependencies": [
-        "draekien/design-system/use-controllable-state"
+        "draekien/design-system/use-store"
       ],
       "files": [
         {
@@ -468,7 +489,7 @@
           "type": "registry:hook"
         }
       ],
-      "docs": "Import useExpansion from @/hooks/use-expansion and spread getTriggerProps(value) on the button that expands value; render the value's contents only while isExpanded(value). Bind expansionKeys with useKeyBindings for the arrow keys. Playground: https://design-system.wpei.me/playground/hooks/use-expansion",
+      "docs": "Import useExpansion from @/hooks/use-expansion, spread useExpansionTrigger(expansion, value) on the button that expands value, and render the value's contents only while useIsExpanded(expansion, value) is true. Bind expansionKeys with useKeyBindings for the arrow keys. Playground: https://design-system.wpei.me/playground/hooks/use-expansion",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
@@ -481,7 +502,7 @@
       "title": "usePeek",
       "description": "Holds the one item whose preview is open, so a click can still open the item's own page.",
       "registryDependencies": [
-        "draekien/design-system/use-controllable-state"
+        "draekien/design-system/use-store"
       ],
       "files": [
         {
@@ -489,7 +510,7 @@
           "type": "registry:hook"
         }
       ],
-      "docs": "Import usePeek from @/hooks/use-peek, spread getTriggerProps(value) on a peek button, and render the preview of peekValue. Bind peekKeys with useKeyBindings to give the design rules' Space and Esc. Playground: https://design-system.wpei.me/playground/hooks/use-peek",
+      "docs": "Import usePeek from @/hooks/use-peek, spread usePeekTrigger(peek, value) on a peek button, and render the preview of usePeekValue(peek). Bind peekKeys with useKeyBindings to give the design rules' Space and Esc. Playground: https://design-system.wpei.me/playground/hooks/use-peek",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
@@ -502,7 +523,7 @@
       "title": "useSort",
       "description": "Holds which column a table is sorted by and in which direction; it never sorts the rows.",
       "registryDependencies": [
-        "draekien/design-system/use-controllable-state"
+        "draekien/design-system/use-store"
       ],
       "files": [
         {
@@ -510,7 +531,7 @@
           "type": "registry:hook"
         }
       ],
-      "docs": "Import useSort from @/hooks/use-sort, spread getHeaderProps(column) on the header cell and getButtonProps(column) on its button, and sort your rows by sort yourself. Playground: https://design-system.wpei.me/playground/hooks/use-sort",
+      "docs": "Import useSort from @/hooks/use-sort, call useSortHeader(sort, column) in each header cell, spread its headerProps on the cell and its buttonProps on the cell's button, and sort your rows by useSortValue(sort) yourself. Playground: https://design-system.wpei.me/playground/hooks/use-sort",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
@@ -522,13 +543,16 @@
       "type": "registry:hook",
       "title": "useRovingFocus",
       "description": "Makes a set of items one tab stop and moves focus between them.",
+      "registryDependencies": [
+        "draekien/design-system/use-store"
+      ],
       "files": [
         {
           "path": "hooks/use-roving-focus.ts",
           "type": "registry:hook"
         }
       ],
-      "docs": "Import useRovingFocus from @/hooks/use-roving-focus, spread getContainerProps() on the element that holds the items and getItemProps(value) on each item, and call move from the keys in rovingFocusKeys through useKeyBindings. Playground: https://design-system.wpei.me/playground/hooks/use-roving-focus",
+      "docs": "Import useRovingFocus from @/hooks/use-roving-focus, spread getContainerProps() on the element that holds the items and useRovingItem(rovingFocus, value) on each item, and call move from the keys in rovingFocusKeys through useKeyBindings. Playground: https://design-system.wpei.me/playground/hooks/use-roving-focus",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
@@ -557,8 +581,9 @@
       "name": "use-list",
       "type": "registry:hook",
       "title": "useList",
-      "description": "Wires a list's selection, peek, expanded groups, single tab stop and the design rules' keys, closing peek on Esc before clearing the selection.",
+      "description": "Binds a list's keys and single tab stop to the selection, peek and groups you pass, closing peek on Esc before clearing the selection.",
       "registryDependencies": [
+        "draekien/design-system/use-store",
         "draekien/design-system/use-selection",
         "draekien/design-system/use-peek",
         "draekien/design-system/use-expansion",
@@ -571,7 +596,7 @@
           "type": "registry:hook"
         }
       ],
-      "docs": "Import useList from @/hooks/use-list and call it in the component that renders the List. Spread getListProps() on List, getRowProps(value) on each ListRow, getRowLinkProps(value) on its ListRowLink, getPeekTriggerProps(value) on its ListRowPeek, selection.getCheckboxProps(values) on each ListRowSelect, getGroupProps(value) and getGroupTriggerProps(value, values) on each ListGroup and its ListGroupTrigger, and getPeekProps() on ListPeek. Replace any key through keys, such as keys: { select: [\"X\"] }. Playground: https://design-system.wpei.me/playground/hooks/use-list",
+      "docs": "Import useList, useListRow, useListGroup and useListPeek from @/hooks/use-list. Pass useList the selection, peek and expansion from useSelection, usePeek and useExpansion, and spread getListProps() on List. Render each row in its own component: spread useListRow(list, value)'s rowProps on ListRow, linkProps on ListRowLink and peekTriggerProps on ListRowPeek, and useSelectionCheckbox(selection, [value]) on ListRowSelect. Spread useListGroup(list, value, values)'s groupProps on ListGroup and triggerProps on ListGroupTrigger, and useListPeek(list) on ListPeek. Leave a state out to leave its keys out; replace any key through keys, such as keys: { select: [\"X\"] }. Playground: https://design-system.wpei.me/playground/hooks/use-list",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,

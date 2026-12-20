@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-20",
+    "description": "useControllableState is built on useControllableStore from use-store, which installing it now also installs. Its options and return value do not change."
+  },
+  {
+    "date": "2026-12-20",
     "description": "Item introduced."
   }
 ]

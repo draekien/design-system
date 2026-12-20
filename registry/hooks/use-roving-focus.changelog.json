@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-20",
+    "description": "useRovingFocus returns one stable object, and moving the tab stop re-renders only the two items it moves between. Spread useRovingItem on each item and read the tab stop with useActiveValue. Every item is a tab stop until the items mount. Removed activeValue and getItemProps. setActive ignores a value no item in the container has, so the items always keep a tab stop."
+  },
+  {
+    "date": "2026-12-20",
     "description": "focus returns the value it focused, or null; move takes an optional from, the value to count next and previous from; adds setActive(value), which makes an item take Tab without focusing it. rovingFocusKeys adds parent (ArrowLeft) and action (Tab)."
   },
   {

@@ -39,50 +39,57 @@ import {
   ListRowSubject,
 } from "@/components/list"
 import { Status, StatusMedia, StatusName } from "@/components/status"
-import { useList } from "@/hooks/use-list"`,
+import { useList, useListRow } from "@/hooks/use-list"`,
     code: `const list = useList()
 
 <List aria-label="Records" {...list.getListProps()}>
-  <ListRow {...list.getRowProps("REC-104")}>
-    <ListRowLink href="/records/REC-104" {...list.getRowLinkProps("REC-104")}>
-      <ListRowSubject>
-        <ListRowMedia>
+  <RecordRow list={list} />
+</List>
+
+function RecordRow({ list }) {
+  const row = useListRow(list, "REC-104")
+  return (
+    <ListRow {...row.rowProps}>
+      <ListRowLink href="/records/REC-104" {...row.linkProps}>
+        <ListRowSubject>
+          <ListRowMedia>
+            <PreviewCard>
+              <PreviewCardTrigger>
+                <Status>
+                  <StatusMedia fill="half" />
+                  <StatusName>In review</StatusName>
+                </Status>
+              </PreviewCardTrigger>
+              <PreviewCardContent>
+                <CardSubject>
+                  <CardName>In review</CardName>
+                  <CardDescription>Since 3 Oct</CardDescription>
+                </CardSubject>
+              </PreviewCardContent>
+            </PreviewCard>
+          </ListRowMedia>
+          <ListRowName>Quarterly access review</ListRowName>
+        </ListRowSubject>
+        <ListRowFact>
           <PreviewCard>
             <PreviewCardTrigger>
-              <Status>
-                <StatusMedia fill="half" />
-                <StatusName>In review</StatusName>
-              </Status>
+              <Entity>
+                <EntityMedia>DP</EntityMedia>
+                <EntityName>Dev Patel</EntityName>
+              </Entity>
             </PreviewCardTrigger>
             <PreviewCardContent>
               <CardSubject>
-                <CardName>In review</CardName>
-                <CardDescription>Since 3 Oct</CardDescription>
+                <CardName>Dev Patel</CardName>
+                <CardDescription>Record owner · Platform</CardDescription>
               </CardSubject>
             </PreviewCardContent>
           </PreviewCard>
-        </ListRowMedia>
-        <ListRowName>Quarterly access review</ListRowName>
-      </ListRowSubject>
-      <ListRowFact>
-        <PreviewCard>
-          <PreviewCardTrigger>
-            <Entity>
-              <EntityMedia>DP</EntityMedia>
-              <EntityName>Dev Patel</EntityName>
-            </Entity>
-          </PreviewCardTrigger>
-          <PreviewCardContent>
-            <CardSubject>
-              <CardName>Dev Patel</CardName>
-              <CardDescription>Record owner · Platform</CardDescription>
-            </CardSubject>
-          </PreviewCardContent>
-        </PreviewCard>
-      </ListRowFact>
-    </ListRowLink>
-  </ListRow>
-</List>`,
+        </ListRowFact>
+      </ListRowLink>
+    </ListRow>
+  )
+}`,
     description:
       "Use a list when people scan for one record, and a table when they compare values down a column.",
   },

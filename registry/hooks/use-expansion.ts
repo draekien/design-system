@@ -1,4 +1,5 @@
-import { useControllableState } from "@/hooks/use-controllable-state"
+import * as React from "react"
+import { type Subscribable, useControllableStore, useStoreValue } from "@/hooks/use-store"
 
 /** The keys that expand and collapse a group: → expands, ← collapses, Enter or Space toggles. */
 export const expansionKeys = {
@@ -21,54 +22,81 @@ export type ExpansionTriggerProps = {
   onClick: () => void
 }
 
-/** What {@link useExpansion} returns. */
-export type Expansion = {
-  expandedValues: ReadonlyArray<string>
+/**
+ * What {@link useExpansion} returns: the same object on every render. Its reads return what is
+ * expanded at the moment they are called, so call them in handlers; in render, read it through
+ * {@link useIsExpanded} or {@link useExpansionTrigger}, which render again when it changes.
+ */
+export type Expansion = Subscribable & {
+  getExpandedValues: () => ReadonlyArray<string>
   isExpanded: (value: string) => boolean
   setExpanded: (value: string, isExpanded: boolean) => void
   toggle: (value: string) => void
-  getTriggerProps: (value: string) => ExpansionTriggerProps
 }
 
-/** Holds which groups, rows or sections are expanded. */
+/**
+ * Holds which groups, rows or sections are expanded. A change renders again only the components
+ * that read a value it changed.
+ */
 export function useExpansion({
-  expandedValues: expandedValuesProp,
+  expandedValues,
   defaultExpandedValues = [],
   onExpandedValuesChange,
 }: UseExpansionOptions = {}): Expansion {
-  const [expandedValues, setExpandedValues] = useControllableState({
-    value: expandedValuesProp,
+  const store = useControllableStore({
+    value: expandedValues,
     defaultValue: defaultExpandedValues,
     onChange: onExpandedValuesChange,
   })
-  const isExpanded = (value: string) => expandedValues.includes(value)
 
-  function setExpanded(value: string, expand: boolean) {
-    if (isExpanded(value) === expand) {
-      return
+  return React.useMemo(() => {
+    let cached: { values: ReadonlyArray<string>; set: ReadonlySet<string> } | null = null
+    function isExpanded(value: string): boolean {
+      const values = store.get()
+      if (cached?.values !== values) {
+        cached = { values, set: new Set(values) }
+      }
+      return cached.set.has(value)
     }
-    setExpandedValues((previous) =>
-      expand
-        ? [...previous.filter((expanded) => expanded !== value), value]
-        : previous.filter((expanded) => expanded !== value)
-    )
-  }
+    return {
+      subscribe: store.subscribe,
+      getExpandedValues: store.get,
+      isExpanded,
+      setExpanded: (value, expand) => {
+        if (isExpanded(value) === expand) {
+          return
+        }
+        store.set((previous) =>
+          expand
+            ? [...previous.filter((expanded) => expanded !== value), value]
+            : previous.filter((expanded) => expanded !== value)
+        )
+      },
+      toggle: (value) =>
+        store.set((previous) =>
+          previous.includes(value)
+            ? previous.filter((expanded) => expanded !== value)
+            : [...previous, value]
+        ),
+    }
+  }, [store])
+}
 
-  const toggle = (value: string) =>
-    setExpandedValues((previous) =>
-      previous.includes(value)
-        ? previous.filter((expanded) => expanded !== value)
-        : [...previous, value]
-    )
+/** Whether `value` is expanded, rendering again only when that changes. */
+export function useIsExpanded(
+  expansion: Pick<Expansion, "subscribe" | "isExpanded">,
+  value: string
+): boolean {
+  return useStoreValue(expansion, () => expansion.isExpanded(value))
+}
 
+/** Props for the control that expands `value`, rendering again only when `value` expands or collapses. */
+export function useExpansionTrigger(
+  expansion: Pick<Expansion, "subscribe" | "isExpanded" | "toggle">,
+  value: string
+): ExpansionTriggerProps {
   return {
-    expandedValues,
-    isExpanded,
-    setExpanded,
-    toggle,
-    getTriggerProps: (value) => ({
-      "aria-expanded": isExpanded(value),
-      onClick: () => toggle(value),
-    }),
+    "aria-expanded": useIsExpanded(expansion, value),
+    onClick: () => expansion.toggle(value),
   }
 }

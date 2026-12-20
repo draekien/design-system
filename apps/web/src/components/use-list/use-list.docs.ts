@@ -10,16 +10,29 @@ const sources = import.meta.glob<string>("./*.tsx", {
 export const useListDocs: LibDocs = {
   kind: "lib",
   usage: {
-    imports: `import { useList } from "@/hooks/use-list"`,
-    code: `const list = useList()
+    imports: `import { useList, useListRow } from "@/hooks/use-list"
+import { usePeek } from "@/hooks/use-peek"
+import { useSelection, useSelectionCheckbox } from "@/hooks/use-selection"`,
+    code: `const selection = useSelection()
+const peek = usePeek()
+const list = useList({ selection, peek })
 
 <List aria-label="Records" {...list.getListProps()}>
-  <ListRow {...list.getRowProps(record.id)}>
-    <ListRowSelect label="Select" {...list.selection.getCheckboxProps([record.id])} />
-    <ListRowLink href={record.href} {...list.getRowLinkProps(record.id)}>…</ListRowLink>
-  </ListRow>
-</List>`,
-    description: `listKeys holds the design rules' keys. Pass keys to replace one, such as keys: { select: ["X"] }, or [] to turn it off. Leave a getter off a part to leave its behaviour out.`,
+  {records.map((record) => (
+    <RecordRow key={record.id} list={list} selection={selection} record={record} />
+  ))}
+</List>
+
+function RecordRow({ list, selection, record }) {
+  const row = useListRow(list, record.id)
+  return (
+    <ListRow {...row.rowProps}>
+      <ListRowSelect label="Select" {...useSelectionCheckbox(selection, [record.id])} />
+      <ListRowLink href={record.href} {...row.linkProps}>…</ListRowLink>
+    </ListRow>
+  )
+}`,
+    description: `Render each row in its own component, so a change renders again only the rows it touches. Leave a state out of useList to leave its keys out. Pass keys to replace one, such as keys: { select: ["X"] }, or [] to turn it off.`,
   },
   examples: [
     {
@@ -34,8 +47,8 @@ export const useListDocs: LibDocs = {
     {
       kind: "function",
       name: "useList",
-      signature: `useList({ selectedValues?, defaultSelectedValues?, onSelectedValuesChange?, peekValue?, defaultPeekValue?, onPeekValueChange?, expandedValues?, defaultExpandedValues?, onExpandedValuesChange?, keys? }): ListInstance`,
-      description: `Holds a list's selection, peek and expanded groups as selection, peek and expansion, makes it one tab stop through rovingFocus, and coordinates them: Esc closes peek before it clears the selection, and collapsing a group closes peek on a row inside it.`,
+      signature: `useList({ selection?, peek?, expansion?, keys? }): ListInstance`,
+      description: `Makes a list one tab stop and binds the design rules' keys to the selection, peek and expansion you pass, coordinating them: Esc closes peek before it clears the selection, and collapsing a group closes peek on a row inside it. It never renders again when they change.`,
     },
     {
       kind: "function",
@@ -45,38 +58,26 @@ export const useListDocs: LibDocs = {
     },
     {
       kind: "function",
-      name: "getRowProps",
-      signature: `list.getRowProps(value: string): { selected, peeked }`,
-      description: `Props for ListRow.`,
+      name: "setExpanded",
+      signature: `list.setExpanded(value: string, expanded: boolean): void`,
+      description: `Expands or collapses a group; collapsing it closes peek on a row inside it.`,
     },
     {
       kind: "function",
-      name: "getRowLinkProps",
-      signature: `list.getRowLinkProps(value: string): { tabIndex, aria-expanded, aria-keyshortcuts, onFocus, onKeyDown, … }`,
-      description: `Props for ListRowLink, the row's focus target, with the list's keys.`,
+      name: "useListRow",
+      signature: `useListRow(list: ListInstance, value: string): { rowProps, linkProps, peekTriggerProps }`,
+      description: `Props for ListRow, ListRowLink and ListRowPeek; a press on ListRowPeek focuses the row, then toggles its peek. Renders again only when the row's selection, peek or tab stop changes.`,
     },
     {
       kind: "function",
-      name: "getPeekTriggerProps",
-      signature: `list.getPeekTriggerProps(value: string): { aria-expanded, onClick }`,
-      description: `Props for ListRowPeek: a press focuses the row, then toggles its peek.`,
+      name: "useListGroup",
+      signature: `useListGroup(list: ListInstance, value: string, values: ReadonlyArray<string>): { groupProps, triggerProps }`,
+      description: `Props for ListGroup and ListGroupTrigger; values are the group's rows, which X on the header selects together. Without an expansion every group is expanded.`,
     },
     {
       kind: "function",
-      name: "getGroupProps",
-      signature: `list.getGroupProps(value: string): { expanded }`,
-      description: `Props for ListGroup.`,
-    },
-    {
-      kind: "function",
-      name: "getGroupTriggerProps",
-      signature: `list.getGroupTriggerProps(value: string, values: ReadonlyArray<string>): { tabIndex, aria-expanded, onClick, onKeyDown, … }`,
-      description: `Props for ListGroupTrigger; values are the group's rows, which X on the header selects together.`,
-    },
-    {
-      kind: "function",
-      name: "getPeekProps",
-      signature: `list.getPeekProps(): { open, anchor, onOpenChange, ref }`,
+      name: "useListPeek",
+      signature: `useListPeek(list: ListInstance): { open, anchor, onOpenChange, ref }`,
       description: `Props for ListPeek: it sits under the peeked row and closes on a press outside the list.`,
     },
   ],

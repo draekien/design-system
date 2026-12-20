@@ -6,17 +6,6 @@ import {
   EntityName,
 } from "@workspace/registry/components/entity.tsx"
 import { Figure } from "@workspace/registry/components/figure.tsx"
-import {
-  List,
-  ListRow,
-  ListRowFact,
-  ListRowId,
-  ListRowLink,
-  ListRowMedia,
-  ListRowName,
-  ListRowSelect,
-  ListRowSubject,
-} from "@workspace/registry/components/list.tsx"
 import { Meter } from "@workspace/registry/components/meter.tsx"
 import {
   PreviewCard,
@@ -30,8 +19,7 @@ import {
   StatusMedia,
   StatusName,
 } from "@workspace/registry/components/status.tsx"
-import { useList } from "@workspace/registry/hooks/use-list.ts"
-import * as React from "react"
+import type * as React from "react"
 import { avatarSources } from "../components/avatar/avatar.docs.ts"
 import { AvatarPicture } from "../components/avatar/avatar-picture.tsx"
 import { bulletSources } from "../components/bullet/bullet.docs.ts"
@@ -55,85 +43,12 @@ import { toastSources } from "../components/toast/toast.docs.ts"
 import { ToastTypes } from "../components/toast/toast-types.tsx"
 import { tooltipSources } from "../components/tooltip/tooltip.docs.ts"
 import { TooltipShortcutExample } from "../components/tooltip/tooltip-shortcut.tsx"
+import { ListPreview } from "./list-preview.tsx"
 
 export type ComponentSpecimen = {
   fileName: string
   code: string
   Preview: () => React.ReactElement
-}
-
-const listRecords = [
-  {
-    id: "REC-101",
-    name: "Vendor onboarding checklist",
-    fill: "none",
-    status: "Draft",
-    owner: { initials: "MO", name: "Mira Okafor" },
-  },
-  {
-    id: "REC-104",
-    name: "Quarterly access review",
-    fill: "half",
-    status: "In review",
-    owner: { initials: "DP", name: "Dev Patel" },
-  },
-  {
-    id: "REC-109",
-    name: "Data retention policy",
-    fill: "full",
-    status: "Approved",
-    owner: { initials: "AL", name: "Ana Lim" },
-  },
-] as const
-
-function ListPreview() {
-  const list = useList()
-  const hintId = React.useId()
-  return (
-    <div className="w-full">
-      <List aria-label="Records" aria-describedby={hintId} {...list.getListProps()}>
-        {listRecords.map((record) => (
-          <ListRow key={record.id} {...list.getRowProps(record.id)}>
-            <ListRowSelect
-              label="Select"
-              shortcut="X"
-              {...list.selection.getCheckboxProps([record.id])}
-            />
-            <ListRowLink href={`#${record.id}`} {...list.getRowLinkProps(record.id)}>
-              <ListRowSubject>
-                <ListRowMedia>
-                  <PreviewCard>
-                    <PreviewCardTrigger>
-                      <Status>
-                        <StatusMedia fill={record.fill} />
-                        <StatusName>{record.status}</StatusName>
-                      </Status>
-                    </PreviewCardTrigger>
-                    <PreviewCardContent>
-                      <CardSubject>
-                        <CardName>{record.status}</CardName>
-                      </CardSubject>
-                    </PreviewCardContent>
-                  </PreviewCard>
-                </ListRowMedia>
-                <ListRowId narrow="hide">{record.id}</ListRowId>
-                <ListRowName>{record.name}</ListRowName>
-              </ListRowSubject>
-              <ListRowFact narrow="abbreviate">
-                <Entity>
-                  <EntityMedia>{record.owner.initials}</EntityMedia>
-                  <EntityName>{record.owner.name}</EntityName>
-                </Entity>
-              </ListRowFact>
-            </ListRowLink>
-          </ListRow>
-        ))}
-      </List>
-      <p id={hintId} className="px-2 pt-3 text-muted-foreground text-xs">
-        ↑ ↓ move between rows · X selects the focused row
-      </p>
-    </div>
-  )
 }
 
 const listCode = `import { CardName, CardSubject } from "@/components/card"
@@ -151,7 +66,8 @@ import {
   ListRowSubject,
 } from "@/components/list"
 import { Status, StatusMedia, StatusName } from "@/components/status"
-import { useList } from "@/hooks/use-list"
+import { type ListInstance, useList, useListRow } from "@/hooks/use-list"
+import { type Selection, useSelection, useSelectionCheckbox } from "@/hooks/use-selection"
 import * as React from "react"
 
 const records = [
@@ -179,50 +95,66 @@ const records = [
 ] as const
 
 export function ListExample() {
-  const list = useList()
+  const selection = useSelection()
+  const list = useList({ selection })
   const hintId = React.useId()
   return (
     <>
       <List aria-label="Records" aria-describedby={hintId} {...list.getListProps()}>
         {records.map((record) => (
-          <ListRow key={record.id} {...list.getRowProps(record.id)}>
-            <ListRowSelect
-              label="Select"
-              shortcut="X"
-              {...list.selection.getCheckboxProps([record.id])}
-            />
-            <ListRowLink href={\`/records/\${record.id}\`} {...list.getRowLinkProps(record.id)}>
-              <ListRowSubject>
-                <ListRowMedia>
-                  <PreviewCard>
-                    <PreviewCardTrigger>
-                      <Status>
-                        <StatusMedia fill={record.fill} />
-                        <StatusName>{record.status}</StatusName>
-                      </Status>
-                    </PreviewCardTrigger>
-                    <PreviewCardContent>
-                      <CardSubject>
-                        <CardName>{record.status}</CardName>
-                      </CardSubject>
-                    </PreviewCardContent>
-                  </PreviewCard>
-                </ListRowMedia>
-                <ListRowId narrow="hide">{record.id}</ListRowId>
-                <ListRowName>{record.name}</ListRowName>
-              </ListRowSubject>
-              <ListRowFact narrow="abbreviate">
-                <Entity>
-                  <EntityMedia>{record.owner.initials}</EntityMedia>
-                  <EntityName>{record.owner.name}</EntityName>
-                </Entity>
-              </ListRowFact>
-            </ListRowLink>
-          </ListRow>
+          <RecordRow key={record.id} list={list} selection={selection} record={record} />
         ))}
       </List>
       <p id={hintId}>↑ ↓ move between rows · X selects the focused row</p>
     </>
+  )
+}
+
+function RecordRow({
+  list,
+  selection,
+  record,
+}: {
+  list: ListInstance
+  selection: Selection
+  record: (typeof records)[number]
+}) {
+  const row = useListRow(list, record.id)
+  return (
+    <ListRow {...row.rowProps}>
+      <ListRowSelect
+        label="Select"
+        shortcut="X"
+        {...useSelectionCheckbox(selection, [record.id])}
+      />
+      <ListRowLink href={\`/records/\${record.id}\`} {...row.linkProps}>
+        <ListRowSubject>
+          <ListRowMedia>
+            <PreviewCard>
+              <PreviewCardTrigger>
+                <Status>
+                  <StatusMedia fill={record.fill} />
+                  <StatusName>{record.status}</StatusName>
+                </Status>
+              </PreviewCardTrigger>
+              <PreviewCardContent>
+                <CardSubject>
+                  <CardName>{record.status}</CardName>
+                </CardSubject>
+              </PreviewCardContent>
+            </PreviewCard>
+          </ListRowMedia>
+          <ListRowId narrow="hide">{record.id}</ListRowId>
+          <ListRowName>{record.name}</ListRowName>
+        </ListRowSubject>
+        <ListRowFact narrow="abbreviate">
+          <Entity>
+            <EntityMedia>{record.owner.initials}</EntityMedia>
+            <EntityName>{record.owner.name}</EntityName>
+          </Entity>
+        </ListRowFact>
+      </ListRowLink>
+    </ListRow>
   )
 }
 `

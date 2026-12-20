@@ -1,6 +1,11 @@
 import * as React from "react"
 import { Button } from "@/components/button.tsx"
-import { useExpansion } from "@/hooks/use-expansion.ts"
+import {
+  type Expansion,
+  useExpansion,
+  useExpansionTrigger,
+  useIsExpanded,
+} from "@/hooks/use-expansion.ts"
 
 const groups = [
   { value: "in-review", name: "In review", records: ["Quarterly access review"] },
@@ -10,28 +15,37 @@ const groups = [
 
 export function UseExpansionGroups(): React.ReactElement {
   const expansion = useExpansion({ defaultExpandedValues: ["in-review"] })
-  const id = React.useId()
   return (
     <div className="flex flex-col gap-related text-sm">
       {groups.map((group) => (
-        <section key={group.value} className="flex flex-col gap-related">
-          <Button
-            variant="ghost"
-            size="sm"
-            aria-controls={`${id}-${group.value}`}
-            {...expansion.getTriggerProps(group.value)}
-          >
-            {group.name}
-          </Button>
-          <ul id={`${id}-${group.value}`} hidden={!expansion.isExpanded(group.value)}>
-            {group.records.map((record) => (
-              <li key={record} className="px-2">
-                {record}
-              </li>
-            ))}
-          </ul>
-        </section>
+        <Group key={group.value} expansion={expansion} group={group} />
       ))}
     </div>
+  )
+}
+
+function Group({
+  expansion,
+  group,
+}: {
+  expansion: Expansion
+  group: (typeof groups)[number]
+}): React.ReactElement {
+  const id = React.useId()
+  const trigger = useExpansionTrigger(expansion, group.value)
+  const isExpanded = useIsExpanded(expansion, group.value)
+  return (
+    <section className="flex flex-col gap-related">
+      <Button variant="ghost" size="sm" aria-controls={id} {...trigger}>
+        {group.name}
+      </Button>
+      <ul id={id} hidden={!isExpanded}>
+        {group.records.map((record) => (
+          <li key={record} className="px-2">
+            {record}
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }

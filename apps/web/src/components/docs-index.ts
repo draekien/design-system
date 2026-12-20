@@ -27,6 +27,7 @@ import { usePeekDocs } from "./use-peek/use-peek.docs.ts"
 import { useRovingFocusDocs } from "./use-roving-focus/use-roving-focus.docs.ts"
 import { useSelectionDocs } from "./use-selection/use-selection.docs.ts"
 import { useSortDocs } from "./use-sort/use-sort.docs.ts"
+import { useStoreDocs } from "./use-store/use-store.docs.ts"
 
 export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   avatar: avatarDocs,
@@ -57,6 +58,7 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   "use-expansion": useExpansionDocs,
   "use-selection": useSelectionDocs,
   "use-controllable-state": useControllableStateDocs,
+  "use-store": useStoreDocs,
 }
 export function requireItemDocs(name: string): ItemDocs {
   const docs = itemDocs[name]

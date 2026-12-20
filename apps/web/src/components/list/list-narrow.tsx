@@ -10,7 +10,7 @@ import {
   ListRowSubject,
 } from "@/components/list.tsx"
 import { RelativeTime } from "@/components/relative-time.tsx"
-import { useList } from "@/hooks/use-list.ts"
+import { type ListInstance, useList, useListRow } from "@/hooks/use-list.ts"
 
 const invoices = [
   {
@@ -33,26 +33,39 @@ export function ListNarrow(): React.ReactElement {
     <div className="w-full max-w-xs">
       <List aria-label="Invoices" {...list.getListProps()}>
         {invoices.map((invoice) => (
-          <ListRow key={invoice.id} {...list.getRowProps(invoice.id)}>
-            <ListRowLink href={`#${invoice.id}`} {...list.getRowLinkProps(invoice.id)}>
-              <ListRowSubject>
-                <ListRowId narrow="hide">{invoice.id}</ListRowId>
-                <ListRowName>{invoice.name}</ListRowName>
-              </ListRowSubject>
-              <ListRowFact narrow="abbreviate">
-                <Figure
-                  value={invoice.total}
-                  format={{ style: "currency", currency: "AUD" }}
-                  locale="en-AU"
-                />
-              </ListRowFact>
-              <ListRowFact narrow="hide">
-                <RelativeTime dateTime={invoice.issued} now="2026-10-15T11:12:00Z" />
-              </ListRowFact>
-            </ListRowLink>
-          </ListRow>
+          <InvoiceRow key={invoice.id} list={list} invoice={invoice} />
         ))}
       </List>
     </div>
+  )
+}
+
+function InvoiceRow({
+  list,
+  invoice,
+}: {
+  list: ListInstance
+  invoice: (typeof invoices)[number]
+}): React.ReactElement {
+  const row = useListRow(list, invoice.id)
+  return (
+    <ListRow {...row.rowProps}>
+      <ListRowLink href={`#${invoice.id}`} {...row.linkProps}>
+        <ListRowSubject>
+          <ListRowId narrow="hide">{invoice.id}</ListRowId>
+          <ListRowName>{invoice.name}</ListRowName>
+        </ListRowSubject>
+        <ListRowFact narrow="abbreviate">
+          <Figure
+            value={invoice.total}
+            format={{ style: "currency", currency: "AUD" }}
+            locale="en-AU"
+          />
+        </ListRowFact>
+        <ListRowFact narrow="hide">
+          <RelativeTime dateTime={invoice.issued} now="2026-10-15T11:12:00Z" />
+        </ListRowFact>
+      </ListRowLink>
+    </ListRow>
   )
 }

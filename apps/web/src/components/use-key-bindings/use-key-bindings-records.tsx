@@ -1,9 +1,19 @@
 import type * as React from "react"
 import { Checkbox } from "@/components/checkbox.tsx"
 import { useKeyBindings } from "@/hooks/use-key-bindings.ts"
-import { peekKeys, usePeek } from "@/hooks/use-peek.ts"
-import { rovingFocusKeys, useRovingFocus } from "@/hooks/use-roving-focus.ts"
-import { selectionKeys, useSelection } from "@/hooks/use-selection.ts"
+import { type Peek, peekKeys, usePeek, usePeekValue } from "@/hooks/use-peek.ts"
+import {
+  type RovingFocus,
+  rovingFocusKeys,
+  useRovingFocus,
+  useRovingItem,
+} from "@/hooks/use-roving-focus.ts"
+import {
+  type Selection,
+  selectionKeys,
+  useSelection,
+  useSelectionCheckbox,
+} from "@/hooks/use-selection.ts"
 
 const records = [
   { id: "REC-104", title: "Quarterly access review", owner: "Mira Okafor" },
@@ -15,48 +25,84 @@ export function UseKeyBindingsRecords(): React.ReactElement {
   const roving = useRovingFocus()
   const selection = useSelection()
   const peek = usePeek()
-  const active = roving.activeValue
   const keys = useKeyBindings([
     { keys: rovingFocusKeys.next, run: () => roving.move("next") },
     { keys: rovingFocusKeys.previous, run: () => roving.move("previous") },
-    { keys: selectionKeys.toggle, run: () => active !== null && selection.toggle([active]) },
-    { keys: peekKeys.toggle, run: () => active !== null && peek.toggle(active) },
+    {
+      keys: selectionKeys.toggle,
+      run: () => {
+        const active = roving.getActiveValue()
+        if (active !== null) {
+          selection.toggle([active])
+        }
+      },
+    },
+    {
+      keys: peekKeys.toggle,
+      run: () => {
+        const active = roving.getActiveValue()
+        if (active !== null) {
+          peek.toggle(active)
+        }
+      },
+    },
     {
       keys: peekKeys.close,
       preventDefault: false,
-      run: () => (peek.peekValue === null ? selection.clear() : peek.close()),
+      run: () => (peek.getPeekValue() === null ? selection.clear() : peek.close()),
     },
   ])
-  const peeked = records.find((record) => peek.isPeeked(record.id))
   return (
     <div className="flex flex-col gap-related text-sm">
       <ul
         aria-label="Records"
         className="flex flex-col gap-related"
         {...roving.getContainerProps()}
+        {...keys}
       >
         {records.map((record) => (
-          <li key={record.id} className="flex items-center gap-related">
-            <Checkbox
-              aria-label={`Select ${record.title}`}
-              tabIndex={-1}
-              {...selection.getCheckboxProps([record.id])}
-            />
-            <a
-              href={`#${record.id}`}
-              className="underline"
-              aria-keyshortcuts="X Shift+Space Space Escape"
-              {...roving.getItemProps(record.id)}
-              {...keys}
-            >
-              {record.title}
-            </a>
-          </li>
+          <RecordRow key={record.id} roving={roving} selection={selection} record={record} />
         ))}
       </ul>
-      <section aria-label="Peek" hidden={peeked === undefined}>
-        {peeked === undefined ? null : `${peeked.id} · Owner ${peeked.owner}`}
-      </section>
+      <PeekPanel peek={peek} />
     </div>
+  )
+}
+
+function RecordRow({
+  roving,
+  selection,
+  record,
+}: {
+  roving: RovingFocus
+  selection: Selection
+  record: (typeof records)[number]
+}): React.ReactElement {
+  return (
+    <li className="flex items-center gap-related">
+      <Checkbox
+        aria-label={`Select ${record.title}`}
+        tabIndex={-1}
+        {...useSelectionCheckbox(selection, [record.id])}
+      />
+      <a
+        href={`#${record.id}`}
+        className="underline"
+        aria-keyshortcuts="X Shift+Space Space Escape"
+        {...useRovingItem(roving, record.id)}
+      >
+        {record.title}
+      </a>
+    </li>
+  )
+}
+
+function PeekPanel({ peek }: { peek: Peek }): React.ReactElement {
+  const peekValue = usePeekValue(peek)
+  const peeked = records.find((record) => record.id === peekValue)
+  return (
+    <section aria-label="Peek" hidden={peeked === undefined}>
+      {peeked === undefined ? null : `${peeked.id} · Owner ${peeked.owner}`}
+    </section>
   )
 }

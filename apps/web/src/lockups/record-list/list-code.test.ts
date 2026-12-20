@@ -3,12 +3,13 @@ import { recordsDataset } from "./datasets.tsx"
 import { listCode, listStatesCode } from "./list-code.ts"
 
 describe("listCode", () => {
-  it("wires the list, its groups and its rows through useList", () => {
+  it("wires the list through useList and each group, row and peek through its own hook", () => {
     const code = listCode(recordsDataset, new Set())
 
-    expect(code).toContain('import { useList } from "@/hooks/use-list"')
-    expect(code).toContain("{...list.getRowLinkProps(record.id)}")
-    expect(code).toContain('<ListPeek aria-label="Peek" {...list.getPeekProps()}>')
+    expect(code).toContain("const list = useList({ selection, peek, expansion })")
+    expect(code).toContain("const row = useListRow(list, record.id)")
+    expect(code).toContain("{...row.linkProps}")
+    expect(code).toContain('<ListPeek aria-label="Peek" {...useListPeek(list)}>')
   })
 
   it("renders the peeked record in a ListPeek inside the list", () => {
@@ -16,7 +17,7 @@ describe("listCode", () => {
 
     expect(code).toContain("  ListPeek,\n")
     expect(code).toContain(
-      '<Link to="/records/$id" params={{ id: peekValue }}>\n            Open {peekValue}'
+      '<Link to="/records/$id" params={{ id: peekValue }}>\n          Open {peekValue}'
     )
   })
 
@@ -24,7 +25,8 @@ describe("listCode", () => {
     const code = listCode(recordsDataset, new Set())
 
     expect(code).toContain("const values = group.records.map((record) => record.id)")
-    expect(code).toContain("<ListGroupTrigger {...list.getGroupTriggerProps(group.value, values)}>")
+    expect(code).toContain("useListGroup(list, group.value, values)")
+    expect(code).toContain("<ListGroupTrigger {...triggerProps}>")
     expect(code).toContain("<ListGroupCount>{group.records.length}</ListGroupCount>")
     expect(code).toContain('<ListGroupAdd label="Add" onClick={() => onAdd(group.value)} />')
     expect(code).toContain("{group.records.map((record) => (")
@@ -43,8 +45,11 @@ describe("listCode", () => {
     expect(code.indexOf("<ListRowMedia />")).toBeLessThan(code.indexOf("<ListRowId"))
   })
 
-  it("drops the header checkbox when selection is hidden", () => {
-    expect(listCode(recordsDataset, new Set(["select"]))).not.toContain("ListRowSelect")
+  it("drops the checkboxes and the selection when selection is hidden", () => {
+    const code = listCode(recordsDataset, new Set(["select"]))
+
+    expect(code).not.toContain("ListRowSelect")
+    expect(code).not.toContain("useSelection")
   })
 })
 
