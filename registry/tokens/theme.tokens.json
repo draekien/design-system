@@ -485,6 +485,10 @@
       "toast": {
         "$type": "number",
         "$value": 60
+      },
+      "tooltip": {
+        "$type": "number",
+        "$value": 70
       }
     },
     "container": {

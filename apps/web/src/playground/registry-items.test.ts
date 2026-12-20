@@ -25,6 +25,7 @@ describe("componentItems", () => {
       "meter",
       "relative-time",
       "preview-card",
+      "tooltip",
       "card",
       "checkbox",
       "chip",

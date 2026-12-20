@@ -13,9 +13,9 @@ import { Link } from "@tanstack/react-router"
 import { fixtureStates } from "@workspace/fixtures/state.ts"
 import * as React from "react"
 import { Button } from "@/components/button.tsx"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
 import type { LockupDocs } from "../components/item-docs.ts"
-import { ActionTooltip } from "../lockups/action-tooltip.tsx"
 import type { Lockup } from "../lockups/lockups.ts"
 import { CanvasFrame, type CanvasMessageSearch, type CanvasRoute } from "./canvas-frame.tsx"
 import { CodeBlock } from "./code-block.tsx"
@@ -403,20 +403,25 @@ function CanvasToolbar({
             Custom theme
           </Link>
         )}
-        <ActionTooltip label={`Switch to ${nextMode} mode`}>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => savePlaygroundTheme({ ...theme, mode: nextMode })}
-            aria-label={`Switch to ${nextMode} mode`}
-          >
-            <HugeiconsIcon
-              icon={theme.mode === "dark" ? Moon02Icon : Sun03Icon}
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-          </Button>
-        </ActionTooltip>
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => savePlaygroundTheme({ ...theme, mode: nextMode })}
+                aria-label={`Switch to ${nextMode} mode`}
+              >
+                <HugeiconsIcon
+                  icon={theme.mode === "dark" ? Moon02Icon : Sun03Icon}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </Button>
+            }
+          />
+          <TooltipContent>{`Switch to ${nextMode} mode`}</TooltipContent>
+        </Tooltip>
       </div>
     </div>
   )

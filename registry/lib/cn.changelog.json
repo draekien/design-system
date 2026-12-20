@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-20",
+    "description": "Merges the class for the new tooltip layer token, z-tooltip."
+  },
+  {
     "date": "2026-12-13",
     "description": "Merges the classes for the new tokens: duration-streak, duration-hold, duration-shimmer and the streak colour (bg-streak, text-streak)."
   },

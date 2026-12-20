@@ -193,7 +193,12 @@ export function GroupHeader({
   return (
     <ListGroupHeader data-anchor={anchors?.get("group-header")} className={className}>
       {!hidden.has("select") && (
-        <ListRowSelect className={revealClassName} data-anchor={anchors?.get("group-select")} />
+        <ListRowSelect
+          label="Select group"
+          shortcut="X"
+          className={revealClassName}
+          data-anchor={anchors?.get("group-select")}
+        />
       )}
       <ListGroupTrigger data-anchor={anchors?.get("group-trigger")}>
         <GroupName group={group} anchor={anchors?.get("group-name")} />
@@ -202,6 +207,7 @@ export function GroupHeader({
         </ListGroupCount>
       </ListGroupTrigger>
       <ListGroupAdd
+        label="Add"
         className={revealClassName}
         data-anchor={anchors?.get("group-add")}
         onClick={onAdd}
@@ -221,7 +227,7 @@ export function LoadingGroupHeader({
 }) {
   return (
     <ListRowLoading data-anchor={anchor}>
-      {!hidden.has("select") && <ListRowSelect />}
+      {!hidden.has("select") && <ListRowSelect label="Select" />}
       <ListGroupTrigger>
         <GroupName group={group} />
         <ListGroupCount>{group.items.length}</ListGroupCount>
@@ -269,7 +275,12 @@ export function RowParts<TItem>({
   return (
     <>
       {!hidden.has("select") && (
-        <ListRowSelect className={selectClassName} data-anchor={anchors?.get("select")} />
+        <ListRowSelect
+          label="Select"
+          shortcut="X"
+          className={selectClassName}
+          data-anchor={anchors?.get("select")}
+        />
       )}
       <ListRowLink
         href={`#${value}`}

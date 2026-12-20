@@ -264,7 +264,7 @@ describe("render", () => {
             <ListGroupTrigger render={<a href="#approved" />}>
               <ListGroupName>Approved</ListGroupName>
             </ListGroupTrigger>
-            <ListGroupAdd render={<a href="#add" />} onClick={onAdd} />
+            <ListGroupAdd label="Add" render={<a href="#add" />} onClick={onAdd} />
           </ListGroupHeader>
           <ListGroupRows>
             <ListRow value="r1">
@@ -273,7 +273,7 @@ describe("render", () => {
                   <ListRowName>Quarterly audit</ListRowName>
                 </ListRowSubject>
               </ListRowLink>
-              <ListRowPeek render={<a href="#peek" />} />
+              <ListRowPeek label="Peek" render={<a href="#peek" />} />
             </ListRow>
           </ListGroupRows>
         </ListGroup>
@@ -281,7 +281,7 @@ describe("render", () => {
     )
 
     await userEvent.click(screen.getByRole("link", { name: "Approved" }))
-    await userEvent.click(screen.getByRole("link", { name: "Add to Approved" }))
+    await userEvent.click(screen.getByRole("link", { name: "Add Approved" }))
     await userEvent.click(screen.getByRole("link", { name: "Peek Quarterly audit" }))
 
     expect(onExpandedValuesChange).toHaveBeenCalledWith(["approved"])

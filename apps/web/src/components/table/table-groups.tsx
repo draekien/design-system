@@ -65,7 +65,7 @@ export function TableGroups(): React.ReactElement {
                 values={group.invoices.map((invoice) => invoice.id)}
               >
                 <TableCell className="w-0 px-1 first:pl-2">
-                  <TableRowSelect />
+                  <TableRowSelect label="Select group" shortcut="X" />
                 </TableCell>
                 <TableCell className="w-0 px-1">
                   <TableRowExpand />
@@ -84,7 +84,7 @@ export function TableGroups(): React.ReactElement {
                 ? group.invoices.map((invoice) => (
                     <TableRow key={invoice.id} value={invoice.id} level={2}>
                       <TableCell className="w-0 px-1 first:pl-2">
-                        <TableRowSelect />
+                        <TableRowSelect label="Select" shortcut="X" />
                       </TableCell>
                       <TableCell className="w-0 px-1" />
                       <TableHead>

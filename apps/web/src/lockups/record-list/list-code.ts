@@ -89,7 +89,7 @@ function rowCode<TItem>(
 
   const row = [
     key ? `<ListRow key={${item}.id} value={${item}.id}>` : `<ListRow value={${item}.id}>`,
-    ...(hidden.has("select") ? [] : ["  <ListRowSelect />"]),
+    ...(hidden.has("select") ? [] : ['  <ListRowSelect label="Select" shortcut="X" />']),
     `  <ListRowLink render={<Link to="/${dataset.noun}/$id" params={{ id: ${item}.id }} />}>`,
     "    <ListRowSubject>",
     ...indent(mediaLines, 3),
@@ -106,7 +106,7 @@ function rowCode<TItem>(
 
   const loadingRow = [
     "<ListRowLoading>",
-    ...(hidden.has("select") ? [] : ["  <ListRowSelect />"]),
+    ...(hidden.has("select") ? [] : ['  <ListRowSelect label="Select" />']),
     "  <ListRowLink>",
     "    <ListRowSubject>",
     ...(media === undefined ? [] : ["      <ListRowMedia />"]),
@@ -175,7 +175,9 @@ export function listCode<TItem>(dataset: Dataset<TItem>, hidden: Hidden): string
     `          values={group.${dataset.noun}.map((${item}) => ${item}.id)}`,
     "        >",
     "          <ListGroupHeader>",
-    ...(hidden.has("select") ? [] : ["            <ListRowSelect />"]),
+    ...(hidden.has("select")
+      ? []
+      : ['            <ListRowSelect label="Select group" shortcut="X" />']),
     "            <ListGroupTrigger>",
     "              <ListGroupName>",
     "                <Status>",
@@ -185,7 +187,7 @@ export function listCode<TItem>(dataset: Dataset<TItem>, hidden: Hidden): string
     "              </ListGroupName>",
     `              <ListGroupCount>{group.${dataset.noun}.length}</ListGroupCount>`,
     "            </ListGroupTrigger>",
-    "            <ListGroupAdd onClick={() => onAdd(group.value)} />",
+    '            <ListGroupAdd label="Add" onClick={() => onAdd(group.value)} />',
     "          </ListGroupHeader>",
     "          <ListGroupRows>",
     `            {group.${dataset.noun}.map((${item}) => (`,

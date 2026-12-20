@@ -1,11 +1,11 @@
 import { mergeProps } from "@base-ui/react/merge-props"
 import { Popover } from "@base-ui/react/popover"
-import { Tooltip } from "@base-ui/react/tooltip"
 import { useRender } from "@base-ui/react/use-render"
 import * as React from "react"
 import { Button, buttonClass } from "@/components/button"
 import { Card } from "@/components/card"
 import { Checkbox, type CheckboxProps } from "@/components/checkbox"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"
 import { cn } from "@/lib/cn"
 
 type ListContextValue = {
@@ -481,20 +481,33 @@ export function ListRowLoading({
   return <ListRowContext.Provider value={{ kind: "loading" }}>{element}</ListRowContext.Provider>
 }
 
+type ControlLabelProps = Readonly<{
+  /** The action in words, such as "Peek"; screen readers hear it followed by the row's name, and its tooltip shows it. */
+  label: string
+  /** The key that does the same on the focused row, in `aria-keyshortcuts` syntax, such as "Space"; its tooltip shows it. */
+  shortcut?: string | undefined
+}>
+
 /** Props for {@link ListRowSelect}. */
 export type ListRowSelectProps = Omit<
   CheckboxProps,
   "checked" | "defaultChecked" | "onCheckedChange"
->
+> &
+  ControlLabelProps
 
 const selectClass = "flex size-6 shrink-0 items-center justify-center pointer-coarse:size-11"
 
 /**
  * The row's selection checkbox. In a `ListGroupHeader` it selects every row in the group and
  * shows mixed while only some are. It is not a tab stop: X on the focused row toggles it. Its
- * accessible name is "Select" followed by the row's name.
+ * accessible name is its `label`, such as "Select" or "Select group", followed by the row's name.
  */
-export function ListRowSelect({ className, ...props }: ListRowSelectProps): React.ReactElement {
+export function ListRowSelect({
+  label,
+  shortcut,
+  className,
+  ...props
+}: ListRowSelectProps): React.ReactElement {
   const row = useListRow("ListRowSelect")
   const list = useList()
   const labelId = React.useId()
@@ -515,14 +528,14 @@ export function ListRowSelect({ className, ...props }: ListRowSelectProps): Reac
       )}
     >
       <span id={labelId} className="sr-only">
-        Select
+        {label}
       </span>
-      <Tooltip.Root>
-        <Tooltip.Trigger
-          delay={300}
+      <Tooltip>
+        <TooltipTrigger
           render={
             <Checkbox
               tabIndex={-1}
+              aria-keyshortcuts={shortcut}
               checked={values.length > 0 && selectedCount === values.length}
               onCheckedChange={() =>
                 row.kind === "group"
@@ -536,14 +549,8 @@ export function ListRowSelect({ className, ...props }: ListRowSelectProps): Reac
             />
           }
         />
-        <Tooltip.Portal>
-          <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
-            <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
-              {row.kind === "group" ? "Select group · X" : "Select · X"}
-            </Tooltip.Popup>
-          </Tooltip.Positioner>
-        </Tooltip.Portal>
-      </Tooltip.Root>
+        <TooltipContent shortcut={shortcut}>{label}</TooltipContent>
+      </Tooltip>
     </span>
   )
 }
@@ -554,15 +561,18 @@ const peekClass =
   "ml-1 flex size-6 shrink-0 items-center justify-center rounded-sm pointer-coarse:size-11"
 
 /** Props for {@link ListRowPeek}. */
-export type ListRowPeekProps = Omit<useRender.ComponentProps<"button">, "children" | "type">
+export type ListRowPeekProps = Omit<useRender.ComponentProps<"button">, "children" | "type"> &
+  ControlLabelProps
 
 /**
  * A button at the end of the row that toggles peek, so a pointer reaches peek while a click on
  * `ListRowLink` opens the item's page. It is not a tab stop: Space on the focused row toggles
- * peek. Its accessible name is "Peek" followed by the row's name; pass `aria-controls` the id of
- * the element that renders peek.
+ * peek. Its accessible name is its `label`, such as "Peek", followed by the row's name; pass
+ * `aria-controls` the id of the element that renders peek.
  */
 export function ListRowPeek({
+  label,
+  shortcut,
   render,
   disabled,
   className,
@@ -577,14 +587,15 @@ export function ListRowPeek({
   }
 
   return (
-    <Tooltip.Root>
-      <Tooltip.Trigger
-        delay={300}
-        render={render ?? <button type="button" disabled={disabled} />}
+    <Tooltip>
+      <TooltipTrigger
+        render={render}
+        disabled={disabled}
         {...mergeProps<"button">(
           {
             tabIndex: -1,
             "aria-expanded": row.isPeeked,
+            "aria-keyshortcuts": shortcut,
             "aria-labelledby": `${labelId} ${row.nameId}`,
             onClick: () => list.onTogglePeek(row.value),
             className: cn(
@@ -598,7 +609,7 @@ export function ListRowPeek({
         data-slot="list-row-peek"
       >
         <span id={labelId} className="sr-only">
-          Peek
+          {label}
         </span>
         <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4">
           <path
@@ -610,15 +621,9 @@ export function ListRowPeek({
           />
           <circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" strokeWidth="1.5" />
         </svg>
-      </Tooltip.Trigger>
-      <Tooltip.Portal>
-        <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
-          <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
-            Peek · Space
-          </Tooltip.Popup>
-        </Tooltip.Positioner>
-      </Tooltip.Portal>
-    </Tooltip.Root>
+      </TooltipTrigger>
+      <TooltipContent shortcut={shortcut}>{label}</TooltipContent>
+    </Tooltip>
   )
 }
 
@@ -630,10 +635,9 @@ const actionClass = cn(
 )
 
 /** Props for {@link ListRowAction}. */
-export type ListRowActionProps = Omit<useRender.ComponentProps<"button">, "render" | "disabled"> & {
-  /** What the action does, such as "Send reminder"; its tooltip shows it. */
-  label: string
-} & (
+export type ListRowActionProps = Omit<useRender.ComponentProps<"button">, "render" | "disabled"> &
+  ControlLabelProps &
+  (
     | { render?: undefined; disabled?: boolean | undefined }
     | {
         /** Set `disabled` on this element, not on the action. */
@@ -650,6 +654,7 @@ export type ListRowActionProps = Omit<useRender.ComponentProps<"button">, "rende
  */
 export function ListRowAction({
   label,
+  shortcut,
   render,
   disabled,
   className,
@@ -668,16 +673,15 @@ export function ListRowAction({
   }
 
   return (
-    <Tooltip.Root disabled={props["aria-expanded"] === true}>
-      <Tooltip.Trigger
-        delay={300}
-        render={
-          render ?? <Button variant="ghost" size="icon-sm" aria-label={label} disabled={disabled} />
-        }
+    <Tooltip disabled={props["aria-expanded"] === true}>
+      <TooltipTrigger
+        render={render ?? <Button variant="ghost" size="icon-sm" aria-label={label} />}
+        disabled={disabled}
         ref={ref}
         {...mergeProps<"button">(
           {
             "aria-labelledby": `${labelId} ${row.nameId}`,
+            "aria-keyshortcuts": shortcut,
             className: cn(actionClass, className),
           },
           props,
@@ -689,15 +693,9 @@ export function ListRowAction({
           {label}
         </span>
         {children}
-      </Tooltip.Trigger>
-      <Tooltip.Portal>
-        <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
-          <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
-            {label}
-          </Tooltip.Popup>
-        </Tooltip.Positioner>
-      </Tooltip.Portal>
-    </Tooltip.Root>
+      </TooltipTrigger>
+      <TooltipContent shortcut={shortcut}>{label}</TooltipContent>
+    </Tooltip>
   )
 }
 
@@ -1189,14 +1187,17 @@ export function ListGroupCount({
 }
 
 /** Props for {@link ListGroupAdd}. */
-export type ListGroupAddProps = Omit<useRender.ComponentProps<"button">, "children" | "type">
+export type ListGroupAddProps = Omit<useRender.ComponentProps<"button">, "children" | "type"> &
+  ControlLabelProps
 
 /**
  * A button at the end of the header that adds a row to the group; handle `onClick`. It is not a
- * tab stop: Tab on the focused header moves to it. Its accessible name is "Add to" followed by the
- * group's name.
+ * tab stop: Tab on the focused header moves to it. Its accessible name is its `label`, such as
+ * "Add", followed by the group's name.
  */
 export function ListGroupAdd({
+  label,
+  shortcut,
   render,
   disabled,
   className,
@@ -1206,14 +1207,15 @@ export function ListGroupAdd({
   const labelId = React.useId()
 
   return (
-    <Tooltip.Root>
-      <Tooltip.Trigger
-        delay={300}
-        render={render ?? <button type="button" disabled={disabled} />}
+    <Tooltip>
+      <TooltipTrigger
+        render={render}
+        disabled={disabled}
         {...mergeProps<"button">(
           {
             tabIndex: -1,
             "aria-labelledby": `${labelId} ${group.nameId}`,
+            "aria-keyshortcuts": shortcut,
             className: cn(
               peekClass,
               "cursor-pointer text-muted-foreground opacity-0 outline-none transition-colors hover:bg-state-active hover:text-foreground focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:opacity-100 group-hover/list-row:opacity-100 group-has-[[data-slot=list-group-trigger]:focus-visible]/list-row:opacity-100",
@@ -1225,7 +1227,7 @@ export function ListGroupAdd({
         data-slot="list-group-add"
       >
         <span id={labelId} className="sr-only">
-          Add to
+          {label}
         </span>
         <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4">
           <path
@@ -1236,15 +1238,9 @@ export function ListGroupAdd({
             strokeLinecap="round"
           />
         </svg>
-      </Tooltip.Trigger>
-      <Tooltip.Portal>
-        <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
-          <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
-            Add
-          </Tooltip.Popup>
-        </Tooltip.Positioner>
-      </Tooltip.Portal>
-    </Tooltip.Root>
+      </TooltipTrigger>
+      <TooltipContent shortcut={shortcut}>{label}</TooltipContent>
+    </Tooltip>
   )
 }
 

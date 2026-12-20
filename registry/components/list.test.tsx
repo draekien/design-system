@@ -48,7 +48,7 @@ function renderList(defaultSelectedValues: ReadonlyArray<string> = []) {
       >
         {records.map((record) => (
           <ListRow key={record.id} value={record.id}>
-            <ListRowSelect />
+            <ListRowSelect label="Select" shortcut="X" />
             <ListRowLink href={`/records/${record.id}`}>
               <ListRowSubject>
                 <ListRowName>{record.title}</ListRowName>
@@ -79,7 +79,7 @@ function renderPeekList() {
               <ListRowName>{record.title}</ListRowName>
             </ListRowSubject>
           </ListRowLink>
-          <ListRowPeek />
+          <ListRowPeek label="Peek" shortcut="Space" />
         </ListRow>
       ))}
     </List>
@@ -108,7 +108,7 @@ function renderFloatingPeekList() {
                 <ListRowName>{record.title}</ListRowName>
               </ListRowSubject>
             </ListRowLink>
-            <ListRowPeek />
+            <ListRowPeek label="Peek" shortcut="Space" />
           </ListRow>
         ))}
         <ListPeek aria-label="Peek">
@@ -271,6 +271,17 @@ describe("List", () => {
     expect(peek.getAttribute("aria-expanded")).toBe("false")
   })
 
+  it("names the peek button's key and shows its label and key in its tooltip", async () => {
+    renderPeekList()
+    const peek = screen.getByRole("button", { name: "Peek Retention policy update" })
+
+    await userEvent.hover(peek)
+
+    expect(peek.getAttribute("aria-keyshortcuts")).toBe("Space")
+    const tooltip = await screen.findByText("Peek", { selector: "div" })
+    expect(tooltip.textContent).toBe("PeekSpace")
+  })
+
   it("moves peek to another row when that row's peek button is pressed", async () => {
     const user = userEvent.setup()
     const { onPeekValueChange } = renderPeekList()
@@ -285,7 +296,7 @@ describe("List", () => {
     render(
       <List aria-label="Records, loading" aria-busy="true">
         <ListRowLoading>
-          <ListRowSelect />
+          <ListRowSelect label="Select" shortcut="X" />
           <ListRowLink href="/records/REC-104">
             <ListRowSubject>
               <ListRowName>Quarterly access review</ListRowName>
@@ -514,12 +525,12 @@ function renderGroupedList(
             values={group.records.flatMap((record) => (record === undefined ? [] : [record.id]))}
           >
             <ListGroupHeader>
-              <ListRowSelect />
+              <ListRowSelect label="Select" shortcut="X" />
               <ListGroupTrigger>
                 <ListGroupName>{group.name}</ListGroupName>
                 <ListGroupCount>{group.records.length}</ListGroupCount>
               </ListGroupTrigger>
-              <ListGroupAdd onClick={() => onAdd(group.value)} />
+              <ListGroupAdd label="Add" onClick={() => onAdd(group.value)} />
             </ListGroupHeader>
             <ListGroupRows>
               {group.records.flatMap((record) =>
@@ -527,7 +538,7 @@ function renderGroupedList(
                   ? []
                   : [
                       <ListRow key={record.id} value={record.id}>
-                        <ListRowSelect />
+                        <ListRowSelect label="Select" shortcut="X" />
                         <ListRowLink href={`/records/${record.id}`}>
                           <ListRowSubject>
                             <ListRowName>{record.title}</ListRowName>
@@ -645,7 +656,7 @@ describe("ListGroup", () => {
 
     groupButton("Approved").focus()
     await user.tab()
-    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Add to Approved" }))
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Add Approved" }))
 
     await user.keyboard("{Enter}")
     expect(onAdd).toHaveBeenCalledWith("approved")
@@ -705,7 +716,7 @@ describe("ListGroup", () => {
     expect(document.activeElement).toBe(groupButton("Approved"))
 
     await user.tab()
-    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Add to Approved" }))
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Add Approved" }))
   })
 })
 
@@ -726,7 +737,7 @@ function renderActionList({ onRun = vi.fn(), withPeek = false } = {}) {
                 <ListRowName>{record.title}</ListRowName>
               </ListRowSubject>
             </ListRowLink>
-            <ListRowPeek />
+            <ListRowPeek label="Peek" shortcut="Space" />
             <ListRowAction label="Send reminder" onClick={() => onRun(record.id)}>
               {bell}
             </ListRowAction>

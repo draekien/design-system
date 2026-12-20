@@ -12,6 +12,20 @@ export const renderProp = {
   default: null,
 } as const satisfies PropDoc
 
+/** The `shortcut` prop every icon-only part takes, in `aria-keyshortcuts` syntax. */
+export const shortcutProp = {
+  type: "string",
+  required: false,
+  default: null,
+} as const satisfies PropDoc
+
+/** The `label` prop every icon-only part requires: the action its tooltip and screen readers name. */
+export const labelProp = {
+  type: "string",
+  required: true,
+  default: null,
+} as const satisfies PropDoc
+
 type AllKeys<T> = T extends unknown ? keyof T : never
 
 type PropType<T, K extends PropertyKey> = T extends unknown

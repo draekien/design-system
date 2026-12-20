@@ -1,10 +1,10 @@
 import { mergeProps } from "@base-ui/react/merge-props"
-import { Tooltip } from "@base-ui/react/tooltip"
 import { useRender } from "@base-ui/react/use-render"
 import { cva } from "class-variance-authority"
 import type * as React from "react"
 import { CardName, CardSubject } from "@/components/card"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"
 import { cn } from "@/lib/cn"
 
 const toggleClass = [
@@ -98,23 +98,13 @@ export function ChipMedia({
   })
 }
 
-function ChipTooltipPopup({ children }: { children: string }): React.ReactElement {
-  return (
-    <Tooltip.Portal>
-      <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
-        <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
-          {children}
-        </Tooltip.Popup>
-      </Tooltip.Positioner>
-    </Tooltip.Portal>
-  )
-}
-
 /** Props for {@link ChipSegment}. */
 export type ChipSegmentProps = Omit<useRender.ComponentProps<"button">, "aria-label"> &
   Readonly<{
     /** The choice in words, such as "includes any of", when the segment draws a symbol such as ∪; read by screen readers and shown in a tooltip. */
     label?: string
+    /** The key that opens the choice, in `aria-keyshortcuts` syntax; shown in the tooltip after `label`. */
+    shortcut?: string | undefined
   }>
 
 /**
@@ -126,6 +116,7 @@ export type ChipSegmentProps = Omit<useRender.ComponentProps<"button">, "aria-la
  */
 export function ChipSegment({
   label,
+  shortcut,
   type = "button",
   render,
   className,
@@ -140,6 +131,7 @@ export function ChipSegment({
       {
         type,
         "aria-label": label,
+        "aria-keyshortcuts": shortcut,
         className: cn(
           "relative inline-flex h-5.5 min-w-hit-min pointer-coarse:min-w-hit-coarse items-center justify-center gap-1 whitespace-nowrap border-control-border border-s px-1.5 text-muted-foreground last:rounded-e-sm enabled:cursor-pointer enabled:hover:bg-state-active enabled:hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:size-3.5 data-popup-open:bg-state-active data-popup-open:text-foreground [&_[data-slot=chip-name]]:text-foreground",
           "focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
@@ -155,10 +147,10 @@ export function ChipSegment({
     return segment
   }
   return (
-    <Tooltip.Root>
-      <Tooltip.Trigger delay={300} render={segment} />
-      <ChipTooltipPopup>{label}</ChipTooltipPopup>
-    </Tooltip.Root>
+    <Tooltip>
+      <TooltipTrigger render={segment} />
+      <TooltipContent shortcut={shortcut}>{label}</TooltipContent>
+    </Tooltip>
   )
 }
 
@@ -167,6 +159,8 @@ export type ChipActionProps = Omit<useRender.ComponentProps<"button">, "aria-lab
   Readonly<{
     /** The action and the value it acts on, such as "Remove Security"; read by screen readers and shown in a tooltip. */
     label: string
+    /** The action's key, in `aria-keyshortcuts` syntax, such as "Backspace"; shown in the tooltip after `label`. */
+    shortcut?: string | undefined
   }>
 
 /**
@@ -176,6 +170,7 @@ export type ChipActionProps = Omit<useRender.ComponentProps<"button">, "aria-lab
  */
 export function ChipAction({
   label,
+  shortcut,
   type = "button",
   render,
   className,
@@ -190,6 +185,7 @@ export function ChipAction({
       {
         type,
         "aria-label": label,
+        "aria-keyshortcuts": shortcut,
         className: cn(
           "relative inline-flex size-5.5 shrink-0 items-center justify-center rounded-sm text-muted-foreground enabled:cursor-pointer enabled:hover:bg-state-active enabled:hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:size-3",
           "focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
@@ -201,8 +197,8 @@ export function ChipAction({
     ),
   })
   return (
-    <Tooltip.Root>
-      <Tooltip.Trigger delay={300} render={action}>
+    <Tooltip>
+      <TooltipTrigger render={action}>
         {children ?? (
           <svg
             viewBox="0 0 12 12"
@@ -214,9 +210,9 @@ export function ChipAction({
             <path d="M3 3l6 6M9 3l-6 6" strokeLinecap="round" />
           </svg>
         )}
-      </Tooltip.Trigger>
-      <ChipTooltipPopup>{label}</ChipTooltipPopup>
-    </Tooltip.Root>
+      </TooltipTrigger>
+      <TooltipContent shortcut={shortcut}>{label}</TooltipContent>
+    </Tooltip>
   )
 }
 

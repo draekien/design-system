@@ -17,7 +17,7 @@ describe("listCode", () => {
 
     expect(code).toContain("values={group.records.map((record) => record.id)}")
     expect(code).toContain("<ListGroupCount>{group.records.length}</ListGroupCount>")
-    expect(code).toContain("<ListGroupAdd onClick={() => onAdd(group.value)} />")
+    expect(code).toContain('<ListGroupAdd label="Add" onClick={() => onAdd(group.value)} />')
     expect(code).toContain("{group.records.map((record) => (")
     expect(code).toContain('from "@/components/status"')
   })

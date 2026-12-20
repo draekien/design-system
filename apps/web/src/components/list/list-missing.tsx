@@ -41,7 +41,7 @@ export function ListMissing(): React.ReactElement {
                 <ListRowFact missing={invoice.missing} />
               )}
             </ListRowLink>
-            <ListRowPeek />
+            <ListRowPeek label="Peek" shortcut="Space" />
           </ListRow>
         ))}
       </List>

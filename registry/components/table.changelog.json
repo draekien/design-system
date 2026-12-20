@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-20",
+    "description": "TableRowSelect now requires label, the action its tooltip and screen readers name, such as \"Select\" or \"Select group\", and takes an optional shortcut in aria-keyshortcuts syntax, such as \"X\", which sets aria-keyshortcuts and shows the key in the tooltip. TableRowAction takes the same optional shortcut. TableRowExpand sets aria-keyshortcuts to ArrowRight or ArrowLeft. Their tooltips come from the tooltip item, sit on the tooltip layer above toasts, and draw the key in lighter text in place of \"·\". TableRowExpand keeps disabled on an element passed through render. Installing table now also installs tooltip."
+  },
+  {
+    "date": "2026-12-20",
     "description": "TableRowExpand accepts render, and keeps its expand action on the element it renders as."
   },
   {

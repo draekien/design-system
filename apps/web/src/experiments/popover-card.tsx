@@ -27,8 +27,8 @@ import {
 } from "@workspace/registry/components/card.tsx"
 import * as React from "react"
 import { flushSync } from "react-dom"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
-import { ActionTooltip } from "../lockups/action-tooltip.tsx"
 import { menuDivider, menuItem, menuSurface } from "../lockups/comparison-table/table-styles.ts"
 import { PersonAvatar } from "../lockups/people-panel/people.tsx"
 import { people, popoverCardSurface } from "./popover-card-data.ts"
@@ -224,30 +224,41 @@ export type CardMenuProps = {
  */
 export function CardMenu({ label, children }: CardMenuProps): React.ReactElement {
   const card = React.use(PopoverCardContext)
+  const [open, setOpen] = React.useState(false)
   const icon = (
     <HugeiconsIcon icon={MoreVerticalIcon} size={16} strokeWidth={1.75} aria-hidden="true" />
   )
   if (card !== null) {
     return (
-      <ActionTooltip label={label}>
-        <CardAction
-          aria-label={label}
-          onClick={(event) =>
-            card.openMenu({ label, items: children, trigger: event.currentTarget })
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <CardAction
+              aria-label={label}
+              onClick={(event) =>
+                card.openMenu({ label, items: children, trigger: event.currentTarget })
+              }
+            >
+              {icon}
+            </CardAction>
           }
-        >
-          {icon}
-        </CardAction>
-      </ActionTooltip>
+        />
+        <TooltipContent>{label}</TooltipContent>
+      </Tooltip>
     )
   }
   return (
-    <Menu.Root>
-      <ActionTooltip label={label}>
-        <Menu.Trigger aria-label={label} render={<CardAction />}>
-          {icon}
-        </Menu.Trigger>
-      </ActionTooltip>
+    <Menu.Root open={open} onOpenChange={setOpen}>
+      <Tooltip disabled={open}>
+        <TooltipTrigger
+          render={
+            <Menu.Trigger aria-label={label} render={<CardAction />}>
+              {icon}
+            </Menu.Trigger>
+          }
+        />
+        <TooltipContent>{label}</TooltipContent>
+      </Tooltip>
       <Menu.Portal>
         <Menu.Positioner side="bottom" align="start" sideOffset={4} className="z-popover">
           <Menu.Popup className={menuSurface}>{children}</Menu.Popup>
@@ -327,14 +338,24 @@ export function PersonCardParts({
       <CardAside
         actions={
           <>
-            <ActionTooltip label={`Email ${person.name}`}>
-              <CardAction
-                aria-label={`Email ${person.name}`}
-                onClick={() => onResult?.(`Email to ${person.name} opened`)}
-              >
-                <HugeiconsIcon icon={Mail01Icon} size={16} strokeWidth={1.75} aria-hidden="true" />
-              </CardAction>
-            </ActionTooltip>
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <CardAction
+                    aria-label={`Email ${person.name}`}
+                    onClick={() => onResult?.(`Email to ${person.name} opened`)}
+                  >
+                    <HugeiconsIcon
+                      icon={Mail01Icon}
+                      size={16}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                  </CardAction>
+                }
+              />
+              <TooltipContent>{`Email ${person.name}`}</TooltipContent>
+            </Tooltip>
             {canManage ? (
               <CardMenu label={`More actions for ${person.name}`}>
                 <CardMenuItem

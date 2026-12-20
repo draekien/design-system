@@ -103,7 +103,7 @@ export function TableInvoices(): React.ReactElement {
               <React.Fragment key={group.status}>
                 <TableGroupRow value={group.status} values={invoices.map((invoice) => invoice.id)}>
                   <TableCell className={controlCell}>
-                    <TableRowSelect />
+                    <TableRowSelect label="Select group" shortcut="X" />
                   </TableCell>
                   <TableCell className={controlCell}>
                     <TableRowExpand />
@@ -125,7 +125,7 @@ export function TableInvoices(): React.ReactElement {
                   ? invoices.map((invoice) => (
                       <TableRow key={invoice.id} value={invoice.id} level={2}>
                         <TableCell className={controlCell}>
-                          <TableRowSelect />
+                          <TableRowSelect label="Select" shortcut="X" />
                         </TableCell>
                         <TableCell className={controlCell} />
                         <TableHead>

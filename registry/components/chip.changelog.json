@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-20",
+    "description": "ChipAction and ChipSegment take an optional shortcut in aria-keyshortcuts syntax, which sets aria-keyshortcuts and shows the key in the tooltip after label. Their tooltips come from the tooltip item and sit on the tooltip layer above toasts. Installing chip now also installs tooltip."
+  },
+  {
+    "date": "2026-12-20",
     "description": "ChipName, ChipMedia, ChipSegment and ChipAction accept render. ChipMedia stays hidden from screen readers when it renders as another element."
   },
   {

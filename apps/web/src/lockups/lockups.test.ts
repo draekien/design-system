@@ -8,6 +8,7 @@ describe("recordListLockup", () => {
       "list",
       "checkbox",
       "button",
+      "tooltip",
       "card",
       "entity",
       "preview-card",

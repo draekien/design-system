@@ -23,7 +23,14 @@ import type {
   ListRowSelect,
   ListRowSubject,
 } from "@/components/list.tsx"
-import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
+import {
+  type ApiTable,
+  type ComponentDocs,
+  labelProp,
+  renderProp,
+  requireSource,
+  shortcutProp,
+} from "../item-docs.ts"
 import { ListAction } from "./list-action.tsx"
 import { ListFigures } from "./list-figures.tsx"
 import { ListGroups } from "./list-groups.tsx"
@@ -268,7 +275,10 @@ export const listDocs: ComponentDocs = {
         label: "Base UI Checkbox.Root",
         href: "https://base-ui.com/react/components/checkbox#api-reference",
       },
-      props: {} satisfies ApiTable<typeof ListRowSelect, typeof Checkbox.Root>,
+      props: {
+        label: labelProp,
+        shortcut: shortcutProp,
+      } satisfies ApiTable<typeof ListRowSelect, typeof Checkbox.Root>,
     },
     {
       kind: "part",
@@ -342,6 +352,8 @@ export const listDocs: ComponentDocs = {
       spreads: { label: "<button>", href: null },
       props: {
         render: renderProp,
+        label: labelProp,
+        shortcut: shortcutProp,
       } satisfies ApiTable<typeof ListRowPeek, "button">,
     },
     {
@@ -350,11 +362,8 @@ export const listDocs: ComponentDocs = {
       spreads: button,
       props: {
         render: renderProp,
-        label: {
-          type: "string",
-          required: true,
-          default: null,
-        },
+        label: labelProp,
+        shortcut: shortcutProp,
       } satisfies ApiTable<typeof ListRowAction, "button">,
     },
     {
@@ -422,6 +431,8 @@ export const listDocs: ComponentDocs = {
       spreads: button,
       props: {
         render: renderProp,
+        label: labelProp,
+        shortcut: shortcutProp,
       } satisfies ApiTable<typeof ListGroupAdd, "button">,
     },
     {

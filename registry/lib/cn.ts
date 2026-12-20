@@ -77,7 +77,8 @@ export const cn = createCn({
           "z": [
             "popover",
             "raised",
-            "toast"
+            "toast",
+            "tooltip"
           ]
         }
       ]

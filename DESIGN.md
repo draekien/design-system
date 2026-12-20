@@ -205,6 +205,12 @@ components:
     rounded: "{rounded.sm}"
     padding: "0 8px"
     height: "{spacing.hit-min}"
+  tooltip:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    typography: "{typography.label}"
+    rounded: "{rounded.sm}"
+    padding: "2px 6px"
 ---
 
 # Design System: design-system
@@ -325,6 +331,7 @@ Surfaces are flat and separated by Hairline borders and Paper/Sheet contrast. Sh
 ### Shadow Vocabulary
 - **Raised** (`--z-index-raised`, 1): a control inside a card sits on this layer, above the card's full-card link, so a click on it does not follow the link. No shadow.
 - **Popover** (`--shadow-popover`: `0 1px 2px rgb(0 0 0 / 0.05), 0 10px 28px -8px rgb(0 0 0 / 0.18)`): hover cards, menus, the list peek card and the table peek panel, which also sit on the `--z-index-popover` layer (50). A toast takes the same shadow on the `--z-index-toast` layer (60), above every popover.
+- **Tooltip** (`--z-index-tooltip`, 70): a tooltip sits above every popover and toast, so the tooltip on a toast's close button or a control inside a hover card stays visible. No shadow: its Ink fill already separates it from the page.
 
 ### Named Rules
 **The Flat-At-Rest Rule.** Nothing on the page casts a shadow at rest; a shadow means the layer floats and will close.
@@ -458,9 +465,15 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Type:** info, success, warning and error each draw a 16px stroke mark (a circle with an i, a circle with a check, a triangle with a bang, a circle with a cross), all in Muted Ink. The type shows as shape only, never colour: no type draws Alert Red or Signal Orange. A toast with no type draws info. The mark is hidden from screen readers; the title carries the meaning.
 - **Stack:** the toasts are one stack in a corner or at the centre of an edge, 16px from the screen edges (`Toast`'s `position`, bottom-end by default). The newest is in front, with up to two behind it, each scaled down 5% and 10px apart and hidden beyond the third; hovering or focusing the stack spreads it out to full height with `{spacing.related}` (8px) between toasts, and F6 moves focus to it. Swiping toward the nearest edge dismisses one.
 - **Action:** a 24px button in the label type on Ink at 4%, `{rounded.sm}`, 8px side padding, under the description; hover tints it with Ink at 7%; 44px on a coarse pointer through a hit area 10px past each edge.
-- **Close:** a 24px Muted Ink icon button at the top right, `{rounded.sm}`, hover tints it with Ink at 7%; its tooltip, after 300ms on the toast layer, names it "Close" and its key, Esc, which closes a toast while focus is in the stack. It follows the action in Tab order.
+- **Close:** a 24px Muted Ink icon button at the top right, `{rounded.sm}`, hover tints it with Ink at 7%; its tooltip, after 300ms on the tooltip layer, names it "Close" and its key, Esc, which closes a toast while focus is in the stack. It follows the action in Tab order.
 - **Error:** an error toast stays open (`timeout: 0`) and holds a "Try again" action; the other types close after 5 seconds. A toast with an action keeps `priority` low, so screen readers hear it.
 - **Motion:** a toast enters from its edge, fades and shifts over `--transition-duration-quick` (150ms) with `--ease-out`; under reduced motion only opacity fades.
+
+### Tooltip
+- **Style:** an Ink fill with Paper text at 12px, `{rounded.sm}` (6px), 2px by 6px padding, 4px above the control it names, on the `--z-index-tooltip` layer (70). It opens 300ms after the pointer enters the control or the control takes keyboard focus, closes when either leaves, and has no motion.
+- **Content:** the action in words, such as "Peek", then its key, when it has one, in a `<kbd>` in Paper at 70%, `{spacing.related}` after the words, with no separator. A key is written in `aria-keyshortcuts` syntax and drawn as a symbol where one exists: ArrowRight as →, Escape as Esc. The words clear 18.96:1 on the fill and the key 9.33:1 (light) and 7.55:1 (dark).
+- **Naming:** every icon-only control has one. The control's `aria-label` holds the same words and its `aria-keyshortcuts` the same key, because touch and screen-reader users never see the tooltip.
+- **Closed:** a disabled control opens no tooltip, and a control whose menu, popover or dialog is open keeps its tooltip closed.
 
 ### Entity
 - **Style:** an Avatar at size `lg` (24px), initials or a picture, then the name, then an optional one-line description in Muted Ink that truncates before the name; media alone at narrow widths.

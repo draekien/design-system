@@ -56,7 +56,7 @@ export const recordListRules: ReadonlyArray<Rule<StoryGoal<typeof recordListStor
   {
     rule: "A row with a peek button opens peek from it, so a click on the row still opens the item's page.",
     detail:
-      "A row with a peek button opens peek from it on hover, focus or a coarse pointer, so a click on the row opens the item's page. The button's tooltip reads Peek · Space.",
+      "A row with a peek button opens peek from it on hover, focus or a coarse pointer, so a click on the row opens the item's page. The button's tooltip reads Peek, then its key, Space, in lighter text.",
     source:
       "This design system's own decision (Linear Peek previews without leaving the list); the tooltip follows design rules: Loading, results and help",
     serves: "Check a record's details without leaving the list",

@@ -57,7 +57,7 @@ export function ListRecords(): React.ReactElement {
       <List aria-label="Records" aria-describedby={hintId}>
         {records.map((record) => (
           <ListRow key={record.id} value={record.id}>
-            <ListRowSelect />
+            <ListRowSelect label="Select" shortcut="X" />
             <ListRowLink href={`#${record.id}`}>
               <ListRowSubject>
                 <ListRowMedia>

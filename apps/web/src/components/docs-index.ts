@@ -18,6 +18,7 @@ import { statusDocs } from "./status/status.docs.ts"
 import { switchDocs } from "./switch/switch.docs.ts"
 import { tableDocs } from "./table/table.docs.ts"
 import { toastDocs } from "./toast/toast.docs.ts"
+import { tooltipDocs } from "./tooltip/tooltip.docs.ts"
 import { useControllableStateDocs } from "./use-controllable-state/use-controllable-state.docs.ts"
 import { useExpansionDocs } from "./use-expansion/use-expansion.docs.ts"
 import { useKeyBindingsDocs } from "./use-key-bindings/use-key-bindings.docs.ts"
@@ -46,6 +47,7 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   switch: switchDocs,
   table: tableDocs,
   toast: toastDocs,
+  tooltip: tooltipDocs,
   "use-key-bindings": useKeyBindingsDocs,
   "use-roving-focus": useRovingFocusDocs,
   "use-sort": useSortDocs,

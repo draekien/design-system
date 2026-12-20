@@ -136,7 +136,7 @@
       {
         "name": "popover",
         "value": "0 1px 2px rgb(0 0 0 / 0.05), 0 10px 28px -8px rgb(0 0 0 / 0.18)",
-        "purpose": "Hover cards, menus, the list peek card and the table peek panel, on the popover layer (z-index 50), and toasts, on the toast layer (z-index 60); nothing in the page flow casts a shadow."
+        "purpose": "Hover cards, menus, the list peek card and the table peek panel, on the popover layer (z-index 50), and toasts, on the toast layer (z-index 60); tooltips sit on the tooltip layer (z-index 70) with no shadow; nothing in the page flow casts a shadow."
       }
     ],
     "motion": [
@@ -286,6 +286,14 @@
       "description": "A message about something that already happened, on the popover surface (Sheet, 1px Hairline ring, --shadow-popover, 12px padding, 10px radius, 22rem wide) on the toast layer (z-index 60). Each type (info, success, warning, error) draws a 16px stroke mark in Muted Ink: the type is shape only, never colour, and never Alert Red. Title 14px medium, description 12px Muted Ink, an action on Ink at 4%, a Close button with a tooltip. The stack sits in a corner or the centre of an edge, newest in front with two behind, spreading on hover or focus. Error toasts stay open and offer Try again.",
       "html": "<div class=\"ds-toast\" role=\"status\"><svg class=\"ds-toast-mark\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.25\"/><path d=\"m6 6 4 4m0-4-4 4\"/></svg><div class=\"ds-toast-title\">Couldn't turn on emails when someone comments</div><button class=\"ds-toast-close\" aria-label=\"Close\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 6 6m0-6-6 6\"/></svg></button><div class=\"ds-toast-desc\">The connection dropped.</div><button class=\"ds-toast-action\">Try again</button></div>",
       "css": ".ds-toast { display: grid; grid-template-columns: auto 1fr auto; column-gap: 0.5rem; row-gap: 2px; width: 22rem; box-sizing: border-box; padding: 12px; border-radius: 10px; background: var(--popover); color: var(--popover-foreground); box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 10px 28px -8px rgb(0 0 0 / 0.18), inset 0 0 0 1px var(--border); font: 400 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-toast-mark { width: 16px; height: 16px; margin-top: 2px; color: var(--muted-foreground); } .ds-toast-title { grid-column: 2; font-weight: 500; line-height: 1.25rem; } .ds-toast-desc { grid-column: 2; font-size: 0.75rem; line-height: 1.33; color: var(--muted-foreground); } .ds-toast-close, .ds-toast-action { display: inline-flex; align-items: center; justify-content: center; height: 24px; min-width: 24px; border: none; border-radius: 6px; background: transparent; color: var(--muted-foreground); font: 500 0.75rem/1.33 inherit; cursor: pointer; transition: background-color 150ms cubic-bezier(0, 0, 0.2, 1); } .ds-toast-close { margin: -2px -4px 0 0; } .ds-toast-action { grid-column: 2; justify-self: start; margin-top: 6px; padding: 0 8px; background: color-mix(in oklab, var(--foreground) 4%, transparent); color: var(--foreground); } .ds-toast-close:hover, .ds-toast-action:hover { background: color-mix(in oklab, var(--foreground) 7%, transparent); } .ds-toast-close:focus-visible, .ds-toast-action:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }"
+    },
+    {
+      "name": "Tooltip",
+      "kind": "custom",
+      "refersTo": "tooltip",
+      "description": "Names an icon-only control's action, and its key when it has one: Ink fill, Paper text at 12px, 6px radius, 2px by 6px padding, 4px above the control on the tooltip layer (z-index 70), opening 300ms after hover or focus with no motion. The key follows the words in a kbd in Paper at 70%, 6px after them, with no separator, drawn as a symbol where one exists (→, Esc). The control's aria-label and aria-keyshortcuts hold the same words and key.",
+      "html": "<span class=\"ds-tooltip\" role=\"presentation\">Peek<kbd class=\"ds-tooltip-key\">Space</kbd></span>",
+      "css": ".ds-tooltip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 6px; border-radius: 6px; background: var(--foreground); color: var(--background); font: 400 0.75rem/1rem \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-tooltip-key { font: inherit; color: color-mix(in srgb, var(--background) 70%, transparent); }"
     },
     {
       "name": "Entity",

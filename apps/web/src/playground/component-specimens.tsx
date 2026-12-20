@@ -52,6 +52,8 @@ import { tableSources } from "../components/table/table.docs.ts"
 import { TableSortable } from "../components/table/table-sortable.tsx"
 import { toastSources } from "../components/toast/toast.docs.ts"
 import { ToastTypes } from "../components/toast/toast-types.tsx"
+import { tooltipSources } from "../components/tooltip/tooltip.docs.ts"
+import { TooltipShortcutExample } from "../components/tooltip/tooltip-shortcut.tsx"
 
 export type ComponentSpecimen = {
   fileName: string
@@ -90,7 +92,7 @@ function ListPreview() {
       <List aria-label="Records" aria-describedby={hintId}>
         {listRecords.map((record) => (
           <ListRow key={record.id} value={record.id}>
-            <ListRowSelect />
+            <ListRowSelect label="Select" shortcut="X" />
             <ListRowLink href={`#${record.id}`}>
               <ListRowSubject>
                 <ListRowMedia>
@@ -176,7 +178,7 @@ export function ListExample() {
       <List aria-label="Records" aria-describedby={hintId}>
         {records.map((record) => (
           <ListRow key={record.id} value={record.id}>
-            <ListRowSelect />
+            <ListRowSelect label="Select" shortcut="X" />
             <ListRowLink href={\`/records/\${record.id}\`}>
               <ListRowSubject>
                 <ListRowMedia>
@@ -416,6 +418,11 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
     fileName: "toast-example.tsx",
     code: consumerSource(requireSource(toastSources, "./toast-types.tsx")),
     Preview: ToastTypes,
+  },
+  tooltip: {
+    fileName: "tooltip-example.tsx",
+    code: consumerSource(requireSource(tooltipSources, "./tooltip-shortcut.tsx")),
+    Preview: TooltipShortcutExample,
   },
   list: {
     fileName: "list-example.tsx",
