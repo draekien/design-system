@@ -34,4 +34,17 @@ describe("usePeek", () => {
 
     expect(result.current.peekValue).toBeNull()
   })
+
+  it("moves an open peek to the value focus moves to, and leaves a closed peek closed", () => {
+    const onPeekValueChange = vi.fn()
+    const { result } = renderHook(() => usePeek({ onPeekValueChange }))
+
+    act(() => result.current.follow("REC-104"))
+    expect(result.current.peekValue).toBeNull()
+    expect(onPeekValueChange).not.toHaveBeenCalled()
+
+    act(() => result.current.open("REC-104"))
+    act(() => result.current.follow("REC-105"))
+    expect(result.current.peekValue).toBe("REC-105")
+  })
 })

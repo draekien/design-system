@@ -10,6 +10,7 @@ import {
   ListRowSubject,
 } from "@/components/list.tsx"
 import { RelativeTime } from "@/components/relative-time.tsx"
+import { useList } from "@/hooks/use-list.ts"
 
 const invoices = [
   {
@@ -27,12 +28,13 @@ const invoices = [
 ] as const
 
 export function ListNarrow(): React.ReactElement {
+  const list = useList()
   return (
     <div className="w-full max-w-xs">
-      <List aria-label="Invoices">
+      <List aria-label="Invoices" {...list.getListProps()}>
         {invoices.map((invoice) => (
-          <ListRow key={invoice.id} value={invoice.id}>
-            <ListRowLink href={`#${invoice.id}`}>
+          <ListRow key={invoice.id} {...list.getRowProps(invoice.id)}>
+            <ListRowLink href={`#${invoice.id}`} {...list.getRowLinkProps(invoice.id)}>
               <ListRowSubject>
                 <ListRowId narrow="hide">{invoice.id}</ListRowId>
                 <ListRowName>{invoice.name}</ListRowName>

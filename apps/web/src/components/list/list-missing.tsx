@@ -10,6 +10,7 @@ import {
   ListRowPeek,
   ListRowSubject,
 } from "@/components/list.tsx"
+import { useList } from "@/hooks/use-list.ts"
 
 const invoices = [
   { id: "INV-2041", name: "Harbour Print Co.", total: 12_840.5, missing: null },
@@ -18,13 +19,14 @@ const invoices = [
 ] as const
 
 export function ListMissing(): React.ReactElement {
+  const list = useList()
   const hintId = React.useId()
   return (
     <div className="w-full">
-      <List aria-label="Invoices" aria-describedby={hintId}>
+      <List aria-label="Invoices" aria-describedby={hintId} {...list.getListProps()}>
         {invoices.map((invoice) => (
-          <ListRow key={invoice.id} value={invoice.id}>
-            <ListRowLink href={`#${invoice.id}`}>
+          <ListRow key={invoice.id} {...list.getRowProps(invoice.id)}>
+            <ListRowLink href={`#${invoice.id}`} {...list.getRowLinkProps(invoice.id)}>
               <ListRowSubject>
                 <ListRowId narrow="hide">{invoice.id}</ListRowId>
                 <ListRowName>{invoice.name}</ListRowName>
@@ -41,7 +43,7 @@ export function ListMissing(): React.ReactElement {
                 <ListRowFact missing={invoice.missing} />
               )}
             </ListRowLink>
-            <ListRowPeek label="Peek" shortcut="Space" />
+            <ListRowPeek label="Peek" shortcut="Space" {...list.getPeekTriggerProps(invoice.id)} />
           </ListRow>
         ))}
       </List>

@@ -128,7 +128,7 @@ function RankedRow() {
             <span className="col-[2/6] py-1.5 pl-1">1 Subject</span>
             <span className="col-[6/-1] py-1.5 pl-1">2 Fact</span>
           </li>
-          <ListRow value={exampleRecord.id}>
+          <ListRow>
             <ListRowLink href="#rank-5" onClick={(event) => event.preventDefault()}>
               <ListRowSubject>
                 {recordsDataset.media === undefined ? null : (

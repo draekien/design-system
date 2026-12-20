@@ -16,7 +16,7 @@ export function EntityInRow(): React.ReactElement {
   return (
     <div className="w-full max-w-lg">
       <List aria-label="Records">
-        <ListRow value="REC-104">
+        <ListRow>
           <ListRowLink href="#REC-104">
             <ListRowSubject>
               <ListRowId>REC-104</ListRowId>

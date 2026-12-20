@@ -405,6 +405,7 @@ function rowDrawing<TItem>({
 }): Drawing {
   const { parts, slots, add, link } = partNumbers()
   const value = dataset.value(item)
+  const isSelected = selectedValues.includes(value)
   const facts = shownFacts(dataset, hidden)
   const media =
     dataset.media !== undefined && !hidden.has(dataset.media.part) ? dataset.media : undefined
@@ -426,7 +427,13 @@ function rowDrawing<TItem>({
       note: "24×24, 44×44 on a coarse pointer; not a tab stop",
       specimen: (
         <PartRow dataset={dataset} item={item} selected>
-          <ListRowSelect label="Select" shortcut="X" className="visible" />
+          <ListRowSelect
+            label="Select"
+            shortcut="X"
+            className="visible"
+            checked
+            onCheckedChange={handleSpecimenChange}
+          />
         </PartRow>
       ),
     })
@@ -623,18 +630,18 @@ function rowDrawing<TItem>({
     groups: groups.filter((group) => group.links.length > 0),
     centre: (
       <div data-anchor={slots.get("list")} className="w-[52rem]">
-        <List
-          aria-label={capitalise(dataset.noun)}
-          aria-describedby={hintIds.centre}
-          selectedValues={selectedValues}
-          onSelectedValuesChange={onSelectedValuesChange}
-        >
-          <ListRow value={value} data-anchor={slots.get("row")}>
+        <List aria-label={capitalise(dataset.noun)} aria-describedby={hintIds.centre}>
+          <ListRow selected={isSelected} data-anchor={slots.get("row")}>
             <RowParts
               dataset={dataset}
               item={item}
               state={state}
               hidden={hidden}
+              selectProps={{
+                checked: isSelected,
+                indeterminate: false,
+                onCheckedChange: () => onSelectedValuesChange(isSelected ? [] : [value]),
+              }}
               anchors={slots}
               cardContainer={stage}
               onOpen={handleSpecimenChange}
@@ -725,7 +732,6 @@ function StatesView<TItem>({
               {groupSpecimens.map((specimen) => (
                 <GroupSpecimen
                   key={specimen.label}
-                  dataset={dataset}
                   group={group}
                   hidden={hidden}
                   specimen={specimen}
@@ -743,7 +749,7 @@ function StatesView<TItem>({
                   <p className="text-muted-foreground text-xs">{specimen.label}</p>
                   <div>
                     <List aria-label={`${capitalise(dataset.item)} row, ${specimen.label}`}>
-                      <ListRow value={dataset.value(item)}>
+                      <ListRow>
                         <RowParts dataset={dataset} item={item} state={state} hidden={hidden} />
                       </ListRow>
                     </List>
@@ -773,35 +779,31 @@ function largestGroup<TItem>(
 }
 
 function GroupSpecimen<TItem>({
-  dataset,
   group,
   hidden,
   specimen,
 }: {
-  dataset: Dataset<TItem>
   group: ItemGroup<TItem>
   hidden: Hidden
   specimen: (typeof groupSpecimens)[number]
 }) {
-  const values = group.items.map((item) => dataset.value(item))
-  const selectedValues = { none: [], some: values.slice(0, 1), all: values }[specimen.selected]
   return (
     <div className="flex flex-col gap-1.5">
       <p className="text-muted-foreground text-xs">{specimen.label}</p>
       <div>
-        <List
-          aria-label={`${group.name} group, ${specimen.label.toLowerCase()}`}
-          selectedValues={selectedValues}
-          onSelectedValuesChange={handleSpecimenChange}
-          expandedValues={specimen.isExpanded ? [group.value] : []}
-          onExpandedValuesChange={handleSpecimenChange}
-        >
-          <ListGroup value={group.value} values={values}>
+        <List aria-label={`${group.name} group, ${specimen.label.toLowerCase()}`}>
+          <ListGroup expanded={specimen.isExpanded}>
             <GroupHeader
               group={group}
               hidden={hidden}
               className={specimen.className}
               revealClassName={specimen.isRevealed ? "visible" : undefined}
+              selectProps={{
+                checked: specimen.selected === "all",
+                indeterminate: specimen.selected === "some",
+                onCheckedChange: handleSpecimenChange,
+              }}
+              triggerProps={{ "aria-expanded": specimen.isExpanded }}
             />
           </ListGroup>
         </List>
@@ -823,26 +825,29 @@ function Specimen<TItem>({
   hidden: Hidden
   specimen: (typeof rowSpecimens)[number]
 }) {
-  const value = dataset.value(item)
   const isHighlighted = specimen.rowClassName !== undefined || specimen.isPeeked
   return (
     <div className="flex flex-col gap-1.5">
       <p className="text-muted-foreground text-xs">{specimen.label}</p>
       <div>
-        <List
-          aria-label={`${capitalise(dataset.item)} row, ${specimen.label.toLowerCase()}`}
-          selectedValues={specimen.isSelected ? [value] : []}
-          onSelectedValuesChange={handleSpecimenChange}
-          peekValue={specimen.isPeeked ? value : null}
-          onPeekValueChange={handleSpecimenChange}
-        >
-          <ListRow value={value} className={specimen.rowClassName}>
+        <List aria-label={`${capitalise(dataset.item)} row, ${specimen.label.toLowerCase()}`}>
+          <ListRow
+            selected={specimen.isSelected}
+            peeked={specimen.isPeeked}
+            className={specimen.rowClassName}
+          >
             <RowParts
               dataset={dataset}
               item={item}
               state={state}
               hidden={hidden}
               selectClassName={isHighlighted ? "visible" : undefined}
+              selectProps={{
+                checked: specimen.isSelected,
+                indeterminate: false,
+                onCheckedChange: handleSpecimenChange,
+              }}
+              linkProps={{ "aria-expanded": specimen.isPeeked }}
             />
           </ListRow>
         </List>
@@ -862,14 +867,9 @@ function PartRow<TItem>({
   selected?: boolean
   children: React.ReactNode
 }) {
-  const value = dataset.value(item)
   return (
-    <List
-      aria-label={`${dataset.name(item)}, one part`}
-      selectedValues={selected ? [value] : []}
-      onSelectedValuesChange={handleSpecimenChange}
-    >
-      <ListRow value={value} className="min-h-11 px-0 hover:bg-transparent">
+    <List aria-label={`${dataset.name(item)}, one part`}>
+      <ListRow selected={selected} className="min-h-11 px-0 hover:bg-transparent">
         {children}
       </ListRow>
     </List>

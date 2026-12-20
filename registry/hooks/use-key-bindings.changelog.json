@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-20",
+    "description": "A KeyBinding takes an optional when; return false from it to decline a key press, so a later binding for the same key takes it. Adds createKeyDownHandler, the handler useKeyBindings returns, for use inside a prop getter."
+  },
+  {
+    "date": "2026-12-20",
     "description": "Item introduced."
   }
 ]

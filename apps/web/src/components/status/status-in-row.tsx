@@ -15,7 +15,7 @@ export function StatusInRow(): React.ReactElement {
   return (
     <div className="w-full max-w-md">
       <List aria-label="Records">
-        <ListRow value="REC-104">
+        <ListRow>
           <ListRowLink href="#REC-104">
             <ListRowSubject>
               <ListRowMedia>

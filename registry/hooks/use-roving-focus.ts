@@ -1,11 +1,16 @@
 import * as React from "react"
 
-/** The keys that move focus between items: ↑ ↓ to the previous and next, Home and End to the ends. */
+/**
+ * The keys that move focus between items: ↑ ↓ to the previous and next, Home and End to the ends,
+ * ← from a nested item to the item that holds it, and Tab from an item to its action.
+ */
 export const rovingFocusKeys = {
   next: ["ArrowDown"],
   previous: ["ArrowUp"],
   first: ["Home"],
   last: ["End"],
+  parent: ["ArrowLeft"],
+  action: ["Tab"],
 } as const
 
 export type RovingFocusMove = "next" | "previous" | "first" | "last"
@@ -27,10 +32,15 @@ export type RovingFocus = {
     "data-roving-container": ""
   }
   getItemProps: (value: string) => RovingFocusItemProps
-  /** Focuses the item with `value`. */
-  focus: (value: string) => void
-  /** Focuses the item `to` names, in document order, and returns its value, or `null` past either end. */
-  move: (to: RovingFocusMove) => string | null
+  /** Focuses the item with `value` and returns its value, or `null` when no item has it. */
+  focus: (value: string) => string | null
+  /**
+   * Focuses the item `to` names, in document order, and returns its value, or `null` past either
+   * end. `next` and `previous` count from the item with `from`, or from the active item.
+   */
+  move: (to: RovingFocusMove, from?: string) => string | null
+  /** Makes the item with `value` take Tab without focusing it, such as when focus is on its action. */
+  setActive: (value: string) => void
 }
 
 function itemsIn(container: HTMLElement | null): ReadonlyArray<HTMLElement> {
@@ -83,12 +93,11 @@ export function useRovingFocus(): RovingFocus {
       "data-roving-value": value,
       onFocus: () => setActiveValue(value),
     }),
-    focus: (value) => {
-      focusItem(itemsIn(containerRef.current).find((item) => item.dataset.rovingValue === value))
-    },
-    move: (to) => {
+    focus: (value) =>
+      focusItem(itemsIn(containerRef.current).find((item) => item.dataset.rovingValue === value)),
+    move: (to, from = activeValue ?? undefined) => {
       const items = itemsIn(containerRef.current)
-      const index = items.findIndex((item) => item.dataset.rovingValue === activeValue)
+      const index = items.findIndex((item) => item.dataset.rovingValue === from)
       switch (to) {
         case "next":
           return focusItem(items[index + 1])
@@ -102,6 +111,7 @@ export function useRovingFocus(): RovingFocus {
           return assertNever(to)
       }
     },
+    setActive: setActiveValue,
   }
 }
 

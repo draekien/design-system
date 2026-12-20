@@ -162,3 +162,77 @@ describe("useRovingFocus", () => {
     expect(document.activeElement).toBe(screen.getByRole("link", { name: "REC-103" }))
   })
 })
+
+function Steps(): React.ReactElement {
+  const roving = useRovingFocus()
+  const [moved, setMoved] = React.useState<string | null>(null)
+  return React.createElement(
+    React.Fragment,
+    null,
+    React.createElement(
+      "ul",
+      roving.getContainerProps(),
+      ["REC-101", "REC-102", "REC-103"].map((value) =>
+        React.createElement(
+          "li",
+          { key: value },
+          React.createElement(
+            "a",
+            { href: `/records/${value}`, ...roving.getItemProps(value) },
+            value
+          )
+        )
+      )
+    ),
+    React.createElement(
+      "button",
+      { type: "button", onClick: () => roving.setActive("REC-103") },
+      "Make the last record active"
+    ),
+    React.createElement(
+      "button",
+      { type: "button", onClick: () => setMoved(roving.move("next", "REC-101")) },
+      "Move past the first record"
+    ),
+    React.createElement(
+      "button",
+      { type: "button", onClick: () => setMoved(roving.focus("REC-999")) },
+      "Focus a missing record"
+    ),
+    React.createElement("output", null, String(moved))
+  )
+}
+
+describe("useRovingFocus setActive, move from and focus", () => {
+  it("makes an item take Tab without focusing it", async () => {
+    const user = userEvent.setup()
+    render(React.createElement(Steps))
+
+    await user.click(screen.getByRole("button", { name: "Make the last record active" }))
+    expect(document.activeElement).toBe(
+      screen.getByRole("button", { name: "Make the last record active" })
+    )
+
+    expect(screen.getByRole("link", { name: "REC-103" }).tabIndex).toBe(0)
+    expect(screen.getByRole("link", { name: "REC-101" }).tabIndex).toBe(-1)
+  })
+
+  it("counts a move from the item it names and returns the focused value", async () => {
+    const user = userEvent.setup()
+    render(React.createElement(Steps))
+
+    await user.click(screen.getByRole("button", { name: "Move past the first record" }))
+
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "REC-102" }))
+    expect(screen.getByRole("status").textContent).toBe("REC-102")
+  })
+
+  it("returns null when no item has the value to focus", async () => {
+    const user = userEvent.setup()
+    render(React.createElement(Steps))
+
+    await user.click(screen.getByRole("button", { name: "Focus a missing record" }))
+
+    expect(screen.getByRole("status").textContent).toBe("null")
+  })
+})

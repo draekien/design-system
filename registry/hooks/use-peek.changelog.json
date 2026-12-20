@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-20",
+    "description": "Adds follow(value), which moves an open peek to value and does nothing while peek is closed."
+  },
+  {
+    "date": "2026-12-20",
     "description": "Item introduced."
   }
 ]

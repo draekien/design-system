@@ -16,6 +16,7 @@ import {
   ListRowSubject,
 } from "@/components/list.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
+import { useList } from "@/hooks/use-list.ts"
 import { cn } from "@/lib/cn.ts"
 import { RetryLink } from "../../experiments/wireframe-parts.tsx"
 import { textLink } from "../lockup-styles.ts"
@@ -149,13 +150,15 @@ export function LabelList({
   anchors?: LabelAnchors
   reasonId?: string
 }): React.ReactElement {
+  const list = useList()
   return (
-    <List aria-label="Policy records">
+    <List aria-label="Policy records" {...list.getListProps()}>
       {sampleRecords.map((record, index) => {
         const missing = shown.includes("labels") ? missingOf(state, record.id) : null
         return (
-          <ListRow key={record.id} value={record.id}>
+          <ListRow key={record.id} {...list.getRowProps(record.id)}>
             <ListRowLink
+              {...list.getRowLinkProps(record.id)}
               href={`#${record.id}`}
               aria-describedby={missing === null ? undefined : reasonId}
             >

@@ -8,383 +8,26 @@ import { Checkbox, type CheckboxProps } from "@/components/checkbox"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"
 import { cn } from "@/lib/cn"
 
-type ListContextValue = {
-  activeValue: string | null
-  peekValue: string | null
-  selectedValues: ReadonlyArray<string>
-  expandedValues: ReadonlyArray<string>
-  onLinkFocus: (value: string) => void
-  onLinkKeyDown: (event: React.KeyboardEvent<HTMLElement>, value: string) => void
-  onGroupKeyDown: (
-    event: React.KeyboardEvent<HTMLElement>,
-    value: string,
-    values: ReadonlyArray<string>
-  ) => void
-  onToggleSelected: (value: string) => void
-  onToggleGroupSelected: (values: ReadonlyArray<string>) => void
-  onToggleExpanded: (value: string) => void
-  onTogglePeek: (value: string) => void
-  onPeekValueChange: (value: string | null) => void
-  rootRef: React.RefObject<HTMLUListElement | null>
-  peekRef: React.RefObject<HTMLDivElement | null>
-}
-
-type ListTarget =
-  | { kind: "record"; value: string }
-  | { kind: "group"; value: string; values: ReadonlyArray<string> }
-
-const ListContext = React.createContext<ListContextValue | null>(null)
-
-const linkSelector = '[data-slot="list-row-link"]'
-
-const triggerSelector = '[data-slot="list-group-trigger"]'
-
-const focusSelector = `${linkSelector}, ${triggerSelector}`
-
-const rowSelector = '[data-slot="list-row"]'
-
-const headerSelector = '[data-slot="list-group-header"]'
-
-const selectSelector = '[data-slot="list-row-select"]'
-
-const addSelector = '[data-slot="list-group-add"]'
-
-const actionSelector = "[data-list-row-action]:not([disabled])"
-
-const peekFocusSelector = "a[href], button:not([disabled]), input:not([disabled]), [tabindex='0']"
-
-function focusPeek(
-  event: React.KeyboardEvent<HTMLElement>,
-  peekRef: React.RefObject<HTMLDivElement | null>
-) {
-  const next = peekRef.current?.querySelector<HTMLElement>(peekFocusSelector)
-  if (next !== null && next !== undefined) {
-    event.preventDefault()
-    next.focus()
-  }
-}
-
 /** Props for {@link List}. */
-export type ListProps = Omit<useRender.ComponentProps<"ul">, "defaultValue"> & {
-  /** Pass with `onSelectedValuesChange` to control selection. */
-  selectedValues?: ReadonlyArray<string>
-  defaultSelectedValues?: ReadonlyArray<string>
-  /** Called when X, the row checkbox or Esc changes the selection. */
-  onSelectedValuesChange?: (values: ReadonlyArray<string>) => void
-  /** Pass with `onPeekValueChange` to control peek. */
-  peekValue?: string | null
-  defaultPeekValue?: string | null
-  /** Called when Space or a `ListRowPeek` toggles peek, Esc closes it, or peek follows focus to another row. */
-  onPeekValueChange?: (value: string | null) => void
-  /** Pass with `onExpandedValuesChange` to control expansion. */
-  expandedValues?: ReadonlyArray<string>
-  defaultExpandedValues?: ReadonlyArray<string>
-  /** Called when → ← Enter Space or a `ListGroupTrigger` changes the expanded groups. */
-  onExpandedValuesChange?: (values: ReadonlyArray<string>) => void
-}
-
-function useControllable<TValue>(
-  controlled: TValue | undefined,
-  defaultValue: TValue,
-  onChange: ((value: TValue) => void) | undefined
-) {
-  const [uncontrolled, setUncontrolled] = React.useState(defaultValue)
-  const isControlled = controlled !== undefined
-  const value = isControlled ? controlled : uncontrolled
-  function setValue(next: TValue) {
-    if (!isControlled) {
-      setUncontrolled(next)
-    }
-    onChange?.(next)
-  }
-  return [value, setValue] as const
-}
-
-function groupOf(element: Element | null | undefined): Element | null {
-  return element?.closest('[data-slot="list-group"]') ?? null
-}
-
-function focusTargets(
-  root: HTMLElement | null,
-  selector = focusSelector
-): ReadonlyArray<HTMLElement> {
-  return root === null ? [] : Array.from(root.querySelectorAll<HTMLElement>(selector))
-}
+export type ListProps = useRender.ComponentProps<"ul">
 
 /**
- * A list of records, one `ListRow` per record, optionally in `ListGroup`s. Owns the keyboard
- * model: the list is one tab stop; ↑ ↓ Home End move focus between rows and group headers; Space
- * toggles peek on the focused row and an open peek follows focus; X toggles selection on a row or
- * group that has a `ListRowSelect`; Esc closes peek, then clears the selection. On a group header,
- * Enter and Space toggle the group, → expands it and then moves to its first row, ← collapses it,
- * and Tab moves to its `ListGroupAdd`; ← on a row in a group moves to the group's header. A
- * `ListRowPeek` toggles peek by pointer. Render a `ListPeek` inside it to draw the peeked row's
- * preview in a floating card.
+ * A list of records, one `ListRow` per record, optionally in `ListGroup`s. It holds no state and
+ * handles no keys: spread `useList`'s `getListProps()` on it, and its other getters on the parts,
+ * for selection, peek, expanded groups and the keyboard model the design rules give a list. Render
+ * a `ListPeek` inside it to draw the peeked row's preview in a floating card.
  */
-export function List({
-  selectedValues: selectedValuesProp,
-  defaultSelectedValues = [],
-  onSelectedValuesChange,
-  peekValue: peekValueProp,
-  defaultPeekValue = null,
-  onPeekValueChange,
-  expandedValues: expandedValuesProp,
-  defaultExpandedValues = [],
-  onExpandedValuesChange,
-  render,
-  className,
-  ref,
-  ...props
-}: ListProps): React.ReactElement {
-  const rootRef = React.useRef<HTMLUListElement>(null)
-  const peekRef = React.useRef<HTMLDivElement>(null)
-  const [activeValue, setActiveValue] = React.useState<string | null>(null)
-  const [selectedValues, setSelectedValues] = useControllable(
-    selectedValuesProp,
-    defaultSelectedValues,
-    onSelectedValuesChange
-  )
-  const [peekValue, setPeekValue] = useControllable(
-    peekValueProp,
-    defaultPeekValue,
-    onPeekValueChange
-  )
-  const [expandedValues, setExpandedValues] = useControllable(
-    expandedValuesProp,
-    defaultExpandedValues,
-    onExpandedValuesChange
-  )
-
-  React.useEffect(() => {
-    const targets = focusTargets(rootRef.current)
-    const first = targets[0]?.dataset.value
-    if (first === undefined) {
-      return
-    }
-    if (!targets.some((target) => target.dataset.value === activeValue)) {
-      setActiveValue(first)
-    }
-  })
-
-  function toggleSelected(values: ReadonlyArray<string>) {
-    const isAllSelected = values.every((value) => selectedValues.includes(value))
-    setSelectedValues(
-      isAllSelected
-        ? selectedValues.filter((selected) => !values.includes(selected))
-        : [...selectedValues, ...values.filter((value) => !selectedValues.includes(value))]
-    )
-  }
-
-  function setExpanded(value: string, isExpanded: boolean) {
-    if (expandedValues.includes(value) === isExpanded) {
-      return
-    }
-    if (!isExpanded) {
-      const group = groupOf(
-        rootRef.current?.querySelector(`${triggerSelector}[data-value="${CSS.escape(value)}"]`)
-      )
-      const holds = (rowValue: string | null) =>
-        rowValue !== null &&
-        group?.querySelector(`${linkSelector}[data-value="${CSS.escape(rowValue)}"]`) != null
-      if (holds(peekValue)) {
-        setPeekValue(null)
-      }
-      if (holds(activeValue)) {
-        setActiveValue(value)
-      }
-    }
-    setExpandedValues(
-      isExpanded
-        ? [...expandedValues, value]
-        : expandedValues.filter((expanded) => expanded !== value)
-    )
-  }
-
-  function focusTarget(target: Element | null | undefined) {
-    if (!(target instanceof HTMLElement)) {
-      return
-    }
-    target.focus()
-    const value = target.dataset.value
-    if (
-      target.matches(linkSelector) &&
-      value !== undefined &&
-      peekValue !== null &&
-      peekValue !== value
-    ) {
-      setPeekValue(value)
-    }
-  }
-
-  function handleKeyDown(event: React.KeyboardEvent<HTMLElement>, target: ListTarget) {
-    if (event.altKey || event.ctrlKey || event.metaKey) {
-      return
-    }
-    const targets = focusTargets(rootRef.current)
-    const index = targets.indexOf(event.currentTarget)
-    const line = event.currentTarget.closest(`${rowSelector}, ${headerSelector}`)
-    const isExpanded = target.kind === "group" && expandedValues.includes(target.value)
-    switch (event.key) {
-      case " ":
-        if (target.kind === "group") {
-          return
-        }
-        event.preventDefault()
-        setPeekValue(peekValue === target.value ? null : target.value)
-        return
-      case "x":
-      case "X":
-        if ((line?.querySelector(selectSelector) ?? null) === null) {
-          return
-        }
-        event.preventDefault()
-        toggleSelected(target.kind === "group" ? target.values : [target.value])
-        return
-      case "ArrowRight":
-        if (target.kind === "record") {
-          return
-        }
-        event.preventDefault()
-        if (isExpanded) {
-          const next = targets[index + 1]
-          if (groupOf(next) === groupOf(event.currentTarget)) {
-            focusTarget(next)
-          }
-        } else {
-          setExpanded(target.value, true)
-        }
-        return
-      case "ArrowLeft":
-        event.preventDefault()
-        if (target.kind === "group") {
-          setExpanded(target.value, false)
-        } else {
-          focusTarget(groupOf(event.currentTarget)?.querySelector(triggerSelector))
-        }
-        return
-      case "ArrowDown":
-        event.preventDefault()
-        focusTarget(targets[index + 1])
-        return
-      case "ArrowUp":
-        event.preventDefault()
-        focusTarget(targets[index - 1])
-        return
-      case "Home":
-        event.preventDefault()
-        focusTarget(targets[0])
-        return
-      case "End":
-        event.preventDefault()
-        focusTarget(targets.at(-1))
-        return
-      case "Tab": {
-        if (event.shiftKey) {
-          return
-        }
-        const next =
-          target.kind === "group"
-            ? line?.querySelector<HTMLElement>(addSelector)
-            : line?.querySelector<HTMLElement>(actionSelector)
-        next?.focus()
-        if (next !== null && next !== undefined && document.activeElement === next) {
-          event.preventDefault()
-        } else if (target.kind === "record") {
-          focusPeek(event, peekRef)
-        }
-        return
-      }
-      case "Escape":
-        if (peekValue !== null) {
-          setPeekValue(null)
-        } else if (selectedValues.length > 0) {
-          setSelectedValues([])
-        }
-        return
-      default:
-        return
-    }
-  }
-
-  function togglePeek(value: string) {
-    focusTargets(rootRef.current, linkSelector)
-      .find((link) => link.dataset.value === value)
-      ?.focus()
-    setPeekValue(peekValue === value ? null : value)
-  }
-
-  const context: ListContextValue = {
-    activeValue,
-    peekValue,
-    selectedValues,
-    expandedValues,
-    onLinkFocus: setActiveValue,
-    onLinkKeyDown: (event, value) => handleKeyDown(event, { kind: "record", value }),
-    onGroupKeyDown: (event, value, values) =>
-      handleKeyDown(event, { kind: "group", value, values }),
-    onToggleSelected: (value) => toggleSelected([value]),
-    onToggleGroupSelected: toggleSelected,
-    onToggleExpanded: (value) => setExpanded(value, !expandedValues.includes(value)),
-    onTogglePeek: togglePeek,
-    onPeekValueChange: setPeekValue,
-    rootRef,
-    peekRef,
-  }
-
-  const element = useRender({
+export function List({ render, className, ...props }: ListProps): React.ReactElement {
+  return useRender({
     defaultTagName: "ul",
     render,
-    ref: ref === undefined ? rootRef : [ref, rootRef],
     state: { slot: "list" },
-    props: mergeProps<"ul">(
-      {
-        className: cn("@container flex flex-col", className),
-        onFocus: (event) => {
-          const value =
-            event.target instanceof Element && event.target.matches(actionSelector)
-              ? event.target.closest(rowSelector)?.querySelector<HTMLElement>(linkSelector)?.dataset
-                  .value
-              : undefined
-          if (value !== undefined) {
-            setActiveValue(value)
-          }
-        },
-        onKeyDown: (event) => {
-          const isActionTab =
-            event.key === "Tab" &&
-            !event.shiftKey &&
-            event.target instanceof Element &&
-            event.target.matches(actionSelector)
-          if (isActionTab) {
-            focusPeek(event, peekRef)
-          }
-        },
-      },
-      props
-    ),
+    props: mergeProps<"ul">({ className: cn("@container flex flex-col", className) }, props),
   })
-
-  return <ListContext.Provider value={context}>{element}</ListContext.Provider>
-}
-
-/** Reads the enclosing `List`'s state. Throws when called outside a `List`. */
-// biome-ignore lint/style/useComponentExportOnlyModules: the ListRow parts and custom row parts read the list state through this hook
-export function useList(): ListContextValue {
-  const context = React.useContext(ListContext)
-  if (context === null) {
-    throw new Error("ListRow must be rendered inside a List.")
-  }
-  return context
 }
 
 type ListRowContextValue =
-  | {
-      kind: "record"
-      value: string
-      nameId: string
-      isSelected: boolean
-      isPeeked: boolean
-    }
+  | { kind: "record"; nameId: string; isSelected: boolean }
   | ({ kind: "group" } & ListGroupContextValue)
   | { kind: "loading" }
 
@@ -422,31 +65,36 @@ function Bar({ className }: { className: string }) {
 
 /** Props for {@link ListRow}. */
 export type ListRowProps = useRender.ComponentProps<"li"> & {
-  /** `List` selection and peek refer to rows by this value. */
-  value: string
+  /** Draws the row selected and tells screen readers it is; `useList`'s `getRowProps` sets it. */
+  selected?: boolean | undefined
+  /** Draws the row as the one whose preview is open; `useList`'s `getRowProps` sets it. */
+  peeked?: boolean | undefined
 }
 
 /**
  * One item in a `List`. Its parts are named for the rank of the information they hold:
  * `ListRowSubject` (rank 1: what the row is about), one `ListRowFact` per fact the list exists
- * to compare (rank 2), and `ListRowLink` to the item's own page (rank 5). Peek, rendered from
- * `List`'s `peekValue`, previews part of that page read-only; rank 4 is a `preview-card` on a
+ * to compare (rank 2), and `ListRowLink` to the item's own page (rank 5). `ListPeek` previews
+ * part of that page read-only; rank 4 is a `preview-card` on a
  * rank 1 or 2 value. Compose every row in a list with the same parts so its columns line up.
  */
-export function ListRow({ value, render, className, ...props }: ListRowProps): React.ReactElement {
-  const list = useList()
+export function ListRow({
+  selected = false,
+  peeked = false,
+  render,
+  className,
+  ...props
+}: ListRowProps): React.ReactElement {
   const nameId = React.useId()
-  const isSelected = list.selectedValues.includes(value)
-  const isPeeked = list.peekValue === value
   const context = React.useMemo<ListRowContextValue>(
-    () => ({ kind: "record", value, nameId, isSelected, isPeeked }),
-    [value, nameId, isSelected, isPeeked]
+    () => ({ kind: "record", nameId, isSelected: selected }),
+    [nameId, selected]
   )
 
   const element = useRender({
     defaultTagName: "li",
     render,
-    state: { slot: "list-row", selected: isSelected, peeked: isPeeked },
+    state: { slot: "list-row", selected, peeked },
     props: mergeProps<"li">(
       {
         className: cn(
@@ -489,18 +137,16 @@ type ControlLabelProps = Readonly<{
 }>
 
 /** Props for {@link ListRowSelect}. */
-export type ListRowSelectProps = Omit<
-  CheckboxProps,
-  "checked" | "defaultChecked" | "onCheckedChange"
-> &
-  ControlLabelProps
+export type ListRowSelectProps = CheckboxProps & ControlLabelProps
 
 const selectClass = "flex size-6 shrink-0 items-center justify-center pointer-coarse:size-11"
 
 /**
- * The row's selection checkbox. In a `ListGroupHeader` it selects every row in the group and
- * shows mixed while only some are. It is not a tab stop: X on the focused row toggles it. Its
- * accessible name is its `label`, such as "Select" or "Select group", followed by the row's name.
+ * The row's selection checkbox; pass `checked` and `onCheckedChange`, or spread
+ * `useList().selection.getCheckboxProps([value])`. In a `ListGroupHeader` pass the group's row
+ * values, so it shows mixed while only some are selected. It is not a tab stop: X on the focused
+ * row toggles it. Its accessible name is its `label`, such as "Select" or "Select group", followed
+ * by the row's name.
  */
 export function ListRowSelect({
   label,
@@ -509,15 +155,11 @@ export function ListRowSelect({
   ...props
 }: ListRowSelectProps): React.ReactElement {
   const row = useListRow("ListRowSelect")
-  const list = useList()
   const labelId = React.useId()
 
   if (row.kind === "loading") {
     return <span data-slot="list-row-select" className={selectClass} />
   }
-
-  const values = row.kind === "group" ? row.values : [row.value]
-  const selectedCount = values.filter((value) => list.selectedValues.includes(value)).length
 
   return (
     <span
@@ -536,16 +178,9 @@ export function ListRowSelect({
             <Checkbox
               tabIndex={-1}
               aria-keyshortcuts={shortcut}
-              checked={values.length > 0 && selectedCount === values.length}
-              onCheckedChange={() =>
-                row.kind === "group"
-                  ? list.onToggleGroupSelected(row.values)
-                  : list.onToggleSelected(row.value)
-              }
               aria-labelledby={`${labelId} ${row.nameId}`}
               className={className}
               {...props}
-              indeterminate={selectedCount > 0 && selectedCount < values.length}
             />
           }
         />
@@ -566,9 +201,10 @@ export type ListRowPeekProps = Omit<useRender.ComponentProps<"button">, "childre
 
 /**
  * A button at the end of the row that toggles peek, so a pointer reaches peek while a click on
- * `ListRowLink` opens the item's page. It is not a tab stop: Space on the focused row toggles
- * peek. Its accessible name is its `label`, such as "Peek", followed by the row's name; pass
- * `aria-controls` the id of the element that renders peek.
+ * `ListRowLink` opens the item's page; spread `useList`'s `getPeekTriggerProps(value)` on it. It
+ * is not a tab stop: Space on the focused row toggles peek. Its accessible name is its `label`,
+ * such as "Peek", followed by the row's name; pass `aria-controls` the id of the element that
+ * renders peek.
  */
 export function ListRowPeek({
   label,
@@ -579,7 +215,6 @@ export function ListRowPeek({
   ...props
 }: ListRowPeekProps): React.ReactElement {
   const row = useListRow("ListRowPeek")
-  const list = useList()
   const labelId = React.useId()
 
   if (row.kind !== "record") {
@@ -594,10 +229,8 @@ export function ListRowPeek({
         {...mergeProps<"button">(
           {
             tabIndex: -1,
-            "aria-expanded": row.isPeeked,
             "aria-keyshortcuts": shortcut,
             "aria-labelledby": `${labelId} ${row.nameId}`,
-            onClick: () => list.onTogglePeek(row.value),
             className: cn(
               peekClass,
               "invisible cursor-pointer text-muted-foreground outline-none transition-colors hover:bg-state-active hover:text-foreground aria-expanded:visible aria-expanded:text-foreground pointer-coarse:visible group-hover/list-row:visible group-has-[[data-slot=list-row-link]:focus-visible]/list-row:visible group-has-[[data-list-row-action]:focus-visible]/list-row:visible",
@@ -701,8 +334,8 @@ export function ListRowAction({
 
 /**
  * The link to the item's own page (rank 5), holding `ListRowSubject` and the `ListRowFact`s.
- * Pass your router's link through `render`. It is the row's one focus target and handles the
- * `List` keys.
+ * Pass your router's link through `render`. It is the row's one focus target; spread `useList`'s
+ * `getRowLinkProps(value)` on it for the list's keys.
  */
 export function ListRowLink({
   render,
@@ -711,22 +344,16 @@ export function ListRowLink({
   ...props
 }: useRender.ComponentProps<"a">): React.ReactElement {
   const row = useListRow("ListRowLink")
-  const list = useList()
   const isRecord = row.kind === "record"
 
   return useRender({
     defaultTagName: "a",
     render: isRecord ? render : <span />,
-    state: isRecord ? { slot: "list-row-link", value: row.value } : { slot: "list-row-link" },
+    state: { slot: "list-row-link" },
     props: isRecord
       ? mergeProps<"a">(
           {
             className: cn(linkClass, "outline-none", className),
-            tabIndex: list.activeValue === row.value ? 0 : -1,
-            "aria-expanded": row.isPeeked,
-            "aria-keyshortcuts": "Space X ArrowUp ArrowDown Home End Escape",
-            onFocus: () => list.onLinkFocus(row.value),
-            onKeyDown: (event) => list.onLinkKeyDown(event, row.value),
             children: (
               <>
                 {children}
@@ -949,12 +576,7 @@ export function ListRowFact({ narrow = "keep", ...props }: ListRowFactProps): Re
   )
 }
 
-type ListGroupContextValue = {
-  value: string
-  values: ReadonlyArray<string>
-  nameId: string
-  isExpanded: boolean
-}
+type ListGroupContextValue = { nameId: string; isExpanded: boolean }
 
 const ListGroupContext = React.createContext<ListGroupContextValue | null>(null)
 
@@ -980,13 +602,8 @@ function useGroupPart(part: string): ListGroupContextValue | null {
 
 /** Props for {@link ListGroup}. */
 export type ListGroupProps = useRender.ComponentProps<"li"> & {
-  /**
-   * The group's unique value; it is expanded while this value is in the `List`'s `expandedValues`.
-   * It must differ from every row's value.
-   */
-  value: string
-  /** The values of the group's selectable rows, which its `ListRowSelect` selects together. */
-  values?: ReadonlyArray<string>
+  /** Draws the group's rows; `useList`'s `getGroupProps` sets it. */
+  expanded?: boolean | undefined
 }
 
 /**
@@ -995,25 +612,22 @@ export type ListGroupProps = useRender.ComponentProps<"li"> & {
  * needs, and hide a group with no rows. Groups do not nest.
  */
 export function ListGroup({
-  value,
-  values = [],
+  expanded = false,
   render,
   className,
   ...props
 }: ListGroupProps): React.ReactElement {
-  const list = useList()
   const nameId = React.useId()
-  const isExpanded = list.expandedValues.includes(value)
 
   const element = useRender({
     defaultTagName: "li",
     render,
-    state: { slot: "list-group", expanded: isExpanded },
+    state: { slot: "list-group", expanded },
     props: mergeProps<"li">({ className: cn("flex flex-col", className) }, props),
   })
 
   return (
-    <ListGroupContext.Provider value={{ value, values, nameId, isExpanded }}>
+    <ListGroupContext.Provider value={{ nameId, isExpanded: expanded }}>
       {element}
     </ListGroupContext.Provider>
   )
@@ -1057,7 +671,8 @@ export type ListGroupTriggerProps = Omit<useRender.ComponentProps<"button">, "ty
 
 /**
  * The button that shows or hides the group's rows, holding the group's `ListGroupName` and
- * `ListGroupCount`. It is the header's one focus target and handles the `List` keys.
+ * `ListGroupCount`. It is the header's one focus target; spread `useList`'s
+ * `getGroupTriggerProps(value, values)` on it for the toggle and the list's keys.
  */
 export function ListGroupTrigger({
   render,
@@ -1066,28 +681,17 @@ export function ListGroupTrigger({
   ...props
 }: ListGroupTriggerProps): React.ReactElement {
   const group = useGroupPart("ListGroupTrigger")
-  const list = useList()
   const button = useRender({
     enabled: group !== null,
     defaultTagName: "button",
     render,
-    state: { slot: "list-group-trigger", value: group?.value },
-    stateAttributesMapping: {
-      value: (value) => (value === undefined ? null : { "data-value": value }),
-    },
+    state: { slot: "list-group-trigger" },
     props:
       group === null
         ? {}
         : mergeProps<"button">(
             {
               type: "button",
-              tabIndex: list.activeValue === group.value ? 0 : -1,
-              "aria-expanded": group.isExpanded,
-              "aria-keyshortcuts":
-                "Enter Space X ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape Tab",
-              onFocus: () => list.onLinkFocus(group.value),
-              onKeyDown: (event) => list.onGroupKeyDown(event, group.value, group.values),
-              onClick: () => list.onToggleExpanded(group.value),
               className: cn(
                 linkClass,
                 "cursor-pointer text-start outline-none [&>svg]:text-muted-foreground",
@@ -1267,50 +871,29 @@ export function ListGroupRows({
 }
 
 /** Props for {@link ListPeek}. */
-export type ListPeekProps = Omit<Popover.Popup.Props, "initialFocus" | "finalFocus" | "ref">
-
-function rowOf(root: HTMLElement | null, value: string | null): Element | null {
-  if (value === null) {
-    return null
-  }
-  return (
-    root
-      ?.querySelector(`${linkSelector}[data-value="${CSS.escape(value)}"]`)
-      ?.closest(rowSelector) ?? null
-  )
+export type ListPeekProps = Omit<Popover.Popup.Props, "initialFocus" | "finalFocus"> & {
+  /** Whether the card is drawn; `useList`'s `getPeekProps` sets it. */
+  open: boolean
+  /** The row the card sits below. */
+  anchor: Element | null
+  onOpenChange: (open: boolean, details: Popover.Root.ChangeEventDetails) => void
 }
 
 /**
  * Peek: a floating card that previews part of the peeked row's page read-only. Render it inside
- * `List` and put the preview of the row in `peekValue` in it. Focus stays on the row, so ↑ ↓ move
- * peek to the next row; Space, Esc or a press outside the list closes it. Pass `aria-label`, and
- * give it the `id` that the rows' `aria-controls` names.
+ * `List`, spread `useList`'s `getPeekProps()` on it and put the preview of `peek.peekValue` in it.
+ * Focus stays on the row, so ↑ ↓ move peek to the next row; Space, Esc or a press outside the list
+ * closes it. Pass `aria-label`, and give it the `id` that the rows' `aria-controls` names.
  */
-export function ListPeek({ className, ...props }: ListPeekProps): React.ReactElement {
-  const { rootRef, peekRef, peekValue, onPeekValueChange } = useList()
-  const [anchor, setAnchor] = React.useState<Element | null>(null)
-
-  React.useLayoutEffect(() => {
-    const row = rowOf(rootRef.current, peekValue)
-    setAnchor((previous) => (previous === row ? previous : row))
-  })
-
-  function handleOpenChange(open: boolean, details: Popover.Root.ChangeEventDetails) {
-    const target = details.event.target
-    const isInList = target instanceof Node && rootRef.current?.contains(target) === true
-    if (open || isInList) {
-      return
-    }
-    if (peekRef.current?.contains(document.activeElement) === true) {
-      rootRef.current
-        ?.querySelector<HTMLElement>(`${linkSelector}[data-value="${CSS.escape(peekValue ?? "")}"]`)
-        ?.focus()
-    }
-    onPeekValueChange(null)
-  }
-
+export function ListPeek({
+  open,
+  anchor,
+  onOpenChange,
+  className,
+  ...props
+}: ListPeekProps): React.ReactElement {
   return (
-    <Popover.Root open={peekValue !== null && anchor !== null} onOpenChange={handleOpenChange}>
+    <Popover.Root open={open} onOpenChange={onOpenChange}>
       <Popover.Portal>
         <Popover.Positioner
           anchor={anchor}
@@ -1320,7 +903,6 @@ export function ListPeek({ className, ...props }: ListPeekProps): React.ReactEle
           className="z-popover"
         >
           <Popover.Popup
-            ref={peekRef}
             data-slot="list-peek"
             initialFocus={false}
             finalFocus={false}
