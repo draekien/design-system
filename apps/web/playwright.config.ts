@@ -9,7 +9,7 @@ export default defineConfig({
   forbidOnly: process.env.CI !== undefined,
   reporter: process.env.CI === undefined ? [["list"], ["html", { open: "never" }]] : "github",
   snapshotPathTemplate: "{testDir}/__screenshots__/{arg}-{platform}{ext}",
-  use: { baseURL: `http://localhost:${port}`, browserName: "chromium" },
+  use: { baseURL: `http://127.0.0.1:${port}`, browserName: "chromium" },
   projects: [
     { name: "a11y", testMatch: "a11y.e2e.ts" },
     { name: "layout", testMatch: "layout.e2e.ts" },
@@ -17,7 +17,7 @@ export default defineConfig({
   ],
   webServer: {
     command: `pnpm exec vite preview --port ${port} --strictPort`,
-    url: `http://localhost:${port}`,
+    url: `http://127.0.0.1:${port}`,
     reuseExistingServer: process.env.CI === undefined,
   },
 })

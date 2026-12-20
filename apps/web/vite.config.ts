@@ -15,6 +15,7 @@ const base = process.env.SITE_BASE_PATH || "/"
 export default defineConfig({
   base,
   server: { port: 3000 },
+  preview: { host: "127.0.0.1" },
   resolve: { tsconfigPaths: true },
   plugins: [
     !isTest && devtools(),
