@@ -28,6 +28,7 @@ import { useRovingFocusDocs } from "./use-roving-focus/use-roving-focus.docs.ts"
 import { useSelectionDocs } from "./use-selection/use-selection.docs.ts"
 import { useSortDocs } from "./use-sort/use-sort.docs.ts"
 import { useStoreDocs } from "./use-store/use-store.docs.ts"
+import { useTreegridDocs } from "./use-treegrid/use-treegrid.docs.ts"
 
 export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   avatar: avatarDocs,
@@ -52,6 +53,7 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   tooltip: tooltipDocs,
   "use-key-bindings": useKeyBindingsDocs,
   "use-list": useListDocs,
+  "use-treegrid": useTreegridDocs,
   "use-roving-focus": useRovingFocusDocs,
   "use-sort": useSortDocs,
   "use-peek": usePeekDocs,

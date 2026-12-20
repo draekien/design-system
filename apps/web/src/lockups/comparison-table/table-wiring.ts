@@ -1,0 +1,29 @@
+import { type UseExpansionOptions, useExpansion } from "@/hooks/use-expansion.ts"
+import { type UsePeekOptions, usePeek } from "@/hooks/use-peek.ts"
+import { type UseSelectionOptions, useSelection } from "@/hooks/use-selection.ts"
+import { type SortState, type UseSortOptions, useSort } from "@/hooks/use-sort.ts"
+import { type Treegrid, useTreegrid } from "@/hooks/use-treegrid.ts"
+
+export type TableWiring = {
+  grid: Treegrid
+  sort: SortState
+}
+
+export function useTableWiring({
+  isSelectable,
+  ...options
+}: { isSelectable: boolean } & UseSelectionOptions &
+  UseExpansionOptions &
+  UsePeekOptions &
+  UseSortOptions): TableWiring {
+  const selection = useSelection(options)
+  const expansion = useExpansion(options)
+  const peek = usePeek(options)
+  const sort = useSort(options)
+  const grid = useTreegrid({
+    selection: isSelectable ? selection : undefined,
+    expansion,
+    peek,
+  })
+  return { grid, sort }
+}

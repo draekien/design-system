@@ -13,8 +13,15 @@ import {
   TableRow,
   TableRowAction,
   TableRowLink,
-  type TableSort,
+  TableSortButton,
 } from "@/components/table.tsx"
+import { type SortState, useSort, useSortHeader, useSortValue } from "@/hooks/use-sort.ts"
+import {
+  type Treegrid,
+  useTreegrid,
+  useTreegridRow,
+  useTreegridSortButton,
+} from "@/hooks/use-treegrid.ts"
 
 const invoices = [
   { id: "INV-2041", customer: "Harbour Print Co.", amount: 12_840.5 },
@@ -38,13 +45,110 @@ function describe(result: Result, reminders: number): string {
   }
 }
 
+type Invoice = (typeof invoices)[number]
+
+function InvoiceRow({
+  grid,
+  invoice,
+  onRemind,
+  onCopy,
+}: {
+  grid: Treegrid
+  invoice: Invoice
+  onRemind: (id: string) => void
+  onCopy: (id: string) => void
+}): React.ReactElement {
+  const row = useTreegridRow(grid, invoice.id)
+
+  return (
+    <TableRow {...row.rowProps}>
+      <TableHead>
+        <TableRowLink href={`#${invoice.id}`}>{invoice.customer}</TableRowLink>
+      </TableHead>
+      <TableCell align="end">
+        <Figure
+          value={invoice.amount}
+          format={{ style: "currency", currency: "AUD" }}
+          locale="en-AU"
+        />
+      </TableCell>
+      <TableCell className="w-0 px-1">
+        <Menu.Root>
+          <Menu.Trigger
+            render={
+              <TableRowAction label="More actions">
+                <HugeiconsIcon icon={MoreHorizontalIcon} />
+              </TableRowAction>
+            }
+          />
+          <Menu.Portal>
+            <Menu.Positioner side="bottom" align="end" sideOffset={4} className="z-popover">
+              <Menu.Popup className="flex w-44 flex-col gap-run rounded-lg border bg-background p-1 shadow-popover outline-hidden">
+                <Menu.Item className={itemClass} onClick={() => onRemind(invoice.id)}>
+                  Send reminder
+                </Menu.Item>
+                <Menu.Item className={itemClass} onClick={() => onCopy(invoice.id)}>
+                  Copy link
+                </Menu.Item>
+              </Menu.Popup>
+            </Menu.Positioner>
+          </Menu.Portal>
+        </Menu.Root>
+      </TableCell>
+    </TableRow>
+  )
+}
+
+function SortedRows({
+  grid,
+  sort,
+  onRemind,
+  onCopy,
+}: {
+  grid: Treegrid
+  sort: SortState
+  onRemind: (id: string) => void
+  onCopy: (id: string) => void
+}): React.ReactElement {
+  const sign = useSortValue(sort)?.direction === "ascending" ? 1 : -1
+  const rows = [...invoices].sort((a, b) => sign * (a.amount - b.amount))
+
+  return (
+    <>
+      {rows.map((invoice) => (
+        <InvoiceRow
+          key={invoice.id}
+          grid={grid}
+          invoice={invoice}
+          onRemind={onRemind}
+          onCopy={onCopy}
+        />
+      ))}
+    </>
+  )
+}
+
+function AmountHead({ grid, sort }: { grid: Treegrid; sort: SortState }): React.ReactElement {
+  const header = useSortHeader(sort, "amount")
+  const sortButtonProps = useTreegridSortButton(grid)
+
+  return (
+    <TableHead {...header.headerProps} align="end">
+      <TableSortButton direction={header.direction} {...header.buttonProps} {...sortButtonProps}>
+        Amount
+      </TableSortButton>
+    </TableHead>
+  )
+}
+
 export function TableRowActions(): React.ReactElement {
-  const [sort, setSort] = React.useState<TableSort>({ column: "amount", direction: "descending" })
+  const sort = useSort({ defaultSort: { column: "amount", direction: "descending" } })
+  const grid = useTreegrid()
   const hintId = React.useId()
   const [result, setResult] = React.useState<Result | null>(null)
   const [reminders, setReminders] = React.useState<Readonly<Record<string, number>>>({})
 
-  async function copyLink(id: string) {
+  async function handleCopy(id: string) {
     try {
       await navigator.clipboard.writeText(new URL(`#${id}`, window.location.href).href)
       setResult({ kind: "copied", id })
@@ -53,65 +157,26 @@ export function TableRowActions(): React.ReactElement {
     }
   }
 
-  function remind(id: string) {
+  function handleRemind(id: string) {
     setReminders((previous) => ({ ...previous, [id]: (previous[id] ?? 0) + 1 }))
     setResult({ kind: "reminded", id })
   }
-  const sign = sort.direction === "ascending" ? 1 : -1
-  const rows = [...invoices].sort((a, b) => sign * (a.amount - b.amount))
+
   return (
     <div className="w-full max-w-lg">
-      <Table sort={sort} onSortChange={setSort} aria-describedby={hintId}>
+      <Table {...grid.getTableProps()} aria-describedby={hintId}>
         <TableCaption>Overdue invoices</TableCaption>
         <TableHeader>
           <TableRow>
             <TableHead className="w-full">Customer</TableHead>
-            <TableHead column="amount" align="end">
-              Amount
-            </TableHead>
+            <AmountHead grid={grid} sort={sort} />
             <TableHead className="w-0 px-1">
               <span className="sr-only">Actions</span>
             </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          {rows.map((invoice) => (
-            <TableRow key={invoice.id} value={invoice.id}>
-              <TableHead>
-                <TableRowLink href={`#${invoice.id}`}>{invoice.customer}</TableRowLink>
-              </TableHead>
-              <TableCell align="end">
-                <Figure
-                  value={invoice.amount}
-                  format={{ style: "currency", currency: "AUD" }}
-                  locale="en-AU"
-                />
-              </TableCell>
-              <TableCell className="w-0 px-1">
-                <Menu.Root>
-                  <Menu.Trigger
-                    render={
-                      <TableRowAction label="More actions">
-                        <HugeiconsIcon icon={MoreHorizontalIcon} />
-                      </TableRowAction>
-                    }
-                  />
-                  <Menu.Portal>
-                    <Menu.Positioner side="bottom" align="end" sideOffset={4} className="z-popover">
-                      <Menu.Popup className="flex w-44 flex-col gap-run rounded-lg border bg-background p-1 shadow-popover outline-hidden">
-                        <Menu.Item className={itemClass} onClick={() => remind(invoice.id)}>
-                          Send reminder
-                        </Menu.Item>
-                        <Menu.Item className={itemClass} onClick={() => copyLink(invoice.id)}>
-                          Copy link
-                        </Menu.Item>
-                      </Menu.Popup>
-                    </Menu.Positioner>
-                  </Menu.Portal>
-                </Menu.Root>
-              </TableCell>
-            </TableRow>
-          ))}
+          <SortedRows grid={grid} sort={sort} onRemind={handleRemind} onCopy={handleCopy} />
         </TableBody>
       </Table>
       <p id={hintId} className="px-2 pt-3 text-muted-foreground text-xs pointer-coarse:hidden">

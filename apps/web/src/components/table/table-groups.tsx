@@ -1,4 +1,4 @@
-import * as React from "react"
+import type * as React from "react"
 import { Status, StatusMedia, StatusName } from "@/components/status.tsx"
 import {
   Table,
@@ -13,6 +13,14 @@ import {
   TableRowLink,
   TableRowSelect,
 } from "@/components/table.tsx"
+import { useExpansion } from "@/hooks/use-expansion.ts"
+import { useSelection } from "@/hooks/use-selection.ts"
+import {
+  type Treegrid,
+  useTreegrid,
+  useTreegridGroupRow,
+  useTreegridRow,
+} from "@/hooks/use-treegrid.ts"
 
 const groups = [
   {
@@ -32,16 +40,73 @@ const groups = [
   },
 ] as const
 
+type Group = (typeof groups)[number]
+
+function InvoiceRow({
+  grid,
+  invoice,
+}: {
+  grid: Treegrid
+  invoice: Group["invoices"][number]
+}): React.ReactElement {
+  const row = useTreegridRow(grid, invoice.id)
+
+  return (
+    <TableRow {...row.rowProps} level={2}>
+      <TableCell className="w-0 px-1 first:pl-2">
+        <TableRowSelect label="Select" {...row.selectProps} />
+      </TableCell>
+      <TableCell className="w-0 px-1" />
+      <TableHead>
+        <TableRowLink href={`#${invoice.id}`}>{invoice.customer}</TableRowLink>
+      </TableHead>
+      <TableCell align="end" className="pr-3">
+        {invoice.amount}
+      </TableCell>
+    </TableRow>
+  )
+}
+
+function GroupRows({ grid, group }: { grid: Treegrid; group: Group }): React.ReactElement {
+  const values = group.invoices.map((invoice) => invoice.id)
+  const row = useTreegridGroupRow(grid, group.status, values)
+
+  return (
+    <>
+      <TableGroupRow {...row.rowProps}>
+        <TableCell className="w-0 px-1 first:pl-2">
+          <TableRowSelect label="Select group" {...row.selectProps} />
+        </TableCell>
+        <TableCell className="w-0 px-1">
+          <TableRowExpand {...row.expandProps} />
+        </TableCell>
+        <TableHead className="font-medium">
+          <Status>
+            <StatusMedia fill={group.fill} />
+            <StatusName>{group.status}</StatusName>
+          </Status>
+        </TableHead>
+        <TableCell align="end" className="pr-3">
+          {group.total}
+        </TableCell>
+      </TableGroupRow>
+      {row.rowProps.expanded
+        ? group.invoices.map((invoice) => (
+            <InvoiceRow key={invoice.id} grid={grid} invoice={invoice} />
+          ))
+        : null}
+    </>
+  )
+}
+
 export function TableGroups(): React.ReactElement {
-  const [expanded, setExpanded] = React.useState<ReadonlyArray<string>>(["Sent", "Paid"])
+  const selection = useSelection({ defaultSelectedValues: ["INV-2042"] })
+  const expansion = useExpansion({ defaultExpandedValues: ["Sent", "Paid"] })
+  const grid = useTreegrid({ selection, expansion })
 
   return (
     <div className="w-full max-w-lg overflow-hidden rounded-lg border bg-card text-card-foreground">
-      <Table
-        expandedValues={expanded}
-        onExpandedValuesChange={setExpanded}
-        defaultSelectedValues={["INV-2042"]}
-      >
+      <Table {...grid.getTableProps()}>
         <TableCaption className="sr-only">Invoices by status</TableCaption>
         <TableHeader>
           <TableRow>
@@ -59,44 +124,7 @@ export function TableGroups(): React.ReactElement {
         </TableHeader>
         <TableBody>
           {groups.map((group) => (
-            <React.Fragment key={group.status}>
-              <TableGroupRow
-                value={group.status}
-                values={group.invoices.map((invoice) => invoice.id)}
-              >
-                <TableCell className="w-0 px-1 first:pl-2">
-                  <TableRowSelect label="Select group" shortcut="X" />
-                </TableCell>
-                <TableCell className="w-0 px-1">
-                  <TableRowExpand />
-                </TableCell>
-                <TableHead className="font-medium">
-                  <Status>
-                    <StatusMedia fill={group.fill} />
-                    <StatusName>{group.status}</StatusName>
-                  </Status>
-                </TableHead>
-                <TableCell align="end" className="pr-3">
-                  {group.total}
-                </TableCell>
-              </TableGroupRow>
-              {expanded.includes(group.status)
-                ? group.invoices.map((invoice) => (
-                    <TableRow key={invoice.id} value={invoice.id} level={2}>
-                      <TableCell className="w-0 px-1 first:pl-2">
-                        <TableRowSelect label="Select" shortcut="X" />
-                      </TableCell>
-                      <TableCell className="w-0 px-1" />
-                      <TableHead>
-                        <TableRowLink href={`#${invoice.id}`}>{invoice.customer}</TableRowLink>
-                      </TableHead>
-                      <TableCell align="end" className="pr-3">
-                        {invoice.amount}
-                      </TableCell>
-                    </TableRow>
-                  ))
-                : null}
-            </React.Fragment>
+            <GroupRows key={group.status} grid={grid} group={group} />
           ))}
         </TableBody>
       </Table>

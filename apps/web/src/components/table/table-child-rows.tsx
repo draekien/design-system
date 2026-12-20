@@ -1,4 +1,4 @@
-import * as React from "react"
+import type * as React from "react"
 import {
   Table,
   TableBody,
@@ -10,6 +10,8 @@ import {
   TableRowExpand,
   TableRowLink,
 } from "@/components/table.tsx"
+import { useExpansion } from "@/hooks/use-expansion.ts"
+import { type Treegrid, useTreegrid, useTreegridRow } from "@/hooks/use-treegrid.ts"
 
 const invoices = [
   {
@@ -24,17 +26,65 @@ const invoices = [
   { id: "INV-2042", customer: "Northside Logistics", amount: "$3,215.00", lines: [] },
 ] as const
 
+type Invoice = (typeof invoices)[number]
+
+function InvoiceRows({ grid, invoice }: { grid: Treegrid; invoice: Invoice }): React.ReactElement {
+  const row = useTreegridRow(grid, invoice.id, { expandable: invoice.lines.length > 0 })
+
+  return (
+    <>
+      <TableRow {...row.rowProps}>
+        <TableCell className="w-0 px-1 first:pl-2">
+          {invoice.lines.length > 0 ? <TableRowExpand {...row.expandProps} /> : null}
+        </TableCell>
+        <TableHead>
+          <TableRowLink href={`#${invoice.id}`}>{invoice.customer}</TableRowLink>
+        </TableHead>
+        <TableCell align="end">{invoice.lines.length}</TableCell>
+        <TableCell align="end" className="pr-3">
+          {invoice.amount}
+        </TableCell>
+      </TableRow>
+      {row.rowProps.expanded
+        ? invoice.lines.map((line) => <LineRow key={line.id} grid={grid} line={line} />)
+        : null}
+    </>
+  )
+}
+
+function LineRow({
+  grid,
+  line,
+}: {
+  grid: Treegrid
+  line: Invoice["lines"][number]
+}): React.ReactElement {
+  const row = useTreegridRow(grid, line.id, { selectable: false })
+
+  return (
+    <TableRow {...row.rowProps} level={2} className="h-9">
+      <TableCell className="w-0 px-1 first:pl-2" />
+      <TableHead className="text-muted-foreground">{line.description}</TableHead>
+      <TableCell />
+      <TableCell align="end" className="pr-3 text-muted-foreground">
+        {line.amount}
+      </TableCell>
+    </TableRow>
+  )
+}
+
 export function TableChildRows(): React.ReactElement {
-  const [expanded, setExpanded] = React.useState<ReadonlyArray<string>>(["INV-2041"])
+  const expansion = useExpansion({ defaultExpandedValues: ["INV-2041"] })
+  const grid = useTreegrid({ expansion })
 
   return (
     <div className="w-full max-w-lg overflow-hidden rounded-lg border bg-card text-card-foreground">
-      <Table expandedValues={expanded} onExpandedValuesChange={setExpanded}>
+      <Table {...grid.getTableProps()}>
         <TableCaption className="sr-only">Invoices</TableCaption>
         <TableHeader>
           <TableRow>
             <TableHead className="w-0 px-1 first:pl-2">
-              <span className="sr-only">Lines</span>
+              <span className="sr-only">Expand</span>
             </TableHead>
             <TableHead>Customer</TableHead>
             <TableHead align="end">Lines</TableHead>
@@ -45,32 +95,7 @@ export function TableChildRows(): React.ReactElement {
         </TableHeader>
         <TableBody>
           {invoices.map((invoice) => (
-            <React.Fragment key={invoice.id}>
-              <TableRow value={invoice.id}>
-                <TableCell className="w-0 px-1 first:pl-2">
-                  {invoice.lines.length > 0 ? <TableRowExpand /> : null}
-                </TableCell>
-                <TableHead>
-                  <TableRowLink href={`#${invoice.id}`}>{invoice.customer}</TableRowLink>
-                </TableHead>
-                <TableCell align="end">{invoice.lines.length}</TableCell>
-                <TableCell align="end" className="pr-3">
-                  {invoice.amount}
-                </TableCell>
-              </TableRow>
-              {expanded.includes(invoice.id)
-                ? invoice.lines.map((line) => (
-                    <TableRow key={line.id} value={line.id} level={2} className="h-9 border-dashed">
-                      <TableCell className="w-0 px-1 first:pl-2" />
-                      <TableHead className="text-muted-foreground">{line.description}</TableHead>
-                      <TableCell />
-                      <TableCell align="end" className="pr-3 text-muted-foreground">
-                        {line.amount}
-                      </TableCell>
-                    </TableRow>
-                  ))
-                : null}
-            </React.Fragment>
+            <InvoiceRows key={invoice.id} grid={grid} invoice={invoice} />
           ))}
         </TableBody>
       </Table>

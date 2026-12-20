@@ -49,6 +49,31 @@ import {
 import { useExpansion } from "@/hooks/use-expansion.ts"
 import { type ListInstance, useList, useListGroup, useListRow } from "@/hooks/use-list.ts"
 import { usePeek } from "@/hooks/use-peek.ts"
+import {
+  type Treegrid,
+  type TreegridExpandProps,
+  useTreegrid,
+  useTreegridGroupRow,
+} from "@/hooks/use-treegrid.ts"
+
+function SentGroupRow({
+  grid,
+  renderExpand,
+}: {
+  grid: Treegrid
+  renderExpand: (props: TreegridExpandProps) => React.ReactNode
+}) {
+  const row = useTreegridGroupRow(grid, "sent", ["inv-1"])
+  return (
+    <TableGroupRow {...row.rowProps}>
+      <TableHead>
+        {renderExpand(row.expandProps)}
+        Sent
+      </TableHead>
+      <TableCell>$5,500.00</TableCell>
+    </TableGroupRow>
+  )
+}
 
 function link(props: React.ComponentProps<"a">): React.ReactElement {
   return <a {...props} href="/records/42" />
@@ -303,19 +328,21 @@ describe("render", () => {
 
   it("keeps the table's expand action on a TableRowExpand rendered as another element", async () => {
     const onExpandedValuesChange = vi.fn()
-    render(
-      <Table onExpandedValuesChange={onExpandedValuesChange}>
-        <TableBody>
-          <TableGroupRow value="sent" values={["inv-1"]}>
-            <TableHead>
-              <TableRowExpand render={<a href="#sent" />} />
-              Sent
-            </TableHead>
-            <TableCell>$5,500.00</TableCell>
-          </TableGroupRow>
-        </TableBody>
-      </Table>
-    )
+    function Groups() {
+      const expansion = useExpansion({ onExpandedValuesChange })
+      const grid = useTreegrid({ expansion })
+      return (
+        <Table {...grid.getTableProps()}>
+          <TableBody>
+            <SentGroupRow
+              grid={grid}
+              renderExpand={(expand) => <TableRowExpand {...expand} render={<a href="#sent" />} />}
+            />
+          </TableBody>
+        </Table>
+      )
+    }
+    render(<Groups />)
 
     await userEvent.click(screen.getByRole("link", { name: "Expand" }))
 
@@ -324,19 +351,21 @@ describe("render", () => {
 
   it("keeps a disabled TableRowExpand from expanding its row", async () => {
     const onExpandedValuesChange = vi.fn()
-    render(
-      <Table onExpandedValuesChange={onExpandedValuesChange}>
-        <TableBody>
-          <TableGroupRow value="sent" values={["inv-1"]}>
-            <TableHead>
-              <TableRowExpand disabled />
-              Sent
-            </TableHead>
-            <TableCell>$5,500.00</TableCell>
-          </TableGroupRow>
-        </TableBody>
-      </Table>
-    )
+    function Groups() {
+      const expansion = useExpansion({ onExpandedValuesChange })
+      const grid = useTreegrid({ expansion })
+      return (
+        <Table {...grid.getTableProps()}>
+          <TableBody>
+            <SentGroupRow
+              grid={grid}
+              renderExpand={(expand) => <TableRowExpand {...expand} disabled />}
+            />
+          </TableBody>
+        </Table>
+      )
+    }
+    render(<Groups />)
 
     await userEvent.click(screen.getByRole("button", { name: "Expand" }))
 

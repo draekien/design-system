@@ -15,8 +15,18 @@ import {
   TableRowExpand,
   TableRowLink,
   TableRowSelect,
-  type TableSort,
+  TableSortButton,
 } from "@/components/table.tsx"
+import { useExpansion } from "@/hooks/use-expansion.ts"
+import { useSelection } from "@/hooks/use-selection.ts"
+import { type SortState, useSort, useSortHeader, useSortValue } from "@/hooks/use-sort.ts"
+import {
+  type Treegrid,
+  useTreegrid,
+  useTreegridGroupRow,
+  useTreegridRow,
+  useTreegridSortButton,
+} from "@/hooks/use-treegrid.ts"
 
 const groups = [
   {
@@ -58,22 +68,125 @@ const aud = new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD" 
 
 const controlCell = "w-0 px-1 first:pl-2"
 
+type Group = (typeof groups)[number]
+type Invoice = Group["invoices"][number]
+
+function SortableHead({
+  grid,
+  sort,
+  column,
+  align,
+  children,
+}: {
+  grid: Treegrid
+  sort: SortState
+  column: string
+  align?: "end"
+  children: React.ReactNode
+}): React.ReactElement {
+  const header = useSortHeader(sort, column)
+  const sortButtonProps = useTreegridSortButton(grid)
+
+  return (
+    <TableHead {...header.headerProps} align={align}>
+      <TableSortButton direction={header.direction} {...header.buttonProps} {...sortButtonProps}>
+        {children}
+      </TableSortButton>
+    </TableHead>
+  )
+}
+
+function InvoiceRow({ grid, invoice }: { grid: Treegrid; invoice: Invoice }): React.ReactElement {
+  const row = useTreegridRow(grid, invoice.id)
+
+  return (
+    <TableRow {...row.rowProps} level={2}>
+      <TableCell className={controlCell}>
+        <TableRowSelect label="Select" {...row.selectProps} />
+      </TableCell>
+      <TableCell className={controlCell} />
+      <TableHead>
+        <TableRowLink href={`#${invoice.id}`}>
+          <PreviewCard>
+            <PreviewCardTrigger className="justify-start">
+              <span className="truncate">{invoice.customer}</span>
+            </PreviewCardTrigger>
+            <PreviewCardContent>
+              <CardSubject>
+                <CardName>{invoice.contact}</CardName>
+                <CardDescription>Billing contact, {invoice.customer}</CardDescription>
+              </CardSubject>
+            </PreviewCardContent>
+          </PreviewCard>
+        </TableRowLink>
+        <TableCellDetail>Due {invoice.due}</TableCellDetail>
+      </TableHead>
+      <TableCell align="end">{aud.format(invoice.amount)}</TableCell>
+      <TableCell narrow="hide" className="pr-3">
+        {invoice.due}
+      </TableCell>
+    </TableRow>
+  )
+}
+
+function GroupRows({
+  grid,
+  sort,
+  group,
+}: {
+  grid: Treegrid
+  sort: SortState
+  group: Group
+}): React.ReactElement {
+  const current = useSortValue(sort)
+  const sign = current?.direction === "ascending" ? 1 : -1
+  const invoices = [...group.invoices].sort((a, b) =>
+    current?.column === "customer"
+      ? sign * a.customer.localeCompare(b.customer)
+      : sign * (a.amount - b.amount)
+  )
+  const values = invoices.map((invoice) => invoice.id)
+  const row = useTreegridGroupRow(grid, group.status, values)
+
+  return (
+    <>
+      <TableGroupRow {...row.rowProps}>
+        <TableCell className={controlCell}>
+          <TableRowSelect label="Select group" {...row.selectProps} />
+        </TableCell>
+        <TableCell className={controlCell}>
+          <TableRowExpand {...row.expandProps} />
+        </TableCell>
+        <TableHead className="font-medium">
+          <Status>
+            <StatusMedia fill={group.fill} />
+            <StatusName>
+              {group.status} · {invoices.length}
+            </StatusName>
+          </Status>
+        </TableHead>
+        <TableCell align="end">
+          {aud.format(invoices.reduce((sum, invoice) => sum + invoice.amount, 0))}
+        </TableCell>
+        <TableCell narrow="hide" className="pr-3" />
+      </TableGroupRow>
+      {row.rowProps.expanded
+        ? invoices.map((invoice) => <InvoiceRow key={invoice.id} grid={grid} invoice={invoice} />)
+        : null}
+    </>
+  )
+}
+
 export function TableInvoices(): React.ReactElement {
   const hintId = React.useId()
-  const [sort, setSort] = React.useState<TableSort>({ column: "amount", direction: "descending" })
-  const [expanded, setExpanded] = React.useState<ReadonlyArray<string>>(["Sent", "Draft"])
-  const sign = sort.direction === "ascending" ? 1 : -1
+  const selection = useSelection()
+  const expansion = useExpansion({ defaultExpandedValues: ["Sent", "Draft"] })
+  const sort = useSort({ defaultSort: { column: "amount", direction: "descending" } })
+  const grid = useTreegrid({ selection, expansion })
 
   return (
     <div className="w-full overflow-hidden rounded-lg border bg-card text-card-foreground">
-      <Table
-        sort={sort}
-        onSortChange={setSort}
-        expandedValues={expanded}
-        onExpandedValuesChange={setExpanded}
-        defaultSelectedValues={[]}
-        aria-describedby={hintId}
-      >
+      <Table {...grid.getTableProps()} aria-describedby={hintId}>
         <TableCaption className="sr-only">Invoices by status</TableCaption>
         <TableHeader>
           <TableRow>
@@ -83,79 +196,21 @@ export function TableInvoices(): React.ReactElement {
             <TableHead className={controlCell}>
               <span className="sr-only">Group</span>
             </TableHead>
-            <TableHead column="customer">Customer</TableHead>
-            <TableHead column="amount" align="end">
+            <SortableHead grid={grid} sort={sort} column="customer">
+              Customer
+            </SortableHead>
+            <SortableHead grid={grid} sort={sort} column="amount" align="end">
               Amount
-            </TableHead>
+            </SortableHead>
             <TableHead narrow="hide" className="pr-3">
               Due
             </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          {groups.map((group) => {
-            const invoices = [...group.invoices].sort((a, b) =>
-              sort.column === "customer"
-                ? sign * a.customer.localeCompare(b.customer)
-                : sign * (a.amount - b.amount)
-            )
-            return (
-              <React.Fragment key={group.status}>
-                <TableGroupRow value={group.status} values={invoices.map((invoice) => invoice.id)}>
-                  <TableCell className={controlCell}>
-                    <TableRowSelect label="Select group" shortcut="X" />
-                  </TableCell>
-                  <TableCell className={controlCell}>
-                    <TableRowExpand />
-                  </TableCell>
-                  <TableHead className="font-medium">
-                    <Status>
-                      <StatusMedia fill={group.fill} />
-                      <StatusName>
-                        {group.status} · {invoices.length}
-                      </StatusName>
-                    </Status>
-                  </TableHead>
-                  <TableCell align="end">
-                    {aud.format(invoices.reduce((sum, invoice) => sum + invoice.amount, 0))}
-                  </TableCell>
-                  <TableCell narrow="hide" className="pr-3" />
-                </TableGroupRow>
-                {expanded.includes(group.status)
-                  ? invoices.map((invoice) => (
-                      <TableRow key={invoice.id} value={invoice.id} level={2}>
-                        <TableCell className={controlCell}>
-                          <TableRowSelect label="Select" shortcut="X" />
-                        </TableCell>
-                        <TableCell className={controlCell} />
-                        <TableHead>
-                          <TableRowLink href={`#${invoice.id}`}>
-                            <PreviewCard>
-                              <PreviewCardTrigger className="justify-start">
-                                <span className="truncate">{invoice.customer}</span>
-                              </PreviewCardTrigger>
-                              <PreviewCardContent>
-                                <CardSubject>
-                                  <CardName>{invoice.contact}</CardName>
-                                  <CardDescription>
-                                    Billing contact, {invoice.customer}
-                                  </CardDescription>
-                                </CardSubject>
-                              </PreviewCardContent>
-                            </PreviewCard>
-                          </TableRowLink>
-                          <TableCellDetail>Due {invoice.due}</TableCellDetail>
-                        </TableHead>
-                        <TableCell align="end">{aud.format(invoice.amount)}</TableCell>
-                        <TableCell narrow="hide" className="pr-3">
-                          {invoice.due}
-                        </TableCell>
-                      </TableRow>
-                    ))
-                  : null}
-              </React.Fragment>
-            )
-          })}
+          {groups.map((group) => (
+            <GroupRows key={group.status} grid={grid} sort={sort} group={group} />
+          ))}
         </TableBody>
       </Table>
       <p id={hintId} className="px-3 py-2 text-muted-foreground text-xs">

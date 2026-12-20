@@ -21,6 +21,7 @@ import {
   TableRowSelect,
 } from "@workspace/registry/components/table.tsx"
 import * as React from "react"
+import { type TreegridRowState, useTreegridGroupRow, useTreegridRow } from "@/hooks/use-treegrid.ts"
 import { cn } from "@/lib/cn.ts"
 import { clipSpecimen } from "../experiments/clip-specimen.tsx"
 import {
@@ -56,6 +57,7 @@ import {
 } from "../lockups/comparison-table/table-model.ts"
 import { tableParts } from "../lockups/comparison-table/table-parts.ts"
 import { controlCell, tableSurface } from "../lockups/comparison-table/table-styles.ts"
+import { type TableWiring, useTableWiring } from "../lockups/comparison-table/table-wiring.ts"
 import { randomInvoices } from "../lockups/record-list/random-records.ts"
 import { CardSpecimen } from "./card-specimen.tsx"
 import {
@@ -141,28 +143,30 @@ function SpecimenTable({
   header?: boolean
   className?: string
   anchor?: number
-  children: React.ReactNode
+  children: (table: TableWiring) => React.ReactNode
 }) {
   const { group, invoice } = drawingSubject
+  const table = useTableWiring({
+    isSelectable,
+    sort: drawingSort,
+    onSortChange: handleIgnore,
+    expandedValues: [groupValue(group.status), ...(expanded ? [invoice.id] : [])],
+    onExpandedValuesChange: handleIgnore,
+    selectedValues: selected ? [invoice.id] : [],
+    onSelectedValuesChange: handleIgnore,
+    peekValue: peeked ? invoice.id : null,
+    onPeekValueChange: handleIgnore,
+  })
   return (
     <div data-anchor={anchor} className={cn(header && tableSurface, className)}>
-      <Table
-        sort={drawingSort}
-        onSortChange={handleIgnore}
-        expandedValues={[groupValue(group.status), ...(expanded ? [invoice.id] : [])]}
-        onExpandedValuesChange={handleIgnore}
-        selectedValues={isSelectable ? (selected ? [invoice.id] : []) : undefined}
-        onSelectedValuesChange={isSelectable ? handleIgnore : undefined}
-        peekValue={peeked ? invoice.id : null}
-        onPeekValueChange={handleIgnore}
-      >
+      <Table {...table.grid.getTableProps()}>
         <TableCaption className="sr-only">{label}</TableCaption>
         {header ? (
           <TableHeader>
-            <InvoiceHeaderRow isSelectable={isSelectable} />
+            <InvoiceHeaderRow table={table} isSelectable={isSelectable} />
           </TableHeader>
         ) : null}
-        <TableBody>{children}</TableBody>
+        <TableBody>{children(table)}</TableBody>
       </Table>
     </div>
   )
@@ -183,7 +187,7 @@ const rowSpecimens: ReadonlyArray<{
   {
     label: "Focused",
     className:
-      "*:first:before:bg-foreground/4 *:first:before:inset-ring *:first:before:inset-ring-ring/40 [&_[data-slot=table-row-select]]:visible",
+      "*:first:before:bg-foreground/4 *:first:before:inset-ring-2 *:first:before:inset-ring-ring [&_[data-slot=table-row-select]]:visible",
   },
   { label: "Selected", selected: true },
   { label: "Peeked", peeked: true },
@@ -248,14 +252,24 @@ function StatesView({
                     expanded={specimen.expanded}
                     header={false}
                   >
-                    <InvoiceRow
-                      invoice={invoice}
-                      isSelectable={isRowSelectable}
-                      className={specimen.className}
-                    />
-                    {specimen.expanded && isExpandable ? (
-                      <ChildRows invoice={invoice} state={state} isSelectable={isRowSelectable} />
-                    ) : null}
+                    {(table) => (
+                      <>
+                        <InvoiceRow
+                          table={table}
+                          invoice={invoice}
+                          isSelectable={isRowSelectable}
+                          className={specimen.className}
+                        />
+                        {specimen.expanded && isExpandable ? (
+                          <ChildRows
+                            table={table}
+                            invoice={invoice}
+                            state={state}
+                            isSelectable={isRowSelectable}
+                          />
+                        ) : null}
+                      </>
+                    )}
                   </SpecimenTable>
                 </div>
               ))}
@@ -291,8 +305,20 @@ function StatesView({
                     label={`Invoices, ${specimen.label}`}
                     isSelectable={isRowSelectable}
                   >
-                    <InvoiceGroupRow group={group} isSelectable={isRowSelectable} />
-                    <InvoiceRow invoice={invoice} isSelectable={isRowSelectable} />
+                    {(table) => (
+                      <>
+                        <InvoiceGroupRow
+                          table={table}
+                          group={group}
+                          isSelectable={isRowSelectable}
+                        />
+                        <InvoiceRow
+                          table={table}
+                          invoice={invoice}
+                          isSelectable={isRowSelectable}
+                        />
+                      </>
+                    )}
                   </SpecimenTable>
                 </div>
               ))}
@@ -311,11 +337,13 @@ const barSpecimens = [
 ] as const
 
 function ChildRows({
+  table,
   invoice,
   state,
   isSelectable,
   anchor,
 }: {
+  table: TableWiring
   invoice: SampleInvoice
   state: RowState
   isSelectable: boolean
@@ -325,6 +353,7 @@ function ChildRows({
   if (state === "partial") {
     return (
       <LinesErrorRow
+        table={table}
         invoice={invoice}
         isSelectable={isSelectable}
         anchor={anchor}
@@ -338,7 +367,7 @@ function ChildRows({
   if (line === undefined) {
     throw new Error("The table drawings need a line on their invoice.")
   }
-  return <LineRow line={line} isSelectable={isSelectable} anchor={anchor} />
+  return <LineRow table={table} line={line} isSelectable={isSelectable} anchor={anchor} />
 }
 
 /** The table drawn as its constellation: the table at rest with its parts around it. */
@@ -523,7 +552,7 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       note: "A column header; its sort button shows the arrow on the sorted column, and on hover or focus",
       specimen: (
         <SpecimenTable label="Header row" isSelectable={isSelectable} className={drawingWidth}>
-          {null}
+          {() => null}
         </SpecimenTable>
       ),
     },
@@ -539,7 +568,11 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
           header={false}
           className={drawingWidth}
         >
-          <InvoiceGroupRow group={group} isSelectable={isSelectable} />
+          {(table) => (
+            <>
+              <InvoiceGroupRow table={table} group={group} isSelectable={isSelectable} />
+            </>
+          )}
         </SpecimenTable>
       ),
     },
@@ -550,7 +583,7 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       note: "The group's chevron; Enter, Space, ← and → collapse and expand it too",
       specimen: (
         <ControlSpecimen label="Group chevron" row="group">
-          <TableRowExpand />
+          {(row) => <TableRowExpand {...row.expandProps} />}
         </ControlSpecimen>
       ),
     },
@@ -561,7 +594,7 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       note: "Selects every invoice in the group; mixed while only some are",
       specimen: (
         <ControlSpecimen label="Group checkbox" row="group">
-          <TableRowSelect label="Select group" shortcut="X" />
+          {(row) => <TableRowSelect label="Select group" {...row.selectProps} />}
         </ControlSpecimen>
       ),
     },
@@ -599,11 +632,16 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
           header={false}
           className={drawingWidth}
         >
-          <InvoiceRow
-            invoice={invoice}
-            isSelectable={isSelectable}
-            className="*:first:before:bg-foreground/4 *:first:before:inset-ring *:first:before:inset-ring-ring/40"
-          />
+          {(table) => (
+            <>
+              <InvoiceRow
+                table={table}
+                invoice={invoice}
+                isSelectable={isSelectable}
+                className="*:first:before:bg-foreground/4 *:first:before:inset-ring-2 *:first:before:inset-ring-ring"
+              />
+            </>
+          )}
         </SpecimenTable>
       ),
     },
@@ -614,7 +652,7 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       note: "24×24, 44×44 on a coarse pointer; drawn on hover, focus or selection; X or Shift+Space",
       specimen: (
         <ControlSpecimen label="Invoice checkbox" row="invoice">
-          <TableRowSelect label="Select" shortcut="X" />
+          {(row) => <TableRowSelect label="Select" {...row.selectProps} />}
         </ControlSpecimen>
       ),
     },
@@ -625,7 +663,7 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       note: `Shows or hides the ${lineCount} lines; drawn only on an invoice with lines; tooltip reads Expand · → or Collapse · ←; 24×24, 44×44 on a coarse pointer`,
       specimen: (
         <ControlSpecimen label="Invoice chevron" row="invoice">
-          <TableRowExpand />
+          {(row) => <TableRowExpand {...row.expandProps} />}
         </ControlSpecimen>
       ),
     },
@@ -650,12 +688,17 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
               header={false}
               className={drawingWidth}
             >
-              <InvoiceRow
-                invoice={invoice}
-                isSelectable={isSelectable}
-                cardOpen={true}
-                cardContainer={container}
-              />
+              {(table) => (
+                <>
+                  <InvoiceRow
+                    table={table}
+                    invoice={invoice}
+                    isSelectable={isSelectable}
+                    cardOpen={true}
+                    cardContainer={container}
+                  />
+                </>
+              )}
             </SpecimenTable>
           )}
         </CardSpecimen>
@@ -691,7 +734,16 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
           header={false}
           className={drawingWidth}
         >
-          <ChildRows invoice={invoice} state={state} isSelectable={isSelectable} />
+          {(table) => (
+            <>
+              <ChildRows
+                table={table}
+                invoice={invoice}
+                state={state}
+                isSelectable={isSelectable}
+              />
+            </>
+          )}
         </SpecimenTable>
       ),
     },
@@ -779,10 +831,9 @@ function ControlSpecimen({
 }: {
   label: string
   row: "group" | "invoice"
-  children: React.ReactNode
+  children: (row: TreegridRowState) => React.ReactNode
 }) {
   const { group, invoice } = drawingSubject
-  const cell = <TableCell className={controlCell}>{children}</TableCell>
   return (
     <SpecimenTable
       label={label}
@@ -791,17 +842,58 @@ function ControlSpecimen({
       header={false}
       className="w-24"
     >
-      {row === "group" ? (
-        <TableGroupRow
-          value={groupValue(group.status)}
-          values={group.invoices.map((each) => each.id)}
-        >
-          {cell}
-        </TableGroupRow>
-      ) : (
-        <TableRow value={invoice.id}>{cell}</TableRow>
-      )}
+      {(table) =>
+        row === "group" ? (
+          <SpecimenGroupRow
+            table={table}
+            value={groupValue(group.status)}
+            values={group.invoices.map((each) => each.id)}
+          >
+            {children}
+          </SpecimenGroupRow>
+        ) : (
+          <SpecimenRow table={table} value={invoice.id}>
+            {children}
+          </SpecimenRow>
+        )
+      }
     </SpecimenTable>
+  )
+}
+
+function SpecimenGroupRow({
+  table,
+  value,
+  values,
+  children,
+}: {
+  table: TableWiring
+  value: string
+  values: ReadonlyArray<string>
+  children: (row: TreegridRowState) => React.ReactNode
+}) {
+  const row = useTreegridGroupRow(table.grid, value, values)
+  return (
+    <TableGroupRow {...row.rowProps}>
+      <TableCell className={controlCell}>{children(row)}</TableCell>
+    </TableGroupRow>
+  )
+}
+
+function SpecimenRow({
+  table,
+  value,
+  children,
+}: {
+  table: TableWiring
+  value: string
+  children: (row: TreegridRowState) => React.ReactNode
+}) {
+  const row = useTreegridRow(table.grid, value, { expandable: true })
+  return (
+    <TableRow {...row.rowProps}>
+      <TableCell className={controlCell}>{children(row)}</TableCell>
+    </TableRow>
   )
 }
 
@@ -809,25 +901,41 @@ function ControlSpecimen({
 function DrawnTable({ state, anchors }: { state: RowState; anchors?: Anchors }) {
   const { group, invoice } = drawingSubject
   const isSelectable = state !== "no-permission"
+  const table = useTableWiring({
+    isSelectable,
+    sort: drawingSort,
+    onSortChange: handleIgnore,
+    expandedValues: [groupValue(group.status)],
+    onExpandedValuesChange: handleIgnore,
+    selectedValues: [],
+    onSelectedValuesChange: handleIgnore,
+    peekValue: null,
+    onPeekValueChange: handleIgnore,
+  })
   return (
     <div data-anchor={anchors?.table} className={cn(tableSurface, drawingWidth)}>
-      <Table
-        sort={drawingSort}
-        onSortChange={handleIgnore}
-        expandedValues={[groupValue(group.status)]}
-        onExpandedValuesChange={handleIgnore}
-        selectedValues={isSelectable ? [] : undefined}
-        onSelectedValuesChange={isSelectable ? handleIgnore : undefined}
-        peekValue={null}
-        onPeekValueChange={handleIgnore}
-      >
+      <Table {...table.grid.getTableProps()}>
         <TableCaption className="sr-only">Invoices</TableCaption>
         <TableHeader>
-          <InvoiceHeaderRow isSelectable={isSelectable} anchors={{ column: anchors?.column }} />
+          <InvoiceHeaderRow
+            table={table}
+            isSelectable={isSelectable}
+            anchors={{ column: anchors?.column }}
+          />
         </TableHeader>
         <TableBody>
-          <InvoiceGroupRow group={group} isSelectable={isSelectable} anchors={anchors?.group} />
-          <InvoiceRow invoice={invoice} isSelectable={isSelectable} anchors={anchors?.invoice} />
+          <InvoiceGroupRow
+            table={table}
+            group={group}
+            isSelectable={isSelectable}
+            anchors={anchors?.group}
+          />
+          <InvoiceRow
+            table={table}
+            invoice={invoice}
+            isSelectable={isSelectable}
+            anchors={anchors?.invoice}
+          />
         </TableBody>
       </Table>
       <InvoicesFooter
