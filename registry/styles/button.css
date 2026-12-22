@@ -35,7 +35,7 @@
     }
   }
   [data-slot="button"]:not([data-variant="inline"], [data-disabled]):is(
-    [data-button-pressed],
+    :hover:active,
     [data-popup-open],
     :focus-visible:active
   )::before {
@@ -60,7 +60,6 @@
     rotate: 12deg;
   }
   [data-slot="hold-button-fill"] {
-    --button-hold: var(--transition-duration-hold);
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -70,6 +69,11 @@
     opacity: 0.14;
     transform-origin: left;
     scale: 0 1;
+    transition: scale var(--transition-duration-quick) linear;
+  }
+  [data-holding] > [data-slot="hold-button-fill"] {
+    scale: 1 1;
+    transition-duration: var(--transition-duration-hold);
   }
   @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
     [data-slot="button"]:not([data-disabled]):hover > [data-slot="button-streak"]::before {

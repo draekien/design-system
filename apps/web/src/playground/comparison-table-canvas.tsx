@@ -7,7 +7,8 @@ import {
   sampleInvoices,
 } from "@workspace/fixtures/invoices.ts"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
-import { Button, ButtonCount } from "@workspace/registry/components/button.tsx"
+import { Button, ButtonAddon } from "@workspace/registry/components/button.tsx"
+import { Figure } from "@workspace/registry/components/figure.tsx"
 import { Meter } from "@workspace/registry/components/meter.tsx"
 import {
   Table,
@@ -803,11 +804,15 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       key: "reminderCount",
       name: "Reminder count",
       depth: 1,
-      note: "ButtonCount after Send reminder: the selected sent invoices, so the reminders it sends; at 0 the button is disabled",
+      note: "ButtonAddon after Send reminder: the selected sent invoices, so the reminders it sends; at 0 the button is disabled",
       specimen: (
         <Button variant="ghost">
           Send reminder
-          <ButtonCount icon={<HugeiconsIcon icon={Mail01Icon} />} value={2} unit="reminders" />
+          <ButtonAddon>
+            <HugeiconsIcon icon={Mail01Icon} />
+            <Figure value={2} />
+            <span className="sr-only">reminders</span>
+          </ButtonAddon>
         </Button>
       ),
     },

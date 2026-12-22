@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event"
 import type * as React from "react"
 import { describe, expect, it, vi } from "vitest"
 import { BulletLabel, BulletMedia } from "@/components/bullet.tsx"
-import { ButtonCount } from "@/components/button.tsx"
+import { ButtonAddon } from "@/components/button.tsx"
 import {
   Card,
   CardAction,
@@ -237,12 +237,14 @@ describe("render", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Invoice 42" })).toBeTruthy()
   })
 
-  it("renders ButtonCount as the element it is given, keeping the full value for screen readers", () => {
+  it("renders ButtonAddon as the element it is given", () => {
     render(
-      <ButtonCount render={<span role="status" />} icon={<svg />} value={12000} unit="stars" />
+      <ButtonAddon render={<span role="status" />}>
+        <Figure value={12000} />
+      </ButtonAddon>
     )
 
-    expect(screen.getByRole("status").textContent).toContain("12,000 stars")
+    expect(screen.getByRole("status").textContent).toContain("12,000")
   })
 
   it.each<[string, React.ReactElement]>([

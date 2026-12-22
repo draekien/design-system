@@ -52,6 +52,7 @@ export const comparisonTableLockup: Lockup = {
     "card",
     "preview-card",
     "button",
+    "figure",
     "tooltip",
   ].map(requireRegistryItem),
 }

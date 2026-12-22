@@ -11,8 +11,9 @@ import {
   sampleInvoices,
 } from "@workspace/fixtures/invoices.ts"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
-import { Button, ButtonCount, buttonClass } from "@workspace/registry/components/button.tsx"
+import { Button, ButtonAddon, buttonClass } from "@workspace/registry/components/button.tsx"
 import { CardDescription, CardName, CardSubject } from "@workspace/registry/components/card.tsx"
+import { Figure } from "@workspace/registry/components/figure.tsx"
 import { Meter } from "@workspace/registry/components/meter.tsx"
 import {
   PreviewCard,
@@ -1333,11 +1334,11 @@ export function SelectionBarBody({
         onClick={onRemind}
       >
         Send reminder
-        <ButtonCount
-          icon={<HugeiconsIcon icon={Mail01Icon} />}
-          value={reminderCount}
-          unit={reminderCount === 1 ? "reminder" : "reminders"}
-        />
+        <ButtonAddon>
+          <HugeiconsIcon icon={Mail01Icon} />
+          <Figure value={reminderCount} />
+          <span className="sr-only">{reminderCount === 1 ? "reminder" : "reminders"}</span>
+        </ButtonAddon>
       </Button>
       {isWide ? (
         <Button variant="ghost" onClick={onExport}>

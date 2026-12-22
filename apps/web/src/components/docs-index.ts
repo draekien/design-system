@@ -19,8 +19,10 @@ import { switchDocs } from "./switch/switch.docs.ts"
 import { tableDocs } from "./table/table.docs.ts"
 import { toastDocs } from "./toast/toast.docs.ts"
 import { tooltipDocs } from "./tooltip/tooltip.docs.ts"
+import { useConfirmActionDocs } from "./use-confirm-action/use-confirm-action.docs.ts"
 import { useControllableStateDocs } from "./use-controllable-state/use-controllable-state.docs.ts"
 import { useExpansionDocs } from "./use-expansion/use-expansion.docs.ts"
+import { useHoldActionDocs } from "./use-hold-action/use-hold-action.docs.ts"
 import { useKeyBindingsDocs } from "./use-key-bindings/use-key-bindings.docs.ts"
 import { useListDocs } from "./use-list/use-list.docs.ts"
 import { usePeekDocs } from "./use-peek/use-peek.docs.ts"
@@ -51,6 +53,8 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   table: tableDocs,
   toast: toastDocs,
   tooltip: tooltipDocs,
+  "use-confirm-action": useConfirmActionDocs,
+  "use-hold-action": useHoldActionDocs,
   "use-key-bindings": useKeyBindingsDocs,
   "use-list": useListDocs,
   "use-treegrid": useTreegridDocs,

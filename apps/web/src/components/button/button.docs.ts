@@ -1,8 +1,8 @@
 import type { Button as BaseButton } from "@base-ui/react/button"
-import type { Button, ButtonCount } from "@/components/button.tsx"
+import type { Button, ButtonAddon } from "@/components/button.tsx"
 import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
+import { ButtonAddonExample } from "./button-addon.tsx"
 import { ButtonConfirm } from "./button-confirm.tsx"
-import { ButtonCountExample } from "./button-count.tsx"
 import { ButtonHero } from "./button-hero.tsx"
 import { ButtonHold } from "./button-hold.tsx"
 import { ButtonIcons } from "./button-icons.tsx"
@@ -40,12 +40,12 @@ export const buttonDocs: ComponentDocs = {
     imports: `import { Button } from "@/components/button"`,
     code: `<Button onClick={sendReminder}>Send reminder</Button>`,
     description:
-      "Use for an action on the current page. Give a surface one primary or hero button and rank the rest secondary, outline or ghost. Releasing the pointer off the button runs nothing. Set behaviour to hold or confirm when the action cannot be undone.",
+      "Use for an action on the current page. Give a surface one primary or hero button and rank the rest secondary, outline or ghost. Releasing the pointer off the button runs nothing. When the action cannot be undone, spread useHoldAction or useConfirmAction on it.",
   },
   composition: {
     name: "Button",
     item: null,
-    children: [{ name: "ButtonCount", item: null, children: [] }],
+    children: [{ name: "ButtonAddon", item: null, children: [] }],
   },
   examples: [
     {
@@ -63,11 +63,11 @@ export const buttonDocs: ComponentDocs = {
       source: requireSource(buttonSources, "./button-icons.tsx"),
     },
     {
-      name: "button-count",
-      title: "Count",
+      name: "button-addon",
+      title: "Addon",
       description: "Use for a count that belongs to the action, such as stars.",
-      Preview: ButtonCountExample,
-      source: requireSource(buttonSources, "./button-count.tsx"),
+      Preview: ButtonAddonExample,
+      source: requireSource(buttonSources, "./button-addon.tsx"),
     },
     {
       name: "button-loading",
@@ -116,43 +116,24 @@ export const buttonDocs: ComponentDocs = {
       props: {
         variant: variantProp,
         size: sizeProp,
-        behaviour: {
-          type: '"default" | "hold" | "confirm"',
-          required: false,
-          default: '"default"',
-        },
-        loading: { type: "boolean, with behaviour default", required: false, default: "false" },
-        onHold: {
-          type: "() => void, required with behaviour hold",
+        loading: { type: "boolean", required: false, default: "false" },
+        confirmation: {
+          type: "ButtonConfirmation, from useHoldAction or useConfirmAction",
           required: false,
           default: null,
         },
-        onConfirm: {
-          type: "() => void, required with behaviour confirm",
-          required: false,
-          default: null,
-        },
-        confirmLabel: {
-          type: "string, required with behaviour hold or confirm",
-          required: false,
-          default: null,
-        },
-        timeout: { type: "number, with behaviour confirm", required: false, default: "4000" },
         ref: { type: "Ref<HTMLButtonElement>", required: false, default: null },
         className: classNameProp,
       } satisfies ApiTable<typeof Button, typeof BaseButton>,
     },
     {
       kind: "part",
-      name: "ButtonCount",
-      spreads: { label: "nothing", href: null },
+      name: "ButtonAddon",
+      spreads: { label: "<span>", href: null },
       props: {
-        icon: { type: "ReactElement", required: true, default: null },
-        value: { type: "number", required: true, default: null },
-        unit: { type: "string", required: true, default: null },
-        locale: { type: "string", required: false, default: '"en"' },
+        align: { type: '"inline-start" | "inline-end"', required: false, default: '"inline-end"' },
         render: renderProp,
-      } satisfies ApiTable<typeof ButtonCount, "span">,
+      } satisfies ApiTable<typeof ButtonAddon, "span">,
     },
   ],
 }
