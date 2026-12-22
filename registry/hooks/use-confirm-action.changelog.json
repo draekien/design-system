@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-23",
+    "description": "Docs: use a confirm when one short question adds something the label does not, not for an action that is done rarely."
+  },
+  {
     "date": "2026-12-21",
     "description": "Item introduced."
   }

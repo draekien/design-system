@@ -150,9 +150,10 @@ function AskingLabel({
 /**
  * A button on Base UI Button. Mark a leading icon `data-icon="inline-start"` and a trailing one
  * `data-icon="inline-end"` so the padding on that side trims to the icon. Releasing the pointer
- * off the button runs nothing. For an action that cannot be undone, spread `useHoldAction` or
- * `useConfirmAction` on it. Render a link that looks like a button as an `<a>`, never through
- * `render`.
+ * off the button runs nothing. Before an action that cannot be undone, check intent: spread
+ * `useHoldAction` when the label says everything a person needs, `useConfirmAction` when one short
+ * question adds something, and open an `AlertDialog` when they need a full sentence or a choice.
+ * Render a link that looks like a button as an `<a>`, never through `render`.
  */
 export function Button({
   variant = "primary",

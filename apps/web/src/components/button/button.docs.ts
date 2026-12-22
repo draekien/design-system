@@ -40,7 +40,7 @@ export const buttonDocs: ComponentDocs = {
     imports: `import { Button } from "@/components/button"`,
     code: `<Button onClick={sendReminder}>Send reminder</Button>`,
     description:
-      "Use for an action on the current page. Give a surface one primary or hero button and rank the rest secondary, outline or ghost. Releasing the pointer off the button runs nothing. When the action cannot be undone, spread useHoldAction or useConfirmAction on it.",
+      "Use for an action on the current page. Give a surface one primary or hero button and rank the rest secondary, outline or ghost. Releasing the pointer off it runs nothing. If an action cannot be undone, check intent with useHoldAction, useConfirmAction or an AlertDialog.",
   },
   composition: {
     name: "Button",
@@ -79,14 +79,15 @@ export const buttonDocs: ComponentDocs = {
     {
       name: "button-hold",
       title: "Hold",
-      description: "Use for an action that cannot be undone and is done often.",
+      description: "Use for an action that cannot be undone, when the label says everything.",
       Preview: ButtonHold,
       source: requireSource(buttonSources, "./button-hold.tsx"),
     },
     {
       name: "button-confirm",
       title: "Confirm",
-      description: "Use for an action that cannot be undone and is done rarely.",
+      description:
+        "Use for an action that cannot be undone, when a question adds a name or a count.",
       Preview: ButtonConfirm,
       source: requireSource(buttonSources, "./button-confirm.tsx"),
     },

@@ -6,7 +6,7 @@ status: active
 
 # Pending changes lockup
 
-Follows ADR 0006 (`docs/adr/0006-start-every-surface-from-a-user-story.md`) and step 7 of `docs/plans/2026-12-20-separate-behaviour-from-components.md`. Checked against branch `feat/button-on-hooks`, based on commit `a43f47c`, 2026-12-23.
+Follows ADR 0006 (`docs/adr/0006-start-every-surface-from-a-user-story.md`) and step 7 of `docs/plans/2026-12-20-separate-behaviour-from-components.md`. Step 7 merged as #192; impeccable critique findings on `Button` that predate step 7 are in issue #191. Checked against `main` at commit `600e1dd`, 2026-12-23.
 
 ## Goal
 
@@ -31,24 +31,20 @@ The story file is the source of truth. If the file and this table differ, the fi
 
 ## Intended controls
 
-Scope: the `pending-changes` lockup. These pairings come from the developer's request ("hold to delete user, or click and confirm to commit something"); the visual design is not settled and is decided by `/impeccable shape`.
+Scope: the `pending-changes` lockup. These pairings come from the developer's request ("hold to delete user, or click and confirm to commit something"); they follow `docs/contexts/design-rules.md`, "Loading, results and help". The visual design is not settled and is decided by `/impeccable shape`.
 
 | Story goal | Control | Hook |
 | --- | --- | --- |
-| Commit all changes (primary action) | `Button` that asks on first press, commits on second | `useConfirmAction` (`registry/hooks/use-confirm-action.ts`) |
-| Remove a member from the workspace | `Button variant="destructive"` held for the hold duration | `useHoldAction` (`registry/hooks/use-hold-action.ts`) |
-| Discard one change | not decided | not decided |
+| Commit all changes (primary action) | `Button` that asks on first press, commits on second; the question states the count | `useConfirmAction` (`registry/hooks/use-confirm-action.ts`) |
+| Remove a member from the workspace | `Button variant="destructive"` held for the hold duration; the label names the member | `useHoldAction` (`registry/hooks/use-hold-action.ts`) |
+| Discard one change | one click, then Undo; no hold or confirm (developer, 2026-12-23) | none |
 | Check each change | not decided | not decided |
 
-Open conflict, to put to the developer at `/impeccable shape`: `apps/web/src/components/use-hold-action/use-hold-action.docs.ts` says to use a hold for an irreversible action that is done often, and `use-confirm-action.docs.ts` says to use a confirm for one done rarely. The story ranks "Remove a member from the workspace" as `few` and "Commit all changes" as `most`, which by those two docs pages gives the confirm to removing a member. The developer's request assigns the hold to deleting a user. No rule in `docs/contexts/design-rules.md` states which control an action takes.
-
-## Prerequisite: step 7 merged
-
-Scope: branch `feat/button-on-hooks`, which holds step 7 and `pending-changes-story.ts`. The lockup goes in its own stacked PR on top of `feat/button-on-hooks` until that branch merges into `main`. Impeccable critique findings on `Button` that predate step 7 are in issue #191.
+Only role changes can be pending; removing a member is immediate and is not staged (developer, 2026-12-23).
 
 ## Steps
 
-Scope: a new branch stacked on `feat/button-on-hooks`. Each step follows the rule in `AGENTS.md` that names it.
+Scope: branch `feat/pending-changes-lockup`, from `main`. Each step follows the rule in `AGENTS.md` that names it.
 
 1. Run `/impeccable shape` on the lockup, then `design-scrutiny` in `create` mode, and present the decision summary for approval.
 2. Write `pending-changes-rules.ts` beside the story; every rule names a story goal in `serves`, or `"all"`.
