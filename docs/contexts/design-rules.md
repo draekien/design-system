@@ -131,6 +131,8 @@ A parent's checkbox selects the parent only. Stories: table.
 
 X and Shift+Space toggle selection on the focused row; Esc clears the selection once peek is closed. Stories: list, table.
 
+Holding Space or Enter holds a hold button, as holding the pointer does; Esc stops a hold or confirm button asking and is not passed on. This is this design system's own decision. Stories: pending-changes.
+
 While any record is selected, a selection bar fixed to the bottom of the viewport shows the count, at most two actions, a ⋯ menu holding the rest with destructive actions last after a divider, and Clear. Limiting the actions follows Hick's Law; the limit of two follows Geist Entity and Stripe Accordion. Stories: table.
 
 ## Tables
@@ -183,7 +185,7 @@ The container sets the gap between its children by how the two neighbours relate
 | `--spacing-section` (`gap-section`) | separate sections, such as two stacked lists | 1.5rem |
 | `--spacing-page` (`gap-page`) | sections of a docs page, such as Story and Lockup | 3rem |
 
-A button's trailing count is the one exception: it sits 12px after the label (`gap-related` and `ms-1`; 8px at size sm) and its icon 4px before its value (`gap-1`), so the count reads as a second group inside the control and its icon and value as one figure. This is this design system's own decision. Stories: comparison-table.
+A button's addon is the one exception: it sits 12px before or after the label (`gap-related` and `ms-1` or `me-1`; 8px at size sm) and its icon 4px before its value (`gap-1`), so the addon reads as a second group inside the control and its icon and value as one figure. This is this design system's own decision. Stories: comparison-table.
 
 ## Cards
 
@@ -248,7 +250,7 @@ Each row checks one law from Laws of UX against the rule it backs: the micro tes
 | Pareto Principle | Goals | Every part that serves the story's goal with `visits: "most"` is rank 1 or 2. | That goal is answered by reading the rank 1 edge and one rank 2 slot, opening nothing. |
 | Cognitive Load, Selective Attention | Principles: Quiet | Remove each part drawn at rest: if the story loses nothing, the part fails. | At rest the page draws nothing the story's `neverNeeds` names. |
 | Jakob's Law | Sources | Every key, hover and menu behaviour cites a source row, Linear before the others, or is marked as this design system's own decision. | Every key the page answers to matches the cited row, such as Space for peek and X for selection. |
-| Law of Proximity | Spacing between components | Every gap between the component's parts is `gap-run` or `gap-related`, as the spacing table assigns, or the button count exception beneath it. | Separate sections are `gap-section` apart, and every part of a record sits inside that record's row or card. |
+| Law of Proximity | Spacing between components | Every gap between the component's parts is `gap-run` or `gap-related`, as the spacing table assigns, or the button addon exception beneath it. | Separate sections are `gap-section` apart, and every part of a record sits inside that record's row or card. |
 | Chunking | Grouping and nesting: the group header | A group header holds the group's name and record count, and in a table its column sums. | Collapse every group: each still shows its name and count, and in a table its sums. |
 | Hick's Law | Selecting records: the selection bar | A bar or `CardAside` shows at most two actions, then a menu. | No bar, row or card on the page shows more than two actions outside a menu; a segmented group or select that picks one value counts as one control. |
 | Fitts's Law | Rules adopted without a component yet: hit areas | Every control's hit area is at least 24×24px. | At the narrowest width with a coarse pointer, no two hit areas overlap. |

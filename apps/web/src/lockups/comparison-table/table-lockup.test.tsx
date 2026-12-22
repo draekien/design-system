@@ -47,13 +47,13 @@ describe("TableLockup", () => {
     await user.keyboard("x")
     expect(
       screen
-        .getByRole("button", { name: "Send reminder 0 reminders" })
+        .getByRole("button", { name: /^Send reminder 0 ?reminders$/ })
         .getAttribute("aria-disabled")
     ).toBe("true")
 
     sent.focus()
     await user.keyboard("x")
-    await user.click(screen.getByRole("button", { name: "Send reminder 1 reminder" }))
+    await user.click(screen.getByRole("button", { name: /^Send reminder 1 ?reminder$/ }))
 
     expect(
       await screen.findByText("Reminder sent for 1 invoice", {}, { timeout: 3000 })
