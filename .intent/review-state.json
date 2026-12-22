@@ -3,40 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "519b836970f61fd40e54019bd6307965b8f0662eaab89430b4279aa6a3a9fd1c",
+      "fingerprint": "14a6f341eb04ed5cc2fd4e01f402efe26c6429f2e9a86fd21e9d7682c3416b8c",
       "snapshot": {
-        "DESIGN.md": "f7408f7035438958ee210d7c17ef4201992c1f81d11e7113f1c9ce72fa1a6cf0",
+        "DESIGN.md": "91323a550156b934919e9fec08a74a43b74af344e789bce109fab1b3bb395e69",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
-        "docs/contexts/design-rules.md": "1232245cf7693b8e8d1994a6321342d22b544501b88ce4b7ba8925894c907d68",
-        "registry/registry.json": "0bfbbcd21e6d5fbd0ab1588c4cde59e4f335fe966333d19faac8e7804d114886",
-        "skills/using-design-system/SKILL.md": "1923fbd1c663a9f4a9387315d57687cd8271e91b1c139bf58db2f5aa6dccb122",
+        "docs/contexts/design-rules.md": "162d8839a1493bb3e62fe91bd4b8a6a62d326b7c068d9f3bcb1806d49cf19805",
+        "registry/registry.json": "d6c2a238cbb1d7d37fad54b3111c59e10eaa5e32d54e8e8d8d216eff9b2a0111",
+        "skills/using-design-system/SKILL.md": "a318e7ecaead0fb28dcf2dfd107c078a0ee04f3c17442c525b4edb737bb08e0a",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "8dad93ae7f1b305e10710d7c68249db08aa21305",
+      "head": "a43f47c62dc760a5fcf2cbb622c3754b69121300",
       "outcome": "updated",
-      "reason": "Table no longer holds state and the new use-treegrid item wires it; the skill now tells an agent to wire a Table with useTreegrid({ selection, expansion, peek }), render each row through useTreegridRow and spread rowProps, selectProps and expandProps, add useTreegridSortButton on each TableSortButton, and pass objects over TanStack Table's atoms when TanStack holds the state.",
+      "reason": "Button no longer holds confirm or hold state; consumers wire useConfirmAction or useHoldAction. The skill now says so.",
       "evidence": [
-        "skills/using-design-system/SKILL.md Table bullet; registry/registry.json use-treegrid item and table docs field; registry/hooks/use-treegrid.ts"
+        "skills/using-design-system/SKILL.md Composition section; registry/components/button.tsx; registry/hooks/use-hold-action.ts; registry/hooks/use-confirm-action.ts"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "dbdd76df91e4899f3ce22bff145ae8a744e878e03f55cc4984be9ddb85832741",
+      "fingerprint": "69acf7a2dc57d908fad3cc50fa553324a6d260b25de461d0bf321b0292334c82",
       "snapshot": {
-        "DESIGN.md": "f7408f7035438958ee210d7c17ef4201992c1f81d11e7113f1c9ce72fa1a6cf0",
+        "DESIGN.md": "91323a550156b934919e9fec08a74a43b74af344e789bce109fab1b3bb395e69",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
-        "docs/contexts/design-rules.md": "1232245cf7693b8e8d1994a6321342d22b544501b88ce4b7ba8925894c907d68",
-        "registry/registry.json": "0bfbbcd21e6d5fbd0ab1588c4cde59e4f335fe966333d19faac8e7804d114886",
-        "skills/using-design-system/SKILL.md": "1923fbd1c663a9f4a9387315d57687cd8271e91b1c139bf58db2f5aa6dccb122",
+        "docs/contexts/design-rules.md": "162d8839a1493bb3e62fe91bd4b8a6a62d326b7c068d9f3bcb1806d49cf19805",
+        "registry/registry.json": "d6c2a238cbb1d7d37fad54b3111c59e10eaa5e32d54e8e8d8d216eff9b2a0111",
+        "skills/using-design-system/SKILL.md": "a318e7ecaead0fb28dcf2dfd107c078a0ee04f3c17442c525b4edb737bb08e0a",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "8dad93ae7f1b305e10710d7c68249db08aa21305",
+      "head": "a43f47c62dc760a5fcf2cbb622c3754b69121300",
       "outcome": "no-change",
-      "reason": "The artifacts name no individual item or hook; the docs index already routes every behaviour hook, use-treegrid included, through /playground/hooks/{item}/, and DESIGN.md's ring change is a visual detail the skill reads from DESIGN.md directly.",
+      "reason": "The planning files define the skill's scope and tasks, which do not change: wiring a behaviour hook is already part of composing a surface, and no skill is added or removed.",
       "evidence": [
-        "grep of _artifacts for treegrid or use-table returns nothing; skills/using-design-system/references/docs-index.md hooks row"
+        "_artifacts/skill_tree.yaml; _artifacts/skill_spec.md; _artifacts/domain_map.yaml name no Button prop or hook changed by this work"
       ]
     },
     "source:.github/workflows/ci.yml": {
