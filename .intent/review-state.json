@@ -3,40 +3,41 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "181ea62e3ed09a32b08a5cd1a6f06f677fcff042b2d6d19dcf97abd776abde42",
+      "fingerprint": "c27d6891da7d2e9adfc7eba05a747122aabad0138b294828b29090b7c0ab84cc",
       "snapshot": {
         "DESIGN.md": "91323a550156b934919e9fec08a74a43b74af344e789bce109fab1b3bb395e69",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
-        "docs/contexts/design-rules.md": "fbae4082e78b7eec2067adf481fa6ae8d7f8682aadbb4f4e6ffb236c47be3dfe",
-        "registry/registry.json": "9129cef8c58c672a42de0b47b27f504dfe5607cbad94034120a0779ea561cbc3",
-        "skills/using-design-system/SKILL.md": "495a4fb2982fe48d62d73918bc110f65ae3a3786348ddf6df01151f703a81e26",
+        "docs/contexts/design-rules.md": "c2300aa786e7a909b3597a75ffe20714a9656159e2024b1be5835d9f694bc6ab",
+        "registry/registry.json": "eb7d799269a5f8333cd98b1bc10e5e0f7dc2c05b28af14d6f9c8da628957da47",
+        "skills/using-design-system/SKILL.md": "fbbf1868dc6d810ae79b0d233c1da323516b90d8a3f3b8549475cd925411869d",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "e93b72977e6310421d66528403010b8dd1e22b6d",
+      "head": "9e089dee288b602fb3f4e267d8e6387b1e72c3c1",
       "outcome": "updated",
-      "reason": "The skill now says when Undo is offered and that an action is never checked twice, matching the design rules.",
+      "reason": "A hold or confirm applies when the label and the surface say everything; a name, count, consequence or choice takes an AlertDialog.",
       "evidence": [
-        "docs/contexts/design-rules.md Loading, results and help; skills/using-design-system/SKILL.md Composition section"
+        "skills/using-design-system/SKILL.md Button bullets match docs/contexts/design-rules.md Triggers",
+        "pnpm test passes"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "2ea28396c66b1d8aedfd3ad477b25d18a92ed42158670a659a83042cc4cd958a",
+      "fingerprint": "4081185257cd61e01fe0db7e8213486da16cc3777264ae2bb0f166566a3ffe2a",
       "snapshot": {
         "DESIGN.md": "91323a550156b934919e9fec08a74a43b74af344e789bce109fab1b3bb395e69",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
-        "docs/contexts/design-rules.md": "fbae4082e78b7eec2067adf481fa6ae8d7f8682aadbb4f4e6ffb236c47be3dfe",
-        "registry/registry.json": "9129cef8c58c672a42de0b47b27f504dfe5607cbad94034120a0779ea561cbc3",
-        "skills/using-design-system/SKILL.md": "495a4fb2982fe48d62d73918bc110f65ae3a3786348ddf6df01151f703a81e26",
+        "docs/contexts/design-rules.md": "c2300aa786e7a909b3597a75ffe20714a9656159e2024b1be5835d9f694bc6ab",
+        "registry/registry.json": "eb7d799269a5f8333cd98b1bc10e5e0f7dc2c05b28af14d6f9c8da628957da47",
+        "skills/using-design-system/SKILL.md": "fbbf1868dc6d810ae79b0d233c1da323516b90d8a3f3b8549475cd925411869d",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "e93b72977e6310421d66528403010b8dd1e22b6d",
+      "head": "9e089dee288b602fb3f4e267d8e6387b1e72c3c1",
       "outcome": "no-change",
-      "reason": "Only guidance wording changed. The skill's scope and tasks are unchanged.",
+      "reason": "The planning artifacts name no intent check or trigger label.",
       "evidence": [
-        "_artifacts/skill_tree.yaml; _artifacts/skill_spec.md; _artifacts/domain_map.yaml"
+        "grep of _artifacts for useHoldAction, useConfirmAction, cannot be undone and Hold to returned nothing"
       ]
     },
     "source:.github/workflows/ci.yml": {
