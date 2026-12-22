@@ -3,37 +3,37 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "c27d6891da7d2e9adfc7eba05a747122aabad0138b294828b29090b7c0ab84cc",
+      "fingerprint": "72ab17a712ec2ffad1b6aebfa48a6e0a4d5db584019e946da47f58c4d673f245",
       "snapshot": {
         "DESIGN.md": "91323a550156b934919e9fec08a74a43b74af344e789bce109fab1b3bb395e69",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
-        "docs/contexts/design-rules.md": "c2300aa786e7a909b3597a75ffe20714a9656159e2024b1be5835d9f694bc6ab",
-        "registry/registry.json": "eb7d799269a5f8333cd98b1bc10e5e0f7dc2c05b28af14d6f9c8da628957da47",
-        "skills/using-design-system/SKILL.md": "fbbf1868dc6d810ae79b0d233c1da323516b90d8a3f3b8549475cd925411869d",
+        "docs/contexts/design-rules.md": "dbe0410d66bcbb9e5ffba658c5ba39f7ec8dab12aaf9de2ce659a4e2b4737fbf",
+        "registry/registry.json": "90a589d2c6f8af77de8d4699fa69a9c0cd69bd11e75fc6365d720c940ab549cc",
+        "skills/using-design-system/SKILL.md": "5c97e3ef625f99b7e9f8205727254b858633e50dfdbec508454458ce6b1b986f",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "9e089dee288b602fb3f4e267d8e6387b1e72c3c1",
+      "head": "6918e6de94af12c1b7f3c79633cb24872a920e7b",
       "outcome": "updated",
-      "reason": "A hold or confirm applies when the label and the surface say everything; a name, count, consequence or choice takes an AlertDialog.",
+      "reason": "An AlertDialog applies to a stated consequence or a choice; a name or count no longer requires one.",
       "evidence": [
-        "skills/using-design-system/SKILL.md Button bullets match docs/contexts/design-rules.md Triggers",
+        "skills/using-design-system/SKILL.md matches docs/contexts/design-rules.md Triggers",
         "pnpm test passes"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "4081185257cd61e01fe0db7e8213486da16cc3777264ae2bb0f166566a3ffe2a",
+      "fingerprint": "aa3d121a7584445a5cb4961c2d0c24a95e4dde2f825e706e94631eb698546321",
       "snapshot": {
         "DESIGN.md": "91323a550156b934919e9fec08a74a43b74af344e789bce109fab1b3bb395e69",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
-        "docs/contexts/design-rules.md": "c2300aa786e7a909b3597a75ffe20714a9656159e2024b1be5835d9f694bc6ab",
-        "registry/registry.json": "eb7d799269a5f8333cd98b1bc10e5e0f7dc2c05b28af14d6f9c8da628957da47",
-        "skills/using-design-system/SKILL.md": "fbbf1868dc6d810ae79b0d233c1da323516b90d8a3f3b8549475cd925411869d",
+        "docs/contexts/design-rules.md": "dbe0410d66bcbb9e5ffba658c5ba39f7ec8dab12aaf9de2ce659a4e2b4737fbf",
+        "registry/registry.json": "90a589d2c6f8af77de8d4699fa69a9c0cd69bd11e75fc6365d720c940ab549cc",
+        "skills/using-design-system/SKILL.md": "5c97e3ef625f99b7e9f8205727254b858633e50dfdbec508454458ce6b1b986f",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "9e089dee288b602fb3f4e267d8e6387b1e72c3c1",
+      "head": "6918e6de94af12c1b7f3c79633cb24872a920e7b",
       "outcome": "no-change",
       "reason": "The planning artifacts name no intent check or trigger label.",
       "evidence": [
