@@ -21,7 +21,7 @@ Read before writing copy in a component or lockup, any text on the docs site, a 
 ## End user
 
 - A message states what failed, then why when it is known; the control that recovers sits beside it and the message never names that control.
-- A label names the action and its object, such as `Remove Security`.
+- A label names the action, such as `Remove Security`; `docs/contexts/design-rules.md` "Triggers" states a trigger label's form.
 
 ## Design system user
 

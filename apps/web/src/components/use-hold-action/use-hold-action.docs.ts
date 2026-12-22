@@ -14,7 +14,7 @@ export const useHoldActionDocs: LibDocs = {
     code: `const hold = useHoldAction({ question: "Void invoice INV-2041?", onHold: voidInvoice })
 
 <Button variant="destructive" {...hold}>Hold to void INV-2041</Button>`,
-    description: `Use for an action that cannot be undone, when the label says everything a person needs before acting. Name the hold and its target in the label. Screen readers click instead of holding, so Button asks the question and the second click runs onHold.`,
+    description: `Use for an action that cannot be undone, when the label and the surface say everything a person needs. Name the hold in the label. Screen readers click instead of holding, so Button asks the question and the second click runs onHold.`,
   },
   examples: [
     {

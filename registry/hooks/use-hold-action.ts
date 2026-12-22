@@ -53,7 +53,7 @@ function readHoldDuration(element: HTMLElement): number {
  * Runs `onHold` only after the pointer, Space or Enter is held for `--transition-duration-hold`;
  * releasing early, dragging off or moving focus away cancels the hold. A screen reader's click,
  * which cannot hold, asks `question` instead and runs `onHold` on the second click, as
- * `useConfirmAction` does. Name the hold and its target in the button's label, such as `Hold to void INV-2041`.
+ * `useConfirmAction` does. Name the hold in the button's label, such as `Hold to void INV-2041`.
  */
 export function useHoldAction({ question, onHold, keys }: UseHoldActionOptions): HoldActionProps {
   const confirm = useConfirmAction({ question, onConfirm: onHold, keys })

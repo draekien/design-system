@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-12-23",
-    "description": "Docs: use a confirm when one short question adds something the label does not, not for an action that is done rarely."
+    "description": "Docs: use a hold or a confirm when the label and the surface say everything a person needs, not by how often the action is done; a name, a count, a consequence or a choice takes a dialog."
   },
   {
     "date": "2026-12-21",

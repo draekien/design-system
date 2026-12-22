@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-12-23",
-    "description": "Docs: the Hold and Confirm examples are chosen by what a person has to read before acting, not by how often the action is done. An action whose consequence needs a full sentence takes an AlertDialog."
+    "description": "Docs: the Hold and Confirm examples are chosen by what a person has to read before acting, not by how often the action is done. An action that needs a name, a count, a consequence or a choice stated takes an AlertDialog."
   },
   {
     "date": "2026-12-21",

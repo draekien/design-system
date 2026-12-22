@@ -14,13 +14,13 @@ export const useConfirmActionDocs: LibDocs = {
     code: `const confirm = useConfirmAction({ question: "Remove Priya Shah?", onConfirm: removeMember })
 
 <Button variant="destructive" {...confirm}>Remove member</Button>`,
-    description: `Use for an action that cannot be undone, when one short question adds something the label does not, such as a name or a count. Button shows the question in the label's width and announces it. Esc, moving focus away or the timeout stop the asking.`,
+    description: `Use for an action that cannot be undone, when the label and the surface say everything a person needs. Button shows the question in the label's width and announces it. Esc, moving focus away or the timeout stop the asking.`,
   },
   examples: [
     {
       name: "use-confirm-action-leave",
       title: "Leave a team",
-      description: `Use when the question names the team and the button does not.`,
+      description: `Use when leaving cannot be undone and the page already names the team.`,
       Preview: UseConfirmActionLeave,
       source: requireSource(sources, "./use-confirm-action-leave.tsx"),
     },

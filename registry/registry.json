@@ -581,7 +581,7 @@
       "name": "use-confirm-action",
       "type": "registry:hook",
       "title": "useConfirmAction",
-      "description": "Asks on a button's first press and runs the action on the second, for an action that cannot be undone and needs one short question.",
+      "description": "Asks on a button's first press and runs the action on the second, for an action that cannot be undone.",
       "registryDependencies": [
         "draekien/design-system/use-key-bindings"
       ],
@@ -602,7 +602,7 @@
       "name": "use-hold-action",
       "type": "registry:hook",
       "title": "useHoldAction",
-      "description": "Runs a button's action only after it is held, for an action that cannot be undone and whose label says everything a person needs.",
+      "description": "Runs a button's action only after it is held, for an action that cannot be undone.",
       "registryDependencies": [
         "draekien/design-system/use-confirm-action",
         "draekien/design-system/use-key-bindings"
@@ -613,7 +613,7 @@
           "type": "registry:hook"
         }
       ],
-      "docs": "Import useHoldAction from @/hooks/use-hold-action, pass question and onHold, and spread the result on a Button, which draws the hold fill. Name the hold and its target in the label, such as Hold to void INV-2041. Screen readers click instead of holding, so the button asks question first. Playground: https://design-system.wpei.me/playground/hooks/use-hold-action",
+      "docs": "Import useHoldAction from @/hooks/use-hold-action, pass question and onHold, and spread the result on a Button, which draws the hold fill. Name the hold in the label, such as Hold to void INV-2041. Screen readers click instead of holding, so the button asks question first. Playground: https://design-system.wpei.me/playground/hooks/use-hold-action",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
@@ -1376,7 +1376,7 @@
           }
         }
       },
-      "docs": "Install tokens first. Replaces shadcn/ui's Button. Give each surface one primary or hero button. Name an icon-only button with aria-label and wrap it in a tooltip that shows the same words. Announce the work of a loading button in a polite live region beside it. For an action that cannot be undone, spread useHoldAction on it when the label says everything, useConfirmAction when one short question adds a name or count, or open an AlertDialog. Put a count or key beside the label in ButtonAddon; pass a Figure the page's locale when the page renders on the server. Style a link that looks like a button with buttonClass on an <a>. Playground: https://design-system.wpei.me/playground/components/button",
+      "docs": "Install tokens first. Replaces shadcn/ui's Button. Give each surface one primary or hero button. Name an icon-only button with aria-label and wrap it in a tooltip that shows the same words. Announce the work of a loading button in a polite live region beside it. For an action that cannot be undone, spread useHoldAction or useConfirmAction on it, or open an AlertDialog when a name, count, consequence or choice must be stated. Put a count or key beside the label in ButtonAddon; pass a Figure the page's locale when the page renders on the server. Style a link that looks like a button with buttonClass on an <a>. Playground: https://design-system.wpei.me/playground/components/button",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,

@@ -10,7 +10,7 @@ Follows ADR 0006 (`docs/adr/0006-start-every-surface-from-a-user-story.md`) and 
 
 ## Goal
 
-Build the `pending-changes` lockup in `apps/web/src/lockups/pending-changes/`: a screen where a workspace admin reviews staged role changes, commits or discards them, and removes a member. `docs/contexts/design-rules.md` cites this story for "Holding Space or Enter holds a hold button", and the lockup renders no hold button.
+Build the `pending-changes` lockup in `apps/web/src/lockups/pending-changes/`: a screen where a workspace admin reviews staged role changes, commits or discards them, and removes a member. `docs/contexts/design-rules.md` cites this story for its hold rules, and the lockup renders no hold button.
 
 ## Story
 
@@ -31,11 +31,11 @@ The story file is the source of truth. If the file and this table differ, the fi
 
 ## Intended controls
 
-Scope: the `pending-changes` lockup. Checks follow `docs/contexts/design-rules.md`, "Loading, results and help". The visual design is not settled and is decided by `/impeccable shape`.
+Scope: the `pending-changes` lockup. Checks follow `docs/contexts/design-rules.md`, "Triggers". The visual design is not settled and is decided by `/impeccable shape`.
 
 | Story goal | Control | Intent check |
 | --- | --- | --- |
-| Commit all changes (primary action) | `Button` above the list | `useConfirmAction`; the question states the count |
+| Commit all changes (primary action) | `Button` above the list | `useConfirmAction`; the list header states the count |
 | Remove a member from the workspace | the row's ⋯ menu, last after a divider | `AlertDialog` from `@base-ui/react/alert-dialog` (developer, 2026-12-23) |
 | Discard one change | the row's primary action, shown on hover or focus | none; runs at once with Undo (developer, 2026-12-23) |
 | Check each change | the row itself: who, role before, role after | none |
