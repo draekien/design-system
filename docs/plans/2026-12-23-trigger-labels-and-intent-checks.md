@@ -18,7 +18,7 @@ Stated or agreed by the developer on 2026-12-23 and written in `docs/contexts/de
 | --- | --- |
 | `useConfirmAction` and `useHoldAction` `question` option | No longer drawn on the button. |
 | `Button` | Draws the two active labels and renders the hold tooltip. It gains `draekien/design-system/tooltip` in `registryDependencies`; `registry/components/tooltip.tsx` does not import `Button`. |
-| Trigger labels in `apps/web` | Break the resting label and hold rules, such as `Hold to void INV-2041`, `Void invoices…`, `Void 2 invoices`, `Mark as paid`. |
+| Trigger labels in `apps/web` | Break the resting label and hold rules, such as `Hold to void INV-2041`, `Void invoices…`, `Mark as paid`. |
 
 Base UI 1.8.0 `Tooltip.Trigger` opens on hover for a mouse only and on focus only when `:focus-visible` matches. A click or tap does not set `:focus-visible` in Chromium, Firefox or WebKit (probed 2026-12-23), so the label shown after an early release is what tells a touch user to hold.
 
@@ -29,7 +29,7 @@ Base UI 1.8.0 `Tooltip.Trigger` opens on hover for a mouse only and on focus onl
 | Active labels | "Hold to {verb}" and "Confirm {verb}" (developer) | Triggers, in `design-rules.md` | "Hold" and "Confirm" alone (name no action) |
 | Short press | the label shows "Hold to {verb}" (developer) | Triggers, in `design-rules.md` | tooltip on focus (a tap does not set it) |
 | Verb | a new required `verb` option on both hooks | none | read it from the label (labels are React nodes) |
-| Hold or confirm | either, one per action; a dialog for a name, count, consequence or choice | none | choose by what is read (neither shows more) |
+| Hold or confirm | either, one per action; a dialog for a consequence or choice | none | choose by what is read (neither shows more) |
 | `question` | still announced to screen readers | none | remove it (screen readers lose the name) |
 | Timeout | a pointer ask resets after 4s; a keyboard ask stays until focus leaves | none | reset every ask (a keyboard user can run out of time) |
 | Row actions | Tab reaches row, primary, menu; new `ListRowActions` and `TableRowActions` throw on a third | Encoding a rule in `design-rules.md` | two loose siblings (nothing limits a third) |
@@ -39,12 +39,12 @@ Base UI 1.8.0 `Tooltip.Trigger` opens on hover for a mouse only and on focus onl
 
 1. Done: write the trigger rules into `docs/contexts/design-rules.md`, from `docs/trigger-and-intent-rules`.
 2. Change `Button`, `useHoldAction` and `useConfirmAction`, with tests, on their own branch.
-3. Fix every trigger label in `apps/web` and `registry`, with the items in issue #193, the `Hold to void INV-2041` label in the `use-hold-action` JSDoc, registry `docs` and docs page, and the `Remove Priya Shah?` confirm usage, which states a name and so takes a dialog.
+3. Fix every trigger label in `apps/web` and `registry`, with the items in issue #193, and the `Hold to void INV-2041` label in the `use-hold-action` JSDoc, registry `docs` and docs page.
 4. Build the two-control row, as `docs/plans/2026-12-21-pending-changes-lockup.md` describes.
 5. Build the `pending-changes` lockup.
 
 ## Finished when
 
-- No resting trigger label ends in an ellipsis, starts with "Hold to", or holds a count or a full name.
+- No resting trigger label ends in an ellipsis or starts with "Hold to".
 - A held trigger reads "Hold to {verb}" and an asking trigger reads "Confirm {verb}", in both themes.
 - `pnpm check`, `pnpm typecheck` and `pnpm test` pass from the repo root.

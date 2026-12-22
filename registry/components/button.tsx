@@ -152,7 +152,7 @@ function AskingLabel({
  * `data-icon="inline-end"` so the padding on that side trims to the icon. Releasing the pointer
  * off the button runs nothing. Before an action that cannot be undone, check intent: spread
  * `useHoldAction` or `useConfirmAction` when the label and the surface say everything a person
- * needs, and open an `AlertDialog` when the person needs a name, a count, a consequence or a choice.
+ * needs, and open an `AlertDialog` when the person needs a consequence stated or has a choice to make.
  * Render a link that looks like a button as an `<a>`, never through `render`.
  */
 export function Button({

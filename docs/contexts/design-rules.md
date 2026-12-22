@@ -225,7 +225,7 @@ A trigger is a button or menu item that runs an action.
 
 A trigger's label never ends in an ellipsis. This is this design system's own decision. Stories: every story.
 
-A trigger's resting label is one verb and at most one noun or proper noun, such as Change role, Commit changes or Cancel, with no full name and no count. This is this design system's own decision. Stories: every story.
+A trigger's resting label is one verb and at most one noun or proper noun, with a count where one applies, such as Change role, Void 2 invoices or Remove Mira Okafor. This is this design system's own decision. Stories: every story.
 
 A hold trigger shows the tooltip Press and hold on hover and keyboard focus, and its resting label never says Hold to. While held, and for about 2 seconds after a press released early, it reads Hold to and the verb, such as Hold to void. This is this design system's own decision. Stories: pending-changes.
 
@@ -233,7 +233,7 @@ A confirm trigger reads Confirm and the verb after the first press, such as Conf
 
 An action that cannot be undone checks the person's intent before it runs. An action that can be undone runs on the first press, and offers Undo when no control on the same surface reverses it. This is this design system's own decision. Stories: pending-changes.
 
-Check with a hold or a confirm when the label and the surface say everything the person needs, and give an action the same one everywhere it appears. Check with a dialog when the person needs a name, a count or a consequence stated, or has a choice to make. This is this design system's own decision. Stories: pending-changes.
+Check with a hold or a confirm when the label and the surface say everything the person needs, and give an action the same one everywhere it appears. Check with a dialog when the person needs a consequence stated or has a choice to make. This is this design system's own decision. Stories: pending-changes.
 
 Never stack a hold, a confirm or a dialog on another: when a dialog checks intent, its buttons, and the control that opens it, take neither a hold nor a confirm. This is this design system's own decision. Stories: pending-changes.
 
