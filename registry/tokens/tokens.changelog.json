@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "description": "Fixed: the dark --control-border goes from zinc 500 to the new zinc 475 (lightness 0.552), so in dark the edge of an unchecked control is at least 3:1 against the background, cards, hovered rows and muted fills around it; it was 2.82:1 on a card."
+  },
+  {
+    "date": "2026-12-23",
     "description": "Adds --container-bar-abbreviate (24rem), the width below which a selection bar draws its count as a number."
   },
   {

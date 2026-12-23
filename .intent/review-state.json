@@ -3,46 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "a70a58fd7c1bee1006f0a43dc49e3e900d11b11ac523179cbaa1b0ccc03829c6",
+      "fingerprint": "8cfc4326d4471433e5821fd439a07a1fd84bc4a5d66c825442dc3e8fd1d86505",
       "snapshot": {
-        "DESIGN.md": "449dcc1b63312bc1a38d21485f9e9ff4867119ff36be02e53d0495d14c5cc922",
+        "DESIGN.md": "8cc2cb3535ae81c695acca7ed4d9cf35a2c2251d88dc7b67b8ca6f29745744e8",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "94917e26d045ffbc688f27f216011a8e9eb6bef3b932b65ff8b1de433f7e69a5",
-        "registry/registry.json": "01bbef9400e4fb880f4bb009ec57e74643f41e9760320cb9c29674623722a585",
+        "registry/registry.json": "c6f6360f5e70f9886c180ca70a2db60d8439a3e9d3100dface9f5088779707f2",
         "skills/using-design-system/SKILL.md": "2b3c8f7034e3e1e28a5f3363eb39b42ebaa2b0ccc64e0093386d909eca10378f",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "438c220bae3ddba4e3dadf0f08c026b5da4f2990",
+      "head": "4bd0a8c0ab999ac03e2174b11edf3be06b755654",
       "outcome": "no-change",
-      "reason": "The hero streak now moves back out when hover ends, through a transition in button.css and registry.json that replaces the button-streak keyframes; DESIGN.md describes it. No install step, API, token or rule that the skill or planning records describe changed.",
+      "reason": "Only the dark value of the --control-border token changed, and neither this record nor the skill states a token value or contrast ratio.",
       "evidence": [
-        "registry/styles/button.css",
-        "registry/registry.json",
-        "DESIGN.md Streak bullet",
-        "no mention of the streak in skills/using-design-system or _artifacts"
+        "git diff: registry/registry.json changes --control-border 0.49 to 0.552 in three places and DESIGN.md changes the same value on one line; grep for control-border, Control Edge and 0.49 in skills and _artifacts returns nothing."
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "7f1573502dae48b000588bc543df25ba4c030b742d473f743c531ae9e9aeabfe",
+      "fingerprint": "f00df4c0c8d6f5e363ae842bcb88cf2d7442892d55634f8a9d925d93e36c2b99",
       "snapshot": {
-        "DESIGN.md": "449dcc1b63312bc1a38d21485f9e9ff4867119ff36be02e53d0495d14c5cc922",
+        "DESIGN.md": "8cc2cb3535ae81c695acca7ed4d9cf35a2c2251d88dc7b67b8ca6f29745744e8",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "94917e26d045ffbc688f27f216011a8e9eb6bef3b932b65ff8b1de433f7e69a5",
-        "registry/registry.json": "01bbef9400e4fb880f4bb009ec57e74643f41e9760320cb9c29674623722a585",
+        "registry/registry.json": "c6f6360f5e70f9886c180ca70a2db60d8439a3e9d3100dface9f5088779707f2",
         "skills/using-design-system/SKILL.md": "2b3c8f7034e3e1e28a5f3363eb39b42ebaa2b0ccc64e0093386d909eca10378f",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "438c220bae3ddba4e3dadf0f08c026b5da4f2990",
+      "head": "4bd0a8c0ab999ac03e2174b11edf3be06b755654",
       "outcome": "no-change",
-      "reason": "The hero streak now moves back out when hover ends, through a transition in button.css and registry.json that replaces the button-streak keyframes; DESIGN.md describes it. No install step, API, token or rule that the skill or planning records describe changed.",
+      "reason": "Only the dark value of the --control-border token changed, and neither this record nor the skill states a token value or contrast ratio.",
       "evidence": [
-        "registry/styles/button.css",
-        "registry/registry.json",
-        "DESIGN.md Streak bullet",
-        "no mention of the streak in skills/using-design-system or _artifacts"
+        "git diff: registry/registry.json changes --control-border 0.49 to 0.552 in three places and DESIGN.md changes the same value on one line; grep for control-border, Control Edge and 0.49 in skills and _artifacts returns nothing."
       ]
     },
     "source:.github/workflows/ci.yml": {
