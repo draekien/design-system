@@ -3,40 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "7ea51db59ec673e411cb5e68ea2df6e05262994f96d12d93bdbba2c6942baf08",
+      "fingerprint": "54028ed5b8111f41c8886e8e7241027410de8d2378de47220789ddac3ecff3ce",
       "snapshot": {
-        "DESIGN.md": "6963d70c2eac36d943a83474ff2233fd97ce3ec8abe800a0230ce3f273e90006",
+        "DESIGN.md": "9c5898d36b7f2ea91f38ba79fd8be746bcb5ff4bd7d179004fa4dd0e3b016bbc",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "94917e26d045ffbc688f27f216011a8e9eb6bef3b932b65ff8b1de433f7e69a5",
-        "registry/registry.json": "37eaf659605f3458bf12cbcf71611f0666a059db412b20fd395a30b2a1532999",
-        "skills/using-design-system/SKILL.md": "7b09d3219e1b52a94fb2b13c082b9c5f76f87d3063020c36119779e88080a1c2",
+        "registry/registry.json": "07d9cae6ea0c3c1808088087bd0969d6681c84a7a195166b9a8a88d34dd3d682",
+        "skills/using-design-system/SKILL.md": "2b3c8f7034e3e1e28a5f3363eb39b42ebaa2b0ccc64e0093386d909eca10378f",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "97d6508ef21945ad7955a683fbc419347281df59",
-      "outcome": "no-change",
-      "reason": "The rule now says Esc cancels a hold; neither the skill nor the planning records state what Esc does.",
+      "head": "4ed4379102fb077e70aea62ea7d2284de2e4e3c9",
+      "outcome": "updated",
+      "reason": "Adds the guidance for SelectionBar and useSelectionClear, a new published component.",
       "evidence": [
-        "grep for Esc in skills/using-design-system/SKILL.md and _artifacts returns no lines"
+        "registry/components/selection-bar.tsx, registry/hooks/use-selection.ts, registry/registry.json"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "ced952ffb55f7d997a7fa6ca26b17313c415c404879a0be593125038d93f1cf3",
+      "fingerprint": "e1db56d75890991fe394acbb2e48077d800207799c565f10069377b0e446cdc5",
       "snapshot": {
-        "DESIGN.md": "6963d70c2eac36d943a83474ff2233fd97ce3ec8abe800a0230ce3f273e90006",
+        "DESIGN.md": "9c5898d36b7f2ea91f38ba79fd8be746bcb5ff4bd7d179004fa4dd0e3b016bbc",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "94917e26d045ffbc688f27f216011a8e9eb6bef3b932b65ff8b1de433f7e69a5",
-        "registry/registry.json": "37eaf659605f3458bf12cbcf71611f0666a059db412b20fd395a30b2a1532999",
-        "skills/using-design-system/SKILL.md": "7b09d3219e1b52a94fb2b13c082b9c5f76f87d3063020c36119779e88080a1c2",
+        "registry/registry.json": "07d9cae6ea0c3c1808088087bd0969d6681c84a7a195166b9a8a88d34dd3d682",
+        "skills/using-design-system/SKILL.md": "2b3c8f7034e3e1e28a5f3363eb39b42ebaa2b0ccc64e0093386d909eca10378f",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "97d6508ef21945ad7955a683fbc419347281df59",
+      "head": "4ed4379102fb077e70aea62ea7d2284de2e4e3c9",
       "outcome": "no-change",
-      "reason": "The rule now says Esc cancels a hold; neither the skill nor the planning records state what Esc does.",
+      "reason": "The skill batch, its tasks and its structure are unchanged; one rule line was added to the existing skill.",
       "evidence": [
-        "grep for Esc in skills/using-design-system/SKILL.md and _artifacts returns no lines"
+        "_artifacts/skill_tree.yaml lists no per-component entries; git diff of skills/using-design-system/SKILL.md"
       ]
     },
     "source:.github/workflows/ci.yml": {

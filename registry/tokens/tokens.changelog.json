@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-23",
+    "description": "Adds --container-bar-abbreviate (24rem), the width below which a selection bar draws its count as a number."
+  },
+  {
     "date": "2026-12-20",
     "description": "Adds --z-index-tooltip (z-tooltip), 70: the layer a tooltip sits on, above a toast and above an open hover card or menu, so the tooltip on a toast's close button or a menu item stays visible."
   },

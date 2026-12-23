@@ -513,6 +513,13 @@
           "unit": "rem"
         }
       },
+      "bar-abbreviate": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "rem"
+        }
+      },
       "card-hide": {
         "$type": "dimension",
         "$value": {

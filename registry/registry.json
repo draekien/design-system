@@ -235,6 +235,7 @@
           "z-index-toast": "60",
           "z-index-tooltip": "70",
           "container-abbreviate": "48rem",
+          "container-bar-abbreviate": "24rem",
           "container-card-abbreviate": "16rem",
           "container-card-hide": "13rem",
           "container-hide": "40rem"
@@ -460,7 +461,8 @@
       "title": "useSelection",
       "description": "Holds which items are selected in a list, a table or any set of items, with a group checkbox's checked and indeterminate states.",
       "registryDependencies": [
-        "draekien/design-system/use-store"
+        "draekien/design-system/use-store",
+        "draekien/design-system/use-key-bindings"
       ],
       "files": [
         {
@@ -468,7 +470,7 @@
           "type": "registry:hook"
         }
       ],
-      "docs": "Import useSelection from @/hooks/use-selection and pass the selection it returns to useIsSelected(selection, value) in each row and to useSelectionCheckbox(selection, values) for a group Checkbox, so only the rows whose state changed render again. Bind selectionKeys.toggle and selectionKeys.clear with useKeyBindings to give the design rules' X, Shift+Space and Esc. Playground: https://design-system.wpei.me/playground/hooks/use-selection",
+      "docs": "Import useSelection from @/hooks/use-selection and pass the selection it returns to useIsSelected(selection, value) in each row and to useSelectionCheckbox(selection, values) for a group Checkbox, so only the rows whose state changed render again. Bind selectionKeys.toggle and selectionKeys.clear with useKeyBindings to give the design rules' X, Shift+Space and Esc, and spread useSelectionClear on a SelectionBar to clear on Esc from inside it. Playground: https://design-system.wpei.me/playground/hooks/use-selection",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
@@ -1210,6 +1212,34 @@
       }
     },
     {
+      "name": "selection-bar",
+      "type": "registry:ui",
+      "title": "Selection Bar",
+      "description": "The bar shown while records are selected: their count, at most two actions, a menu and Clear.",
+      "dependencies": [
+        "@base-ui/react@1.8.0"
+      ],
+      "registryDependencies": [
+        "draekien/design-system/tokens",
+        "draekien/design-system/cn",
+        "draekien/design-system/button",
+        "draekien/design-system/tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/selection-bar.tsx",
+          "type": "registry:ui",
+          "target": "@components/selection-bar.tsx"
+        }
+      ],
+      "docs": "Import SelectionBar and its parts from @/components/selection-bar; it needs the tokens item's CSS. Pass count, label and onClear, or install use-selection and spread useSelectionClear to clear on Esc too. Keep action labels to one verb and one noun so the bar fits 320px on one row, move the second action into the menu on a narrow screen, leave space below your content while records are selected, and move focus yourself when the bar closes. Playground: https://design-system.wpei.me/playground/components/selection-bar",
+      "meta": {
+        "status": "beta",
+        "a11yReviewed": null,
+        "critiqued": "2026-12-23"
+      }
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -1377,11 +1407,11 @@
           }
         }
       },
-      "docs": "Install tokens first. Replaces shadcn/ui's Button. Give each surface one primary or hero button. Name an icon-only button with aria-label and wrap it in a tooltip that shows the same words; it takes neither useHoldAction nor useConfirmAction. Announce the work of a loading button in a polite live region beside it. For an action that cannot be undone, spread useHoldAction or useConfirmAction on it, or open an AlertDialog when a consequence must be stated or there is a choice to make. Put a count or key beside the label in ButtonAddon; pass a Figure the page's locale when the page renders on the server. Style a link that looks like a button with buttonClass on an <a>. Playground: https://design-system.wpei.me/playground/components/button",
+      "docs": "Install tokens first. Replaces shadcn/ui's Button. Give each surface one primary or hero button. Name an icon-only button with aria-label and wrap it in a tooltip that shows the same words; it takes neither useHoldAction nor useConfirmAction. Announce the work of a loading button in a polite live region beside it. For an action that cannot be undone, spread useHoldAction or useConfirmAction on it, or open an AlertDialog when a consequence must be stated or there is a choice to make. Put a count or key beside the label in ButtonAddon, as a direct child so it stays while the button asks or is held; pass a Figure the page's locale when the page renders on the server. Style a link that looks like a button with buttonClass on an <a>. Playground: https://design-system.wpei.me/playground/components/button",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
-        "critiqued": "2026-12-19"
+        "critiqued": "2026-12-23"
       }
     }
   ]

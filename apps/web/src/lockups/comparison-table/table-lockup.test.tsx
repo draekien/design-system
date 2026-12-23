@@ -41,6 +41,13 @@ async function selectSentInvoice(user: ReturnType<typeof userEvent.setup>) {
   return screen.getByRole("region", { name: "Selected invoices" })
 }
 
+async function holdSendReminder(user: ReturnType<typeof userEvent.setup>) {
+  screen.getByRole("button", { name: /^Send reminder/ }).focus()
+  await user.keyboard("{Enter>}")
+  await screen.findByText(/^Sending a reminder/, undefined, { timeout: 3000 })
+  await user.keyboard("{/Enter}")
+}
+
 async function chooseFromSelectionMenu(
   user: ReturnType<typeof userEvent.setup>,
   bar: HTMLElement,
@@ -73,25 +80,27 @@ describe("TableLockup", () => {
 
     sent.focus()
     await user.keyboard("x")
-    await user.click(screen.getByRole("button", { name: /^Send reminder 1 ?reminder$/ }))
-    await user.click(screen.getByRole("button", { name: "Confirm send" }))
+    expect(screen.getByRole("button", { name: /^Send reminder 1 ?reminder$/ })).toBeDefined()
+    await holdSendReminder(user)
 
     expect(
       await screen.findByText("Reminder sent for 1 invoice", {}, { timeout: 3000 })
     ).toBeDefined()
   })
 
-  it("asks before sending reminders, and Esc stops asking without clearing the selection", async () => {
+  it("sends no reminder when Esc cancels the hold, and keeps the selection", async () => {
     const user = userEvent.setup()
     const bar = await selectSentInvoice(user)
+    within(bar)
+      .getByRole("button", { name: /^Send reminder/ })
+      .focus()
 
-    await user.click(within(bar).getByRole("button", { name: /^Send reminder/ }))
-    expect(within(bar).getByText("Send 1 reminder?")).toBeDefined()
-    expect(screen.queryByText("Sending a reminder for 1 invoice")).toBeNull()
+    await user.keyboard("{Enter>}")
+    expect(within(bar).getByRole("button", { name: /^Hold to send 1 ?reminder$/ })).toBeDefined()
+    await user.keyboard("{Escape}{/Enter}")
 
-    await user.keyboard("{Escape}")
-
-    expect(within(bar).queryByRole("button", { name: "Confirm send" })).toBeNull()
+    expect(within(bar).getByRole("button", { name: /^Send reminder 1 ?reminder$/ })).toBeDefined()
+    expect(screen.queryByText(/^Sending a reminder/)).toBeNull()
     expect(screen.getByRole("region", { name: "Selected invoices" })).toBeDefined()
   })
 
@@ -116,8 +125,7 @@ describe("TableLockup", () => {
   it("holds the other bar actions while a reminder sends, so none is overwritten", async () => {
     const user = userEvent.setup()
     const bar = await selectSentInvoice(user)
-    await user.click(within(bar).getByRole("button", { name: /^Send reminder/ }))
-    await user.click(within(bar).getByRole("button", { name: "Confirm send" }))
+    await holdSendReminder(user)
 
     const actions = within(bar).getByRole("button", { name: "Show actions" })
     await user.click(actions)
@@ -126,11 +134,20 @@ describe("TableLockup", () => {
     expect(screen.queryByRole("menuitem", { name: "Record payment" })).toBeNull()
   })
 
-  it("keeps a selection made while the reminder sends", async () => {
+  it("says the reminder was not sent when Clear stops it", async () => {
     const user = userEvent.setup()
     const bar = await selectSentInvoice(user)
-    await user.click(within(bar).getByRole("button", { name: /^Send reminder/ }))
-    await user.click(within(bar).getByRole("button", { name: "Confirm send" }))
+    await holdSendReminder(user)
+
+    await user.click(within(bar).getByRole("button", { name: "Clear" }))
+
+    expect(screen.getByText("Reminder not sent for 1 invoice")).toBeDefined()
+  })
+
+  it("keeps a selection made while the reminder sends", async () => {
+    const user = userEvent.setup()
+    await selectSentInvoice(user)
+    await holdSendReminder(user)
 
     const [other] = screen.getAllByRole("row", { name: /Kestrel Analytics/ })
     other?.focus()

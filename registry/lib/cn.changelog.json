@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-23",
+    "description": "Knows the bar-abbreviate container width from the tokens."
+  },
+  {
     "date": "2026-12-20",
     "description": "Merges the class for the new tooltip layer token, z-tooltip."
   },

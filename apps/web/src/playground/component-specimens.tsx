@@ -33,6 +33,8 @@ import { CheckboxField } from "../components/checkbox/checkbox-field.tsx"
 import { chipSources } from "../components/chip/chip.docs.ts"
 import { ChipLabels } from "../components/chip/chip-labels.tsx"
 import { consumerSource, requireSource } from "../components/item-docs.ts"
+import { selectionBarSources } from "../components/selection-bar/selection-bar.docs.ts"
+import { SelectionBarHold } from "../components/selection-bar/selection-bar-hold.tsx"
 import { spinnerSources } from "../components/spinner/spinner.docs.ts"
 import { SpinnerStatus } from "../components/spinner/spinner-status.tsx"
 import { switchSources } from "../components/switch/switch.docs.ts"
@@ -362,6 +364,11 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
     fileName: "toast-example.tsx",
     code: consumerSource(requireSource(toastSources, "./toast-types.tsx")),
     Preview: ToastTypes,
+  },
+  "selection-bar": {
+    fileName: "selection-bar-example.tsx",
+    code: consumerSource(requireSource(selectionBarSources, "./selection-bar-hold.tsx")),
+    Preview: SelectionBarHold,
   },
   tooltip: {
     fileName: "tooltip-example.tsx",
