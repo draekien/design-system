@@ -27,7 +27,7 @@ export const popoverCardRules: ReadonlyArray<Rule<StoryGoal<typeof popoverCardSt
   {
     rule: "Esc steps back from the menu to the card and then closes it, and choosing an item runs it and closes the card.",
     detail:
-      "In the menu, Esc goes back to the card and returns focus to the ⋮ button; a second Esc closes the card. Choosing an item runs it and closes the card.",
+      "In the menu, Esc goes back to the card and returns focus to the ⋮ button; a second Esc closes the card. Choosing an item runs it and closes the card. Reassign records and Remove can be reversed, so they run on the first press, and their result under the people has an Undo that states the reversal.",
     source: "Design rules: every mouse interaction has a keyboard route",
     serves: "Change their part in the record, such as reassigning or removing them",
   },

@@ -1,4 +1,3 @@
-import { AlertDialog } from "@base-ui/react/alert-dialog"
 import { Collapsible } from "@base-ui/react/collapsible"
 import { Menu } from "@base-ui/react/menu"
 import { ArrowLeft01Icon, ArrowRight01Icon, Mail01Icon } from "@hugeicons/core-free-icons"
@@ -46,6 +45,7 @@ import {
 import * as React from "react"
 import { flushSync } from "react-dom"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
+import { type ConfirmActionProps, useConfirmAction } from "@/hooks/use-confirm-action.ts"
 import { useSortHeader } from "@/hooks/use-sort.ts"
 import {
   type TreegridRowState,
@@ -54,7 +54,10 @@ import {
   useTreegridSortButton,
 } from "@/hooks/use-treegrid.ts"
 import { cn } from "@/lib/cn.ts"
+import { type ActionResult, type ActionResultHandle, ActionResultLine } from "../action-result.tsx"
+import { ConsequenceDialog } from "../consequence-dialog.tsx"
 import { Kbd } from "../kbd.tsx"
+import { keepUndoable } from "../keep-undoable.ts"
 import { textLink } from "../lockup-styles.ts"
 import {
   type Column,
@@ -157,7 +160,12 @@ function Invoices({
   const [openValue, setOpenValue] = React.useState<string | null>(null)
   const [retriedValues, setRetriedValues] = React.useState<ReadonlyArray<string>>([])
   const [announcement, setAnnouncement] = React.useState("")
-  const [result, setResult] = React.useState("")
+  const [result, setResult] = React.useState<ActionResult | null>(null)
+  const resultRef = React.useRef<ActionResultHandle | null>(null)
+  const latestSelection = React.useRef(selectedValues)
+  React.useLayoutEffect(() => {
+    latestSelection.current = selectedValues
+  }, [selectedValues])
   const sortId = React.useId()
   const hintId = React.useId()
   const inlinePeekId = React.useId()
@@ -181,7 +189,7 @@ function Invoices({
 
   function handleSelectedValuesChange(values: ReadonlyArray<string>) {
     setSelectedValues(values)
-    setResult("")
+    setResult(keepUndoable)
   }
 
   function focusRow(value: string) {
@@ -329,7 +337,14 @@ function Invoices({
             sortId={sortId}
             hintId={hintId}
             isSelectable={isSelectable}
-            result={result}
+            result={
+              <ActionResultLine
+                ref={resultRef}
+                result={result}
+                onUndo={setResult}
+                className="font-medium text-foreground"
+              />
+            }
           />
           <p role="status" className="sr-only">
             {announcement}
@@ -350,9 +365,16 @@ function Invoices({
           count={selectedValues.length}
           reminderCount={remindableCount(invoices, selectedValues)}
           onClear={handleClearSelection}
-          onResult={(message) => {
-            setResult(message)
-            handleClearSelection()
+          onResult={(next) => {
+            flushSync(() => {
+              setResult(next)
+              if (latestSelection.current === selectedValues) {
+                handleClearSelection()
+              }
+            })
+            if (next.kind === "undoable" || document.activeElement === document.body) {
+              resultRef.current?.focus()
+            }
           }}
         />
       ) : null}
@@ -951,14 +973,14 @@ export function InvoicesFooter({
   sortId?: string
   hintId?: string
   isSelectable: boolean
-  result?: string
+  result?: React.ReactNode
   anchor?: number
 }): React.ReactElement {
   return (
     <div
       data-anchor={anchor}
       className={cn(
-        "flex min-h-11 flex-wrap items-center gap-x-4 gap-y-1.5 pr-2 text-muted-foreground text-xs",
+        "flex min-h-11 flex-wrap items-center gap-x-4 gap-y-1.5 py-1.5 pr-2 text-muted-foreground text-xs",
         firstColumnInset(isSelectable)
       )}
     >
@@ -971,11 +993,7 @@ export function InvoicesFooter({
       <span id={sortId}>
         Sorted by {columnLabel[sort.column]}, {sort.direction}
       </span>
-      {result === undefined ? null : (
-        <span role="status" className="font-medium text-foreground">
-          {result}
-        </span>
-      )}
+      {result}
       <span id={hintId} className="ml-auto pointer-coarse:hidden">
         <span className="whitespace-nowrap">
           <Kbd>↑</Kbd> <Kbd>↓</Kbd> move
@@ -1217,10 +1235,9 @@ function SelectionBar({
   count: number
   reminderCount: number
   onClear: () => void
-  onResult: (message: string) => void
+  onResult: (result: ActionResult) => void
 }) {
   const [isVoidOpen, setIsVoidOpen] = React.useState(false)
-  const [isVoided, setIsVoided] = React.useState(false)
   const [remindingCount, setRemindingCount] = React.useState<number | null>(null)
   const remindTimer = React.useRef<number | undefined>(undefined)
   const isWide = useIsWide()
@@ -1230,7 +1247,7 @@ function SelectionBar({
     setRemindingCount(reminded)
     remindTimer.current = window.setTimeout(() => {
       setRemindingCount(null)
-      onResult(`Reminder sent for ${invoiceCount(reminded)}`)
+      onResult({ kind: "final", message: `Reminder sent for ${invoiceCount(reminded)}` })
     }, remindDelay)
   }
   const handleClear = () => {
@@ -1238,7 +1255,12 @@ function SelectionBar({
     setRemindingCount(null)
     onClear()
   }
-  const handleExport = () => onResult(`Exported ${invoiceCount(count)}`)
+  const handleExport = () => onResult({ kind: "final", message: `Exported ${invoiceCount(count)}` })
+  const remind = useConfirmAction({
+    verb: "send",
+    question: `Send ${reminderCount} ${reminderNoun(reminderCount)}?`,
+    onConfirm: handleRemind,
+  })
   return (
     <>
       <p role="status" className="sr-only">
@@ -1255,38 +1277,42 @@ function SelectionBar({
               <SelectionMenu
                 count={count}
                 isWide={isWide}
+                isDisabled={remindingCount !== null}
                 onExport={handleExport}
-                onRecordPayment={() => onResult(`Recorded payment for ${invoiceCount(count)}`)}
+                onRecordPayment={() =>
+                  onResult({
+                    kind: "undoable",
+                    message: `Recorded payment for ${invoiceCount(count)}`,
+                    undone: `Removed the payment from ${invoiceCount(count)}`,
+                  })
+                }
                 onVoid={() => setIsVoidOpen(true)}
               />
             }
             onClear={handleClear}
             isReminding={remindingCount !== null}
-            onRemind={handleRemind}
+            remind={remind}
             onExport={handleExport}
           />
         </div>
       )}
-      <VoidDialog
-        count={count}
-        isOpen={isVoidOpen}
+      <ConsequenceDialog
+        open={isVoidOpen}
         onOpenChange={setIsVoidOpen}
-        onConfirm={() => {
-          setIsVoided(true)
-          setIsVoidOpen(false)
-        }}
-        onClosed={() => {
-          if (isVoided) {
-            setIsVoided(false)
-            onResult(`Voided ${invoiceCount(count)}`)
-          }
-        }}
+        title={`Void ${invoiceCount(count)}?`}
+        consequence="A voided invoice can no longer be sent or paid. Voiding cannot be undone."
+        action={`Void ${invoiceCount(count)}`}
+        onConfirmed={() => onResult({ kind: "final", message: `Voided ${invoiceCount(count)}` })}
       />
     </>
   )
 }
 
 const remindDelay = 1600
+
+function reminderNoun(count: number): string {
+  return count === 1 ? "reminder" : "reminders"
+}
 
 /**
  * The bar fixed to the bottom while invoices are selected: the count, the actions and Clear.
@@ -1299,7 +1325,7 @@ export function SelectionBarBody({
   menu,
   isReminding = false,
   onClear,
-  onRemind,
+  remind,
   onExport,
 }: {
   count: number
@@ -1308,7 +1334,7 @@ export function SelectionBarBody({
   menu: React.ReactNode
   isReminding?: boolean
   onClear: () => void
-  onRemind?: () => void
+  remind?: ConfirmActionProps
   onExport?: () => void
 }): React.ReactElement {
   return (
@@ -1332,17 +1358,17 @@ export function SelectionBarBody({
         loading={isReminding}
         disabled={reminderCount === 0}
         focusableWhenDisabled
-        onClick={onRemind}
+        {...remind}
       >
         Send reminder
         <ButtonAddon>
           <HugeiconsIcon icon={Mail01Icon} />
           <Figure value={reminderCount} />
-          <span className="sr-only">{reminderCount === 1 ? "reminder" : "reminders"}</span>
+          <span className="sr-only">{reminderNoun(reminderCount)}</span>
         </ButtonAddon>
       </Button>
       {isWide ? (
-        <Button variant="ghost" onClick={onExport}>
+        <Button variant="ghost" onClick={onExport} disabled={isReminding} focusableWhenDisabled>
           Export
         </Button>
       ) : null}
@@ -1391,12 +1417,14 @@ function MoreIcon() {
 function SelectionMenu({
   count,
   isWide,
+  isDisabled,
   onExport,
   onRecordPayment,
   onVoid,
 }: {
   count: number
   isWide: boolean
+  isDisabled: boolean
   onExport: () => void
   onRecordPayment: () => void
   onVoid: () => void
@@ -1407,7 +1435,17 @@ function SelectionMenu({
       <Tooltip disabled={open}>
         <TooltipTrigger
           render={
-            <Menu.Trigger render={<Button variant="ghost" size="icon" aria-label="Show actions" />}>
+            <Menu.Trigger
+              disabled={isDisabled}
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Show actions"
+                  focusableWhenDisabled
+                />
+              }
+            >
               <MoreIcon />
             </Menu.Trigger>
           }
@@ -1458,55 +1496,5 @@ export function SelectionMenuDrawing({ count }: { count: number }): React.ReactE
       <div className={menuDivider} />
       <div className={cn(menuItem, "text-destructive")}>Void {invoiceCount(count)}</div>
     </div>
-  )
-}
-
-function VoidDialog({
-  count,
-  isOpen,
-  onOpenChange,
-  onConfirm,
-  onClosed,
-}: {
-  count: number
-  isOpen: boolean
-  onOpenChange: (open: boolean) => void
-  onConfirm: () => void
-  onClosed: () => void
-}) {
-  const cancelRef = React.useRef<HTMLButtonElement>(null)
-  return (
-    <AlertDialog.Root
-      open={isOpen}
-      onOpenChange={(open) => onOpenChange(open)}
-      onOpenChangeComplete={(open) => {
-        if (!open) {
-          onClosed()
-        }
-      }}
-    >
-      <AlertDialog.Portal>
-        <AlertDialog.Backdrop className="fixed inset-0 z-popover bg-foreground/20" />
-        <AlertDialog.Popup
-          initialFocus={cancelRef}
-          className="fixed top-1/2 left-1/2 z-popover flex w-80 max-w-full -translate-x-1/2 -translate-y-1/2 flex-col gap-related rounded-lg border bg-background p-3 shadow-popover outline-hidden"
-        >
-          <AlertDialog.Title className="font-semibold text-sm">
-            Void {invoiceCount(count)}?
-          </AlertDialog.Title>
-          <AlertDialog.Description className="text-muted-foreground text-sm">
-            A voided invoice can no longer be sent or paid. Voiding cannot be undone.
-          </AlertDialog.Description>
-          <div className="flex justify-end gap-related">
-            <AlertDialog.Close ref={cancelRef} render={<Button variant="outline" />}>
-              Cancel
-            </AlertDialog.Close>
-            <Button variant="destructive" onClick={onConfirm}>
-              Void {invoiceCount(count)}
-            </Button>
-          </div>
-        </AlertDialog.Popup>
-      </AlertDialog.Portal>
-    </AlertDialog.Root>
   )
 }

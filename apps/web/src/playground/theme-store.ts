@@ -106,6 +106,29 @@ export function resetPlaygroundTheme(mode: PlaygroundTheme["mode"]): boolean {
   return savePlaygroundTheme({ ...defaultPlaygroundTheme, mode })
 }
 
+/**
+ * Saves `previous` in the current `mode`. Returns the saved theme as `isStaleResetResult` compares
+ * it, or `null` when the browser blocks storage.
+ */
+export function restorePlaygroundTheme(
+  previous: PlaygroundTheme,
+  mode: PlaygroundTheme["mode"]
+): string | null {
+  const restored = { ...previous, mode }
+  return savePlaygroundTheme(restored) ? JSON.stringify(restored) : null
+}
+
+/**
+ * Whether a message about a theme reset or its Undo no longer describes `theme`: a reset once the
+ * theme differs from the default, a restore once it differs from the restored one.
+ */
+export function isStaleResetResult(
+  result: { kind: "reset" } | { kind: "restored"; theme: string },
+  theme: PlaygroundTheme
+): boolean {
+  return result.kind === "reset" ? !usesDefaultTheme(theme) : JSON.stringify(theme) !== result.theme
+}
+
 export function countCustomProperties(css: string): number {
   return css.match(/--[\w-]+\s*:/g)?.length ?? 0
 }

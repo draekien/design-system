@@ -14,7 +14,7 @@ const repositoryUrl = "https://github.com/draekien/design-system"
 export function Home({ state }: { state: FixtureState }) {
   return (
     <div className="mx-auto flex min-h-svh max-w-7xl flex-col px-5 sm:px-10 lg:px-16">
-      <header className="flex h-20 items-center">
+      <header className="flex min-h-20 flex-wrap items-center py-2">
         <a
           href="https://wpei.me"
           className="-m-2 inline-flex items-center gap-3 rounded-md p-2 focus-visible:outline-2 focus-visible:outline-ring"
@@ -23,7 +23,7 @@ export function Home({ state }: { state: FixtureState }) {
           <span className="sr-only">William Pei</span>
         </a>
         <Wordmark />
-        <SiteThemeStatus className="ml-auto" />
+        <SiteThemeStatus className="ml-auto min-w-0 justify-end max-sm:data-message:basis-full" />
       </header>
 
       <main className="grid flex-1 items-start gap-page py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-16">
@@ -79,7 +79,7 @@ export function Home({ state }: { state: FixtureState }) {
 
 function Wordmark() {
   return (
-    <p className="ml-3 font-medium text-[0.9375rem] tracking-tight" translate="no">
+    <p className="ml-3 shrink-0 font-medium text-[0.9375rem] tracking-tight" translate="no">
       <span aria-hidden="true" className="text-muted-foreground">
         {"{{"}
       </span>

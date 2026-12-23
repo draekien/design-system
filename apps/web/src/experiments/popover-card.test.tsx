@@ -80,4 +80,48 @@ describe("PopoverCard", () => {
 
     expect(screen.getByRole("status").textContent).toBe(`${person.name} removed from the record`)
   })
+
+  it.each([
+    {
+      item: (name: string) => `Remove ${name}`,
+      done: (name: string) => `${name} removed from the record`,
+      undone: (name: string) => `${name} added back to the record`,
+    },
+    {
+      item: () => "Reassign records",
+      done: (name: string, open: number) => `${open} records reassigned from ${name}`,
+      undone: (name: string, open: number) => `${open} records returned to ${name}`,
+    },
+  ])("offers Undo on $done and states the reversal", async ({ item, done, undone }) => {
+    const user = userEvent.setup()
+    const [{ person, open }] = people
+    render(<PopoverCardLockup state="loaded" />)
+    await user.click(screen.getByRole("button", { name: person.name }))
+    await user.click(await screen.findByRole("button", { name: `Manage ${person.name}` }))
+    await user.click(screen.getByRole("button", { name: item(person.name) }))
+    expect(screen.getByRole("status").textContent).toBe(done(person.name, open))
+
+    await user.click(screen.getByRole("button", { name: "Undo" }))
+
+    expect(screen.getByRole("status").textContent).toBe(undone(person.name, open))
+    expect(document.activeElement).toBe(screen.getByRole("status"))
+    expect(screen.queryByRole("button", { name: "Undo" })).toBeNull()
+  })
+
+  it("keeps Undo while another person's card is opened", async () => {
+    const user = userEvent.setup()
+    const [{ person }, other] = people
+    if (other === undefined) {
+      throw new Error("The fixture names one person.")
+    }
+    render(<PopoverCardLockup state="loaded" />)
+    await user.click(screen.getByRole("button", { name: person.name }))
+    await user.click(await screen.findByRole("button", { name: `Manage ${person.name}` }))
+    await user.click(screen.getByRole("button", { name: `Remove ${person.name}` }))
+
+    await user.click(screen.getByRole("button", { name: other.person.name }))
+    await user.keyboard("{Escape}")
+
+    expect(screen.getByRole("button", { name: "Undo" })).toBeTruthy()
+  })
 })

@@ -1,6 +1,7 @@
 import { Moon02Icon, Sun03Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
+import { flushSync } from "react-dom"
 import { Button } from "@/components/button.tsx"
 import { cn } from "@/lib/cn.ts"
 import { CanvasFrame } from "./canvas-frame.tsx"
@@ -21,8 +22,10 @@ import {
 } from "./theme-css.ts"
 import {
   countCustomProperties,
+  isStaleResetResult,
   type PlaygroundTheme,
   resetPlaygroundTheme,
+  restorePlaygroundTheme,
   savePlaygroundTheme,
   usePlaygroundTheme,
   usesDefaultTheme,
@@ -31,7 +34,8 @@ import {
 type SaveResult =
   | { kind: "idle" }
   | { kind: "applied"; count: number }
-  | { kind: "reset"; mode: PlaygroundTheme["mode"] }
+  | { kind: "reset"; previous: PlaygroundTheme; draft: string; isRestoreBlocked: boolean }
+  | { kind: "restored"; theme: string }
   | { kind: "empty" }
   | { kind: "blocked" }
 
@@ -39,6 +43,10 @@ const previewSearch = playgroundSearch.parse({})
 
 function storedCss(css: string): string {
   return css.trim() === siteThemeCss ? "" : css.trim()
+}
+
+function editorCss(theme: PlaygroundTheme): string {
+  return theme.css === "" ? siteThemeCss : theme.css
 }
 
 function colorTokenNames(css: string): string[] {
@@ -52,7 +60,7 @@ function colorTokenNames(css: string): string[] {
 
 export function ThemePage(): React.ReactElement {
   const theme = usePlaygroundTheme()
-  const saved = theme.css === "" ? siteThemeCss : theme.css
+  const saved = editorCss(theme)
   const [draft, setDraft] = React.useState(saved)
   const [syncedFrom, setSyncedFrom] = React.useState(saved)
   const [result, setResult] = React.useState<SaveResult>({ kind: "idle" })
@@ -60,10 +68,18 @@ export function ThemePage(): React.ReactElement {
   const statusId = React.useId()
   const tokensId = React.useId()
   const seedId = React.useId()
+  const messageRef = React.useRef<HTMLParagraphElement>(null)
 
   if (saved !== syncedFrom) {
     setSyncedFrom(saved)
     setDraft(saved)
+  }
+
+  if (
+    (result.kind === "reset" || result.kind === "restored") &&
+    isStaleResetResult(result, theme)
+  ) {
+    setResult({ kind: "idle" })
   }
 
   const tokens: Readonly<Record<ThemeMode, ReadonlyMap<string, ThemeToken>>> = {
@@ -83,15 +99,31 @@ export function ThemePage(): React.ReactElement {
 
   function showMode(mode: ThemeMode) {
     if (theme.mode !== mode) {
-      save({ ...theme, mode }, { kind: "idle" })
+      save({ ...theme, mode }, result.kind === "reset" ? result : { kind: "idle" })
     }
   }
 
   function handleReset() {
     setDraft(siteThemeCss)
     setResult(
-      resetPlaygroundTheme(theme.mode) ? { kind: "reset", mode: theme.mode } : { kind: "blocked" }
+      resetPlaygroundTheme(theme.mode)
+        ? { kind: "reset", previous: theme, draft, isRestoreBlocked: false }
+        : { kind: "blocked" }
     )
+  }
+
+  function handleUndoReset(reset: Extract<SaveResult, { kind: "reset" }>) {
+    const restored = restorePlaygroundTheme(reset.previous, theme.mode)
+    if (restored === null) {
+      setResult({ ...reset, isRestoreBlocked: true })
+      return
+    }
+    flushSync(() => {
+      setSyncedFrom(editorCss(reset.previous))
+      setDraft(reset.draft)
+      setResult({ kind: "restored", theme: restored })
+    })
+    messageRef.current?.focus()
   }
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -207,7 +239,12 @@ export function ThemePage(): React.ReactElement {
               id={cssId}
               name="css"
               value={draft}
-              onChange={(event) => setDraft(event.target.value)}
+              onChange={(event) => {
+                setDraft(event.target.value)
+                if (result.kind === "reset") {
+                  setResult({ kind: "idle" })
+                }
+              }}
               spellCheck={false}
               aria-invalid={result.kind === "empty" ? true : undefined}
               className={cn(
@@ -250,9 +287,22 @@ export function ThemePage(): React.ReactElement {
             </Segmented>
           </div>
 
-          <p id={statusId} role="status" className="min-h-5 text-pretty text-sm">
-            <SaveMessage result={result} />
-          </p>
+          <div className="flex min-h-hit-min flex-wrap items-center gap-x-3 text-sm">
+            <p
+              ref={messageRef}
+              id={statusId}
+              role="status"
+              tabIndex={-1}
+              className={cn("rounded-sm text-pretty", focusRing)}
+            >
+              <SaveMessage result={result} />
+            </p>
+            {result.kind === "reset" ? (
+              <Button variant="inline" onClick={() => handleUndoReset(result)}>
+                Undo
+              </Button>
+            ) : null}
+          </div>
         </form>
       </div>
 
@@ -282,7 +332,13 @@ function SaveMessage({ result }: { result: SaveResult }) {
     case "applied":
       return <span>Applied {result.count} variables to this site.</span>
     case "reset":
-      return <span>Theme reset, {result.mode} mode kept.</span>
+      return result.isRestoreBlocked ? (
+        <span className="text-destructive">Not restored: this browser blocks storage.</span>
+      ) : (
+        <span>Theme reset, {result.previous.mode} mode kept.</span>
+      )
+    case "restored":
+      return <span>Theme restored.</span>
     case "empty":
       return (
         <span className="text-destructive">
