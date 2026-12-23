@@ -219,6 +219,26 @@ A metric figure longer than 12 characters switches to compact notation, such as 
 
 When the previous figure is zero, the change has no percentage. Its slot draws a muted dash. The dash's hover card shows both periods' figures and says that a change from zero has no percentage. The dash is this design system's own decision. Stories: metric-card.
 
+## Triggers
+
+A trigger is a button or menu item that runs an action.
+
+A trigger's label never ends in an ellipsis. This is this design system's own decision. Stories: every story.
+
+A trigger's resting label is one verb and at most one noun or proper noun, with a count where one applies, such as Change role, Void 2 invoices or Remove Mira Okafor. This is this design system's own decision. Stories: every story.
+
+A hold trigger shows the tooltip Press and hold on hover and keyboard focus, and its resting label never says Hold to. While held, and for about 2 seconds after a press released early, it reads Hold to and the verb, such as Hold to void. This is this design system's own decision. Stories: pending-changes.
+
+A confirm trigger reads Confirm and the verb after the first press, such as Confirm commit. It returns to its resting label when focus leaves it, or 4 seconds after an unconfirmed pointer press. This is this design system's own decision. Stories: pending-changes.
+
+An action that cannot be undone checks the person's intent before it runs. An action that can be undone runs on the first press, and offers Undo when no control on the same surface reverses it. This is this design system's own decision. Stories: pending-changes.
+
+Check with a hold or a confirm when the label and the surface say everything the person needs, and give an action the same one everywhere its trigger has a text label. Check with a dialog when the person needs a consequence stated or has a choice to make. This is this design system's own decision. Stories: pending-changes.
+
+An icon-only trigger takes neither a hold nor a confirm: where a text-labelled trigger would take one, it opens a popover or a dialog. This is this design system's own decision. Stories: pending-changes.
+
+Never stack one check on another: when a dialog or a popover checks intent, its buttons, and the control that opens it, take neither a hold nor a confirm. This is this design system's own decision. Stories: pending-changes.
+
 ## Loading, results and help
 
 While data loads, every rank 1 and 2 slot draws a placeholder at its loaded size, so no part moves when the data arrives; a control shows its pending state from the moment it is pressed. This follows the Doherty Threshold. Stories: list, table, record-card, metric-card.

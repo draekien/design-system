@@ -14,13 +14,13 @@ export const useHoldActionDocs: LibDocs = {
     code: `const hold = useHoldAction({ question: "Void invoice INV-2041?", onHold: voidInvoice })
 
 <Button variant="destructive" {...hold}>Hold to void INV-2041</Button>`,
-    description: `Use for an action that cannot be undone and is done often. Name the hold in the label. Screen readers click instead of holding, so Button asks the question and the second click runs onHold.`,
+    description: `Use for an action that cannot be undone, when the label and the surface say everything a person needs. Name the hold in the label. Screen readers click instead of holding, so Button asks the question and the second click runs onHold.`,
   },
   examples: [
     {
       name: "use-hold-action-discard",
       title: "Discard a draft",
-      description: `Use when a person discards drafts often and an undo is not offered.`,
+      description: `Use when discarding deletes the draft for good.`,
       Preview: UseHoldActionDiscard,
       source: requireSource(sources, "./use-hold-action-discard.tsx"),
     },
