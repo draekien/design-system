@@ -42,7 +42,9 @@ async function selectSentInvoice(user: ReturnType<typeof userEvent.setup>) {
 }
 
 async function holdSendReminder(user: ReturnType<typeof userEvent.setup>) {
-  screen.getByRole("button", { name: /^Send reminder/ }).focus()
+  const send = screen.getByRole("button", { name: /^Send reminder/ })
+  send.style.setProperty("--transition-duration-hold", "1ms")
+  send.focus()
   await user.keyboard("{Enter>}")
   await screen.findByText(/^Sending a reminder/, undefined, { timeout: 3000 })
   await user.keyboard("{/Enter}")
