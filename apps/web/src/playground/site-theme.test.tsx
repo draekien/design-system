@@ -189,6 +189,11 @@ function StoredMode() {
   return <output aria-label="Stored mode">{usePlaygroundTheme().mode}</output>
 }
 
+function usesStoredAccent() {
+  const accent = parsePlaygroundTheme(window.localStorage.getItem(themeStorageKey)).accent
+  return accent.kind === "preset" ? accent.name : accent.seed
+}
+
 async function renderStatus() {
   const rootRoute = createRootRoute()
   const pageRoute = createRoute({
@@ -211,16 +216,43 @@ async function renderStatus() {
 }
 
 describe("SiteThemeStatus", () => {
-  it("keeps the reset message when the visitor switches to another window", async () => {
+  it("keeps the reset message and Undo after focus moves elsewhere", async () => {
     savePlaygroundTheme(theme({ accent: { kind: "preset", name: "nord" } }))
     await renderStatus()
     await userEvent.click(screen.getByRole("button", { name: "Reset theme" }))
-    const message = screen.getByText(/^Theme reset/)
 
-    vi.spyOn(document, "hasFocus").mockReturnValue(false)
-    act(() => message.blur())
+    await userEvent.click(document.body)
 
-    expect(screen.getByText(/^Theme reset/)).toBeTruthy()
+    expect(screen.getByText("Theme reset, light mode kept.")).toBeTruthy()
+    expect(screen.getByRole("button", { name: "Undo" })).toBeTruthy()
+  })
+
+  it("drops the restored message once another theme is chosen", async () => {
+    savePlaygroundTheme(theme({ accent: { kind: "preset", name: "nord" } }))
+    await renderStatus()
+    await userEvent.click(screen.getByRole("button", { name: "Reset theme" }))
+    await userEvent.click(screen.getByRole("button", { name: "Undo" }))
+
+    act(() => {
+      savePlaygroundTheme(theme({ mood: "tinted" }))
+    })
+
+    expect(screen.queryByText("Theme restored.")).toBeNull()
+  })
+
+  it("forgets a reset once another theme is chosen", async () => {
+    savePlaygroundTheme(theme({ accent: { kind: "preset", name: "nord" } }))
+    await renderStatus()
+    await userEvent.click(screen.getByRole("button", { name: "Reset theme" }))
+
+    act(() => {
+      savePlaygroundTheme(theme({ mood: "tinted" }))
+    })
+    act(() => {
+      savePlaygroundTheme(theme({}))
+    })
+
+    expect(screen.queryByRole("button", { name: "Undo" })).toBeNull()
   })
 
   it("says the theme was not reset when the browser blocks storage", async () => {
@@ -256,5 +288,21 @@ describe("SiteThemeStatus", () => {
     const message = screen.getByText("Theme reset, dark mode kept.")
     expect(screen.getAllByRole("status")).toContain(message)
     expect(document.activeElement).toBe(message)
+  })
+
+  it("restores the reset theme from Undo, keeping the message while Undo has focus", async () => {
+    savePlaygroundTheme(theme({ accent: { kind: "preset", name: "nord" } }))
+    await renderStatus()
+    await userEvent.click(screen.getByRole("button", { name: "Reset theme" }))
+
+    await userEvent.tab()
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Undo" }))
+    const status = screen.getByText("Theme reset, light mode kept.")
+
+    await userEvent.keyboard("{Enter}")
+
+    expect(status.textContent).toBe("Theme restored.")
+    expect(usesStoredAccent()).toBe("nord")
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Reset theme" }))
   })
 })

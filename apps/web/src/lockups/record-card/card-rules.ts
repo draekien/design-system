@@ -68,7 +68,7 @@ const rules = {
   asideActions: {
     rule: "A card shows few actions, puts the rest in a menu with destructive ones last, and reveals actions on hover or focus.",
     detail:
-      "CardAside holds at most two actions, then a ⋮ menu holding the rest with destructive actions last after a divider; its actions show on card hover, focus or open menu and always on a coarse pointer; as they appear the always-shown items slide toward the card's middle over 150ms and slide back as they hide, with no motion under reduced motion, and the slot keeps the width of both so the part beside it never reflows.",
+      "CardAside holds at most two actions, then a ⋮ menu holding the rest with destructive actions last after a divider; its actions show on card hover, focus or open menu and always on a coarse pointer; as they appear the always-shown items slide toward the card's middle over 150ms and slide back as they hide, with no motion under reduced motion, and the slot keeps the width of both so the part beside it never reflows; Delete cannot be undone, so it opens a dialog that states this, with Cancel focused, and the result is then stated under the cards.",
     source:
       "Design rules: the selection bar holds at most two actions, then a ⋯ menu, following Hick's Law; DESIGN.md: revealed controls. Applying them to the card, and the vertical ⋮ in place of the selection bar's ⋯, is this design system's own decision",
   },

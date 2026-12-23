@@ -22,9 +22,11 @@ import {
   TableRowSelect,
 } from "@workspace/registry/components/table.tsx"
 import * as React from "react"
+import type { ConfirmActionProps } from "@/hooks/use-confirm-action.ts"
 import { type TreegridRowState, useTreegridGroupRow, useTreegridRow } from "@/hooks/use-treegrid.ts"
 import { cn } from "@/lib/cn.ts"
 import { clipSpecimen } from "../experiments/clip-specimen.tsx"
+import { type ActionResult, ActionResultLine } from "../lockups/action-result.tsx"
 import {
   DueText,
   type GroupAnchors,
@@ -69,6 +71,19 @@ import {
 } from "./constellation.tsx"
 import { type CanvasOptions, hiddenParts } from "./playground-search.ts"
 import { StatesSection } from "./states-section.tsx"
+
+const reversibleResult: ActionResult = {
+  kind: "undoable",
+  message: "Recorded payment for 2 invoices",
+  undone: "Removed the payment from 2 invoices",
+}
+
+const askingRemind: ConfirmActionProps = {
+  confirmation: { kind: "press", verb: "send", question: "Send 2 reminders?", isAsking: true },
+  onClick: handleIgnore,
+  onKeyDown: handleIgnore,
+  onBlur: handleIgnore,
+}
 
 function handleIgnore() {
   return undefined
@@ -291,6 +306,25 @@ function StatesView({
                     />
                   </div>
                 ))}
+                <div className="flex flex-col items-start gap-1.5">
+                  <p className="text-muted-foreground text-xs">Send reminder pressed once</p>
+                  <SelectionBarBody
+                    count={2}
+                    reminderCount={2}
+                    isWide
+                    menu={<SelectionMenuButtonDrawing />}
+                    onClear={handleIgnore}
+                    remind={askingRemind}
+                  />
+                </div>
+                <div className="flex flex-col items-start gap-1.5">
+                  <p className="text-muted-foreground text-xs">After Record payment</p>
+                  <ActionResultLine
+                    result={reversibleResult}
+                    onUndo={handleIgnore}
+                    className="font-medium text-xs"
+                  />
+                </div>
               </div>
             </StatesSection>
           ) : null}
@@ -755,16 +789,25 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       note:
         state === "no-permission"
           ? "Counts the invoices, names the sort, and names the Billing admin role and who grants it"
-          : "Counts the invoices, names the sort, and lists the keys",
+          : "Counts the invoices, names the sort, and lists the keys; states each action's result, with Undo after Record payment",
       specimen: (
-        <div className={drawingWidth}>
-          <InvoicesFooter
-            state={state}
-            count={sampleInvoices.length}
-            sort={drawingSort}
-            isSelectable={isSelectable}
-          />
-        </div>
+        <>
+          {isSelectable ? (
+            <ActionResultLine
+              result={reversibleResult}
+              onUndo={handleIgnore}
+              className="flex-wrap font-medium"
+            />
+          ) : null}
+          <div className={drawingWidth}>
+            <InvoicesFooter
+              state={state}
+              count={sampleInvoices.length}
+              sort={drawingSort}
+              isSelectable={isSelectable}
+            />
+          </div>
+        </>
       ),
     },
     {
@@ -797,23 +840,28 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       key: "menu",
       name: "Selection menu",
       depth: 1,
-      note: "Base UI Menu: arrow keys, typeahead, Esc returns focus. Void last after a divider, and asks to confirm",
+      note: "Base UI Menu: arrow keys, typeahead, Esc returns focus. Record payment runs at once and can be undone; Void is last, after a divider, and asks in a dialog",
       specimen: <SelectionMenuDrawing count={2} />,
     },
     {
       key: "reminderCount",
       name: "Reminder count",
       depth: 1,
-      note: "ButtonAddon after Send reminder: the selected sent invoices, so the reminders it sends; at 0 the button is disabled",
+      note: "ButtonAddon after Send reminder: the selected sent invoices, so the reminders it sends; at 0 the button is disabled. The first press asks: the button reads Confirm send",
       specimen: (
-        <Button variant="ghost">
-          Send reminder
-          <ButtonAddon>
-            <HugeiconsIcon icon={Mail01Icon} />
-            <Figure value={2} />
-            <span className="sr-only">reminders</span>
-          </ButtonAddon>
-        </Button>
+        <div className="flex flex-col items-start gap-run">
+          <Button variant="ghost">
+            Send reminder
+            <ButtonAddon>
+              <HugeiconsIcon icon={Mail01Icon} />
+              <Figure value={2} />
+              <span className="sr-only">reminders</span>
+            </ButtonAddon>
+          </Button>
+          <Button variant="ghost" {...askingRemind}>
+            Send reminder
+          </Button>
+        </div>
       ),
     },
   ]

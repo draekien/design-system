@@ -29,7 +29,9 @@ import * as React from "react"
 import { flushSync } from "react-dom"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
+import { type ActionResult, ActionResultLine } from "../lockups/action-result.tsx"
 import { menuDivider, menuItem, menuSurface } from "../lockups/comparison-table/table-styles.ts"
+import { keepUndoable } from "../lockups/keep-undoable.ts"
 import { PersonAvatar } from "../lockups/people-panel/people.tsx"
 import { people, popoverCardSurface } from "./popover-card-data.ts"
 import { Bar, ErrorMessage } from "./wireframe-parts.tsx"
@@ -330,7 +332,7 @@ export function PersonCardParts({
   team: string
   open: number
   state: "loaded" | "partial" | "no-permission"
-  onResult?: (result: string) => void
+  onResult?: (result: ActionResult) => void
 }): React.ReactElement {
   const canManage = state !== "no-permission"
   return (
@@ -343,7 +345,9 @@ export function PersonCardParts({
                 render={
                   <CardAction
                     aria-label={`Email ${person.name}`}
-                    onClick={() => onResult?.(`Email to ${person.name} opened`)}
+                    onClick={() =>
+                      onResult?.({ kind: "final", message: `Email to ${person.name} opened` })
+                    }
                   >
                     <HugeiconsIcon
                       icon={Mail01Icon}
@@ -359,17 +363,33 @@ export function PersonCardParts({
             {canManage ? (
               <CardMenu label={`Manage ${person.name}`}>
                 <CardMenuItem
-                  onClick={() => onResult?.(`${open} records reassigned from ${person.name}`)}
+                  onClick={() =>
+                    onResult?.({
+                      kind: "undoable",
+                      message: `${open} records reassigned from ${person.name}`,
+                      undone: `${open} records returned to ${person.name}`,
+                    })
+                  }
                 >
                   Reassign records
                 </CardMenuItem>
-                <CardMenuItem onClick={() => onResult?.(`${person.name}'s email address copied`)}>
+                <CardMenuItem
+                  onClick={() =>
+                    onResult?.({ kind: "final", message: `${person.name}'s email address copied` })
+                  }
+                >
                   Copy email
                 </CardMenuItem>
                 <CardMenuSeparator />
                 <CardMenuItem
                   destructive
-                  onClick={() => onResult?.(`${person.name} removed from the record`)}
+                  onClick={() =>
+                    onResult?.({
+                      kind: "undoable",
+                      message: `${person.name} removed from the record`,
+                      undone: `${person.name} added back to the record`,
+                    })
+                  }
                 >
                   Remove {person.name}
                 </CardMenuItem>
@@ -422,7 +442,7 @@ function PersonBullet({ person }: { person: SamplePerson }) {
 
 /** The people on a record's details panel; each name opens its popover card. */
 export function PopoverCardLockup({ state }: { state: FixtureState }): React.ReactElement {
-  const [result, setResult] = React.useState("")
+  const [result, setResult] = React.useState<ActionResult | null>(null)
   if (state === "error") {
     return <ErrorMessage subject="The record's people" />
   }
@@ -442,7 +462,7 @@ export function PopoverCardLockup({ state }: { state: FixtureState }): React.Rea
                 <PopoverCard
                   onOpenChange={(open) => {
                     if (open) {
-                      setResult("")
+                      setResult(keepUndoable)
                     }
                   }}
                 >
@@ -464,9 +484,11 @@ export function PopoverCardLockup({ state }: { state: FixtureState }): React.Rea
           </React.Fragment>
         ))}
       </dl>
-      <p role="status" className="min-h-hit-min text-muted-foreground text-xs">
-        {result}
-      </p>
+      <ActionResultLine
+        result={result}
+        onUndo={setResult}
+        className="min-h-hit-min text-muted-foreground text-xs"
+      />
     </div>
   )
 }

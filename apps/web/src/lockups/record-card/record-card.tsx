@@ -30,7 +30,9 @@ import { RelativeTime } from "@/components/relative-time.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
 import { Bar, ErrorMessage, RetryLink } from "../../experiments/wireframe-parts.tsx"
+import { type ActionResult, ActionResultLine } from "../action-result.tsx"
 import { menuDivider, menuItem, menuSurface } from "../comparison-table/table-styles.ts"
+import { ConsequenceDialog } from "../consequence-dialog.tsx"
 import { ownerEntity, recordStatus } from "../record-list/datasets.tsx"
 import { belowTrigger, retryClass } from "./card-styles.ts"
 import { worstRecords } from "./card-worst-cases.ts"
@@ -326,7 +328,13 @@ function IconAction({ label, icon }: { label: string; icon: typeof PinIcon }) {
   )
 }
 
-function MoreActions({ actions }: { actions: ReadonlyArray<string> }) {
+function MoreActions({
+  actions,
+  onDelete,
+}: {
+  actions: ReadonlyArray<string>
+  onDelete: () => void
+}) {
   const [open, setOpen] = React.useState(false)
   return (
     <Menu.Root open={open} onOpenChange={setOpen}>
@@ -354,7 +362,9 @@ function MoreActions({ actions }: { actions: ReadonlyArray<string> }) {
               </Menu.Item>
             ))}
             <Menu.Separator className={menuDivider} />
-            <Menu.Item className={cn(menuItem, "text-destructive")}>Delete</Menu.Item>
+            <Menu.Item className={cn(menuItem, "text-destructive")} onClick={onDelete}>
+              Delete
+            </Menu.Item>
           </Menu.Popup>
         </Menu.Positioner>
       </Menu.Portal>
@@ -390,31 +400,38 @@ function firstWorstRecord() {
   return found
 }
 
-const asideSpecimens: ReadonlyArray<{
+type AsideSpecimenData = {
   label: string
   media: React.ComponentProps<typeof CardMedia>
-  aside: React.ReactElement
-}> = [
+} & (
+  | { kind: "static"; aside: React.ReactElement }
+  | { kind: "deletable"; aside: (onDelete: () => void) => React.ReactElement }
+)
+
+const asideSpecimens: ReadonlyArray<AsideSpecimenData> = [
   {
     label: "One text action",
+    kind: "static",
     media: { kind: "picture", src: `${pictureBase}rec-104.svg` },
     aside: <CardAside actions={<CardAction>Edit</CardAction>} />,
   },
   {
     label: "One icon action",
+    kind: "static",
     media: { kind: "picture", src: `${pictureBase}panorama.svg` },
     aside: <CardAside actions={<IconAction label="Pin" icon={PinIcon} />} />,
   },
   {
     label: "Two actions, then a menu holding the rest",
+    kind: "deletable",
     media: { kind: "picture", src: `${pictureBase}portrait.svg` },
-    aside: (
+    aside: (onDelete) => (
       <CardAside
         actions={
           <>
             <IconAction label="Edit" icon={PencilEdit01Icon} />
             <IconAction label="Share" icon={Share08Icon} />
-            <MoreActions actions={["Duplicate", "Pin", "Archive"]} />
+            <MoreActions actions={["Duplicate", "Pin", "Archive"]} onDelete={onDelete} />
           </>
         }
       />
@@ -422,6 +439,7 @@ const asideSpecimens: ReadonlyArray<{
   },
   {
     label: "Long text",
+    kind: "static",
     media: { kind: "picture", src: `${pictureBase}rec-102.svg` },
     aside: (
       <CardAside>
@@ -433,6 +451,7 @@ const asideSpecimens: ReadonlyArray<{
   },
   {
     label: "Icon",
+    kind: "static",
     media: { kind: "missing", reason: "No picture" },
     aside: (
       <CardAside>
@@ -453,36 +472,64 @@ const asideSpecimens: ReadonlyArray<{
   },
   {
     label: "Text and a menu",
+    kind: "deletable",
     media: { kind: "missing", reason: "Hidden" },
-    aside: (
-      <CardAside actions={<MoreActions actions={["Edit", "Share"]} />}>
+    aside: (onDelete) => (
+      <CardAside actions={<MoreActions actions={["Edit", "Share"]} onDelete={onDelete} />}>
         <AsideText detail="Not shared with anyone yet.">Draft</AsideText>
       </CardAside>
     ),
   },
 ]
 
+function AsideSpecimen({ specimen, media }: { specimen: AsideSpecimenData; media: boolean }) {
+  const [isDeleteOpen, setIsDeleteOpen] = React.useState(false)
+  const [result, setResult] = React.useState<ActionResult | null>(null)
+  return (
+    <li className="flex flex-col gap-related">
+      <p className="text-muted-foreground text-xs">{specimen.label}</p>
+      <Card>
+        <CardSubject>
+          {media ? <CardMedia {...specimen.media} /> : null}
+          <CardId>{asideRecord.id}</CardId>
+          <CardName>
+            <CardLink href={`#${asideRecord.id}`}>{asideRecord.title}</CardLink>
+          </CardName>
+          <CardDescription>{asideRecord.team}</CardDescription>
+        </CardSubject>
+        {specimen.kind === "deletable"
+          ? specimen.aside(() => setIsDeleteOpen(true))
+          : specimen.aside}
+        <CardFacts>
+          <CardFact label="Status">{recordStatus(asideRecord)}</CardFact>
+        </CardFacts>
+      </Card>
+      {specimen.kind === "deletable" ? (
+        <>
+          <ActionResultLine
+            result={result}
+            onUndo={setResult}
+            className="min-h-hit-min text-muted-foreground text-xs"
+          />
+          <ConsequenceDialog
+            open={isDeleteOpen}
+            onOpenChange={setIsDeleteOpen}
+            title={`Delete ${asideRecord.id}?`}
+            consequence="A deleted record cannot be restored."
+            action="Delete record"
+            onConfirmed={() => setResult({ kind: "final", message: `Deleted ${asideRecord.id}` })}
+          />
+        </>
+      ) : null}
+    </li>
+  )
+}
+
 function AsideSpecimens({ media }: { media: boolean }) {
   return (
     <ul aria-label={media ? "Card aside with media" : "Card aside"} className={gridClass}>
       {asideSpecimens.map((specimen) => (
-        <li key={specimen.label} className="flex flex-col gap-related">
-          <p className="text-muted-foreground text-xs">{specimen.label}</p>
-          <Card>
-            <CardSubject>
-              {media ? <CardMedia {...specimen.media} /> : null}
-              <CardId>{asideRecord.id}</CardId>
-              <CardName>
-                <CardLink href={`#${asideRecord.id}`}>{asideRecord.title}</CardLink>
-              </CardName>
-              <CardDescription>{asideRecord.team}</CardDescription>
-            </CardSubject>
-            {specimen.aside}
-            <CardFacts>
-              <CardFact label="Status">{recordStatus(asideRecord)}</CardFact>
-            </CardFacts>
-          </Card>
-        </li>
+        <AsideSpecimen key={specimen.label} specimen={specimen} media={media} />
       ))}
     </ul>
   )

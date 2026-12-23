@@ -143,7 +143,7 @@ function cardDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
             n: 8,
             name: "CardMenuView",
             depth: 4,
-            note: "Replaces the card's parts: a back button naming the menu, then the items, destructive last",
+            note: "Replaces the card's parts: a back button naming the menu, then the items, destructive last; Reassign records and Remove offer Undo under the people",
             specimen: menu,
           },
         ]

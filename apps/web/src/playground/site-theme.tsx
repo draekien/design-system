@@ -5,8 +5,10 @@ import { focusRing } from "./playground-styles.ts"
 import { themeOverrideCss } from "./theme-css.ts"
 import {
   applyTheme,
+  isStaleResetResult,
   type PlaygroundTheme,
   resetPlaygroundTheme,
+  restorePlaygroundTheme,
   themeOverrideStorageKey,
   themeOverrideStyleId,
   usePlaygroundTheme,
@@ -74,79 +76,123 @@ const statusControl = cn(
 
 type ResetResult =
   | { kind: "idle" }
-  | { kind: "reset"; mode: PlaygroundTheme["mode"] }
+  | { kind: "reset"; previous: PlaygroundTheme; isRestoreBlocked: boolean }
+  | { kind: "restored"; theme: string }
   | { kind: "blocked" }
 
 /**
  * Names the visitor's theme while it differs from the default, with a link to edit it and a reset.
- * After a reset it says so and takes focus, so the reset control vanishing does not lose focus.
+ * After a reset it says so, takes focus, so the reset control vanishing does not lose focus, and
+ * offers Undo. It sets `data-message` on itself while it shows a message, for a parent to lay out.
  */
 export function SiteThemeStatus({ className }: { className?: string }): React.ReactElement | null {
   const theme = usePlaygroundTheme()
   const [result, setResult] = React.useState<ResetResult>({ kind: "idle" })
   const messageRef = React.useRef<HTMLParagraphElement>(null)
+  const resetRef = React.useRef<HTMLButtonElement>(null)
 
   React.useEffect(() => {
-    if (result.kind === "reset") {
+    if (result.kind === "reset" && !result.isRestoreBlocked) {
       messageRef.current?.focus()
+    }
+    if (result.kind === "restored") {
+      resetRef.current?.focus()
     }
   }, [result])
 
-  if (!usesDefaultTheme(theme)) {
-    return (
-      <p
-        className={cn(
-          "flex flex-wrap items-center gap-x-3 text-muted-foreground text-xs",
-          className
-        )}
-      >
-        <Link
-          to="/playground/theme"
-          className={cn(statusControl, "underline underline-offset-4 data-[status=active]:hidden")}
-        >
-          Edit theme
-        </Link>
-        <button
-          type="button"
-          onClick={() =>
-            setResult(
-              resetPlaygroundTheme(theme.mode)
-                ? { kind: "reset", mode: theme.mode }
-                : { kind: "blocked" }
-            )
-          }
-          className={statusControl}
-        >
-          Reset theme
-        </button>
-        <span role="status" className="text-destructive">
-          {result.kind === "blocked" ? "Not reset: this browser blocks storage." : null}
-        </span>
-      </p>
-    )
+  if (
+    (result.kind === "reset" || result.kind === "restored") &&
+    isStaleResetResult(result, theme)
+  ) {
+    setResult({ kind: "idle" })
   }
 
-  if (result.kind !== "reset") {
+  const isDefault = usesDefaultTheme(theme)
+  if (isDefault && result.kind !== "reset") {
     return null
   }
+  const message = statusMessage(result)
 
   return (
-    <p
-      ref={messageRef}
-      role="status"
-      tabIndex={-1}
-      onBlur={() => {
-        if (document.hasFocus()) {
-          setResult({ kind: "idle" })
-        }
-      }}
+    <div
+      data-message={message === null ? undefined : ""}
       className={cn(
-        "flex min-h-6 items-center text-muted-foreground text-xs",
-        focusRing,
+        "flex min-h-6 flex-wrap items-center gap-x-3 text-muted-foreground text-xs",
         className
       )}
     >
-      Theme reset, {result.mode} mode kept.
-    </p>
+      <p
+        ref={messageRef}
+        role="status"
+        tabIndex={-1}
+        className={cn(
+          "rounded-sm empty:-me-3",
+          focusRing,
+          result.kind === "blocked" && "text-destructive"
+        )}
+      >
+        {message}
+      </p>
+      {isDefault && result.kind === "reset" ? (
+        <>
+          <button
+            type="button"
+            onClick={() => {
+              const restored = restorePlaygroundTheme(result.previous, theme.mode)
+              setResult(
+                restored === null
+                  ? { ...result, isRestoreBlocked: true }
+                  : { kind: "restored", theme: restored }
+              )
+            }}
+            className={cn(statusControl, "underline underline-offset-4")}
+          >
+            Undo
+          </button>
+          <span role="status" className="text-destructive empty:-ms-3">
+            {result.isRestoreBlocked ? "Not restored: this browser blocks storage." : null}
+          </span>
+        </>
+      ) : (
+        <>
+          <Link
+            to="/playground/theme"
+            className={cn(
+              statusControl,
+              "underline underline-offset-4 data-[status=active]:hidden"
+            )}
+          >
+            Edit theme
+          </Link>
+          <button
+            ref={resetRef}
+            type="button"
+            onClick={() =>
+              setResult(
+                resetPlaygroundTheme(theme.mode)
+                  ? { kind: "reset", previous: theme, isRestoreBlocked: false }
+                  : { kind: "blocked" }
+              )
+            }
+            className={statusControl}
+          >
+            Reset theme
+          </button>
+        </>
+      )}
+    </div>
   )
+}
+
+function statusMessage(result: ResetResult): string | null {
+  switch (result.kind) {
+    case "idle":
+      return null
+    case "reset":
+      return `Theme reset, ${result.previous.mode} mode kept.`
+    case "restored":
+      return "Theme restored."
+    case "blocked":
+      return "Not reset: this browser blocks storage."
+  }
 }
