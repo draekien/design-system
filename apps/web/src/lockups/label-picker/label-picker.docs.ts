@@ -34,7 +34,7 @@ import { Chip, ChipAction, ChipName } from "@/components/chip"`,
     }
   }}
 >
-  <label htmlFor={inputId}>Labels</label>
+  <label htmlFor={inputId} onClick={() => setOpen(true)}>Labels</label>
   <Combobox.InputGroup className="…">
     <Combobox.Chips className="…">
       {value.map((label) => (
@@ -42,22 +42,20 @@ import { Chip, ChipAction, ChipName } from "@/components/chip"`,
           key={label.name}
           render={<Chip shape="badge" />}
           aria-description="Press Backspace or Delete to remove"
+          onKeyDown={(event) => {
+            if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
+              setOpen(true)
+            }
+          }}
         >
           <ChipName onClick={() => setOpen(true)}>{label.name}</ChipName>
           <Combobox.ChipRemove
-            onClick={() => {
-              isRemoving.current = true
-              queueMicrotask(() => (isRemoving.current = false))
-            }}
             render={<ChipAction label={\`Remove \${label.name}\`} />}
           />
         </Combobox.Chip>
       ))}
       <Combobox.Input
         id={inputId}
-        onFocus={() => {
-          if (!isRemoving.current) setOpen(true)
-        }}
         aria-describedby={hintId}
       />
     </Combobox.Chips>
@@ -66,7 +64,7 @@ import { Chip, ChipAction, ChipName } from "@/components/chip"`,
 </Combobox.Root>
 <p id={hintId} className="sr-only">Backspace removes the last label. Left arrow moves to the labels.</p>`,
     description:
-      "Name each Combobox.ChipRemove Remove and the label. Ignore the escape-key change, or Escape clears every label. Open the list on input focus, except after a remove press. Anchor it to the InputGroup, and say at its foot that Backspace removes the last label.",
+      "Name each Combobox.ChipRemove Remove and the label. Ignore the escape-key change, or Escape clears every label. Anchor the list to the InputGroup, and say at its foot that Backspace removes the last label.",
   },
   composition: {
     name: "Combobox.Root",

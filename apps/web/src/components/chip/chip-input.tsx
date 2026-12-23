@@ -14,14 +14,13 @@ export function ChipInput(): React.ReactElement {
   const rowRef = React.useRef<HTMLDivElement>(null)
   const [status, setStatus] = React.useState("")
   const [open, setOpen] = React.useState(false)
-  const isRemoving = React.useRef<boolean>(false)
-  const isWindowAway = React.useRef<boolean>(false)
 
   const popupStatus = open ? status : ""
   const fieldStatus = open ? "" : status
 
-  function handleValueChange(next: Array<string>, details: { reason: string }) {
+  function handleValueChange(next: Array<string>, details: Combobox.Root.ChangeEventDetails) {
     if (details.reason === "escape-key") {
+      details.allowPropagation()
       return
     }
     const added = next.find((label) => !value.includes(label))
@@ -30,7 +29,6 @@ export function ChipInput(): React.ReactElement {
       setStatus(`Added ${added}`)
     } else if (removed !== undefined) {
       setStatus(`Removed ${removed}`)
-      holdListClosed()
     }
     setValue(next)
     if (added !== undefined) {
@@ -65,16 +63,8 @@ export function ChipInput(): React.ReactElement {
     }
   }
 
-  function holdListClosed() {
-    isRemoving.current = true
-    queueMicrotask(() => {
-      isRemoving.current = false
-    })
-  }
-
   function handleRemovePress() {
     const left = rowRef.current?.scrollLeft ?? 0
-    holdListClosed()
     queueMicrotask(() => scrollFieldTo(left))
   }
 
@@ -88,27 +78,25 @@ export function ChipInput(): React.ReactElement {
     event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })
   }
 
-  function handleInputBlur(event: React.FocusEvent<HTMLInputElement>) {
-    isWindowAway.current = document.activeElement === event.currentTarget
+  function handleOpenPress() {
+    setStatus("")
+    setOpen(true)
   }
 
-  function handleChipPress() {
-    setOpen(true)
+  function handleChipKeyDown(event: React.KeyboardEvent<HTMLElement>) {
+    if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
+      handleOpenPress()
+    }
   }
 
   function handleInputFocus() {
     scrollFieldToEnd()
-    const isReturning = isWindowAway.current
-    isWindowAway.current = false
-    if (!isReturning && !isRemoving.current) {
-      setStatus("")
-      setOpen(true)
-    }
   }
 
   return (
     <div className="flex w-full min-w-0 max-w-sm flex-col gap-related text-sm">
-      <label htmlFor={inputId} className="w-fit font-medium">
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: the label only repeats a pointer press on the input, which has the keys */}
+      <label htmlFor={inputId} className="w-fit font-medium" onClick={handleOpenPress}>
         Labels
       </label>
       <Combobox.Root
@@ -138,11 +126,12 @@ export function ChipInput(): React.ReactElement {
                     shape="badge"
                     className="shrink-0 focus-visible:outline-offset-0 pointer-coarse:gap-3"
                     onFocus={handleChipFocus}
+                    onKeyDown={handleChipKeyDown}
                   />
                 }
                 aria-description="Press Backspace or Delete to remove"
               >
-                <ChipName onClick={handleChipPress}>{label}</ChipName>
+                <ChipName onClick={handleOpenPress}>{label}</ChipName>
                 <Combobox.ChipRemove
                   onClick={handleRemovePress}
                   render={<ChipAction label={`Remove ${label}`} />}
@@ -152,7 +141,6 @@ export function ChipInput(): React.ReactElement {
             <Combobox.Input
               id={inputId}
               onFocus={handleInputFocus}
-              onBlur={handleInputBlur}
               aria-describedby={hintId}
               className="h-6 min-w-16 flex-1 bg-transparent px-1 text-xs outline-hidden pointer-coarse:text-base"
             />

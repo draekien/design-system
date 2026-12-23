@@ -432,7 +432,7 @@ it("keeps the label field on one row, scrolled to the caret while focused and to
   const scrolled = () => input.locator("xpath=..").evaluate((element) => element.scrollLeft)
   const resting = await height()
 
-  await input.focus()
+  await input.click()
   await page.getByRole("option", { name: "Compliance" }).click()
   await page.getByRole("option", { name: "Procurement" }).click()
 
@@ -485,7 +485,7 @@ async function fillLabelField(page: Page, path: string) {
   }
   const input = page.getByRole("combobox", { name: "Labels" })
   const row = input.locator("xpath=..")
-  await input.focus()
+  await input.click()
   for (const name of ["Compliance", "Procurement", "Incident"]) {
     await page.getByRole("option", { name }).click()
   }

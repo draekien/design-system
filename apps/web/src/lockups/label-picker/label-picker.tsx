@@ -66,7 +66,7 @@ function changeOf(
 /**
  * A record's Labels field: its labels as badge chips in a combobox. Typing filters the labels and
  * picking one adds it; Backspace in the empty input removes the last label. The list opens when
- * the input takes focus, and the chips stay on one row that scrolls sideways. With `readOnly` it
+ * the field, its name or a chip is pressed, on typing and on the down arrow, and the chips stay on one row that scrolls sideways. With `readOnly` it
  * draws two chips and a count of the rest.
  */
 export function LabelPicker({
@@ -88,8 +88,6 @@ export function LabelPicker({
   const fieldRef = React.useRef<HTMLDivElement>(null)
   const rowRef = React.useRef<HTMLDivElement>(null)
   const headingId = React.useId()
-  const isRemoving = React.useRef<boolean>(false)
-  const isWindowAway = React.useRef<boolean>(false)
 
   const popupStatus = open ? status : ""
   const fieldStatus = open ? "" : status
@@ -105,14 +103,12 @@ export function LabelPicker({
     setOpen(addable && next)
   }
 
-  function handleValueChange(next: Array<SampleLabel>, details: { reason: string }) {
+  function handleValueChange(next: Array<SampleLabel>, details: Combobox.Root.ChangeEventDetails) {
     if (details.reason === "escape-key") {
+      details.allowPropagation()
       return
     }
     setStatus(changeOf(labels, next) ?? "")
-    if (next.length < labels.length) {
-      holdListClosed()
-    }
     setLabels(next)
     if (next.length > labels.length) {
       requestAnimationFrame(followCaret)
@@ -135,16 +131,8 @@ export function LabelPicker({
     }
   }
 
-  function holdListClosed() {
-    isRemoving.current = true
-    queueMicrotask(() => {
-      isRemoving.current = false
-    })
-  }
-
   function handleRemovePress() {
     const left = rowRef.current?.scrollLeft ?? 0
-    holdListClosed()
     queueMicrotask(() => scrollFieldTo(left))
   }
 
@@ -158,22 +146,19 @@ export function LabelPicker({
     event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })
   }
 
-  function handleInputBlur(event: React.FocusEvent<HTMLInputElement>) {
-    isWindowAway.current = document.activeElement === event.currentTarget
+  function handleOpenPress() {
+    setStatus("")
+    setOpen(addable)
   }
 
-  function handleChipPress() {
-    setOpen(addable)
+  function handleChipKeyDown(event: React.KeyboardEvent<HTMLElement>) {
+    if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
+      handleOpenPress()
+    }
   }
 
   function handleInputFocus() {
     scrollFieldToEnd()
-    const isReturning = isWindowAway.current
-    isWindowAway.current = false
-    if (!isReturning && !isRemoving.current && addable) {
-      setStatus("")
-      setOpen(true)
-    }
   }
 
   if (readOnly && labels.length === 0) {
@@ -215,10 +200,12 @@ export function LabelPicker({
 
   return (
     <div className="group/picker flex w-full min-w-0 flex-col gap-related">
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: the label only repeats a pointer press on the input, which has the keys */}
       <label
         htmlFor={inputId}
         data-anchor={anchors?.label}
         className="w-fit text-muted-foreground text-sm"
+        onClick={handleOpenPress}
       >
         Labels
       </label>
@@ -257,11 +244,12 @@ export function LabelPicker({
                     data-anchor={index === 0 ? anchors?.chip : undefined}
                     className="shrink-0 focus-visible:outline-offset-0 pointer-coarse:gap-3"
                     onFocus={handleChipFocus}
+                    onKeyDown={handleChipKeyDown}
                   />
                 }
                 aria-description="Press Backspace or Delete to remove"
               >
-                <ChipName onClick={handleChipPress}>{label.name}</ChipName>
+                <ChipName onClick={handleOpenPress}>{label.name}</ChipName>
                 <Combobox.ChipRemove
                   onClick={handleRemovePress}
                   render={<ChipAction label={`Remove ${label.name}`} />}
@@ -273,7 +261,6 @@ export function LabelPicker({
               data-anchor={anchors?.input}
               readOnly={!addable}
               onFocus={handleInputFocus}
-              onBlur={handleInputBlur}
               aria-describedby={hintId}
               className="h-6 min-w-16 flex-1 bg-transparent px-1 text-xs outline-hidden read-only:cursor-default pointer-coarse:text-base"
             />
