@@ -125,6 +125,79 @@ describe("Button", () => {
   })
 })
 
+describe("Button while it checks intent", () => {
+  const press = { kind: "press", verb: "send", question: "Send 2 reminders?" } as const
+  const hold = {
+    kind: "hold",
+    verb: "send",
+    question: "Send 2 reminders?",
+    isAsking: false,
+    isHinting: false,
+  } as const
+
+  const reminderAddon = (
+    <ButtonAddon>
+      <Figure value={2} />
+      <span className="sr-only">reminders</span>
+    </ButtonAddon>
+  )
+
+  it("keeps a ghost button ghost while it asks", () => {
+    render(
+      <Button variant="ghost" confirmation={{ ...press, isAsking: true }}>
+        Send reminder
+      </Button>
+    )
+
+    expect(screen.getByRole("button").classList).not.toContain("bg-primary")
+  })
+
+  it("gives a secondary button the primary look while it asks", () => {
+    render(
+      <Button variant="secondary" confirmation={{ ...press, isAsking: true }}>
+        Send reminder
+      </Button>
+    )
+
+    expect(screen.getByRole("button").classList).toContain("bg-primary")
+  })
+
+  it("keeps its addon beside Confirm and the verb", () => {
+    render(
+      <Button variant="ghost" confirmation={{ ...press, isAsking: true }}>
+        Send reminder
+        {reminderAddon}
+      </Button>
+    )
+
+    expect(screen.getByRole("button", { name: /^Confirm send 2 ?reminders$/ })).toBeDefined()
+  })
+
+  it("keeps its addon beside Hold to and the verb", () => {
+    render(
+      <Button variant="ghost" confirmation={{ ...hold, isHolding: true }}>
+        Send reminder
+        {reminderAddon}
+      </Button>
+    )
+
+    expect(screen.getByRole("button", { name: /^Hold to send 2 ?reminders$/ })).toBeDefined()
+  })
+
+  it("keeps a leading addon before the held label", () => {
+    render(
+      <Button variant="secondary" confirmation={{ ...hold, isHolding: true }}>
+        <ButtonAddon align="inline-start">
+          <kbd>S</kbd>
+        </ButtonAddon>
+        Send reminder
+      </Button>
+    )
+
+    expect(screen.getByRole("button", { name: "S Hold to send" })).toBeDefined()
+  })
+})
+
 describe("ButtonAddon", () => {
   it("reads a figure in its long form after the label", () => {
     render(

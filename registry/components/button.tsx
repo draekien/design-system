@@ -1,7 +1,7 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
-import type * as React from "react"
+import * as React from "react"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"
 import { cn } from "@/lib/cn"
 
@@ -112,19 +112,38 @@ export type ButtonProps = Omit<ButtonPrimitive.Props, "className"> &
     loading?: boolean | undefined
     /**
      * Spread from `useConfirmAction` or `useHoldAction`, on a button with a text label. While the
-     * button asks, it reads `Confirm` and the verb, announces `question`, and a destructive button
-     * fills red while every other variant takes the primary look. A hold button shows the tooltip
-     * `Press and hold`, draws a fill that grows while it is held, and reads `Hold to` and the verb
-     * while held and for 2 seconds after an early release, which it also announces. The button is as wide as its longest
-     * label.
+     * button asks, it reads `Confirm` and the verb and announces `question`; a destructive button
+     * fills red, a ghost button stays ghost under a tint and every other variant takes the primary look. A hold
+     * button shows the tooltip `Press and hold`, draws a fill that grows while it is held, and reads
+     * `Hold to` and the verb while held and for 2 seconds after an early release, which it also
+     * announces. A `ButtonAddon` that is a direct child stays beside each of those labels, so its
+     * count stays readable. The button is as wide as its longest label.
      */
     confirmation?: ButtonConfirmation | undefined
   }
 
-function armedClass(variant: ButtonLook["variant"]): string {
-  return variant === "destructive"
-    ? "border-destructive bg-destructive text-background"
-    : variantClass.primary
+const armedClass = {
+  primary: primaryClass,
+  secondary: primaryClass,
+  outline: primaryClass,
+  ghost: "bg-state-active",
+  destructive: "border-destructive bg-destructive text-background",
+  hero: primaryClass,
+  inline: primaryClass,
+} as const satisfies Record<keyof typeof variantClass, string>
+
+function relabel(children: React.ReactNode, text: string): React.ReactElement {
+  const addons = React.Children.toArray(children).filter(
+    (child): child is React.ReactElement<ButtonAddonProps> =>
+      React.isValidElement(child) && child.type === ButtonAddon
+  )
+  return (
+    <>
+      {addons.filter((addon) => addon.props.align === "inline-start")}
+      {text}
+      {addons.filter((addon) => addon.props.align !== "inline-start")}
+    </>
+  )
 }
 
 function StackedLabel({
@@ -167,9 +186,9 @@ function confirmationLabel(
 ): React.ReactElement {
   const { verb, isAsking } = confirmation
   const isHeld = confirmation.kind === "hold" && (confirmation.isHolding || confirmation.isHinting)
-  const labels = [label, `Confirm ${verb}`]
+  const labels = [label, relabel(label, `Confirm ${verb}`)]
   if (confirmation.kind === "hold") {
-    labels.push(holdLabel(verb))
+    labels.push(relabel(label, holdLabel(verb)))
   }
   return <StackedLabel labels={labels} shown={isHeld ? 2 : Number(isAsking)} />
 }
@@ -205,7 +224,7 @@ export function Button({
       aria-busy={loading ? true : undefined}
       disabled={disabled || loading}
       focusableWhenDisabled={loading ? true : focusableWhenDisabled}
-      className={cn(lookClass(variant, size), className, isAsking && armedClass(variant))}
+      className={cn(lookClass(variant, size), className, isAsking && armedClass[variant])}
       {...props}
     >
       {variant === "hero" ? <span data-slot="button-streak" aria-hidden="true" /> : null}
