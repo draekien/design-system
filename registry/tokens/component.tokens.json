@@ -19,7 +19,7 @@
     "meter": {
       "value-min": {
         "$type": "number",
-        "$value": 4,
+        "$value": 5,
         "$extensions": {
           "me.wpei.unit": "ch"
         }

@@ -9,7 +9,14 @@ import { Chip, ChipAction, ChipMore, ChipName } from "@/components/chip.tsx"
 import { cn } from "@/lib/cn.ts"
 import { RetryLink } from "../../experiments/wireframe-parts.tsx"
 import { textLink } from "../lockup-styles.ts"
-import { fieldEdge, hintText, recordId, recordLabels } from "./label-picker-data.ts"
+import {
+  fieldEdge,
+  fieldRow,
+  hintFooter,
+  hintText,
+  recordId,
+  recordLabels,
+} from "./label-picker-data.ts"
 
 /** The centre parts a constellation connector ends on, by part number. */
 export type LabelPickerAnchors = Readonly<{
@@ -32,9 +39,9 @@ function requireRecord() {
 const record = requireRecord()
 
 const popup =
-  "flex w-max min-w-40 max-w-64 flex-col rounded-lg border bg-background p-1 text-sm shadow-popover outline-hidden"
+  "flex max-h-(--available-height) w-[min(var(--anchor-width),20rem)] flex-col rounded-lg border bg-background p-1 text-sm shadow-popover outline-hidden"
 const item =
-  "group/item flex min-h-8 cursor-default items-center gap-related rounded-sm px-2 outline-hidden data-highlighted:bg-muted pointer-coarse:min-h-hit-coarse"
+  "flex min-h-8 shrink-0 cursor-default items-center gap-related rounded-sm px-2 outline-hidden data-highlighted:bg-muted pointer-coarse:min-h-hit-coarse"
 
 function labelName(label: SampleLabel): string {
   return label.name
@@ -58,8 +65,9 @@ function changeOf(
 
 /**
  * A record's Labels field: its labels as badge chips in a combobox. Typing filters the labels and
- * picking one adds it; Backspace in the empty input removes the last label. With `readOnly` it
- * draws the chips alone.
+ * picking one adds it; Backspace in the empty input removes the last label. The list opens when
+ * the field, its name or a chip is pressed, on typing and on the down arrow, and the chips stay on one row that scrolls sideways. With `readOnly` it
+ * draws two chips and a count of the rest.
  */
 export function LabelPicker({
   labels: initialLabels,
@@ -77,7 +85,10 @@ export function LabelPicker({
   const [open, setOpen] = React.useState(false)
   const inputId = React.useId()
   const hintId = React.useId()
-  const inputRef = React.useRef<HTMLInputElement>(null)
+  const fieldRef = React.useRef<HTMLDivElement>(null)
+  const rowRef = React.useRef<HTMLDivElement>(null)
+  const lastLeft = React.useRef<number>(0)
+  const isRemoving = React.useRef<boolean>(false)
   const headingId = React.useId()
 
   const popupStatus = open ? status : ""
@@ -94,12 +105,79 @@ export function LabelPicker({
     setOpen(addable && next)
   }
 
-  function handleValueChange(next: Array<SampleLabel>, details: { reason: string }) {
+  function handleValueChange(next: Array<SampleLabel>, details: Combobox.Root.ChangeEventDetails) {
     if (details.reason === "escape-key") {
+      details.allowPropagation()
       return
     }
     setStatus(changeOf(labels, next) ?? "")
     setLabels(next)
+    if (next.length > labels.length) {
+      requestAnimationFrame(followCaret)
+    }
+  }
+
+  function scrollFieldTo(left: number) {
+    if (rowRef.current !== null) {
+      rowRef.current.scrollLeft = left
+    }
+  }
+
+  function scrollFieldToEnd() {
+    scrollFieldTo(rowRef.current?.scrollWidth ?? 0)
+  }
+
+  function followCaret() {
+    if (rowRef.current?.contains(document.activeElement)) {
+      scrollFieldToEnd()
+    }
+  }
+
+  function handleRemovePress() {
+    const left = rowRef.current?.scrollLeft ?? 0
+    isRemoving.current = true
+    requestAnimationFrame(() => {
+      isRemoving.current = false
+      rowRef.current?.scrollTo({ left, behavior: "instant" })
+    })
+  }
+
+  function handleFieldScroll(event: React.UIEvent<HTMLDivElement>) {
+    lastLeft.current = event.currentTarget.scrollLeft
+  }
+
+  function handleFieldBlur(event: React.FocusEvent<HTMLDivElement>) {
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+      scrollFieldTo(0)
+    }
+  }
+
+  function handleChipFocus(event: React.FocusEvent<HTMLElement>) {
+    event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })
+  }
+
+  function handleOpenPress() {
+    setStatus("")
+    setOpen(addable)
+  }
+
+  function handleChipKeyDown(event: React.KeyboardEvent<HTMLElement>) {
+    if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
+      handleOpenPress()
+    }
+  }
+
+  function handleInputFocus() {
+    if (isRemoving.current) {
+      return
+    }
+    const from = lastLeft.current
+    requestAnimationFrame(() => {
+      if (!isRemoving.current && rowRef.current?.contains(document.activeElement)) {
+        rowRef.current.scrollTo({ left: from, behavior: "instant" })
+        scrollFieldToEnd()
+      }
+    })
   }
 
   if (readOnly && labels.length === 0) {
@@ -140,11 +218,13 @@ export function LabelPicker({
   }
 
   return (
-    <div className="group/picker flex flex-col gap-related">
+    <div className="group/picker flex w-full min-w-0 flex-col gap-related">
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: the label only repeats a pointer press on the input, which has the keys */}
       <label
         htmlFor={inputId}
         data-anchor={anchors?.label}
         className="w-fit text-muted-foreground text-sm"
+        onClick={handleOpenPress}
       >
         Labels
       </label>
@@ -160,16 +240,20 @@ export function LabelPicker({
         isItemEqualToValue={isSameLabel}
       >
         <Combobox.InputGroup
+          ref={fieldRef}
           data-anchor={anchors?.field}
           className={cn(
             fieldEdge,
-            "group/field has-[input:focus]:outline-2 has-[input:focus]:outline-ring has-[input:focus]:-outline-offset-1",
+            "has-[input:focus]:outline-2 has-[input:focus]:outline-ring has-[input:focus]:-outline-offset-1",
             addable ? "cursor-text" : "cursor-default"
           )}
         >
           <Combobox.Chips
             aria-label={labels.length > 0 ? `Labels on ${record.title}` : undefined}
-            className="contents"
+            ref={rowRef}
+            onBlur={handleFieldBlur}
+            onScroll={handleFieldScroll}
+            className={fieldRow}
           >
             {labels.map((label, index) => (
               <Combobox.Chip
@@ -178,47 +262,38 @@ export function LabelPicker({
                   <Chip
                     shape="badge"
                     data-anchor={index === 0 ? anchors?.chip : undefined}
-                    className="focus-visible:outline-offset-0"
+                    className="shrink-0 focus-visible:outline-offset-0 pointer-coarse:gap-3"
+                    onFocus={handleChipFocus}
+                    onKeyDown={handleChipKeyDown}
                   />
                 }
                 aria-description="Press Backspace or Delete to remove"
               >
-                <ChipName>{label.name}</ChipName>
+                <ChipName onClick={handleOpenPress}>{label.name}</ChipName>
                 <Combobox.ChipRemove
-                  render={
-                    <ChipAction
-                      label={`Remove ${label.name}`}
-                      className="invisible group-hover/field:visible group-focus-within/field:visible pointer-coarse:visible"
-                    />
-                  }
+                  onClick={handleRemovePress}
+                  render={<ChipAction label={`Remove ${label.name}`} />}
                 />
               </Combobox.Chip>
             ))}
             <Combobox.Input
-              ref={inputRef}
               id={inputId}
               data-anchor={anchors?.input}
               readOnly={!addable}
-              placeholder={addable ? "Add label…" : undefined}
+              onFocus={handleInputFocus}
               aria-describedby={hintId}
-              className="h-6 min-w-24 flex-1 bg-transparent px-1 text-xs outline-hidden placeholder:text-muted-foreground read-only:cursor-default pointer-coarse:basis-full pointer-coarse:text-base"
+              className="h-6 min-w-16 flex-1 bg-transparent px-1 text-xs outline-hidden read-only:cursor-default pointer-coarse:text-base"
             />
           </Combobox.Chips>
         </Combobox.InputGroup>
         <Combobox.Portal>
-          <Combobox.Positioner
-            anchor={inputRef}
-            side="bottom"
-            align="start"
-            sideOffset={4}
-            className="z-popover"
-          >
+          <Combobox.Positioner anchor={fieldRef} align="start" sideOffset={4} className="z-popover">
             <Combobox.Popup className={popup}>
               <Combobox.Status className="sr-only">{popupStatus}</Combobox.Status>
               <Combobox.Empty className="text-muted-foreground empty:hidden">
                 <p className="px-2 py-1.5">No label matches what you typed.</p>
               </Combobox.Empty>
-              <Combobox.List>
+              <Combobox.List className="min-h-0 overflow-y-auto">
                 {(label: SampleLabel) => (
                   <Combobox.Item key={label.name} value={label} className={item}>
                     <span className="flex size-4 items-center justify-center">
@@ -227,19 +302,23 @@ export function LabelPicker({
                       </Combobox.ItemIndicator>
                     </span>
                     {label.name}
-                    <Combobox.ItemIndicator className="ml-auto hidden text-muted-foreground text-xs group-data-highlighted/item:inline">
-                      Remove
-                    </Combobox.ItemIndicator>
                   </Combobox.Item>
                 )}
               </Combobox.List>
+              <p aria-hidden="true" className={hintFooter}>
+                {hintText}
+              </p>
             </Combobox.Popup>
           </Combobox.Positioner>
         </Combobox.Portal>
       </Combobox.Root>
       <p
         id={hintId}
-        className="invisible text-muted-foreground text-xs group-focus-within/picker:visible pointer-coarse:group-focus-within/picker:invisible"
+        className={
+          addable
+            ? "sr-only"
+            : "invisible text-muted-foreground text-xs group-focus-within/picker:visible pointer-coarse:group-focus-within/picker:invisible"
+        }
       >
         {hintText}
       </p>
@@ -265,21 +344,24 @@ function RecordHead({ children }: { children: React.ReactNode }) {
   )
 }
 
-const loadingWidths = ["w-20.5", "w-16.5", "w-19.5"] as const
+const loadingWidths = [
+  "w-20.5 pointer-coarse:w-22.5",
+  "w-16.5 pointer-coarse:w-18.5",
+  "w-19.5 pointer-coarse:w-21.5",
+] as const
 
 function LabelPickerLoading() {
   return (
     <div aria-busy="true" className="flex flex-col gap-related">
       <span className="text-muted-foreground text-sm">Labels</span>
       <span className={fieldEdge}>
-        {loadingWidths.map((width) => (
-          <span key={width} className={cn("h-6 rounded-sm bg-muted", width)} />
-        ))}
-        <span className="h-6 min-w-24 flex-1 pointer-coarse:basis-full" />
+        <span className={fieldRow}>
+          {loadingWidths.map((width) => (
+            <span key={width} className={cn("h-6 shrink-0 rounded-sm bg-muted", width)} />
+          ))}
+          <span className="h-6 min-w-16 flex-1" />
+        </span>
       </span>
-      <p aria-hidden="true" className="invisible text-xs">
-        {hintText}
-      </p>
     </div>
   )
 }

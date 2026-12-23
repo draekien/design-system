@@ -1,10 +1,20 @@
-import { render, screen } from "@testing-library/react"
+import { render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { sampleLabels } from "@workspace/fixtures/labels.ts"
 import { describe, expect, it } from "vitest"
 import { LabelPicker } from "./label-picker.tsx"
 
 const recordLabels = [sampleLabels.security, sampleLabels.audit, sampleLabels.identity]
+
+Element.prototype.scrollIntoView = () => {}
+Element.prototype.scrollTo = () => {}
+
+async function focusInput(user: ReturnType<typeof userEvent.setup>) {
+  const input = screen.getByRole("combobox", { name: "Labels" })
+  while (document.activeElement !== input) {
+    await user.tab()
+  }
+}
 
 describe("LabelPicker", () => {
   it("names each remove button for its label", () => {
@@ -168,5 +178,151 @@ describe("LabelPicker", () => {
 
     expect(screen.queryByText("Identity")).toBeNull()
     expect(screen.getByText("1 more label: Identity")).toBeDefined()
+  })
+
+  it("marks a picked label with its tick alone", async () => {
+    const user = userEvent.setup()
+    render(<LabelPicker labels={recordLabels} />)
+
+    await user.click(screen.getByRole("combobox", { name: "Labels" }))
+    await user.keyboard("{ArrowDown}")
+
+    expect(screen.getAllByRole("option").map((option) => option.textContent)).toContain("Audit")
+    expect(screen.queryByText("Remove", { exact: true })).toBeNull()
+  })
+
+  it("shows the key hint in the open list and describes the input with it", async () => {
+    const user = userEvent.setup()
+    render(<LabelPicker labels={recordLabels} />)
+    const input = screen.getByRole("combobox", { name: "Labels" })
+    const description = document.getElementById(input.getAttribute("aria-describedby") ?? "")
+
+    await user.click(input)
+
+    expect(description?.textContent).toMatch(/Backspace removes the last label/)
+    const popup = screen.getByRole("listbox").parentElement
+    if (popup === null) {
+      throw new Error("The label list has no popup.")
+    }
+    expect(within(popup).getByText(/Backspace removes the last label/)).toBeDefined()
+  })
+
+  it("leaves the list closed and the labels reachable when Tab reaches the input", async () => {
+    const user = userEvent.setup()
+    render(<LabelPicker labels={recordLabels} />)
+
+    const input = screen.getByRole("combobox", { name: "Labels" })
+    await user.tab()
+    while (document.activeElement !== input) {
+      await user.tab()
+    }
+
+    expect(screen.queryByRole("listbox")).toBeNull()
+    expect(screen.getAllByRole("button", { name: /^Remove / })).toHaveLength(3)
+    expect(input.getAttribute("placeholder")).toBeNull()
+  })
+
+  it("opens the list when the input is clicked", async () => {
+    const user = userEvent.setup()
+    render(<LabelPicker labels={recordLabels} />)
+
+    await user.click(screen.getByRole("combobox", { name: "Labels" }))
+
+    expect(screen.getByRole("listbox")).toBeDefined()
+  })
+
+  it("opens the list when a chip is pressed", async () => {
+    const user = userEvent.setup()
+    render(<LabelPicker labels={recordLabels} />)
+
+    await user.click(screen.getByText("Audit"))
+
+    expect(screen.getByRole("listbox")).toBeDefined()
+  })
+
+  it("removes a label by its remove button without opening the list", async () => {
+    const user = userEvent.setup()
+    render(<LabelPicker labels={recordLabels} />)
+
+    await user.click(screen.getByRole("button", { name: "Remove Audit" }))
+
+    expect(screen.queryByRole("listbox")).toBeNull()
+  })
+
+  it("does not announce a removal again when a chip opens the list", async () => {
+    const user = userEvent.setup()
+    render(<LabelPicker labels={recordLabels} />)
+
+    await user.click(screen.getByRole("button", { name: "Remove Audit" }))
+    await user.click(screen.getByText("Security"))
+
+    expect(screen.queryByText("Removed Audit")).toBeNull()
+  })
+
+  it("keeps the list closed after Escape while focus stays in the input", async () => {
+    const user = userEvent.setup()
+    render(<LabelPicker labels={recordLabels} />)
+
+    await focusInput(user)
+    await user.keyboard("{ArrowDown}")
+    expect(screen.getByRole("listbox")).toBeDefined()
+    await user.keyboard("{Escape}")
+
+    expect(screen.queryByRole("listbox")).toBeNull()
+  })
+
+  it("announces the only label removed with Delete on its chip", async () => {
+    const user = userEvent.setup()
+    render(<LabelPicker labels={[sampleLabels.security]} />)
+
+    await user.tab()
+    await user.keyboard("{Escape}{ArrowLeft}{Delete}")
+
+    expect(screen.queryByRole("button", { name: "Remove Security" })).toBeNull()
+    expect(screen.getByText("Removed Security")).toBeDefined()
+  })
+
+  it("opens the list when Enter is pressed on a chip", async () => {
+    const user = userEvent.setup()
+    render(<LabelPicker labels={recordLabels} />)
+
+    await focusInput(user)
+    await user.keyboard("{ArrowLeft}{Enter}")
+
+    expect(screen.getByRole("listbox")).toBeDefined()
+  })
+
+  it("opens the list when the field's name is clicked", async () => {
+    const user = userEvent.setup()
+    render(<LabelPicker labels={recordLabels} />)
+
+    await user.click(screen.getByText("Labels", { selector: "label" }))
+
+    expect(screen.getByRole("listbox")).toBeDefined()
+  })
+
+  it("lets Escape reach the surface around the field while the list is closed", async () => {
+    const user = userEvent.setup()
+    const keys: Array<string> = []
+    const record = (event: KeyboardEvent) => keys.push(event.key)
+    document.addEventListener("keydown", record)
+    render(<LabelPicker labels={recordLabels} />)
+
+    await focusInput(user)
+    await user.keyboard("{Escape}")
+    document.removeEventListener("keydown", record)
+
+    expect(keys).toContain("Escape")
+    expect(screen.getAllByRole("button", { name: /^Remove / })).not.toHaveLength(0)
+  })
+
+  it("opens the list when the user types in the input", async () => {
+    const user = userEvent.setup()
+    render(<LabelPicker labels={recordLabels} />)
+
+    await focusInput(user)
+    await user.keyboard("co")
+
+    expect(screen.getByRole("listbox")).toBeDefined()
   })
 })

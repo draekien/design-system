@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
-import { contrastRatio, readThemes } from "./contrast.ts"
+import { contrastRatio, readThemes, tintedContrastRatio } from "./contrast.ts"
 
 const themes = readThemes(
   readFileSync(new URL("../styles/tokens.gen.css", import.meta.url), "utf8")
@@ -16,6 +16,27 @@ describe("control edge contrast", () => {
       }
 
       expect(contrastRatio(edge, behind)).toBeGreaterThanOrEqual(3)
+    }
+  })
+})
+
+describe("control edge contrast on a tinted row", () => {
+  it.each([
+    ["hovered row on the background", "background", "foreground", 0.04],
+    ["hovered row on a card", "card", "foreground", 0.04],
+    ["hovered selected row on a card", "card", "foreground", 0.07],
+    ["hovered selected row on the background", "background", "foreground", 0.07],
+    ["hovered group row", "card", "muted", 0.7],
+  ])("is at least 3:1 on a %s in both themes", (_name, under, tint, alpha) => {
+    for (const theme of [themes.light, themes.dark]) {
+      const edge = theme["control-border"]
+      const below = theme[under]
+      const over = theme[tint]
+      if (!edge || !below || !over) {
+        throw new Error(`control-border, ${under} or ${tint} is not an opaque OKLCH colour.`)
+      }
+
+      expect(tintedContrastRatio(edge, { under: below, over, alpha })).toBeGreaterThanOrEqual(3)
     }
   })
 })

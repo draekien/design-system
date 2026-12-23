@@ -166,7 +166,7 @@
       },
       "control-border": {
         "$type": "color",
-        "$value": "{color.zinc.450}",
+        "$value": "{color.zinc.460}",
         "$extensions": {
           "me.wpei.derive": {
             "kind": "neutral",

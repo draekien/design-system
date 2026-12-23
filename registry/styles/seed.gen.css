@@ -64,7 +64,7 @@
     --border: oklch(from var(--seed) 0.925 calc(var(--mood-chroma) * 1) h);
     --card: oklch(from var(--seed) 1 calc(var(--mood-chroma) * 0.25) h);
     --card-foreground: oklch(from var(--seed) 0.145 calc(var(--mood-chroma) * 0.5) h);
-    --control-border: oklch(from var(--seed) 0.64 calc(var(--mood-chroma) * 1) h);
+    --control-border: oklch(from var(--seed) 0.62 calc(var(--mood-chroma) * 1) h);
     --foreground: oklch(from var(--seed) 0.145 calc(var(--mood-chroma) * 0.5) h);
     --input: oklch(from var(--seed) 0.925 calc(var(--mood-chroma) * 1) h);
     --muted: oklch(from var(--seed) 0.967 calc(var(--mood-chroma) * 1) h);
@@ -82,7 +82,7 @@
     --border: oklch(0.925 0.003 286);
     --card: oklch(1 0 0);
     --card-foreground: oklch(0.145 0 0);
-    --control-border: oklch(0.64 0.012 286);
+    --control-border: oklch(0.62 0.012 286);
     --foreground: oklch(0.145 0 0);
     --input: oklch(0.925 0.003 286);
     --muted: oklch(0.967 0.001 286.375);

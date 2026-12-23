@@ -1,9 +1,13 @@
 export const tableSurface = "overflow-hidden rounded-lg border bg-card text-card-foreground"
 
-export const controlCell = "w-0 px-1 first:pl-2"
+export const tableFrame = `${tableSurface} @container`
+
+export const controlCell = "w-0 px-1 first:pl-2 @max-hide:first:pl-1"
 
 export function firstColumnInset(isSelectable: boolean): string {
-  return isSelectable ? "pl-19 pointer-coarse:pl-29" : "pl-11 pointer-coarse:pl-16"
+  return isSelectable
+    ? "pl-19 pointer-coarse:pl-29 @max-hide:pl-18 @max-hide:pointer-coarse:pl-28"
+    : "pl-11 pointer-coarse:pl-16 @max-hide:pl-10 @max-hide:pointer-coarse:pl-15"
 }
 
 export const menuSurface =

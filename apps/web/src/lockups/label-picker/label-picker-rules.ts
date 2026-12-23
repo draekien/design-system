@@ -3,27 +3,27 @@ import type { labelPickerStory } from "./label-picker-story.ts"
 
 export const labelPickerRules: ReadonlyArray<Rule<StoryGoal<typeof labelPickerStory>>> = [
   {
-    rule: "The Labels field draws every label as a badge chip, so the labels read without opening anything.",
+    rule: "The Labels field draws every label as a badge chip on one row that scrolls sideways.",
     detail:
-      "The Labels field draws the record's labels as badge chips, 8px apart, so they read without opening anything.",
+      "The Labels field draws the record's labels as badge chips, 8px apart, on one row, so its height never changes, and the row fades at an edge that has labels past it; labels past the edge are reached by scrolling the row or in the list. The row scrolls to the caret while focus is in the field and back to the first label when focus leaves.",
     source:
-      "Design rules: Goals (the top goal reads without opening anything); record-labels-rules.ts rule 1; badge chips (then named square) are the developer's answer, 2026-12-01",
+      "Design rules: Goals (the top goal reads without opening anything); record-labels-rules.ts rule 1; badge chips (then named square) are the developer's answer, 2026-12-01; one scrolling row is the developer's answer, 2026-12-23",
     serves: "See the record's labels",
   },
   {
-    rule: "The field shows its edge and Add label… at rest, and reveals the remove buttons only on hover or focus, always on touch.",
+    rule: "The field shows its edge at rest with no placeholder, and every chip shows its remove button.",
     detail:
-      "The field draws a 3:1 edge and Add label… at rest, so adding a label has a trigger on screen; the remove buttons appear only while the pointer is over the field or focus is inside it, and always on a touch screen, in space each chip keeps for them.",
+      "The field draws a 3:1 edge under the Labels name and no placeholder; every chip shows its remove button at rest, so removing a label takes one press with no hover first.",
     source:
-      "Design rules: Goals (every lower goal shows its trigger at rest); Quiet principle; WCAG 1.4.11; revealing the remove buttons on hover or focus is this design system's own decision",
+      "WCAG 1.4.11; dropping the placeholder is the developer's answer, 2026-12-23, and departs from Design rules: Goals (every lower goal shows its trigger at rest); showing the remove buttons at rest is the developer's answer, 2026-12-24, and departs from the Quiet principle",
     serves: "Add a label",
   },
   {
     rule: "One list both adds and removes: typing filters it, the record's labels are ticked, and picking a ticked label removes it.",
     detail:
-      "Typing filters the labels and highlights the first match, which Enter picks; the list ticks the record's labels, and picking an unticked label adds it while picking a ticked one removes it, so a highlighted ticked label says Remove; Enter on a query no label matches keeps the typed text and the no-match line; Escape closes the list and never clears the labels.",
+      "The list opens when a chip, the field or its name is pressed, when the user types, and on the down arrow; Tab into the field leaves it closed, so a screen reader still reaches the chips, and a chip's remove button does not open it. Typing filters the labels and highlights the first match, which Enter picks; the list ticks the record's labels, and picking an unticked label adds it while picking a ticked one removes it; the list stays on the field's bottom left edge while labels are picked, as wide as the field up to 20rem, opens above the field when there is no room below, and scrolls when neither side fits it; Enter on a query no label matches keeps the typed text and the no-match line; Escape closes the list and never clears the labels.",
     source:
-      "Linear issue list (a picker is a filter field with the current value ticked); Base UI 1.8.0 Combobox multiple select; the Remove cue on a highlighted ticked label is this design system's own decision",
+      "Linear issue list (a picker is a filter field with the current value ticked); Base UI 1.8.0 Combobox multiple select; Design rules: Cards (a menu opens 4px below its trigger, aligned to its start edge); the 20rem limit is this design system's own decision",
     serves: "Change a label",
   },
   {
@@ -35,9 +35,9 @@ export const labelPickerRules: ReadonlyArray<Rule<StoryGoal<typeof labelPickerSt
     serves: "Remove a label",
   },
   {
-    rule: "A help line names the keys that remove a label while focus is inside the field, and stays hidden on touch screens.",
+    rule: "A help line at the foot of the open list names the keys that remove a label, and stays hidden on touch screens.",
     detail:
-      "While focus is inside the field, a line under it says Backspace removes the last label and the left arrow moves to the labels; the input reads the same line as its description. On a touch screen the line stays hidden, because those keys need a hardware keyboard.",
+      "The open list ends with a line saying Backspace removes the last label and the left arrow moves to the labels; the input reads the same line as its description, open or closed. When no label can be added there is no list, so the line shows under the field while it has focus. On a touch screen the line stays hidden, because those keys need a hardware keyboard.",
     source: "Design rules: Loading, results and help (help sits on the control it explains)",
     serves: "Remove a label",
   },

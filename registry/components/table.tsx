@@ -334,6 +334,7 @@ export function TableHead({
           isColumnHeader
             ? "h-9 font-medium text-muted-foreground text-xs"
             : "font-normal has-data-[slot=table-row-link]:w-full has-data-[slot=table-row-link]:max-w-0",
+          !isColumnHeader && row.kind === "loading" && "w-full max-w-0",
           className
         ),
         children:

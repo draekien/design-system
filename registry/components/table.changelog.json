@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-23",
+    "description": "Fixed: in a TableRowLoading, the row's name cell takes the free width as a loaded one does, so columns no longer move when rows load in a narrow container."
+  },
+  {
     "date": "2026-12-20",
     "description": "A focused body row in a table useTreegrid wires draws a 2px ring in the full ring colour; a peeked row keeps the 1px ring at 40%, so the two no longer look the same. TableSortButton and TableRowLink draw their focus outline, which a Tailwind outline-style reset had hidden."
   },
