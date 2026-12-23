@@ -3,6 +3,9 @@ import userEvent from "@testing-library/user-event"
 import { describe, expect, it } from "vitest"
 import { ChipInput } from "./chip-input.tsx"
 
+Element.prototype.scrollIntoView = () => {}
+Element.prototype.scrollTo = () => {}
+
 async function focusInput(user: ReturnType<typeof userEvent.setup>) {
   const input = screen.getByRole("combobox", { name: "Labels" })
   while (document.activeElement !== input) {
@@ -42,7 +45,6 @@ describe("ChipInput", () => {
 
   it("announces the last label removed with Delete on its chip", async () => {
     const user = userEvent.setup()
-    Element.prototype.scrollIntoView = () => {}
     render(<ChipInput />)
 
     await user.type(screen.getByRole("combobox", { name: "Labels" }), "{Escape}{Backspace}")
@@ -67,7 +69,6 @@ describe("ChipInput", () => {
 
   it("opens the list when Enter is pressed on a chip", async () => {
     const user = userEvent.setup()
-    Element.prototype.scrollIntoView = () => {}
     render(<ChipInput />)
 
     await focusInput(user)

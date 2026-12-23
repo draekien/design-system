@@ -12,6 +12,8 @@ export function ChipInput(): React.ReactElement {
   const hintId = React.useId()
   const fieldRef = React.useRef<HTMLDivElement>(null)
   const rowRef = React.useRef<HTMLDivElement>(null)
+  const lastLeft = React.useRef<number>(0)
+  const isRemoving = React.useRef<boolean>(false)
   const [status, setStatus] = React.useState("")
   const [open, setOpen] = React.useState(false)
 
@@ -65,7 +67,15 @@ export function ChipInput(): React.ReactElement {
 
   function handleRemovePress() {
     const left = rowRef.current?.scrollLeft ?? 0
-    queueMicrotask(() => scrollFieldTo(left))
+    isRemoving.current = true
+    requestAnimationFrame(() => {
+      isRemoving.current = false
+      rowRef.current?.scrollTo({ left, behavior: "instant" })
+    })
+  }
+
+  function handleFieldScroll(event: React.UIEvent<HTMLDivElement>) {
+    lastLeft.current = event.currentTarget.scrollLeft
   }
 
   function handleFieldBlur(event: React.FocusEvent<HTMLDivElement>) {
@@ -90,7 +100,16 @@ export function ChipInput(): React.ReactElement {
   }
 
   function handleInputFocus() {
-    scrollFieldToEnd()
+    if (isRemoving.current) {
+      return
+    }
+    const from = lastLeft.current
+    requestAnimationFrame(() => {
+      if (!isRemoving.current && rowRef.current?.contains(document.activeElement)) {
+        rowRef.current.scrollTo({ left: from, behavior: "instant" })
+        scrollFieldToEnd()
+      }
+    })
   }
 
   return (
@@ -116,6 +135,7 @@ export function ChipInput(): React.ReactElement {
             aria-label={value.length > 0 ? "Labels" : undefined}
             ref={rowRef}
             onBlur={handleFieldBlur}
+            onScroll={handleFieldScroll}
             className="flex min-w-0 flex-1 items-center gap-related overflow-x-auto overflow-y-hidden scroll-px-8 motion-safe:scroll-smooth p-1 supports-[animation-timeline:scroll()]:scroll-fade-x supports-[animation-timeline:scroll()]:scroll-fade-8 [scrollbar-width:none] pointer-coarse:gap-hit-coarse-gap pointer-coarse:py-2.5"
           >
             {value.map((label) => (

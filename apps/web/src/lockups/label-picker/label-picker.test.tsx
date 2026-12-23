@@ -6,6 +6,9 @@ import { LabelPicker } from "./label-picker.tsx"
 
 const recordLabels = [sampleLabels.security, sampleLabels.audit, sampleLabels.identity]
 
+Element.prototype.scrollIntoView = () => {}
+Element.prototype.scrollTo = () => {}
+
 async function focusInput(user: ReturnType<typeof userEvent.setup>) {
   const input = screen.getByRole("combobox", { name: "Labels" })
   while (document.activeElement !== input) {
@@ -270,7 +273,6 @@ describe("LabelPicker", () => {
 
   it("announces the only label removed with Delete on its chip", async () => {
     const user = userEvent.setup()
-    Element.prototype.scrollIntoView = () => {}
     render(<LabelPicker labels={[sampleLabels.security]} />)
 
     await user.tab()
@@ -282,7 +284,6 @@ describe("LabelPicker", () => {
 
   it("opens the list when Enter is pressed on a chip", async () => {
     const user = userEvent.setup()
-    Element.prototype.scrollIntoView = () => {}
     render(<LabelPicker labels={recordLabels} />)
 
     await focusInput(user)

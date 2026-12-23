@@ -87,6 +87,8 @@ export function LabelPicker({
   const hintId = React.useId()
   const fieldRef = React.useRef<HTMLDivElement>(null)
   const rowRef = React.useRef<HTMLDivElement>(null)
+  const lastLeft = React.useRef<number>(0)
+  const isRemoving = React.useRef<boolean>(false)
   const headingId = React.useId()
 
   const popupStatus = open ? status : ""
@@ -133,7 +135,15 @@ export function LabelPicker({
 
   function handleRemovePress() {
     const left = rowRef.current?.scrollLeft ?? 0
-    queueMicrotask(() => scrollFieldTo(left))
+    isRemoving.current = true
+    requestAnimationFrame(() => {
+      isRemoving.current = false
+      rowRef.current?.scrollTo({ left, behavior: "instant" })
+    })
+  }
+
+  function handleFieldScroll(event: React.UIEvent<HTMLDivElement>) {
+    lastLeft.current = event.currentTarget.scrollLeft
   }
 
   function handleFieldBlur(event: React.FocusEvent<HTMLDivElement>) {
@@ -158,7 +168,16 @@ export function LabelPicker({
   }
 
   function handleInputFocus() {
-    scrollFieldToEnd()
+    if (isRemoving.current) {
+      return
+    }
+    const from = lastLeft.current
+    requestAnimationFrame(() => {
+      if (!isRemoving.current && rowRef.current?.contains(document.activeElement)) {
+        rowRef.current.scrollTo({ left: from, behavior: "instant" })
+        scrollFieldToEnd()
+      }
+    })
   }
 
   if (readOnly && labels.length === 0) {
@@ -233,6 +252,7 @@ export function LabelPicker({
             aria-label={labels.length > 0 ? `Labels on ${record.title}` : undefined}
             ref={rowRef}
             onBlur={handleFieldBlur}
+            onScroll={handleFieldScroll}
             className={fieldRow}
           >
             {labels.map((label, index) => (

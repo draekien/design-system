@@ -468,7 +468,7 @@ async function positionsDuring(row: Locator, act: () => Promise<unknown>) {
   const sampled = row.evaluate(async (element) => {
     const positions = new Set<number>()
     for (let frame = 0; frame < 60; frame += 1) {
-      await new Promise(requestAnimationFrame)
+      await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve)))
       positions.add(Math.round(element.scrollLeft))
     }
     return positions.size
@@ -526,6 +526,34 @@ for (const path of ["/canvas/lockups/label-picker", "/playground/components/chip
     expect(positions).toBe(1)
   })
 }
+
+it("scrolls smoothly when the browser has already jumped to the label input it focuses", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 300, height: 700 })
+  await openSettled(page, "/canvas/lockups/label-picker")
+  const input = page.getByRole("combobox", { name: "Labels" })
+
+  const painted = await input.evaluate(async (field: HTMLInputElement) => {
+    const row = field.parentElement
+    if (row === null) {
+      throw new Error("The label input has no row.")
+    }
+    row.scrollTo({ left: row.scrollWidth, behavior: "instant" })
+    const jumped = row.scrollLeft
+    field.focus({ preventScroll: true })
+    const positions: Array<number> = []
+    for (let frame = 0; frame < 60; frame += 1) {
+      await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve)))
+      positions.push(row.scrollLeft)
+    }
+    return { jumped, first: positions[0], last: positions.at(-1) }
+  })
+
+  expect(painted.jumped).toBeGreaterThan(0)
+  expect(painted.first).toBeLessThan(painted.jumped / 2)
+  expect(painted.last).toBe(painted.jumped)
+})
 
 it("draws each narrow label field at its specimen's width", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
