@@ -152,6 +152,16 @@ describe("Button while it checks intent", () => {
     expect(screen.getByRole("button").classList).not.toContain("bg-primary")
   })
 
+  it("tints a ghost button while its action runs", () => {
+    render(
+      <Button variant="ghost" loading>
+        Send reminder
+      </Button>
+    )
+
+    expect(screen.getByRole("button").classList).toContain("data-loading:bg-state-active")
+  })
+
   it("gives a secondary button the primary look while it asks", () => {
     render(
       <Button variant="secondary" confirmation={{ ...press, isAsking: true }}>
