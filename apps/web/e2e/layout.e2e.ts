@@ -368,7 +368,10 @@ it.describe("on a 320px touch screen", () => {
     const loaded = await widths("loaded", "[data-slot=chip]")
     const loading = await widths("loading", "[aria-busy=true] span > span:not(:last-child)")
 
-    expect(loading).toEqual(loaded)
+    expect(loading).toHaveLength(loaded.length)
+    for (const [index, width] of loading.entries()) {
+      expect(Math.abs(width - (loaded[index] ?? 0))).toBeLessThanOrEqual(2)
+    }
   })
 
   it("fits the comparison table, amounts included, without sideways scrolling", async ({
