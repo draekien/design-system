@@ -8,15 +8,6 @@
   }
 }
 
-@keyframes button-streak {
-  from {
-    translate: 0 0;
-  }
-  to {
-    translate: calc(var(--spacing) * 5 - 100cqi - 1em) 0;
-  }
-}
-
 @layer components {
   [data-slot="button"]:not([data-variant="inline"])::before {
     position: absolute;
@@ -76,8 +67,13 @@
     transition-duration: var(--transition-duration-hold);
   }
   @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    [data-slot="button-streak"]::before {
+      translate: 0 0;
+      transition: translate var(--transition-duration-streak) var(--ease-out);
+    }
     [data-slot="button"]:not([data-disabled]):hover > [data-slot="button-streak"]::before {
-      animation: button-streak var(--transition-duration-streak) var(--ease-out) both;
+      translate: calc(var(--spacing) * 5 - 100cqi - 1em) 0;
+      animation: none;
     }
   }
   [data-loading] > [data-slot="button-content"] {
