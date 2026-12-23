@@ -15,7 +15,10 @@ function PopoverCardCanvasRoute() {
       {view === "lockup" ? (
         <PopoverCardLockup state={state} />
       ) : (
-        <PopoverCardConstellation state={state} />
+        <>
+          <h2 className="sr-only">Constellation</h2>
+          <PopoverCardConstellation state={state} />
+        </>
       )}
     </main>
   )

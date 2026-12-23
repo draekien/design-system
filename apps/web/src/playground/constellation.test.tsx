@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import * as React from "react"
 import { createPortal } from "react-dom"
@@ -233,4 +233,35 @@ describe("Constellation", () => {
 
     expect(connectorLabel()).not.toBeNull()
   })
+})
+
+describe("Constellation wheel", () => {
+  function drawing() {
+    return screen.getByRole("region", { name: "Test constellation" })
+  }
+
+  function zoom() {
+    return screen.getByRole("status", { name: "Zoom" }).textContent
+  }
+
+  it("leaves a plain wheel to scroll the page", () => {
+    render(<Drawing />)
+
+    const isScrollLeftToPage = fireEvent.wheel(drawing(), { deltaY: -100 })
+
+    expect(isScrollLeftToPage).toBe(true)
+    expect(zoom()).toBe("100%")
+  })
+
+  it.each([{ ctrlKey: true }, { metaKey: true }])(
+    "zooms one step per notch with %o",
+    (modifier) => {
+      render(<Drawing />)
+
+      const isScrollLeftToPage = fireEvent.wheel(drawing(), { deltaY: -100, ...modifier })
+
+      expect(isScrollLeftToPage).toBe(false)
+      expect(zoom()).toBe("128%")
+    }
+  )
 })

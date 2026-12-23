@@ -589,7 +589,7 @@ function loadingDrawing(): Drawing {
         depth: 1,
         note: "Column names; sorting is off until the invoices load",
         specimen: (
-          <div className={cn(tableSurface, drawingWidth)}>
+          <div className={tableSurface}>
             <Table>
               <TableCaption className="sr-only">Invoices header</TableCaption>
               <TableHeader>
@@ -605,7 +605,7 @@ function loadingDrawing(): Drawing {
         depth: 1,
         note: "A 36px group bar, then 44px rows with a bar in each column",
         specimen: (
-          <div className={cn(tableSurface, drawingWidth)}>
+          <div className={tableSurface}>
             <Table>
               <TableCaption className="sr-only">Loading rows</TableCaption>
               <TableBody>
@@ -686,7 +686,7 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       depth: 1,
       note: "A column header; its sort button shows the arrow on the sorted column, and on hover or focus",
       specimen: (
-        <SpecimenTable label="Header row" isSelectable={isSelectable} className={drawingWidth}>
+        <SpecimenTable label="Header row" isSelectable={isSelectable}>
           {() => null}
         </SpecimenTable>
       ),
@@ -697,12 +697,7 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       depth: 1,
       note: "36px high; aria-level 1; keeps its count and sums when collapsed",
       specimen: (
-        <SpecimenTable
-          label="Group row"
-          isSelectable={isSelectable}
-          header={false}
-          className={drawingWidth}
-        >
+        <SpecimenTable label="Group row" isSelectable={isSelectable} header={false}>
           {(table) => (
             <>
               <InvoiceGroupRow table={table} group={group} isSelectable={isSelectable} />
@@ -765,7 +760,6 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
           isSelectable={isSelectable}
           selected={isSelectable}
           header={false}
-          className={drawingWidth}
         >
           {(table) => (
             <>
@@ -773,7 +767,7 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
                 table={table}
                 invoice={invoice}
                 isSelectable={isSelectable}
-                className="*:first:before:bg-foreground/4 *:first:before:inset-ring-2 *:first:before:inset-ring-ring"
+                className="*:first:before:bg-foreground/4"
               />
             </>
           )}
@@ -815,28 +809,29 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       depth: 3,
       note: "Hover card after 300ms: the billing contact",
       specimen: (
-        <CardSpecimen>
-          {(container) => (
-            <SpecimenTable
-              label="Invoice with its contact card"
-              isSelectable={isSelectable}
-              header={false}
-              className={drawingWidth}
-            >
-              {(table) => (
-                <>
-                  <InvoiceRow
-                    table={table}
-                    invoice={invoice}
-                    isSelectable={isSelectable}
-                    cardOpen={true}
-                    cardContainer={container}
-                  />
-                </>
-              )}
-            </SpecimenTable>
-          )}
-        </CardSpecimen>
+        <div className="**:data-[slot=preview-card-content]:w-52">
+          <CardSpecimen>
+            {(container) => (
+              <SpecimenTable
+                label="Invoice with its contact card"
+                isSelectable={isSelectable}
+                header={false}
+              >
+                {(table) => (
+                  <>
+                    <InvoiceRow
+                      table={table}
+                      invoice={invoice}
+                      isSelectable={isSelectable}
+                      cardOpen={true}
+                      cardContainer={container}
+                    />
+                  </>
+                )}
+              </SpecimenTable>
+            )}
+          </CardSpecimen>
+        </div>
       ),
     },
     {
@@ -845,7 +840,7 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       depth: 2,
       note: "Lines, Amount and Paid % right-aligned in tabular figures; Due says Overdue in medium weight",
       specimen: (
-        <span className="flex gap-4 text-sm tabular-nums">
+        <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm tabular-nums">
           <span>{lineCount}</span>
           <span>{formatAmount(invoice.amount)}</span>
           <Meter value={invoice.paid} max={1} format={paidFormat} aria-label="Paid" />
@@ -867,7 +862,7 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
           isSelectable={isSelectable}
           expanded
           header={false}
-          className={drawingWidth}
+          className="[&_*]:whitespace-normal"
         >
           {(table) => (
             <>
@@ -899,7 +894,7 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
               className="flex-wrap font-medium"
             />
           ) : null}
-          <div className={drawingWidth}>
+          <div className="[&_span]:whitespace-normal">
             <InvoicesFooter
               state={state}
               count={sampleInvoices.length}
@@ -916,7 +911,7 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       depth: 0,
       note: "Beside the table at lg and wider; under the peeked row below lg",
       specimen: (
-        <div className="w-64 rounded-lg border bg-card p-3 text-card-foreground text-sm">
+        <div className="w-full rounded-lg border bg-card p-3 text-card-foreground text-sm">
           <PeekContent invoice={invoice} onOpen={handleIgnore} onClose={handleIgnore} />
         </div>
       ),
@@ -927,8 +922,8 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       depth: 0,
       note: "Fixed to the bottom while any invoice is selected, on one row; Esc clears. Below 640px Clear is a cross and Export moves into the menu; below 384px the count is a number",
       specimen: (
-        <div className={cn(drawingWidth, "[zoom:0.48]")}>
-          <BarSpecimen label="Selected invoices" count={2} reminderCount={2} isWide />
+        <div className="[zoom:0.75]">
+          <BarSpecimen label="Selected invoices" count={2} reminderCount={2} isWide={false} />
         </div>
       ),
     },

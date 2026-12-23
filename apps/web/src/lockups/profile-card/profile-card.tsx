@@ -99,7 +99,7 @@ export function ProfileCard({
                   <CardAction
                     aria-label={label}
                     data-anchor={anchors?.email}
-                    data-popup-open={showActions ? "" : undefined}
+                    {...(showActions && { "data-popup-open": "" })}
                     onClick={() => {
                       window.location.href = `mailto:${profile.email}`
                     }}

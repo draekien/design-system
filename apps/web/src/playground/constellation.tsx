@@ -68,6 +68,8 @@ const maxScale = 2
 
 const readableScale = 0.6
 
+const maxWheelDelta = 25
+
 const fitPadding = 24
 
 const toolbarInset = 56
@@ -241,8 +243,8 @@ type Drag = { pointerId: number; x: number; y: number; view: View }
 
 /**
  * A component drawn at rest in the centre, its parts grouped by information rank in satellites
- * around it, beside a numbered parts list. The drawing fits its frame; the scroll wheel zooms,
- * a middle-button or touch drag pans, and the arrow, `+`, `-` and `0` keys do both from the
+ * around it, beside a numbered parts list. The drawing fits its frame; Ctrl or ⌘ with the scroll
+ * wheel zooms, a middle-button or touch drag pans, and the arrow, `+`, `-` and `0` keys do both from the
  * keyboard. Mark each centre part a link ends on with `data-anchor={n}`; pass `onStageChange` a
  * state setter to receive the stage element, which hover cards can render into.
  */
@@ -296,6 +298,10 @@ export function Constellation({
       if (element === null) {
         return
       }
+      const isZoom = event.ctrlKey || event.metaKey
+      if (!event.shiftKey && !isZoom) {
+        return
+      }
       event.preventDefault()
       const unit = event.deltaMode === 1 ? 16 : 1
       if (event.shiftKey) {
@@ -306,11 +312,10 @@ export function Constellation({
         return
       }
       const rect = element.getBoundingClientRect()
-      const delta = event.deltaY * unit
-      const factor = Math.exp(-delta * (event.ctrlKey ? 0.01 : 0.0015))
+      const delta = Math.max(-maxWheelDelta, Math.min(maxWheelDelta, event.deltaY * unit))
       setIsAnimated(false)
       setManualView(
-        zoomAt(viewRef.current, factor, {
+        zoomAt(viewRef.current, Math.exp(-delta * 0.01), {
           x: event.clientX - rect.left,
           y: event.clientY - rect.top,
         })
@@ -673,7 +678,7 @@ export function Constellation({
             className="rounded-md bg-background/90 max-sm:sr-only px-1.5 py-0.5 text-muted-foreground text-xs"
           >
             <span className="pointer-coarse:hidden group-has-[section:focus-visible]:hidden">
-              Scroll to zoom · Shift-scroll or middle-drag to pan
+              Ctrl/⌘ scroll to zoom · Middle-drag to pan
             </span>
             <span className="sr-only">
               . With the drawing or a panel focused, the arrow keys pan, plus and minus zoom, and 0
