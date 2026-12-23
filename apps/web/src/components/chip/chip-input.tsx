@@ -11,6 +11,7 @@ export function ChipInput(): React.ReactElement {
   const inputId = React.useId()
   const hintId = React.useId()
   const fieldRef = React.useRef<HTMLDivElement>(null)
+  const rowRef = React.useRef<HTMLDivElement>(null)
   const [status, setStatus] = React.useState("")
   const [open, setOpen] = React.useState(false)
   const isRemoving = React.useRef<boolean>(false)
@@ -32,7 +33,7 @@ export function ChipInput(): React.ReactElement {
     }
     setValue(next)
     if (added !== undefined) {
-      requestAnimationFrame(scrollFieldToEnd)
+      requestAnimationFrame(followCaret)
     }
   }
 
@@ -48,17 +49,23 @@ export function ChipInput(): React.ReactElement {
   }
 
   function scrollFieldTo(left: number) {
-    if (fieldRef.current !== null) {
-      fieldRef.current.scrollLeft = left
+    if (rowRef.current !== null) {
+      rowRef.current.scrollLeft = left
     }
   }
 
   function scrollFieldToEnd() {
-    scrollFieldTo(fieldRef.current?.scrollWidth ?? 0)
+    scrollFieldTo(rowRef.current?.scrollWidth ?? 0)
+  }
+
+  function followCaret() {
+    if (rowRef.current?.contains(document.activeElement)) {
+      scrollFieldToEnd()
+    }
   }
 
   function handleRemovePress() {
-    const left = fieldRef.current?.scrollLeft ?? 0
+    const left = rowRef.current?.scrollLeft ?? 0
     isRemoving.current = true
     queueMicrotask(() => {
       isRemoving.current = false
@@ -110,10 +117,14 @@ export function ChipInput(): React.ReactElement {
       >
         <Combobox.InputGroup
           ref={fieldRef}
-          onBlur={handleFieldBlur}
-          className="group/field flex min-h-8.5 cursor-text items-center gap-related overflow-x-auto overflow-y-hidden scroll-px-1 rounded-lg border border-control-border p-1 [scrollbar-width:none] has-[input:focus]:outline-2 has-[input:focus]:outline-ring has-[input:focus]:-outline-offset-1 pointer-coarse:min-h-hit-coarse pointer-coarse:gap-hit-coarse-gap pointer-coarse:py-2.5"
+          className="group/field flex min-h-8.5 cursor-text rounded-lg border border-control-border has-[input:focus]:outline-2 has-[input:focus]:outline-ring has-[input:focus]:-outline-offset-1 pointer-coarse:min-h-hit-coarse"
         >
-          <Combobox.Chips aria-label={value.length > 0 ? "Labels" : undefined} className="contents">
+          <Combobox.Chips
+            aria-label={value.length > 0 ? "Labels" : undefined}
+            ref={rowRef}
+            onBlur={handleFieldBlur}
+            className="flex min-w-0 flex-1 items-center gap-related overflow-x-auto overflow-y-hidden scroll-px-8 p-1 supports-[animation-timeline:scroll()]:scroll-fade-x supports-[animation-timeline:scroll()]:scroll-fade-8 [scrollbar-width:none] pointer-coarse:gap-hit-coarse-gap pointer-coarse:py-2.5"
+          >
             {value.map((label) => (
               <Combobox.Chip
                 key={label}

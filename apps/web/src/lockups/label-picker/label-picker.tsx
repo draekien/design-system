@@ -9,7 +9,14 @@ import { Chip, ChipAction, ChipMore, ChipName } from "@/components/chip.tsx"
 import { cn } from "@/lib/cn.ts"
 import { RetryLink } from "../../experiments/wireframe-parts.tsx"
 import { textLink } from "../lockup-styles.ts"
-import { fieldEdge, hintFooter, hintText, recordId, recordLabels } from "./label-picker-data.ts"
+import {
+  fieldEdge,
+  fieldRow,
+  hintFooter,
+  hintText,
+  recordId,
+  recordLabels,
+} from "./label-picker-data.ts"
 
 /** The centre parts a constellation connector ends on, by part number. */
 export type LabelPickerAnchors = Readonly<{
@@ -79,6 +86,7 @@ export function LabelPicker({
   const inputId = React.useId()
   const hintId = React.useId()
   const fieldRef = React.useRef<HTMLDivElement>(null)
+  const rowRef = React.useRef<HTMLDivElement>(null)
   const headingId = React.useId()
   const isRemoving = React.useRef<boolean>(false)
   const isWindowAway = React.useRef<boolean>(false)
@@ -104,22 +112,28 @@ export function LabelPicker({
     setStatus(changeOf(labels, next) ?? "")
     setLabels(next)
     if (next.length > labels.length) {
-      requestAnimationFrame(scrollFieldToEnd)
+      requestAnimationFrame(followCaret)
     }
   }
 
   function scrollFieldTo(left: number) {
-    if (fieldRef.current !== null) {
-      fieldRef.current.scrollLeft = left
+    if (rowRef.current !== null) {
+      rowRef.current.scrollLeft = left
     }
   }
 
   function scrollFieldToEnd() {
-    scrollFieldTo(fieldRef.current?.scrollWidth ?? 0)
+    scrollFieldTo(rowRef.current?.scrollWidth ?? 0)
+  }
+
+  function followCaret() {
+    if (rowRef.current?.contains(document.activeElement)) {
+      scrollFieldToEnd()
+    }
   }
 
   function handleRemovePress() {
-    const left = fieldRef.current?.scrollLeft ?? 0
+    const left = rowRef.current?.scrollLeft ?? 0
     isRemoving.current = true
     queueMicrotask(() => {
       isRemoving.current = false
@@ -215,7 +229,6 @@ export function LabelPicker({
         <Combobox.InputGroup
           ref={fieldRef}
           data-anchor={anchors?.field}
-          onBlur={handleFieldBlur}
           className={cn(
             fieldEdge,
             "group/field has-[input:focus]:outline-2 has-[input:focus]:outline-ring has-[input:focus]:-outline-offset-1",
@@ -224,7 +237,9 @@ export function LabelPicker({
         >
           <Combobox.Chips
             aria-label={labels.length > 0 ? `Labels on ${record.title}` : undefined}
-            className="contents"
+            ref={rowRef}
+            onBlur={handleFieldBlur}
+            className={fieldRow}
           >
             {labels.map((label, index) => (
               <Combobox.Chip
@@ -331,10 +346,12 @@ function LabelPickerLoading() {
     <div aria-busy="true" className="flex flex-col gap-related">
       <span className="text-muted-foreground text-sm">Labels</span>
       <span className={fieldEdge}>
-        {loadingWidths.map((width) => (
-          <span key={width} className={cn("h-6 shrink-0 rounded-sm bg-muted", width)} />
-        ))}
-        <span className="h-6 min-w-16 flex-1" />
+        <span className={fieldRow}>
+          {loadingWidths.map((width) => (
+            <span key={width} className={cn("h-6 shrink-0 rounded-sm bg-muted", width)} />
+          ))}
+          <span className="h-6 min-w-16 flex-1" />
+        </span>
       </span>
     </div>
   )

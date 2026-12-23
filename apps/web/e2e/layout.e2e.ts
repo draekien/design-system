@@ -366,7 +366,7 @@ it.describe("on a 320px touch screen", () => {
     }
 
     const loaded = await widths("loaded", "[data-slot=chip]")
-    const loading = await widths("loading", "[aria-busy=true] span > span:not(:last-child)")
+    const loading = await widths("loading", "[aria-busy=true] span > span > span:not(:last-child)")
 
     expect(loading).toHaveLength(loaded.length)
     for (const [index, width] of loading.entries()) {
@@ -429,7 +429,7 @@ it("keeps the label field on one row, scrolled to the caret while focused and to
   const input = page.getByRole("combobox", { name: "Labels" })
   const field = input.locator("xpath=ancestor::*[@role='group'][1]")
   const height = () => field.evaluate((element) => element.getBoundingClientRect().height)
-  const scrolled = () => field.evaluate((element) => element.scrollLeft)
+  const scrolled = () => input.locator("xpath=..").evaluate((element) => element.scrollLeft)
   const resting = await height()
 
   await input.focus()
@@ -457,7 +457,7 @@ it("scrolls a chip reached with the arrow keys fully into the field", async ({ p
   const cut = () =>
     page.evaluate(() => {
       const chip = document.activeElement
-      const field = chip?.closest("[role=group]")
+      const field = chip?.closest("[role=toolbar]")
       if (chip === null || field === null || field === undefined) {
         throw new Error("No chip has focus.")
       }
@@ -475,16 +475,41 @@ it("draws each narrow label field at its specimen's width", async ({ page }) => 
   await page.setViewportSize({ width: 1280, height: 900 })
   await openSettled(page, "/canvas/lockups/label-picker?view=states")
 
-  const narrow = page.getByText("240px: the row scrolls sideways").locator("xpath=..")
-  const sizes = await narrow
+  const field = page
+    .getByText("240px: the row scrolls sideways")
+    .locator("xpath=..")
     .getByRole("group")
     .first()
-    .evaluate((field) => ({
-      width: field.getBoundingClientRect().width,
-      scrolls: field.scrollWidth > field.clientWidth,
-    }))
+  const sizes = {
+    width: await field.evaluate((element) => element.getBoundingClientRect().width),
+    scrolls: await field.getByRole("toolbar").evaluate((row) => row.scrollWidth > row.clientWidth),
+  }
 
   expect(sizes).toEqual({ width: 240, scrolls: true })
+})
+
+it("fades only the edge of the label field that has labels past it", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 })
+  await openSettled(page, "/canvas/lockups/label-picker")
+  const input = page.getByRole("combobox", { name: "Labels" })
+  const row = input.locator("xpath=..")
+  const fades = () =>
+    row.evaluate((element) => {
+      const style = getComputedStyle(element)
+      return ["--scroll-fade-s", "--scroll-fade-e"].map(
+        (edge) => style.getPropertyValue(edge) !== "0px"
+      )
+    })
+  await expect.poll(fades).toEqual([false, true])
+
+  await input.click()
+  for (const name of ["Compliance", "Procurement", "Incident"]) {
+    await page.getByRole("option", { name }).click()
+  }
+  await expect.poll(fades).toEqual([true, false])
+
+  await page.keyboard.press("Tab")
+  await expect.poll(fades).toEqual([false, true])
 })
 
 it("keeps the label list and its key hint on screen when neither side of the field fits them", async ({

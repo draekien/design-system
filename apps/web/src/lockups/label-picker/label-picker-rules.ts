@@ -5,7 +5,7 @@ export const labelPickerRules: ReadonlyArray<Rule<StoryGoal<typeof labelPickerSt
   {
     rule: "The Labels field draws every label as a badge chip on one row that scrolls sideways.",
     detail:
-      "The Labels field draws the record's labels as badge chips, 8px apart, on one row, so its height never changes; labels past the edge are reached by scrolling the row or in the list. The row scrolls to the caret while focus is in the field and back to the first label when focus leaves.",
+      "The Labels field draws the record's labels as badge chips, 8px apart, on one row, so its height never changes, and the row fades at an edge that has labels past it; labels past the edge are reached by scrolling the row or in the list. The row scrolls to the caret while focus is in the field and back to the first label when focus leaves.",
     source:
       "Design rules: Goals (the top goal reads without opening anything); record-labels-rules.ts rule 1; badge chips (then named square) are the developer's answer, 2026-12-01; one scrolling row is the developer's answer, 2026-12-23",
     serves: "See the record's labels",

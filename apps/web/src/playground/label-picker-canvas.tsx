@@ -9,6 +9,7 @@ import { clipSpecimen } from "../experiments/clip-specimen.tsx"
 import { LabelPicker, LabelPickerLockup } from "../lockups/label-picker/label-picker.tsx"
 import {
   fieldEdge,
+  fieldRow,
   hintFooter,
   hintText,
   recordLabels,
@@ -48,24 +49,26 @@ function FieldDrawing({
     <span
       className={cn(fieldEdge, "w-full", focused && "outline-2 outline-ring -outline-offset-1")}
     >
-      {labels.map((label) => (
-        <Chip
-          key={label.name}
-          shape="badge"
-          className={cn(
-            "shrink-0",
-            focusedChip === label.name && "outline-2 outline-ring outline-offset-0"
-          )}
-        >
-          <ChipName>{label.name}</ChipName>
-          <ChipAction
-            label={`Remove ${label.name}`}
-            tabIndex={-1}
-            className={removable ? undefined : "invisible"}
-          />
-        </Chip>
-      ))}
-      <span className="h-6 min-w-16 flex-1 px-1 text-xs leading-6">{typed}</span>
+      <span className={fieldRow}>
+        {labels.map((label) => (
+          <Chip
+            key={label.name}
+            shape="badge"
+            className={cn(
+              "shrink-0",
+              focusedChip === label.name && "outline-2 outline-ring outline-offset-0"
+            )}
+          >
+            <ChipName>{label.name}</ChipName>
+            <ChipAction
+              label={`Remove ${label.name}`}
+              tabIndex={-1}
+              className={removable ? undefined : "invisible"}
+            />
+          </Chip>
+        ))}
+        <span className="h-6 min-w-16 flex-1 px-1 text-xs leading-6">{typed}</span>
+      </span>
     </span>
   )
 }
