@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "description": "Breaking: an icon-only button no longer accepts confirmation; open a popover or a dialog instead. Changed: an asking button reads Confirm and the verb instead of the question. A hold button renders its own Press and hold tooltip and reads Hold to and the verb while held; remove any tooltip you wrapped it in. Adds the tooltip registry dependency. A hold button announces the held label after an early release, and shows it while a pointer presses an asking button."
+  },
+  {
+    "date": "2026-12-23",
     "description": "Docs: the Hold and Confirm examples are chosen by what a person has to read before acting, not by how often the action is done. An action that needs a consequence stated or offers a choice takes an AlertDialog."
   },
   {

@@ -12,7 +12,7 @@ afterEach(() => {
 function VoidButton(
   options: Partial<UseConfirmActionOptions> & Pick<UseConfirmActionOptions, "onConfirm">
 ): React.ReactElement {
-  const confirm = useConfirmAction({ question: "Void 2 invoices?", ...options })
+  const confirm = useConfirmAction({ verb: "void", question: "Void 2 invoices?", ...options })
   return (
     <Button variant="destructive" {...confirm}>
       Void
@@ -29,7 +29,7 @@ describe("useConfirmAction", () => {
     expect(onConfirm).not.toHaveBeenCalled()
     expect(screen.getByRole("status").textContent).toBe("Void 2 invoices?")
 
-    await userEvent.click(screen.getByRole("button", { name: "Void 2 invoices?" }))
+    await userEvent.click(screen.getByRole("button", { name: "Confirm void" }))
     expect(onConfirm).toHaveBeenCalledOnce()
     expect(screen.getByRole("button", { name: "Void" })).toBeDefined()
   })
@@ -70,7 +70,7 @@ describe("useConfirmAction", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "Void" }))
     await userEvent.keyboard("{Escape}")
-    expect(screen.getByRole("button", { name: "Void 2 invoices?" })).toBeDefined()
+    expect(screen.getByRole("button", { name: "Confirm void" })).toBeDefined()
 
     await userEvent.keyboard("{Backspace}")
     expect(screen.getByRole("button", { name: "Void" })).toBeDefined()
@@ -109,7 +109,7 @@ describe("useConfirmAction", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Void" }), { detail: 0 })
     act(() => vi.advanceTimersByTime(8000))
-    fireEvent.click(screen.getByRole("button", { name: "Void 2 invoices?" }), { detail: 0 })
+    fireEvent.click(screen.getByRole("button", { name: "Confirm void" }), { detail: 0 })
 
     expect(onConfirm).toHaveBeenCalledOnce()
   })

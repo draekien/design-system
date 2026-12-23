@@ -3,11 +3,11 @@ import {
   type ConfirmActionKeys,
   type ConfirmActionProps,
   confirmActionKeys,
-  useConfirmAction,
+  useConfirmActionState,
 } from "@/hooks/use-confirm-action"
 import { createKeyDownHandler, matchesKey } from "@/hooks/use-key-bindings"
 
-/** The keys `useHoldAction` binds by default: holding Space or Enter holds, Esc stops the asking. */
+/** The keys `useHoldAction` binds by default: holding Space or Enter holds, Esc cancels a hold or stops the asking. */
 export const holdActionKeys = {
   hold: ["Space", "Enter"],
   cancel: confirmActionKeys.cancel,
@@ -18,6 +18,8 @@ export type HoldActionKeys = ConfirmActionKeys & { readonly hold: ReadonlyArray<
 
 /** Options for {@link useHoldAction}. */
 export type UseHoldActionOptions = {
+  /** The label's verb, such as `void`: while held, the button reads `Hold to void`. */
+  verb: string
   /** The question asked when a screen reader clicks, since it cannot hold, such as `Void invoice INV-2041?`. */
   question: string
   /** Runs once the button is held for `--transition-duration-hold`, or on a screen reader's second click. */
@@ -27,11 +29,17 @@ export type UseHoldActionOptions = {
 }
 
 /**
- * What {@link useHoldAction} returns: spread it on `Button`, which draws the hold fill and the
- * question from `confirmation`. On another element, take `confirmation` out and draw them yourself.
+ * What {@link useHoldAction} returns: spread it on a `Button` with a text label, which draws the
+ * tooltip, the hold fill and the held label from `confirmation`. On another element, take
+ * `confirmation` out and draw them yourself.
  */
 export type HoldActionProps = Omit<ConfirmActionProps, "confirmation"> & {
-  confirmation: { kind: "hold"; question: string; isAsking: boolean; isHolding: boolean }
+  confirmation: Omit<ConfirmActionProps["confirmation"], "kind"> & {
+    kind: "hold"
+    isHolding: boolean
+    /** True for 2 seconds after a press released before the hold finished. */
+    isHinting: boolean
+  }
   onPointerDown: (event: React.PointerEvent<HTMLElement>) => void
   onPointerUp: (event: React.PointerEvent<HTMLElement>) => void
   onPointerLeave: (event: React.PointerEvent<HTMLElement>) => void
@@ -39,6 +47,7 @@ export type HoldActionProps = Omit<ConfirmActionProps, "confirmation"> & {
 }
 
 const holdFallback = 1200
+const hintDuration = 2000
 
 function readHoldDuration(element: HTMLElement): number {
   const text = getComputedStyle(element).getPropertyValue("--transition-duration-hold").trim()
@@ -51,16 +60,35 @@ function readHoldDuration(element: HTMLElement): number {
 
 /**
  * Runs `onHold` only after the pointer, Space or Enter is held for `--transition-duration-hold`;
- * releasing early, dragging off or moving focus away cancels the hold. A screen reader's click,
+ * releasing early, dragging off, moving focus away or pressing Esc cancels the hold. A screen reader's click,
  * which cannot hold, asks `question` instead and runs `onHold` on the second click, as
- * `useConfirmAction` does. Name the hold in the button's label, such as `Hold to void INV-2041`.
+ * `useConfirmAction` does. Label the button with the action, such as `Void INV-2041`, never
+ * `Hold to`.
  */
-export function useHoldAction({ question, onHold, keys }: UseHoldActionOptions): HoldActionProps {
-  const confirm = useConfirmAction({ question, onConfirm: onHold, keys })
-  const [isHolding, setIsHolding] = React.useState(false)
+export function useHoldAction({
+  verb,
+  question,
+  onHold,
+  keys,
+}: UseHoldActionOptions): HoldActionProps {
+  const { props: asking, confirm } = useConfirmActionState({
+    verb,
+    question,
+    onConfirm: onHold,
+    keys,
+  })
+  const [phase, setPhase] = React.useState<"idle" | "holding" | "hinting">("idle")
   const timerRef = React.useRef<number | null>(null)
   const isKeyPressRef = React.useRef(false)
   const stopKeyReleaseRef = React.useRef<(() => void) | null>(null)
+
+  React.useEffect(() => {
+    if (phase !== "hinting") {
+      return
+    }
+    const timer = window.setTimeout(() => setPhase("idle"), hintDuration)
+    return () => window.clearTimeout(timer)
+  }, [phase])
 
   React.useEffect(
     () => () => {
@@ -78,19 +106,26 @@ export function useHoldAction({ question, onHold, keys }: UseHoldActionOptions):
     }
     timerRef.current = window.setTimeout(() => {
       timerRef.current = null
-      setIsHolding(false)
-      onHold()
+      setPhase("idle")
+      confirm()
     }, readHoldDuration(element))
-    setIsHolding(true)
+    setPhase("holding")
   }
 
   function endHold() {
     if (timerRef.current === null) {
-      return
+      return false
     }
     window.clearTimeout(timerRef.current)
     timerRef.current = null
-    setIsHolding(false)
+    setPhase("idle")
+    return true
+  }
+
+  function releaseHold() {
+    if (endHold()) {
+      setPhase("hinting")
+    }
   }
 
   function stopKeyRelease() {
@@ -108,7 +143,7 @@ export function useHoldAction({ question, onHold, keys }: UseHoldActionOptions):
         return
       }
       stopKeyRelease()
-      endHold()
+      releaseHold()
       window.setTimeout(() => {
         isKeyPressRef.current = false
       })
@@ -129,23 +164,42 @@ export function useHoldAction({ question, onHold, keys }: UseHoldActionOptions):
     },
   ])
 
+  const abort = createKeyDownHandler([
+    {
+      keys: keys?.cancel ?? holdActionKeys.cancel,
+      when: () => timerRef.current !== null,
+      run: (event) => {
+        event.stopPropagation()
+        endHold()
+      },
+    },
+  ])
+
   return {
-    confirmation: { ...confirm.confirmation, kind: "hold", isHolding },
+    confirmation: {
+      ...asking.confirmation,
+      kind: "hold",
+      isHolding: phase === "holding",
+      isHinting: phase === "hinting",
+    },
     onClick: (event) => {
       if (event.detail > 0 || isKeyPressRef.current) {
         return
       }
-      confirm.onClick(event)
+      setPhase((current) => (current === "hinting" ? "idle" : current))
+      asking.onClick(event)
     },
     onKeyDown: (event) => {
-      confirm.onKeyDown(event)
+      abort(event)
+      asking.onKeyDown(event)
       hold(event)
     },
     onBlur: (event) => {
       endHold()
+      setPhase("idle")
       stopKeyRelease()
       isKeyPressRef.current = false
-      confirm.onBlur(event)
+      asking.onBlur(event)
     },
     onPointerDown: (event) => {
       const element = event.currentTarget
@@ -157,7 +211,7 @@ export function useHoldAction({ question, onHold, keys }: UseHoldActionOptions):
         startHold(element)
       }
     },
-    onPointerUp: endHold,
+    onPointerUp: releaseHold,
     onPointerLeave: endHold,
     onPointerCancel: endHold,
   }

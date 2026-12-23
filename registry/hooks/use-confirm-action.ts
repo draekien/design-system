@@ -13,7 +13,9 @@ export type ConfirmActionKeys = {
 
 /** Options for {@link useConfirmAction}. */
 export type UseConfirmActionOptions = {
-  /** The question the button shows after the first press, such as `Remove Priya Shah?`. */
+  /** The label's verb, such as `remove`: after the first press the button reads `Confirm remove`. */
+  verb: string
+  /** What screen readers hear after the first press, such as `Remove Priya Shah?`. */
   question: string
   /** Runs on the second press, while the button asks. */
   onConfirm: () => void
@@ -24,11 +26,12 @@ export type UseConfirmActionOptions = {
 }
 
 /**
- * What {@link useConfirmAction} returns: spread it on `Button`, which draws the question from
- * `confirmation`. On another element, take `confirmation` out and draw the question yourself.
+ * What {@link useConfirmAction} returns: spread it on a `Button` with a text label, which draws
+ * `Confirm` and the verb from `confirmation`. On another element, take `confirmation` out and draw
+ * them yourself.
  */
 export type ConfirmActionProps = {
-  confirmation: { kind: "press"; question: string; isAsking: boolean }
+  confirmation: { kind: "press"; verb: string; question: string; isAsking: boolean }
   onClick: (event: React.MouseEvent<HTMLElement>) => void
   onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => void
   onBlur: (event: React.FocusEvent<HTMLElement>) => void
@@ -48,12 +51,18 @@ function isRepeatedActivation(event: React.KeyboardEvent): boolean {
  * reader stays until focus leaves. A double-click never confirms, and a held Enter or Space does
  * not repeat into a confirm.
  */
-export function useConfirmAction({
+export function useConfirmAction(options: UseConfirmActionOptions): ConfirmActionProps {
+  return useConfirmActionState(options).props
+}
+
+/** `useConfirmAction` with `confirm`, which stops the asking and runs `onConfirm`, for a hook built on it. */
+export function useConfirmActionState({
+  verb,
   question,
   onConfirm,
   timeout = defaultTimeout,
   keys,
-}: UseConfirmActionOptions): ConfirmActionProps {
+}: UseConfirmActionOptions): { props: ConfirmActionProps; confirm: () => void } {
   const [asking, setAsking] = React.useState<Asking>("no")
   const isAsking = asking !== "no"
 
@@ -65,19 +74,25 @@ export function useConfirmAction({
     return () => window.clearTimeout(timer)
   }, [asking, timeout])
 
+  const stopAsking = () => setAsking("no")
+  const confirm = () => {
+    stopAsking()
+    onConfirm()
+  }
+
   const cancel = createKeyDownHandler([
     {
       keys: keys?.cancel ?? confirmActionKeys.cancel,
       when: () => isAsking,
       run: (event) => {
         event.stopPropagation()
-        setAsking("no")
+        stopAsking()
       },
     },
   ])
 
-  return {
-    confirmation: { kind: "press", question, isAsking },
+  const props: ConfirmActionProps = {
+    confirmation: { kind: "press", verb, question, isAsking },
     onClick: (event) => {
       if (!isAsking) {
         setAsking(event.detail > 0 ? "until-timeout" : "until-blur")
@@ -86,8 +101,7 @@ export function useConfirmAction({
       if (event.detail > 1) {
         return
       }
-      setAsking("no")
-      onConfirm()
+      confirm()
     },
     onKeyDown: (event) => {
       if (isRepeatedActivation(event)) {
@@ -96,6 +110,7 @@ export function useConfirmAction({
       }
       cancel(event)
     },
-    onBlur: () => setAsking("no"),
+    onBlur: stopAsking,
   }
+  return { props, confirm }
 }

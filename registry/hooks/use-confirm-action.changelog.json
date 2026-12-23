@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "description": "Breaking: useConfirmAction requires verb, such as remove, and Button reads Confirm remove after the first press instead of showing question, which screen readers still hear. Added: useConfirmActionState, for a hook built on this one."
+  },
+  {
+    "date": "2026-12-23",
     "description": "Docs: use a hold or a confirm when the label and the surface say everything a person needs, not by how often the action is done; a consequence or a choice takes a dialog."
   },
   {

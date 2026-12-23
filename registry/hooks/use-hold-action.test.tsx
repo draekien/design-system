@@ -1,4 +1,5 @@
-import { act, fireEvent, render, screen } from "@testing-library/react"
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
 import * as React from "react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { Button } from "@/components/button.tsx"
@@ -8,19 +9,33 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-function HoldToVoid(
-  options: Partial<UseHoldActionOptions> & Pick<UseHoldActionOptions, "onHold">
-): React.ReactElement {
-  const hold = useHoldAction({ question: "Void 2 invoices?", ...options })
+function HoldToVoid({
+  disabled,
+  loading,
+  focusableWhenDisabled,
+  ...options
+}: Partial<UseHoldActionOptions> &
+  Pick<UseHoldActionOptions, "onHold"> & {
+    disabled?: boolean
+    loading?: boolean
+    focusableWhenDisabled?: boolean
+  }): React.ReactElement {
+  const hold = useHoldAction({ verb: "void", question: "Void 2 invoices?", ...options })
   return (
-    <Button variant="destructive" {...hold}>
-      Hold to void
+    <Button
+      variant="destructive"
+      disabled={disabled}
+      loading={loading}
+      focusableWhenDisabled={focusableWhenDisabled}
+      {...hold}
+    >
+      Void invoices
     </Button>
   )
 }
 
 function holdButton(): HTMLElement {
-  return screen.getByRole("button", { name: "Hold to void" })
+  return screen.getByRole("button", { name: "Void invoices" })
 }
 
 describe("useHoldAction", () => {
@@ -90,15 +105,7 @@ describe("useHoldAction", () => {
   it("does not start a hold while the button is disabled", () => {
     vi.useFakeTimers()
     const onHold = vi.fn()
-    function Disabled(): React.ReactElement {
-      const hold = useHoldAction({ question: "Void 2 invoices?", onHold })
-      return (
-        <Button disabled focusableWhenDisabled {...hold}>
-          Hold to void
-        </Button>
-      )
-    }
-    render(<Disabled />)
+    render(<HoldToVoid disabled focusableWhenDisabled onHold={onHold} />)
 
     fireEvent.pointerDown(holdButton(), { button: 0, pointerType: "mouse" })
     fireEvent.keyDown(holdButton(), { key: " " })
@@ -110,19 +117,12 @@ describe("useHoldAction", () => {
   it("cancels a key hold released after the button turned disabled", () => {
     vi.useFakeTimers()
     const onHold = vi.fn()
-    function Toggled({ disabled }: { disabled: boolean }): React.ReactElement {
-      const hold = useHoldAction({ question: "Void 2 invoices?", onHold })
-      return (
-        <Button disabled={disabled} focusableWhenDisabled {...hold}>
-          Hold to void
-        </Button>
-      )
-    }
-    const { rerender } = render(<Toggled disabled={false} />)
+    const { rerender } = render(<HoldToVoid focusableWhenDisabled onHold={onHold} />)
+    const button = holdButton()
 
-    fireEvent.keyDown(holdButton(), { key: " " })
-    rerender(<Toggled disabled />)
-    fireEvent.keyUp(holdButton(), { key: " " })
+    fireEvent.keyDown(button, { key: " " })
+    rerender(<HoldToVoid disabled focusableWhenDisabled onHold={onHold} />)
+    fireEvent.keyUp(button, { key: " " })
     act(() => vi.advanceTimersByTime(1200))
 
     expect(onHold).not.toHaveBeenCalled()
@@ -132,11 +132,15 @@ describe("useHoldAction", () => {
     vi.useFakeTimers()
     function Busy(): React.ReactElement {
       const [isBusy, setIsBusy] = React.useState(false)
-      const hold = useHoldAction({ question: "Void 2 invoices?", onHold: () => setIsBusy(true) })
+      const hold = useHoldAction({
+        verb: "void",
+        question: "Void 2 invoices?",
+        onHold: () => setIsBusy(true),
+      })
       return (
         <>
           <Button loading={isBusy} {...hold}>
-            Hold to void
+            Void invoices
           </Button>
           <button type="button" onClick={() => setIsBusy(false)}>
             Done
@@ -201,7 +205,7 @@ describe("useHoldAction", () => {
     expect(onHold).not.toHaveBeenCalled()
     expect(screen.getByRole("status").textContent).toBe("Void 2 invoices?")
 
-    fireEvent.click(screen.getByRole("button", { name: "Void 2 invoices?" }), { detail: 0 })
+    fireEvent.click(screen.getByRole("button", { name: "Confirm void" }), { detail: 0 })
     expect(onHold).toHaveBeenCalledOnce()
   })
 
@@ -214,5 +218,143 @@ describe("useHoldAction", () => {
     fireEvent.click(button, { detail: 0 })
 
     expect(screen.getByRole("status").textContent).toBe("Void 2 invoices?")
+  })
+
+  it("reads Hold to and the verb while held", () => {
+    vi.useFakeTimers()
+    render(<HoldToVoid onHold={vi.fn()} />)
+    const button = holdButton()
+
+    fireEvent.pointerDown(button, { button: 0, pointerType: "mouse" })
+
+    expect(screen.getByRole("button", { name: "Hold to void" })).toBe(button)
+  })
+
+  it.each([
+    [
+      "the pointer",
+      (button: HTMLElement) => fireEvent.pointerDown(button, { button: 0 }),
+      (button: HTMLElement) => fireEvent.pointerUp(button, { button: 0 }),
+    ],
+    [
+      "a key",
+      (button: HTMLElement) => fireEvent.keyDown(button, { key: " " }),
+      (button: HTMLElement) => fireEvent.keyUp(button, { key: " " }),
+    ],
+  ])("keeps the held label for 2 seconds after %s is released early", (_case, press, release) => {
+    vi.useFakeTimers()
+    render(<HoldToVoid onHold={vi.fn()} />)
+    const button = holdButton()
+    press(button)
+
+    release(button)
+    act(() => vi.advanceTimersByTime(1999))
+    expect(screen.getByRole("button", { name: "Hold to void" })).toBe(button)
+    act(() => vi.advanceTimersByTime(1))
+
+    expect(holdButton()).toBe(button)
+  })
+
+  it.each([
+    ["dragged off", (button: HTMLElement) => fireEvent.pointerLeave(button)],
+    ["cancelled by the browser", (button: HTMLElement) => fireEvent.pointerCancel(button)],
+  ])("returns to its resting label at once when %s", (_case, end) => {
+    vi.useFakeTimers()
+    render(<HoldToVoid onHold={vi.fn()} />)
+    const button = holdButton()
+    fireEvent.pointerDown(button, { button: 0, pointerType: "mouse" })
+
+    end(button)
+
+    expect(holdButton()).toBe(button)
+  })
+
+  it("says Press and hold on keyboard focus, and stops saying it while held", async () => {
+    render(<HoldToVoid onHold={vi.fn()} />)
+    const button = holdButton()
+
+    await userEvent.tab()
+    expect(await screen.findByText("Press and hold")).toBeTruthy()
+    fireEvent.keyDown(button, { key: " " })
+
+    await waitFor(() => expect(screen.queryByText("Press and hold")).toBeNull())
+  })
+
+  it.each([{ loading: true }, { disabled: true, focusableWhenDisabled: true }])(
+    "says nothing about holding on a button that cannot be held: %o",
+    async (props) => {
+      vi.useFakeTimers({ shouldAdvanceTime: true })
+      render(<HoldToVoid {...props} onHold={vi.fn()} />)
+
+      await userEvent.tab()
+      act(() => vi.advanceTimersByTime(400))
+
+      expect(screen.queryByText("Press and hold")).toBeNull()
+    }
+  )
+
+  it.each([
+    ["Space", (button: HTMLElement) => fireEvent.keyDown(button, { key: " " })],
+    ["the pointer", (button: HTMLElement) => fireEvent.pointerDown(button, { button: 0 })],
+  ])("cancels a hold by %s on Esc", (_case, start) => {
+    vi.useFakeTimers()
+    const onHold = vi.fn()
+    render(<HoldToVoid onHold={onHold} />)
+    const button = holdButton()
+    start(button)
+
+    fireEvent.keyDown(button, { key: "Escape" })
+    act(() => vi.advanceTimersByTime(1200))
+
+    expect(onHold).not.toHaveBeenCalled()
+    expect(holdButton()).toBe(button)
+  })
+
+  it("stops asking once a hold completes", () => {
+    vi.useFakeTimers()
+    const onHold = vi.fn()
+    render(<HoldToVoid onHold={onHold} />)
+    const button = holdButton()
+    fireEvent.click(button)
+
+    fireEvent.pointerDown(button, { button: 0 })
+    act(() => vi.advanceTimersByTime(1200))
+    fireEvent.pointerUp(button, { button: 0 })
+    fireEvent.click(button)
+
+    expect(onHold).toHaveBeenCalledOnce()
+    expect(screen.getByRole("status").textContent).toBe("Void 2 invoices?")
+  })
+
+  it("says to hold when the pointer is pressed briefly while it asks", () => {
+    vi.useFakeTimers()
+    render(<HoldToVoid onHold={vi.fn()} />)
+    const button = holdButton()
+    fireEvent.click(button)
+
+    fireEvent.pointerDown(button, { button: 0 })
+    fireEvent.pointerUp(button, { button: 0 })
+    fireEvent.click(button, { detail: 1 })
+
+    expect(screen.getByRole("button", { name: "Hold to void" })).toBe(button)
+    act(() => vi.advanceTimersByTime(2000))
+    expect(screen.getByRole("button", { name: "Confirm void" })).toBe(button)
+  })
+
+  it("announces the held label after an early release", () => {
+    vi.useFakeTimers()
+    render(<HoldToVoid onHold={vi.fn()} />)
+    const button = holdButton()
+
+    fireEvent.keyDown(button, { key: " " })
+    fireEvent.keyUp(button, { key: " " })
+
+    expect(screen.getByRole("status").textContent).toBe("Hold to void")
+  })
+
+  it("keeps the button's data-slot under the tooltip", () => {
+    render(<HoldToVoid onHold={vi.fn()} />)
+
+    expect(holdButton().getAttribute("data-slot")).toBe("button")
   })
 })

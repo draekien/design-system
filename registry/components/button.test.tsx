@@ -6,6 +6,20 @@ import { Button, ButtonAddon } from "@/components/button.tsx"
 import { Figure } from "@/components/figure.tsx"
 
 describe("Button", () => {
+  it("takes no confirmation at an icon size", () => {
+    const confirmation = {
+      kind: "press",
+      verb: "void",
+      question: "Void?",
+      isAsking: false,
+    } as const
+
+    // @ts-expect-error an icon-only button takes neither hook
+    render(<Button size="icon" aria-label="Void invoice" confirmation={confirmation} />)
+
+    expect(screen.getByRole("button", { name: "Void invoice" })).toBeTruthy()
+  })
+
   it("runs its action when pressed", async () => {
     const onClick = vi.fn()
     render(<Button onClick={onClick}>Send reminder</Button>)
