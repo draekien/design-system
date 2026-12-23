@@ -171,6 +171,11 @@
         "name": "hide",
         "value": "40rem",
         "purpose": "Container width below which a list row or table column marked to hide disappears."
+      },
+      {
+        "name": "bar-abbreviate",
+        "value": "24rem",
+        "purpose": "Width below which the selection bar draws its count as a number without the word selected."
       }
     ]
   },
@@ -187,7 +192,7 @@
       "name": "Ghost Button",
       "kind": "button",
       "refersTo": "button-ghost",
-      "description": "An action with no fill or edge, such as Clear in a selection bar; hover and press lay the text colour over it at 4% and 7%.",
+      "description": "An action with no fill or edge, such as Send reminder in a selection bar; hover and press lay the text colour over it at 4% and 7%, and it stays ghost while it asks or is held.",
       "html": "<button class=\"ds-btn-ghost\">Clear</button>",
       "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid transparent; border-radius: calc(var(--radius) * 0.6); background: transparent; color: var(--foreground); font: 500 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; } .ds-btn-ghost:hover { background: color-mix(in oklab, currentColor 4%, transparent); } .ds-btn-ghost:active { background: color-mix(in oklab, currentColor 7%, transparent); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }"
     },
@@ -315,9 +320,9 @@
       "name": "Selection Bar",
       "kind": "custom",
       "refersTo": "selection-bar",
-      "description": "Floats at the bottom while records are selected: the count, at most two actions, a more menu and Clear, padded 4px with the lg radius (10px).",
-      "html": "<section class=\"ds-bar\" aria-label=\"Selected invoices\"><span class=\"ds-bar-count\">2 selected</span><span class=\"ds-bar-divider\" aria-hidden=\"true\"></span><button class=\"ds-bar-btn\">Send reminder</button><button class=\"ds-bar-btn\">Export</button><span class=\"ds-bar-divider\" aria-hidden=\"true\"></span><button class=\"ds-bar-btn ds-bar-clear\">Clear</button></section>",
-      "css": ".ds-bar { display: inline-flex; align-items: center; padding: 4px; border: 1px solid var(--border); border-radius: var(--radius-lg, var(--radius)); background: var(--background); box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 10px 28px -8px rgb(0 0 0 / 0.18); font: 400 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-bar-count { padding: 0 10px; font-variant-numeric: tabular-nums; } .ds-bar-divider { width: 1px; height: 16px; margin: 0 4px; background: var(--border); } .ds-bar-btn { min-height: 32px; padding: 0 10px; border: 0; border-radius: calc(var(--radius) * 0.6); background: transparent; color: var(--foreground); font: inherit; font-weight: 500; cursor: pointer; } .ds-bar-btn:hover { background: var(--muted); } .ds-bar-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; } .ds-bar-clear { color: var(--muted-foreground); } .ds-bar-clear:hover { color: var(--foreground); }"
+      "description": "Floats at the bottom while records are selected, on one row: the count, at most two ghost actions, a more menu and Clear, padded 4px with the lg radius (10px). Below 40rem Clear is a cross; below 24rem the count is a bare number.",
+      "html": "<section class=\"ds-bar\" aria-label=\"Selected invoices\"><span class=\"ds-bar-count\">2<span class=\"ds-bar-word\"> selected</span></span><span class=\"ds-bar-divider\" aria-hidden=\"true\"></span><button class=\"ds-bar-btn\">Send reminder</button><button class=\"ds-bar-btn\">Export</button><span class=\"ds-bar-divider\" aria-hidden=\"true\"></span><button class=\"ds-bar-btn ds-bar-clear\">Clear</button></section>",
+      "css": ".ds-bar { display: inline-flex; align-items: center; padding: 4px; border: 1px solid var(--border); border-radius: var(--radius-lg, var(--radius)); background: var(--background); box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 10px 28px -8px rgb(0 0 0 / 0.18); font: 400 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-bar-count { padding: 0 10px; font-variant-numeric: tabular-nums; } .ds-bar-divider { width: 1px; height: 16px; margin: 0 4px; background: var(--border); } .ds-bar-btn { min-height: 32px; padding: 0 10px; border: 0; border-radius: calc(var(--radius) * 0.6); background: transparent; color: var(--foreground); font: inherit; font-weight: 500; cursor: pointer; } .ds-bar-btn:hover { background: var(--muted); } .ds-bar-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; } .ds-bar-clear { color: var(--muted-foreground); } .ds-bar-clear:hover { color: var(--foreground); } .ds-bar { gap: var(--spacing-run, 2px); white-space: nowrap; } @media (max-width: 24rem) { .ds-bar-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .ds-bar-count { padding: 0 8px; } }"
     },
     {
       "name": "Card",

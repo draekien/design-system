@@ -1,5 +1,3 @@
-import { Mail01Icon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { useNavigate } from "@tanstack/react-router"
 import {
   type SampleInvoice,
@@ -7,9 +5,14 @@ import {
   sampleInvoices,
 } from "@workspace/fixtures/invoices.ts"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
-import { Button, ButtonAddon } from "@workspace/registry/components/button.tsx"
-import { Figure } from "@workspace/registry/components/figure.tsx"
+import { Button } from "@workspace/registry/components/button.tsx"
 import { Meter } from "@workspace/registry/components/meter.tsx"
+import {
+  SelectionBar,
+  SelectionBarAction,
+  SelectionBarActions,
+  SelectionBarMenu,
+} from "@workspace/registry/components/selection-bar.tsx"
 import {
   Table,
   TableBody,
@@ -22,11 +25,12 @@ import {
   TableRowSelect,
 } from "@workspace/registry/components/table.tsx"
 import * as React from "react"
-import type { ConfirmActionProps } from "@/hooks/use-confirm-action.ts"
 import { type TreegridRowState, useTreegridGroupRow, useTreegridRow } from "@/hooks/use-treegrid.ts"
 import { cn } from "@/lib/cn.ts"
 import { clipSpecimen } from "../experiments/clip-specimen.tsx"
 import { type ActionResult, ActionResultLine } from "../lockups/action-result.tsx"
+import { InvoiceMenuItems } from "../lockups/comparison-table/invoice-menu-items.tsx"
+import { reminderAddon } from "../lockups/comparison-table/reminder-addon.tsx"
 import {
   DueText,
   type GroupAnchors,
@@ -40,9 +44,6 @@ import {
   LoadingGroupRow,
   LoadingInvoiceRow,
   PeekContent,
-  SelectionBarBody,
-  SelectionMenuButtonDrawing,
-  SelectionMenuDrawing,
   TableLockup,
   TableParts,
 } from "../lockups/comparison-table/table-lockup.tsx"
@@ -61,6 +62,7 @@ import {
 import { tableParts } from "../lockups/comparison-table/table-parts.ts"
 import { controlCell, tableSurface } from "../lockups/comparison-table/table-styles.ts"
 import { type TableWiring, useTableWiring } from "../lockups/comparison-table/table-wiring.ts"
+import { useIsWide } from "../lockups/comparison-table/use-is-wide.ts"
 import { randomInvoices } from "../lockups/record-list/random-records.ts"
 import { CardSpecimen } from "./card-specimen.tsx"
 import {
@@ -78,12 +80,14 @@ const reversibleResult: ActionResult = {
   undone: "Removed the payment from 2 invoices",
 }
 
-const askingRemind: ConfirmActionProps = {
-  confirmation: { kind: "press", verb: "send", question: "Send 2 reminders?", isAsking: true },
-  onClick: handleIgnore,
-  onKeyDown: handleIgnore,
-  onBlur: handleIgnore,
-}
+const holdingRemind = {
+  kind: "hold",
+  verb: "send",
+  question: "Send 2 reminders?",
+  isAsking: false,
+  isHolding: true,
+  isHinting: false,
+} as const
 
 function handleIgnore() {
   return undefined
@@ -228,6 +232,7 @@ function StatesView({
   isSelectable: boolean
   isExpandable: boolean
 }) {
+  const isViewportWide = useIsWide()
   const { group, invoice } = drawingSubject
   switch (state) {
     case "error":
@@ -295,27 +300,21 @@ function StatesView({
             <StatesSection title="Selection bar">
               <div className="grid gap-4">
                 {barSpecimens.map((specimen) => (
-                  <div key={specimen.label} className="flex flex-col items-start gap-1.5">
+                  <div key={specimen.label} className={cn("flex flex-col gap-1.5", specimen.width)}>
                     <p className="text-muted-foreground text-xs">{specimen.label}</p>
-                    <SelectionBarBody
+                    <BarSpecimen
+                      label={`Selected invoices, ${specimen.label.toLowerCase()}`}
                       count={specimen.count}
                       reminderCount={specimen.reminderCount}
-                      isWide={specimen.isWide}
-                      menu={<SelectionMenuButtonDrawing />}
-                      onClear={handleIgnore}
+                      isWide={specimen.isWide && isViewportWide}
+                      isHeld={specimen.isHeld}
+                      isRunning={"isRunning" in specimen}
                     />
                   </div>
                 ))}
                 <div className="flex flex-col items-start gap-1.5">
-                  <p className="text-muted-foreground text-xs">Send reminder pressed once</p>
-                  <SelectionBarBody
-                    count={2}
-                    reminderCount={2}
-                    isWide
-                    menu={<SelectionMenuButtonDrawing />}
-                    onClear={handleIgnore}
-                    remind={askingRemind}
-                  />
+                  <p className="text-muted-foreground text-xs">Menu open</p>
+                  <DrawnMenu count={2} />
                 </div>
                 <div className="flex flex-col items-start gap-1.5">
                   <p className="text-muted-foreground text-xs">After Record payment</p>
@@ -366,10 +365,111 @@ function StatesView({
 }
 
 const barSpecimens = [
-  { label: "Sent invoices selected", count: 2, reminderCount: 2, isWide: true },
-  { label: "Only paid or draft invoices selected", count: 1, reminderCount: 0, isWide: true },
-  { label: "Below sm", count: 3, reminderCount: 2, isWide: false },
+  {
+    label: "Sent invoices selected",
+    count: 2,
+    reminderCount: 2,
+    isWide: true,
+    isHeld: false,
+    width: "w-full",
+  },
+  {
+    label: "Only paid or draft invoices selected",
+    count: 1,
+    reminderCount: 0,
+    isWide: true,
+    isHeld: false,
+    width: "w-full",
+  },
+  {
+    label: "Send reminder held",
+    count: 2,
+    reminderCount: 2,
+    isWide: true,
+    isHeld: true,
+    width: "w-full",
+  },
+  {
+    label: "Reminder sending",
+    count: 2,
+    reminderCount: 2,
+    isWide: true,
+    isHeld: false,
+    isRunning: true,
+    width: "w-full",
+  },
+  {
+    label: "Narrower than 640px: Clear is a cross and Export moves into the menu",
+    count: 3,
+    reminderCount: 2,
+    isWide: false,
+    isHeld: false,
+    width: "w-full max-w-[30rem]",
+  },
+  {
+    label: "Narrower than 384px: the count is a number",
+    count: 3,
+    reminderCount: 2,
+    isWide: false,
+    isHeld: false,
+    width: "w-full max-w-[20rem]",
+  },
 ] as const
+
+function BarSpecimen({
+  label,
+  count,
+  reminderCount,
+  isWide,
+  isHeld = false,
+  isRunning = false,
+}: {
+  label: string
+  count: number
+  reminderCount: number
+  isWide: boolean
+  isHeld?: boolean
+  isRunning?: boolean
+}) {
+  return (
+    <SelectionBar
+      count={count}
+      label={label}
+      clearShortcut="Escape"
+      onClear={handleIgnore}
+      pending={isRunning}
+      className="static w-full *:justify-start *:px-0!"
+    >
+      <SelectionBarActions>
+        <SelectionBarAction
+          loading={isRunning}
+          disabled={reminderCount === 0}
+          confirmation={isHeld ? holdingRemind : undefined}
+        >
+          Send reminder
+          {reminderAddon(reminderCount)}
+        </SelectionBarAction>
+        {isWide ? <SelectionBarAction>Export</SelectionBarAction> : null}
+      </SelectionBarActions>
+      <SelectionBarMenu>
+        <InvoiceMenuItems count={count} />
+      </SelectionBarMenu>
+    </SelectionBar>
+  )
+}
+
+function DrawnMenu({ count }: { count: number }) {
+  const [container, setContainer] = React.useState<HTMLDivElement | null>(null)
+  return (
+    <div ref={setContainer} inert className="relative flex h-40 w-52 items-end justify-end">
+      {container === null ? null : (
+        <SelectionBarMenu open modal={false} container={container}>
+          <InvoiceMenuItems count={count} />
+        </SelectionBarMenu>
+      )}
+    </div>
+  )
+}
 
 function ChildRows({
   table,
@@ -825,15 +925,11 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       key: "bar",
       name: "Selection bar",
       depth: 0,
-      note: "Fixed to the bottom while any invoice is selected; Esc clears; below sm, Export moves into the menu",
+      note: "Fixed to the bottom while any invoice is selected, on one row; Esc clears. Below 640px Clear is a cross and Export moves into the menu; below 384px the count is a number",
       specimen: (
-        <SelectionBarBody
-          count={2}
-          reminderCount={2}
-          isWide
-          menu={<SelectionMenuButtonDrawing />}
-          onClear={handleIgnore}
-        />
+        <div className={cn(drawingWidth, "[zoom:0.48]")}>
+          <BarSpecimen label="Selected invoices" count={2} reminderCount={2} isWide />
+        </div>
       ),
     },
     {
@@ -841,25 +937,22 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       name: "Selection menu",
       depth: 1,
       note: "Base UI Menu: arrow keys, typeahead, Esc returns focus. Record payment runs at once and can be undone; Void is last, after a divider, and asks in a dialog",
-      specimen: <SelectionMenuDrawing count={2} />,
+      specimen: <DrawnMenu count={2} />,
     },
     {
       key: "reminderCount",
       name: "Reminder count",
       depth: 1,
-      note: "ButtonAddon after Send reminder: the selected sent invoices, so the reminders it sends; at 0 the button is disabled. The first press asks: the button reads Confirm send",
+      note: "ButtonAddon after Send reminder: the selected sent invoices, so the reminders it sends; at 0 the button is disabled. While it is held the button reads Hold to send and keeps the count",
       specimen: (
         <div className="flex flex-col items-start gap-run">
           <Button variant="ghost">
             Send reminder
-            <ButtonAddon>
-              <HugeiconsIcon icon={Mail01Icon} />
-              <Figure value={2} />
-              <span className="sr-only">reminders</span>
-            </ButtonAddon>
+            {reminderAddon(2)}
           </Button>
-          <Button variant="ghost" {...askingRemind}>
+          <Button variant="ghost" confirmation={holdingRemind}>
             Send reminder
+            {reminderAddon(2)}
           </Button>
         </div>
       ),

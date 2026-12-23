@@ -1,4 +1,5 @@
 import * as React from "react"
+import { matchesKey } from "@/hooks/use-key-bindings"
 import { type Subscribable, useControllableStore, useStoreValue } from "@/hooks/use-store"
 
 /** The keys the design rules give selection: X or Shift+Space toggles, Esc clears. */
@@ -113,5 +114,46 @@ export function useSelectionCheckbox(
     checked: values.length > 0 && count === values.length,
     indeterminate: count > 0 && count < values.length,
     onCheckedChange: () => selection.toggle(values),
+  }
+}
+
+/** Options for {@link useSelectionClear}. */
+export type UseSelectionClearOptions = {
+  onClear: () => void
+  /** Replaces the keys that clear, in `aria-keyshortcuts` syntax; pass `[]` to bind none. */
+  keys?: ReadonlyArray<string> | undefined
+}
+
+/** What {@link useSelectionClear} returns: spread it on a `SelectionBar`. */
+export type SelectionClearProps = {
+  onClear: () => void
+  onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => void
+  clearShortcut: string | undefined
+}
+
+/**
+ * Clears on Esc from any control inside the element you spread it on. A key press from a portalled
+ * popup, such as the bar's menu, closes that popup and leaves the selection. While a tooltip is
+ * open, the first Esc closes it and the next one clears. It clears even while a
+ * disabled button has focus, so Esc still works while an action runs.
+ */
+export function useSelectionClear({
+  onClear,
+  keys = selectionKeys.clear,
+}: UseSelectionClearOptions): SelectionClearProps {
+  return {
+    onClear,
+    clearShortcut: keys[0],
+    onKeyDown: (event) => {
+      const { target, currentTarget } = event
+      if (
+        !event.repeat &&
+        target instanceof Node &&
+        currentTarget.contains(target) &&
+        keys.some((shortcut) => matchesKey(event, shortcut))
+      ) {
+        onClear()
+      }
+    },
   }
 }

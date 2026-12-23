@@ -13,6 +13,7 @@ import { listDocs } from "./list/list.docs.ts"
 import { meterDocs } from "./meter/meter.docs.ts"
 import { previewCardDocs } from "./preview-card/preview-card.docs.ts"
 import { relativeTimeDocs } from "./relative-time/relative-time.docs.ts"
+import { selectionBarDocs } from "./selection-bar/selection-bar.docs.ts"
 import { spinnerDocs } from "./spinner/spinner.docs.ts"
 import { statusDocs } from "./status/status.docs.ts"
 import { switchDocs } from "./switch/switch.docs.ts"
@@ -47,6 +48,7 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   "preview-card": previewCardDocs,
   list: listDocs,
   "relative-time": relativeTimeDocs,
+  "selection-bar": selectionBarDocs,
   spinner: spinnerDocs,
   status: statusDocs,
   switch: switchDocs,

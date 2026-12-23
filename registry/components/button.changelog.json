@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "description": "Changed: a ghost button stays ghost under a tint while it asks Confirm, instead of taking the primary look. A ButtonAddon that is a direct child of the button now stays beside Confirm and Hold to and the verb, so its count stays readable."
+  },
+  {
+    "date": "2026-12-23",
     "description": "Breaking: an icon-only button no longer accepts confirmation; open a popover or a dialog instead. Changed: an asking button reads Confirm and the verb instead of the question. A hold button renders its own Press and hold tooltip and reads Hold to and the verb while held; remove any tooltip you wrapped it in. Adds the tooltip registry dependency. A hold button announces the held label after an early release, and shows it while a pointer presses an asking button."
   },
   {

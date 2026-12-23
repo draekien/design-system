@@ -1,6 +1,5 @@
 import { Collapsible } from "@base-ui/react/collapsible"
-import { Menu } from "@base-ui/react/menu"
-import { ArrowLeft01Icon, ArrowRight01Icon, Mail01Icon } from "@hugeicons/core-free-icons"
+import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Link } from "@tanstack/react-router"
 import {
@@ -10,15 +9,20 @@ import {
   sampleInvoices,
 } from "@workspace/fixtures/invoices.ts"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
-import { Button, ButtonAddon, buttonClass } from "@workspace/registry/components/button.tsx"
+import { Button } from "@workspace/registry/components/button.tsx"
 import { CardDescription, CardName, CardSubject } from "@workspace/registry/components/card.tsx"
-import { Figure } from "@workspace/registry/components/figure.tsx"
 import { Meter } from "@workspace/registry/components/meter.tsx"
 import {
   PreviewCard,
   PreviewCardContent,
   PreviewCardTrigger,
 } from "@workspace/registry/components/preview-card.tsx"
+import {
+  SelectionBar,
+  SelectionBarAction,
+  SelectionBarActions,
+  SelectionBarMenu,
+} from "@workspace/registry/components/selection-bar.tsx"
 import {
   Status,
   StatusMedia,
@@ -44,8 +48,8 @@ import {
 } from "@workspace/registry/components/table.tsx"
 import * as React from "react"
 import { flushSync } from "react-dom"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
-import { type ConfirmActionProps, useConfirmAction } from "@/hooks/use-confirm-action.ts"
+import { useHoldAction } from "@/hooks/use-hold-action.ts"
+import { useSelectionClear } from "@/hooks/use-selection.ts"
 import { useSortHeader } from "@/hooks/use-sort.ts"
 import {
   type TreegridRowState,
@@ -59,6 +63,8 @@ import { ConsequenceDialog } from "../consequence-dialog.tsx"
 import { Kbd } from "../kbd.tsx"
 import { keepUndoable } from "../keep-undoable.ts"
 import { textLink } from "../lockup-styles.ts"
+import { InvoiceMenuItems } from "./invoice-menu-items.tsx"
+import { reminderAddon, reminderNoun } from "./reminder-addon.tsx"
 import {
   type Column,
   columnLabel,
@@ -84,15 +90,9 @@ import {
   statusLabel,
 } from "./table-model.ts"
 import type { TablePart } from "./table-parts.ts"
-import {
-  controlCell,
-  firstColumnInset,
-  menuDivider,
-  menuItem,
-  menuSurface,
-  tableSurface,
-} from "./table-styles.ts"
+import { controlCell, firstColumnInset, tableSurface } from "./table-styles.ts"
 import { type TableWiring, useTableWiring } from "./table-wiring.ts"
+import { useIsWide } from "./use-is-wide.ts"
 
 const defaultSort: Sort = { column: "due", direction: "ascending" }
 
@@ -361,7 +361,7 @@ function Invoices({
         )}
       </div>
       {isSelectable && opened === null ? (
-        <SelectionBar
+        <InvoiceSelectionBar
           count={selectedValues.length}
           reminderCount={remindableCount(invoices, selectedValues)}
           onClear={handleClearSelection}
@@ -1226,7 +1226,7 @@ function TableError() {
   )
 }
 
-function SelectionBar({
+function InvoiceSelectionBar({
   count,
   reminderCount,
   onClear,
@@ -1241,6 +1241,8 @@ function SelectionBar({
   const [remindingCount, setRemindingCount] = React.useState<number | null>(null)
   const remindTimer = React.useRef<number | undefined>(undefined)
   const isWide = useIsWide()
+  const isReminding = remindingCount !== null
+  const shownReminders = remindingCount ?? reminderCount
   React.useEffect(() => () => window.clearTimeout(remindTimer.current), [])
   const handleRemind = () => {
     const reminded = reminderCount
@@ -1254,48 +1256,52 @@ function SelectionBar({
     window.clearTimeout(remindTimer.current)
     setRemindingCount(null)
     onClear()
+    if (remindingCount !== null) {
+      onResult({
+        kind: "final",
+        message: `Reminder not sent for ${invoiceCount(remindingCount)}`,
+      })
+    }
   }
   const handleExport = () => onResult({ kind: "final", message: `Exported ${invoiceCount(count)}` })
-  const remind = useConfirmAction({
+  const remind = useHoldAction({
     verb: "send",
     question: `Send ${reminderCount} ${reminderNoun(reminderCount)}?`,
-    onConfirm: handleRemind,
+    onHold: handleRemind,
   })
+  const clear = useSelectionClear({ onClear: handleClear })
   return (
     <>
-      <p role="status" className="sr-only">
-        {remindingCount !== null ? `Sending a reminder for ${invoiceCount(remindingCount)}` : null}
-        {remindingCount === null && count > 0 ? `${invoiceCount(count)} selected` : null}
-      </p>
-      {count > 0 && (
-        <div className="pointer-events-none fixed inset-x-0 bottom-section z-popover flex justify-center px-section">
-          <SelectionBarBody
+      {count > 0 ? <div aria-hidden="true" className="h-24" /> : null}
+      <SelectionBar
+        count={count}
+        label="Selected invoices"
+        announcement={announceSelection(count, remindingCount)}
+        pending={isReminding}
+        {...clear}
+      >
+        <SelectionBarActions>
+          <SelectionBarAction loading={isReminding} disabled={reminderCount === 0} {...remind}>
+            Send reminder
+            {reminderAddon(shownReminders)}
+          </SelectionBarAction>
+          {isWide ? <SelectionBarAction onClick={handleExport}>Export</SelectionBarAction> : null}
+        </SelectionBarActions>
+        <SelectionBarMenu>
+          <InvoiceMenuItems
             count={count}
-            reminderCount={remindingCount ?? reminderCount}
-            isWide={isWide}
-            menu={
-              <SelectionMenu
-                count={count}
-                isWide={isWide}
-                isDisabled={remindingCount !== null}
-                onExport={handleExport}
-                onRecordPayment={() =>
-                  onResult({
-                    kind: "undoable",
-                    message: `Recorded payment for ${invoiceCount(count)}`,
-                    undone: `Removed the payment from ${invoiceCount(count)}`,
-                  })
-                }
-                onVoid={() => setIsVoidOpen(true)}
-              />
+            onExport={isWide ? undefined : handleExport}
+            onRecordPayment={() =>
+              onResult({
+                kind: "undoable",
+                message: `Recorded payment for ${invoiceCount(count)}`,
+                undone: `Removed the payment from ${invoiceCount(count)}`,
+              })
             }
-            onClear={handleClear}
-            isReminding={remindingCount !== null}
-            remind={remind}
-            onExport={handleExport}
+            onVoid={() => setIsVoidOpen(true)}
           />
-        </div>
-      )}
+        </SelectionBarMenu>
+      </SelectionBar>
       <ConsequenceDialog
         open={isVoidOpen}
         onOpenChange={setIsVoidOpen}
@@ -1310,191 +1316,9 @@ function SelectionBar({
 
 const remindDelay = 1600
 
-function reminderNoun(count: number): string {
-  return count === 1 ? "reminder" : "reminders"
-}
-
-/**
- * The bar fixed to the bottom while invoices are selected: the count, the actions and Clear.
- * `reminderCount` is the selected sent invoices, the reminders Send reminder sends.
- */
-export function SelectionBarBody({
-  count,
-  reminderCount,
-  isWide,
-  menu,
-  isReminding = false,
-  onClear,
-  remind,
-  onExport,
-}: {
-  count: number
-  reminderCount: number
-  isWide: boolean
-  menu: React.ReactNode
-  isReminding?: boolean
-  onClear: () => void
-  remind?: ConfirmActionProps
-  onExport?: () => void
-}): React.ReactElement {
-  return (
-    <section
-      aria-label="Selected invoices"
-      onKeyDown={(event) => {
-        if (
-          event.key === "Escape" &&
-          event.target instanceof Node &&
-          event.currentTarget.contains(event.target)
-        ) {
-          onClear()
-        }
-      }}
-      className="pointer-events-auto relative flex max-w-full items-center gap-run rounded-lg border bg-background p-1 shadow-popover"
-    >
-      <span className="shrink-0 px-2.5 text-sm tabular-nums">{count} selected</span>
-      <span aria-hidden="true" className="mx-1 h-4 w-px shrink-0 bg-border" />
-      <Button
-        variant="ghost"
-        loading={isReminding}
-        disabled={reminderCount === 0}
-        focusableWhenDisabled
-        {...remind}
-      >
-        Send reminder
-        <ButtonAddon>
-          <HugeiconsIcon icon={Mail01Icon} />
-          <Figure value={reminderCount} />
-          <span className="sr-only">{reminderNoun(reminderCount)}</span>
-        </ButtonAddon>
-      </Button>
-      {isWide ? (
-        <Button variant="ghost" onClick={onExport} disabled={isReminding} focusableWhenDisabled>
-          Export
-        </Button>
-      ) : null}
-      {menu}
-      <span aria-hidden="true" className="mx-1 h-4 w-px shrink-0 bg-border" />
-      <Button
-        variant="ghost"
-        onClick={onClear}
-        className="text-muted-foreground hover:text-foreground"
-      >
-        Clear
-        <span className="pointer-coarse:hidden">
-          <Kbd>Esc</Kbd>
-        </span>
-      </Button>
-    </section>
-  )
-}
-
-const wideQuery = "(min-width: 40rem)"
-
-function subscribeWide(onChange: () => void) {
-  const query = window.matchMedia(wideQuery)
-  query.addEventListener("change", onChange)
-  return () => query.removeEventListener("change", onChange)
-}
-
-function useIsWide(): boolean {
-  return React.useSyncExternalStore(
-    subscribeWide,
-    () => window.matchMedia(wideQuery).matches,
-    () => true
-  )
-}
-
-function MoreIcon() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4">
-      <circle cx="3.5" cy="8" r="1.25" fill="currentColor" />
-      <circle cx="8" cy="8" r="1.25" fill="currentColor" />
-      <circle cx="12.5" cy="8" r="1.25" fill="currentColor" />
-    </svg>
-  )
-}
-
-function SelectionMenu({
-  count,
-  isWide,
-  isDisabled,
-  onExport,
-  onRecordPayment,
-  onVoid,
-}: {
-  count: number
-  isWide: boolean
-  isDisabled: boolean
-  onExport: () => void
-  onRecordPayment: () => void
-  onVoid: () => void
-}) {
-  const [open, setOpen] = React.useState(false)
-  return (
-    <Menu.Root open={open} onOpenChange={setOpen}>
-      <Tooltip disabled={open}>
-        <TooltipTrigger
-          render={
-            <Menu.Trigger
-              disabled={isDisabled}
-              render={
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Show actions"
-                  focusableWhenDisabled
-                />
-              }
-            >
-              <MoreIcon />
-            </Menu.Trigger>
-          }
-        />
-        <TooltipContent>Show actions</TooltipContent>
-      </Tooltip>
-      <Menu.Portal>
-        <Menu.Positioner side="top" align="end" sideOffset={8} className="z-popover">
-          <Menu.Popup className={menuSurface}>
-            {isWide ? null : (
-              <Menu.Item className={menuItem} onClick={onExport}>
-                Export
-              </Menu.Item>
-            )}
-            <Menu.Item className={menuItem} onClick={onRecordPayment}>
-              Record payment
-            </Menu.Item>
-            <Menu.Separator className={menuDivider} />
-            <Menu.Item className={cn(menuItem, "text-destructive")} onClick={onVoid}>
-              Void {invoiceCount(count)}
-            </Menu.Item>
-          </Menu.Popup>
-        </Menu.Positioner>
-      </Menu.Portal>
-    </Menu.Root>
-  )
-}
-
-/** The Show actions button as drawn in a constellation, without a menu attached. */
-export function SelectionMenuButtonDrawing(): React.ReactElement {
-  return (
-    <span
-      aria-hidden="true"
-      data-slot="button"
-      data-variant="ghost"
-      className={buttonClass({ variant: "ghost", size: "icon" })}
-    >
-      <MoreIcon />
-    </span>
-  )
-}
-
-/** The Show actions menu drawn open, for a constellation. */
-export function SelectionMenuDrawing({ count }: { count: number }): React.ReactElement {
-  return (
-    <div aria-hidden="true" className={menuSurface}>
-      <div className={menuItem}>Record payment</div>
-      <div className={menuDivider} />
-      <div className={cn(menuItem, "text-destructive")}>Void {invoiceCount(count)}</div>
-    </div>
-  )
+function announceSelection(count: number, remindingCount: number | null): string {
+  if (remindingCount !== null) {
+    return `Sending a reminder for ${invoiceCount(remindingCount)}`
+  }
+  return count > 0 ? `${invoiceCount(count)} selected` : ""
 }

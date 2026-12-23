@@ -322,6 +322,8 @@ A list row is a flex row 44px high with an 8px inset; rows do not share columns.
 
 Cards respond to their own width, not the viewport's: below the `card-abbreviate` container width (16rem) a fact marked to abbreviate shows its short form, and below `card-hide` (13rem) a fact marked to hide disappears. Cards in a grid are `{spacing.related}` (8px) apart.
 
+The selection bar stays one row at every width and responds to the viewport's width: below `hide` (40rem) Clear draws as a cross and the bar sits `{spacing.related}` from the screen edges instead of `{spacing.section}`, and below `bar-abbreviate` (24rem) the count draws as a number that screen readers still read as "3 selected".
+
 The container sets the gap between its children by how the two neighbours relate: `{spacing.run}` between the same component in a run (row after row, with no line between them), `{spacing.related}` between parts of one record or control (a status dot and its word), `{spacing.section}` between separate sections (two stacked lists), `{spacing.page}` between the sections of a docs page. A component never sets margin on itself.
 
 ## Elevation & Depth
@@ -364,8 +366,8 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Hover / Pressed / Focus:** a layer of the text colour at 4% on hover and 7% while pressed or its menu is open; the press shows only while the pointer stays on the button, and releasing off it runs nothing. Focus draws a 2px Signal Ring 2px outside. Disabled draws at 50% opacity.
 - **Streak:** on a fine pointer, a hero button draws a 12° streak in `--color-streak` (white at 28%, soft-light) that enters from its right edge and stops where the label starts over `--transition-duration-streak` (700ms) each time the pointer enters, and stays there while the pointer rests on it; not while disabled or loading, and not under reduced motion.
 - **Loading:** the label shimmers: a band 0.3 lighter in the text's own hue, slanted 12°, crosses it from left to right every `--transition-duration-shimmer` (2s). Under reduced motion the label holds a still fade. Without relative colour syntax the band is the full text colour over a 55% base. The button keeps its width and focus, sets `aria-busy` and ignores presses.
-- **Hold:** a button given `useHoldAction` shows the tooltip Press and hold on hover and keyboard focus. While held by pointer, Space or Enter it reads Hold to and the verb and fills at 14% of its text colour from left to right over `--transition-duration-hold` (1.2s), acts when full, and drains over 150ms if released early, dragged off or cancelled with Esc. A press released early keeps the held label for 2 seconds and announces it. Reduced motion keeps the fill, which shows the hold's progress. A screen-reader click asks to confirm instead.
-- **Confirm:** a button given `useConfirmAction` asks on its first press: its label reads Confirm and the verb and it turns solid (Alert Red with Page text for destructive, primary otherwise); a second press acts, but a double-click or a held Enter does not. Esc or moving focus stops the asking, and so do 4 seconds when a pointer armed it; screen readers hear the question. A hold or confirm button is as wide as its longest label, so it never changes width. An icon-only button takes neither.
+- **Hold:** a button given `useHoldAction` shows the tooltip Press and hold on hover and keyboard focus. While held by pointer, Space or Enter it reads Hold to and the verb and fills at 14% of its text colour from left to right over `--transition-duration-hold` (1.2s), acts when full, and drains over 150ms if released early, dragged off or cancelled with Esc. A press released early keeps the held label for 2 seconds and announces it. A `ButtonAddon` stays beside the held label. Reduced motion keeps the fill, which shows the hold's progress. A screen-reader click asks to confirm instead.
+- **Confirm:** a button given `useConfirmAction` asks on its first press: its label reads Confirm and the verb, with any `ButtonAddon` beside it, and it turns solid (Alert Red with Page text for destructive, primary otherwise), except a ghost button, which stays ghost under the `bg-state-active` tint; a second press acts, but a double-click or a held Enter does not. Esc or moving focus stops the asking, and so do 4 seconds when a pointer armed it; screen readers hear the question. A hold or confirm button is as wide as its longest label, so it never changes width. An icon-only button takes neither.
 
 ### List row
 - **Shape:** 44px high with no line under it; its tint takes `{rounded.sm}`.
@@ -405,7 +407,10 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 ### Selection bar
 - **Shape:** Sheet with one Hairline border, 4px padding around its controls and `{rounded.lg}` (10px); the popover shadow, since it floats.
 - **Size:** 32px controls, so the bar is 42px high; 44px controls on a coarse pointer.
-- **Contents:** the count, at most two actions, a ⋯ menu, then Clear with its Esc key, with a 16px divider after the count and before Clear.
+- **Contents:** the count, at most two ghost actions, a ⋯ menu, then Clear with its Esc key, on one row, with a 16px divider after the count and before Clear. A coarse pointer shows no key.
+- **Narrow:** below 40rem Clear is a cross icon button with a Clear tooltip; below 24rem the count is a bare number and the divider before Clear is gone.
+- **Overflow:** actions that do not fit scroll; the menu and Clear stay on screen.
+- **Running:** while an action runs, the other actions and the menu stay focusable and ignore presses; Clear stays enabled.
 - **Menu:** the ⋯ menu takes the same 4px padding and `{rounded.lg}`; its items are 32px high with `{rounded.sm}`.
 
 ### Preview card (hover card)

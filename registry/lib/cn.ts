@@ -49,6 +49,7 @@ export const cn = createCn({
       ],
       "container": [
         "abbreviate",
+        "bar-abbreviate",
         "card-abbreviate",
         "card-hide",
         "hide"

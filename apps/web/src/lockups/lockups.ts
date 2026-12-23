@@ -54,6 +54,7 @@ export const comparisonTableLockup: Lockup = {
     "button",
     "figure",
     "tooltip",
+    "selection-bar",
   ].map(requireRegistryItem),
 }
 
