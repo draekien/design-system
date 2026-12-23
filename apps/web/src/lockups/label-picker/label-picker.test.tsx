@@ -251,4 +251,16 @@ describe("LabelPicker", () => {
 
     expect(screen.queryByRole("listbox")).toBeNull()
   })
+
+  it("announces the only label removed with Delete on its chip", async () => {
+    const user = userEvent.setup()
+    Element.prototype.scrollIntoView = () => {}
+    render(<LabelPicker labels={[sampleLabels.security]} />)
+
+    await user.tab()
+    await user.keyboard("{Escape}{ArrowLeft}{Delete}")
+
+    expect(screen.queryByRole("button", { name: "Remove Security" })).toBeNull()
+    expect(screen.getByText("Removed Security")).toBeDefined()
+  })
 })

@@ -6,7 +6,8 @@ export const recordLabels: ReadonlyArray<SampleLabel> = sampleRecordLabels[recor
 
 export const hintText = "Backspace removes the last label. Left arrow moves to the labels."
 
-export const hintFooter = "-mx-1 mt-1 border-t px-3 pt-2 pb-1 text-muted-foreground text-xs"
+export const hintFooter =
+  "-mx-1 mt-1 border-t px-3 pt-2 pb-1 text-muted-foreground text-xs pointer-coarse:hidden"
 
 export const fieldEdge =
   "flex min-h-8.5 rounded-lg border border-control-border pointer-coarse:min-h-hit-coarse"

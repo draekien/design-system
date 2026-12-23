@@ -110,6 +110,9 @@ export function LabelPicker({
       return
     }
     setStatus(changeOf(labels, next) ?? "")
+    if (next.length < labels.length) {
+      holdListClosed()
+    }
     setLabels(next)
     if (next.length > labels.length) {
       requestAnimationFrame(followCaret)
@@ -132,13 +135,17 @@ export function LabelPicker({
     }
   }
 
-  function handleRemovePress() {
-    const left = rowRef.current?.scrollLeft ?? 0
+  function holdListClosed() {
     isRemoving.current = true
     queueMicrotask(() => {
       isRemoving.current = false
-      scrollFieldTo(left)
     })
+  }
+
+  function handleRemovePress() {
+    const left = rowRef.current?.scrollLeft ?? 0
+    holdListClosed()
+    queueMicrotask(() => scrollFieldTo(left))
   }
 
   function handleFieldBlur(event: React.FocusEvent<HTMLDivElement>) {
@@ -291,7 +298,7 @@ export function LabelPicker({
                   </Combobox.Item>
                 )}
               </Combobox.List>
-              <p aria-hidden="true" className={cn(hintFooter, "pointer-coarse:hidden")}>
+              <p aria-hidden="true" className={hintFooter}>
                 {hintText}
               </p>
             </Combobox.Popup>

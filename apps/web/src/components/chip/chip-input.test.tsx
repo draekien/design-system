@@ -32,4 +32,16 @@ describe("ChipInput", () => {
 
     expect(screen.getByRole("status").textContent).toBe("Removed Audit")
   })
+
+  it("announces the last label removed with Delete on its chip", async () => {
+    const user = userEvent.setup()
+    Element.prototype.scrollIntoView = () => {}
+    render(<ChipInput />)
+
+    await user.type(screen.getByRole("combobox", { name: "Labels" }), "{Escape}{Backspace}")
+    await user.keyboard("{ArrowLeft}{Delete}")
+
+    expect(screen.queryByRole("button", { name: /^Remove / })).toBeNull()
+    expect(screen.getByText("Removed Security")).toBeDefined()
+  })
 })

@@ -30,6 +30,7 @@ export function ChipInput(): React.ReactElement {
       setStatus(`Added ${added}`)
     } else if (removed !== undefined) {
       setStatus(`Removed ${removed}`)
+      holdListClosed()
     }
     setValue(next)
     if (added !== undefined) {
@@ -64,13 +65,17 @@ export function ChipInput(): React.ReactElement {
     }
   }
 
-  function handleRemovePress() {
-    const left = rowRef.current?.scrollLeft ?? 0
+  function holdListClosed() {
     isRemoving.current = true
     queueMicrotask(() => {
       isRemoving.current = false
-      scrollFieldTo(left)
     })
+  }
+
+  function handleRemovePress() {
+    const left = rowRef.current?.scrollLeft ?? 0
+    holdListClosed()
+    queueMicrotask(() => scrollFieldTo(left))
   }
 
   function handleFieldBlur(event: React.FocusEvent<HTMLDivElement>) {

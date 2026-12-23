@@ -36,7 +36,7 @@ import { Chip, ChipAction, ChipName } from "@/components/chip"`,
 >
   <label htmlFor={inputId}>Labels</label>
   <Combobox.InputGroup className="…">
-    <Combobox.Chips className="contents">
+    <Combobox.Chips className="…">
       {value.map((label) => (
         <Combobox.Chip
           key={label.name}
