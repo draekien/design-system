@@ -215,7 +215,6 @@ describe("ButtonLink", () => {
       <ButtonLink
         variant="hero"
         onClick={onLink}
-        // biome-ignore lint/a11y/useAnchorContent: ButtonLink gives the anchor its content
         render={<a href="/invoices" onClick={onRender} />}
       >
         View all invoices
