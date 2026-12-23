@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "description": "Fixed: the hero streak no longer disappears when hover ends; it moves back out of the right edge over the same time it took to enter."
+  },
+  {
+    "date": "2026-12-23",
     "description": "Changed: a ghost button holds a tint while it loads, so it does not look like a button at rest between shimmer passes."
   },
   {

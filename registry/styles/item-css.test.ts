@@ -37,6 +37,17 @@ function parseBlock(source: string, start: number): readonly [CssObject, number]
   return [block, index]
 }
 
+function transitioned(block: CssObject): ReadonlyArray<string> {
+  return Object.entries(block).flatMap(([property, value]) => {
+    if (typeof value !== "string") {
+      return transitioned(value)
+    }
+    return property === "transition" || property === "transition-property"
+      ? value.split(/,(?![^(]*\))/).map((part) => part.trim().split(" ")[0] ?? "")
+      : []
+  })
+}
+
 describe.each(["button", "card"])("%s.css", (name) => {
   const [stylesheet] = parseBlock(readFileSync(join(import.meta.dirname, `${name}.css`), "utf8"), 0)
 
@@ -63,7 +74,7 @@ describe.each(["button", "card"])("%s.css", (name) => {
     }
   })
 
-  it("animates only properties the compositor runs without layout or paint", () => {
+  it("animates and transitions only properties the compositor runs without layout or paint", () => {
     const animated = Object.entries(stylesheet)
       .filter(([selector]) => selector.startsWith("@keyframes"))
       .flatMap(([, frames]) => Object.values(frames))
@@ -71,7 +82,32 @@ describe.each(["button", "card"])("%s.css", (name) => {
 
     expect(animated.length).toBeGreaterThan(0)
     expect(
-      animated.filter((property) => !["translate", "transform", "opacity"].includes(property))
+      [...animated, ...transitioned(stylesheet)].filter(
+        (property) => !["translate", "transform", "scale", "opacity"].includes(property)
+      )
     ).toEqual([])
+  })
+})
+
+describe("button.css", () => {
+  it("moves the streak with a transition, so it also eases out when hover ends", () => {
+    const [stylesheet] = parseBlock(
+      readFileSync(join(import.meta.dirname, "button.css"), "utf8"),
+      0
+    )
+
+    expect(stylesheet).toMatchObject({
+      "@layer components": {
+        "@media (pointer: fine) and (prefers-reduced-motion: no-preference)": {
+          '[data-slot="button-streak"]::before': {
+            transition: expect.stringMatching(/^translate /),
+          },
+          '[data-slot="button"]:not([data-disabled]):hover > [data-slot="button-streak"]::before': {
+            translate: expect.any(String),
+            animation: "none",
+          },
+        },
+      },
+    })
   })
 })
