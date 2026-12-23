@@ -1,5 +1,5 @@
 import type { Button as BaseButton } from "@base-ui/react/button"
-import type { Button, ButtonAddon } from "@/components/button.tsx"
+import type { Button, ButtonAddon, ButtonLink as ButtonLinkPart } from "@/components/button.tsx"
 import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
 import { ButtonAddonExample } from "./button-addon.tsx"
 import { ButtonConfirm } from "./button-confirm.tsx"
@@ -100,7 +100,7 @@ export const buttonDocs: ComponentDocs = {
     {
       name: "button-link",
       title: "Link",
-      description: "Use buttonClass on an <a> that goes to another page.",
+      description: "Use ButtonLink for an action that goes to another page.",
       Preview: ButtonLink,
       source: requireSource(buttonSources, "./button-link.tsx"),
     },
@@ -134,6 +134,16 @@ export const buttonDocs: ComponentDocs = {
         align: { type: '"inline-start" | "inline-end"', required: false, default: '"inline-end"' },
         render: renderProp,
       } satisfies ApiTable<typeof ButtonAddon, "span">,
+    },
+    {
+      kind: "part",
+      name: "ButtonLink",
+      spreads: { label: "<a>", href: null },
+      props: {
+        variant: variantProp,
+        size: sizeProp,
+        render: renderProp,
+      } satisfies ApiTable<typeof ButtonLinkPart, "a">,
     },
   ],
 }

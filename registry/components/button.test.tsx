@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import * as React from "react"
 import { describe, expect, it, vi } from "vitest"
-import { Button, ButtonAddon } from "@/components/button.tsx"
+import { Button, ButtonAddon, ButtonLink } from "@/components/button.tsx"
 import { Figure } from "@/components/figure.tsx"
 
 describe("Button", () => {
@@ -195,6 +195,36 @@ describe("Button while it checks intent", () => {
     )
 
     expect(screen.getByRole("button", { name: "S Hold to send" })).toBeDefined()
+  })
+})
+
+describe("ButtonLink", () => {
+  it("is a link to its href, not a button", () => {
+    render(<ButtonLink href="/invoices">View all invoices</ButtonLink>)
+
+    expect(screen.getByRole("link", { name: "View all invoices" }).getAttribute("href")).toBe(
+      "/invoices"
+    )
+    expect(screen.queryByRole("button")).toBeNull()
+  })
+
+  it("renders the link it is given, keeping its own label and both click handlers", async () => {
+    const onLink = vi.fn()
+    const onRender = vi.fn()
+    render(
+      <ButtonLink
+        variant="hero"
+        onClick={onLink}
+        render={<a href="/invoices" onClick={onRender} />}
+      >
+        View all invoices
+      </ButtonLink>
+    )
+
+    await userEvent.click(screen.getByRole("link", { name: "View all invoices" }))
+
+    expect(onLink).toHaveBeenCalledOnce()
+    expect(onRender).toHaveBeenCalledOnce()
   })
 })
 

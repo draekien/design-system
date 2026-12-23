@@ -109,6 +109,13 @@ describe("GettingStartedPage", () => {
     )
   })
 
+  it("shows a hook install command for the behaviour a list comes without", async () => {
+    await renderPage()
+
+    const components = within(step("Install components"))
+    expect(components.getByText(installCommand("use-list"))).toBeTruthy()
+  })
+
   it("ends with links to the rules and to the example component", async () => {
     await renderPage()
 

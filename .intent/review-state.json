@@ -3,24 +3,24 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "54028ed5b8111f41c8886e8e7241027410de8d2378de47220789ddac3ecff3ce",
+      "fingerprint": "9eac196e6d6876144817eea801f8719ed38201e23647df40f6b308efbdbc93b3",
       "snapshot": {
         "DESIGN.md": "9c5898d36b7f2ea91f38ba79fd8be746bcb5ff4bd7d179004fa4dd0e3b016bbc",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "94917e26d045ffbc688f27f216011a8e9eb6bef3b932b65ff8b1de433f7e69a5",
-        "registry/registry.json": "07d9cae6ea0c3c1808088087bd0969d6681c84a7a195166b9a8a88d34dd3d682",
+        "registry/registry.json": "5979024cd5ada8a680543d03c2ecbbd66f679739b7bdd86ab56a3405c7407eab",
         "skills/using-design-system/SKILL.md": "2b3c8f7034e3e1e28a5f3363eb39b42ebaa2b0ccc64e0093386d909eca10378f",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "4ed4379102fb077e70aea62ea7d2284de2e4e3c9",
-      "outcome": "updated",
-      "reason": "Adds the guidance for SelectionBar and useSelectionClear, a new published component.",
+      "head": "0d9131556d4eebf28f24cb87c7f50e0ffb9a8597",
+      "outcome": "no-change",
+      "reason": "The registry.json change only says in the button docs field to render a link that looks like a button with the new ButtonLink part. The using-design-system skill and the three planning documents mention neither ButtonLink, buttonClass nor hero, and tell readers to take part names from the docs site, so they stay accurate.",
       "evidence": [
-        "registry/components/selection-bar.tsx, registry/hooks/use-selection.ts, registry/registry.json"
+        "Changed: registry/registry.json at 0d9131556d4eebf28f24cb87c7f50e0ffb9a8597"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e1db56d75890991fe394acbb2e48077d800207799c565f10069377b0e446cdc5",
+      "fingerprint": "58040389024a1bff47488087fa326f5b1432f7bd2038a4173ca5f0589efc2d09",
       "snapshot": {
         "DESIGN.md": "9c5898d36b7f2ea91f38ba79fd8be746bcb5ff4bd7d179004fa4dd0e3b016bbc",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
@@ -28,15 +28,15 @@
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "94917e26d045ffbc688f27f216011a8e9eb6bef3b932b65ff8b1de433f7e69a5",
-        "registry/registry.json": "07d9cae6ea0c3c1808088087bd0969d6681c84a7a195166b9a8a88d34dd3d682",
+        "registry/registry.json": "5979024cd5ada8a680543d03c2ecbbd66f679739b7bdd86ab56a3405c7407eab",
         "skills/using-design-system/SKILL.md": "2b3c8f7034e3e1e28a5f3363eb39b42ebaa2b0ccc64e0093386d909eca10378f",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "4ed4379102fb077e70aea62ea7d2284de2e4e3c9",
+      "head": "0d9131556d4eebf28f24cb87c7f50e0ffb9a8597",
       "outcome": "no-change",
-      "reason": "The skill batch, its tasks and its structure are unchanged; one rule line was added to the existing skill.",
+      "reason": "The registry.json change only says in the button docs field to render a link that looks like a button with the new ButtonLink part. The using-design-system skill and the three planning documents mention neither ButtonLink, buttonClass nor hero, and tell readers to take part names from the docs site, so they stay accurate.",
       "evidence": [
-        "_artifacts/skill_tree.yaml lists no per-component entries; git diff of skills/using-design-system/SKILL.md"
+        "Changed: registry/registry.json at 0d9131556d4eebf28f24cb87c7f50e0ffb9a8597"
       ]
     },
     "source:.github/workflows/ci.yml": {

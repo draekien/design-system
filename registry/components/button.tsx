@@ -23,13 +23,15 @@ type ButtonNaming =
   | { size?: "sm" | "md" | undefined }
 
 const baseClass = cn(
-  "group/button relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-sm border border-transparent font-medium select-none",
+  "group/button relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center gap-related whitespace-nowrap rounded-sm border border-transparent font-medium select-none",
   "focus-visible:z-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
   "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-loading:cursor-progress data-loading:opacity-100",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0"
 )
 
 const contentClass = "inline-flex items-center gap-related"
+
+const heroStreak = <span data-slot="button-streak" aria-hidden="true" />
 
 const coarseOutsetClass = "pointer-coarse:after:absolute pointer-coarse:after:-inset-hit-outset"
 
@@ -61,7 +63,7 @@ const variantClass = {
 /**
  * The classes of a button with this look, for an `<a>` that navigates but looks like a button.
  * Set `data-slot="button"` and `data-variant` on the link too, so it takes the hover and press
- * layers.
+ * layers. For a link, use {@link ButtonLink}, which sets both and draws the `hero` streak.
  */
 // biome-ignore lint/style/useComponentExportOnlyModules: links that look like buttons take their classes from this function
 export function buttonClass({ variant = "primary", size }: ButtonLook = {}): string {
@@ -201,7 +203,7 @@ function confirmationLabel(
  * needs, and open an `AlertDialog` when the person needs a consequence stated or has a choice to
  * make. An icon-only button takes neither hook: open a popover or a dialog from it. A hold button
  * brings its own tooltip, so do not wrap it in another.
- * Render a link that looks like a button as an `<a>`, never through `render`.
+ * Render a link that looks like a button with `ButtonLink`, never through `render`.
  */
 export function Button({
   variant = "primary",
@@ -227,7 +229,7 @@ export function Button({
       className={cn(lookClass(variant, size), className, isAsking && armedClass[variant])}
       {...props}
     >
-      {variant === "hero" ? <span data-slot="button-streak" aria-hidden="true" /> : null}
+      {variant === "hero" ? heroStreak : null}
       {confirmation?.kind === "hold" ? (
         <span data-slot="hold-button-fill" aria-hidden="true" />
       ) : null}
@@ -274,6 +276,50 @@ export function Button({
       </span>
     </>
   )
+}
+
+type ButtonLinkNaming =
+  | {
+      size: "icon-sm" | "icon"
+      /** Names an icon-only link; wrap it in a tooltip that shows the same words. */
+      "aria-label": string
+    }
+  | { size?: "sm" | "md" | undefined }
+
+/** Props for {@link ButtonLink}. */
+export type ButtonLinkProps = Omit<useRender.ComponentProps<"a">, "className"> &
+  ButtonLook &
+  ButtonLinkNaming & { className?: string | undefined }
+
+/**
+ * A link that looks like a button, for going to another page. It is an `<a>`, so screen readers
+ * announce a link. Pass a router's link as `render`. A `hero` link draws the hero streak.
+ */
+export function ButtonLink({
+  variant = "primary",
+  size,
+  render,
+  className,
+  children,
+  ...props
+}: ButtonLinkProps): React.ReactElement {
+  return useRender({
+    defaultTagName: "a",
+    render,
+    state: { slot: "button", variant },
+    props: mergeProps<"a">(
+      {
+        className: cn(lookClass(variant, size), className),
+        children: (
+          <>
+            {variant === "hero" ? heroStreak : null}
+            {children}
+          </>
+        ),
+      },
+      props
+    ),
+  })
 }
 
 /** Props for {@link ButtonAddon}. */

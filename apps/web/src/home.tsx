@@ -2,6 +2,7 @@ import { GithubIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Link } from "@tanstack/react-router"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
+import { ButtonLink } from "@/components/button.tsx"
 import { Mark } from "./mark.tsx"
 import { SiteThemeStatus } from "./playground/site-theme.tsx"
 import { RecordDemo } from "./record-demo.tsx"
@@ -29,30 +30,31 @@ export function Home({ state }: { state: FixtureState }) {
       <main className="grid flex-1 items-start gap-page py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-16">
         <div className="max-w-xl">
           <h1 className="text-balance font-semibold text-[2.75rem] leading-[1.04] tracking-[-0.035em] [font-stretch:108%] sm:text-6xl">
-            Rule-driven components for data-dense interfaces.
+            <span className="whitespace-nowrap">Rule-driven</span> UI for{" "}
+            <span className="whitespace-nowrap">data-dense</span> interfaces.
           </h1>
           <p className="mt-6 text-pretty text-lg text-muted-foreground leading-relaxed">
-            Components that decide what a data surface shows, what it hides and how hidden data is
-            revealed. Built on Base UI, installed from a shadcn registry, with rules drawn from
-            established design systems.
+            Show what matters, when it matters. Use the styled components, the headless hooks, or
+            both. Built on Base UI, installed with shadcn.
           </p>
           <div className="mt-9 flex flex-wrap items-start gap-x-5 gap-y-4">
-            <a
-              href={repositoryUrl}
-              data-slot="button"
-              data-variant="primary"
-              className="relative isolate inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 font-semibold text-primary-foreground shadow-[0_1px_0_rgb(255_255_255/0.25)_inset,0_6px_16px_-6px_color-mix(in_oklab,var(--primary)_60%,transparent)] focus-visible:outline-2 focus-visible:outline-foreground focus-visible:outline-offset-3"
-            >
-              <HugeiconsIcon icon={GithubIcon} size={18} strokeWidth={1.75} aria-hidden="true" />
+            <ButtonLink variant="hero" href={repositoryUrl} className="w-48">
+              <HugeiconsIcon
+                icon={GithubIcon}
+                strokeWidth={1.75}
+                data-icon="inline-start"
+                aria-hidden="true"
+              />
               Watch on GitHub
-            </a>
+            </ButtonLink>
             <div className="flex flex-col items-end gap-3">
-              <Link
-                to="/playground"
-                className="inline-flex min-h-11 items-center rounded-lg border bg-background px-5 font-semibold transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-3"
+              <ButtonLink
+                variant="outline"
+                className="h-10 w-48 px-5 font-semibold font-stretch-semi-expanded"
+                render={<Link to="/playground" />}
               >
                 Open the playground
-              </Link>
+              </ButtonLink>
               <Link
                 to="/playground/rules"
                 className="rounded-sm font-medium text-sm underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-3"
