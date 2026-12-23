@@ -233,9 +233,11 @@ A confirm trigger reads Confirm and the verb after the first press, such as Conf
 
 An action that cannot be undone checks the person's intent before it runs. An action that can be undone runs on the first press, and offers Undo when no control on the same surface reverses it. This is this design system's own decision. Stories: pending-changes.
 
-Check with a hold or a confirm when the label and the surface say everything the person needs, and give an action the same one everywhere it appears. Check with a dialog when the person needs a consequence stated or has a choice to make. This is this design system's own decision. Stories: pending-changes.
+Check with a hold or a confirm when the label and the surface say everything the person needs, and give an action the same one everywhere its trigger has a text label. Check with a dialog when the person needs a consequence stated or has a choice to make. This is this design system's own decision. Stories: pending-changes.
 
-Never stack a hold, a confirm or a dialog on another: when a dialog checks intent, its buttons, and the control that opens it, take neither a hold nor a confirm. This is this design system's own decision. Stories: pending-changes.
+An icon-only trigger takes neither a hold nor a confirm: where a text-labelled trigger would take one, it opens a popover or a dialog. This is this design system's own decision. Stories: pending-changes.
+
+Never stack one check on another: when a dialog or a popover checks intent, its buttons, and the control that opens it, take neither a hold nor a confirm. This is this design system's own decision. Stories: pending-changes.
 
 ## Loading, results and help
 

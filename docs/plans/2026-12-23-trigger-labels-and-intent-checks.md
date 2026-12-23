@@ -26,10 +26,10 @@ Base UI 1.8.0 `Tooltip.Trigger` opens on hover for a mouse only and on focus onl
 
 | Decision | Chosen | Rule it follows | Rejected (why) |
 | --- | --- | --- | --- |
-| Active labels | "Hold to {verb}" and "Confirm {verb}" (developer) | Triggers, in `design-rules.md` | "Hold" and "Confirm" alone (name no action) |
+| Active labels | "Hold to {verb}" and "Confirm {verb}", at the longest label's width in CSS (developer) | Triggers, in `design-rules.md` | "Hold" and "Confirm" alone (name no action) |
 | Short press | the label shows "Hold to {verb}" (developer) | Triggers, in `design-rules.md` | tooltip on focus (a tap does not set it) |
 | Verb | a new required `verb` option on both hooks | none | read it from the label (labels are React nodes) |
-| Hold or confirm | either, one per action; a dialog for a consequence or choice | none | choose by what is read (neither shows more) |
+| Hold or confirm | either, one per action; a dialog for a consequence or choice; icon-only triggers open a popover or dialog (developer) | none | choose by what is read (neither shows more) |
 | `question` | still announced to screen readers | none | remove it (screen readers lose the name) |
 | Timeout | a pointer ask resets after 4s; a keyboard ask stays until focus leaves | none | reset every ask (a keyboard user can run out of time) |
 | Row actions | Tab reaches row, primary, menu; new `ListRowActions` and `TableRowActions` throw on a third | Encoding a rule in `design-rules.md` | two loose siblings (nothing limits a third) |
