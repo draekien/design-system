@@ -131,7 +131,7 @@ A parent's checkbox selects the parent only. Stories: table.
 
 X and Shift+Space toggle selection on the focused row; Esc clears the selection once peek is closed. Stories: list, table.
 
-Holding Space or Enter holds a hold button, as holding the pointer does; Esc stops a hold or confirm button asking and is not passed on. This is this design system's own decision. Stories: pending-changes.
+Holding Space or Enter holds a hold button, as holding the pointer does; Esc cancels a hold or stops a hold or confirm button asking, and is not passed on. This is this design system's own decision. Stories: pending-changes.
 
 While any record is selected, a selection bar fixed to the bottom of the viewport shows the count, at most two actions, a ⋯ menu holding the rest with destructive actions last after a divider, and Clear. Limiting the actions follows Hick's Law; the limit of two follows Geist Entity and Stripe Accordion. Stories: table.
 

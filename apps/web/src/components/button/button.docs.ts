@@ -79,16 +79,14 @@ export const buttonDocs: ComponentDocs = {
     {
       name: "button-hold",
       title: "Hold",
-      description:
-        "Use for an action that cannot be undone, when the label and the surface say everything a person needs.",
+      description: "Use for an action that cannot be undone, which releasing early cancels.",
       Preview: ButtonHold,
       source: requireSource(buttonSources, "./button-hold.tsx"),
     },
     {
       name: "button-confirm",
       title: "Confirm",
-      description:
-        "Use for an action that cannot be undone, when the label and the surface say everything a person needs.",
+      description: "Use for an action that cannot be undone, which the second press runs.",
       Preview: ButtonConfirm,
       source: requireSource(buttonSources, "./button-confirm.tsx"),
     },

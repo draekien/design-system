@@ -11,10 +11,14 @@ export const useHoldActionDocs: LibDocs = {
   kind: "lib",
   usage: {
     imports: `import { useHoldAction } from "@/hooks/use-hold-action"`,
-    code: `const hold = useHoldAction({ question: "Void invoice INV-2041?", onHold: voidInvoice })
+    code: `const hold = useHoldAction({
+  verb: "discard",
+  question: "Discard draft INV-2045?",
+  onHold: discardDraft,
+})
 
-<Button variant="destructive" {...hold}>Hold to void INV-2041</Button>`,
-    description: `Use for an action that cannot be undone, when the label and the surface say everything a person needs. Name the hold in the label. Screen readers click instead of holding, so Button asks the question and the second click runs onHold.`,
+<Button variant="destructive" {...hold}>Discard INV-2045</Button>`,
+    description: `Use for an action that cannot be undone, when the label and the surface say everything a person needs. Button shows Press and hold, then Hold to and the verb. Screen readers click instead, so Button asks the question and the second click runs onHold.`,
   },
   examples: [
     {
@@ -29,7 +33,7 @@ export const useHoldActionDocs: LibDocs = {
     {
       kind: "function",
       name: "useHoldAction",
-      signature: `useHoldAction({ question, onHold, keys? }): HoldActionProps`,
+      signature: `useHoldAction({ verb, question, onHold, keys? }): HoldActionProps`,
       description: `Returns the props to spread on a Button: its pointer, key, click and blur handlers and confirmation, from which Button draws the fill. onHold runs once the pointer, Space or Enter is held to the end of the fill; releasing early, dragging off or moving focus away cancels it.`,
     },
     {

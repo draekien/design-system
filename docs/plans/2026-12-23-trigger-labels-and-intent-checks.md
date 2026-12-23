@@ -16,7 +16,7 @@ Stated or agreed by the developer on 2026-12-23 and written in `docs/contexts/de
 
 | Existing item | Effect of the trigger rules |
 | --- | --- |
-| `useConfirmAction` and `useHoldAction` `question` option | No longer drawn on the button. |
+| `useConfirmAction` and `useHoldAction` `question` option | No longer drawn on the button; screen readers still hear it. |
 | `Button` | Draws the two active labels and renders the hold tooltip. It gains `draekien/design-system/tooltip` in `registryDependencies`; `registry/components/tooltip.tsx` does not import `Button`. |
 | Trigger labels in `apps/web` | Break the resting label and hold rules, such as `Hold to void INV-2041`, `Void invoices…`, `Mark as paid`. |
 
@@ -38,8 +38,8 @@ Base UI 1.8.0 `Tooltip.Trigger` opens on hover for a mouse only and on focus onl
 ## Steps
 
 1. Done: write the trigger rules into `docs/contexts/design-rules.md`, from `docs/trigger-and-intent-rules`.
-2. Change `Button`, `useHoldAction` and `useConfirmAction`, with tests, on their own branch.
-3. Fix every trigger label in `apps/web` and `registry`, with the items in issue #193, and the `Hold to void INV-2041` label in the `use-hold-action` JSDoc, registry `docs` and docs page. Done on `fix/trigger-labels` for every label except the hold labels, which follow step 2; of issue #193, done there: the examples that sent on first press and the removable chip.
+2. Done on `feat/trigger-active-labels`: `Button`, `useHoldAction` and `useConfirmAction` take `verb`, draw both active labels and the hold tooltip, and icon-only buttons take neither hook.
+3. Fix every trigger label in `apps/web` and `registry`, with the items in issue #193, and the `Hold to void INV-2041` label in the `use-hold-action` JSDoc, registry `docs` and docs page. Done on `fix/trigger-labels`, with the hold labels on `feat/trigger-active-labels`; of issue #193, done there: the examples that sent on first press and the removable chip.
 4. Build the two-control row, as `docs/plans/2026-12-21-pending-changes-lockup.md` describes.
 5. Build the `pending-changes` lockup.
 

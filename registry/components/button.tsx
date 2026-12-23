@@ -2,6 +2,7 @@ import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import type * as React from "react"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"
 import { cn } from "@/lib/cn"
 
 type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive"
@@ -16,6 +17,8 @@ type ButtonNaming =
       size: "icon-sm" | "icon"
       /** Names an icon-only button; wrap it in a tooltip that shows the same words and its key. */
       "aria-label": string
+      /** An icon-only button takes neither hook; check intent with a popover or a dialog. */
+      confirmation?: never
     }
   | { size?: "sm" | "md" | undefined }
 
@@ -88,9 +91,10 @@ function copyLabel(content: HTMLElement | null): void {
 }
 
 /** What `useConfirmAction` or `useHoldAction` gives `Button` to draw while it asks or is held. */
-export type ButtonConfirmation =
-  | { kind: "press"; question: string; isAsking: boolean }
-  | { kind: "hold"; question: string; isAsking: boolean; isHolding: boolean }
+export type ButtonConfirmation = { verb: string; question: string; isAsking: boolean } & (
+  | { kind: "press" }
+  | { kind: "hold"; isHolding: boolean; isHinting: boolean }
+)
 
 /** Props for {@link Button}. */
 export type ButtonProps = Omit<ButtonPrimitive.Props, "className"> &
@@ -107,9 +111,12 @@ export type ButtonProps = Omit<ButtonPrimitive.Props, "className"> &
      */
     loading?: boolean | undefined
     /**
-     * Spread from `useConfirmAction` or `useHoldAction`. While the button asks, it shows `question`
-     * in the label's width, announces it, and a destructive button fills red while every other
-     * variant takes the primary look; a hold button draws a fill that grows while it is held.
+     * Spread from `useConfirmAction` or `useHoldAction`, on a button with a text label. While the
+     * button asks, it reads `Confirm` and the verb, announces `question`, and a destructive button
+     * fills red while every other variant takes the primary look. A hold button shows the tooltip
+     * `Press and hold`, draws a fill that grows while it is held, and reads `Hold to` and the verb
+     * while held and for 2 seconds after an early release, which it also announces. The button is as wide as its longest
+     * label.
      */
     confirmation?: ButtonConfirmation | undefined
   }
@@ -120,31 +127,51 @@ function armedClass(variant: ButtonLook["variant"]): string {
     : variantClass.primary
 }
 
-function AskingLabel({
-  isAsking,
-  label,
-  question,
+function StackedLabel({
+  labels,
+  shown,
 }: {
-  isAsking: boolean
-  label: React.ReactNode
-  question: string
+  labels: ReadonlyArray<React.ReactNode>
+  shown: number
 }): React.ReactElement {
   return (
     <span className="grid justify-items-center">
-      <span
-        aria-hidden={isAsking}
-        className={cn(contentClass, "col-start-1 row-start-1", isAsking && "invisible")}
-      >
-        {label}
-      </span>
-      <span
-        aria-hidden={!isAsking}
-        className={cn(contentClass, "col-start-1 row-start-1", !isAsking && "invisible")}
-      >
-        {question}
-      </span>
+      {labels.map((label, index) => (
+        <span
+          // biome-ignore lint/suspicious/noArrayIndexKey: the labels keep their order
+          key={index}
+          aria-hidden={index !== shown}
+          className={cn(contentClass, "col-start-1 row-start-1", index !== shown && "invisible")}
+        >
+          {label}
+        </span>
+      ))}
     </span>
   )
+}
+
+function holdLabel(verb: string): string {
+  return `Hold to ${verb}`
+}
+
+function announcement(confirmation: ButtonConfirmation): string {
+  if (confirmation.isAsking) {
+    return confirmation.question
+  }
+  return confirmation.kind === "hold" && confirmation.isHinting ? holdLabel(confirmation.verb) : ""
+}
+
+function confirmationLabel(
+  confirmation: ButtonConfirmation,
+  label: React.ReactNode
+): React.ReactElement {
+  const { verb, isAsking } = confirmation
+  const isHeld = confirmation.kind === "hold" && (confirmation.isHolding || confirmation.isHinting)
+  const labels = [label, `Confirm ${verb}`]
+  if (confirmation.kind === "hold") {
+    labels.push(holdLabel(verb))
+  }
+  return <StackedLabel labels={labels} shown={isHeld ? 2 : Number(isAsking)} />
 }
 
 /**
@@ -152,7 +179,9 @@ function AskingLabel({
  * `data-icon="inline-end"` so the padding on that side trims to the icon. Releasing the pointer
  * off the button runs nothing. Before an action that cannot be undone, check intent: spread
  * `useHoldAction` or `useConfirmAction` when the label and the surface say everything a person
- * needs, and open an `AlertDialog` when the person needs a consequence stated or has a choice to make.
+ * needs, and open an `AlertDialog` when the person needs a consequence stated or has a choice to
+ * make. An icon-only button takes neither hook: open a popover or a dialog from it. A hold button
+ * brings its own tooltip, so do not wrap it in another.
  * Render a link that looks like a button as an `<a>`, never through `render`.
  */
 export function Button({
@@ -188,11 +217,7 @@ export function Button({
         data-slot="button-content"
         className={contentClass}
       >
-        {confirmation === undefined ? (
-          children
-        ) : (
-          <AskingLabel isAsking={isAsking} label={children} question={confirmation.question} />
-        )}
+        {confirmation === undefined ? children : confirmationLabel(confirmation, children)}
         {loading ? (
           <span data-slot="button-shimmer" aria-hidden="true" inert>
             <span data-slot="button-shimmer-window">
@@ -213,9 +238,20 @@ export function Button({
   }
   return (
     <>
-      {button}
+      {confirmation.kind === "hold" ? (
+        <Tooltip
+          disabled={
+            disabled || loading || confirmation.isHolding || confirmation.isHinting || isAsking
+          }
+        >
+          <TooltipTrigger render={button} />
+          <TooltipContent>Press and hold</TooltipContent>
+        </Tooltip>
+      ) : (
+        button
+      )}
       <span role="status" className="sr-only">
-        {isAsking ? confirmation.question : ""}
+        {announcement(confirmation)}
       </span>
     </>
   )

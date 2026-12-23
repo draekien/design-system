@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "description": "Breaking: useHoldAction requires verb, such as void, and Button reads Hold to void while held and for 2 seconds after an early release. Label the button with the action, not with Hold to. confirmation gained verb and isHinting. Fixed: Esc cancels a hold, and a completed hold stops the asking. An early release is announced."
+  },
+  {
+    "date": "2026-12-23",
     "description": "Docs: use a hold or a confirm when the label and the surface say everything a person needs, not by how often the action is done; a consequence or a choice takes a dialog."
   },
   {
