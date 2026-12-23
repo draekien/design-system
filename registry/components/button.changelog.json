@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "description": "Added: ButtonLink, a link that looks like a button, with the hero streak and a render prop for router links. Use it in place of buttonClass on an <a>. Changed: buttonClass now spaces an icon from its label, as Button does."
+  },
+  {
+    "date": "2026-12-23",
     "description": "Changed: a ghost button stays ghost under a tint while it asks Confirm, instead of taking the primary look. A ButtonAddon that is a direct child of the button now stays beside Confirm and Hold to and the verb, so its count stays readable."
   },
   {

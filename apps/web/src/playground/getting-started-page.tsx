@@ -18,6 +18,8 @@ const githubRegistryDocsUrl = "https://ui.shadcn.com/docs/registry/github"
 
 const exampleItemName = "list"
 
+const exampleHookName = "use-list"
+
 const note = "max-w-prose text-pretty text-muted-foreground text-sm leading-relaxed"
 
 const mono = cn(inlineCode, "whitespace-nowrap")
@@ -112,6 +114,12 @@ export function GettingStartedPage(): React.ReactElement {
               </a>
               .
             </p>
+            <p className={note}>
+              <code className={mono}>list</code> and <code className={mono}>table</code> come
+              without selection, peek, sorting or keyboard control. Install the hooks that add them,
+              such as <code className={mono}>{exampleHookName}</code> for a list.
+            </p>
+            <InstallCommand command={installCommand(exampleHookName)} />
           </PageSection>
         </li>
       </ol>

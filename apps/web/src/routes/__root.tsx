@@ -25,7 +25,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Rule-driven components for data-dense interfaces: what a surface shows, hides and reveals. Built on Base UI, distributed as a shadcn registry.",
+          "Rule-driven UI for data-dense interfaces: styled components and headless hooks. Built on Base UI, distributed as a shadcn registry.",
       },
     ],
     links: [

@@ -9,10 +9,27 @@ import { ItemPageLink } from "./item-page-link.tsx"
 import { CopyButton } from "./playground-controls.tsx"
 import { playgroundSearch } from "./playground-search.ts"
 import { focusRing, textLink } from "./playground-styles.ts"
-import { installCommand, registryItems } from "./registry-items.ts"
+import {
+  componentItems,
+  hookItems,
+  installCommand,
+  type RegistryItem,
+  registryItems,
+} from "./registry-items.ts"
 import { usePlaygroundTheme, usesDefaultTheme } from "./theme-store.ts"
 
 const previewSearch = playgroundSearch.parse({})
+
+const itemGroups: ReadonlyArray<{ title: string; items: ReadonlyArray<RegistryItem> }> = [
+  { title: "Components", items: componentItems },
+  { title: "Hooks", items: hookItems },
+  {
+    title: "Theme and utilities",
+    items: registryItems.filter(
+      (item) => item.type !== "registry:ui" && item.type !== "registry:hook"
+    ),
+  },
+]
 
 export function PlaygroundIndex(): React.ReactElement {
   const theme = usePlaygroundTheme()
@@ -103,42 +120,63 @@ export function PlaygroundIndex(): React.ReactElement {
             <Link to="/playground/getting-started" className={textLink}>
               Getting started
             </Link>{" "}
-            covers every step.
+            covers every step. Hooks hold behaviour, and install with or without the components.
           </p>
         </div>
-        <ul className="divide-y rounded-xl border bg-card text-sm">
-          {registryItems.map((item) => (
-            <li
-              key={item.name}
-              className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 px-4 py-3 sm:grid-cols-[11rem_minmax(0,1fr)_auto]"
-            >
-              <h3 className="font-medium">
-                <span className="block">{item.title}</span>
-                <span className="block font-mono font-normal text-muted-foreground text-xs">
-                  {item.name}
-                </span>
-              </h3>
-              <CopyButton
-                text={installCommand(item.name)}
-                label="Copy command"
-                className="-mr-2 self-start sm:order-last"
-              />
-              <div className="col-span-full text-muted-foreground sm:col-span-1">
-                <p className="max-w-prose text-pretty">{item.description}</p>
-                <ItemPageLink
-                  item={item}
-                  className={cn(
-                    "mt-1 inline-block rounded-sm font-medium text-foreground text-xs underline decoration-border underline-offset-3 hover:decoration-foreground",
-                    focusRing
-                  )}
-                >
-                  Open {item.title}
-                </ItemPageLink>
-              </div>
-            </li>
-          ))}
-        </ul>
+        {itemGroups.map((group) => (
+          <ItemGroup key={group.title} title={group.title} items={group.items} />
+        ))}
       </section>
     </div>
+  )
+}
+
+function ItemGroup({
+  title,
+  items,
+}: {
+  title: string
+  items: ReadonlyArray<RegistryItem>
+}): React.ReactElement {
+  const titleId = React.useId()
+
+  return (
+    <section aria-labelledby={titleId} className="flex flex-col gap-related">
+      <h3 id={titleId} className="font-medium text-sm">
+        {title}
+      </h3>
+      <ul className="divide-y rounded-xl border bg-card text-sm">
+        {items.map((item) => (
+          <li
+            key={item.name}
+            className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 px-4 py-3 sm:grid-cols-[11rem_minmax(0,1fr)_auto]"
+          >
+            <h4 className="font-medium">
+              <span className="block">{item.title}</span>
+              <span className="block font-mono font-normal text-muted-foreground text-xs">
+                {item.name}
+              </span>
+            </h4>
+            <CopyButton
+              text={installCommand(item.name)}
+              label="Copy command"
+              className="-mr-2 self-start sm:order-last"
+            />
+            <div className="col-span-full text-muted-foreground sm:col-span-1">
+              <p className="max-w-prose text-pretty">{item.description}</p>
+              <ItemPageLink
+                item={item}
+                className={cn(
+                  "mt-1 inline-block rounded-sm font-medium text-foreground text-xs underline decoration-border underline-offset-3 hover:decoration-foreground",
+                  focusRing
+                )}
+              >
+                Open {item.title}
+              </ItemPageLink>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
