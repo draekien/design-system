@@ -3,40 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "19c88f8b26db528d27e7c3800acaf0f04cfe6d9fb4d2330f3638478bd9363b2a",
+      "fingerprint": "7ea51db59ec673e411cb5e68ea2df6e05262994f96d12d93bdbba2c6942baf08",
       "snapshot": {
         "DESIGN.md": "6963d70c2eac36d943a83474ff2233fd97ce3ec8abe800a0230ce3f273e90006",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
-        "docs/contexts/design-rules.md": "985fd767ada480c8a03df25722017c47228e8d949d2cfaf2dfeb0987fc8da0e2",
+        "docs/contexts/design-rules.md": "94917e26d045ffbc688f27f216011a8e9eb6bef3b932b65ff8b1de433f7e69a5",
         "registry/registry.json": "37eaf659605f3458bf12cbcf71611f0666a059db412b20fd395a30b2a1532999",
         "skills/using-design-system/SKILL.md": "7b09d3219e1b52a94fb2b13c082b9c5f76f87d3063020c36119779e88080a1c2",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "b5368894ec502da6d4b98da92e7bed216f788a7e",
-      "outcome": "updated",
-      "reason": "useHoldAction and useConfirmAction require a verb option, so the skill's hook calls pass it.",
+      "head": "97d6508ef21945ad7955a683fbc419347281df59",
+      "outcome": "no-change",
+      "reason": "The rule now says Esc cancels a hold; neither the skill nor the planning records state what Esc does.",
       "evidence": [
-        "skills/using-design-system/SKILL.md line 61; registry/hooks/use-hold-action.ts; registry/hooks/use-confirm-action.ts"
+        "grep for Esc in skills/using-design-system/SKILL.md and _artifacts returns no lines"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "3b4368c4c9fd96b3d5cc5031f36210ea0d53d1d7b12b825e5bb65db17707d785",
+      "fingerprint": "ced952ffb55f7d997a7fa6ca26b17313c415c404879a0be593125038d93f1cf3",
       "snapshot": {
         "DESIGN.md": "6963d70c2eac36d943a83474ff2233fd97ce3ec8abe800a0230ce3f273e90006",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
-        "docs/contexts/design-rules.md": "985fd767ada480c8a03df25722017c47228e8d949d2cfaf2dfeb0987fc8da0e2",
+        "docs/contexts/design-rules.md": "94917e26d045ffbc688f27f216011a8e9eb6bef3b932b65ff8b1de433f7e69a5",
         "registry/registry.json": "37eaf659605f3458bf12cbcf71611f0666a059db412b20fd395a30b2a1532999",
         "skills/using-design-system/SKILL.md": "7b09d3219e1b52a94fb2b13c082b9c5f76f87d3063020c36119779e88080a1c2",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "b5368894ec502da6d4b98da92e7bed216f788a7e",
+      "head": "97d6508ef21945ad7955a683fbc419347281df59",
       "outcome": "no-change",
-      "reason": "No task, skill or decision in the planning records changes: the hooks and Button keep their names and the skill keeps its scope.",
+      "reason": "The rule now says Esc cancels a hold; neither the skill nor the planning records state what Esc does.",
       "evidence": [
-        "grep of _artifacts for button, useHold and useConfirm returns no lines"
+        "grep for Esc in skills/using-design-system/SKILL.md and _artifacts returns no lines"
       ]
     },
     "source:.github/workflows/ci.yml": {
