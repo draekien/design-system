@@ -25,9 +25,12 @@ import { Chip, ChipAction, ChipName } from "@/components/chip"`,
       setValue(next)
     }
   }}
-  onOpenChange={(open, details) => {
-    if (!open && details.reason === "none" && details.event instanceof KeyboardEvent) {
+  open={open}
+  onOpenChange={(next, details) => {
+    if (!next && details.reason === "none" && details.event instanceof KeyboardEvent) {
       details.cancel()
+    } else {
+      setOpen(next)
     }
   }}
 >
@@ -40,18 +43,30 @@ import { Chip, ChipAction, ChipName } from "@/components/chip"`,
           render={<Chip shape="badge" />}
           aria-description="Press Backspace or Delete to remove"
         >
-          <ChipName>{label.name}</ChipName>
-          <Combobox.ChipRemove render={<ChipAction label={\`Remove \${label.name}\`} />} />
+          <ChipName onClick={() => setOpen(true)}>{label.name}</ChipName>
+          <Combobox.ChipRemove
+            onClick={() => {
+              isRemoving.current = true
+              queueMicrotask(() => (isRemoving.current = false))
+            }}
+            render={<ChipAction label={\`Remove \${label.name}\`} />}
+          />
         </Combobox.Chip>
       ))}
-      <Combobox.Input id={inputId} placeholder="Add label…" aria-describedby={hintId} />
+      <Combobox.Input
+        id={inputId}
+        onFocus={() => {
+          if (!isRemoving.current) setOpen(true)
+        }}
+        aria-describedby={hintId}
+      />
     </Combobox.Chips>
   </Combobox.InputGroup>
-  …Combobox.Portal with the list…
+  …Combobox.Portal with the list, its Positioner anchored to the InputGroup…
 </Combobox.Root>
-<p id={hintId}>Backspace removes the last label. Left arrow moves to the labels.</p>`,
+<p id={hintId} className="sr-only">Backspace removes the last label. Left arrow moves to the labels.</p>`,
     description:
-      "Render each Combobox.Chip as a badge Chip and each Combobox.ChipRemove as a ChipAction named Remove and the label; ignore the escape-key change, or Escape on a closed list clears every label. Backspace in the empty input removes the last label; say so under the field while it has focus.",
+      "Name each Combobox.ChipRemove Remove and the label. Ignore the escape-key change, or Escape clears every label. Open the list on input focus, except after a remove press. Anchor it to the InputGroup, and say at its foot that Backspace removes the last label.",
   },
   composition: {
     name: "Combobox.Root",

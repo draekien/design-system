@@ -7,7 +7,12 @@ import { Chip, ChipAction, ChipName } from "@/components/chip.tsx"
 import { cn } from "@/lib/cn.ts"
 import { clipSpecimen } from "../experiments/clip-specimen.tsx"
 import { LabelPicker, LabelPickerLockup } from "../lockups/label-picker/label-picker.tsx"
-import { fieldEdge, hintText, recordLabels } from "../lockups/label-picker/label-picker-data.ts"
+import {
+  fieldEdge,
+  hintFooter,
+  hintText,
+  recordLabels,
+} from "../lockups/label-picker/label-picker-data.ts"
 import { Constellation, type ConstellationPart, type Drawing } from "./constellation.tsx"
 import type { CanvasOptions } from "./playground-search.ts"
 import { StatesSection } from "./states-section.tsx"
@@ -47,7 +52,10 @@ function FieldDrawing({
         <Chip
           key={label.name}
           shape="badge"
-          className={cn(focusedChip === label.name && "outline-2 outline-ring outline-offset-0")}
+          className={cn(
+            "shrink-0",
+            focusedChip === label.name && "outline-2 outline-ring outline-offset-0"
+          )}
         >
           <ChipName>{label.name}</ChipName>
           <ChipAction
@@ -57,14 +65,7 @@ function FieldDrawing({
           />
         </Chip>
       ))}
-      <span
-        className={cn(
-          "min-w-24 flex-1 px-1 text-xs",
-          typed === undefined && "text-muted-foreground"
-        )}
-      >
-        {typed ?? "Add label…"}
-      </span>
+      <span className="h-6 min-w-16 flex-1 px-1 text-xs leading-6">{typed}</span>
     </span>
   )
 }
@@ -75,7 +76,7 @@ const hint = <p className="text-muted-foreground text-xs">{hintText}</p>
 
 function ListDrawing({ labels }: { labels: ReadonlyArray<SampleLabel> }) {
   return (
-    <div className="ml-1 flex w-max min-w-40 max-w-64 flex-col rounded-lg border bg-background p-1 text-sm shadow-popover">
+    <div className="flex w-full flex-col rounded-lg border bg-background p-1 text-sm shadow-popover">
       {labels.length === 0 ? (
         <p className="px-2 py-1.5 text-muted-foreground">No label matches what you typed.</p>
       ) : (
@@ -93,30 +94,16 @@ function ListDrawing({ labels }: { labels: ReadonlyArray<SampleLabel> }) {
               ) : null}
             </span>
             {label.name}
-            {index === 0 && recordLabels.includes(label) ? (
-              <span className="ml-auto text-muted-foreground text-xs">Remove</span>
-            ) : null}
           </div>
         ))
       )}
+      <p className={hintFooter}>{hintText}</p>
     </div>
   )
 }
 
-function OpenFieldDrawing({
-  list,
-  children,
-}: {
-  list: React.ReactNode
-  children: React.ReactNode
-}) {
-  return (
-    <div className="grid w-full gap-1">
-      {children}
-      <div className="col-start-1 row-start-2 pt-1">{hint}</div>
-      <div className="relative col-start-1 row-start-2">{list}</div>
-    </div>
-  )
+function OpenFieldDrawing({ children }: { children: React.ReactNode }) {
+  return <div className="grid w-full gap-1">{children}</div>
 }
 
 function Specimen({
@@ -137,8 +124,8 @@ function Specimen({
 }
 
 const narrowSpecimens = [
-  { label: "320px: the input wraps under the chips", width: "w-80" },
-  { label: "240px: the chips wrap onto two lines", width: "w-60" },
+  { label: "320px: one row", width: "w-80" },
+  { label: "240px: the row scrolls sideways", width: "w-60" },
 ] as const
 
 function StatesView({ state }: { state: FixtureState }) {
@@ -153,7 +140,7 @@ function StatesView({ state }: { state: FixtureState }) {
     <div className="flex flex-col gap-12">
       <StatesSection title="Interaction states">
         <div className="flex flex-wrap items-start gap-8">
-          <Specimen label="At rest: the edge and Add label…">
+          <Specimen label="At rest: the chips on one row">
             {fieldLabel}
             <FieldDrawing labels={recordLabels} removable={false} />
           </Specimen>
@@ -163,26 +150,31 @@ function StatesView({ state }: { state: FixtureState }) {
           </Specimen>
           <Specimen label="Typing comp: the list filters and highlights the first match">
             {fieldLabel}
-            <OpenFieldDrawing list={<ListDrawing labels={[sampleLabels.compliance]} />}>
+            <OpenFieldDrawing>
               <FieldDrawing labels={recordLabels} removable focused typed="comp" />
+              <ListDrawing labels={[sampleLabels.compliance]} />
             </OpenFieldDrawing>
           </Specimen>
-          <Specimen label="Down arrow: the highlighted tick says Remove">
+          <Specimen label="Down arrow: the list opens under the field, its key hint last">
             {fieldLabel}
-            <OpenFieldDrawing list={<ListDrawing labels={Object.values(sampleLabels)} />}>
+            <OpenFieldDrawing>
               <FieldDrawing labels={recordLabels} removable focused />
+              <ListDrawing labels={Object.values(sampleLabels)} />
             </OpenFieldDrawing>
           </Specimen>
           <Specimen label="Left arrow from the input: the last chip takes focus">
             {fieldLabel}
             <FieldDrawing labels={recordLabels} removable focusedChip="Identity" />
-            {hint}
           </Specimen>
           <Specimen label="Typing a name no label has">
             {fieldLabel}
-            <OpenFieldDrawing list={<ListDrawing labels={[]} />}>
+            <OpenFieldDrawing>
               <FieldDrawing labels={recordLabels} removable focused typed="xyz" />
+              <ListDrawing labels={[]} />
             </OpenFieldDrawing>
+          </Specimen>
+          <Specimen label="Every label: the row scrolls sideways">
+            <LabelPicker labels={Object.values(sampleLabels)} />
           </Specimen>
           <Specimen label="No labels">
             <LabelPicker labels={[]} />
@@ -302,21 +294,21 @@ function labelPickerDrawing(state: FixtureState): Drawing {
       n: 6,
       name: "Combobox.Input",
       depth: 1,
-      note: "Add label…: typing filters the list and highlights the first match",
+      note: "Focus opens the list; typing filters it and highlights the first match",
     },
     {
       n: 7,
-      name: "Hint",
-      depth: 0,
-      note: "Says Backspace removes the last label; the input's description",
-      specimen: hint,
-    },
-    {
-      n: 8,
       name: "Combobox.Popup",
       depth: 0,
       note: "Every label, the record's ticked; picking one adds or removes it",
       specimen: <ListDrawing labels={Object.values(sampleLabels)} />,
+    },
+    {
+      n: 8,
+      name: "Hint",
+      depth: 1,
+      note: "Says Backspace removes the last label; the input's description",
+      specimen: hint,
     },
   ]
   return {
@@ -340,18 +332,19 @@ function labelPickerDrawing(state: FixtureState): Drawing {
         rank: 3,
         summary: "The list",
         reveal: "revealed",
-        gesture: "Focus the input, then type or press the down arrow",
-        links: [{ part: 8, anchor: 6 }],
+        gesture: "Focus the input, or press a chip or the field",
+        links: [{ part: 7, anchor: 6 }],
       },
       {
         title: "Remove",
         rank: 4,
         summary: "The remove buttons, and the hint naming the keys that remove",
         reveal: "revealed",
-        gesture: "Pointer over the field, or focus inside it; the hint shows on focus only",
+        gesture:
+          "Pointer over the field, or focus inside it; the hint is at the foot of the open list",
         links: [
           { part: 5, anchor: 3 },
-          { part: 7, anchor: 6 },
+          { part: 8, anchor: 6 },
         ],
       },
     ],

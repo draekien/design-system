@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "description": "Fixed: the light --control-border goes from zinc 450 to the new zinc 460 (lightness 0.62), so the edge of an unchecked control is at least 3:1 on hovered and selected rows; it was 2.97:1 on a hovered row on the background. --meter-value-min goes from 4ch to 5ch, so a meter reading 100% starts its bar on the same edge as the others."
+  },
+  {
+    "date": "2026-12-23",
     "description": "Fixed: the dark --control-border goes from zinc 500 to the new zinc 475 (lightness 0.552), so in dark the edge of an unchecked control is at least 3:1 against the background, cards, hovered rows and muted fills around it; it was 2.82:1 on a card."
   },
   {

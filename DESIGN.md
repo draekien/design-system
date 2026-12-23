@@ -12,7 +12,7 @@ colors:
   slate-ink: "oklch(0.21 0.006 285.885)"
   muted-ink: "oklch(0.49 0.012 286)"
   hairline: "oklch(0.925 0.003 286)"
-  control-edge: "oklch(0.64 0.012 286)"
+  control-edge: "oklch(0.62 0.012 286)"
   streak-white: "oklch(1 0 0 / 28%)"
   state-hover: "oklch(0.145 0 0 / 4%)"
   state-active: "oklch(0.145 0 0 / 7%)"

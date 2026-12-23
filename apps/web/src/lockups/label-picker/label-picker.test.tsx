@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { sampleLabels } from "@workspace/fixtures/labels.ts"
 import { describe, expect, it } from "vitest"
@@ -168,5 +168,87 @@ describe("LabelPicker", () => {
 
     expect(screen.queryByText("Identity")).toBeNull()
     expect(screen.getByText("1 more label: Identity")).toBeDefined()
+  })
+
+  it("marks a picked label with its tick alone", async () => {
+    const user = userEvent.setup()
+    render(<LabelPicker labels={recordLabels} />)
+
+    await user.click(screen.getByRole("combobox", { name: "Labels" }))
+    await user.keyboard("{ArrowDown}")
+
+    expect(screen.getAllByRole("option").map((option) => option.textContent)).toContain("Audit")
+    expect(screen.queryByText("Remove", { exact: true })).toBeNull()
+  })
+
+  it("shows the key hint in the open list and describes the input with it", async () => {
+    const user = userEvent.setup()
+    render(<LabelPicker labels={recordLabels} />)
+    const input = screen.getByRole("combobox", { name: "Labels" })
+    const description = document.getElementById(input.getAttribute("aria-describedby") ?? "")
+
+    await user.click(input)
+
+    expect(description?.textContent).toMatch(/Backspace removes the last label/)
+    const popup = screen.getByRole("listbox").parentElement
+    if (popup === null) {
+      throw new Error("The label list has no popup.")
+    }
+    expect(within(popup).getByText(/Backspace removes the last label/)).toBeDefined()
+  })
+
+  it("opens the list when the input takes focus, with no placeholder", async () => {
+    const user = userEvent.setup()
+    render(<LabelPicker labels={recordLabels} />)
+
+    const input = screen.getByRole("combobox", { name: "Labels" })
+    await user.tab()
+
+    expect(screen.getByRole("listbox")).toBeDefined()
+    expect(input.getAttribute("placeholder")).toBeNull()
+  })
+
+  it("opens the list when a chip is pressed", async () => {
+    const user = userEvent.setup()
+    render(<LabelPicker labels={recordLabels} />)
+
+    await user.click(screen.getByText("Audit"))
+
+    expect(screen.getByRole("listbox")).toBeDefined()
+  })
+
+  it("removes a label by its remove button without opening the list, then opens on the next focus", async () => {
+    const user = userEvent.setup()
+    render(<LabelPicker labels={recordLabels} />)
+
+    await user.click(screen.getByRole("button", { name: "Remove Audit" }))
+    expect(screen.queryByRole("listbox")).toBeNull()
+
+    await user.tab()
+    await user.tab({ shift: true })
+    expect(screen.getByRole("listbox")).toBeDefined()
+  })
+
+  it("keeps the list closed after Escape while focus stays in the input", async () => {
+    const user = userEvent.setup()
+    render(<LabelPicker labels={recordLabels} />)
+
+    await user.tab()
+    await user.keyboard("{Escape}")
+
+    expect(screen.queryByRole("listbox")).toBeNull()
+  })
+
+  it("leaves a closed list closed when the window gets focus back", async () => {
+    const user = userEvent.setup()
+    render(<LabelPicker labels={recordLabels} />)
+    const input = screen.getByRole("combobox", { name: "Labels" })
+
+    await user.tab()
+    await user.keyboard("{Escape}")
+    fireEvent.focusOut(input)
+    fireEvent.focusIn(input)
+
+    expect(screen.queryByRole("listbox")).toBeNull()
   })
 })

@@ -9,7 +9,7 @@ import {
   sampleInvoices,
 } from "@workspace/fixtures/invoices.ts"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
-import { Button } from "@workspace/registry/components/button.tsx"
+import { Button, ButtonLink } from "@workspace/registry/components/button.tsx"
 import { CardDescription, CardName, CardSubject } from "@workspace/registry/components/card.tsx"
 import { Meter } from "@workspace/registry/components/meter.tsx"
 import {
@@ -90,7 +90,7 @@ import {
   statusLabel,
 } from "./table-model.ts"
 import type { TablePart } from "./table-parts.ts"
-import { controlCell, firstColumnInset, tableSurface } from "./table-styles.ts"
+import { controlCell, firstColumnInset, tableFrame, tableSurface } from "./table-styles.ts"
 import { type TableWiring, useTableWiring } from "./table-wiring.ts"
 import { useIsWide } from "./use-is-wide.ts"
 
@@ -271,7 +271,7 @@ function Invoices({
           peeked !== null && "lg:grid-cols-[minmax(0,1fr)_20rem]"
         )}
       >
-        <div className={tableSurface}>
+        <div className={tableFrame}>
           <Table {...table.grid.getTableProps()} aria-describedby={`${sortId} ${hintId}`}>
             <TableCaption className="sr-only">Invoices</TableCaption>
             <TableHeader>
@@ -392,7 +392,7 @@ function LoadingInvoices({ invoices }: { invoices: ReadonlyArray<SampleInvoice> 
     onSortChange: handleLoadingSortChange,
   })
   return (
-    <div className={tableSurface}>
+    <div className={tableFrame}>
       <Table {...table.grid.getTableProps()} aria-busy="true">
         <TableCaption className="sr-only">Invoices, loading</TableCaption>
         <TableHeader>
@@ -486,11 +486,17 @@ export function InvoiceHeaderRow({
         table={table}
         column="amount"
         align="end"
-        className="min-w-32"
+        className="min-w-32 @max-hide:min-w-0 @max-hide:whitespace-normal"
         data-anchor={anchors?.column}
       />
       {shown("paid") ? (
-        <ColumnHead table={table} column="paid" align="end" narrow="hide" className="min-w-20" />
+        <ColumnHead
+          table={table}
+          column="paid"
+          align="end"
+          narrow="hide"
+          className="min-w-32 @max-abbreviate:min-w-20"
+        />
       ) : null}
       {shown("due") ? (
         <ColumnHead table={table} column="due" narrow="hide" className="min-w-32 pr-3" />
@@ -1215,13 +1221,12 @@ function TableError() {
       <p className="max-w-sm text-pretty text-muted-foreground text-sm">
         The request timed out after 10 seconds.
       </p>
-      <Link
-        to="."
-        search={(previous) => ({ ...previous, state: "loaded" })}
-        className="inline-flex min-h-9 items-center rounded-sm border bg-background px-4 font-medium text-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 pointer-coarse:min-h-11"
+      <ButtonLink
+        variant="outline"
+        render={<Link to="." search={(previous) => ({ ...previous, state: "loaded" })} />}
       >
         Retry
-      </Link>
+      </ButtonLink>
     </section>
   )
 }

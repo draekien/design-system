@@ -187,7 +187,7 @@ function PropsTable({
 }): React.ReactElement {
   return (
     <div className="overflow-hidden rounded-lg border bg-card text-card-foreground">
-      <Table className="min-w-2xl text-sm">
+      <Table className="min-w-xl text-sm">
         <TableCaption className="sr-only">{name} props</TableCaption>
         <TableHeader>
           <TableRow>

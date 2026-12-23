@@ -2,7 +2,7 @@ import { ArrowLeft01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Link } from "@tanstack/react-router"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
-import { Button } from "@workspace/registry/components/button.tsx"
+import { Button, ButtonLink } from "@workspace/registry/components/button.tsx"
 import {
   List,
   ListGroup,
@@ -691,14 +691,14 @@ export function ErrorMessage<TItem>({
       <p className="mt-1 max-w-sm text-pretty text-muted-foreground text-sm">
         The request timed out after 10 seconds.
       </p>
-      <Link
-        to="."
-        search={(previous) => ({ ...previous, state: "loaded" })}
+      <ButtonLink
+        variant="outline"
         data-anchor={anchors?.retry}
-        className="mt-5 inline-flex min-h-9 items-center rounded-sm border bg-background px-4 font-medium text-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
+        className="mt-5"
+        render={<Link to="." search={(previous) => ({ ...previous, state: "loaded" })} />}
       >
         Retry
-      </Link>
+      </ButtonLink>
     </section>
   )
 }

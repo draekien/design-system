@@ -1,4 +1,5 @@
-import { expect, test as it } from "@playwright/test"
+// biome-ignore lint/correctness/noUnresolvedImports: @playwright/test re-exports Page as a type from playwright-core, which Biome cannot follow
+import { expect, test as it, type Page } from "@playwright/test"
 
 it("crops a person card's cover to 3:1 and draws its 40px avatar half over the cover's edge", async ({
   page,
@@ -237,4 +238,261 @@ it("draws the sticky menu bar above a focused button that scrolls under it", asy
   }, menuBox.y)
 
   expect(copyOnTop).toBe(false)
+})
+
+it("draws every checkbox state label inside its own cell", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto("/playground/components/checkbox", { waitUntil: "networkidle" })
+  await page.getByRole("tab", { name: /^States/ }).click()
+  const cells = page.getByRole("tabpanel").getByRole("listitem")
+
+  const overflows = await cells.evaluateAll((items) =>
+    items.map((item) => item.scrollWidth - item.clientWidth)
+  )
+
+  expect(overflows).toEqual([0, 0, 0, 0, 0, 0, 0])
+})
+
+async function openSettled(page: Page, path: string) {
+  await page.goto(path, { waitUntil: "networkidle" })
+  await page.evaluate(() => document.fonts.ready)
+}
+
+function tableOverflow(page: Page) {
+  return page
+    .locator("[data-slot=table-container]")
+    .first()
+    .evaluate((container) => container.scrollWidth - container.clientWidth)
+}
+
+async function columnEdges(page: Page, state: "loading" | "loaded") {
+  await openSettled(page, `/canvas/lockups/comparison-table?state=${state}`)
+  return page
+    .locator("thead th")
+    .evaluateAll((headers) => headers.map((header) => header.getBoundingClientRect().left))
+}
+
+for (const width of [768, 1280]) {
+  it(`keeps every comparison table column in place when the invoices load, at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 })
+
+    expect(await columnEdges(page, "loading")).toEqual(await columnEdges(page, "loaded"))
+  })
+}
+
+it.describe("on a 768px touch screen", () => {
+  it.use({ viewport: { width: 768, height: 900 }, hasTouch: true, isMobile: true })
+
+  it("fits the loaded comparison table without sideways scrolling", async ({ page }) => {
+    await openSettled(page, "/canvas/lockups/comparison-table")
+
+    const overflow = await tableOverflow(page)
+
+    expect(overflow).toBe(0)
+  })
+})
+
+it("starts every meter bar in the comparison table on one edge", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await openSettled(page, "/canvas/lockups/comparison-table")
+
+  const edges = await page
+    .getByRole("meter", { name: "Paid" })
+    .evaluateAll((meters) =>
+      meters.map((meter) => meter.firstElementChild?.getBoundingClientRect().left)
+    )
+
+  expect(edges.length).toBeGreaterThan(1)
+  expect(new Set(edges).size).toBe(1)
+})
+
+it("fits each API table in its page without sideways scrolling", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto("/playground/components/button", { waitUntil: "networkidle" })
+
+  const overflows = await page
+    .locator("[data-slot=table-container]")
+    .evaluateAll((containers) =>
+      containers.map((container) => container.scrollWidth - container.clientWidth)
+    )
+
+  expect(overflows.length).toBeGreaterThan(0)
+  expect(Math.max(...overflows)).toBe(0)
+})
+
+it.describe("on a 320px touch screen", () => {
+  it.use({ viewport: { width: 320, height: 700 }, hasTouch: true, isMobile: true })
+
+  it("keeps every comparison table column in place when the invoices load", async ({ page }) => {
+    expect(await columnEdges(page, "loading")).toEqual(await columnEdges(page, "loaded"))
+  })
+
+  it("opens the label list when a short label's name is tapped, keeping the label", async ({
+    page,
+  }) => {
+    await openSettled(page, "/canvas/lockups/label-picker")
+
+    const name = page.getByText("Audit", { exact: true })
+    const box = await name.boundingBox()
+    if (box === null) {
+      throw new Error("The Audit chip is not on screen.")
+    }
+
+    await page.touchscreen.tap(box.x + box.width - 2, box.y + box.height / 2)
+
+    await expect(page.getByRole("option", { name: "Audit", selected: true })).toBeVisible()
+  })
+
+  it("keeps the chip before when a chip's left edge is tapped", async ({ page }) => {
+    await openSettled(page, "/canvas/lockups/label-picker")
+    const box = await page.locator("[data-slot=chip]").nth(1).boundingBox()
+    if (box === null) {
+      throw new Error("The second chip is not on screen.")
+    }
+
+    await page.touchscreen.tap(box.x + 2, box.y + box.height / 2)
+
+    await expect(page.getByRole("option", { name: "Security", selected: true })).toBeVisible()
+  })
+
+  it("loads the label chips at their loaded width", async ({ page }) => {
+    const widths = async (state: string, chips: string) => {
+      await openSettled(page, `/canvas/lockups/label-picker?state=${state}`)
+      return page
+        .locator(chips)
+        .evaluateAll((parts) => parts.map((part) => Math.round(part.getBoundingClientRect().width)))
+    }
+
+    const loaded = await widths("loaded", "[data-slot=chip]")
+    const loading = await widths("loading", "[aria-busy=true] span > span:not(:last-child)")
+
+    expect(loading).toEqual(loaded)
+  })
+
+  it("fits the comparison table, amounts included, without sideways scrolling", async ({
+    page,
+  }) => {
+    await openSettled(page, "/canvas/lockups/comparison-table")
+
+    const overflow = await tableOverflow(page)
+
+    expect(overflow).toBe(0)
+    const headerText = await page.getByRole("button", { name: "Customer" }).boundingBox()
+    const footerText = await page.getByText("4 invoices").boundingBox()
+    expect(footerText?.x).toBe(headerText?.x)
+  })
+})
+
+async function openLabelPicker(page: Page, viewport: { width: number; height: number }) {
+  await page.setViewportSize(viewport)
+  await openSettled(page, "/canvas/lockups/label-picker")
+  const input = page.getByRole("combobox", { name: "Labels" })
+  await input.click()
+  const list = page.getByRole("listbox")
+  await expect(list).toBeVisible()
+  const boxes = () =>
+    Promise.all([
+      input.evaluate((node) => node.parentElement?.parentElement?.getBoundingClientRect().toJSON()),
+      list.evaluate((node) => node.closest("[data-side]")?.getBoundingClientRect().toJSON()),
+    ])
+  return boxes
+}
+
+it("keeps the label list on the field's bottom left edge, at most 20rem wide, while labels are picked", async ({
+  page,
+}) => {
+  const boxes = await openLabelPicker(page, { width: 1280, height: 900 })
+  const [field, popup] = await boxes()
+
+  expect(popup.left).toBeCloseTo(field.left, 0)
+  expect(popup.top - field.bottom).toBeCloseTo(4, 0)
+  expect(popup.width).toBeCloseTo(Math.min(field.width, 320), 0)
+
+  await page.getByRole("option", { name: "Compliance" }).click()
+  await page.getByRole("option", { name: "Audit" }).hover()
+
+  const [, after] = await boxes()
+  expect(after.left).toBeCloseTo(popup.left, 0)
+  expect(after.width).toBeCloseTo(popup.width, 0)
+})
+
+it("keeps the label field on one row, scrolled to the caret while focused and to its first label after", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 700 })
+  await page.goto("/canvas/lockups/label-picker", { waitUntil: "networkidle" })
+  const input = page.getByRole("combobox", { name: "Labels" })
+  const field = input.locator("xpath=ancestor::*[@role='group'][1]")
+  const height = () => field.evaluate((element) => element.getBoundingClientRect().height)
+  const scrolled = () => field.evaluate((element) => element.scrollLeft)
+  const resting = await height()
+
+  await input.focus()
+  await page.getByRole("option", { name: "Compliance" }).click()
+  await page.getByRole("option", { name: "Procurement" }).click()
+
+  expect(await height()).toBe(resting)
+  await expect.poll(scrolled).toBeGreaterThan(0)
+
+  await page.keyboard.press("Tab")
+
+  await expect.poll(scrolled).toBe(0)
+})
+
+it("scrolls a chip reached with the arrow keys fully into the field", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 })
+  await page.goto("/canvas/lockups/label-picker", { waitUntil: "networkidle" })
+  const input = page.getByRole("combobox", { name: "Labels" })
+  await input.focus()
+  for (const name of ["Compliance", "Procurement", "Incident"]) {
+    await page.getByRole("option", { name }).click()
+  }
+  await page.keyboard.press("Escape")
+
+  const cut = () =>
+    page.evaluate(() => {
+      const chip = document.activeElement
+      const field = chip?.closest("[role=group]")
+      if (chip === null || field === null || field === undefined) {
+        throw new Error("No chip has focus.")
+      }
+      const inner = chip.getBoundingClientRect()
+      const outer = field.getBoundingClientRect()
+      return Math.max(0, outer.left - inner.left, inner.right - outer.right)
+    })
+  for (let step = 0; step < 6; step += 1) {
+    await page.keyboard.press("ArrowLeft")
+    expect(await cut()).toBe(0)
+  }
+})
+
+it("draws each narrow label field at its specimen's width", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await openSettled(page, "/canvas/lockups/label-picker?view=states")
+
+  const narrow = page.getByText("240px: the row scrolls sideways").locator("xpath=..")
+  const sizes = await narrow
+    .getByRole("group")
+    .first()
+    .evaluate((field) => ({
+      width: field.getBoundingClientRect().width,
+      scrolls: field.scrollWidth > field.clientWidth,
+    }))
+
+  expect(sizes).toEqual({ width: 240, scrolls: true })
+})
+
+it("keeps the label list and its key hint on screen when neither side of the field fits them", async ({
+  page,
+}) => {
+  const boxes = await openLabelPicker(page, { width: 900, height: 300 })
+  const [, popup] = await boxes()
+
+  expect(popup.top).toBeGreaterThanOrEqual(0)
+  expect(popup.bottom).toBeLessThanOrEqual(300)
+  await expect(page.getByText(/Backspace removes the last label/).last()).toBeInViewport({
+    ratio: 1,
+  })
 })
