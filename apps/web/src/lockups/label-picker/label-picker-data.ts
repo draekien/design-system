@@ -12,4 +12,4 @@ export const fieldEdge =
   "flex min-h-8.5 rounded-lg border border-control-border pointer-coarse:min-h-hit-coarse"
 
 export const fieldRow =
-  "flex min-w-0 flex-1 items-center gap-related overflow-x-auto overflow-y-hidden scroll-px-8 p-1 supports-[animation-timeline:scroll()]:scroll-fade-x supports-[animation-timeline:scroll()]:scroll-fade-8 [scrollbar-width:none] pointer-coarse:gap-hit-coarse-gap pointer-coarse:py-2.5"
+  "flex min-w-0 flex-1 items-center gap-related overflow-x-auto overflow-y-hidden scroll-px-8 motion-safe:scroll-smooth p-1 supports-[animation-timeline:scroll()]:scroll-fade-x supports-[animation-timeline:scroll()]:scroll-fade-8 [scrollbar-width:none] pointer-coarse:gap-hit-coarse-gap pointer-coarse:py-2.5"

@@ -123,7 +123,7 @@ export function ChipInput(): React.ReactElement {
             aria-label={value.length > 0 ? "Labels" : undefined}
             ref={rowRef}
             onBlur={handleFieldBlur}
-            className="flex min-w-0 flex-1 items-center gap-related overflow-x-auto overflow-y-hidden scroll-px-8 p-1 supports-[animation-timeline:scroll()]:scroll-fade-x supports-[animation-timeline:scroll()]:scroll-fade-8 [scrollbar-width:none] pointer-coarse:gap-hit-coarse-gap pointer-coarse:py-2.5"
+            className="flex min-w-0 flex-1 items-center gap-related overflow-x-auto overflow-y-hidden scroll-px-8 motion-safe:scroll-smooth p-1 supports-[animation-timeline:scroll()]:scroll-fade-x supports-[animation-timeline:scroll()]:scroll-fade-8 [scrollbar-width:none] pointer-coarse:gap-hit-coarse-gap pointer-coarse:py-2.5"
           >
             {value.map((label) => (
               <Combobox.Chip

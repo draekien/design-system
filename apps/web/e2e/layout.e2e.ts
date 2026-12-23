@@ -1,5 +1,5 @@
 // biome-ignore lint/correctness/noUnresolvedImports: @playwright/test re-exports Page as a type from playwright-core, which Biome cannot follow
-import { expect, test as it, type Page } from "@playwright/test"
+import { expect, test as it, type Locator, type Page } from "@playwright/test"
 
 it("crops a person card's cover to 3:1 and draws its 40px avatar half over the cover's edge", async ({
   page,
@@ -445,14 +445,7 @@ it("keeps the label field on one row, scrolled to the caret while focused and to
 })
 
 it("scrolls a chip reached with the arrow keys fully into the field", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 700 })
-  await page.goto("/canvas/lockups/label-picker", { waitUntil: "networkidle" })
-  const input = page.getByRole("combobox", { name: "Labels" })
-  await input.focus()
-  for (const name of ["Compliance", "Procurement", "Incident"]) {
-    await page.getByRole("option", { name }).click()
-  }
-  await page.keyboard.press("Escape")
+  await fillLabelField(page, "/canvas/lockups/label-picker")
 
   const cut = () =>
     page.evaluate(() => {
@@ -467,9 +460,72 @@ it("scrolls a chip reached with the arrow keys fully into the field", async ({ p
     })
   for (let step = 0; step < 6; step += 1) {
     await page.keyboard.press("ArrowLeft")
-    expect(await cut()).toBe(0)
+    await expect.poll(cut).toBe(0)
   }
 })
+
+async function positionsDuring(row: Locator, act: () => Promise<unknown>) {
+  const sampled = row.evaluate(async (element) => {
+    const positions = new Set<number>()
+    for (let frame = 0; frame < 60; frame += 1) {
+      await new Promise(requestAnimationFrame)
+      positions.add(Math.round(element.scrollLeft))
+    }
+    return positions.size
+  })
+  await act()
+  return sampled
+}
+
+async function fillLabelField(page: Page, path: string) {
+  await page.setViewportSize({ width: 320, height: 700 })
+  await openSettled(page, path)
+  if (path === "/playground/components/chip") {
+    await page.getByRole("tab", { name: "Input" }).click()
+  }
+  const input = page.getByRole("combobox", { name: "Labels" })
+  const row = input.locator("xpath=..")
+  await input.focus()
+  for (const name of ["Compliance", "Procurement", "Incident"]) {
+    await page.getByRole("option", { name }).click()
+  }
+  await page.keyboard.press("Escape")
+  const scrolled = () => row.evaluate((element) => element.scrollLeft)
+  return { input, row, scrolled }
+}
+
+for (const path of ["/canvas/lockups/label-picker", "/playground/components/chip"]) {
+  for (const motion of ["no-preference", "reduce"] as const) {
+    it(`moves the label field on ${path} ${motion === "reduce" ? "in one jump under reduced motion" : "smoothly"}`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: motion })
+      const { input, row, scrolled } = await fillLabelField(page, path)
+      await input.blur()
+      await expect.poll(scrolled).toBe(0)
+
+      const positions = await positionsDuring(row, () => input.focus())
+
+      if (motion === "reduce") {
+        expect(positions).toBeLessThanOrEqual(2)
+      } else {
+        expect(positions).toBeGreaterThan(2)
+      }
+    })
+  }
+
+  it(`holds the label field still on ${path} when a label is removed`, async ({ page }) => {
+    const { row, scrolled } = await fillLabelField(page, path)
+    await row.evaluate((element) => element.scrollTo({ left: 0, behavior: "instant" }))
+    await expect.poll(scrolled).toBe(0)
+
+    const positions = await positionsDuring(row, () =>
+      page.getByRole("button", { name: "Remove Security" }).click()
+    )
+
+    expect(positions).toBe(1)
+  })
+}
 
 it("draws each narrow label field at its specimen's width", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
