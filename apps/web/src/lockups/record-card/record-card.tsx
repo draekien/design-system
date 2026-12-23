@@ -333,7 +333,7 @@ function MoreActions({ actions }: { actions: ReadonlyArray<string> }) {
       <Tooltip disabled={open}>
         <TooltipTrigger
           render={
-            <Menu.Trigger aria-label="More actions" render={<CardAction />}>
+            <Menu.Trigger aria-label="Show actions" render={<CardAction />}>
               <HugeiconsIcon
                 icon={MoreVerticalIcon}
                 size={16}
@@ -343,7 +343,7 @@ function MoreActions({ actions }: { actions: ReadonlyArray<string> }) {
             </Menu.Trigger>
           }
         />
-        <TooltipContent>More actions</TooltipContent>
+        <TooltipContent>Show actions</TooltipContent>
       </Tooltip>
       <Menu.Portal>
         <Menu.Positioner {...belowTrigger} className="z-popover">

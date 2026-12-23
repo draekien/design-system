@@ -18,14 +18,14 @@ export function ButtonIcons(): React.ReactElement {
       <Tooltip.Root>
         <Tooltip.Trigger
           delay={300}
-          render={<Button variant="ghost" size="icon" aria-label="More actions" />}
+          render={<Button variant="ghost" size="icon" aria-label="Show actions" />}
         >
           <HugeiconsIcon icon={MoreHorizontalIcon} />
         </Tooltip.Trigger>
         <Tooltip.Portal>
           <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
             <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-label">
-              More actions
+              Show actions
             </Tooltip.Popup>
           </Tooltip.Positioner>
         </Tooltip.Portal>

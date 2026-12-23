@@ -410,7 +410,7 @@ function CanvasToolbar({
                 variant="ghost"
                 size="icon"
                 onClick={() => savePlaygroundTheme({ ...theme, mode: nextMode })}
-                aria-label={`Switch to ${nextMode} mode`}
+                aria-label={`Use ${nextMode} mode`}
               >
                 <HugeiconsIcon
                   icon={theme.mode === "dark" ? Moon02Icon : Sun03Icon}
@@ -420,7 +420,7 @@ function CanvasToolbar({
               </Button>
             }
           />
-          <TooltipContent>{`Switch to ${nextMode} mode`}</TooltipContent>
+          <TooltipContent>{`Use ${nextMode} mode`}</TooltipContent>
         </Tooltip>
       </div>
     </div>

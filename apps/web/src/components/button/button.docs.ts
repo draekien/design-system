@@ -38,7 +38,7 @@ export const buttonDocs: ComponentDocs = {
   kind: "component",
   usage: {
     imports: `import { Button } from "@/components/button"`,
-    code: `<Button onClick={sendReminder}>Send reminder</Button>`,
+    code: `<Button onClick={saveDraft}>Save draft</Button>`,
     description:
       "Use for an action on the current page. Give a surface one primary or hero button and rank the rest secondary, outline or ghost. Releasing the pointer off the button runs nothing. If an action cannot be undone, check intent with useHoldAction, useConfirmAction or an AlertDialog.",
   },

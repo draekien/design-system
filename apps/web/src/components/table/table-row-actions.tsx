@@ -32,12 +32,13 @@ const invoices = [
 const itemClass =
   "flex min-h-8 w-full cursor-default items-center rounded-sm px-2 text-left text-sm outline-hidden data-highlighted:bg-muted pointer-coarse:min-h-hit-coarse"
 
-type Result = { kind: "reminded" | "copied" | "copy-failed"; id: string }
+type Result = { kind: "pinned" | "unpinned" | "copied" | "copy-failed"; id: string }
 
-function describe(result: Result, reminders: number): string {
+function describe(result: Result): string {
   switch (result.kind) {
-    case "reminded":
-      return `${reminders} ${reminders === 1 ? "reminder" : "reminders"} sent for ${result.id}`
+    case "pinned":
+    case "unpinned":
+      return `${result.id} ${result.kind}`
     case "copied":
       return `Link to ${result.id} copied`
     case "copy-failed":
@@ -50,12 +51,14 @@ type Invoice = (typeof invoices)[number]
 function InvoiceRow({
   grid,
   invoice,
-  onRemind,
+  isPinned,
+  onPin,
   onCopy,
 }: {
   grid: Treegrid
   invoice: Invoice
-  onRemind: (id: string) => void
+  isPinned: boolean
+  onPin: (id: string) => void
   onCopy: (id: string) => void
 }): React.ReactElement {
   const row = useTreegridRow(grid, invoice.id)
@@ -76,7 +79,7 @@ function InvoiceRow({
         <Menu.Root>
           <Menu.Trigger
             render={
-              <TableRowAction label="More actions">
+              <TableRowAction label="Show actions">
                 <HugeiconsIcon icon={MoreHorizontalIcon} />
               </TableRowAction>
             }
@@ -84,8 +87,8 @@ function InvoiceRow({
           <Menu.Portal>
             <Menu.Positioner side="bottom" align="end" sideOffset={4} className="z-popover">
               <Menu.Popup className="flex w-44 flex-col gap-run rounded-lg border bg-background p-1 shadow-popover outline-hidden">
-                <Menu.Item className={itemClass} onClick={() => onRemind(invoice.id)}>
-                  Send reminder
+                <Menu.Item className={itemClass} onClick={() => onPin(invoice.id)}>
+                  {isPinned ? "Unpin invoice" : "Pin invoice"}
                 </Menu.Item>
                 <Menu.Item className={itemClass} onClick={() => onCopy(invoice.id)}>
                   Copy link
@@ -102,12 +105,14 @@ function InvoiceRow({
 function SortedRows({
   grid,
   sort,
-  onRemind,
+  pinned,
+  onPin,
   onCopy,
 }: {
   grid: Treegrid
   sort: SortState
-  onRemind: (id: string) => void
+  pinned: ReadonlyArray<string>
+  onPin: (id: string) => void
   onCopy: (id: string) => void
 }): React.ReactElement {
   const sign = useSortValue(sort)?.direction === "ascending" ? 1 : -1
@@ -120,7 +125,8 @@ function SortedRows({
           key={invoice.id}
           grid={grid}
           invoice={invoice}
-          onRemind={onRemind}
+          isPinned={pinned.includes(invoice.id)}
+          onPin={onPin}
           onCopy={onCopy}
         />
       ))}
@@ -146,7 +152,7 @@ export function TableRowActions(): React.ReactElement {
   const grid = useTreegrid()
   const hintId = React.useId()
   const [result, setResult] = React.useState<Result | null>(null)
-  const [reminders, setReminders] = React.useState<Readonly<Record<string, number>>>({})
+  const [pinned, setPinned] = React.useState<ReadonlyArray<string>>([])
 
   async function handleCopy(id: string) {
     try {
@@ -157,9 +163,10 @@ export function TableRowActions(): React.ReactElement {
     }
   }
 
-  function handleRemind(id: string) {
-    setReminders((previous) => ({ ...previous, [id]: (previous[id] ?? 0) + 1 }))
-    setResult({ kind: "reminded", id })
+  function handlePin(id: string) {
+    const isPinned = pinned.includes(id)
+    setPinned(isPinned ? pinned.filter((other) => other !== id) : [...pinned, id])
+    setResult({ kind: isPinned ? "unpinned" : "pinned", id })
   }
 
   return (
@@ -176,14 +183,20 @@ export function TableRowActions(): React.ReactElement {
           </TableRow>
         </TableHeader>
         <TableBody>
-          <SortedRows grid={grid} sort={sort} onRemind={handleRemind} onCopy={handleCopy} />
+          <SortedRows
+            grid={grid}
+            sort={sort}
+            pinned={pinned}
+            onPin={handlePin}
+            onCopy={handleCopy}
+          />
         </TableBody>
       </Table>
       <p id={hintId} className="px-2 pt-3 text-muted-foreground text-xs pointer-coarse:hidden">
         ↑ ↓ move between rows · Tab moves to the row's actions
       </p>
       <p aria-live="polite" className="min-h-5 px-2 pt-1 text-sm">
-        {result === null ? null : describe(result, reminders[result.id] ?? 0)}
+        {result === null ? null : describe(result)}
       </p>
     </div>
   )

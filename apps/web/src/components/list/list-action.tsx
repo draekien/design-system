@@ -1,4 +1,4 @@
-import { MailSend01Icon } from "@hugeicons/core-free-icons"
+import { Link01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
 import { Figure } from "@/components/figure.tsx"
@@ -26,25 +26,29 @@ export function ListAction(): React.ReactElement {
   const peek = usePeek()
   const list = useList({ peek })
   const hintId = React.useId()
-  const [sent, setSent] = React.useState<{ id: string; count: number } | null>(null)
+  const [result, setResult] = React.useState<string | null>(null)
 
-  function handleSend(id: string) {
-    setSent((previous) => ({ id, count: previous?.id === id ? previous.count + 1 : 1 }))
+  async function handleCopy(id: string) {
+    try {
+      await navigator.clipboard.writeText(new URL(`#${id}`, window.location.href).href)
+      setResult(`Link to ${id} copied`)
+    } catch {
+      setResult(`Couldn't copy the link to ${id}`)
+    }
   }
+
   return (
     <div className="w-full">
       <List aria-label="Overdue invoices" aria-describedby={hintId} {...list.getListProps()}>
         {invoices.map((invoice) => (
-          <InvoiceRow key={invoice.id} list={list} invoice={invoice} onSend={handleSend} />
+          <InvoiceRow key={invoice.id} list={list} invoice={invoice} onCopy={handleCopy} />
         ))}
       </List>
       <p id={hintId} className="px-2 pt-3 text-muted-foreground text-xs pointer-coarse:hidden">
         ↑ ↓ move between rows · Tab moves to the row's action
       </p>
       <p aria-live="polite" className="min-h-5 px-2 pt-1 text-sm">
-        {sent === null
-          ? null
-          : `${sent.count} ${sent.count === 1 ? "reminder" : "reminders"} sent for ${sent.id}`}
+        {result}
       </p>
     </div>
   )
@@ -53,11 +57,11 @@ export function ListAction(): React.ReactElement {
 function InvoiceRow({
   list,
   invoice,
-  onSend,
+  onCopy,
 }: {
   list: ListInstance
   invoice: (typeof invoices)[number]
-  onSend: (id: string) => void
+  onCopy: (id: string) => void
 }): React.ReactElement {
   const row = useListRow(list, invoice.id)
   return (
@@ -76,8 +80,8 @@ function InvoiceRow({
         </ListRowFact>
       </ListRowLink>
       <ListRowPeek label="Peek" shortcut="Space" {...row.peekTriggerProps} />
-      <ListRowAction label="Send reminder" onClick={() => onSend(invoice.id)}>
-        <HugeiconsIcon icon={MailSend01Icon} />
+      <ListRowAction label="Copy link" onClick={() => onCopy(invoice.id)}>
+        <HugeiconsIcon icon={Link01Icon} />
       </ListRowAction>
     </ListRow>
   )

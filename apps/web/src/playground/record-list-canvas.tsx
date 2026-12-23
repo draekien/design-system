@@ -668,7 +668,7 @@ function ItemPageHead<TItem>({ dataset, item }: { dataset: Dataset<TItem>; item:
     <div className="flex flex-col gap-1 py-1">
       <span className="inline-flex items-center gap-1 font-medium text-muted-foreground text-xs">
         <HugeiconsIcon icon={ArrowLeft01Icon} size={12} strokeWidth={1.75} aria-hidden="true" />
-        Back to {dataset.noun}
+        Show {dataset.noun}
       </span>
       <span className="mt-1 text-muted-foreground tabular-nums">{dataset.key(item)}</span>
       <span className="text-balance font-semibold text-sm">{dataset.name(item)}</span>

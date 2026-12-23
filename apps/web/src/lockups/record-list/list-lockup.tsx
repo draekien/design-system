@@ -630,7 +630,7 @@ function ItemPage<TItem>({
           aria-hidden="true"
           data-icon="inline-start"
         />
-        Back to {dataset.noun}
+        Show {dataset.noun}
       </Button>
       <div className="flex flex-col gap-related">
         <p className="text-muted-foreground text-xs tabular-nums">{dataset.key(item)}</p>

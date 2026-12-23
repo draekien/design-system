@@ -6,7 +6,7 @@ export function ButtonRanks(): React.ReactElement {
     <div className="flex flex-col items-start gap-section">
       <div className="flex items-center gap-related">
         <Button variant="secondary">Save draft</Button>
-        <Button>Send invoice</Button>
+        <Button>Review invoice</Button>
       </div>
       <div className="flex items-center gap-related">
         <Button variant="ghost">Export</Button>
