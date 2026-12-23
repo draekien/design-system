@@ -283,7 +283,7 @@ The values below are the default seed's results.
 - **Slate Ink** (`{colors.slate-ink}`): text on Quiet Grey.
 - **Muted Ink** (`{colors.muted-ink}`): secondary text, column headers, timestamps and hints.
 - **Hairline** (`{colors.hairline}`): card and popover borders and input strokes; never a line between rows.
-- **Control Edge** (`{colors.control-edge}`, oklch(0.49 0.012 286) in dark mode): the 3:1 edge and dividers of a control with no fill, such as a filter chip.
+- **Control Edge** (`{colors.control-edge}`, oklch(0.552 0.012 286) in dark mode): the 3:1 edge and dividers of a control with no fill, such as a filter chip.
 - **State Hover** (`{colors.state-hover}`, Tailwind `bg-state-hover`): the foreground at 4% alpha. It tints a hovered or selected row and a focused row link. With no `data-harmony` it renders the same as `bg-foreground/4`.
 - **State Active** (`{colors.state-active}`, Tailwind `bg-state-active`): the foreground at 7% alpha. It tints a hovered selected row and a hovered icon button. With no `data-harmony` it renders the same as `bg-foreground/7`.
 - **Alert Red** (`{colors.alert-red}`): destructive actions and invalid inputs only.
