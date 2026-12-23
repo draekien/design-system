@@ -5,7 +5,7 @@ export function ButtonPair(): React.ReactElement {
   return (
     <div className="flex items-center gap-related">
       <Button variant="outline">Cancel</Button>
-      <Button>Send reminder</Button>
+      <Button>Save changes</Button>
     </div>
   )
 }

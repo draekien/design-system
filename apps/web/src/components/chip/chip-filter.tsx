@@ -95,7 +95,7 @@ export function ChipFilter(): React.ReactElement {
       </span>
       {!active ? (
         <Button variant="inline" onClick={handleRestore} className="text-xs">
-          Add Label filter
+          Add filter
         </Button>
       ) : (
         <Chip shape="badge" role="group" aria-label="Label filter">
@@ -154,7 +154,7 @@ export function ChipFilter(): React.ReactElement {
               </Menu.Positioner>
             </Menu.Portal>
           </Menu.Root>
-          <ChipAction label="Clear Label filter" onClick={handleClear} />
+          <ChipAction label="Clear filter" onClick={handleClear} />
         </Chip>
       )}
     </div>

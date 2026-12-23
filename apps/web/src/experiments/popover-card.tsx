@@ -357,21 +357,21 @@ export function PersonCardParts({
               <TooltipContent>{`Email ${person.name}`}</TooltipContent>
             </Tooltip>
             {canManage ? (
-              <CardMenu label={`More actions for ${person.name}`}>
+              <CardMenu label={`Manage ${person.name}`}>
                 <CardMenuItem
                   onClick={() => onResult?.(`${open} records reassigned from ${person.name}`)}
                 >
-                  Reassign their records
+                  Reassign records
                 </CardMenuItem>
                 <CardMenuItem onClick={() => onResult?.(`${person.name}'s email address copied`)}>
-                  Copy email address
+                  Copy email
                 </CardMenuItem>
                 <CardMenuSeparator />
                 <CardMenuItem
                   destructive
                   onClick={() => onResult?.(`${person.name} removed from the record`)}
                 >
-                  Remove from record
+                  Remove {person.name}
                 </CardMenuItem>
               </CardMenu>
             ) : null}

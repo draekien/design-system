@@ -85,11 +85,11 @@ function cardDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
   )
   const menu = (
     <div className={cn(popoverCardSurface, "w-full")}>
-      <CardMenuView label={`More actions for ${owner.person.name}`}>
-        <CardMenuItem>Reassign their records</CardMenuItem>
-        <CardMenuItem>Copy email address</CardMenuItem>
+      <CardMenuView label={`Manage ${owner.person.name}`}>
+        <CardMenuItem>Reassign records</CardMenuItem>
+        <CardMenuItem>Copy email</CardMenuItem>
         <CardMenuSeparator />
-        <CardMenuItem destructive>Remove from record</CardMenuItem>
+        <CardMenuItem destructive>Remove {owner.person.name}</CardMenuItem>
       </CardMenuView>
     </div>
   )
@@ -168,7 +168,7 @@ function cardDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
     ...(canManage
       ? [
           {
-            title: "More actions",
+            title: "Manage a person",
             rank: null,
             summary: "The ⋮ menu drawn in place of the card",
             reveal: "revealed" as const,

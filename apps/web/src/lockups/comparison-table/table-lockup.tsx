@@ -1093,7 +1093,7 @@ function InvoicePage({
           aria-hidden="true"
           data-icon="inline-start"
         />
-        Back to invoices
+        Show invoices
       </Button>
       <div className="flex flex-col gap-related">
         <p className="text-muted-foreground text-xs tabular-nums">{invoice.id}</p>
@@ -1253,9 +1253,10 @@ function SelectionBar({
             isWide={isWide}
             menu={
               <SelectionMenu
+                count={count}
                 isWide={isWide}
                 onExport={handleExport}
-                onMarkPaid={() => onResult(`Marked ${invoiceCount(count)} as paid`)}
+                onRecordPayment={() => onResult(`Recorded payment for ${invoiceCount(count)}`)}
                 onVoid={() => setIsVoidOpen(true)}
               />
             }
@@ -1388,14 +1389,16 @@ function MoreIcon() {
 }
 
 function SelectionMenu({
+  count,
   isWide,
   onExport,
-  onMarkPaid,
+  onRecordPayment,
   onVoid,
 }: {
+  count: number
   isWide: boolean
   onExport: () => void
-  onMarkPaid: () => void
+  onRecordPayment: () => void
   onVoid: () => void
 }) {
   const [open, setOpen] = React.useState(false)
@@ -1404,12 +1407,12 @@ function SelectionMenu({
       <Tooltip disabled={open}>
         <TooltipTrigger
           render={
-            <Menu.Trigger render={<Button variant="ghost" size="icon" aria-label="More actions" />}>
+            <Menu.Trigger render={<Button variant="ghost" size="icon" aria-label="Show actions" />}>
               <MoreIcon />
             </Menu.Trigger>
           }
         />
-        <TooltipContent>More actions</TooltipContent>
+        <TooltipContent>Show actions</TooltipContent>
       </Tooltip>
       <Menu.Portal>
         <Menu.Positioner side="top" align="end" sideOffset={8} className="z-popover">
@@ -1419,12 +1422,12 @@ function SelectionMenu({
                 Export
               </Menu.Item>
             )}
-            <Menu.Item className={menuItem} onClick={onMarkPaid}>
-              Mark as paid
+            <Menu.Item className={menuItem} onClick={onRecordPayment}>
+              Record payment
             </Menu.Item>
             <Menu.Separator className={menuDivider} />
             <Menu.Item className={cn(menuItem, "text-destructive")} onClick={onVoid}>
-              Void invoices…
+              Void {invoiceCount(count)}
             </Menu.Item>
           </Menu.Popup>
         </Menu.Positioner>
@@ -1433,7 +1436,7 @@ function SelectionMenu({
   )
 }
 
-/** The More actions button as drawn in a constellation, without a menu attached. */
+/** The Show actions button as drawn in a constellation, without a menu attached. */
 export function SelectionMenuButtonDrawing(): React.ReactElement {
   return (
     <span
@@ -1447,13 +1450,13 @@ export function SelectionMenuButtonDrawing(): React.ReactElement {
   )
 }
 
-/** The More actions menu drawn open, for a constellation. */
-export function SelectionMenuDrawing(): React.ReactElement {
+/** The Show actions menu drawn open, for a constellation. */
+export function SelectionMenuDrawing({ count }: { count: number }): React.ReactElement {
   return (
     <div aria-hidden="true" className={menuSurface}>
-      <div className={menuItem}>Mark as paid</div>
+      <div className={menuItem}>Record payment</div>
       <div className={menuDivider} />
-      <div className={cn(menuItem, "text-destructive")}>Void invoices…</div>
+      <div className={cn(menuItem, "text-destructive")}>Void {invoiceCount(count)}</div>
     </div>
   )
 }

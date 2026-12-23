@@ -17,8 +17,8 @@ function renderCard(onReassign = vi.fn()) {
     <PopoverCard>
       <PopoverCardTrigger>Mira Okafor</PopoverCardTrigger>
       <PopoverCardContent>
-        <CardMenu label="More actions for Mira Okafor">
-          <CardMenuItem onClick={onReassign}>Reassign their records</CardMenuItem>
+        <CardMenu label="Manage Mira Okafor">
+          <CardMenuItem onClick={onReassign}>Reassign records</CardMenuItem>
         </CardMenu>
         <CardSubject>
           <CardName>Mira Okafor</CardName>
@@ -46,26 +46,24 @@ describe("PopoverCard", () => {
     renderCard()
     await user.click(screen.getByRole("button", { name: "Mira Okafor" }))
 
-    await user.click(await screen.findByRole("button", { name: "More actions for Mira Okafor" }))
+    await user.click(await screen.findByRole("button", { name: "Manage Mira Okafor" }))
 
-    expect(screen.getByRole("button", { name: "Reassign their records" })).toBeTruthy()
+    expect(screen.getByRole("button", { name: "Reassign records" })).toBeTruthy()
     expect(screen.queryByRole("heading", { name: "Mira Okafor" })).toBeNull()
 
     await user.keyboard("{Escape}")
     expect(screen.getByRole("heading", { name: "Mira Okafor" })).toBeTruthy()
-    expect(screen.queryByRole("button", { name: "Reassign their records" })).toBeNull()
-    expect(document.activeElement).toBe(
-      screen.getByRole("button", { name: "More actions for Mira Okafor" })
-    )
+    expect(screen.queryByRole("button", { name: "Reassign records" })).toBeNull()
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Manage Mira Okafor" }))
   })
 
   it("runs a chosen item and closes", async () => {
     const user = userEvent.setup()
     const onReassign = renderCard()
     await user.click(screen.getByRole("button", { name: "Mira Okafor" }))
-    await user.click(await screen.findByRole("button", { name: "More actions for Mira Okafor" }))
+    await user.click(await screen.findByRole("button", { name: "Manage Mira Okafor" }))
 
-    await user.click(screen.getByRole("button", { name: "Reassign their records" }))
+    await user.click(screen.getByRole("button", { name: "Reassign records" }))
 
     expect(onReassign).toHaveBeenCalledOnce()
     expect(screen.queryByRole("heading", { name: "Mira Okafor" })).toBeNull()
@@ -76,9 +74,9 @@ describe("PopoverCard", () => {
     const [{ person }] = people
     render(<PopoverCardLockup state="loaded" />)
     await user.click(screen.getByRole("button", { name: person.name }))
-    await user.click(await screen.findByRole("button", { name: `More actions for ${person.name}` }))
+    await user.click(await screen.findByRole("button", { name: `Manage ${person.name}` }))
 
-    await user.click(screen.getByRole("button", { name: "Remove from record" }))
+    await user.click(screen.getByRole("button", { name: `Remove ${person.name}` }))
 
     expect(screen.getByRole("status").textContent).toBe(`${person.name} removed from the record`)
   })

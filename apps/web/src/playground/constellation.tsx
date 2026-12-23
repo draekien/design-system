@@ -574,7 +574,7 @@ export function Constellation({
               <HugeiconsIcon icon={PlusSignIcon} size={14} strokeWidth={1.75} aria-hidden="true" />
             </ToolButton>
             <span aria-hidden="true" className="mx-0.5 h-4 w-px bg-border" />
-            <ToolButton label="Fit to frame" onClick={handleFit} isPressed={manualView === null}>
+            <ToolButton label="Fit drawing" onClick={handleFit} isPressed={manualView === null}>
               <HugeiconsIcon
                 icon={FitToScreenIcon}
                 size={14}
@@ -583,7 +583,7 @@ export function Constellation({
               />
             </ToolButton>
             <ToolButton
-              label="Parts list"
+              label="Show parts"
               onClick={() => setPartsChoice(!isPartsOpen)}
               isPressed={isPartsOpen}
             >

@@ -798,7 +798,7 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
       name: "Selection menu",
       depth: 1,
       note: "Base UI Menu: arrow keys, typeahead, Esc returns focus. Void last after a divider, and asks to confirm",
-      specimen: <SelectionMenuDrawing />,
+      specimen: <SelectionMenuDrawing count={2} />,
     },
     {
       key: "reminderCount",

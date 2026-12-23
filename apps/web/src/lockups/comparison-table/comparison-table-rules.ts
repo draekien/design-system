@@ -67,7 +67,7 @@ export const comparisonTableRules: ReadonlyArray<Rule<StoryGoal<typeof compariso
   {
     rule: "Sort, collapsed groups and expanded invoices survive opening an invoice, and returning focuses the invoice that was opened.",
     detail:
-      "Sort, collapsed groups and expanded invoices are kept while the invoice page is open; Back to invoices focuses the invoice that was opened.",
+      "Sort, collapsed groups and expanded invoices are kept while the invoice page is open; pressing Show invoices focuses the invoice that was opened.",
     source: "This design system's own decision",
     serves: "Open the record",
   },
@@ -88,7 +88,7 @@ export const comparisonTableRules: ReadonlyArray<Rule<StoryGoal<typeof compariso
   {
     rule: "Once invoices are selected a bar offers the few actions that apply to all of them, with the risky one set apart and confirmed.",
     detail:
-      "While any invoice is selected, the selection bar fixed to the bottom shows the count, Send reminder and Export, a ⋯ menu with Mark as paid and then Void after a divider, and Clear. Below sm, Export moves into the menu. Send reminder ends with a count of the reminders it sends, one per selected sent invoice, 12px after its label, and keeps the count it was pressed with while it sends; with only paid or draft invoices selected it shows 0 and is disabled. Send reminder shimmers while it sends, and a live region says Sending a reminder for 3 invoices. Void asks to confirm in a dialog, with Cancel focused and the confirming button naming the count, such as Void 3 invoices. Each action clears the selection and states its result in the footer, such as Reminder sent for 3 invoices; the ⋯ button's tooltip reads More actions.",
+      "While any invoice is selected, the selection bar fixed to the bottom shows the count, Send reminder and Export, a ⋯ menu with Record payment and then Void after a divider, and Clear. Below sm, Export moves into the menu. Send reminder ends with a count of the reminders it sends, one per selected sent invoice, 12px after its label, and keeps the count it was pressed with while it sends; with only paid or draft invoices selected it shows 0 and is disabled. Send reminder shimmers while it sends, and a live region says Sending a reminder for 3 invoices. Void asks to confirm in a dialog, with Cancel focused and the confirming button naming the count, such as Void 3 invoices. Each action clears the selection and states its result in the footer, such as Reminder sent for 3 invoices; the ⋯ button's tooltip reads Show actions.",
     source:
       "Linear select issues; Geist Menu; Stripe Accordion; Carbon menu buttons; limiting the actions follows Hick's Law; the result line follows design rules: Loading, results and help",
     serves: "Act on several records at once, such as sending reminders",

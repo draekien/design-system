@@ -51,7 +51,7 @@ export function CardAsideActions(): React.ReactElement {
                 </Tooltip.Portal>
               </Tooltip.Root>
               <Menu.Root>
-                <Menu.Trigger aria-label="More actions" render={<CardAction />}>
+                <Menu.Trigger aria-label="Show actions" render={<CardAction />}>
                   <HugeiconsIcon
                     icon={MoreVerticalIcon}
                     size={16}

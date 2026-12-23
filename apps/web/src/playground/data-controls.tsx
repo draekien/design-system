@@ -93,7 +93,7 @@ function RandomDataControls({
             aria-hidden="true"
             data-icon="inline-start"
           />
-          New seed
+          Shuffle data
         </Button>
       </div>
       <div className="flex items-center gap-2">

@@ -9,7 +9,7 @@ export function ButtonAddonExample(): React.ReactElement {
     <div className="flex flex-wrap items-center gap-related">
       <Button variant="outline">
         <HugeiconsIcon icon={GithubIcon} data-icon="inline-start" />
-        Star on GitHub
+        Star repository
         <ButtonAddon>
           <HugeiconsIcon icon={StarIcon} />
           <Figure value={128400} />
@@ -29,7 +29,7 @@ export function ButtonAddonExample(): React.ReactElement {
           <HugeiconsIcon icon={Comment01Icon} />
           <Figure value={12} />
         </ButtonAddon>
-        Comments
+        Show comments
       </Button>
     </div>
   )

@@ -16,13 +16,13 @@ export function TooltipMenuTrigger(): React.ReactElement {
         <TooltipTrigger
           render={
             <Menu.Trigger
-              render={<Button variant="ghost" size="icon" aria-label="More actions" />}
+              render={<Button variant="ghost" size="icon" aria-label="Show actions" />}
             />
           }
         >
           <HugeiconsIcon icon={MoreVerticalIcon} strokeWidth={1.75} aria-hidden="true" />
         </TooltipTrigger>
-        <TooltipContent>More actions</TooltipContent>
+        <TooltipContent>Show actions</TooltipContent>
       </Tooltip>
       <Menu.Portal>
         <Menu.Positioner side="bottom" align="start" sideOffset={4} className="z-popover">
