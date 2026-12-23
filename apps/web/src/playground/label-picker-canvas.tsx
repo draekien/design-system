@@ -34,13 +34,11 @@ export function LabelPickerCanvas({ options }: { options: CanvasOptions }): Reac
 
 function FieldDrawing({
   labels,
-  removable,
   focused = false,
   typed,
   focusedChip,
 }: {
   labels: ReadonlyArray<SampleLabel>
-  removable: boolean
   focused?: boolean
   typed?: string
   focusedChip?: string
@@ -60,11 +58,7 @@ function FieldDrawing({
             )}
           >
             <ChipName>{label.name}</ChipName>
-            <ChipAction
-              label={`Remove ${label.name}`}
-              tabIndex={-1}
-              className={removable ? undefined : "invisible"}
-            />
+            <ChipAction label={`Remove ${label.name}`} tabIndex={-1} />
           </Chip>
         ))}
         <span className="h-6 min-w-16 flex-1 px-1 text-xs leading-6">{typed}</span>
@@ -145,34 +139,30 @@ function StatesView({ state }: { state: FixtureState }) {
         <div className="flex flex-wrap items-start gap-8">
           <Specimen label="At rest: the chips on one row">
             {fieldLabel}
-            <FieldDrawing labels={recordLabels} removable={false} />
-          </Specimen>
-          <Specimen label="Pointer over the field: each remove button shows">
-            {fieldLabel}
-            <FieldDrawing labels={recordLabels} removable />
+            <FieldDrawing labels={recordLabels} />
           </Specimen>
           <Specimen label="Typing comp: the list filters and highlights the first match">
             {fieldLabel}
             <OpenFieldDrawing>
-              <FieldDrawing labels={recordLabels} removable focused typed="comp" />
+              <FieldDrawing labels={recordLabels} focused typed="comp" />
               <ListDrawing labels={[sampleLabels.compliance]} />
             </OpenFieldDrawing>
           </Specimen>
           <Specimen label="Down arrow: the list opens under the field, its key hint last">
             {fieldLabel}
             <OpenFieldDrawing>
-              <FieldDrawing labels={recordLabels} removable focused />
+              <FieldDrawing labels={recordLabels} focused />
               <ListDrawing labels={Object.values(sampleLabels)} />
             </OpenFieldDrawing>
           </Specimen>
           <Specimen label="Left arrow from the input: the last chip takes focus">
             {fieldLabel}
-            <FieldDrawing labels={recordLabels} removable focusedChip="Identity" />
+            <FieldDrawing labels={recordLabels} focusedChip="Identity" />
           </Specimen>
           <Specimen label="Typing a name no label has">
             {fieldLabel}
             <OpenFieldDrawing>
-              <FieldDrawing labels={recordLabels} removable focused typed="xyz" />
+              <FieldDrawing labels={recordLabels} focused typed="xyz" />
               <ListDrawing labels={[]} />
             </OpenFieldDrawing>
           </Specimen>
@@ -327,6 +317,7 @@ function labelPickerDrawing(state: FixtureState): Drawing {
           { part: 2, anchor: 2 },
           { part: 3, anchor: 3 },
           { part: 4, anchor: 3 },
+          { part: 5, anchor: 3 },
           { part: 6, anchor: 6 },
         ],
       },
@@ -341,14 +332,10 @@ function labelPickerDrawing(state: FixtureState): Drawing {
       {
         title: "Remove",
         rank: 4,
-        summary: "The remove buttons, and the hint naming the keys that remove",
+        summary: "The hint naming the keys that remove",
         reveal: "revealed",
-        gesture:
-          "Pointer over the field, or focus inside it; the hint is at the foot of the open list",
-        links: [
-          { part: 5, anchor: 3 },
-          { part: 8, anchor: 6 },
-        ],
+        gesture: "Open the list; the hint is at its foot",
+        links: [{ part: 8, anchor: 6 }],
       },
     ],
     centre: (

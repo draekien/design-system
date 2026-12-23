@@ -11,11 +11,11 @@ export const labelPickerRules: ReadonlyArray<Rule<StoryGoal<typeof labelPickerSt
     serves: "See the record's labels",
   },
   {
-    rule: "The field shows its edge at rest with no placeholder, and reveals the remove buttons only on hover or focus, always on touch.",
+    rule: "The field shows its edge at rest with no placeholder, and every chip shows its remove button.",
     detail:
-      "The field draws a 3:1 edge under the Labels name and no placeholder; the remove buttons appear only while the pointer is over the field or focus is inside it, and always on a touch screen, in space each chip keeps for them.",
+      "The field draws a 3:1 edge under the Labels name and no placeholder; every chip shows its remove button at rest, so removing a label takes one press with no hover first.",
     source:
-      "Quiet principle; WCAG 1.4.11; dropping the placeholder is the developer's answer, 2026-12-23, and departs from Design rules: Goals (every lower goal shows its trigger at rest); revealing the remove buttons on hover or focus is this design system's own decision",
+      "WCAG 1.4.11; dropping the placeholder is the developer's answer, 2026-12-23, and departs from Design rules: Goals (every lower goal shows its trigger at rest); showing the remove buttons at rest is the developer's answer, 2026-12-24, and departs from the Quiet principle",
     serves: "Add a label",
   },
   {

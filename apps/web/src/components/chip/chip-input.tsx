@@ -117,7 +117,7 @@ export function ChipInput(): React.ReactElement {
       >
         <Combobox.InputGroup
           ref={fieldRef}
-          className="group/field flex min-h-8.5 cursor-text rounded-lg border border-control-border has-[input:focus]:outline-2 has-[input:focus]:outline-ring has-[input:focus]:-outline-offset-1 pointer-coarse:min-h-hit-coarse"
+          className="flex min-h-8.5 cursor-text rounded-lg border border-control-border has-[input:focus]:outline-2 has-[input:focus]:outline-ring has-[input:focus]:-outline-offset-1 pointer-coarse:min-h-hit-coarse"
         >
           <Combobox.Chips
             aria-label={value.length > 0 ? "Labels" : undefined}
@@ -140,12 +140,7 @@ export function ChipInput(): React.ReactElement {
                 <ChipName onClick={handleChipPress}>{label}</ChipName>
                 <Combobox.ChipRemove
                   onClick={handleRemovePress}
-                  render={
-                    <ChipAction
-                      label={`Remove ${label}`}
-                      className="invisible group-hover/field:visible group-focus-within/field:visible pointer-coarse:visible"
-                    />
-                  }
+                  render={<ChipAction label={`Remove ${label}`} />}
                 />
               </Combobox.Chip>
             ))}

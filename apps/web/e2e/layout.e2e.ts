@@ -512,6 +512,14 @@ it("fades only the edge of the label field that has labels past it", async ({ pa
   await expect.poll(fades).toEqual([false, true])
 })
 
+it("shows every label's remove button at rest", async ({ page }) => {
+  await openSettled(page, "/canvas/lockups/label-picker")
+
+  for (const name of ["Security", "Audit", "Identity"]) {
+    await expect(page.locator(`[aria-label="Remove ${name}"]`)).toBeVisible()
+  }
+})
+
 it("keeps the label list and its key hint on screen when neither side of the field fits them", async ({
   page,
 }) => {

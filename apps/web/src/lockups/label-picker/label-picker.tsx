@@ -231,7 +231,7 @@ export function LabelPicker({
           data-anchor={anchors?.field}
           className={cn(
             fieldEdge,
-            "group/field has-[input:focus]:outline-2 has-[input:focus]:outline-ring has-[input:focus]:-outline-offset-1",
+            "has-[input:focus]:outline-2 has-[input:focus]:outline-ring has-[input:focus]:-outline-offset-1",
             addable ? "cursor-text" : "cursor-default"
           )}
         >
@@ -257,12 +257,7 @@ export function LabelPicker({
                 <ChipName onClick={handleChipPress}>{label.name}</ChipName>
                 <Combobox.ChipRemove
                   onClick={handleRemovePress}
-                  render={
-                    <ChipAction
-                      label={`Remove ${label.name}`}
-                      className="invisible group-hover/field:visible group-focus-within/field:visible pointer-coarse:visible"
-                    />
-                  }
+                  render={<ChipAction label={`Remove ${label.name}`} />}
                 />
               </Combobox.Chip>
             ))}
