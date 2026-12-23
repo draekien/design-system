@@ -3,39 +3,39 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "72ab17a712ec2ffad1b6aebfa48a6e0a4d5db584019e946da47f58c4d673f245",
+      "fingerprint": "f119d78c0d2cad339b99874e18f3726b6d119135d39f4b8797baee2453d67bd4",
       "snapshot": {
         "DESIGN.md": "91323a550156b934919e9fec08a74a43b74af344e789bce109fab1b3bb395e69",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
-        "docs/contexts/design-rules.md": "dbe0410d66bcbb9e5ffba658c5ba39f7ec8dab12aaf9de2ce659a4e2b4737fbf",
+        "docs/contexts/design-rules.md": "985fd767ada480c8a03df25722017c47228e8d949d2cfaf2dfeb0987fc8da0e2",
         "registry/registry.json": "90a589d2c6f8af77de8d4699fa69a9c0cd69bd11e75fc6365d720c940ab549cc",
-        "skills/using-design-system/SKILL.md": "5c97e3ef625f99b7e9f8205727254b858633e50dfdbec508454458ce6b1b986f",
+        "skills/using-design-system/SKILL.md": "3511b88f0c0f38f5050d3605be0015a854ec6a0f775b4755a3cad698504c9f60",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "6918e6de94af12c1b7f3c79633cb24872a920e7b",
+      "head": "21a82b033963020bf2b91bd0a85626c961705c5d",
       "outcome": "updated",
-      "reason": "An AlertDialog applies to a stated consequence or a choice; a name or count no longer requires one.",
+      "reason": "An icon-only control takes neither hook; it opens a popover or an AlertDialog.",
       "evidence": [
         "skills/using-design-system/SKILL.md matches docs/contexts/design-rules.md Triggers",
         "pnpm test passes"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "aa3d121a7584445a5cb4961c2d0c24a95e4dde2f825e706e94631eb698546321",
+      "fingerprint": "d30f4e7a2ae1e2f542d3aa863dce7abc31fa1ae6faf6902587bd3067bee14c18",
       "snapshot": {
         "DESIGN.md": "91323a550156b934919e9fec08a74a43b74af344e789bce109fab1b3bb395e69",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
-        "docs/contexts/design-rules.md": "dbe0410d66bcbb9e5ffba658c5ba39f7ec8dab12aaf9de2ce659a4e2b4737fbf",
+        "docs/contexts/design-rules.md": "985fd767ada480c8a03df25722017c47228e8d949d2cfaf2dfeb0987fc8da0e2",
         "registry/registry.json": "90a589d2c6f8af77de8d4699fa69a9c0cd69bd11e75fc6365d720c940ab549cc",
-        "skills/using-design-system/SKILL.md": "5c97e3ef625f99b7e9f8205727254b858633e50dfdbec508454458ce6b1b986f",
+        "skills/using-design-system/SKILL.md": "3511b88f0c0f38f5050d3605be0015a854ec6a0f775b4755a3cad698504c9f60",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "6918e6de94af12c1b7f3c79633cb24872a920e7b",
+      "head": "21a82b033963020bf2b91bd0a85626c961705c5d",
       "outcome": "no-change",
-      "reason": "The planning artifacts name no intent check or trigger label.",
+      "reason": "The planning artifacts name no intent check or trigger rule.",
       "evidence": [
         "grep of _artifacts for useHoldAction, useConfirmAction, cannot be undone and Hold to returned nothing"
       ]
