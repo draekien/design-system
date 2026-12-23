@@ -327,12 +327,14 @@ export function PersonCardParts({
   open,
   state,
   onResult,
+  showActions = false,
 }: {
   person: SamplePerson
   team: string
   open: number
   state: "loaded" | "partial" | "no-permission"
   onResult?: (result: ActionResult) => void
+  showActions?: boolean
 }): React.ReactElement {
   const canManage = state !== "no-permission"
   return (
@@ -345,6 +347,7 @@ export function PersonCardParts({
                 render={
                   <CardAction
                     aria-label={`Email ${person.name}`}
+                    {...(showActions && { "data-popup-open": "" })}
                     onClick={() =>
                       onResult?.({ kind: "final", message: `Email to ${person.name} opened` })
                     }
