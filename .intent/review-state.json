@@ -3,40 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "9eac196e6d6876144817eea801f8719ed38201e23647df40f6b308efbdbc93b3",
+      "fingerprint": "b454c3cba7925a6499438997aa302f017cae2a165372a0b7b744b1faadd0e6f8",
       "snapshot": {
-        "DESIGN.md": "9c5898d36b7f2ea91f38ba79fd8be746bcb5ff4bd7d179004fa4dd0e3b016bbc",
+        "DESIGN.md": "7201bdca9d340d51b0f1e36bc4f5ee3a7d3f9658ed379e796c4d28d4abd753a2",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "94917e26d045ffbc688f27f216011a8e9eb6bef3b932b65ff8b1de433f7e69a5",
-        "registry/registry.json": "5979024cd5ada8a680543d03c2ecbbd66f679739b7bdd86ab56a3405c7407eab",
+        "registry/registry.json": "b13bfa1d91391137d19701c384ae3d4e0302e9d1b10028e0e8ad53c99279e106",
         "skills/using-design-system/SKILL.md": "2b3c8f7034e3e1e28a5f3363eb39b42ebaa2b0ccc64e0093386d909eca10378f",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "0d9131556d4eebf28f24cb87c7f50e0ffb9a8597",
+      "head": "51060ee6e703d32cf947c8889fedc5dc44c52a45",
       "outcome": "no-change",
-      "reason": "The registry.json change only says in the button docs field to render a link that looks like a button with the new ButtonLink part. The using-design-system skill and the three planning documents mention neither ButtonLink, buttonClass nor hero, and tell readers to take part names from the docs site, so they stay accurate.",
+      "reason": "Button loading visuals only: a ghost tint and a reduced-motion fix in DESIGN.md, button.css and registry.json css. No item, prop, install step or rule changed, so using-design-system and the planning records still describe the library.",
       "evidence": [
-        "Changed: registry/registry.json at 0d9131556d4eebf28f24cb87c7f50e0ffb9a8597"
+        "Changed: DESIGN.md, registry/registry.json at 51060ee6e703d32cf947c8889fedc5dc44c52a45"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "58040389024a1bff47488087fa326f5b1432f7bd2038a4173ca5f0589efc2d09",
+      "fingerprint": "f132cbbcfb84983e32a7d5749a3fc80cab50ef9005601e90811c7c3d4e6011ba",
       "snapshot": {
-        "DESIGN.md": "9c5898d36b7f2ea91f38ba79fd8be746bcb5ff4bd7d179004fa4dd0e3b016bbc",
+        "DESIGN.md": "7201bdca9d340d51b0f1e36bc4f5ee3a7d3f9658ed379e796c4d28d4abd753a2",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "94917e26d045ffbc688f27f216011a8e9eb6bef3b932b65ff8b1de433f7e69a5",
-        "registry/registry.json": "5979024cd5ada8a680543d03c2ecbbd66f679739b7bdd86ab56a3405c7407eab",
+        "registry/registry.json": "b13bfa1d91391137d19701c384ae3d4e0302e9d1b10028e0e8ad53c99279e106",
         "skills/using-design-system/SKILL.md": "2b3c8f7034e3e1e28a5f3363eb39b42ebaa2b0ccc64e0093386d909eca10378f",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "0d9131556d4eebf28f24cb87c7f50e0ffb9a8597",
+      "head": "51060ee6e703d32cf947c8889fedc5dc44c52a45",
       "outcome": "no-change",
-      "reason": "The registry.json change only says in the button docs field to render a link that looks like a button with the new ButtonLink part. The using-design-system skill and the three planning documents mention neither ButtonLink, buttonClass nor hero, and tell readers to take part names from the docs site, so they stay accurate.",
+      "reason": "Button loading visuals only: a ghost tint and a reduced-motion fix in DESIGN.md, button.css and registry.json css. No item, prop, install step or rule changed, so using-design-system and the planning records still describe the library.",
       "evidence": [
-        "Changed: registry/registry.json at 0d9131556d4eebf28f24cb87c7f50e0ffb9a8597"
+        "Changed: DESIGN.md, registry/registry.json at 51060ee6e703d32cf947c8889fedc5dc44c52a45"
       ]
     },
     "source:.github/workflows/ci.yml": {

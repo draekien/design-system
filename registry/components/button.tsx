@@ -54,7 +54,7 @@ const variantClass = {
   primary: primaryClass,
   secondary: "border-control-border bg-secondary text-secondary-foreground",
   outline: "border-control-border text-foreground",
-  ghost: "text-foreground",
+  ghost: "text-foreground data-loading:bg-state-active",
   destructive: "border-destructive text-destructive",
   hero: primaryClass,
   inline: "",
@@ -104,8 +104,9 @@ export type ButtonProps = Omit<ButtonPrimitive.Props, "className"> &
   ButtonNaming & {
     className?: string | undefined
     /**
-     * Set while the action runs: the label shimmers, screen readers hear the button as busy, it
-     * keeps focus and ignores presses. Announce the work in a polite live region beside it.
+     * Set while the action runs: the label shimmers, a ghost button also holds a tint, screen
+     * readers hear the button as busy, it keeps focus and ignores presses. Announce the work in a
+     * polite live region beside it.
      * The shimmer copies the label's text twice more into the DOM, hidden from screen readers, so
      * query a loading button by its role and name, not by its text. The copies follow the label each
      * time `Button` renders, so a component in the label that changes its own text while loading

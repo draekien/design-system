@@ -192,9 +192,9 @@
       "name": "Ghost Button",
       "kind": "button",
       "refersTo": "button-ghost",
-      "description": "An action with no fill or edge, such as Send reminder in a selection bar; hover and press lay the text colour over it at 4% and 7%, and it stays ghost while it asks or is held.",
+      "description": "An action with no fill or edge, such as Send reminder in a selection bar; hover and press lay the text colour over it at 4% and 7%, and it stays ghost while it asks or is held, and holds the state-active tint while it loads.",
       "html": "<button class=\"ds-btn-ghost\">Clear</button>",
-      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid transparent; border-radius: calc(var(--radius) * 0.6); background: transparent; color: var(--foreground); font: 500 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; } .ds-btn-ghost:hover { background: color-mix(in oklab, currentColor 4%, transparent); } .ds-btn-ghost:active { background: color-mix(in oklab, currentColor 7%, transparent); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }"
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid transparent; border-radius: calc(var(--radius) * 0.6); background: transparent; color: var(--foreground); font: 500 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; } .ds-btn-ghost:hover { background: color-mix(in oklab, currentColor 4%, transparent); } .ds-btn-ghost:active { background: color-mix(in oklab, currentColor 7%, transparent); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; } .ds-btn-ghost[aria-busy=true] { background: color-mix(in oklab, currentColor 7%, transparent); cursor: progress; }"
     },
     {
       "name": "List Row",

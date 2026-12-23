@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-23",
+    "description": "Changed: a ghost button holds a tint while it loads, so it does not look like a button at rest between shimmer passes."
+  },
+  {
+    "date": "2026-12-23",
+    "description": "Fixed: under reduced motion a loading button no longer draws its visually hidden text, such as the unit of a count in ButtonAddon, over the label."
+  },
+  {
+    "date": "2026-12-23",
     "description": "Added: ButtonLink, a link that looks like a button, with the hero streak and a render prop for router links. Use it in place of buttonClass on an <a>. Changed: buttonClass now spaces an icon from its label, as Button does."
   },
   {
