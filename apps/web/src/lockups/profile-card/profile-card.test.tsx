@@ -1,5 +1,6 @@
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { render, screen } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
+import { describe, expect, it, vi } from "vitest"
 import { artCover } from "@/lib/generated-art.ts"
 import { ProfileCard } from "./profile-card.tsx"
 import { assigneeProfile, worstProfile } from "./profile-people.ts"
@@ -34,5 +35,14 @@ describe("ProfileCard", () => {
 
     expect(cover?.hasAttribute("data-art")).toBe(false)
     expect(avatar?.hasAttribute("data-art")).toBe(false)
+  })
+
+  it("keeps the actions open while the Email tooltip is open", async () => {
+    render(<ProfileCard state="loaded" profile={assigneeProfile} />)
+    const email = screen.getByRole("button", { name: `Email ${assigneeProfile.person.name}` })
+
+    await userEvent.hover(email)
+
+    await vi.waitFor(() => expect(email.hasAttribute("data-popup-open")).toBe(true))
   })
 })

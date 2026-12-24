@@ -518,6 +518,7 @@ export function InvoiceHeaderRow({
       ) : null}
       <TableHead className={controlCell} pinned={expandPin}>
         <span className="sr-only">Expand</span>
+        <span aria-hidden="true" className="block w-6 pointer-coarse:w-11" />
       </TableHead>
       {shown("invoice") ? (
         <ColumnHead
@@ -1031,7 +1032,9 @@ const sortDirections = ["ascending", "descending"] as const
 /** Sorts by any column, including one a narrow table hides. */
 function SortSelect({ sort, onSortChange }: { sort: Sort; onSortChange: (sort: Sort) => void }) {
   const hidden = React.useContext(HiddenPartsContext)
-  const options = shownColumns(hidden).flatMap((column) =>
+  const shown = shownColumns(hidden)
+  const columns = shown.includes(sort.column) ? shown : [...shown, sort.column]
+  const options = columns.flatMap((column) =>
     sortDirections.map((direction) => ({ column, direction }))
   )
   return (

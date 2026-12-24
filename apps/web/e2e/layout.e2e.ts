@@ -337,6 +337,50 @@ it("disables select all when the invoices cannot load", async ({ page }) => {
   await expect(page.getByRole("checkbox", { name: "Select all" })).toBeDisabled()
 })
 
+for (const state of ["loaded", "loading", "partial"]) {
+  it(`draws no pinned cell over another in the ${state} comparison table drawings`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 })
+    await openSettled(page, `/playground/lockups/comparison-table?state=${state}`)
+
+    const covered = await page.locator("[data-slot=table-container] tr").evaluateAll((rows) =>
+      rows.flatMap((row) => {
+        const cells = [...row.children]
+          .map((cell) => ({ text: cell.textContent, box: cell.getBoundingClientRect() }))
+          .filter((cell) => cell.box.width > 0)
+        return cells.flatMap((cell, index) => {
+          const next = cells[index + 1]
+          return next !== undefined && cell.box.right > next.box.left + 1 ? [next.text] : []
+        })
+      })
+    )
+
+    expect(covered).toEqual([])
+  })
+}
+
+it("draws no pinned header cell over another when the invoices cannot load", async ({ page }) => {
+  await openSettled(page, "/canvas/lockups/comparison-table?state=error")
+
+  const overlaps = await page
+    .locator("[data-slot=table-container] thead tr > *")
+    .evaluateAll((cells) => {
+      const boxes = cells.map((cell) => cell.getBoundingClientRect()).filter((box) => box.width > 0)
+      return boxes.filter((box, index) => box.right > (boxes[index + 1]?.left ?? box.right) + 1)
+        .length
+    })
+
+  expect(overlaps).toBe(0)
+})
+
+it("names the sort on a narrow table when its column is hidden", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 })
+  await openSettled(page, "/canvas/lockups/comparison-table?hide=%5B%22due%22%5D")
+
+  await expect(page.getByRole("combobox", { name: "Sorted by" })).toHaveValue(/^due /)
+})
+
 it.describe("on a 320px touch screen", () => {
   it.use({ viewport: { width: 320, height: 700 }, hasTouch: true, isMobile: true })
 

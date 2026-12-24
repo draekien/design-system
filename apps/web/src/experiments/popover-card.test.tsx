@@ -57,6 +57,18 @@ describe("PopoverCard", () => {
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Manage Mira Okafor" }))
   })
 
+  it("keeps the actions open while the live card's Email tooltip is open", async () => {
+    const user = userEvent.setup()
+    const [{ person }] = people
+    render(<PopoverCardLockup state="loaded" />)
+    await user.click(screen.getByRole("button", { name: new RegExp(person.name) }))
+    const email = await screen.findByRole("button", { name: `Email ${person.name}` })
+
+    await user.hover(email)
+
+    await vi.waitFor(() => expect(email.hasAttribute("data-popup-open")).toBe(true))
+  })
+
   it("runs a chosen item and closes", async () => {
     const user = userEvent.setup()
     const onReassign = renderCard()
