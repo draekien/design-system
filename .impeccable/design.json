@@ -108,6 +108,46 @@
         "role": "person-picture",
         "displayName": "Art Tone 3",
         "canonical": "oklch(0.66 0.11 var(--art-hue-3))"
+      },
+      "info": {
+        "role": "status fill",
+        "displayName": "Info",
+        "canonical": "oklch(0.945 0.03 250)"
+      },
+      "info-foreground": {
+        "role": "status foreground",
+        "displayName": "Info Foreground",
+        "canonical": "oklch(0.48 0.11 255)"
+      },
+      "success": {
+        "role": "status fill",
+        "displayName": "Success",
+        "canonical": "oklch(0.95 0.045 155)"
+      },
+      "success-foreground": {
+        "role": "status foreground",
+        "displayName": "Success Foreground",
+        "canonical": "oklch(0.46 0.09 155)"
+      },
+      "warning": {
+        "role": "status fill",
+        "displayName": "Warning",
+        "canonical": "oklch(0.955 0.055 88)"
+      },
+      "warning-foreground": {
+        "role": "status foreground",
+        "displayName": "Warning Foreground",
+        "canonical": "oklch(0.49 0.095 68)"
+      },
+      "error": {
+        "role": "status fill",
+        "displayName": "Error",
+        "canonical": "oklch(0.945 0.03 18)"
+      },
+      "error-foreground": {
+        "role": "status foreground",
+        "displayName": "Error Foreground",
+        "canonical": "oklch(0.5 0.14 22)"
       }
     },
     "typographyMeta": {
@@ -340,7 +380,7 @@
   ],
   "narrative": {
     "northStar": "Rules Between Components",
-    "overview": "The system is defined by the relationships between components, not by the components alone: how data is ranked, which parts fit into which slots, which components render on which surface, which sit next to each other, how much space separates one type from another, and how a radius builds outward from its content. Each component encodes the relationships it takes part in, so callers assemble new surfaces freely and every assembly stays consistent. The palette is monochrome with one accent, Signal Orange by default, that marks only what can be acted on; density is high and depth is flat. Four principles decide any case no rule covers, in this order: Quiet, Clear, Precise and Sleek.",
+    "overview": "The system is defined by the relationships between components, not by the components alone: how data is ranked, which parts fit into which slots, which components render on which surface, which sit next to each other, how much space separates one type from another, and how a radius builds outward from its content. Each component encodes the relationships it takes part in, so callers assemble new surfaces freely and every assembly stays consistent. The palette is monochrome with one accent, Signal Orange by default, that marks only what can be acted on, and four status colours for messages and verdicts; density is high and depth is flat. Four principles decide any case no rule covers, in this order: Quiet, Clear, Precise and Sleek.",
     "keyCharacteristics": [
       "Quiet, Clear, Precise and Sleek, in that order, decide what the rules do not.",
       "Components declare which components they contain, sit beside and sit inside.",
@@ -374,7 +414,12 @@
       },
       {
         "name": "The Act-Only Accent Rule",
-        "body": "Neutrals may carry the accent's hue at chroma 0.04 or less; full chroma appears only on something the caller can act on, or on the focus ring. A status, a count or a heading is never drawn in the accent. With the default seed the accent is Signal Orange.",
+        "body": "Neutrals may carry the accent's hue at chroma 0.04 or less; full chroma appears only on something the caller can act on, on the focus ring, or on a status mark. A person's picture, a photo or one generated from a seed, is exempt and may carry any hue at chroma 0.11 or less. A status, a count or a heading is never drawn in the accent. With the default seed the accent is Signal Orange.",
+        "section": "colors"
+      },
+      {
+        "name": "The Status Colour Rule",
+        "body": "Info, success, warning and error mark the state of a message or verdict, always beside its symbol and word. They never mark what can be acted on.",
         "section": "colors"
       },
       {
@@ -417,5 +462,10 @@
       "**Don't** give a component margin or a hard-coded radius; both come from its container.",
       "**Don't** write an untokenised value such as `text-[0.625rem]`, `z-50` or `duration-150` in a published component; add a token instead."
     ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "486d75a5e11e84439bbeddb16c854a4d8d33a6302a59501519e6c212e048b0ff"
   }
 }

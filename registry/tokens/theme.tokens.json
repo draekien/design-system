@@ -132,6 +132,38 @@
       "art-tone-3": {
         "$type": "color",
         "$value": "{semantic.color.art-tone-3}"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{semantic.color.info}"
+      },
+      "info-foreground": {
+        "$type": "color",
+        "$value": "{semantic.color.info-foreground}"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{semantic.color.success}"
+      },
+      "success-foreground": {
+        "$type": "color",
+        "$value": "{semantic.color.success-foreground}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{semantic.color.warning}"
+      },
+      "warning-foreground": {
+        "$type": "color",
+        "$value": "{semantic.color.warning-foreground}"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{semantic.color.error}"
+      },
+      "error-foreground": {
+        "$type": "color",
+        "$value": "{semantic.color.error-foreground}"
       }
     },
     "radius": {

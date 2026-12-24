@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-25",
+    "description": "Adds the status colours --info, --success, --warning and --error, pastel fills, each with a --foreground for its text and edge (bg-success text-success-foreground), in light and dark. They do not follow --seed."
+  },
+  {
     "date": "2026-12-24",
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },

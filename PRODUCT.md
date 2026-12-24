@@ -34,7 +34,7 @@ The rules live in how the components compose, built on Base UI's composition API
 
 ## Brand Commitments
 
-Monochrome plus one accent colour; the accent marks only what can be acted on. Personal project, not affiliated with any employer.
+Monochrome plus one accent colour; the accent marks only what can be acted on. Four status colours, info, success, warning and error, mark messages and verdicts. Personal project, not affiliated with any employer.
 
 ## Evidence on Hand
 

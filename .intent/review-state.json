@@ -3,40 +3,42 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "87cbae64a2de8541d3362a8c2a52cf7c24dc2bd48ceb3e2da6ad8a86ecdb31ea",
+      "fingerprint": "c81a31e4bfe8bbe9f9bdf65c11628bdea3c7f58915fb2ea7b79cb4cf4fff8827",
       "snapshot": {
-        "DESIGN.md": "f06547e27e9fb593a235b1b81b696d117553949009db5a0451cff1d8b189a92f",
+        "DESIGN.md": "486d75a5e11e84439bbeddb16c854a4d8d33a6302a59501519e6c212e048b0ff",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
-        "docs/contexts/design-rules.md": "3ff3861b18cada68499fe2d370c546d6e8977f3c2e01708bf3e2b9e90bbd4c9f",
-        "registry/registry.json": "85e7bb920eee1e896ee5df5a2230fa22ee63a339910a11275422be2e05a482f7",
-        "skills/using-design-system/SKILL.md": "587dd786e65f182e6ec27ae26e10caed8cd45744c855a0e68942f04ed760ff08",
+        "docs/contexts/design-rules.md": "fb12d64136415aa668aa75cb14d1fa30d1dba1b4dc835702327044dfb96978d5",
+        "registry/registry.json": "ff37efd75e7dc6a768844ef94144f3f2bd48ba22bd9a210fddf2c6ca13e9c934",
+        "skills/using-design-system/SKILL.md": "1d04f9b707c2c4f0a348f3d03643cfea77df100ce97112cb72010c485846fe18",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "0575acaf927d0ef5c74feb441c41666e7f6fc742",
-      "outcome": "no-change",
-      "reason": "registry.json only loses meta.status and meta.a11yReviewed; no skill or artifact mentions either field (searched skills/ and _artifacts/), and neither is installed by shadcn add. pnpm check, typecheck, test and build pass.",
+      "head": "25e5d556bc3fe7d96b9fe83dd6b722d6c29fc97d",
+      "outcome": "updated",
+      "reason": "The skill now states the status colour rule in Composition and accepts a status mark in its Done check.",
       "evidence": [
-        "Changed: registry/registry.json at 0575acaf927d0ef5c74feb441c41666e7f6fc742"
+        "skills/using-design-system/SKILL.md",
+        "docs/contexts/design-rules.md status colour rule",
+        "registry/tokens/contrast.test.ts status colour contrast"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "0d1f6cdeca00e2edbf7e5282c3d05308b4e0d25d3ec52bd70cf2ffe97e12f433",
+      "fingerprint": "4b5bc9cf1f0e6d6be4b70523de372ebe1c464bcd1f565c72ea7b7b0bec136a5c",
       "snapshot": {
-        "DESIGN.md": "f06547e27e9fb593a235b1b81b696d117553949009db5a0451cff1d8b189a92f",
+        "DESIGN.md": "486d75a5e11e84439bbeddb16c854a4d8d33a6302a59501519e6c212e048b0ff",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "f8a49f0a36e9b81c437f18b6c8754e24adf604aef34c5594fde822f1df268051",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
-        "docs/contexts/design-rules.md": "3ff3861b18cada68499fe2d370c546d6e8977f3c2e01708bf3e2b9e90bbd4c9f",
-        "registry/registry.json": "85e7bb920eee1e896ee5df5a2230fa22ee63a339910a11275422be2e05a482f7",
-        "skills/using-design-system/SKILL.md": "587dd786e65f182e6ec27ae26e10caed8cd45744c855a0e68942f04ed760ff08",
+        "docs/contexts/design-rules.md": "fb12d64136415aa668aa75cb14d1fa30d1dba1b4dc835702327044dfb96978d5",
+        "registry/registry.json": "ff37efd75e7dc6a768844ef94144f3f2bd48ba22bd9a210fddf2c6ca13e9c934",
+        "skills/using-design-system/SKILL.md": "1d04f9b707c2c4f0a348f3d03643cfea77df100ce97112cb72010c485846fe18",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "0575acaf927d0ef5c74feb441c41666e7f6fc742",
+      "head": "25e5d556bc3fe7d96b9fe83dd6b722d6c29fc97d",
       "outcome": "no-change",
-      "reason": "registry.json only loses meta.status and meta.a11yReviewed; no skill or artifact mentions either field (searched skills/ and _artifacts/), and neither is installed by shadcn add. pnpm check, typecheck, test and build pass.",
+      "reason": "The planning files record no colour rule or token list that the four status tokens change; no skill task is added or removed.",
       "evidence": [
-        "Changed: registry/registry.json at 0575acaf927d0ef5c74feb441c41666e7f6fc742"
+        "searched _artifacts/ for colour, accent, seed and monochrome: one line, about install order"
       ]
     },
     "source:.github/workflows/ci.yml": {
