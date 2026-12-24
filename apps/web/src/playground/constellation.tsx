@@ -6,6 +6,7 @@ import {
 } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
+import { flushSync } from "react-dom"
 import { cn } from "@/lib/cn.ts"
 import { focusRing } from "./playground-styles.ts"
 
@@ -67,7 +68,11 @@ const maxScale = 2
 
 const readableScale = 0.6
 
+const maxWheelDelta = 25
+
 const fitPadding = 24
+
+const toolbarInset = 56
 
 const panStep = 48
 
@@ -220,6 +225,10 @@ function fitView(viewport: Size, content: Size): View {
   }
 }
 
+function shiftIntoView(start: number, length: number, end: number) {
+  return Math.max(fitPadding - start, Math.min(0, end - start - length))
+}
+
 function zoomAt(view: View, factor: number, point: Point): View {
   const scale = clampScale(view.scale * factor)
   const ratio = scale / view.scale
@@ -234,8 +243,8 @@ type Drag = { pointerId: number; x: number; y: number; view: View }
 
 /**
  * A component drawn at rest in the centre, its parts grouped by information rank in satellites
- * around it, beside a numbered parts list. The drawing fits its frame; the scroll wheel zooms,
- * a middle-button or touch drag pans, and the arrow, `+`, `-` and `0` keys do both from the
+ * around it, beside a numbered parts list. The drawing fits its frame; Ctrl or ⌘ with the scroll
+ * wheel zooms, a middle-button or touch drag pans, and the arrow, `+`, `-` and `0` keys do both from the
  * keyboard. Mark each centre part a link ends on with `data-anchor={n}`; pass `onStageChange` a
  * state setter to receive the stage element, which hover cards can render into.
  */
@@ -257,9 +266,11 @@ export function Constellation({
   const frameRef = React.useRef<HTMLDivElement>(null)
   const viewportRef = React.useRef<HTMLDivElement>(null)
   const dragRef = React.useRef<Drag | null>(null)
+  const isPointerInputRef = React.useRef<boolean>(false)
   const [hoveredN, setHoveredN] = React.useState<number | null>(null)
   const [pinnedN, setPinnedN] = React.useState<number | null>(null)
-  const [activeGroup, setActiveGroup] = React.useState<number | null>(null)
+  const [hoveredGroup, setHoveredGroup] = React.useState<number | null>(null)
+  const [focusedGroup, setFocusedGroup] = React.useState<number | null>(null)
   const [manualView, setManualView] = React.useState<View | null>(null)
   const [isAnimated, setIsAnimated] = React.useState(false)
   const [isPanning, setIsPanning] = React.useState(false)
@@ -287,6 +298,10 @@ export function Constellation({
       if (element === null) {
         return
       }
+      const isZoom = event.ctrlKey || event.metaKey
+      if (!event.shiftKey && !isZoom) {
+        return
+      }
       event.preventDefault()
       const unit = event.deltaMode === 1 ? 16 : 1
       if (event.shiftKey) {
@@ -297,11 +312,10 @@ export function Constellation({
         return
       }
       const rect = element.getBoundingClientRect()
-      const delta = event.deltaY * unit
-      const factor = Math.exp(-delta * (event.ctrlKey ? 0.01 : 0.0015))
+      const delta = Math.max(-maxWheelDelta, Math.min(maxWheelDelta, event.deltaY * unit))
       setIsAnimated(false)
       setManualView(
-        zoomAt(viewRef.current, factor, {
+        zoomAt(viewRef.current, Math.exp(-delta * 0.01), {
           x: event.clientX - rect.left,
           y: event.clientY - rect.top,
         })
@@ -311,8 +325,31 @@ export function Constellation({
     return () => element.removeEventListener("wheel", handleWheel)
   }, [])
 
+  React.useEffect(() => {
+    const handlePointerDown = () => {
+      isPointerInputRef.current = true
+    }
+    const handleAnyKeyDown = () => {
+      isPointerInputRef.current = false
+    }
+    window.addEventListener("pointerdown", handlePointerDown, true)
+    window.addEventListener("keydown", handleAnyKeyDown, true)
+    return () => {
+      window.removeEventListener("pointerdown", handlePointerDown, true)
+      window.removeEventListener("keydown", handleAnyKeyDown, true)
+    }
+  }, [])
+
+  function handleGroupFocus(group: number | null) {
+    setFocusedGroup(isPointerInputRef.current ? null : group)
+  }
+
+  function isGroupActive(group: number) {
+    return hoveredGroup === group || focusedGroup === group
+  }
+
   function isLinkLit(link: ConstellationLink, group: number) {
-    return activeGroup === group || link.part === activeN || link.anchor === activeN
+    return isGroupActive(group) || link.part === activeN || link.anchor === activeN
   }
 
   const litAnchors = new Set<number>()
@@ -384,7 +421,10 @@ export function Constellation({
   }
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-    if (event.target !== event.currentTarget) {
+    const { target, currentTarget } = event
+    const isSatellite = target instanceof Element && target.matches("[data-satellite]")
+    const isBrowserShortcut = event.ctrlKey || event.metaKey || event.altKey
+    if (isBrowserShortcut || (target !== currentTarget && !isSatellite)) {
       return
     }
     const pan: Readonly<Record<string, Point>> = {
@@ -409,6 +449,38 @@ export function Constellation({
     }
   }
 
+  function handleStageFocus(event: React.FocusEvent<HTMLDivElement>) {
+    const frameElement = viewportRef.current
+    const { target, currentTarget: stageElement } = event
+    const isKeyboardFocus = !isPointerInputRef.current && target.matches(":focus-visible")
+    if (frameElement === null || !stageElement.contains(target) || !isKeyboardFocus) {
+      return
+    }
+    const frameRect = frameElement.getBoundingClientRect()
+    const origin = stageElement.getBoundingClientRect()
+    const rect = target.getBoundingClientRect()
+    const drawnScale = stageElement.offsetWidth === 0 ? 1 : origin.width / stageElement.offsetWidth
+    const settled = view.scale / drawnScale
+    const x = shiftIntoView(
+      view.x + (rect.left - origin.left) * settled,
+      rect.width * settled,
+      frameRect.width - fitPadding
+    )
+    const y = shiftIntoView(
+      view.y + (rect.top - origin.top) * settled,
+      rect.height * settled,
+      frameRect.height - toolbarInset
+    )
+    if (x !== 0 || y !== 0) {
+      flushSync(() => {
+        setIsAnimated(false)
+        setManualView({ ...view, x: view.x + x, y: view.y + y })
+      })
+      const isTallerThanWindow = target.getBoundingClientRect().height > window.innerHeight
+      target.scrollIntoView({ block: isTallerThanWindow ? "start" : "nearest" })
+    }
+  }
+
   function handleCentreTarget(event: React.SyntheticEvent<HTMLElement>) {
     if (!(event.target instanceof Element)) {
       return
@@ -421,7 +493,7 @@ export function Constellation({
 
   return (
     <div ref={frameRef} className="flex h-full min-h-0 bg-background">
-      <div className="relative min-w-0 flex-1">
+      <div className="group relative min-w-0 flex-1">
         <section
           ref={viewportRef}
           aria-label={label}
@@ -435,13 +507,15 @@ export function Constellation({
           onAuxClick={(event) => event.preventDefault()}
           onKeyDown={handleKeyDown}
           className={cn(
-            "absolute inset-0 touch-none overflow-hidden bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[20px_20px] outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
+            "absolute inset-0 touch-none overflow-clip bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[20px_20px] outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
             isPanning && "cursor-grabbing select-none"
           )}
           style={{ backgroundPosition: `${view.x}px ${view.y}px` }}
         >
+          {/* biome-ignore lint/a11y/noStaticElementInteractions: the stage only observes focus moving between its children, to pan them into view */}
           <div
             ref={onStageChange}
+            onFocus={handleStageFocus}
             className={cn(
               "relative flex w-max origin-top-left flex-col items-center gap-20 p-10",
               isAnimated &&
@@ -528,9 +602,11 @@ export function Constellation({
               side="top"
               parts={parts}
               groups={groups}
-              activeGroup={activeGroup}
+              isGroupActive={isGroupActive}
               activeN={activeN}
-              onActivateGroup={setActiveGroup}
+              onHoverGroup={setHoveredGroup}
+              onFocusGroup={handleGroupFocus}
+              hintId={hintId}
               onHoverPart={setHoveredN}
             />
             <section
@@ -552,9 +628,11 @@ export function Constellation({
               side="bottom"
               parts={parts}
               groups={groups}
-              activeGroup={activeGroup}
+              isGroupActive={isGroupActive}
               activeN={activeN}
-              onActivateGroup={setActiveGroup}
+              onHoverGroup={setHoveredGroup}
+              onFocusGroup={handleGroupFocus}
+              hintId={hintId}
               onHoverPart={setHoveredN}
             />
           </div>
@@ -599,14 +677,19 @@ export function Constellation({
             id={hintId}
             className="rounded-md bg-background/90 max-sm:sr-only px-1.5 py-0.5 text-muted-foreground text-xs"
           >
-            <span className="pointer-coarse:hidden">
-              Scroll to zoom · Shift-scroll or middle-drag to pan
+            <span className="pointer-coarse:hidden group-has-[section:focus-visible]:hidden">
+              Ctrl/⌘ scroll to zoom · Middle-drag to pan
             </span>
             <span className="sr-only">
-              . With the drawing focused, the arrow keys pan, plus and minus zoom, and 0 fits it to
-              the frame.
+              . With the drawing or a panel focused, the arrow keys pan, plus and minus zoom, and 0
+              fits it to the frame.
             </span>
-            <span className="hidden pointer-coarse:inline">Drag to pan</span>
+            <span className="hidden pointer-coarse:inline group-has-[section:focus-visible]:hidden">
+              Drag to pan
+            </span>
+            <span aria-hidden="true" className="hidden group-has-[section:focus-visible]:inline">
+              Arrows pan · + − zoom · 0 fits
+            </span>
           </p>
         </div>
       </div>
@@ -655,17 +738,21 @@ function SatelliteRow({
   side,
   parts,
   groups,
-  activeGroup,
+  isGroupActive,
   activeN,
-  onActivateGroup,
+  onHoverGroup,
+  onFocusGroup,
+  hintId,
   onHoverPart,
 }: {
   side: Side
   parts: ReadonlyArray<ConstellationPart>
   groups: ReadonlyArray<ConstellationGroup>
-  activeGroup: number | null
+  isGroupActive: (index: number) => boolean
   activeN: number | null
-  onActivateGroup: (index: number | null) => void
+  onHoverGroup: (index: number | null) => void
+  onFocusGroup: (index: number | null) => void
+  hintId: string
   onHoverPart: (n: number | null) => void
 }) {
   const row = groups.flatMap((group, index) => (sideOf(group) === side ? [{ group, index }] : []))
@@ -686,9 +773,11 @@ function SatelliteRow({
           group={group}
           index={index}
           parts={parts}
-          isActive={activeGroup === index}
+          isActive={isGroupActive(index)}
           activeN={activeN}
-          onActivateGroup={onActivateGroup}
+          onHoverGroup={onHoverGroup}
+          onFocusGroup={onFocusGroup}
+          hintId={hintId}
           onHoverPart={onHoverPart}
         />
       ))}
@@ -703,7 +792,9 @@ function Satellite({
   parts,
   isActive,
   activeN,
-  onActivateGroup,
+  onHoverGroup,
+  onFocusGroup,
+  hintId,
   onHoverPart,
 }: {
   side: Side
@@ -712,7 +803,9 @@ function Satellite({
   parts: ReadonlyArray<ConstellationPart>
   isActive: boolean
   activeN: number | null
-  onActivateGroup: (index: number | null) => void
+  onHoverGroup: (index: number | null) => void
+  onFocusGroup: (index: number | null) => void
+  hintId: string
   onHoverPart: (n: number | null) => void
 }) {
   const isRevealed = group.reveal === "revealed"
@@ -721,15 +814,18 @@ function Satellite({
   return (
     <section
       aria-label={group.title}
+      aria-describedby={hintId}
       data-satellite={index}
       data-side={side}
       data-links={group.links.map((link) => `${link.part}:${link.anchor}`).join(" ")}
-      onPointerEnter={() => onActivateGroup(index)}
-      onPointerLeave={() => onActivateGroup(null)}
-      onFocus={() => onActivateGroup(index)}
+      onPointerEnter={() => onHoverGroup(index)}
+      onPointerLeave={() => onHoverGroup(null)}
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: the satellite takes focus so the keyboard can draw its connectors
+      tabIndex={0}
+      onFocus={() => onFocusGroup(index)}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {
-          onActivateGroup(null)
+          onFocusGroup(null)
         }
       }}
       className={cn(
@@ -737,12 +833,13 @@ function Satellite({
         isRevealed
           ? "border border-foreground/25 border-dashed"
           : "border shadow-[0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-12px_rgb(0_0_0/0.12)]",
-        isActive && "border-foreground/70"
+        isActive && "border-foreground/70",
+        focusRing
       )}
     >
       <header className="flex flex-col gap-1.5">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="font-semibold text-sm">{group.title}</h2>
+          <h3 className="font-semibold text-sm">{group.title}</h3>
           <span className="text-muted-foreground tabular-nums">
             {group.rank === null ? "Outside the ranks" : `Rank ${group.rank}`}
           </span>
@@ -782,6 +879,7 @@ function Satellite({
               )}
               {part.specimen !== undefined && (
                 <div
+                  inert
                   className={cn(
                     "rounded-lg border bg-background px-2 py-1.5 transition-colors",
                     isPartActive && "border-foreground/70"
@@ -830,7 +928,7 @@ function PartsList({
       aria-label="Parts list"
       className="flex w-72 shrink-0 flex-col overflow-y-auto border-l bg-card text-card-foreground"
     >
-      <h2 className="sticky top-0 border-b bg-card px-4 py-3 font-semibold text-sm">Parts</h2>
+      <h3 className="sticky top-0 border-b bg-card px-4 py-3 font-semibold text-sm">Parts</h3>
       <ol className="flex flex-col p-2">
         {parts.map((part) => (
           <li key={part.n}>

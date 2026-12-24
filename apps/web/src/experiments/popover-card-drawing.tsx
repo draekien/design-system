@@ -79,7 +79,13 @@ function cardDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
   const openCard = (
     <div className={cn(popoverCardSurface, "w-full")}>
       <Card className="bg-transparent">
-        <PersonCardParts person={owner.person} team={owner.team} open={owner.open} state={state} />
+        <PersonCardParts
+          person={owner.person}
+          team={owner.team}
+          open={owner.open}
+          state={state}
+          showActions
+        />
       </Card>
     </div>
   )
@@ -172,7 +178,7 @@ function cardDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
             rank: null,
             summary: "The ⋮ menu drawn in place of the card",
             reveal: "revealed" as const,
-            gesture: "Press ⋮; Esc goes back",
+            gesture: "Press the name, then ⋮; Esc goes back",
             links: [{ part: 8, anchor: 2 }],
           },
         ]
