@@ -91,7 +91,7 @@ A control may draw a symbol alone, such as a filter's operator ∪, only when it
 
 A person, team or organisation named as a value, such as an owner fact, is drawn as an `Entity`: their picture or initials, then their name. Inside a sentence it is drawn as a 20px `Chip` holding a 16px `Avatar`, on the text's baseline. Each opens a hover card with their role or member count and their team, and links to their profile unless a row or card link surrounds it. A person card's own `CardName` and a hover card's heading stay text, because they already draw the avatar. This follows Geist Entity; the sentence chip is this design system's own decision. Stories: entity.
 
-A narrow surface truncates rank 1 and 2 values first, then abbreviates them, then hides the ones the caller marks hideable; a hidden value stays reachable at rank 3 or 5. Stories: list, table, record-card.
+A narrow list or card truncates rank 1 and 2 values first, then abbreviates them, then hides the ones the caller marks hideable; a hidden value stays reachable at rank 3 or 5. A narrow table follows the rules under Tables. Stories: list, record-card.
 
 Peek previews a read-only part of rank 5 without leaving the surface, and holds nothing rank 5 lacks: in a list, a floating card under the peeked row that leaves focus on the row; in a table, beside the table, under the row or in a drawer. Keeping the list in view follows Working Memory. Stories: list, table.
 
@@ -147,7 +147,17 @@ A list or table opens with the sort, grouping and filter its story's top goal ne
 
 A record with work left shows its progress as a figure with its unit in a rank 2 slot, such as Paid 60%, never as a bar alone. This follows the Goal-Gradient Effect and the Zeigarnik Effect. Stories: table.
 
-A narrow table hides a column together with its header. Stories: table.
+A narrow table keeps every column and scrolls sideways, with the columns the caller pins, such as the name, held at its start or end; a column the caller marks hideable hides together with its header, and its value stays reachable at rank 3 or 5. This is this design system's own decision. Stories: table.
+
+Under 28rem, a table whose rows are each read on their own draws each row as a card, with each value under its column's name; a table whose rows are compared keeps its columns. This is this design system's own decision. Stories: table.
+
+A column of running text is at least 16rem wide until its row is a card, so a line of it stays readable. This is this design system's own decision. Stories: table.
+
+A table's rows are compact, default or spacious, 36, 44 or 52px high, and never under 44px on a touch screen. This is this design system's own decision. Stories: table.
+
+A selectable table's header checkbox selects every selectable record, and shows mixed while only some are. This is this design system's own decision. Stories: table.
+
+No text in a table or in the states that replace it is centred: text is left-aligned and numbers right-aligned. This is this design system's own decision. Stories: table.
 
 ## Radius
 

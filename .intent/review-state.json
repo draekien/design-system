@@ -3,40 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "b66848079185d9a7454731f170bb9f9357d3ba9868ebe877eb2b5d72dcb81f7a",
+      "fingerprint": "0e1af142d086592478f3ee83f78392e0cb3e7a1fbc5665bcd53e5ef2c95afd3f",
       "snapshot": {
-        "DESIGN.md": "6a6af66ae0fb55ae5a78df5250f053d137f8a1f4e2e51e39c1afd6fb8b7f08da",
+        "DESIGN.md": "f06547e27e9fb593a235b1b81b696d117553949009db5a0451cff1d8b189a92f",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
-        "docs/contexts/design-rules.md": "94917e26d045ffbc688f27f216011a8e9eb6bef3b932b65ff8b1de433f7e69a5",
-        "registry/registry.json": "185e01d16898169da8edc5db4c87f61c9cac6060037a69f360c4762ef1709b41",
-        "skills/using-design-system/SKILL.md": "2b3c8f7034e3e1e28a5f3363eb39b42ebaa2b0ccc64e0093386d909eca10378f",
+        "docs/contexts/design-rules.md": "5f9ab7fe6bffbd47e2c8b9ef3249ea3d6b2d4f833fb098cc703ef76ab9fe0a1a",
+        "registry/registry.json": "6637b19af236c078c3cc3f17a4b99d5e3368f34bedaa080a727dc2632b1aa591",
+        "skills/using-design-system/SKILL.md": "b436ed4c58b7c3ca6394e593295216566dc53ab0f74f9b2ff468a26eaaf1f54a",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "9163ed713a483225aeebfdd5f9e14144e54bca96",
-      "outcome": "no-change",
-      "reason": "Only token values changed (light --control-border and --meter-value-min); neither this record nor the skill states a token value, the label picker behaviour or a docs-page width.",
+      "head": "e32120c306e42359b1200893d3bf559db0b55f1d",
+      "outcome": "updated",
+      "reason": "The registry Table gained comparison and content layouts and pinned columns. The skill now says how to choose between them, and the skill spec records the batch. The domain map and skill tree stay accurate: no task, path or source changed. No fresh consumer session was run.",
       "evidence": [
-        "git diff: registry/registry.json changes those two token values and DESIGN.md changes the control-edge value; grep for picker, meter-value, control-border, 0.64 and Retry in skills and _artifacts returns nothing."
+        "Changed: DESIGN.md, docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at e32120c306e42359b1200893d3bf559db0b55f1d"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "92bfaef3a44bc57172550187ba0bec82fb334ceca6b591a6d21688fe6e1be0ac",
+      "fingerprint": "4acde90975164ba16ea276819d704503135f18ca12da2b717d7c15b28083d8d4",
       "snapshot": {
-        "DESIGN.md": "6a6af66ae0fb55ae5a78df5250f053d137f8a1f4e2e51e39c1afd6fb8b7f08da",
+        "DESIGN.md": "f06547e27e9fb593a235b1b81b696d117553949009db5a0451cff1d8b189a92f",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
-        "_artifacts/skill_spec.md": "8f9657c50dee7fe1dd63f1be85dda09627a7543f61d822a1f30164141b0f32b7",
+        "_artifacts/skill_spec.md": "fdcb90e094071fa92730f8640f144b523927861c912887a2b150ee7f5869eedd",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
-        "docs/contexts/design-rules.md": "94917e26d045ffbc688f27f216011a8e9eb6bef3b932b65ff8b1de433f7e69a5",
-        "registry/registry.json": "185e01d16898169da8edc5db4c87f61c9cac6060037a69f360c4762ef1709b41",
-        "skills/using-design-system/SKILL.md": "2b3c8f7034e3e1e28a5f3363eb39b42ebaa2b0ccc64e0093386d909eca10378f",
+        "docs/contexts/design-rules.md": "5f9ab7fe6bffbd47e2c8b9ef3249ea3d6b2d4f833fb098cc703ef76ab9fe0a1a",
+        "registry/registry.json": "6637b19af236c078c3cc3f17a4b99d5e3368f34bedaa080a727dc2632b1aa591",
+        "skills/using-design-system/SKILL.md": "b436ed4c58b7c3ca6394e593295216566dc53ab0f74f9b2ff468a26eaaf1f54a",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "9163ed713a483225aeebfdd5f9e14144e54bca96",
-      "outcome": "no-change",
-      "reason": "Only token values changed (light --control-border and --meter-value-min); neither this record nor the skill states a token value, the label picker behaviour or a docs-page width.",
+      "head": "e32120c306e42359b1200893d3bf559db0b55f1d",
+      "outcome": "updated",
+      "reason": "The registry Table gained comparison and content layouts and pinned columns. The skill now says how to choose between them, and the skill spec records the batch. The domain map and skill tree stay accurate: no task, path or source changed. No fresh consumer session was run.",
       "evidence": [
-        "git diff: registry/registry.json changes those two token values and DESIGN.md changes the control-edge value; grep for picker, meter-value, control-border, 0.64 and Retry in skills and _artifacts returns nothing."
+        "Changed: DESIGN.md, _artifacts/skill_spec.md, docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at e32120c306e42359b1200893d3bf559db0b55f1d"
       ]
     },
     "source:.github/workflows/ci.yml": {

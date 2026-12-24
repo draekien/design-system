@@ -17,7 +17,9 @@ import {
   TableRowExpand,
   TableRowLink,
   TableRowLoading,
+  TableRowMessage,
   TableRowSelect,
+  TableSelectAll,
   TableSortButton,
 } from "@/components/table.tsx"
 
@@ -272,5 +274,96 @@ describe("TableRowAction", () => {
     expect(screen.getAllByRole("button", { hidden: true })).toEqual([
       screen.getByRole("button", { name: "Send reminder Acme Pty Ltd" }),
     ])
+  })
+})
+
+describe("Table layouts and columns", () => {
+  const cards = (layout: "comparison" | "content") => (
+    <Table layout={layout}>
+      <TableBody>
+        <TableRow>
+          <TableHead>variant</TableHead>
+          <TableCell label="Default">primary</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  )
+
+  it("draws a cell's label, hidden from screen readers, only in a content table", () => {
+    const { rerender } = render(cards("comparison"))
+    expect(screen.queryByText("Default")).toBeNull()
+
+    rerender(cards("content"))
+
+    expect(screen.getByText("Default").getAttribute("aria-hidden")).toBe("true")
+    expect(screen.getByRole("cell", { name: "primary" })).toBeDefined()
+  })
+
+  it("holds a pinned cell at its offset from the side it names", () => {
+    render(
+      <Table>
+        <TableBody>
+          <TableRow>
+            <TableHead pinned={{ side: "start", offset: 0 }}>Acme</TableHead>
+            <TableCell pinned={{ side: "end", offset: 48 }}>$20</TableCell>
+            <TableCell>Sent</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    )
+
+    const name = screen.getByRole("rowheader", { name: "Acme" })
+    const amount = screen.getByRole("cell", { name: "$20" })
+    expect([name.style.position, name.style.insetInlineStart]).toEqual(["sticky", "0px"])
+    expect([amount.style.position, amount.style.insetInlineEnd]).toEqual(["sticky", "48px"])
+    expect(screen.getByRole("cell", { name: "Sent" }).style.position).toBe("")
+  })
+
+  it("names the select-all checkbox by its label and reports a press", async () => {
+    const user = userEvent.setup()
+    const onCheckedChange = vi.fn()
+    render(
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>
+              <TableSelectAll label="Select all" indeterminate onCheckedChange={onCheckedChange} />
+            </TableHead>
+          </TableRow>
+        </TableHeader>
+      </Table>
+    )
+
+    const checkbox = screen.getByRole("checkbox", { name: "Select all" })
+    expect(checkbox.getAttribute("aria-checked")).toBe("mixed")
+    await user.click(checkbox)
+
+    expect(onCheckedChange).toHaveBeenCalledOnce()
+  })
+
+  it("draws a message across every column it spans", () => {
+    render(
+      <Table>
+        <TableBody>
+          <TableRowMessage colSpan={3}>No invoices yet.</TableRowMessage>
+        </TableBody>
+      </Table>
+    )
+
+    expect(screen.getByRole("cell", { name: "No invoices yet." }).getAttribute("colspan")).toBe("3")
+  })
+
+  it("shows a content table's hidden header while a control in it has focus", () => {
+    render(
+      <Table layout="content">
+        <TableHeader>
+          <TableRow>
+            <TableHead>Prop</TableHead>
+          </TableRow>
+        </TableHeader>
+      </Table>
+    )
+
+    expect(screen.getByRole("rowgroup").className).toContain("@max-stack:focus-within:not-sr-only")
   })
 })

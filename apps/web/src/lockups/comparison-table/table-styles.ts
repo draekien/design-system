@@ -1,6 +1,25 @@
-export const tableSurface = "overflow-hidden rounded-lg border bg-card text-card-foreground"
+import { cn } from "@/lib/cn.ts"
+
+export const tableSurface =
+  "overflow-hidden rounded-lg border bg-card text-card-foreground [--table-surface:var(--card)]"
 
 export const tableFrame = `${tableSurface} @container`
+
+export const selectPin = { side: "start", offset: 0 } as const
+export const expandPin = { side: "start", offset: "var(--pin-expand,0px)" } as const
+export const invoicePin = { side: "start", offset: "var(--pin-invoice,0px)" } as const
+export const namePin = { side: "start", offset: "var(--pin-name,0px)" } as const
+
+export function pinOffsets(isSelectable: boolean, hasInvoice: boolean): string {
+  return cn(
+    isSelectable
+      ? "[--pin-expand:36px] [--pin-invoice:68px] pointer-coarse:[--pin-expand:56px] pointer-coarse:[--pin-invoice:108px] @max-hide:[--pin-expand:32px] @max-hide:[--pin-invoice:64px] @max-hide:pointer-coarse:[--pin-expand:52px] @max-hide:pointer-coarse:[--pin-invoice:104px]"
+      : "[--pin-invoice:36px] pointer-coarse:[--pin-invoice:56px] @max-hide:[--pin-invoice:32px] @max-hide:pointer-coarse:[--pin-invoice:52px]",
+    hasInvoice
+      ? "[--pin-name:calc(var(--pin-invoice)+5rem)] @max-hide:[--pin-name:var(--pin-invoice)]"
+      : "[--pin-name:var(--pin-invoice)]"
+  )
+}
 
 export const controlCell = "w-0 px-1 first:pl-2 @max-hide:first:pl-1"
 

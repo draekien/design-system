@@ -79,9 +79,9 @@ export const comparisonTableRules: ReadonlyArray<Rule<StoryGoal<typeof compariso
     serves: "Open the record",
   },
   {
-    rule: "Selecting an invoice or a whole group is a keyboard and checkbox action, and lines cannot be selected.",
+    rule: "Selecting an invoice, a whole group or every invoice is a keyboard and checkbox action, and lines cannot be selected.",
     detail:
-      "X or Shift+Space selects the focused invoice, and on a group header selects every invoice in the group; a group checkbox shows mixed while only some are selected. Lines draw no checkbox and cannot be selected.",
+      "X or Shift+Space selects the focused invoice, and on a group header selects every invoice in the group; a group checkbox and the header's Select all checkbox show mixed while only some are selected. Lines draw no checkbox and cannot be selected.",
     source: "WAI-ARIA APG treegrid (Shift+Space); this design system's own decision",
     serves: "Act on several records at once, such as sending reminders",
   },
@@ -115,9 +115,9 @@ export const comparisonTableRules: ReadonlyArray<Rule<StoryGoal<typeof compariso
     serves: "Check a record's details without leaving the table",
   },
   {
-    rule: "A narrow table drops its lower-ranked columns and moves Due under the customer, and every dropped value stays in peek and on the invoice page.",
+    rule: "A narrow table drops its lower-ranked columns, moves Due under the customer and holds the customer at its left edge if it still scrolls, and every dropped value stays in peek and on the invoice page.",
     detail:
-      "When the table is narrower than 640px it hides Invoice, Lines, Paid % and Due, each header with its cells, and Due moves under the customer name. Every hidden value stays in peek and on the invoice page.",
+      "When the table is narrower than 640px it hides Invoice, Lines, Paid % and Due, each header with its cells, and Due moves under the customer name. The Customer column is pinned to the left edge while the table scrolls sideways. Every hidden value stays in peek and on the invoice page.",
     source: "Primer DataTable",
     serves: "Compare values across records down a column",
   },

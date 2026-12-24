@@ -200,7 +200,9 @@
           "spacing-peek": "22rem",
           "spacing-related": "0.5rem",
           "spacing-row": "2.75rem",
+          "spacing-row-compact": "2.25rem",
           "spacing-row-inset": "0.5rem",
+          "spacing-row-spacious": "3.25rem",
           "spacing-run": "0rem",
           "spacing-section": "1.5rem",
           "text-body": "0.875rem",
@@ -238,7 +240,8 @@
           "container-bar-abbreviate": "24rem",
           "container-card-abbreviate": "16rem",
           "container-card-hide": "13rem",
-          "container-hide": "40rem"
+          "container-hide": "40rem",
+          "container-stack": "28rem"
         },
         "light": {
           "avatar-overlap": "0.5",
@@ -708,7 +711,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "A table for comparing values down a column, replacing shadcn/ui's Table, with sortable headers, child and group rows, selection, peek and loading rows.",
+      "description": "A table replacing shadcn/ui's Table, with sorting, child and group rows, selection, pinned columns, three densities and a card layout.",
       "dependencies": [
         "@base-ui/react@1.8.0"
       ],
@@ -726,11 +729,11 @@
           "target": "@components/table.tsx"
         }
       ],
-      "docs": "Install tokens first, use-sort for sorting, and use-treegrid for selection, peek, expanded rows and the keyboard model. Table holds TableCaption, then TableHeader, TableBody and TableFooter of TableRow with TableHead and TableCell. Put a TableSortButton in each sortable column's TableHead. You sort the rows and render peek yourself. Put a row's action in TableRowAction in its last cell, with a label and an icon; put more actions in a menu it triggers. Mark a column's head and cells alike with narrow. Playground: https://design-system.wpei.me/playground/components/table",
+      "docs": "Install tokens first, use-sort for sorting, and use-treegrid for selection, peek, expanded rows and the keyboard model. Table holds TableCaption, then TableHeader, TableBody and TableFooter of TableRow with TableHead and TableCell. Put a TableSortButton in each sortable column's TableHead. You sort the rows and render peek yourself. Put a row's action in TableRowAction in its last cell, with a label and an icon; put more actions in a menu it triggers. Mark a column's head and cells alike with narrow and pinned. Set layout to content and give cells a label when each row is read on its own. Set --table-surface to the colour behind a table with pinned columns. Playground: https://design-system.wpei.me/playground/components/table",
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
-        "critiqued": "2026-12-20"
+        "critiqued": "2026-12-24"
       }
     },
     {
@@ -1098,7 +1101,7 @@
       "meta": {
         "status": "beta",
         "a11yReviewed": null,
-        "critiqued": null
+        "critiqued": "2026-12-24"
       }
     },
     {

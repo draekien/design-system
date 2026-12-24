@@ -47,6 +47,7 @@ export function ActionResultLine({
         <Button
           ref={undoRef}
           variant="inline"
+          className="pointer-coarse:min-w-11"
           onKeyDown={(event) => {
             if (event.repeat && (event.key === "Enter" || event.key === " ")) {
               event.preventDefault()

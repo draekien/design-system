@@ -12,9 +12,15 @@ import {
   TableRowExpand,
   TableRowLink,
   TableRowSelect,
+  TableSelectAll,
 } from "@/components/table.tsx"
 import { useExpansion } from "@/hooks/use-expansion.ts"
-import { useSelection } from "@/hooks/use-selection.ts"
+import {
+  type Selection,
+  useSelection,
+  useSelectionCheckbox,
+  useSelectionClear,
+} from "@/hooks/use-selection.ts"
 import {
   type Treegrid,
   useTreegrid,
@@ -99,19 +105,29 @@ function GroupRows({ grid, group }: { grid: Treegrid; group: Group }): React.Rea
   )
 }
 
+function SelectAll({ selection }: { selection: Selection }): React.ReactElement {
+  const checkbox = useSelectionCheckbox(
+    selection,
+    groups.flatMap((group) => group.invoices.map((invoice) => invoice.id))
+  )
+  const { onKeyDown } = useSelectionClear({ onClear: selection.clear })
+
+  return <TableSelectAll label="Select all" onKeyDown={onKeyDown} {...checkbox} />
+}
+
 export function TableGroups(): React.ReactElement {
   const selection = useSelection({ defaultSelectedValues: ["INV-2042"] })
   const expansion = useExpansion({ defaultExpandedValues: ["Sent", "Paid"] })
   const grid = useTreegrid({ selection, expansion })
 
   return (
-    <div className="w-full max-w-lg overflow-hidden rounded-lg border bg-card text-card-foreground">
+    <div className="w-full max-w-lg overflow-hidden rounded-lg border bg-card text-card-foreground [--table-surface:var(--card)]">
       <Table {...grid.getTableProps()}>
         <TableCaption className="sr-only">Invoices by status</TableCaption>
         <TableHeader>
           <TableRow>
             <TableHead className="w-0 px-1 first:pl-2">
-              <span className="sr-only">Selected</span>
+              <SelectAll selection={selection} />
             </TableHead>
             <TableHead className="w-0 px-1">
               <span className="sr-only">Group</span>

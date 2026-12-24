@@ -75,7 +75,7 @@ function ChangeDays({ days }: { days: ReadonlyArray<ChangelogDay> }): React.Reac
       {days.map((day) => (
         <li
           key={day.date}
-          className="grid grid-cols-[7rem_minmax(0,1fr)] gap-3 border-b py-2.5 first:pt-0 last:border-b-0"
+          className="grid grid-cols-[7rem_minmax(0,1fr)] gap-3 border-b py-2.5 wrap-anywhere first:pt-0 last:border-b-0"
         >
           <time dateTime={day.date} className="text-muted-foreground tabular-nums">
             {formatDate(day.date)}

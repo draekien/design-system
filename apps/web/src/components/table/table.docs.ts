@@ -16,7 +16,9 @@ import type {
   TableRowExpand,
   TableRowLink,
   TableRowLoading,
+  TableRowMessage,
   TableRowSelect,
+  TableSelectAll,
   TableSortButton,
 } from "@/components/table.tsx"
 import {
@@ -28,7 +30,10 @@ import {
   shortcutProp,
 } from "../item-docs.ts"
 import { TableChildRows } from "./table-child-rows.tsx"
+import { TableDensity } from "./table-density.tsx"
+import { TableEmpty } from "./table-empty.tsx"
 import { TableGroups } from "./table-groups.tsx"
+import { TablePinnedColumns } from "./table-pinned.tsx"
 import { TableRowActions } from "./table-row-actions.tsx"
 import { TableSortable } from "./table-sortable.tsx"
 import { TableTanstack } from "./table-tanstack.tsx"
@@ -55,6 +60,12 @@ const narrowProp = {
   default: '"keep"',
   description:
     "How the column behaves when the table is narrow: keep draws it in full, abbreviate swaps its values for their short form below 768px, hide also removes it below 640px.",
+} as const
+
+const pinnedProp = {
+  type: '{ side: "start" | "end"; offset: number | string }',
+  required: false,
+  default: null,
 } as const
 
 const levelProp = {
@@ -143,7 +154,10 @@ function InvoiceRow({ grid, invoice }) {
               {
                 name: "TableHead",
                 item: null,
-                children: [{ name: "TableSortButton", item: null, children: [] }],
+                children: [
+                  { name: "TableSelectAll", item: null, children: [] },
+                  { name: "TableSortButton", item: null, children: [] },
+                ],
               },
             ],
           },
@@ -200,6 +214,7 @@ function InvoiceRow({ grid, invoice }) {
             ],
           },
           { name: "TableRowLoading", item: null, children: [] },
+          { name: "TableRowMessage", item: null, children: [] },
         ],
       },
       {
@@ -255,10 +270,32 @@ function InvoiceRow({ grid, invoice }) {
       source: requireSource(tableSources, "./table-row-actions.tsx"),
     },
     {
+      name: "table-density",
+      title: "Density",
+      description:
+        "Use compact rows for long lists and spacious rows for records read one at a time.",
+      Preview: TableDensity,
+      source: requireSource(tableSources, "./table-density.tsx"),
+    },
+    {
+      name: "table-empty",
+      title: "Empty and failed",
+      description: "Use a message row when there is nothing to show or the rows failed to load.",
+      Preview: TableEmpty,
+      source: requireSource(tableSources, "./table-empty.tsx"),
+    },
+    {
+      name: "table-pinned",
+      title: "Pinned columns",
+      description:
+        "Use when a table scrolls sideways and the row's name and action must stay in view.",
+      Preview: TablePinnedColumns,
+      source: requireSource(tableSources, "./table-pinned.tsx"),
+    },
+    {
       name: "table-tanstack",
       title: "TanStack Table",
-      description:
-        "Use when TanStack Table already holds the sort, selection and expanded rows: wire useTreegrid to its atoms.",
+      description: "Use when TanStack Table already holds sort, selection and expansion.",
       Preview: TableTanstack,
       source: requireSource(tableSources, "./table-tanstack.tsx"),
     },
@@ -269,6 +306,12 @@ function InvoiceRow({ grid, invoice }) {
       name: "Table",
       spreads: { label: "<table>", href: null },
       props: {
+        layout: { type: '"comparison" | "content"', required: false, default: '"comparison"' },
+        density: {
+          type: '"compact" | "default" | "spacious"',
+          required: false,
+          default: '"default"',
+        },
         render: renderProp,
       } satisfies ApiTable<typeof Table, "table">,
     },
@@ -370,6 +413,7 @@ function InvoiceRow({ grid, invoice }) {
         render: renderProp,
         align: alignProp,
         narrow: narrowProp,
+        pinned: pinnedProp,
       } satisfies ApiTable<typeof TableHead, "th">,
     },
     {
@@ -393,6 +437,9 @@ function InvoiceRow({ grid, invoice }) {
         render: renderProp,
         align: alignProp,
         narrow: narrowProp,
+        pinned: pinnedProp,
+        label: { type: "string", required: false, default: null },
+        mono: { type: "boolean", required: false, default: "false" },
       } satisfies ApiTable<typeof TableCell, "td">,
     },
     {
@@ -412,6 +459,26 @@ function InvoiceRow({ grid, invoice }) {
         label: labelProp,
         shortcut: shortcutProp,
       } satisfies ApiTable<typeof TableRowSelect, typeof Checkbox.Root>,
+    },
+    {
+      kind: "part",
+      name: "TableSelectAll",
+      spreads: {
+        label: "Base UI Checkbox.Root",
+        href: "https://base-ui.com/react/components/checkbox#api-reference",
+      },
+      props: {
+        label: labelProp,
+      } satisfies ApiTable<typeof TableSelectAll, typeof Checkbox.Root>,
+    },
+    {
+      kind: "part",
+      name: "TableRowMessage",
+      spreads: tr,
+      props: {
+        colSpan: { type: "number", required: true, default: null },
+        render: renderProp,
+      } satisfies ApiTable<typeof TableRowMessage, "tr">,
     },
     {
       kind: "part",

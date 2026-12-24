@@ -308,18 +308,70 @@ it("starts every meter bar in the comparison table on one edge", async ({ page }
   expect(new Set(edges).size).toBe(1)
 })
 
-it("fits each API table in its page without sideways scrolling", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 })
-  await page.goto("/playground/components/button", { waitUntil: "networkidle" })
+for (const name of ["button", "list", "preview-card"]) {
+  it(`fits each ${name} API table without sideways scrolling in a wide mono font`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await openSettled(page, `/playground/components/${name}`)
+    await page.addStyleTag({
+      content: '.font-mono, code { font-family: "Courier New" !important }',
+    })
 
-  const overflows = await page
-    .locator("[data-slot=table-container]")
-    .evaluateAll((containers) =>
-      containers.map((container) => container.scrollWidth - container.clientWidth)
+    const overflows = await page
+      .locator("[data-slot=table-container]", {
+        has: page.locator("caption", { hasText: / props$/ }),
+      })
+      .evaluateAll((containers) =>
+        containers.map((container) => container.scrollWidth - container.clientWidth)
+      )
+
+    expect(overflows.length).toBeGreaterThan(0)
+    expect(Math.max(...overflows)).toBe(0)
+  })
+}
+
+it("disables select all when the invoices cannot load", async ({ page }) => {
+  await openSettled(page, "/canvas/lockups/comparison-table?state=error")
+
+  await expect(page.getByRole("checkbox", { name: "Select all" })).toBeDisabled()
+})
+
+for (const state of ["loaded", "loading", "partial"]) {
+  it(`draws no pinned cell over another in the ${state} comparison table drawings`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 })
+    await openSettled(page, `/playground/lockups/comparison-table?state=${state}`)
+
+    const covered = await page.locator("[data-slot=table-container] tr").evaluateAll((rows) =>
+      rows.flatMap((row) => {
+        const cells = [...row.children]
+          .map((cell) => ({ text: cell.textContent, box: cell.getBoundingClientRect() }))
+          .filter((cell) => cell.box.width > 0)
+        return cells.flatMap((cell, index) => {
+          const next = cells[index + 1]
+          return next !== undefined && cell.box.right > next.box.left + 1 ? [next.text] : []
+        })
+      })
     )
 
-  expect(overflows.length).toBeGreaterThan(0)
-  expect(Math.max(...overflows)).toBe(0)
+    expect(covered).toEqual([])
+  })
+}
+
+it("draws no pinned header cell over another when the invoices cannot load", async ({ page }) => {
+  await openSettled(page, "/canvas/lockups/comparison-table?state=error")
+
+  const overlaps = await page
+    .locator("[data-slot=table-container] thead tr > *")
+    .evaluateAll((cells) => {
+      const boxes = cells.map((cell) => cell.getBoundingClientRect()).filter((box) => box.width > 0)
+      return boxes.filter((box, index) => box.right > (boxes[index + 1]?.left ?? box.right) + 1)
+        .length
+    })
+
+  expect(overlaps).toBe(0)
 })
 
 it.describe("on a 320px touch screen", () => {
@@ -615,4 +667,146 @@ it("keeps the label list and its key hint on screen when neither side of the fie
   await expect(page.getByText(/Backspace removes the last label/).last()).toBeInViewport({
     ratio: 1,
   })
+})
+
+for (const width of [320, 390]) {
+  it.describe(`on a ${width}px touch screen's API Reference`, () => {
+    it.use({ viewport: { width, height: 800 }, hasTouch: true, isMobile: true })
+
+    it("draws every prop's description on screen without sideways scrolling", async ({ page }) => {
+      await openSettled(page, "/playground/components/button")
+      const table = page.locator("#api [data-slot=table-container]").first()
+
+      const overflow = await table.evaluate(
+        (container) => container.scrollWidth - container.clientWidth
+      )
+      const description = await table.getByText("Set while the action runs").boundingBox()
+
+      expect(overflow).toBe(0)
+      expect((description?.x ?? 0) + (description?.width ?? width)).toBeLessThanOrEqual(width)
+    })
+  })
+}
+
+it("keeps a comparison table's pinned columns at its edges while it scrolls sideways", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await openSettled(page, "/playground/components/table")
+  await page.getByRole("tab", { name: /^Pinned columns/ }).click()
+  const table = page.getByRole("tabpanel").getByRole("table")
+  await expect(table).toHaveCount(1)
+  const container = table.locator("xpath=..")
+  const edges = async () => {
+    const box = await container.boundingBox()
+    const name = await table.getByRole("columnheader", { name: "Customer" }).boundingBox()
+    const open = await table.getByRole("columnheader", { name: "Open" }).boundingBox()
+    if (box === null || name === null || open === null) {
+      throw new Error("The table or a pinned header is not on screen.")
+    }
+    return [name.x - box.x, box.x + box.width - (open.x + open.width)].map(Math.round)
+  }
+
+  expect(
+    await container.evaluate((element) => element.scrollWidth - element.clientWidth)
+  ).toBeGreaterThan(0)
+  await container.evaluate((element) => element.scrollTo({ left: 150, behavior: "instant" }))
+
+  expect(await edges()).toEqual([0, 0])
+})
+
+it("draws the three densities at 36, 44 and 52px", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await openSettled(page, "/playground/components/table")
+  await page.getByRole("tab", { name: /^Density/ }).click()
+  const rows = page.getByRole("tabpanel").getByRole("row", { name: /Harbour Print/ })
+  const heights = await Promise.all(
+    [0, 1, 2].map(async (index) => (await rows.nth(index).boundingBox())?.height)
+  )
+
+  expect(heights).toEqual([36, 44, 52])
+})
+
+it("clears the selection on Esc from the select-all checkbox", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await openSettled(page, "/canvas/lockups/comparison-table")
+  const selectAll = page.getByRole("checkbox", { name: "Select all" })
+  await selectAll.focus()
+  await page.keyboard.press("Space")
+  await expect(selectAll).toBeChecked()
+
+  expect(await selectAll.evaluate((element) => getComputedStyle(element).outlineStyle)).toBe(
+    "solid"
+  )
+  await page.keyboard.press("Escape")
+  await page.keyboard.press("Escape")
+
+  await expect(selectAll).not.toBeChecked()
+})
+
+it("sorts a narrow table by a column it hides", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await openSettled(page, "/canvas/lockups/comparison-table")
+  await page.getByRole("button", { name: "Customer" }).click()
+  await page.getByLabel("Sorted by").selectOption("due ascending")
+
+  await expect(page.getByLabel("Sorted by")).toHaveValue("due ascending")
+})
+
+it("holds each pinned lockup cell beside the one before it", async ({ page }) => {
+  await page.setViewportSize({ width: 690, height: 900 })
+  await openSettled(page, "/canvas/lockups/comparison-table")
+  const container = page.locator('[data-slot="table-container"]')
+  const lefts = () =>
+    page
+      .getByRole("row", { name: /Bluegum Health/ })
+      .first()
+      .locator("th, td")
+      .evaluateAll((cells) =>
+        cells
+          .slice(0, 3)
+          .concat(cells.filter((cell) => cell.tagName === "TH"))
+          .map((cell) => Math.round(cell.getBoundingClientRect().left))
+      )
+  const before = await lefts()
+  expect(before.length).toBeGreaterThan(2)
+  await container.evaluate((element) => element.scrollTo({ left: 100, behavior: "instant" }))
+
+  expect(await lefts()).toEqual(before)
+})
+
+it("draws the playground's select-all checkbox enabled and its pins side by side", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await openSettled(page, "/canvas/lockups/comparison-table?view=states")
+  const row = page
+    .getByRole("table", { name: /at rest/ })
+    .or(page.getByRole("treegrid", { name: /at rest/ }))
+  const lefts = await row
+    .locator("tbody tr th, tbody tr td")
+    .evaluateAll((cells) =>
+      cells.slice(0, 4).map((cell) => getComputedStyle(cell).insetInlineStart)
+    )
+
+  expect(new Set(lefts).size).toBe(4)
+  await expect(
+    page.locator('[data-slot="table-select-all"] [role="checkbox"][data-disabled]:visible')
+  ).toHaveCount(1)
+})
+
+it("draws each group's name, uncovered, in the first data column", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await openSettled(page, "/canvas/lockups/comparison-table")
+  const header = await page.getByRole("columnheader", { name: "Invoice" }).boundingBox()
+  const name = page.getByRole("row", { name: /Sent/ }).getByText("Sent", { exact: true })
+  const box = await name.boundingBox()
+
+  expect(
+    await name.evaluate((element) => {
+      const { x, y, width, height } = element.getBoundingClientRect()
+      return element.contains(document.elementFromPoint(x + width / 2, y + height / 2))
+    })
+  ).toBe(true)
+  expect((box?.x ?? 0) - (header?.x ?? 0)).toBeLessThan(40)
 })
