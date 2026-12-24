@@ -23,6 +23,7 @@ design-system is a shadcn registry of Base UI components served from its GitHub 
 ## Coverage and batch history
 
 - 2026-12-13, first batch: authored `using-design-system` from `DESIGN.md`, `docs/contexts/design-rules.md`, `README.md` and `registry/registry.json` at commit f04b258. Checks: `intent validate .` passed; `writing-skills` validator passed except the `sources` field above.
+- 2026-12-24, table layouts: added how to choose a `Table`'s `layout`, cell `label` and `pinned`, from `docs/contexts/design-rules.md` and `registry/components/table.tsx` on `feat/table-layouts`. No new skill: the choice belongs to composing a surface. Check: `intent validate .` passed; no fresh consumer session was run.
 
 ## Remaining work
 

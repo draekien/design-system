@@ -176,6 +176,16 @@ export function ExampleList({
 
 const propCell = "whitespace-normal py-2.5 align-top"
 
+function TypeText({ type }: { type: string }): React.ReactNode {
+  return type.split(/(?<=[<.])/).map((piece, index) => (
+    // biome-ignore lint/suspicious/noArrayIndexKey: the pieces of one fixed string never reorder
+    <React.Fragment key={index}>
+      {index > 0 ? <wbr /> : null}
+      {piece}
+    </React.Fragment>
+  ))
+}
+
 function PropsTable({
   name,
   props,
@@ -195,7 +205,7 @@ function PropsTable({
               <TableHead className="w-0">Prop</TableHead>
               <TableHead>Type</TableHead>
               <TableHead className="w-0">Default</TableHead>
-              <TableHead className="w-1/2">Description</TableHead>
+              <TableHead>Description</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -215,8 +225,12 @@ function PropsTable({
                     </span>
                   ) : null}
                 </TableHead>
-                <TableCell label="Type" mono className={cn(propCell, "text-[0.8125rem]")}>
-                  {prop.type}
+                <TableCell
+                  label="Type"
+                  mono
+                  className={cn(propCell, "wrap-anywhere text-[0.8125rem]")}
+                >
+                  <TypeText type={prop.type} />
                 </TableCell>
                 <TableCell
                   label="Default"

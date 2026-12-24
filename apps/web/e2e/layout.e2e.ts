@@ -308,18 +308,33 @@ it("starts every meter bar in the comparison table on one edge", async ({ page }
   expect(new Set(edges).size).toBe(1)
 })
 
-it("fits each API table in its page without sideways scrolling", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 })
-  await page.goto("/playground/components/button", { waitUntil: "networkidle" })
+for (const name of ["button", "list", "preview-card"]) {
+  it(`fits each ${name} API table without sideways scrolling in a wide mono font`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await openSettled(page, `/playground/components/${name}`)
+    await page.addStyleTag({
+      content: '.font-mono, code { font-family: "Courier New" !important }',
+    })
 
-  const overflows = await page
-    .locator("[data-slot=table-container]")
-    .evaluateAll((containers) =>
-      containers.map((container) => container.scrollWidth - container.clientWidth)
-    )
+    const overflows = await page
+      .locator("[data-slot=table-container]", {
+        has: page.locator("caption", { hasText: / props$/ }),
+      })
+      .evaluateAll((containers) =>
+        containers.map((container) => container.scrollWidth - container.clientWidth)
+      )
 
-  expect(overflows.length).toBeGreaterThan(0)
-  expect(Math.max(...overflows)).toBe(0)
+    expect(overflows.length).toBeGreaterThan(0)
+    expect(Math.max(...overflows)).toBe(0)
+  })
+}
+
+it("disables select all when the invoices cannot load", async ({ page }) => {
+  await openSettled(page, "/canvas/lockups/comparison-table?state=error")
+
+  await expect(page.getByRole("checkbox", { name: "Select all" })).toBeDisabled()
 })
 
 it.describe("on a 320px touch screen", () => {

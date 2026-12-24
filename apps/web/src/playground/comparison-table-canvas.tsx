@@ -252,7 +252,7 @@ function StatesView({
             <Table aria-busy="true" className={pinOffsets(isSelectable, true)}>
               <TableCaption className="sr-only">Invoices, loading</TableCaption>
               <TableHeader>
-                <InvoiceHeaderRow isSelectable={isSelectable} isLoading />
+                <InvoiceHeaderRow isSelectable={isSelectable} isSelectDisabled />
               </TableHeader>
               <TableBody>
                 <LoadingGroupRow />
@@ -585,7 +585,7 @@ function loadingDrawing(): Drawing {
       <Table aria-busy="true" className={pinOffsets(true, true)}>
         <TableCaption className="sr-only">Invoices, loading</TableCaption>
         <TableHeader data-anchor={anchors ? 2 : undefined}>
-          <InvoiceHeaderRow isSelectable={true} isLoading />
+          <InvoiceHeaderRow isSelectable={true} isSelectDisabled />
         </TableHeader>
         <TableBody data-anchor={anchors ? 3 : undefined}>
           <LoadingGroupRow />

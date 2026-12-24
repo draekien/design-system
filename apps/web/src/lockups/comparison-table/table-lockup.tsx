@@ -426,7 +426,7 @@ function LoadingInvoices({ invoices }: { invoices: ReadonlyArray<SampleInvoice> 
       >
         <TableCaption className="sr-only">Invoices, loading</TableCaption>
         <TableHeader>
-          <InvoiceHeaderRow table={table} isSelectable={isSelectable} isLoading />
+          <InvoiceHeaderRow table={table} isSelectable={isSelectable} isSelectDisabled />
         </TableHeader>
         <TableBody>
           {statusGroups(invoices, defaultSort).map((group) => (
@@ -495,13 +495,13 @@ export function InvoiceHeaderRow({
   table,
   isSelectable,
   selectValues,
-  isLoading = false,
+  isSelectDisabled = false,
   anchors,
 }: {
   table?: TableWiring
   isSelectable: boolean
   selectValues?: ReadonlyArray<string>
-  isLoading?: boolean
+  isSelectDisabled?: boolean
   anchors?: { column?: number }
 }): React.ReactElement {
   const shown = useShown()
@@ -510,7 +510,7 @@ export function InvoiceHeaderRow({
       {isSelectable ? (
         <TableHead className={controlCell} pinned={selectPin}>
           {table === undefined || selectValues === undefined ? (
-            <TableSelectAll label="Select all" disabled={isLoading} />
+            <TableSelectAll label="Select all" disabled={isSelectDisabled} />
           ) : (
             <SelectAll table={table} values={selectValues} />
           )}
@@ -1317,7 +1317,7 @@ function TableError() {
       <Table className={pinOffsets(isSelectable, shown("invoice"))}>
         <TableCaption className="sr-only">Invoices</TableCaption>
         <TableHeader>
-          <InvoiceHeaderRow isSelectable={isSelectable} />
+          <InvoiceHeaderRow isSelectable={isSelectable} isSelectDisabled />
         </TableHeader>
         <TableBody>
           <TableRowMessage colSpan={columnSpan}>
