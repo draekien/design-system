@@ -163,6 +163,94 @@ it("opens a folder with the right arrow, moves into it with a second, and closes
   await expect(nav.getByRole("button", { name: "lib/" })).toBeFocused()
 })
 
+it("moves between the tree's rows with the up and down arrows, Home and End", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/playground", { waitUntil: "networkidle" })
+  const nav = page.getByRole("navigation", { name: "Playground" })
+
+  await nav.getByRole("link", { name: "overview" }).focus()
+  await page.keyboard.press("ArrowDown")
+  await expect(nav.getByRole("link", { name: "getting-started" })).toBeFocused()
+  await page.keyboard.press("ArrowDown")
+  await expect(nav.getByRole("button", { name: "foundations/" })).toBeFocused()
+  await page.keyboard.press("ArrowUp")
+  await expect(nav.getByRole("link", { name: "getting-started" })).toBeFocused()
+
+  await page.keyboard.press("End")
+  await expect(nav.getByRole("button", { name: "experiments/" })).toBeFocused()
+  await page.keyboard.press("ArrowDown")
+  await expect(nav.getByRole("button", { name: "experiments/" })).toBeFocused()
+  await page.keyboard.press("Home")
+  await expect(nav.getByRole("link", { name: "overview" })).toBeFocused()
+})
+
+it("leaves the arrow keys to scroll the page after a click on a sidebar link", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/playground", { waitUntil: "networkidle" })
+  const link = page
+    .getByRole("navigation", { name: "Playground" })
+    .getByRole("link", { name: "getting-started" })
+
+  await link.click()
+  await expect(page).toHaveURL(/\/playground\/getting-started$/)
+  await page.keyboard.press("ArrowDown")
+
+  await expect(link).toBeFocused()
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+})
+
+it("leaves the arrow keys to scroll the page after a click on the row the keyboard focused", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/playground/getting-started", { waitUntil: "networkidle" })
+  const link = page
+    .getByRole("navigation", { name: "Playground" })
+    .getByRole("link", { name: "getting-started" })
+
+  await link.focus()
+  await link.click()
+  await page.keyboard.press("ArrowDown")
+
+  await expect(link).toBeFocused()
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+})
+
+it("marks a closed folder that holds the current page by weight and in its name", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/playground/rules", { waitUntil: "networkidle" })
+  const nav = page.getByRole("navigation", { name: "Playground" })
+  const foundations = nav.getByRole("button", { name: "foundations/" })
+
+  await expect(foundations).toHaveAccessibleName("foundations/")
+  await foundations.click()
+
+  await expect(foundations).toHaveAttribute("aria-expanded", "false")
+  await expect(foundations).toHaveAccessibleName(/contains current page/)
+  await expect(foundations).toHaveCSS("font-weight", "600")
+  await expect(nav.getByRole("button", { name: "lockups/" })).toHaveCSS("font-weight", "400")
+})
+
+it("keeps the folders opened in the navigation drawer open when it is reopened", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto("/playground", { waitUntil: "networkidle" })
+  const trigger = page.getByRole("button", { name: /^Open navigation/ })
+  const drawer = page.getByRole("dialog", { name: "Playground" })
+  const lockups = drawer.getByRole("button", { name: "lockups/" })
+
+  await trigger.click()
+  await lockups.click()
+  await drawer.getByRole("button", { name: "Close" }).click()
+  await expect(drawer).toBeHidden()
+  await trigger.click()
+
+  await expect(lockups).toHaveAttribute("aria-expanded", "true")
+})
+
 it("closes the navigation drawer with its Close button and returns focus to the menu button", async ({
   page,
 }) => {

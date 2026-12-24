@@ -1,7 +1,7 @@
 ---
 title: Playground file-tree nav
 date: 2026-12-20
-status: active
+status: done
 ---
 
 # Playground nav tree

@@ -60,7 +60,11 @@ function lockupFolder(): NavFolder {
 export const navTree: ReadonlyArray<NavNode> = [
   file("overview", linkOptions({ to: "/playground" }), true),
   file("getting-started", linkOptions({ to: "/playground/getting-started" })),
-  file("rules", linkOptions({ to: "/playground/rules" })),
+  folder("foundations", [
+    file("foundations/rules", linkOptions({ to: "/playground/rules" })),
+    file("foundations/theme", linkOptions({ to: "/playground/theme" })),
+    file("foundations/tokens", linkOptions({ to: "/playground/tokens" })),
+  ]),
   lockupFolder(),
   folder("registry", [
     folder(
@@ -90,12 +94,10 @@ export const navTree: ReadonlyArray<NavNode> = [
         )
       )
     ),
-    file("registry/tokens", linkOptions({ to: "/playground/tokens" })),
   ]),
   folder("experiments", [
     file("experiments/popover-card", linkOptions({ to: "/playground/experiments/popover-card" })),
   ]),
-  file("theme", linkOptions({ to: "/playground/theme" })),
 ]
 
 /** Finds the first file `isActive` accepts and the path of every folder that contains it, or null when no file is active. */

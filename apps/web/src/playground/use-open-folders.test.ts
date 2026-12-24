@@ -26,7 +26,7 @@ describe("useOpenFolders", () => {
     rerender(at("registry/lib/cn.ts"))
     expect(result.current.isOpen("registry/lib")).toBe(false)
 
-    rerender(at("theme"))
+    rerender(at("foundations/theme"))
     expect(result.current.isOpen("registry/lib")).toBe(false)
 
     rerender(at("registry/lib/generated-art.ts"))
@@ -35,7 +35,7 @@ describe("useOpenFolders", () => {
 
   it("keeps folders the user opened open after navigating elsewhere", () => {
     const { result, rerender } = renderHook(useOpenFolders, {
-      initialProps: at("theme"),
+      initialProps: at("foundations/theme"),
     })
 
     act(() => result.current.setOpen("lockups", true))
