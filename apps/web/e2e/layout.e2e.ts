@@ -24,7 +24,7 @@ it("draws a name in a sentence as a 20px chip, its avatar inset 2px, whose name 
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
-  await page.goto("/playground/components/entity", { waitUntil: "networkidle" })
+  await page.goto("/playground/components/entity/code", { waitUntil: "networkidle" })
   await page.getByRole("tab", { name: "In a sentence" }).click()
   const sentence = page.locator("p", { hasText: "the record's owner, can change its priority" })
 
@@ -271,7 +271,7 @@ it("closes the navigation drawer with its Close button and returns focus to the 
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto("/playground/components/list", { waitUntil: "networkidle" })
+  await page.goto("/playground/components/list/code", { waitUntil: "networkidle" })
   const trigger = page.getByRole("button", {
     name: "Open navigation, current page registry/components/list.tsx",
   })
@@ -323,7 +323,7 @@ it("closes the navigation drawer when the window widens past lg", async ({ page 
 
 it("draws the sticky menu bar above a focused button that scrolls under it", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto("/playground/components/list", { waitUntil: "networkidle" })
+  await page.goto("/playground/components/list/code", { waitUntil: "networkidle" })
   const copy = page.getByRole("button", { name: "Copy", exact: true }).first()
   const menuBox = await page.getByRole("button", { name: /^Open navigation/ }).boundingBox()
   if (menuBox === null) {
@@ -346,7 +346,7 @@ it("draws the sticky menu bar above a focused button that scrolls under it", asy
 
 it("draws every checkbox state label inside its own cell", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
-  await page.goto("/playground/components/checkbox", { waitUntil: "networkidle" })
+  await page.goto("/playground/components/checkbox/code", { waitUntil: "networkidle" })
   await page.getByRole("tab", { name: /^States/ }).click()
   const cells = page.getByRole("tabpanel").getByRole("listitem")
 
@@ -417,7 +417,7 @@ for (const name of ["button", "list", "preview-card"]) {
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 })
-    await openSettled(page, `/playground/components/${name}`)
+    await openSettled(page, `/playground/components/${name}/code`)
     await page.addStyleTag({
       content: '.font-mono, code { font-family: "Courier New" !important }',
     })
@@ -432,6 +432,96 @@ for (const name of ["button", "list", "preview-card"]) {
 
     expect(overflows.length).toBeGreaterThan(0)
     expect(Math.max(...overflows)).toBe(0)
+  })
+}
+
+it("splits a component page into Overview and Code, each with its own path", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/playground/components/button", { waitUntil: "networkidle" })
+  const tabs = page.getByRole("navigation", { name: "Button sections" })
+  const overview = tabs.getByRole("link", { name: "Overview" })
+  const code = tabs.getByRole("link", { name: "Code" })
+  const api = page.getByRole("heading", { name: "API Reference" })
+  const specimen = page.getByRole("heading", { name: "Specimen" })
+
+  await expect(tabs.getByRole("link")).toHaveText(["Overview", "Code"])
+  await expect(overview).toHaveAttribute("aria-current", "page")
+  await expect(specimen).toBeVisible()
+  await expect(api).toHaveCount(0)
+
+  await code.click()
+
+  await expect(page).toHaveURL(/\/playground\/components\/button\/code$/)
+  await expect(api).toBeVisible()
+  await expect(specimen).toHaveCount(0)
+  await expect(code).toHaveAttribute("aria-current", "page")
+  await expect(overview).not.toHaveAttribute("aria-current", "page")
+  await expect(code).toBeFocused()
+  await expect(
+    page.getByRole("navigation", { name: "Playground" }).getByRole("link", { name: "button.tsx" })
+  ).toHaveAttribute("aria-current", "page")
+})
+
+it("serves a component's Code path directly and no path for a tab with no content", async ({
+  page,
+}) => {
+  await page.goto("/playground/components/button/code", { waitUntil: "networkidle" })
+  await expect(page.getByRole("heading", { name: "API Reference" })).toBeVisible()
+
+  await page.goto("/playground/components/button/guidelines", { waitUntil: "networkidle" })
+  const missing = page.getByText("Button has no page at this address.")
+  await expect(missing).toBeVisible()
+  const title = await page.getByRole("heading", { level: 1 }).boundingBox()
+  expect((await missing.boundingBox())?.x).toBe(title?.x)
+  await page.getByRole("link", { name: "Go to Overview" }).click()
+  await expect(page).toHaveURL(/\/playground\/components\/button$/)
+})
+
+it("links an inherited props note to the other component's API tables", async ({ page }) => {
+  await page.goto("/playground/components/entity/code", { waitUntil: "networkidle" })
+
+  await page.getByRole("link", { name: "Avatar", exact: true }).click()
+
+  await expect(page).toHaveURL(/\/playground\/components\/avatar\/code$/)
+  await expect(page.getByRole("heading", { name: "API Reference" })).toBeVisible()
+})
+
+it("marks only the rail link of the section in the URL as current", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/playground/components/button/code", { waitUntil: "networkidle" })
+  const rail = page.getByRole("navigation", { name: "On this page" })
+  const usage = rail.getByRole("link", { name: "Usage" })
+
+  await expect(rail.locator('[aria-current="page"]')).toHaveCount(0)
+  await usage.click()
+
+  await expect(usage).toHaveAttribute("aria-current", "page")
+  await expect(rail.locator('[aria-current="page"]')).toHaveCount(1)
+})
+
+it.describe("on a touch screen", () => {
+  it.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
+
+  it("draws every component tab at least 44px wide and high", async ({ page }) => {
+    await page.goto("/playground/components/button", { waitUntil: "networkidle" })
+    for (const tab of await page
+      .getByRole("navigation", { name: "Button sections" })
+      .getByRole("link")
+      .all()) {
+      const box = await tab.boundingBox()
+      expect(box?.width).toBeGreaterThanOrEqual(44)
+      expect(box?.height).toBeGreaterThanOrEqual(44)
+    }
+  })
+})
+
+for (const path of ["components/button", "hooks/use-list", "lib/cn", "tokens"]) {
+  it(`shows no status or accessibility review on /playground/${path}`, async ({ page }) => {
+    await page.goto(`/playground/${path}`, { waitUntil: "networkidle" })
+
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+    await expect(page.getByText("Accessibility review")).toHaveCount(0)
+    await expect(page.getByText("Status", { exact: true })).toHaveCount(0)
   })
 }
 
@@ -675,7 +765,7 @@ async function positionsDuring(row: Locator, act: () => Promise<unknown>) {
 async function fillLabelField(page: Page, path: string) {
   await page.setViewportSize({ width: 320, height: 700 })
   await openSettled(page, path)
-  if (path === "/playground/components/chip") {
+  if (path === "/playground/components/chip/code") {
     await page.getByRole("tab", { name: "Input" }).click()
   }
   const input = page.getByRole("combobox", { name: "Labels" })
@@ -689,7 +779,7 @@ async function fillLabelField(page: Page, path: string) {
   return { input, row, scrolled }
 }
 
-for (const path of ["/canvas/lockups/label-picker", "/playground/components/chip"]) {
+for (const path of ["/canvas/lockups/label-picker", "/playground/components/chip/code"]) {
   for (const motion of ["no-preference", "reduce"] as const) {
     it(`moves the label field on ${path} ${motion === "reduce" ? "in one jump under reduced motion" : "smoothly"}`, async ({
       page,
@@ -817,7 +907,7 @@ for (const width of [320, 390]) {
     it.use({ viewport: { width, height: 800 }, hasTouch: true, isMobile: true })
 
     it("draws every prop's description on screen without sideways scrolling", async ({ page }) => {
-      await openSettled(page, "/playground/components/button")
+      await openSettled(page, "/playground/components/button/code")
       const table = page.locator("#api [data-slot=table-container]").first()
 
       const overflow = await table.evaluate(
@@ -835,7 +925,7 @@ it("keeps a comparison table's pinned columns at its edges while it scrolls side
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await openSettled(page, "/playground/components/table")
+  await openSettled(page, "/playground/components/table/code")
   await page.getByRole("tab", { name: /^Pinned columns/ }).click()
   const table = page.getByRole("tabpanel").getByRole("table")
   await expect(table).toHaveCount(1)
@@ -860,7 +950,7 @@ it("keeps a comparison table's pinned columns at its edges while it scrolls side
 
 it("draws the three densities at 36, 44 and 52px", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
-  await openSettled(page, "/playground/components/table")
+  await openSettled(page, "/playground/components/table/code")
   await page.getByRole("tab", { name: /^Density/ }).click()
   const rows = page.getByRole("tabpanel").getByRole("row", { name: /Harbour Print/ })
   const heights = await Promise.all(

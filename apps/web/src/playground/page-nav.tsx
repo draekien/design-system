@@ -24,7 +24,14 @@ function NavLink({
   children: React.ReactNode
 }): React.ReactElement {
   return (
-    <Link to="." search={true} hash={id} resetScroll={false} className={cn(navLink, className)}>
+    <Link
+      to="."
+      search={true}
+      hash={id}
+      resetScroll={false}
+      activeOptions={{ includeHash: true }}
+      className={cn(navLink, className)}
+    >
       {children}
     </Link>
   )
@@ -60,6 +67,40 @@ export function PageNav({
   )
 }
 
+export function PageFrame({
+  header,
+  children,
+}: {
+  header: React.ReactNode
+  children: React.ReactNode
+}): React.ReactElement {
+  return (
+    <div className="mx-auto grid max-w-[100rem] grid-cols-[minmax(0,1fr)] gap-8 px-5 py-8 sm:px-8 lg:py-10 xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-x-10">
+      <header className="xl:col-start-1 xl:row-start-1">{header}</header>
+      {children}
+    </div>
+  )
+}
+
+export function PageBody({
+  rail,
+  children,
+}: {
+  rail?: React.ReactNode
+  children: React.ReactNode
+}): React.ReactElement {
+  return (
+    <>
+      <div className="flex min-w-0 flex-col gap-page xl:col-start-1 xl:row-start-2">{children}</div>
+      {rail === undefined ? null : (
+        <div className="max-xl:has-[>nav:only-child]:hidden xl:sticky xl:top-8 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:-m-1 xl:max-h-[calc(100dvh-4rem)] xl:self-start xl:overflow-y-auto xl:p-1">
+          {rail}
+        </div>
+      )}
+    </>
+  )
+}
+
 export function PageWithNav({
   header,
   rail,
@@ -70,12 +111,8 @@ export function PageWithNav({
   children: React.ReactNode
 }): React.ReactElement {
   return (
-    <div className="mx-auto grid max-w-[100rem] grid-cols-[minmax(0,1fr)] gap-8 px-5 py-8 sm:px-8 lg:py-10 xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-x-10">
-      <header className="xl:col-start-1 xl:row-start-1">{header}</header>
-      <div className="flex min-w-0 flex-col gap-page xl:col-start-1 xl:row-start-2">{children}</div>
-      <div className="max-xl:has-[>nav:only-child]:hidden xl:sticky xl:top-8 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:-m-1 xl:max-h-[calc(100dvh-4rem)] xl:self-start xl:overflow-y-auto xl:p-1">
-        {rail}
-      </div>
-    </div>
+    <PageFrame header={header}>
+      <PageBody rail={rail}>{children}</PageBody>
+    </PageFrame>
   )
 }
