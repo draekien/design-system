@@ -1,13 +1,12 @@
 import { createFileRoute, getRouteApi, Link, notFound } from "@tanstack/react-router"
+import { sectionContent } from "../../../../playground/component-content.ts"
 import { ComponentCode } from "../../../../playground/component-page.tsx"
-import {
-  componentSections,
-  sectionContent,
-  sectionLabel,
-} from "../../../../playground/component-sections.ts"
-import { PageBody } from "../../../../playground/page-nav.tsx"
+import { componentSections, sectionLabel } from "../../../../playground/component-sections.ts"
+import { PageBody, PageNav } from "../../../../playground/page-nav.tsx"
 import { textLink } from "../../../../playground/playground-styles.ts"
 import { componentItems } from "../../../../playground/registry-items.ts"
+import { specificationNav } from "../../../../playground/specification-nav.ts"
+import { SpecificationSections } from "../../../../playground/specification-sections.tsx"
 import { siteName } from "../../../../site.ts"
 
 const component = getRouteApi("/playground/components/$component")
@@ -61,6 +60,17 @@ function SectionRoute() {
   const { section } = Route.useLoaderData()
   if (section === "code") {
     return <ComponentCode item={item} />
+  }
+  if (section === "specifications") {
+    const specification = sectionContent[item.name]?.specifications
+    if (specification === undefined) {
+      return <PageBody>{null}</PageBody>
+    }
+    return (
+      <PageBody rail={<PageNav sections={specificationNav(item.name, specification)} />}>
+        <SpecificationSections item={item.name} specification={specification} />
+      </PageBody>
+    )
   }
   const Content = sectionContent[item.name]?.[section]
   return <PageBody>{Content === undefined ? null : <Content />}</PageBody>

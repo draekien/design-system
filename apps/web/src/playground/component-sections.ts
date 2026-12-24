@@ -1,14 +1,10 @@
-import type * as React from "react"
-
 const contentSections = ["specifications", "guidelines", "accessibility"] as const
 
-type ContentSection = (typeof contentSections)[number]
+export type ContentSection = (typeof contentSections)[number]
 
 export type ComponentSection = ContentSection | "code"
 
-export type SectionContent = Readonly<
-  Partial<Record<string, Partial<Record<ContentSection, React.ComponentType>>>>
->
+export type SectionPresence = Readonly<Partial<Record<string, ReadonlyArray<ContentSection>>>>
 
 export const sectionLabel: Readonly<Record<ComponentSection, string>> = {
   specifications: "Specifications",
@@ -17,13 +13,15 @@ export const sectionLabel: Readonly<Record<ComponentSection, string>> = {
   code: "Code",
 }
 
-/** What each component has written for its Specifications, Guidelines and Accessibility tabs, by item name. */
-export const sectionContent: SectionContent = {}
+/** The content tabs each component has written, by item name. */
+export const sectionPresence: SectionPresence = {
+  button: ["specifications"],
+}
 
 /** The tabs a component's page has after Overview: each section it has content for, then Code. */
 export function componentSections(
   name: string,
-  content: SectionContent = sectionContent
+  presence: SectionPresence = sectionPresence
 ): ReadonlyArray<ComponentSection> {
-  return [...contentSections.filter((section) => content[name]?.[section] !== undefined), "code"]
+  return [...contentSections.filter((section) => presence[name]?.includes(section)), "code"]
 }

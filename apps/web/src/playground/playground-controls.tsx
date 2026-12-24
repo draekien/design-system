@@ -127,7 +127,11 @@ export function PageSection({
 }): React.ReactElement {
   const headingId = React.useId()
   return (
-    <section id={id} aria-labelledby={headingId} className="flex scroll-mt-8 flex-col gap-3">
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className="flex scroll-mt-8 flex-col gap-3 max-lg:scroll-mt-16"
+    >
       <header>
         <h2 id={headingId} className="font-semibold text-lg tracking-tight">
           {title}

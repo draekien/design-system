@@ -1,0 +1,254 @@
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@workspace/registry/components/table.tsx"
+import type * as React from "react"
+import { cn } from "@/lib/cn.ts"
+import type { Specification } from "../components/specification.ts"
+import { Anatomy } from "./anatomy.tsx"
+import { ColorSwatch } from "./color-token.tsx"
+import { NoteText } from "./note-text.tsx"
+import { PageSection } from "./playground-controls.tsx"
+import {
+  type ComponentToken,
+  type SpecificationSectionId,
+  specificationNav,
+  tokensOf,
+} from "./specification-nav.ts"
+import { TableFrame } from "./table-frame.tsx"
+
+function tokenValue({ $value, $extensions }: ComponentToken): string {
+  return typeof $value === "number"
+    ? [$value, $extensions?.["me.wpei.unit"]].join("")
+    : [$value.value, $value.unit].join("")
+}
+
+type Row = { key: string; cells: ReadonlyArray<React.ReactNode> }
+
+const cell = "whitespace-normal py-2.5 align-middle"
+
+function DocTable({
+  caption,
+  columns,
+  rows,
+  compared = false,
+  numeric = false,
+}: {
+  caption: string
+  columns: ReadonlyArray<string>
+  rows: ReadonlyArray<Row>
+  compared?: boolean
+  numeric?: boolean
+}): React.ReactElement {
+  const align = (index: number) => (numeric && index > 0 ? "end" : "start")
+  return (
+    <TableFrame cards={!compared}>
+      <Table layout={compared ? "comparison" : "content"}>
+        <TableCaption className="sr-only">{caption}</TableCaption>
+        <TableHeader>
+          <TableRow>
+            {columns.map((column, index) => (
+              <TableHead
+                key={column}
+                align={align(index)}
+                pinned={index === 0 ? { side: "start", offset: 0 } : undefined}
+              >
+                {column}
+              </TableHead>
+            ))}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map((row) => (
+            <TableRow key={row.key}>
+              {row.cells.map((content, index) =>
+                index === 0 ? (
+                  <TableHead
+                    // biome-ignore lint/suspicious/noArrayIndexKey: the columns never reorder
+                    key={index}
+                    pinned={{ side: "start", offset: 0 }}
+                    className={cn(cell, "font-medium", compared && "whitespace-nowrap")}
+                  >
+                    {content}
+                  </TableHead>
+                ) : (
+                  <TableCell
+                    // biome-ignore lint/suspicious/noArrayIndexKey: the columns never reorder
+                    key={index}
+                    align={align(index)}
+                    label={compared ? undefined : columns[index]}
+                    className={cell}
+                  >
+                    {content}
+                  </TableCell>
+                )
+              )}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </TableFrame>
+  )
+}
+
+function Code({ children }: { children: string }): React.ReactElement {
+  return <code className="font-mono text-xs">{children}</code>
+}
+
+const absent = <span className="text-muted-foreground">—</span>
+
+function colorToken(className: string | null): React.ReactNode {
+  if (className === null) {
+    return "none"
+  }
+  if (className === "inherits") {
+    return className
+  }
+  const token = className.replace(/^(bg|text|border)-/, "")
+  return (
+    <span className="inline-flex items-baseline gap-related">
+      <span data-swatch={token} className="flex self-center">
+        <ColorSwatch value={`var(--${token})`} className="size-3 rounded-full" />
+      </span>
+      <Code>{token}</Code>
+    </span>
+  )
+}
+
+function contentFor(
+  item: string,
+  specification: Specification
+): Readonly<Partial<Record<SpecificationSectionId, React.ReactNode>>> {
+  const { variants, configurations, anatomy, color, states, measurements } = specification
+  const tokens = tokensOf(item)
+  const sections: Partial<Record<SpecificationSectionId, React.ReactNode>> = {}
+
+  if (variants !== undefined) {
+    sections.variants = (
+      <DocTable
+        caption="Variants"
+        columns={["Variant", "Specimen", "Use"]}
+        rows={variants.map(({ name, use, Specimen }) => ({
+          key: name,
+          cells: [
+            <Code key="name">{name}</Code>,
+            <div key="specimen" inert>
+              <Specimen />
+            </div>,
+            use,
+          ],
+        }))}
+      />
+    )
+  }
+  if (configurations !== undefined) {
+    sections.configurations = (
+      <DocTable
+        caption="Configurations"
+        columns={["Setting", "Values", "Not available with"]}
+        rows={configurations.map(({ setting, values, unavailable }) => ({
+          key: setting,
+          cells: [
+            setting,
+            <NoteText key="values" text={values} />,
+            unavailable === null ? absent : <NoteText key="not" text={unavailable} />,
+          ],
+        }))}
+      />
+    )
+  }
+  if (anatomy !== undefined) {
+    sections.anatomy = <Anatomy anatomy={anatomy} />
+  }
+  if (color !== undefined) {
+    sections.color = (
+      <DocTable
+        caption="Color"
+        compared
+        columns={["Variant", "Container", "Label", "Border"]}
+        rows={color.map((row) => ({
+          key: row.name,
+          cells: [
+            <Code key="name">{row.name}</Code>,
+            colorToken(row.container),
+            colorToken(row.label),
+            colorToken(row.border),
+          ],
+        }))}
+      />
+    )
+  }
+  if (states !== undefined) {
+    sections.states = (
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-related">
+        {states.map(({ name, change, Specimen }) => (
+          <li key={name} className="flex flex-col gap-1 rounded-lg border bg-card p-3">
+            <div inert className="flex min-h-14 items-center justify-center">
+              <Specimen />
+            </div>
+            <h3 className="font-medium text-sm">{name}</h3>
+            {change === null ? null : (
+              <p className="text-pretty text-muted-foreground text-xs">
+                <NoteText text={change} />
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  if (measurements !== undefined) {
+    sections.measurements = (
+      <DocTable
+        caption="Measurements"
+        compared
+        numeric
+        columns={["Size", ...measurements.columns]}
+        rows={measurements.rows.map((row) => ({
+          key: row.name,
+          cells: [
+            <Code key="name">{row.name}</Code>,
+            ...row.cells.map((value) => value?.value ?? absent),
+          ],
+        }))}
+      />
+    )
+  }
+  if (tokens !== undefined) {
+    sections.tokens = (
+      <DocTable
+        caption="Tokens"
+        columns={["Token", "Value"]}
+        rows={Object.entries(tokens).map(([name, token]) => ({
+          key: name,
+          cells: [<Code key="name">{name}</Code>, tokenValue(token)],
+        }))}
+      />
+    )
+  }
+  return sections
+}
+
+export function SpecificationSections({
+  item,
+  specification,
+}: {
+  item: string
+  specification: Specification
+}): React.ReactElement {
+  const content = contentFor(item, specification)
+  return (
+    <>
+      {specificationNav(item, specification).map(({ id, label }) => (
+        <PageSection key={id} id={id} title={label}>
+          {content[id]}
+        </PageSection>
+      ))}
+    </>
+  )
+}
