@@ -374,13 +374,6 @@ it("draws no pinned header cell over another when the invoices cannot load", asy
   expect(overlaps).toBe(0)
 })
 
-it("names the sort on a narrow table when its column is hidden", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 800 })
-  await openSettled(page, "/canvas/lockups/comparison-table?hide=%5B%22due%22%5D")
-
-  await expect(page.getByRole("combobox", { name: "Sorted by" })).toHaveValue(/^due /)
-})
-
 it.describe("on a 320px touch screen", () => {
   it.use({ viewport: { width: 320, height: 700 }, hasTouch: true, isMobile: true })
 

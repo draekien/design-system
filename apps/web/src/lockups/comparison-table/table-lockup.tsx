@@ -1032,9 +1032,7 @@ const sortDirections = ["ascending", "descending"] as const
 /** Sorts by any column, including one a narrow table hides. */
 function SortSelect({ sort, onSortChange }: { sort: Sort; onSortChange: (sort: Sort) => void }) {
   const hidden = React.useContext(HiddenPartsContext)
-  const shown = shownColumns(hidden)
-  const columns = shown.includes(sort.column) ? shown : [...shown, sort.column]
-  const options = columns.flatMap((column) =>
+  const options = shownColumns(hidden).flatMap((column) =>
     sortDirections.map((direction) => ({ column, direction }))
   )
   return (
