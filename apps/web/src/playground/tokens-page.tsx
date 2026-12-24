@@ -3,7 +3,7 @@ import registry from "@workspace/registry/registry.json" with { type: "json" }
 import type * as React from "react"
 import { CodeBlock } from "./code-block.tsx"
 import { ColorSwatch } from "./color-token.tsx"
-import { ItemChanges, ItemMetaList } from "./item-record.tsx"
+import { ItemChanges } from "./item-record.tsx"
 import { InstallCommand, PageSection } from "./playground-controls.tsx"
 import { textLink } from "./playground-styles.ts"
 import { installCommand, requireRegistryItem, tokensItemName, usageText } from "./registry-items.ts"
@@ -65,7 +65,6 @@ export function TokensPage(): React.ReactElement {
         <p className="mt-2 text-pretty text-muted-foreground leading-relaxed">
           {tokensItem.description} {usageText(tokensItem.docs)}
         </p>
-        <ItemMetaList meta={tokensItem.meta} className="mt-4" />
         <InstallCommand command={installCommand(tokensItemName)} className="mt-5" />
       </header>
 

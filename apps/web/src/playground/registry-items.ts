@@ -3,8 +3,6 @@ import { z } from "zod"
 
 export const itemStatuses = ["experiment", "beta", "stable", "deprecated"] as const
 
-export type ItemStatus = (typeof itemStatuses)[number]
-
 const itemMetaSchema = z.object({
   status: z.enum(itemStatuses),
   a11yReviewed: z.iso.date().nullable(),

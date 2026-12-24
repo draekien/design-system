@@ -75,7 +75,7 @@ export const entityDocs: ComponentDocs = {
     {
       kind: "part",
       name: "EntityMedia",
-      spreads: { label: "Avatar", href: "/playground/components/avatar" },
+      spreads: { label: "Avatar", href: "/playground/components/avatar/code" },
       props: {} satisfies ApiTable<typeof EntityMedia, typeof Avatar>,
     },
     {

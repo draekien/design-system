@@ -1,37 +1,127 @@
 import { Link } from "@tanstack/react-router"
-import type * as React from "react"
+import * as React from "react"
 import { cn } from "@/lib/cn.ts"
 import { requireItemDocs } from "../components/docs-index.ts"
-import { apiEntryId } from "../components/item-docs.ts"
+import { apiEntryId, type ItemDocs } from "../components/item-docs.ts"
 import { usedIn } from "../lockups/lockups.ts"
+import { componentSections, sectionLabel } from "./component-sections.ts"
 import { componentSpecimens } from "./component-specimens.tsx"
 import { ApiReference, CompositionTree, ExampleList, UsageContent } from "./item-docs-sections.tsx"
-import { ItemChanges, ItemMetaList } from "./item-record.tsx"
-import { PageNav, type PageNavSection, PageWithNav } from "./page-nav.tsx"
+import { ItemChanges } from "./item-record.tsx"
+import { PageBody, PageNav, type PageNavSection, PageWithNav } from "./page-nav.tsx"
 import { InstallCommand, PageSection } from "./playground-controls.tsx"
 import type { SectionTab } from "./playground-search.ts"
 import { focusRing, textLink } from "./playground-styles.ts"
 import { PreviewFrame } from "./preview-frame.tsx"
 import { installCommand, type RegistryItem, tokensItemName } from "./registry-items.ts"
 
-export function ComponentPage({
+const sectionId = {
+  specimen: "specimen",
+  usage: "usage",
+  composition: "composition",
+  examples: "examples",
+  api: "api",
+  usedIn: "used-in",
+  changes: "changes",
+} as const
+
+const tabLink = cn(
+  "-mb-px flex min-h-9 items-center justify-center rounded-t-md border-transparent border-b-2 px-1 font-medium first:-ml-1 text-muted-foreground text-sm transition-colors hover:text-foreground data-[status=active]:border-foreground data-[status=active]:text-foreground pointer-coarse:min-h-hit-coarse pointer-coarse:min-w-hit-coarse",
+  focusRing
+)
+
+function PageTitle({ item }: { item: RegistryItem }): React.ReactElement {
+  return (
+    <h1 className="font-semibold text-3xl tracking-[-0.03em] [font-stretch:108%]">{item.title}</h1>
+  )
+}
+
+function Description({ item }: { item: RegistryItem }): React.ReactElement {
+  return (
+    <p className="max-w-2xl text-pretty text-muted-foreground leading-relaxed">
+      {item.description}
+    </p>
+  )
+}
+
+export function ComponentHeader({ item }: { item: RegistryItem }): React.ReactElement {
+  return (
+    <>
+      <PageTitle item={item} />
+      <nav aria-label={`${item.title} sections`} className="mt-4 flex flex-wrap gap-x-3 border-b">
+        <Link
+          to="/playground/components/$component"
+          params={{ component: item.name }}
+          activeOptions={{ exact: true, includeSearch: false }}
+          className={tabLink}
+        >
+          Overview
+        </Link>
+        {componentSections(item.name).map((section) => (
+          <Link
+            key={section}
+            to="/playground/components/$component/$section"
+            params={{ component: item.name, section }}
+            className={tabLink}
+          >
+            {sectionLabel[section]}
+          </Link>
+        ))}
+      </nav>
+    </>
+  )
+}
+
+function Install({ item }: { item: RegistryItem }): React.ReactElement {
+  return (
+    <div className="flex max-w-2xl flex-col gap-2">
+      <InstallCommand command={installCommand(item.name)} />
+      {item.registryDependencies.includes(tokensItemName) ? (
+        <p className="text-muted-foreground text-sm">
+          Install{" "}
+          <Link to="/playground/tokens" className={textLink}>
+            tokens
+          </Link>{" "}
+          once before your first component.
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
+function Specimen({
   item,
-  tab = "preview",
+  tab,
   onTabChange,
 }: {
   item: RegistryItem
-  tab?: SectionTab
-  onTabChange?: (tab: SectionTab) => void
-}): React.ReactElement {
-  const isComponent = item.type === "registry:ui"
+  tab: SectionTab
+  onTabChange: (tab: SectionTab) => void
+}): React.ReactElement | null {
   const specimen = componentSpecimens[item.name]
-  if (isComponent && specimen === undefined) {
-    throw new Error(`No specimen for ${item.name}; add it to componentSpecimens.`)
+  if (specimen === undefined) {
+    if (item.type === "registry:ui") {
+      throw new Error(`No specimen for ${item.name}; add it to componentSpecimens.`)
+    }
+    return null
   }
-  const dependents = usedIn(item)
-  const docs = requireItemDocs(item.name)
-  const sections: ReadonlyArray<PageNavSection> = [
-    ...(specimen === undefined ? [] : [{ id: sectionId.specimen, label: "Specimen" }]),
+  return (
+    <PageSection id={sectionId.specimen} title="Specimen">
+      <PreviewFrame
+        label="Specimen view"
+        tab={tab}
+        onTabChange={onTabChange}
+        code={specimen.code}
+        fileName={specimen.fileName}
+        Preview={specimen.Preview}
+        className="min-h-80 max-h-112"
+      />
+    </PageSection>
+  )
+}
+
+function codeNav(docs: ItemDocs): ReadonlyArray<PageNavSection> {
+  return [
     { id: sectionId.usage, label: "Usage" },
     ...(docs.kind === "component" ? [{ id: sectionId.composition, label: "Composition" }] : []),
     { id: sectionId.examples, label: "Examples" },
@@ -40,49 +130,12 @@ export function ComponentPage({
       label: "API Reference",
       children: docs.api.map((entry) => ({ id: apiEntryId(entry.name), label: entry.name })),
     },
-    ...(isComponent ? [{ id: sectionId.usedIn, label: "Used in" }] : []),
-    { id: sectionId.changes, label: "Changes" },
   ]
+}
 
+function CodeSections({ docs }: { docs: ItemDocs }): React.ReactElement {
   return (
-    <PageWithNav
-      header={
-        <>
-          <h1 className="font-semibold text-3xl tracking-[-0.03em] [font-stretch:108%]">
-            {item.title}
-          </h1>
-          <p className="mt-2 max-w-2xl text-pretty text-muted-foreground leading-relaxed">
-            {item.description}
-          </p>
-          <ItemMetaList meta={item.meta} className="mt-4" />
-          <InstallCommand command={installCommand(item.name)} className="mt-5 max-w-2xl" />
-          {item.registryDependencies.includes(tokensItemName) ? (
-            <p className="mt-2 max-w-2xl text-muted-foreground text-sm">
-              Install{" "}
-              <Link to="/playground/tokens" className={textLink}>
-                tokens
-              </Link>{" "}
-              once before your first component.
-            </p>
-          ) : null}
-        </>
-      }
-      rail={<PageNav sections={sections} />}
-    >
-      {specimen === undefined ? null : (
-        <PageSection id={sectionId.specimen} title="Specimen">
-          <PreviewFrame
-            label="Specimen view"
-            tab={tab}
-            onTabChange={(next) => onTabChange?.(next)}
-            code={specimen.code}
-            fileName={specimen.fileName}
-            Preview={specimen.Preview}
-            className="min-h-80 max-h-112"
-          />
-        </PageSection>
-      )}
-
+    <>
       <PageSection id={sectionId.usage} title="Usage">
         <UsageContent usage={docs.usage} />
       </PageSection>
@@ -100,47 +153,118 @@ export function ComponentPage({
       <PageSection id={sectionId.api} title="API Reference">
         <ApiReference entries={docs.api} />
       </PageSection>
-
-      {isComponent && (
-        <PageSection id={sectionId.usedIn} title="Used in">
-          {dependents.length === 0 ? (
-            <p className="text-muted-foreground text-sm">No lockup uses this component yet.</p>
-          ) : (
-            <ul className="flex flex-col gap-2">
-              {dependents.map((lockup) => (
-                <li key={lockup.name} className="text-sm">
-                  <Link
-                    to={lockup.page}
-                    className={cn(
-                      "rounded-sm font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground",
-                      focusRing
-                    )}
-                  >
-                    {lockup.title}
-                  </Link>
-                  <p className="mt-0.5 max-w-2xl text-pretty text-muted-foreground">
-                    {lockup.description}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          )}
-        </PageSection>
-      )}
-
-      <PageSection id={sectionId.changes} title="Changes">
-        <ItemChanges changelog={item.changelog} />
-      </PageSection>
-    </PageWithNav>
+    </>
   )
 }
 
-const sectionId = {
-  specimen: "specimen",
-  usage: "usage",
-  composition: "composition",
-  examples: "examples",
-  api: "api",
-  usedIn: "used-in",
-  changes: "changes",
-} as const
+function UsedIn({ item }: { item: RegistryItem }): React.ReactElement {
+  const dependents = usedIn(item)
+  return (
+    <PageSection id={sectionId.usedIn} title="Used in">
+      {dependents.length === 0 ? (
+        <p className="text-muted-foreground text-sm">No lockup uses this component yet.</p>
+      ) : (
+        <ul className="flex flex-col gap-2">
+          {dependents.map((lockup) => (
+            <li key={lockup.name} className="text-sm">
+              <Link
+                to={lockup.page}
+                className={cn(
+                  "rounded-sm font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground",
+                  focusRing
+                )}
+              >
+                {lockup.title}
+              </Link>
+              <p className="mt-0.5 max-w-2xl text-pretty text-muted-foreground">
+                {lockup.description}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </PageSection>
+  )
+}
+
+function Changes({ item }: { item: RegistryItem }): React.ReactElement {
+  return (
+    <PageSection id={sectionId.changes} title="Changes">
+      <ItemChanges changelog={item.changelog} />
+    </PageSection>
+  )
+}
+
+export function ComponentOverview({
+  item,
+  tab,
+  onTabChange,
+}: {
+  item: RegistryItem
+  tab: SectionTab
+  onTabChange: (tab: SectionTab) => void
+}): React.ReactElement {
+  return (
+    <PageBody
+      rail={
+        <PageNav
+          sections={[
+            { id: sectionId.specimen, label: "Specimen" },
+            { id: sectionId.usedIn, label: "Used in" },
+            { id: sectionId.changes, label: "Changes" },
+          ]}
+        />
+      }
+    >
+      <Description item={item} />
+      <Specimen item={item} tab={tab} onTabChange={onTabChange} />
+      <UsedIn item={item} />
+      <Changes item={item} />
+    </PageBody>
+  )
+}
+
+export function ComponentCode({ item }: { item: RegistryItem }): React.ReactElement {
+  const docs = requireItemDocs(item.name)
+  return (
+    <PageBody rail={<PageNav sections={codeNav(docs)} />}>
+      <Install item={item} />
+      <CodeSections docs={docs} />
+    </PageBody>
+  )
+}
+
+/** The single page of a hook or lib item. */
+export function ItemPage({ item }: { item: RegistryItem }): React.ReactElement {
+  const docs = requireItemDocs(item.name)
+  const hasSpecimen = componentSpecimens[item.name] !== undefined
+  const [tab, setTab] = React.useState<SectionTab>("preview")
+  return (
+    <PageWithNav
+      header={
+        <>
+          <PageTitle item={item} />
+          <div className="mt-2">
+            <Description item={item} />
+          </div>
+          <div className="mt-5">
+            <Install item={item} />
+          </div>
+        </>
+      }
+      rail={
+        <PageNav
+          sections={[
+            ...(hasSpecimen ? [{ id: sectionId.specimen, label: "Specimen" }] : []),
+            ...codeNav(docs),
+            { id: sectionId.changes, label: "Changes" },
+          ]}
+        />
+      }
+    >
+      <Specimen item={item} tab={tab} onTabChange={setTab} />
+      <CodeSections docs={docs} />
+      <Changes item={item} />
+    </PageWithNav>
+  )
+}

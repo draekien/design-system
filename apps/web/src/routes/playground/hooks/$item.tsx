@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router"
-import { ComponentPage } from "../../../playground/component-page.tsx"
+import { ItemPage } from "../../../playground/component-page.tsx"
 import { hookItems } from "../../../playground/registry-items.ts"
 import { siteName } from "../../../site.ts"
 
@@ -25,5 +25,5 @@ export const Route = createFileRoute("/playground/hooks/$item")({
 
 function HookRoute() {
   const item = Route.useLoaderData()
-  return <ComponentPage key={item.name} item={item} />
+  return <ItemPage key={item.name} item={item} />
 }
