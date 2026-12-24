@@ -36,6 +36,14 @@ function openLabels(items: ReadonlyArray<RegistryItem>): Array<string> {
 }
 
 describe("PlaygroundIndex", () => {
+  it("links to the rules, which the sidebar keeps inside a closed folder", async () => {
+    await renderPage()
+
+    expect(screen.getByRole("link", { name: "rules" }).getAttribute("href")).toBe(
+      "/playground/rules"
+    )
+  })
+
   it("groups components and hooks apart from the theme and utilities", async () => {
     const section = await renderPage()
 

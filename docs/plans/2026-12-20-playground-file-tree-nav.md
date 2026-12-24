@@ -1,7 +1,7 @@
 ---
 title: Playground file-tree nav
 date: 2026-12-20
-status: active
+status: done
 ---
 
 # Playground nav tree
@@ -37,7 +37,9 @@ export function PlaygroundNav(): React.ReactElement
 ```
 overview            → /playground                  (exact)
 getting-started     → /playground/getting-started
-rules               → /playground/rules
+foundations/
+  rules             → /playground/rules
+  theme             → /playground/theme
 lockups/
   cards/            ← folder name = group.toLowerCase().replaceAll(" ", "-")
     metric-card
@@ -57,7 +59,6 @@ registry/
   tokens            → /playground/tokens
 experiments/
   popover-card      → /playground/experiments/popover-card
-theme               → /playground/theme
 ```
 
 - Leaf names for registry items follow AGENTS.md ("item name, file name and main export match"): every `registry:ui` item's file is `components/<name>.tsx` and every `registry:lib` item's is `lib/<name>.ts` in `registry/registry.json` today. `RegistryItem` is unchanged.
@@ -72,7 +73,7 @@ theme               → /playground/theme
 - `NavTree` renders `<nav aria-label="Playground">` around the root `<ul>`.
 - `NavTree` renders `<ul>`/`<li>`; each folder is `Collapsible.Root` (`open={isOpen(path)}`, `onOpenChange`) with a `Collapsible.Trigger` (Hugeicons `ArrowRight01Icon` at `strokeWidth={1.75}`, rotated 90° when `data-panel-open`, as in `apps/web/src/playground/disclosure.tsx`, then `name/`) and a `Collapsible.Panel` holding a nested `<ul>`. A closed panel unmounts its links (Base UI default), so closed folders add no tab stops. On a folder trigger, → opens a closed folder or moves focus to its first child, and ← closes an open one (`docs/contexts/design-rules.md` group keys). Folder names are muted at rest; a folder holding the active file uses the foreground colour, so a collapsed branch still shows where the page is. Rows are 32px, and 44px (`hit-coarse`) on a coarse pointer.
 - Each leaf renders `<Link {...file.link} activeOptions={{ exact: file.exact }}>`, so `Link`'s `aria-current="page"` and the `matchRoute` call use the same `exact`/`fuzzy` setting. The active leaf also gets `ref={revealOnMount}`, a module-level `(node: HTMLAnchorElement | null) => { node?.scrollIntoView({ block: "nearest" }) }`; its identity never changes, so it runs only when the active link mounts, including after its folder opens.
-- `PlaygroundNav` owns the responsive shell. At `lg` and up: the sticky aside with wordmark, `SiteThemeStatus` and `NavTree` in an `overflow-y-auto` region. Below `lg`: one sticky row with the wordmark and a `Drawer.Trigger` (44px tall) showing Hugeicons `SidebarLeftIcon` and the visible text `located.file.path` (the full path, matching the tree), or `Pages` when `located` is null, after visually hidden `Open navigation, current page`; `Drawer.Popup` holds a visible `Playground` title with a `Close` button, `SiteThemeStatus` and `NavTree`. The drawer is controlled; a click on any link inside the popup closes it (one `onClick` on the popup closes the drawer when `event.target instanceof Element && event.target.closest("a") !== null`). At `lg` the drawer row is `lg:hidden`; below `lg` the aside is `max-lg:hidden`, so its `NavTree` stays mounted but `display:none` (not focusable, not in the accessibility tree). While the drawer is open a second `NavTree` exists with its own `useOpenFolders` state. e2e locators use `getByRole`, which skips the hidden copy.
+- `PlaygroundNav` owns the responsive shell. At `lg` and up: the sticky aside with wordmark, `SiteThemeStatus` and `NavTree` in an `overflow-y-auto` region. Below `lg`: one sticky row with the wordmark and a `Drawer.Trigger` (44px tall) showing Hugeicons `SidebarLeftIcon` and the visible text `located.file.path` (the full path, matching the tree), or `Pages` when `located` is null, after visually hidden `Open navigation, current page`; `Drawer.Popup` holds a visible `Playground` title with a `Close` button, `SiteThemeStatus` and `NavTree`. The drawer is controlled; a click on any link inside the popup closes it (one `onClick` on the popup closes the drawer when `event.target instanceof Element && event.target.closest("a") !== null`). At `lg` the drawer row is `lg:hidden`; below `lg` the aside is `max-lg:hidden`, so its `NavTree` stays mounted but `display:none` (not focusable, not in the accessibility tree). While the drawer is open a second `NavTree` exists, and both trees share one `useOpenFolders` state held by `PlaygroundNav`. e2e locators use `getByRole`, which skips the hidden copy.
 
 ## route.tsx
 

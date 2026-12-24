@@ -5,6 +5,8 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { Link, useMatchRoute } from "@tanstack/react-router"
 import * as React from "react"
 import { Button } from "@/components/button.tsx"
+import { createKeyDownHandler } from "@/hooks/use-key-bindings.ts"
+import { rovingFocusKeys } from "@/hooks/use-roving-focus.ts"
 import { cn } from "@/lib/cn.ts"
 import { Mark } from "../mark.tsx"
 import { siteName } from "../site.ts"
@@ -25,6 +27,12 @@ const row = cn(
   focusRing
 )
 
+const rowSelector = "a, button"
+
+function isBrowserShortcut(event: React.KeyboardEvent): boolean {
+  return event.altKey || event.ctrlKey || event.metaKey
+}
+
 function focusParentFolder(from: HTMLElement): void {
   const trigger = from.closest("ul")?.parentElement?.previousElementSibling
   if (trigger instanceof HTMLElement && trigger.hasAttribute("aria-expanded")) {
@@ -44,7 +52,7 @@ function Leaf({ file, active }: { file: NavFile; active: boolean }): React.React
       activeOptions={{ exact: file.exact }}
       ref={active ? revealOnMount : undefined}
       onKeyDown={(event) => {
-        if (event.key === "ArrowLeft") {
+        if (event.key === "ArrowLeft" && !isBrowserShortcut(event)) {
           event.preventDefault()
           focusParentFolder(event.currentTarget)
         }
@@ -62,11 +70,30 @@ function Leaf({ file, active }: { file: NavFile; active: boolean }): React.React
   )
 }
 
+function focusRow(
+  event: React.KeyboardEvent<HTMLElement>,
+  pick: (current: number, count: number) => number
+): void {
+  const rows = [...event.currentTarget.querySelectorAll<HTMLElement>(rowSelector)]
+  const current = event.target instanceof HTMLElement ? rows.indexOf(event.target) : -1
+  rows[pick(current, rows.length)]?.focus()
+}
+
+const onTreeKeyDown = createKeyDownHandler([
+  { keys: rovingFocusKeys.next, run: (event) => focusRow(event, (current) => current + 1) },
+  { keys: rovingFocusKeys.previous, run: (event) => focusRow(event, (current) => current - 1) },
+  { keys: rovingFocusKeys.first, run: (event) => focusRow(event, () => 0) },
+  { keys: rovingFocusKeys.last, run: (event) => focusRow(event, (_, count) => count - 1) },
+])
+
 function onFolderKeyDown(
   event: React.KeyboardEvent<HTMLButtonElement>,
   open: boolean,
   setOpen: (open: boolean) => void
 ): void {
+  if (isBrowserShortcut(event)) {
+    return
+  }
   if (event.key === "ArrowLeft") {
     event.preventDefault()
     if (open) {
@@ -77,7 +104,7 @@ function onFolderKeyDown(
   } else if (event.key === "ArrowRight") {
     event.preventDefault()
     if (open) {
-      event.currentTarget.nextElementSibling?.querySelector<HTMLElement>("a, button")?.focus()
+      event.currentTarget.nextElementSibling?.querySelector<HTMLElement>(rowSelector)?.focus()
     } else {
       setOpen(true)
     }
@@ -95,15 +122,16 @@ function FolderRow({
 }): React.ReactElement {
   const open = folders.isOpen(folder.path)
   const setOpen = (next: boolean) => folders.setOpen(folder.path, next)
+  const holdsCurrent = located?.folderPaths.has(folder.path) === true
+  const hidesCurrent = holdsCurrent && !open
   return (
     <Collapsible.Root open={open} onOpenChange={setOpen}>
       <Collapsible.Trigger
         className={cn(
           row,
           "group hover:text-foreground",
-          located?.folderPaths.has(folder.path) === true
-            ? "text-foreground"
-            : "text-muted-foreground"
+          holdsCurrent ? "text-foreground" : "text-muted-foreground",
+          hidesCurrent && "font-semibold"
         )}
         onKeyDown={(event) => onFolderKeyDown(event, open, setOpen)}
       >
@@ -114,6 +142,7 @@ function FolderRow({
           className="size-3.5 shrink-0 text-muted-foreground group-data-panel-open:rotate-90 motion-safe:transition-transform"
         />
         {folder.name}/
+        {hidesCurrent ? <span className="sr-only">, contains current page</span> : null}
       </Collapsible.Trigger>
       <Collapsible.Panel className="ps-5">
         <NavList nodes={folder.children} located={located} folders={folders} />
@@ -146,10 +175,29 @@ function NavList({
   )
 }
 
-function NavTree({ located }: { located: Located | null }): React.ReactElement {
-  const folders = useOpenFolders(located)
+function NavTree({
+  located,
+  folders,
+}: {
+  located: Located | null
+  folders: OpenFolders
+}): React.ReactElement {
+  const focusedByKeyboard = React.useRef<boolean>(false)
   return (
-    <nav aria-label="Playground">
+    <nav
+      aria-label="Playground"
+      onFocus={(event) => {
+        focusedByKeyboard.current = event.target.matches(":focus-visible")
+      }}
+      onPointerDown={() => {
+        focusedByKeyboard.current = false
+      }}
+      onKeyDown={(event) => {
+        if (focusedByKeyboard.current) {
+          onTreeKeyDown(event)
+        }
+      }}
+    >
       <NavList nodes={navTree} located={located} folders={folders} />
     </nav>
   )
@@ -187,6 +235,7 @@ export function PlaygroundNav(): React.ReactElement {
     navTree,
     (file) => matchRoute({ ...file.link, fuzzy: !file.exact }) !== false
   )
+  const folders = useOpenFolders(located)
   const [drawerOpen, setDrawerOpen] = React.useState(false)
 
   React.useEffect(() => {
@@ -211,7 +260,7 @@ export function PlaygroundNav(): React.ReactElement {
         </div>
         <SiteThemeStatus className="px-5 pt-1 pb-2" />
         <div className="min-h-0 flex-1 overflow-y-auto px-3 pt-2 pb-6">
-          <NavTree located={located} />
+          <NavTree located={located} folders={folders} />
         </div>
       </aside>
       <div className="sticky top-0 z-raised flex items-center gap-3 border-b bg-background px-4 py-1.5 lg:hidden">
@@ -251,7 +300,7 @@ export function PlaygroundNav(): React.ReactElement {
                     <Drawer.Close render={<Button variant="ghost" />}>Close</Drawer.Close>
                   </div>
                   <SiteThemeStatus className="px-2" />
-                  <NavTree located={located} />
+                  <NavTree located={located} folders={folders} />
                 </Drawer.Content>
               </Drawer.Popup>
             </Drawer.Viewport>

@@ -19,15 +19,14 @@ function childNames(path: string): ReadonlyArray<string> {
 }
 
 describe("navTree", () => {
-  it("lists the pages, then the lockups, registry and experiments folders, then the theme", () => {
+  it("lists the two pages, then the foundations, lockups, registry and experiments folders", () => {
     expect(navTree.map((node) => node.name)).toEqual([
       "overview",
       "getting-started",
-      "rules",
+      "foundations",
       "lockups",
       "registry",
       "experiments",
-      "theme",
     ])
   })
 
@@ -56,6 +55,15 @@ describe("navTree", () => {
   it("lists the registry's component, hook and lib folders before the tokens page", () => {
     expect(childNames("registry")).toEqual(["components", "hooks", "lib", "tokens"])
   })
+
+  it("lists the rules and theme pages under foundations at their existing URLs", () => {
+    expect(childNames("foundations")).toEqual(["rules", "theme"])
+    expect(
+      childNames("foundations").map(
+        (name) => locate(navTree, (file) => file.path === `foundations/${name}`)?.file.link.to
+      )
+    ).toEqual(["/playground/rules", "/playground/theme"])
+  })
 })
 
 describe("locate", () => {
@@ -67,7 +75,7 @@ describe("locate", () => {
   })
 
   it("returns a top-level page with no folders", () => {
-    expect(locate(navTree, (file) => file.path === "theme")?.folderPaths).toEqual(new Set())
+    expect(locate(navTree, (file) => file.path === "overview")?.folderPaths).toEqual(new Set())
   })
 
   it("returns null when no file is active", () => {

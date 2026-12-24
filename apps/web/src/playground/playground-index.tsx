@@ -44,7 +44,11 @@ export function PlaygroundIndex(): React.ReactElement {
         </h1>
         <p className="mt-2 text-pretty text-muted-foreground leading-relaxed">
           Try each lockup in every state, at phone to desktop widths, with a mouse or touch, in your
-          own theme.
+          own theme. Read the{" "}
+          <Link to="/playground/rules" className={textLink}>
+            rules
+          </Link>{" "}
+          every component follows.
         </p>
       </header>
 
