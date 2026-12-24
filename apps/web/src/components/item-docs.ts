@@ -100,6 +100,8 @@ export type Usage = {
 
 export type ComponentDocs = {
   kind: "component"
+  /** When to choose this component over another, drawn on Overview. */
+  whenToUse?: string
   usage: Usage
   composition: CompositionNode
   examples: NonEmpty<DocExample>

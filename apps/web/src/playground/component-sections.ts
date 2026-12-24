@@ -15,7 +15,7 @@ export const sectionLabel: Readonly<Record<ComponentSection, string>> = {
 
 /** The content tabs each component has written, by item name. */
 export const sectionPresence: SectionPresence = {
-  button: ["specifications"],
+  button: ["specifications", "guidelines"],
 }
 
 /** The tabs a component's page has after Overview: each section it has content for, then Code. */

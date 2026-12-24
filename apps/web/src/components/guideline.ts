@@ -1,0 +1,22 @@
+import type * as React from "react"
+
+export type Verdict = "do" | "dont" | "caution"
+
+export type GuidelineExample = {
+  verdict: Verdict
+  caption: string
+  Specimen: React.ComponentType
+}
+
+export type GuidelineOption = { name: string; use: string; Specimen: React.ComponentType }
+
+export type Guideline = {
+  id: string
+  title: string
+  body: string | null
+  options: ReadonlyArray<GuidelineOption>
+  examples: ReadonlyArray<GuidelineExample>
+}
+
+/** A component's Guidelines tab: one topic per section, in page order. */
+export type Guidelines = ReadonlyArray<Guideline>

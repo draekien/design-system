@@ -2,6 +2,7 @@ import { createFileRoute, getRouteApi, Link, notFound } from "@tanstack/react-ro
 import { sectionContent } from "../../../../playground/component-content.ts"
 import { ComponentCode } from "../../../../playground/component-page.tsx"
 import { componentSections, sectionLabel } from "../../../../playground/component-sections.ts"
+import { GuidelineSections } from "../../../../playground/guideline-sections.tsx"
 import { PageBody, PageNav } from "../../../../playground/page-nav.tsx"
 import { textLink } from "../../../../playground/playground-styles.ts"
 import { componentItems } from "../../../../playground/registry-items.ts"
@@ -69,6 +70,19 @@ function SectionRoute() {
     return (
       <PageBody rail={<PageNav sections={specificationNav(item.name, specification)} />}>
         <SpecificationSections item={item.name} specification={specification} />
+      </PageBody>
+    )
+  }
+  if (section === "guidelines") {
+    const guidelines = sectionContent[item.name]?.guidelines
+    if (guidelines === undefined) {
+      return <PageBody>{null}</PageBody>
+    }
+    return (
+      <PageBody
+        rail={<PageNav sections={guidelines.map(({ id, title }) => ({ id, label: title }))} />}
+      >
+        <GuidelineSections guidelines={guidelines} />
       </PageBody>
     )
   }
