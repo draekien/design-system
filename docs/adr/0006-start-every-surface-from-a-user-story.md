@@ -21,7 +21,7 @@ We will start every lockup, experiment and design rule from a user story about t
 
 ## Consequences
 
-A rule that serves no goal fails the type check, so it is removed or the story changes. Each new lockup costs an interview before `/impeccable shape` runs. Every existing rule needed a `serves` value and every system rule a story citation, added in one backfill. A registry component cannot reach `beta` without a lockup that uses it, so a primitive is built only after a story needs it. A goal's rank rests on the developer's judgement and cited references, not on measured usage, and its `basis` field says so.
+A rule that serves no goal fails the type check, so it is removed or the story changes. Each new lockup costs an interview before `/impeccable shape` runs. Every existing rule needed a `serves` value and every system rule a story citation, added in one backfill. A registry component cannot be published without a lockup that uses it, so a primitive is built only after a story needs it. A goal's rank rests on the developer's judgement and cited references, not on measured usage, and its `basis` field says so.
 
 ## Alternatives considered
 
@@ -31,3 +31,5 @@ A rule that serves no goal fails the type check, so it is removed or the story c
 - Stories for new work only: rejected because `serves` would have to stay optional and existing lockups would keep rules no story justifies.
 
 ## Amendments
+
+- 2026-12-24: `beta` became "published" in Consequences, because registry items no longer carry a status (draekien/design-system#262). The decision is unchanged.
