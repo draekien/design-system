@@ -17,7 +17,6 @@ import { installCommand, type RegistryItem, tokensItemName } from "./registry-it
 
 const sectionId = {
   specimen: "specimen",
-  whenToUse: "when-to-use",
   usage: "usage",
   composition: "composition",
   examples: "examples",
@@ -209,13 +208,12 @@ export function ComponentOverview({
   onTabChange: (tab: SectionTab) => void
 }): React.ReactElement {
   const docs = requireItemDocs(item.name)
-  const whenToUse = docs.kind === "component" ? docs.whenToUse : undefined
+  const summary = docs.kind === "component" ? docs.summary : undefined
   return (
     <PageBody
       rail={
         <PageNav
           sections={[
-            ...(whenToUse === undefined ? [] : [{ id: sectionId.whenToUse, label: "When to use" }]),
             { id: sectionId.specimen, label: "Specimen" },
             { id: sectionId.usedIn, label: "Used in" },
             { id: sectionId.changes, label: "Changes" },
@@ -223,12 +221,18 @@ export function ComponentOverview({
         />
       }
     >
-      <Description item={item} />
-      {whenToUse === undefined ? null : (
-        <PageSection id={sectionId.whenToUse} title="When to use">
-          <p className="max-w-2xl text-pretty text-muted-foreground text-sm">{whenToUse}</p>
-        </PageSection>
-      )}
+      <div className="flex flex-col gap-section">
+        <Description item={item} />
+        {summary === undefined ? null : (
+          <ul className="flex max-w-2xl list-disc text-pretty flex-col gap-related pl-5 text-muted-foreground text-sm">
+            {summary.map(({ term, detail }) => (
+              <li key={term}>
+                <span className="font-medium text-foreground">{term}:</span> {detail}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
       <Specimen item={item} tab={tab} onTabChange={onTabChange} />
       <UsedIn item={item} />
       <Changes item={item} />

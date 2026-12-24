@@ -12,7 +12,6 @@ import { Figure } from "@/components/figure.tsx"
 import { Spinner } from "@/components/spinner.tsx"
 import { Switch } from "@/components/switch.tsx"
 import type { GuidelineOption, Guidelines } from "../guideline.ts"
-import { buttonWhenToUse } from "./button.docs.ts"
 import { ButtonConfirm } from "./button-confirm.tsx"
 import { ButtonHold } from "./button-hold.tsx"
 import {
@@ -92,7 +91,7 @@ export const buttonGuidelines: Guidelines = [
   {
     id: "when-to-use",
     title: "When to use",
-    body: buttonWhenToUse,
+    body: "Use a button to run an action on the current page. To go to another page, use a link, or ButtonLink where it should look like a button.",
     options: [],
     examples: [
       {

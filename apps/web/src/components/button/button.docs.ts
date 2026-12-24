@@ -37,12 +37,25 @@ const classNameProp = {
   default: null,
 } as const
 
-export const buttonWhenToUse =
-  "Use a button to run an action on the current page. To go to another page, use a link, or ButtonLink where it should look like a button."
-
 export const buttonDocs: ComponentDocs = {
   kind: "component",
-  whenToUse: buttonWhenToUse,
+  summary: [
+    {
+      term: "Seven variants",
+      detail: "primary, hero, secondary, outline, ghost, destructive and inline",
+    },
+    {
+      term: "Four sizes",
+      detail: "sm, md (the default), icon-sm and icon; inline and hero take no size",
+    },
+    {
+      term: "Content",
+      detail: "a label with an optional icon and ButtonAddon, or an icon alone with an aria-label",
+    },
+    { term: "States", detail: "loading, disabled, hold to run, and press twice to confirm" },
+    { term: "As a link", detail: "ButtonLink has the same look and is announced as a link" },
+    { term: "Labels", detail: "one verb and at most one noun, in sentence case" },
+  ],
   usage: {
     imports: `import { Button } from "@/components/button"`,
     code: `<Button onClick={saveDraft}>Save draft</Button>`,

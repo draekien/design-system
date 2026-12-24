@@ -483,6 +483,28 @@ it("serves a component's Code path directly and no path for a tab with no conten
 })
 
 for (const width of [1440, 390]) {
+  it(`summarises the button and draws its variants inside the specimen at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto("/playground/components/button", { waitUntil: "networkidle" })
+
+    await expect(page.getByRole("listitem").filter({ hasText: "Seven variants:" })).toBeVisible()
+    for (const group of ["Leading actions", "Supporting actions", "Special actions"]) {
+      await expect(page.getByRole("list", { name: group })).toBeVisible()
+    }
+    const scroll = await page.getByRole("list", { name: "Supporting actions" }).evaluate((list) => {
+      const frame = list.closest(".overflow-auto")
+      if (frame === null) {
+        throw new Error("The specimen frame was not found.")
+      }
+      return [frame.scrollWidth - frame.clientWidth, frame.scrollHeight - frame.clientHeight]
+    })
+    expect(scroll).toEqual([0, 0])
+  })
+}
+
+for (const width of [1440, 390]) {
   it(`draws the button guidelines inside the page at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.goto("/playground/components/button/guidelines", { waitUntil: "networkidle" })
