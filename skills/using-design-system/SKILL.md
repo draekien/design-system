@@ -65,6 +65,7 @@ Apply in this order: **Quiet** (draw nothing at rest the caller does not need at
 - Never give an icon-only control a hold or a confirm; where a labelled one would take a hook, open a Base UI `Popover` or `AlertDialog` from it, and give its buttons neither hook.
 - Give every icon-only part, such as `ListRowSelect`, `ListRowPeek`, `ListRowAction`, `ListGroupAdd`, `TableRowSelect`, `TableRowExpand` and `TableRowAction`, a `label` naming the action in words and a `shortcut` in `aria-keyshortcuts` syntax when it has a key, such as `label="Peek" shortcut="Space"`; the tooltip shows both, the accessible name takes the label and `aria-keyshortcuts` the key.
 - Use the accent colour at full chroma only on what can be acted on and on the focus ring, so the accent always means "you can act here"; surfaces may carry its hue at chroma 0.04 or less, and a person's picture, a photo or one from `generated-art`, any hue at chroma 0.11 or less.
+- Mark the state of a message or verdict with a status colour, `info`, `success`, `warning` or `error`, always beside its symbol and word, as `bg-success text-success-foreground`; never mark what can be acted on with one, and keep `destructive` for destructive actions and invalid inputs.
 - Draw a hovered or selected row with `bg-state-hover`, and a hovered selected row or hovered icon button with `bg-state-active`, never a foreground opacity, so `data-harmony` can tint them.
 - Show a state by shape and word, never by colour alone. A dot or initials drawn alone keep the word in the accessible name and in a hover card.
 - Give shadows only to layers that float above the page, such as hover cards, menus and peek; a shadow in the page flow reads as a layer that is not there.
@@ -90,6 +91,6 @@ The surface is done when each of these holds, checked against the rendered surfa
 - The top goal is answered from the rank 1 column and one rank 2 slot, with nothing opened.
 - Removing any part drawn at rest loses the caller something.
 - No bar, row or card shows more than two actions outside a menu.
-- Every element with chroma above 0.04 can be acted on, or is a person's picture.
+- Every element with chroma above 0.04 can be acted on, is a person's picture, or is a status mark beside its symbol and word.
 - Switching from loading to loaded moves no part.
 - Every style value in the new code comes from a token.
