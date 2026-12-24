@@ -48,6 +48,9 @@ export function ComponentHeader({ item }: { item: RegistryItem }): React.ReactEl
   return (
     <>
       <PageTitle item={item} />
+      <div className="mt-5">
+        <Install item={item} />
+      </div>
       <nav aria-label={`${item.title} sections`} className="mt-4 flex flex-wrap gap-x-3 border-b">
         <Link
           to="/playground/components/$component"
@@ -228,7 +231,6 @@ export function ComponentCode({ item }: { item: RegistryItem }): React.ReactElem
   const docs = requireItemDocs(item.name)
   return (
     <PageBody rail={<PageNav sections={codeNav(docs)} />}>
-      <Install item={item} />
       <CodeSections docs={docs} />
     </PageBody>
   )

@@ -10,11 +10,14 @@ import { ButtonLink } from "./button-link.tsx"
 import { ButtonLoading } from "./button-loading.tsx"
 import { ButtonRanks } from "./button-ranks.tsx"
 
-export const buttonSources = import.meta.glob<string>("./*.tsx", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+export const buttonSources = import.meta.glob<string>(
+  ["./*.tsx", "!./*.test.tsx", "!./*.specifications.tsx"],
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }
+)
 
 const variantProp = {
   type: '"primary" | "secondary" | "outline" | "ghost" | "destructive" | "inline" | "hero"',

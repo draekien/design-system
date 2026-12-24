@@ -444,7 +444,7 @@ it("splits a component page into Overview and Code, each with its own path", asy
   const api = page.getByRole("heading", { name: "API Reference" })
   const specimen = page.getByRole("heading", { name: "Specimen" })
 
-  await expect(tabs.getByRole("link")).toHaveText(["Overview", "Code"])
+  await expect(tabs.getByRole("link")).toHaveText(["Overview", "Specifications", "Code"])
   await expect(overview).toHaveAttribute("aria-current", "page")
   await expect(specimen).toBeVisible()
   await expect(api).toHaveCount(0)
@@ -475,6 +475,142 @@ it("serves a component's Code path directly and no path for a tab with no conten
   expect((await missing.boundingBox())?.x).toBe(title?.x)
   await page.getByRole("link", { name: "Go to Overview" }).click()
   await expect(page).toHaveURL(/\/playground\/components\/button$/)
+})
+
+for (const width of [1440, 390]) {
+  it(`centres each anatomy stem on its part with no balloon over another at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto("/playground/components/button/specifications", { waitUntil: "networkidle" })
+
+    for (const n of [2, 3, 4]) {
+      const outline = await page.locator(`[data-anatomy-outline="${n}"]`).boundingBox()
+      const stem = await page.locator(`[data-anatomy-stem="${n}"]`).boundingBox()
+      if (outline === null || stem === null) {
+        throw new Error(`Part ${n} is not drawn.`)
+      }
+      expect(Math.abs(stem.x + stem.width / 2 - (outline.x + outline.width / 2))).toBeLessThan(0.5)
+    }
+    const boxes = await page
+      .getByRole("button", { name: /^\d, / })
+      .evaluateAll((balloons) =>
+        balloons.map((balloon) => balloon.getBoundingClientRect().toJSON())
+      )
+    const overlapping = boxes.filter((a, index) =>
+      boxes
+        .slice(index + 1)
+        .some((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)
+    )
+    expect(boxes).toHaveLength(4)
+    expect(overlapping).toEqual([])
+  })
+}
+
+it("draws the anatomy at twice the gaps and insets its popovers print", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/playground/components/button/specifications", { waitUntil: "networkidle" })
+
+  const gaps = await page.locator("[data-anatomy-box]").evaluate((button) => {
+    const box = button.getBoundingClientRect()
+    const [icon, label, addon] = [2, 3, 4].map((n) => {
+      const outline = button.querySelector(`[data-anatomy-outline="${n}"]`)
+      const part = outline?.parentElement?.getBoundingClientRect()
+      if (part === undefined) {
+        throw new Error(`Part ${n} is not drawn.`)
+      }
+      return part
+    })
+    return [
+      icon.left - box.left - 1,
+      label.left - icon.right,
+      addon.left - label.right,
+      box.right - addon.right - 1,
+    ].map(Math.round)
+  })
+
+  expect(gaps).toEqual([20, 16, 24, 20])
+})
+
+it("fills every colour swatch with its token's colour", async ({ page }) => {
+  await page.goto("/playground/components/button/specifications", { waitUntil: "networkidle" })
+
+  const fills = await page
+    .locator("[data-swatch] > span")
+    .evaluateAll((swatches) => swatches.map((swatch) => getComputedStyle(swatch).backgroundImage))
+
+  expect(fills.length).toBeGreaterThan(0)
+  expect(fills).not.toContain("none")
+})
+
+it("opens a part's details from its balloon or its list row and returns focus on Escape", async ({
+  page,
+}) => {
+  await page.goto("/playground/components/button/specifications", { waitUntil: "networkidle" })
+
+  for (const name of ["4, Addon", "4 Addon"]) {
+    const trigger = page.getByRole("button", { name })
+    await trigger.click()
+    await expect(page.getByRole("dialog", { name: "Addon" })).toContainText("12px")
+    await page.keyboard.press("Escape")
+    await expect(page.getByRole("dialog")).toHaveCount(0)
+    await expect(trigger).toBeFocused()
+  }
+})
+
+it("keeps every anatomy popover inside a narrow viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto("/playground/components/button/specifications", { waitUntil: "networkidle" })
+
+  for (const name of ["Container", "Icon", "Label", "Addon"]) {
+    await page.getByRole("button", { name: new RegExp(`^\\d ${name}$`) }).click()
+    const popover = page.getByRole("dialog", { name })
+    await expect(popover).toBeInViewport({ ratio: 1 })
+    await page.keyboard.press("Escape")
+    await expect(popover).toHaveCount(0)
+  }
+})
+
+it("sets each colour token on the same baseline as its variant name", async ({ page }) => {
+  await page.goto("/playground/components/button/specifications", { waitUntil: "networkidle" })
+
+  const tops = await page
+    .getByRole("table", { name: "Color" })
+    .getByRole("row", { name: /primary/ })
+    .first()
+    .locator("code")
+    .evaluateAll((codes) =>
+      codes.map((code) => {
+        const text = document.createRange()
+        text.selectNodeContents(code)
+        return Math.round(text.getBoundingClientRect().top)
+      })
+    )
+
+  expect(tops.length).toBeGreaterThan(1)
+  expect(new Set(tops).size).toBe(1)
+})
+
+it("shows a component's install command once, under the heading and above the tabs", async ({
+  page,
+}) => {
+  for (const path of ["", "/specifications", "/code"]) {
+    await page.goto(`/playground/components/button${path}`, { waitUntil: "networkidle" })
+    const command = page.getByText("add draekien/design-system/button")
+    await expect(command).toHaveCount(1)
+    const [heading, install, tabs] = await Promise.all(
+      [
+        page.getByRole("heading", { level: 1 }),
+        command,
+        page.getByRole("navigation", { name: "Button sections" }),
+      ].map((locator) => locator.boundingBox())
+    )
+    if (heading === null || install === null || tabs === null) {
+      throw new Error(`The header of /button${path} is not drawn.`)
+    }
+    expect(install.y).toBeGreaterThan(heading.y + heading.height)
+    expect(install.y + install.height).toBeLessThan(tabs.y)
+  }
 })
 
 it("links an inherited props note to the other component's API tables", async ({ page }) => {
