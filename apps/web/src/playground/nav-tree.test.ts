@@ -52,17 +52,17 @@ describe("navTree", () => {
     expect(filePaths(navTree)).toEqual(expect.arrayContaining(installed))
   })
 
-  it("lists only the component, hook and lib folders under registry", () => {
-    expect(childNames("registry")).toEqual(["components", "hooks", "lib"])
+  it("lists the registry's component, hook and lib folders before the tokens page", () => {
+    expect(childNames("registry")).toEqual(["components", "hooks", "lib", "tokens"])
   })
 
-  it("lists the rules, theme and tokens pages under foundations at their existing URLs", () => {
-    expect(childNames("foundations")).toEqual(["rules", "theme", "tokens"])
+  it("lists the rules and theme pages under foundations at their existing URLs", () => {
+    expect(childNames("foundations")).toEqual(["rules", "theme"])
     expect(
       childNames("foundations").map(
         (name) => locate(navTree, (file) => file.path === `foundations/${name}`)?.file.link.to
       )
-    ).toEqual(["/playground/rules", "/playground/theme", "/playground/tokens"])
+    ).toEqual(["/playground/rules", "/playground/theme"])
   })
 })
 

@@ -63,7 +63,6 @@ export const navTree: ReadonlyArray<NavNode> = [
   folder("foundations", [
     file("foundations/rules", linkOptions({ to: "/playground/rules" })),
     file("foundations/theme", linkOptions({ to: "/playground/theme" })),
-    file("foundations/tokens", linkOptions({ to: "/playground/tokens" })),
   ]),
   lockupFolder(),
   folder("registry", [
@@ -94,6 +93,7 @@ export const navTree: ReadonlyArray<NavNode> = [
         )
       )
     ),
+    file("registry/tokens", linkOptions({ to: "/playground/tokens" })),
   ]),
   folder("experiments", [
     file("experiments/popover-card", linkOptions({ to: "/playground/experiments/popover-card" })),

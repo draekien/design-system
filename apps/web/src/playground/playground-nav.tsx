@@ -29,6 +29,10 @@ const row = cn(
 
 const rowSelector = "a, button"
 
+function isBrowserShortcut(event: React.KeyboardEvent): boolean {
+  return event.altKey || event.ctrlKey || event.metaKey
+}
+
 function focusParentFolder(from: HTMLElement): void {
   const trigger = from.closest("ul")?.parentElement?.previousElementSibling
   if (trigger instanceof HTMLElement && trigger.hasAttribute("aria-expanded")) {
@@ -48,7 +52,7 @@ function Leaf({ file, active }: { file: NavFile; active: boolean }): React.React
       activeOptions={{ exact: file.exact }}
       ref={active ? revealOnMount : undefined}
       onKeyDown={(event) => {
-        if (event.key === "ArrowLeft") {
+        if (event.key === "ArrowLeft" && !isBrowserShortcut(event)) {
           event.preventDefault()
           focusParentFolder(event.currentTarget)
         }
@@ -87,6 +91,9 @@ function onFolderKeyDown(
   open: boolean,
   setOpen: (open: boolean) => void
 ): void {
+  if (isBrowserShortcut(event)) {
+    return
+  }
   if (event.key === "ArrowLeft") {
     event.preventDefault()
     if (open) {

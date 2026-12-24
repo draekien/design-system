@@ -216,6 +216,22 @@ it("leaves the arrow keys to scroll the page after a click on the row the keyboa
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
 })
 
+it("leaves Alt with the left arrow to the browser on a sidebar row", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/playground/lib/cn", { waitUntil: "networkidle" })
+  const nav = page.getByRole("navigation", { name: "Playground" })
+  const link = nav.getByRole("link", { name: "cn.ts" })
+  const lib = nav.getByRole("button", { name: "lib/" })
+
+  await link.focus()
+  await page.keyboard.press("Alt+ArrowLeft")
+  await expect(link).toBeFocused()
+
+  await lib.focus()
+  await page.keyboard.press("Alt+ArrowLeft")
+  await expect(lib).toHaveAttribute("aria-expanded", "true")
+})
+
 it("marks a closed folder that holds the current page by weight and in its name", async ({
   page,
 }) => {
