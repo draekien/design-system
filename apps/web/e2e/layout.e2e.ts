@@ -374,6 +374,45 @@ it("draws no pinned header cell over another when the invoices cannot load", asy
   expect(overlaps).toBe(0)
 })
 
+it("scrolls a wide treegrid from a focused row with → on a line and Shift+→ on an invoice", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 560, height: 800 })
+  await openSettled(page, "/canvas/lockups/comparison-table")
+  const grid = page.getByRole("treegrid", { name: "Invoices" })
+  await grid.evaluate((table) => {
+    table.style.minWidth = "900px"
+  })
+  const scrolled = () => grid.evaluate((table) => table.parentElement?.scrollLeft ?? 0)
+  const invoice = grid.getByRole("row", { name: /Northwind/ }).first()
+
+  await invoice.focus()
+  await page.keyboard.press("Shift+ArrowRight")
+  await expect.poll(scrolled).toBeGreaterThan(0)
+  await page.keyboard.press("Shift+ArrowLeft")
+  await expect.poll(scrolled).toBe(0)
+
+  await page.keyboard.press("ArrowRight")
+  await page.keyboard.press("ArrowRight")
+  await expect.poll(scrolled).toBe(0)
+  await page.keyboard.press("ArrowRight")
+  await expect.poll(scrolled).toBeGreaterThan(0)
+})
+
+it("selects every invoice with Control+A from a focused row", async ({ page }) => {
+  await openSettled(page, "/canvas/lockups/comparison-table")
+  const grid = page.getByRole("treegrid", { name: "Invoices" })
+
+  await grid
+    .getByRole("row", { name: /Northwind/ })
+    .first()
+    .focus()
+  await page.keyboard.press("Control+a")
+
+  await expect(grid.getByRole("checkbox", { name: "Select all" })).toBeChecked()
+  expect(await page.evaluate(() => window.getSelection()?.toString())).toBe("")
+})
+
 it.describe("on a 320px touch screen", () => {
   it.use({ viewport: { width: 320, height: 700 }, hasTouch: true, isMobile: true })
 

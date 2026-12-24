@@ -105,11 +105,10 @@ function GroupRows({ grid, group }: { grid: Treegrid; group: Group }): React.Rea
   )
 }
 
+const invoiceIds = groups.flatMap((group) => group.invoices.map((invoice) => invoice.id))
+
 function SelectAll({ selection }: { selection: Selection }): React.ReactElement {
-  const checkbox = useSelectionCheckbox(
-    selection,
-    groups.flatMap((group) => group.invoices.map((invoice) => invoice.id))
-  )
+  const checkbox = useSelectionCheckbox(selection, invoiceIds)
   const { onKeyDown } = useSelectionClear({ onClear: selection.clear })
 
   return <TableSelectAll label="Select all" onKeyDown={onKeyDown} {...checkbox} />
@@ -118,7 +117,7 @@ function SelectAll({ selection }: { selection: Selection }): React.ReactElement 
 export function TableGroups(): React.ReactElement {
   const selection = useSelection({ defaultSelectedValues: ["INV-2042"] })
   const expansion = useExpansion({ defaultExpandedValues: ["Sent", "Paid"] })
-  const grid = useTreegrid({ selection, expansion })
+  const grid = useTreegrid({ selection, expansion, selectableValues: invoiceIds })
 
   return (
     <div className="w-full max-w-lg overflow-hidden rounded-lg border bg-card text-card-foreground [--table-surface:var(--card)]">

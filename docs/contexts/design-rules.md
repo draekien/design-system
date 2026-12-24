@@ -123,6 +123,8 @@ Sorting orders records within their group and child records within their parent;
 
 ← collapses an expanded group or parent and moves focus from a child row to its parent; → expands a collapsed one and moves focus from an expanded one to its first row.
 
+→ and ← scroll a wide treegrid sideways on a row where they neither expand, collapse nor move focus; Shift+→ and Shift+← scroll it from any row.
+
 ## Selecting records
 
 A group's checkbox selects every selectable record in the group, and shows mixed while only some are. Stories: list, table.
@@ -134,6 +136,8 @@ X and Shift+Space toggle selection on the focused row; Esc clears the selection 
 Holding Space or Enter holds a hold button, as holding the pointer does; Esc cancels a hold or stops a hold or confirm button asking, and is not passed on. This is this design system's own decision. Stories: pending-changes.
 
 While any record is selected, a selection bar fixed to the bottom of the viewport shows the count, at most two actions, a ⋯ menu holding the rest with destructive actions last after a divider, and Clear. Limiting the actions follows Hick's Law; the limit of two follows Geist Entity and Stripe Accordion. Stories: table.
+
+Ctrl+A, or ⌘+A, selects every selectable record, including those in collapsed groups.
 
 ## Tables
 

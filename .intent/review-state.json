@@ -3,40 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "0e1af142d086592478f3ee83f78392e0cb3e7a1fbc5665bcd53e5ef2c95afd3f",
+      "fingerprint": "8c024bb6f554d9a791bf8edbd673d19b7778afdb96825ca83443dcad8520fa6c",
       "snapshot": {
         "DESIGN.md": "f06547e27e9fb593a235b1b81b696d117553949009db5a0451cff1d8b189a92f",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
-        "docs/contexts/design-rules.md": "5f9ab7fe6bffbd47e2c8b9ef3249ea3d6b2d4f833fb098cc703ef76ab9fe0a1a",
-        "registry/registry.json": "6637b19af236c078c3cc3f17a4b99d5e3368f34bedaa080a727dc2632b1aa591",
-        "skills/using-design-system/SKILL.md": "b436ed4c58b7c3ca6394e593295216566dc53ab0f74f9b2ff468a26eaaf1f54a",
+        "docs/contexts/design-rules.md": "3ff3861b18cada68499fe2d370c546d6e8977f3c2e01708bf3e2b9e90bbd4c9f",
+        "registry/registry.json": "70f08df500d467b95e0d44efc97c31afa9a3a71d514e31f222393033d49074d5",
+        "skills/using-design-system/SKILL.md": "587dd786e65f182e6ec27ae26e10caed8cd45744c855a0e68942f04ed760ff08",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "e32120c306e42359b1200893d3bf559db0b55f1d",
+      "head": "5b5584c8e3dd2b296f066f128de61199900d412c",
       "outcome": "updated",
-      "reason": "The registry Table gained comparison and content layouts and pinned columns. The skill now says how to choose between them, and the skill spec records the batch. The domain map and skill tree stay accurate: no task, path or source changed. No fresh consumer session was run.",
+      "reason": "useTreegrid gained selectableValues, so Control+A selects every selectable row, and arrow keys scroll a wide table. The skill's Table wiring now passes selectableValues and the skill spec records it. The domain map and skill tree stay accurate. No fresh consumer session was run.",
       "evidence": [
-        "Changed: DESIGN.md, docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at e32120c306e42359b1200893d3bf559db0b55f1d"
+        "Changed: docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at 5b5584c8e3dd2b296f066f128de61199900d412c"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "4acde90975164ba16ea276819d704503135f18ca12da2b717d7c15b28083d8d4",
+      "fingerprint": "2136fb8050d8ffa262423213265dd04764833f388c013dd838310baffcd3625d",
       "snapshot": {
         "DESIGN.md": "f06547e27e9fb593a235b1b81b696d117553949009db5a0451cff1d8b189a92f",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
-        "_artifacts/skill_spec.md": "fdcb90e094071fa92730f8640f144b523927861c912887a2b150ee7f5869eedd",
+        "_artifacts/skill_spec.md": "f8a49f0a36e9b81c437f18b6c8754e24adf604aef34c5594fde822f1df268051",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
-        "docs/contexts/design-rules.md": "5f9ab7fe6bffbd47e2c8b9ef3249ea3d6b2d4f833fb098cc703ef76ab9fe0a1a",
-        "registry/registry.json": "6637b19af236c078c3cc3f17a4b99d5e3368f34bedaa080a727dc2632b1aa591",
-        "skills/using-design-system/SKILL.md": "b436ed4c58b7c3ca6394e593295216566dc53ab0f74f9b2ff468a26eaaf1f54a",
+        "docs/contexts/design-rules.md": "3ff3861b18cada68499fe2d370c546d6e8977f3c2e01708bf3e2b9e90bbd4c9f",
+        "registry/registry.json": "70f08df500d467b95e0d44efc97c31afa9a3a71d514e31f222393033d49074d5",
+        "skills/using-design-system/SKILL.md": "587dd786e65f182e6ec27ae26e10caed8cd45744c855a0e68942f04ed760ff08",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "e32120c306e42359b1200893d3bf559db0b55f1d",
+      "head": "5b5584c8e3dd2b296f066f128de61199900d412c",
       "outcome": "updated",
-      "reason": "The registry Table gained comparison and content layouts and pinned columns. The skill now says how to choose between them, and the skill spec records the batch. The domain map and skill tree stay accurate: no task, path or source changed. No fresh consumer session was run.",
+      "reason": "useTreegrid gained selectableValues, so Control+A selects every selectable row, and arrow keys scroll a wide table. The skill's Table wiring now passes selectableValues and the skill spec records it. The domain map and skill tree stay accurate. No fresh consumer session was run.",
       "evidence": [
-        "Changed: DESIGN.md, _artifacts/skill_spec.md, docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at e32120c306e42359b1200893d3bf559db0b55f1d"
+        "Changed: _artifacts/skill_spec.md, docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at 5b5584c8e3dd2b296f066f128de61199900d412c"
       ]
     },
     "source:.github/workflows/ci.yml": {

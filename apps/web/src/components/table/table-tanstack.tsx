@@ -231,11 +231,10 @@ function ChildRow({ grid, row }: { grid: Treegrid; row: InvoiceRowModel }): Reac
   )
 }
 
+const invoiceIds = invoices.map((invoice) => invoice.id)
+
 function SelectAll({ selection }: { selection: TreegridSelection }): React.ReactElement {
-  const checkbox = useSelectionCheckbox(
-    selection,
-    invoices.map((invoice) => invoice.id)
-  )
+  const checkbox = useSelectionCheckbox(selection, invoiceIds)
   const { onKeyDown } = useSelectionClear({ onClear: selection.clear })
 
   return <TableSelectAll label="Select all" onKeyDown={onKeyDown} {...checkbox} />
@@ -257,7 +256,7 @@ export function TableTanstack(): React.ReactElement {
   )
   const selection = React.useMemo(() => createSelection(table), [table])
   const expansion = React.useMemo(() => createExpansion(table), [table])
-  const grid = useTreegrid({ selection, expansion })
+  const grid = useTreegrid({ selection, expansion, selectableValues: invoiceIds })
 
   return (
     <div className="w-full max-w-lg overflow-hidden rounded-lg border bg-card text-card-foreground [--table-surface:var(--card)]">

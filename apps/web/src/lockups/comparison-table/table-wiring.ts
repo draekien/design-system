@@ -12,8 +12,9 @@ export type TableWiring = {
 
 export function useTableWiring({
   isSelectable,
+  selectableValues,
   ...options
-}: { isSelectable: boolean } & UseSelectionOptions &
+}: { isSelectable: boolean; selectableValues?: ReadonlyArray<string> } & UseSelectionOptions &
   UseExpansionOptions &
   UsePeekOptions &
   UseSortOptions): TableWiring {
@@ -25,6 +26,7 @@ export function useTableWiring({
     selection: isSelectable ? selection : undefined,
     expansion,
     peek,
+    selectableValues,
   })
   return { grid, selection, sort }
 }

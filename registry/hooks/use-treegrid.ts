@@ -11,14 +11,16 @@ import {
   useRovingItem,
 } from "@/hooks/use-roving-focus"
 import { type Selection, selectionKeys, useIsSelected } from "@/hooks/use-selection"
-import { silentSource, useStoreValue } from "@/hooks/use-store"
+import { silentSource, useIsoLayoutEffect, useStoreValue } from "@/hooks/use-store"
 
 /**
  * The keys `useTreegrid` binds by default, from the design rules: ↑ ↓ Home End move between rows,
  * and ↑ from the first row moves to the sorted header; → expands a row, then moves into it; ←
- * collapses it, then moves to its parent; Enter opens the row's `TableRowLink`; Space peeks the
- * row; Enter and Space toggle a group; X or Shift+Space toggles selection; Tab moves from a row to
- * its `TableRowAction`; Esc closes peek, then clears the selection.
+ * collapses it, then moves to its parent; where → or ← does none of that, the browser scrolls a
+ * wide table sideways, and Shift+→ Shift+← scroll it from any row; Enter opens the row's
+ * `TableRowLink`; Space peeks the row; Enter and Space toggle a group; X or Shift+Space toggles
+ * selection; Control+A or Meta+A selects every selectable row; Tab moves from a row to its
+ * `TableRowAction`; Esc closes peek, then clears the selection.
  */
 export const treegridKeys = {
   next: rovingFocusKeys.next,
@@ -33,6 +35,9 @@ export const treegridKeys = {
   activate: ["Enter"],
   peek: peekKeys.toggle,
   select: selectionKeys.toggle,
+  selectAll: ["Control+A", "Meta+A"],
+  scrollStart: ["Shift+ArrowLeft"],
+  scrollEnd: ["Shift+ArrowRight"],
   close: peekKeys.close,
 } as const
 
@@ -70,8 +75,13 @@ export type UseTreegridOptions = {
   /** Without it Space does nothing and no row is drawn peeked. */
   peek?: TreegridPeek | undefined
   /**
+   * The value of every selectable row, including rows a collapsed row hides. Without it Control+A
+   * and Meta+A select the page's text, as the browser does.
+   */
+  selectableValues?: ReadonlyArray<string> | undefined
+  /**
    * Replaces the keys of any action in {@link treegridKeys}; pass `[]` to turn an action off. The
-   * focused row still keeps Space and the arrow keys from scrolling the page.
+   * focused row still keeps Space, ↑ and ↓ from scrolling the page.
    */
   keys?: Partial<TreegridKeys> | undefined
 }
@@ -170,7 +180,8 @@ const selectSelector = '[data-slot="table-row-select"]'
 const sortButtonSelector = '[data-slot="table-sort-button"]'
 const actionSelector = "[data-table-row-action]:not([disabled])"
 const controlSelector = "a, button, input, label, [role='checkbox']"
-const scrollKeys = new Set([" ", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"])
+const scrollKeys = new Set([" ", "ArrowUp", "ArrowDown"])
+const scrollStep = 40
 
 const moves: ReadonlyArray<RovingFocusMove> = ["next", "previous", "first", "last"]
 
@@ -295,12 +306,19 @@ export function useTreegrid({
   selection,
   expansion,
   peek,
+  selectableValues,
   keys: keysOption,
 }: UseTreegridOptions = {}): Treegrid {
   const rovingFocus = useRovingFocus()
   const serializedKeys = JSON.stringify(keysOption ?? {})
   const keys = React.useMemo(() => resolveKeys(serializedKeys), [serializedKeys])
   const [elements] = React.useState<{ root: HTMLElement | null }>(() => ({ root: null }))
+  const [selectable] = React.useState<{ values: ReadonlyArray<string> }>(() => ({ values: [] }))
+  const selectsAll = selection !== undefined && selectableValues !== undefined
+
+  useIsoLayoutEffect(() => {
+    selectable.values = selectableValues ?? []
+  })
 
   return React.useMemo(() => {
     const containerRef = rovingFocus.getContainerProps().ref
@@ -359,6 +377,30 @@ export function useTreegrid({
       ;(sorted ?? buttons[0])?.focus()
     }
 
+    function selectAll() {
+      if (selection !== undefined && !selectable.values.every(selection.isSelected)) {
+        selection.toggle(selectable.values)
+      }
+    }
+
+    function scrollSideways(offset: number) {
+      elements.root?.closest('[data-slot="table-container"]')?.scrollBy({ left: offset })
+    }
+
+    const gridBindings: ReadonlyArray<KeyBinding> = [
+      {
+        keys: keys.selectAll,
+        when: (event) => isOwn(event) && selectsAll,
+        run: selectAll,
+      },
+      { keys: keys.scrollStart, when: isOwn, run: () => scrollSideways(-scrollStep) },
+      { keys: keys.scrollEnd, when: isOwn, run: () => scrollSideways(scrollStep) },
+    ]
+
+    function parentOf(row: HTMLElement): HTMLElement | undefined {
+      return parentRow(bodyRows(elements.root), row)
+    }
+
     function moveBindings(from: string): ReadonlyArray<KeyBinding> {
       return moves.map((to) => ({
         keys: keys[to],
@@ -410,14 +452,12 @@ export function useTreegrid({
         },
         {
           keys: keys.parent,
-          when: isOwn,
-          run: (event) =>
-            focusAndFollow(
-              parentRow(bodyRows(elements.root), event.currentTarget)?.dataset.rovingValue
-            ),
+          when: (event) => isOwn(event) && parentOf(event.currentTarget) !== undefined,
+          run: (event) => focusAndFollow(parentOf(event.currentTarget)?.dataset.rovingValue),
         },
         ...moveBindings(value),
         ...closeBindings,
+        ...gridBindings,
         {
           keys: keys.action,
           preventDefault: false,
@@ -468,6 +508,9 @@ export function useTreegrid({
           kind === "group" && expansion !== undefined && keys.toggle,
           navKeys,
           expansion !== undefined && expandable && [...keys.collapse, ...keys.expand],
+          selectsAll && keys.selectAll,
+          keys.scrollStart,
+          keys.scrollEnd,
           closeKeys
         ),
       rowKeyDown: (value, bindings) => {
@@ -520,7 +563,7 @@ export function useTreegrid({
       ]),
     })
     return grid
-  }, [rovingFocus, elements, keys, selection, expansion, peek])
+  }, [rovingFocus, elements, selectable, selectsAll, keys, selection, expansion, peek])
 }
 
 function expandProps(core: TreegridCore, value: string, expanded: boolean): TreegridExpandProps {

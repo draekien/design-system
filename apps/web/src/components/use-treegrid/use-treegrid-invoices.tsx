@@ -132,6 +132,8 @@ function PeekPreview({ peek, peekId }: { peek: Peek; peekId: string }): React.Re
   )
 }
 
+const invoiceIds = invoices.map((invoice) => invoice.id)
+
 function SelectedCount({ selection }: { selection: Selection }): React.ReactElement {
   const selectedValues = useSelectedValues(selection)
 
@@ -143,10 +145,7 @@ function SelectedCount({ selection }: { selection: Selection }): React.ReactElem
 }
 
 function SelectAll({ selection }: { selection: Selection }): React.ReactElement {
-  const checkbox = useSelectionCheckbox(
-    selection,
-    invoices.map((invoice) => invoice.id)
-  )
+  const checkbox = useSelectionCheckbox(selection, invoiceIds)
   const { onKeyDown } = useSelectionClear({ onClear: selection.clear })
 
   return <TableSelectAll label="Select all" onKeyDown={onKeyDown} {...checkbox} />
@@ -156,7 +155,7 @@ export function UseTreegridInvoices(): React.ReactElement {
   const selection = useSelection()
   const peek = usePeek()
   const sort = useSort({ defaultSort: { column: "amount", direction: "descending" } })
-  const grid = useTreegrid({ selection, peek })
+  const grid = useTreegrid({ selection, peek, selectableValues: invoiceIds })
   const hintId = React.useId()
   const peekId = React.useId()
 

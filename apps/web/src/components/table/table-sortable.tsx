@@ -103,11 +103,10 @@ function SortedRows({ grid, sort }: { grid: Treegrid; sort: SortState }): React.
   )
 }
 
+const invoiceIds = invoices.map((invoice) => invoice.id)
+
 function SelectAll({ selection }: { selection: Selection }): React.ReactElement {
-  const checkbox = useSelectionCheckbox(
-    selection,
-    invoices.map((invoice) => invoice.id)
-  )
+  const checkbox = useSelectionCheckbox(selection, invoiceIds)
   const { onKeyDown } = useSelectionClear({ onClear: selection.clear })
 
   return <TableSelectAll label="Select all" onKeyDown={onKeyDown} {...checkbox} />
@@ -116,7 +115,7 @@ function SelectAll({ selection }: { selection: Selection }): React.ReactElement 
 export function TableSortable(): React.ReactElement {
   const selection = useSelection()
   const sort = useSort({ defaultSort: { column: "amount", direction: "descending" } })
-  const grid = useTreegrid({ selection })
+  const grid = useTreegrid({ selection, selectableValues: invoiceIds })
   const hintId = React.useId()
 
   return (

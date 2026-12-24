@@ -183,11 +183,10 @@ function GroupRows({
   )
 }
 
+const invoiceIds = groups.flatMap((group) => group.invoices.map((invoice) => invoice.id))
+
 function SelectAll({ selection }: { selection: Selection }): React.ReactElement {
-  const checkbox = useSelectionCheckbox(
-    selection,
-    groups.flatMap((group) => group.invoices.map((invoice) => invoice.id))
-  )
+  const checkbox = useSelectionCheckbox(selection, invoiceIds)
   const { onKeyDown } = useSelectionClear({ onClear: selection.clear })
 
   return <TableSelectAll label="Select all" onKeyDown={onKeyDown} {...checkbox} />
@@ -198,7 +197,7 @@ export function TableInvoices(): React.ReactElement {
   const selection = useSelection()
   const expansion = useExpansion({ defaultExpandedValues: ["Sent", "Draft"] })
   const sort = useSort({ defaultSort: { column: "amount", direction: "descending" } })
-  const grid = useTreegrid({ selection, expansion })
+  const grid = useTreegrid({ selection, expansion, selectableValues: invoiceIds })
 
   return (
     <div className="w-full overflow-hidden rounded-lg border bg-card text-card-foreground">

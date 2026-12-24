@@ -49,8 +49,8 @@ function InvoiceRow({ grid, invoice }) {
     {
       kind: "function",
       name: "useTreegrid",
-      signature: `useTreegrid({ selection?, expansion?, peek?, keys? }): Treegrid`,
-      description: `Makes a table's body rows one tab stop and binds the design rules' keys to the selection, expansion and peek you pass, coordinating them: Esc closes peek before it clears the selection, and collapsing a row closes peek on a row inside it. It never renders again when they change.`,
+      signature: `useTreegrid({ selection?, expansion?, peek?, selectableValues?, keys? }): Treegrid`,
+      description: `Makes a table's body rows one tab stop and binds the design rules' keys to the selection, expansion and peek you pass, coordinating them: Esc closes peek before it clears the selection, and collapsing a row closes peek on a row inside it. Pass selectableValues, the value of every selectable row, to bind Control+A and Meta+A. It never renders again when they change.`,
     },
     {
       kind: "function",
