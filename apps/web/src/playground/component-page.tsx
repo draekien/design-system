@@ -17,6 +17,7 @@ import { installCommand, type RegistryItem, tokensItemName } from "./registry-it
 
 const sectionId = {
   specimen: "specimen",
+  whenToUse: "when-to-use",
   usage: "usage",
   composition: "composition",
   examples: "examples",
@@ -207,11 +208,14 @@ export function ComponentOverview({
   tab: SectionTab
   onTabChange: (tab: SectionTab) => void
 }): React.ReactElement {
+  const docs = requireItemDocs(item.name)
+  const whenToUse = docs.kind === "component" ? docs.whenToUse : undefined
   return (
     <PageBody
       rail={
         <PageNav
           sections={[
+            ...(whenToUse === undefined ? [] : [{ id: sectionId.whenToUse, label: "When to use" }]),
             { id: sectionId.specimen, label: "Specimen" },
             { id: sectionId.usedIn, label: "Used in" },
             { id: sectionId.changes, label: "Changes" },
@@ -220,6 +224,11 @@ export function ComponentOverview({
       }
     >
       <Description item={item} />
+      {whenToUse === undefined ? null : (
+        <PageSection id={sectionId.whenToUse} title="When to use">
+          <p className="max-w-2xl text-pretty text-muted-foreground text-sm">{whenToUse}</p>
+        </PageSection>
+      )}
       <Specimen item={item} tab={tab} onTabChange={onTabChange} />
       <UsedIn item={item} />
       <Changes item={item} />

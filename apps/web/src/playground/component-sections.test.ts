@@ -7,8 +7,8 @@ describe("componentSections", () => {
     expect(componentSections("button", {})).toEqual(["code"])
   })
 
-  it("gives button a Specifications tab", () => {
-    expect(componentSections("button")).toEqual(["specifications", "code"])
+  it("gives button Specifications and Guidelines tabs", () => {
+    expect(componentSections("button")).toEqual(["specifications", "guidelines", "code"])
   })
 
   it("lists the sections a component has content for, in tab order, before Code", () => {

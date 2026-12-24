@@ -11,7 +11,7 @@ import { ButtonLoading } from "./button-loading.tsx"
 import { ButtonRanks } from "./button-ranks.tsx"
 
 export const buttonSources = import.meta.glob<string>(
-  ["./*.tsx", "!./*.test.tsx", "!./*.specifications.tsx"],
+  ["./*.tsx", "!./*.test.tsx", "!./*.specifications.tsx", "!./*.guidelines.tsx"],
   {
     query: "?raw",
     import: "default",
@@ -37,8 +37,12 @@ const classNameProp = {
   default: null,
 } as const
 
+export const buttonWhenToUse =
+  "Use a button to run an action on the current page. To go to another page, use a link, or ButtonLink where it should look like a button."
+
 export const buttonDocs: ComponentDocs = {
   kind: "component",
+  whenToUse: buttonWhenToUse,
   usage: {
     imports: `import { Button } from "@/components/button"`,
     code: `<Button onClick={saveDraft}>Save draft</Button>`,

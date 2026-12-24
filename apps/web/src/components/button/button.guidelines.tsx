@@ -1,0 +1,571 @@
+import {
+  ArrowRight02Icon,
+  Delete02Icon,
+  Download04Icon,
+  MoreHorizontalIcon,
+  StarIcon,
+} from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { Link } from "@tanstack/react-router"
+import { Button, ButtonAddon, ButtonLink, type ButtonProps } from "@/components/button.tsx"
+import { Figure } from "@/components/figure.tsx"
+import { Spinner } from "@/components/spinner.tsx"
+import { Switch } from "@/components/switch.tsx"
+import type { GuidelineOption, Guidelines } from "../guideline.ts"
+import { buttonWhenToUse } from "./button.docs.ts"
+import { ButtonConfirm } from "./button-confirm.tsx"
+import { ButtonHold } from "./button-hold.tsx"
+import {
+  ChipRow,
+  Dialog,
+  ExportButton,
+  ExportIconButton,
+  IconButton,
+  Loading,
+  RecordHeader,
+  RecordMenu,
+  ReminderCard,
+  Row,
+  Stack,
+} from "./button-parts.guidelines.tsx"
+
+type ButtonVariant = NonNullable<ButtonProps["variant"]>
+type ButtonSize = NonNullable<ButtonProps["size"]>
+
+const variants: Readonly<Record<ButtonVariant, Omit<GuidelineOption, "name">>> = {
+  primary: {
+    use: "For the one action most people came to do.",
+    Specimen: () => <Button>Send invoice</Button>,
+  },
+  secondary: {
+    use: "For an action used often beside the primary one.",
+    Specimen: () => <Button variant="secondary">Save draft</Button>,
+  },
+  outline: {
+    use: "For an action used on some visits, with an edge that shows where it is.",
+    Specimen: () => <Button variant="outline">Preview</Button>,
+  },
+  ghost: {
+    use: "For an action in a bar or a dense row, where an edge on every control adds clutter.",
+    Specimen: () => <Button variant="ghost">Duplicate</Button>,
+  },
+  destructive: {
+    use: "For an action that deletes, removes or voids something.",
+    Specimen: () => <Button variant="destructive">Void invoice</Button>,
+  },
+  inline: {
+    use: "For an action inside a sentence.",
+    Specimen: () => <Button variant="inline">Undo</Button>,
+  },
+  hero: {
+    use: "For the one button on a page that asks the reader to start something.",
+    Specimen: () => <Button variant="hero">Create workspace</Button>,
+  },
+}
+
+const sizes: Readonly<Record<ButtonSize, Omit<GuidelineOption, "name">>> = {
+  md: {
+    use: "For pages, forms and dialogs; the default.",
+    Specimen: ExportButton,
+  },
+  sm: {
+    use: "For the header of a panel or card.",
+    Specimen: () => <ExportButton size="sm" />,
+  },
+  icon: {
+    use: "For an action drawn as an icon alone, beside md buttons.",
+    Specimen: ExportIconButton,
+  },
+  "icon-sm": {
+    use: "For a row's one action.",
+    Specimen: () => <IconButton size="icon-sm" label="Show actions" icon={MoreHorizontalIcon} />,
+  },
+}
+
+function options(
+  record: Readonly<Record<string, Omit<GuidelineOption, "name">>>
+): ReadonlyArray<GuidelineOption> {
+  return Object.entries(record).map(([name, option]) => ({ name, ...option }))
+}
+
+export const buttonGuidelines: Guidelines = [
+  {
+    id: "when-to-use",
+    title: "When to use",
+    body: buttonWhenToUse,
+    options: [],
+    examples: [
+      {
+        verdict: "do",
+        caption: "Use ButtonLink to go to another page, so it opens in a new tab like any link.",
+        Specimen: () => (
+          <ButtonLink variant="outline" render={<Link to="/playground/lockups/record-list" />}>
+            View records
+          </ButtonLink>
+        ),
+      },
+      {
+        verdict: "dont",
+        caption: "A button that navigates is announced as a button and cannot open in a new tab.",
+        Specimen: () => <Button variant="outline">View records</Button>,
+      },
+      {
+        verdict: "do",
+        caption: "Use a switch for a setting that is on or off and saves on press.",
+        Specimen: () => (
+          <Row>
+            <span>Email reminders</span>
+            <Switch aria-label="Email reminders" defaultChecked />
+          </Row>
+        ),
+      },
+      {
+        verdict: "dont",
+        caption: "A button reading On does not say whether pressing it turns the setting off.",
+        Specimen: () => <Button variant="outline">Email reminders: On</Button>,
+      },
+    ],
+  },
+  {
+    id: "emphasis",
+    title: "Emphasis",
+    body: "Give a surface one primary or hero button, and step the others down by how often they are used.",
+    options: options(variants),
+    examples: [
+      {
+        verdict: "do",
+        caption: "One primary button shows which action to take first.",
+        Specimen: () => (
+          <Row>
+            <Button variant="outline">Preview</Button>
+            <Button>Send invoice</Button>
+          </Row>
+        ),
+      },
+      {
+        verdict: "dont",
+        caption: "Two primary buttons leave the reader to rank the actions.",
+        Specimen: () => (
+          <Row>
+            <Button>Preview</Button>
+            <Button>Send invoice</Button>
+          </Row>
+        ),
+      },
+      {
+        verdict: "do",
+        caption: "Use red only for the button that takes something away.",
+        Specimen: () => (
+          <Row>
+            <Button variant="outline">Cancel</Button>
+            <Button variant="destructive">Void invoice</Button>
+          </Row>
+        ),
+      },
+      {
+        verdict: "dont",
+        caption: "Red on Cancel warns about the button that changes nothing.",
+        Specimen: () => (
+          <Row>
+            <Button variant="destructive">Cancel</Button>
+            <Button>Save</Button>
+          </Row>
+        ),
+      },
+      {
+        verdict: "do",
+        caption: "Beside chips, use a ghost button.",
+        Specimen: () => <ChipRow variant="ghost" />,
+      },
+      {
+        verdict: "caution",
+        caption: "A small outline button beside chips can be read as another chip.",
+        Specimen: () => <ChipRow variant="outline" />,
+      },
+    ],
+  },
+  {
+    id: "label",
+    title: "Label",
+    body: "Name the action with one verb, at most one noun, and a count where one applies.",
+    options: [],
+    examples: [
+      {
+        verdict: "do",
+        caption: "The label says what happens and to how many.",
+        Specimen: () => <Button variant="destructive">Void 2 invoices</Button>,
+      },
+      {
+        verdict: "dont",
+        caption: "A sentence is slower to read, and Click here names no action.",
+        Specimen: () => <Button variant="destructive">Click here to void these</Button>,
+      },
+      {
+        verdict: "do",
+        caption: "Answer a question with the verb, in sentence case.",
+        Specimen: () => (
+          <Dialog title="Discard this draft?" consequence="The 3 lines you added are lost.">
+            <Button variant="outline">Cancel</Button>
+            <Button variant="destructive">Discard</Button>
+          </Dialog>
+        ),
+      },
+      {
+        verdict: "dont",
+        caption: "Yes and No make the reader go back to the question.",
+        Specimen: () => (
+          <Dialog title="Discard this draft?" consequence="The 3 lines you added are lost.">
+            <Button variant="outline">No</Button>
+            <Button variant="destructive">Yes</Button>
+          </Dialog>
+        ),
+      },
+      {
+        verdict: "do",
+        caption: "End a label on its last word.",
+        Specimen: ExportButton,
+      },
+      {
+        verdict: "dont",
+        caption: "A label that runs an action never ends in an ellipsis.",
+        Specimen: () => <Button variant="outline">Export…</Button>,
+      },
+      {
+        verdict: "do",
+        caption: "Name a hold button for its action.",
+        Specimen: ButtonHold,
+      },
+      {
+        verdict: "dont",
+        caption: "A hold button adds Hold to while held, so the resting label leaves it out.",
+        Specimen: () => <Button variant="destructive">Hold to delete</Button>,
+      },
+    ],
+  },
+  {
+    id: "icons",
+    title: "Icons and addons",
+    body: null,
+    options: [],
+    examples: [
+      {
+        verdict: "do",
+        caption: "A leading icon shows the kind of action; a trailing arrow goes to another page.",
+        Specimen: () => (
+          <Row>
+            <Button variant="outline">
+              <HugeiconsIcon icon={Download04Icon} data-icon="inline-start" />
+              Export
+            </Button>
+            <ButtonLink render={<Link to="/playground/lockups/record-list" />}>
+              View records
+              <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" />
+            </ButtonLink>
+          </Row>
+        ),
+      },
+      {
+        verdict: "dont",
+        caption: "Two icons compete with the label and widen the button.",
+        Specimen: () => (
+          <Button variant="outline">
+            <HugeiconsIcon icon={Download04Icon} data-icon="inline-start" />
+            Export
+            <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" />
+          </Button>
+        ),
+      },
+      {
+        verdict: "do",
+        caption: "Put a count that belongs to the action in a ButtonAddon.",
+        Specimen: () => (
+          <Button variant="outline">
+            Star
+            <ButtonAddon>
+              <HugeiconsIcon icon={StarIcon} />
+              <Figure value={9999} />
+              <span className="sr-only">stars</span>
+            </ButtonAddon>
+          </Button>
+        ),
+      },
+      {
+        verdict: "dont",
+        caption: "A count written into the label reads as part of the action's name.",
+        Specimen: () => <Button variant="outline">Star 9999</Button>,
+      },
+      {
+        verdict: "do",
+        caption: "Name an icon-only button with aria-label and a tooltip in the same words.",
+        Specimen: ExportIconButton,
+      },
+    ],
+  },
+  {
+    id: "size",
+    title: "Size",
+    body: null,
+    options: options(sizes),
+    examples: [
+      {
+        verdict: "do",
+        caption: "Buttons in one group share a height.",
+        Specimen: () => (
+          <Row>
+            <ExportIconButton />
+            <Button>Send invoice</Button>
+          </Row>
+        ),
+      },
+      {
+        verdict: "dont",
+        caption: "Mixed heights in one group read as two ranks of control.",
+        Specimen: () => (
+          <Row>
+            <Button variant="outline" size="sm">
+              Preview
+            </Button>
+            <Button>Send invoice</Button>
+          </Row>
+        ),
+      },
+    ],
+  },
+  {
+    id: "placement",
+    title: "Placement",
+    body: null,
+    options: [],
+    examples: [
+      {
+        verdict: "do",
+        caption: "At the end of a dialog, put Cancel first and the action last.",
+        Specimen: () => (
+          <Dialog title="Void INV-2041?" consequence="The customer is told it is void.">
+            <Button variant="outline">Cancel</Button>
+            <Button variant="destructive">Void invoice</Button>
+          </Dialog>
+        ),
+      },
+      {
+        verdict: "dont",
+        caption: "The reader finishes at the last button, so Cancel there is pressed by mistake.",
+        Specimen: () => (
+          <Dialog title="Void INV-2041?" consequence="The customer is told it is void.">
+            <Button variant="destructive">Void invoice</Button>
+            <Button variant="outline">Cancel</Button>
+          </Dialog>
+        ),
+      },
+      {
+        verdict: "do",
+        caption: "Show at most two actions in a card or bar, and put the rest in a menu.",
+        Specimen: () => <RecordHeader actions={["Share", "Edit"]} more />,
+      },
+      {
+        verdict: "dont",
+        caption: "Four actions side by side make the reader compare all four.",
+        Specimen: () => <RecordHeader actions={["Share", "Edit", "Pin", "Copy"]} more={false} />,
+      },
+      {
+        verdict: "do",
+        caption: "In a menu, put destructive actions last, after a divider.",
+        Specimen: () => <RecordMenu items={["Edit", "Duplicate", "Delete"]} divided />,
+      },
+      {
+        verdict: "dont",
+        caption: "A destructive action between safe ones is easy to press by mistake.",
+        Specimen: () => <RecordMenu items={["Edit", "Delete", "Duplicate"]} divided={false} />,
+      },
+    ],
+  },
+  {
+    id: "intent",
+    title: "Checking intent",
+    body: "Check the person's intent once, before an action that cannot be undone, and give an action the same check everywhere.",
+    options: [],
+    examples: [
+      {
+        verdict: "do",
+        caption: "An icon-only button takes no hold or confirm, so open a dialog from it.",
+        Specimen: () => (
+          <Stack>
+            <IconButton variant="destructive" label="Delete draft" icon={Delete02Icon} />
+            <Dialog title="Delete draft INV-2039?" consequence="The draft cannot be restored.">
+              <Button variant="outline">Cancel</Button>
+              <Button variant="destructive">Delete draft</Button>
+            </Dialog>
+          </Stack>
+        ),
+      },
+      {
+        verdict: "dont",
+        caption: "An icon-only button that deletes on the first press gives no chance to check.",
+        Specimen: () => (
+          <Row>
+            <IconButton variant="destructive" label="Delete draft" icon={Delete02Icon} />
+            <span className="text-muted-foreground">Draft INV-2039 deleted</span>
+          </Row>
+        ),
+      },
+      {
+        verdict: "do",
+        caption: "Use a dialog when the person needs a consequence stated or has a choice.",
+        Specimen: () => (
+          <Dialog title="Close March?" consequence="No one can edit its invoices afterwards.">
+            <Button variant="outline">Cancel</Button>
+            <Button>Close March</Button>
+          </Dialog>
+        ),
+      },
+      {
+        verdict: "dont",
+        caption: "A dialog already checks intent, so a hold button inside it checks twice.",
+        Specimen: () => (
+          <Dialog title="Delete draft INV-2039?" consequence="The draft cannot be restored.">
+            <Button variant="outline">Cancel</Button>
+            <Button variant="destructive">Hold to delete</Button>
+          </Dialog>
+        ),
+      },
+      {
+        verdict: "do",
+        caption: "Hold or confirm when the label says everything the person needs.",
+        Specimen: ButtonHold,
+      },
+      {
+        verdict: "do",
+        caption: "Confirm asks for a second press before the action runs.",
+        Specimen: ButtonConfirm,
+      },
+      {
+        verdict: "do",
+        caption:
+          "Run an action that can be undone at once, and offer Undo if nothing here reverses it.",
+        Specimen: () => (
+          <p>
+            Invoice INV-2041 archived. <Button variant="inline">Undo</Button>
+          </p>
+        ),
+      },
+      {
+        verdict: "dont",
+        caption: "Asking before an action that can be undone adds a step.",
+        Specimen: () => (
+          <Dialog title="Archive INV-2041?" consequence="You can restore it later.">
+            <Button variant="outline">Cancel</Button>
+            <Button>Archive</Button>
+          </Dialog>
+        ),
+      },
+    ],
+  },
+  {
+    id: "running",
+    title: "While it runs and after",
+    body: null,
+    options: [],
+    examples: [
+      {
+        verdict: "do",
+        caption: "Set loading to keep the label, and announce the work beside the button.",
+        Specimen: Loading,
+      },
+      {
+        verdict: "dont",
+        caption: "A new label renames the button while it runs, and disabled drops its focus.",
+        Specimen: () => (
+          <Button disabled>
+            <Spinner />
+            Saving
+          </Button>
+        ),
+      },
+      {
+        verdict: "do",
+        caption: "State the result where the action started, with what changed and how many.",
+        Specimen: () => (
+          <Row>
+            <Button variant="outline">Send reminders</Button>
+            <span className="text-muted-foreground">Reminder sent for 3 invoices</span>
+          </Row>
+        ),
+      },
+      {
+        verdict: "dont",
+        caption: "Done does not say what changed or how many.",
+        Specimen: () => (
+          <Row>
+            <Button variant="outline">Send reminders</Button>
+            <span className="text-muted-foreground">Done</span>
+          </Row>
+        ),
+      },
+      {
+        verdict: "do",
+        caption: "Say why a button is unavailable and who can change that.",
+        Specimen: () => (
+          <Stack>
+            <Button variant="destructive" disabled>
+              Void invoice
+            </Button>
+            <p className="text-center text-muted-foreground">
+              Only an admin can void it. Ask Mira Okafor.
+            </p>
+          </Stack>
+        ),
+      },
+      {
+        verdict: "caution",
+        caption: "A disabled button with no reason leaves the person unable to continue.",
+        Specimen: () => (
+          <Button variant="destructive" disabled>
+            Void invoice
+          </Button>
+        ),
+      },
+    ],
+  },
+  {
+    id: "width",
+    title: "Width and touch",
+    body: "On a touch screen, md, icon and hero buttons grow to full touch size.",
+    options: [],
+    examples: [
+      {
+        verdict: "do",
+        caption: "Leave a button at the width of its label.",
+        Specimen: () => <ReminderCard stretched={false} />,
+      },
+      {
+        verdict: "dont",
+        caption: "A stretched button draws more attention than the content it acts on.",
+        Specimen: () => <ReminderCard stretched />,
+      },
+      {
+        verdict: "do",
+        caption: "Shorten a long label to a verb and a noun.",
+        Specimen: () => <Button variant="outline">Download invoices</Button>,
+      },
+      {
+        verdict: "dont",
+        caption: "A label never wraps, so a long one is cut off in a narrow space.",
+        Specimen: () => (
+          <div className="w-32 overflow-clip rounded-lg border p-1">
+            <Button variant="outline">Download all of this month's invoices</Button>
+          </div>
+        ),
+      },
+      {
+        verdict: "do",
+        caption: "Use md or icon where a finger is the main pointer.",
+        Specimen: ExportButton,
+      },
+      {
+        verdict: "caution",
+        caption: "sm and icon-sm have a smaller touch area than the other sizes.",
+        Specimen: () => <ExportButton size="sm" />,
+      },
+    ],
+  },
+]

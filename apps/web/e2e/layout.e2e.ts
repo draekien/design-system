@@ -444,7 +444,12 @@ it("splits a component page into Overview and Code, each with its own path", asy
   const api = page.getByRole("heading", { name: "API Reference" })
   const specimen = page.getByRole("heading", { name: "Specimen" })
 
-  await expect(tabs.getByRole("link")).toHaveText(["Overview", "Specifications", "Code"])
+  await expect(tabs.getByRole("link")).toHaveText([
+    "Overview",
+    "Specifications",
+    "Guidelines",
+    "Code",
+  ])
   await expect(overview).toHaveAttribute("aria-current", "page")
   await expect(specimen).toBeVisible()
   await expect(api).toHaveCount(0)
@@ -468,7 +473,7 @@ it("serves a component's Code path directly and no path for a tab with no conten
   await page.goto("/playground/components/button/code", { waitUntil: "networkidle" })
   await expect(page.getByRole("heading", { name: "API Reference" })).toBeVisible()
 
-  await page.goto("/playground/components/button/guidelines", { waitUntil: "networkidle" })
+  await page.goto("/playground/components/button/accessibility", { waitUntil: "networkidle" })
   const missing = page.getByText("Button has no page at this address.")
   await expect(missing).toBeVisible()
   const title = await page.getByRole("heading", { level: 1 }).boundingBox()
@@ -476,6 +481,27 @@ it("serves a component's Code path directly and no path for a tab with no conten
   await page.getByRole("link", { name: "Go to Overview" }).click()
   await expect(page).toHaveURL(/\/playground\/components\/button$/)
 })
+
+for (const width of [1440, 390]) {
+  it(`draws the button guidelines inside the page at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto("/playground/components/button/guidelines", { waitUntil: "networkidle" })
+
+    await expect(page.getByRole("heading", { level: 2, name: "Width and touch" })).toBeVisible()
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    )
+    expect(overflow).toBe(0)
+    const clipped = await page
+      .getByRole("figure")
+      .evaluateAll((figures) =>
+        figures
+          .filter((figure) => figure.scrollWidth > figure.clientWidth + 1)
+          .map((figure) => figure.textContent)
+      )
+    expect(clipped).toEqual([])
+  })
+}
 
 for (const width of [1440, 390]) {
   it(`centres each anatomy stem on its part with no balloon over another at ${width}px`, async ({
