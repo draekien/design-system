@@ -25,7 +25,7 @@ import { AvatarPicture } from "../components/avatar/avatar-picture.tsx"
 import { bulletSources } from "../components/bullet/bullet.docs.ts"
 import { BulletSizes } from "../components/bullet/bullet-sizes.tsx"
 import { buttonSources } from "../components/button/button.docs.ts"
-import { ButtonPair } from "../components/button/button-pair.tsx"
+import { ButtonVariants } from "../components/button/button-variants.tsx"
 import { cardSources } from "../components/card/card.docs.ts"
 import { CardRecord } from "../components/card/card-record.tsx"
 import { checkboxSources } from "../components/checkbox/checkbox.docs.ts"
@@ -347,8 +347,8 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
   },
   button: {
     fileName: "button-example.tsx",
-    code: consumerSource(requireSource(buttonSources, "./button-pair.tsx")),
-    Preview: ButtonPair,
+    code: consumerSource(requireSource(buttonSources, "./button-variants.tsx")),
+    Preview: ButtonVariants,
   },
   spinner: {
     fileName: "spinner-example.tsx",
