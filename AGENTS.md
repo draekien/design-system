@@ -46,7 +46,7 @@ Read docs/contexts/writing.md before writing copy in a component or lockup, any 
 
 Read docs/references/shadcn-registry-index.md before changing `registry.json`, a registry item, or how the registry is published.
 
-Read docs/contexts/component-lifecycle.md before setting or changing an item's `meta.status`.
+Read docs/contexts/component-lifecycle.md before publishing, deprecating or critiquing a registry item.
 
 ## Writing
 
@@ -82,8 +82,8 @@ Before editing files for a substantial task:
 - Inside `registry`, import another registry file as `@/components/…`, `@/hooks/…` or `@/lib/…`, never `@workspace/registry/…` or a relative path; `shadcn add` rewrites only `@/` imports. Import `cn` from `@/lib/cn`, which `registry/tokens` generates from the token groups.
 - Each app's tsconfig maps `@/*` to `registry/*`; app code imports its own files with relative paths.
 - `packages/fixtures` holds the sample records and states that experiment and playground routes render; select a state with the `state` search param, validated by `fixtureStateSearch`.
-- A component moves through `experiment`, `beta`, `stable` and `deprecated`, recorded in `meta.status` in `registry/registry.json`.
-- An experiment becomes `beta` when its components move to `registry`, its lockup is added to `apps/web/src/lockups` with a `/playground/lockups/<name>` route, and the same change deletes the experiment, its routes and its sidebar entry.
+- A registry item is deprecated by starting its `description` with "Deprecated:" and naming its replacement in `docs`.
+- An experiment is published by moving its components to `registry` and adding its lockup to `apps/web/src/lockups` with a `/playground/lockups/<name>` route; the same change deletes the experiment, its routes and its sidebar entry.
 - Every change to a registry item adds a dated entry, newest first, to the `<name>.changelog.json` beside its source in `registry` in the same commit.
 - This is a design system first and a component library second: a component encodes the rank, fit, placement, adjacency, spacing and radius rules in `docs/contexts/design-rules.md` and `DESIGN.md`, and takes every colour, radius, spacing, type, shadow, motion, layer and breakpoint value from a token; tokens are authored in `registry/tokens` and generated into `registry/styles`, never edited in the generated files.
 - Every lockup, experiment and design rule starts from a story about the end user of the built screen (ADR 0006): before `/impeccable shape`, define `<name>-story.ts` beside `<name>-rules.ts` with the developer using the `user-story` skill, and build nothing until the developer has answered every field.

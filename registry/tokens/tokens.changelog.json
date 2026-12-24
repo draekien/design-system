@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
+  },
+  {
+    "date": "2026-12-24",
     "description": "Adds --spacing-row-compact (h-row-compact, 36px) and --spacing-row-spacious (h-row-spacious, 52px), a table's compact and spacious row heights, and --container-stack (28rem), the width below which a content table draws its rows as cards (@max-stack:)."
   },
   {

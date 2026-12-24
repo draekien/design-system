@@ -3,24 +3,24 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "8c024bb6f554d9a791bf8edbd673d19b7778afdb96825ca83443dcad8520fa6c",
+      "fingerprint": "87cbae64a2de8541d3362a8c2a52cf7c24dc2bd48ceb3e2da6ad8a86ecdb31ea",
       "snapshot": {
         "DESIGN.md": "f06547e27e9fb593a235b1b81b696d117553949009db5a0451cff1d8b189a92f",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "3ff3861b18cada68499fe2d370c546d6e8977f3c2e01708bf3e2b9e90bbd4c9f",
-        "registry/registry.json": "70f08df500d467b95e0d44efc97c31afa9a3a71d514e31f222393033d49074d5",
+        "registry/registry.json": "85e7bb920eee1e896ee5df5a2230fa22ee63a339910a11275422be2e05a482f7",
         "skills/using-design-system/SKILL.md": "587dd786e65f182e6ec27ae26e10caed8cd45744c855a0e68942f04ed760ff08",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "5b5584c8e3dd2b296f066f128de61199900d412c",
-      "outcome": "updated",
-      "reason": "useTreegrid gained selectableValues, so Control+A selects every selectable row, and arrow keys scroll a wide table. The skill's Table wiring now passes selectableValues and the skill spec records it. The domain map and skill tree stay accurate. No fresh consumer session was run.",
+      "head": "0575acaf927d0ef5c74feb441c41666e7f6fc742",
+      "outcome": "no-change",
+      "reason": "registry.json only loses meta.status and meta.a11yReviewed; no skill or artifact mentions either field (searched skills/ and _artifacts/), and neither is installed by shadcn add. pnpm check, typecheck, test and build pass.",
       "evidence": [
-        "Changed: docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at 5b5584c8e3dd2b296f066f128de61199900d412c"
+        "Changed: registry/registry.json at 0575acaf927d0ef5c74feb441c41666e7f6fc742"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "2136fb8050d8ffa262423213265dd04764833f388c013dd838310baffcd3625d",
+      "fingerprint": "0d1f6cdeca00e2edbf7e5282c3d05308b4e0d25d3ec52bd70cf2ffe97e12f433",
       "snapshot": {
         "DESIGN.md": "f06547e27e9fb593a235b1b81b696d117553949009db5a0451cff1d8b189a92f",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
@@ -28,15 +28,15 @@
         "_artifacts/skill_spec.md": "f8a49f0a36e9b81c437f18b6c8754e24adf604aef34c5594fde822f1df268051",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "3ff3861b18cada68499fe2d370c546d6e8977f3c2e01708bf3e2b9e90bbd4c9f",
-        "registry/registry.json": "70f08df500d467b95e0d44efc97c31afa9a3a71d514e31f222393033d49074d5",
+        "registry/registry.json": "85e7bb920eee1e896ee5df5a2230fa22ee63a339910a11275422be2e05a482f7",
         "skills/using-design-system/SKILL.md": "587dd786e65f182e6ec27ae26e10caed8cd45744c855a0e68942f04ed760ff08",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "5b5584c8e3dd2b296f066f128de61199900d412c",
-      "outcome": "updated",
-      "reason": "useTreegrid gained selectableValues, so Control+A selects every selectable row, and arrow keys scroll a wide table. The skill's Table wiring now passes selectableValues and the skill spec records it. The domain map and skill tree stay accurate. No fresh consumer session was run.",
+      "head": "0575acaf927d0ef5c74feb441c41666e7f6fc742",
+      "outcome": "no-change",
+      "reason": "registry.json only loses meta.status and meta.a11yReviewed; no skill or artifact mentions either field (searched skills/ and _artifacts/), and neither is installed by shadcn add. pnpm check, typecheck, test and build pass.",
       "evidence": [
-        "Changed: _artifacts/skill_spec.md, docs/contexts/design-rules.md, registry/registry.json, skills/using-design-system/SKILL.md at 5b5584c8e3dd2b296f066f128de61199900d412c"
+        "Changed: registry/registry.json at 0575acaf927d0ef5c74feb441c41666e7f6fc742"
       ]
     },
     "source:.github/workflows/ci.yml": {

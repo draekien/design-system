@@ -4,7 +4,6 @@ import {
   changelogByDate,
   componentItems,
   installCommand,
-  itemStatuses,
   lifecycleFailures,
   parseChangelog,
   parseItemMeta,
@@ -39,26 +38,16 @@ describe("componentItems", () => {
 })
 
 describe("parseItemMeta", () => {
-  it("reads a status and the review and critique dates", () => {
-    const meta = { status: "stable", a11yReviewed: "2026-10-01", critiqued: "2026-09-30" }
-
-    expect(parseItemMeta("figure", meta)).toEqual(meta)
+  it.each(["2026-09-30", null])("reads a critique date of %s", (critiqued) => {
+    expect(parseItemMeta("figure", { critiqued })).toEqual({ critiqued })
   })
-
-  it("reads null dates as not reviewed and not critiqued", () => {
-    const meta = parseItemMeta("figure", { status: "beta", a11yReviewed: null, critiqued: null })
-
-    expect([meta.a11yReviewed, meta.critiqued]).toEqual([null, null])
-  })
-
-  const valid = { status: "beta", a11yReviewed: null, critiqued: null }
 
   it.each([
     ["no meta", undefined],
-    ["no status", { ...valid, status: undefined }],
-    ["a status outside the four", { ...valid, status: "alpha" }],
-    ["a review date that is not an ISO date", { ...valid, a11yReviewed: "1 Oct 2026" }],
-    ["no critique date", { ...valid, critiqued: undefined }],
+    ["no critique date", {}],
+    ["a critique date that is not an ISO date", { critiqued: "1 Oct 2026" }],
+    ["a status", { critiqued: null, status: "beta" }],
+    ["an accessibility review date", { critiqued: null, a11yReviewed: null }],
   ])("rejects an item with %s", (_case, meta) => {
     expect(() => parseItemMeta("figure", meta)).toThrow(
       "registry.json item figure has invalid meta"
@@ -116,56 +105,30 @@ describe("changelogByDate", () => {
 
 describe("lifecycleFailures", () => {
   const itemNames = ["figure", "meter"]
-  const beta = {
+  const published = {
     name: "figure",
     description: "A number the caller compares down a list.",
     docs: "Pass value and format.",
-    meta: { status: "beta", a11yReviewed: null, critiqued: null },
-  } as const
+  }
   const deprecated = {
-    ...beta,
+    ...published,
     description: "Deprecated: use meter.",
     docs: "Install meter instead.",
-    meta: { ...beta.meta, status: "deprecated" },
-  } as const
+  }
 
   it.each([
-    ["a beta item with docs and no dates", beta],
-    [
-      "a stable item with both dates",
-      { ...beta, meta: { status: "stable", a11yReviewed: "2026-10-01", critiqued: "2026-10-01" } },
-    ],
+    ["an item with docs", published],
     ["a deprecated item that names its replacement", deprecated],
-  ] as const)("passes %s", (_case, item) => {
+  ])("passes %s", (_case, item) => {
     expect(lifecycleFailures(item, itemNames)).toEqual([])
   })
 
   it.each([
-    ["blank docs", { ...beta, docs: " " }, "has no docs"],
+    ["blank docs", { ...published, docs: " " }, "has no docs"],
     [
       "docs holding only a Playground link",
-      { ...beta, docs: "Playground: https://design-system.wpei.me/playground/figure" },
+      { ...published, docs: "Playground: https://design-system.wpei.me/playground/figure" },
       "has no docs",
-    ],
-    [
-      "an experiment status",
-      { ...beta, meta: { ...beta.meta, status: "experiment" } },
-      "is published as an experiment",
-    ],
-    [
-      "stable with no critique date",
-      { ...beta, meta: { status: "stable", a11yReviewed: "2026-10-01", critiqued: null } },
-      "is stable without a critique and a review date",
-    ],
-    [
-      "stable with no review date",
-      { ...beta, meta: { status: "stable", a11yReviewed: null, critiqued: "2026-10-01" } },
-      "is stable without a critique and a review date",
-    ],
-    [
-      "deprecated without the Deprecated: prefix",
-      { ...deprecated, description: "Use meter." },
-      "is deprecated without naming its replacement",
     ],
     [
       "deprecated with docs naming no other item",
@@ -185,15 +148,14 @@ describe("lifecycleFailures", () => {
       { ...deprecated, docs: "Use parameterised values instead." },
       "is deprecated without naming its replacement",
     ],
-  ] as const)("fails an item with %s", (_case, item, failure) => {
+  ])("fails an item with %s", (_case, item, failure) => {
     expect(lifecycleFailures(item, itemNames)).toEqual([failure])
   })
 })
 
 describe("registryItems", () => {
-  it("gives every published item a status and a changelog", () => {
+  it("gives every published item a changelog", () => {
     for (const item of registryItems) {
-      expect(itemStatuses).toContain(item.meta.status)
       expect(item.changelog.length).toBeGreaterThan(0)
     }
   })

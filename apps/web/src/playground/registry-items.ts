@@ -1,15 +1,11 @@
 import registry from "@workspace/registry/registry.json" with { type: "json" }
 import { z } from "zod"
 
-export const itemStatuses = ["experiment", "beta", "stable", "deprecated"] as const
-
-const itemMetaSchema = z.object({
-  status: z.enum(itemStatuses),
-  a11yReviewed: z.iso.date().nullable(),
+const itemMetaSchema = z.strictObject({
   critiqued: z.iso.date().nullable(),
 })
 
-export type ItemMeta = z.output<typeof itemMetaSchema>
+type ItemMeta = z.output<typeof itemMetaSchema>
 
 const changelogSchema = z
   .array(z.object({ date: z.iso.date(), description: z.string().min(1) }))
@@ -46,7 +42,6 @@ export type RegistryItem = {
   description: string
   docs: string
   registryDependencies: ReadonlyArray<string>
-  meta: ItemMeta
   changelog: Changelog
 }
 
@@ -78,21 +73,16 @@ export function parseChangelog(name: string, files: Readonly<Record<string, unkn
 
 /** Lists each lifecycle criterion in `docs/contexts/component-lifecycle.md` that registry.json alone shows an item fails. */
 export function lifecycleFailures(
-  item: Pick<RegistryItem, "name" | "description" | "docs" | "meta">,
+  item: Pick<RegistryItem, "name" | "description" | "docs">,
   itemNames: ReadonlyArray<string>
 ): ReadonlyArray<string> {
-  const { status, critiqued, a11yReviewed } = item.meta
   const usage = usageText(item.docs)
   const namesReplacement = itemNames.some(
     (name) => name !== item.name && new RegExp(String.raw`(?<![\w-])${name}(?![\w-])`).test(usage)
   )
   return [
     ...(usage.trim() === "" ? ["has no docs"] : []),
-    ...(status === "experiment" ? ["is published as an experiment"] : []),
-    ...(status === "stable" && (critiqued === null || a11yReviewed === null)
-      ? ["is stable without a critique and a review date"]
-      : []),
-    ...(status === "deprecated" && !(item.description.startsWith("Deprecated:") && namesReplacement)
+    ...(item.description.startsWith("Deprecated:") && !namesReplacement
       ? ["is deprecated without naming its replacement"]
       : []),
   ]
@@ -111,8 +101,9 @@ function meetsLifecycle(item: RegistryItem): RegistryItem {
 const repository = "draekien/design-system"
 const registryPrefix = `${repository}/`
 
-export const registryItems: ReadonlyArray<RegistryItem> = registry.items.map((item) =>
-  meetsLifecycle({
+export const registryItems: ReadonlyArray<RegistryItem> = registry.items.map((item) => {
+  parseItemMeta(item.name, "meta" in item ? item.meta : undefined)
+  return meetsLifecycle({
     name: item.name,
     type: itemTypeSchema.parse(item.type),
     title: item.title,
@@ -121,10 +112,9 @@ export const registryItems: ReadonlyArray<RegistryItem> = registry.items.map((it
     registryDependencies: (
       ("registryDependencies" in item ? item.registryDependencies : undefined) ?? []
     ).map((dependency) => dependency.replace(registryPrefix, "")),
-    meta: parseItemMeta(item.name, "meta" in item ? item.meta : undefined),
     changelog: parseChangelog(item.name, changelogFiles),
   })
-)
+})
 
 export const tokensItemName = "tokens"
 

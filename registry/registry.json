@@ -316,8 +316,6 @@
       },
       "docs": "Adds the light and dark colour variables, the radius, spacing and type scales, the popover shadow, the motion, z-index and container tokens, and the Mona Sans font to your CSS file. Every component item in this registry depends on it. Install it once, before your first component: shadcn replaces the variables you already have with these only when a theme item is named in the command, not when it arrives as a dependency, so installing it again later replaces any of these variables you have edited. The colour variables use the shadcn/ui names. Set --seed in your CSS to any colour to derive the primary, ring and text on primary from it; add data-mood=\"tinted\" or \"vivid\" to an element to tint its neutrals with that colour, and data-harmony=\"analogous-next\" or \"analogous-previous\" to tint its hovered and selected states with a hue 30° away. Browsers without relative colour keep the default theme. Playground: https://design-system.wpei.me/playground/tokens",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": "2026-12-19"
       }
     },
@@ -372,8 +370,6 @@
       },
       "docs": "Adds a [data-theme] rule for each preset to your CSS file: ember, ocean, forest, iris, rose, slate, stone, sage, heather, catppuccin, nord, tokyo-night and rose-pine. Put data-theme=\"ocean\" on <html> or on any element to theme it. Needs the tokens item. Playground: https://design-system.wpei.me/playground/tokens",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": "2026-12-19"
       }
     },
@@ -393,8 +389,6 @@
       ],
       "docs": "Import cn from @/lib/cn and pass it class names; a later class replaces an earlier one in the same group, token utilities such as text-micro, shadow-popover and duration-quick included. Every component item in this registry imports it. Playground: https://design-system.wpei.me/playground/lib/cn",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": null
       }
     },
@@ -414,8 +408,6 @@
       ],
       "docs": "Import artPalette or artCover from @/lib/generated-art and pass a seed: a stable id where one exists, otherwise a username or email. Spread the returned style on an element marked data-art, then fill its parts with the art-* colour tokens, such as bg-art-surface and fill-art-tone-1. Playground: https://design-system.wpei.me/playground/lib/generated-art",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": "2026-12-19"
       }
     },
@@ -435,8 +427,6 @@
       ],
       "docs": "Import useControllableState from @/hooks/use-controllable-state and pass value, defaultValue and onChange; it returns the value and a setter. While value is undefined the hook holds the value itself. Playground: https://design-system.wpei.me/playground/hooks/use-controllable-state",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": null
       }
     },
@@ -453,8 +443,6 @@
       ],
       "docs": "Import createStore, useStoreValue and useControllableStore from @/hooks/use-store. createStore(initial) returns a store with get, set and subscribe; useStoreValue(store, read) re-renders the component only when read() returns a different value; useControllableStore({ value, defaultValue, onChange }) returns a store the caller can control. Any object whose subscribe(listener) returns { unsubscribe }, such as a TanStack Table atom, can be read with useStoreValue. Playground: https://design-system.wpei.me/playground/hooks/use-store",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": null
       }
     },
@@ -475,8 +463,6 @@
       ],
       "docs": "Import useSelection from @/hooks/use-selection and pass the selection it returns to useIsSelected(selection, value) in each row and to useSelectionCheckbox(selection, values) for a group Checkbox, so only the rows whose state changed render again. Bind selectionKeys.toggle and selectionKeys.clear with useKeyBindings to give the design rules' X, Shift+Space and Esc, and spread useSelectionClear on a SelectionBar to clear on Esc from inside it. Playground: https://design-system.wpei.me/playground/hooks/use-selection",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": null
       }
     },
@@ -496,8 +482,6 @@
       ],
       "docs": "Import useExpansion from @/hooks/use-expansion, spread useExpansionTrigger(expansion, value) on the button that expands value, and render the value's contents only while useIsExpanded(expansion, value) is true. Bind expansionKeys with useKeyBindings for the arrow keys. Playground: https://design-system.wpei.me/playground/hooks/use-expansion",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": null
       }
     },
@@ -517,8 +501,6 @@
       ],
       "docs": "Import usePeek from @/hooks/use-peek, spread usePeekTrigger(peek, value) on a peek button, and render the preview of usePeekValue(peek). Bind peekKeys with useKeyBindings to give the design rules' Space and Esc. Playground: https://design-system.wpei.me/playground/hooks/use-peek",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": null
       }
     },
@@ -538,8 +520,6 @@
       ],
       "docs": "Import useSort from @/hooks/use-sort, call useSortHeader(sort, column) in each header cell, spread its headerProps on the cell and its buttonProps on the cell's button, and sort your rows by useSortValue(sort) yourself. Playground: https://design-system.wpei.me/playground/hooks/use-sort",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": null
       }
     },
@@ -559,8 +539,6 @@
       ],
       "docs": "Import useRovingFocus from @/hooks/use-roving-focus, spread getContainerProps() on the element that holds the items and useRovingItem(rovingFocus, value) on each item, and call move from the keys in rovingFocusKeys through useKeyBindings. Playground: https://design-system.wpei.me/playground/hooks/use-roving-focus",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": null
       }
     },
@@ -577,8 +555,6 @@
       ],
       "docs": "Import useKeyBindings from @/hooks/use-key-bindings, pass bindings of keys and run, and spread the result on the element that takes the key presses. Use the key constants the other hooks export, or your own keys. Playground: https://design-system.wpei.me/playground/hooks/use-key-bindings",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": null
       }
     },
@@ -598,8 +574,6 @@
       ],
       "docs": "Import useConfirmAction from @/hooks/use-confirm-action, pass verb, question and onConfirm, and spread the result on a Button, which reads Confirm and the verb and announces the question. On another element, take confirmation out of the result, then draw the label and announce the question yourself. Playground: https://design-system.wpei.me/playground/hooks/use-confirm-action",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": null
       }
     },
@@ -620,8 +594,6 @@
       ],
       "docs": "Import useHoldAction from @/hooks/use-hold-action, pass verb, question and onHold, and spread the result on a Button with a text label, such as Void INV-2041. Button draws the Press and hold tooltip and the hold fill, and reads Hold to and the verb while held. Screen readers click instead of holding, so the button asks question first. Playground: https://design-system.wpei.me/playground/hooks/use-hold-action",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": null
       }
     },
@@ -646,8 +618,6 @@
       ],
       "docs": "Import useList, useListRow, useListGroup and useListPeek from @/hooks/use-list. Pass useList the selection, peek and expansion from useSelection, usePeek and useExpansion, and spread getListProps() on List. Render each row in its own component: spread useListRow(list, value)'s rowProps on ListRow, linkProps on ListRowLink and peekTriggerProps on ListRowPeek, and useSelectionCheckbox(selection, [value]) on ListRowSelect. Spread useListGroup(list, value, values)'s groupProps on ListGroup and triggerProps on ListGroupTrigger, and useListPeek(list) on ListPeek. Leave a state out to leave its keys out; replace any key through keys, such as keys: { select: [\"X\"] }. Playground: https://design-system.wpei.me/playground/hooks/use-list",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": null
       }
     },
@@ -672,8 +642,6 @@
       ],
       "docs": "Import useTreegrid, useTreegridRow, useTreegridGroupRow and useTreegridSortButton from @/hooks/use-treegrid. Pass useTreegrid the selection, expansion and peek from useSelection, useExpansion and usePeek, or objects with the same methods over a TanStack Table's atoms, and spread getTableProps() on Table. Pass selectableValues, the value of every selectable row, so Control+A and Meta+A select them all. Render each body row in its own component and call useTreegridRow(grid, value, { expandable }), or useTreegridGroupRow(grid, value, values) for a group: spread its rowProps on the row, selectProps after your label on TableRowSelect and expandProps on TableRowExpand, which carry the key the grid binds. Spread useTreegridSortButton(grid) on each TableSortButton after the sort's buttonProps, render aria-sort on the sorted TableHead, and tell the user that ↑ from the first row reaches the headers. Leave a state out to leave its keys out; replace any key through keys. Playground: https://design-system.wpei.me/playground/hooks/use-treegrid",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": null
       }
     },
@@ -702,8 +670,6 @@
       ],
       "docs": "Install tokens first, and use-list for selection, peek, expanded groups and the keyboard model; spread its getters on the parts. Compose every row with the same parts: ListRowLink holding ListRowSubject and one ListRowFact per fact, at most eight. Put a row's action in ListRowAction with a label and an icon; put more actions in a menu it triggers. Render one ListPeek inside List with aria-label and the id the rows' aria-controls names. Show the key hints in text near the list and point aria-describedby at them. Playground: https://design-system.wpei.me/playground/components/list",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": "2026-12-20"
       }
     },
@@ -731,8 +697,6 @@
       ],
       "docs": "Install tokens first, use-sort for sorting, and use-treegrid for selection, peek, expanded rows and the keyboard model. Table holds TableCaption, then TableHeader, TableBody and TableFooter of TableRow with TableHead and TableCell. Put a TableSortButton in each sortable column's TableHead. You sort the rows and render peek yourself. Put a row's action in TableRowAction in its last cell, with a label and an icon; put more actions in a menu it triggers. Mark a column's head and cells alike with narrow and pinned. Set layout to content and give cells a label when each row is read on its own. Set --table-surface to the colour behind a table with pinned columns. Playground: https://design-system.wpei.me/playground/components/table",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": "2026-12-24"
       }
     },
@@ -757,8 +721,6 @@
       ],
       "docs": "Install tokens first. Compose StatusMedia, StatusName, then an optional StatusDescription. StatusMedia is hidden from screen readers, so StatusName must state the state. Playground: https://design-system.wpei.me/playground/components/status",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": null
       }
     },
@@ -784,8 +746,6 @@
       ],
       "docs": "Install tokens first. Give an Avatar no accessible name of its own: it is hidden from screen readers, so name the person beside it or on the control around it. Pass label to an AvatarGroup rendered as a trigger. Playground: https://design-system.wpei.me/playground/components/avatar",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": "2026-12-20"
       }
     },
@@ -810,8 +770,6 @@
       ],
       "docs": "Install tokens first. Compose Bullet holding BulletMedia, an Avatar or AvatarGroup, and a BulletLabel, in drawing order. Pass BulletMedia a label when the icon adds meaning, such as \", restricted\". Render Bullet as a trigger or link to open something. Playground: https://design-system.wpei.me/playground/components/bullet",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": "2026-12-19"
       }
     },
@@ -837,8 +795,6 @@
       ],
       "docs": "Install tokens first. Compose EntityMedia, EntityName, then an optional EntityDescription. Always draw EntityName, since the media is hidden from screen readers. Playground: https://design-system.wpei.me/playground/components/entity",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": null
       }
     },
@@ -863,8 +819,6 @@
       ],
       "docs": "Install tokens first. Pass locale so server and browser render the same text. In an abbreviated ListRowFact it switches to compact notation. Playground: https://design-system.wpei.me/playground/components/figure",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": "2026-10-18"
       }
     },
@@ -889,8 +843,6 @@
       ],
       "docs": "Install tokens first. Pass value, min and max, a format and an aria-label. In an abbreviated ListRowFact the bar is dropped and the value stays. Playground: https://design-system.wpei.me/playground/components/meter",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": "2026-10-18"
       }
     },
@@ -915,8 +867,6 @@
       ],
       "docs": "Install tokens first. Pass now as an ISO string instead of reading the clock, so server and browser render the same text. Playground: https://design-system.wpei.me/playground/components/relative-time",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": null
       }
     },
@@ -942,8 +892,6 @@
       ],
       "docs": "Install tokens first. Compose PreviewCard, PreviewCardTrigger around the value, then PreviewCardContent holding card parts. The trigger is not focusable, so every field in the card must also appear in peek and on the item's page; pass tabIndex={0} where neither reaches it. It may hold links only. Pass container to render inside a scaled surface. Playground: https://design-system.wpei.me/playground/components/preview-card",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": null
       }
     },
@@ -968,8 +916,6 @@
       ],
       "docs": "Install tokens first. Compose Tooltip, TooltipTrigger around the control, then TooltipContent holding the action, with shortcut when the control has a key. Give the trigger an aria-label matching the text and aria-keyshortcuts matching the key. Playground: https://design-system.wpei.me/playground/components/tooltip",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": "2026-12-20"
       }
     },
@@ -1073,8 +1019,6 @@
       },
       "docs": "Install tokens first. Put the link in CardName as a CardLink. Put every button or link in CardAside; CardFooter throws on one. Pass CardMedia on every card in a run or none. On a person card with no cover picture, pass CardMedia kind=\"generated\" with the Avatar's seed. Use layout bullets, with an icon on each CardFact, or labelled on CardFacts. Name an icon-only CardAction with aria-label and a tooltip. Playground: https://design-system.wpei.me/playground/components/card",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": "2026-12-20"
       }
     },
@@ -1099,8 +1043,6 @@
       ],
       "docs": "Install tokens first. Name every Checkbox with a wrapping <label>, an aria-label, or a Base UI Field.Label. Pair an invalid box with a Field.Error stating the problem in words. Pass indeterminate for a partly selected group. Set pointer-coarse:gap-y-hit-coarse-gap on a run of checkboxes. Playground: https://design-system.wpei.me/playground/components/checkbox",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": "2026-12-24"
       }
     },
@@ -1129,8 +1071,6 @@
       ],
       "docs": "Install tokens first. Put a Chip in a PreviewCardTrigger or render it as a trigger. Give a filter chip role=\"group\" and an aria-label. Render a toggle chip as a Base UI Toggle in a ToggleGroup with multiple. Set pointer-coarse:gap-y-hit-coarse-gap on a run holding ChipAction. Playground: https://design-system.wpei.me/playground/components/chip",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": "2026-12-19"
       }
     },
@@ -1155,8 +1095,6 @@
       ],
       "docs": "Install tokens first. Replaces shadcn/ui's Spinner; unlike it, this one is hidden from screen readers, so state the work beside it in a status region that stays mounted, or set aria-busy on the region the work changes. Set its size with className; it draws in the current text colour. Playground: https://design-system.wpei.me/playground/components/spinner",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": "2026-12-13"
       }
     },
@@ -1182,8 +1120,6 @@
       ],
       "docs": "Install tokens first. Name every Switch with a wrapping <label>, an aria-label, or a Base UI Field.Label whose text states what turning it on does. Hold checked, pass pending while the change saves, and on failure set checked back to the saved value and add an error toast with a Try again action from the toast item; close that toast when the setting saves again. Announce saving in a polite live region, because screen readers rarely read aria-busy. A disabled Switch needs one line saying why and who can change it. Never put one in a table. Playground: https://design-system.wpei.me/playground/components/switch",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": "2026-12-12"
       }
     },
@@ -1209,8 +1145,6 @@
       ],
       "docs": "Install tokens first. Wrap the app in one ToastProvider and render one Toast inside it, choosing its position. Add toasts with useToastManager().add({ type, title, description }). Use a toast only for a result that leaves nothing on the surface the action started from, such as a failed save that sets a control back. An error states what failed in the title and why in the description, takes timeout: 0 and an actionProps whose children name the fix, such as Try again. Keep the default priority: \"low\", because Base UI hides a \"high\" toast and its action from screen readers until focus moves into the stack. Playground: https://design-system.wpei.me/playground/components/toast",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": "2026-12-19"
       }
     },
@@ -1237,8 +1171,6 @@
       ],
       "docs": "Import SelectionBar and its parts from @/components/selection-bar; it needs the tokens item's CSS. Pass count, label and onClear, or install use-selection and spread useSelectionClear to clear on Esc too. Keep action labels to one verb and one noun so the bar fits 320px on one row, move the second action into the menu on a narrow screen, leave space below your content while records are selected, and move focus yourself when the bar closes. Playground: https://design-system.wpei.me/playground/components/selection-bar",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": "2026-12-23"
       }
     },
@@ -1416,8 +1348,6 @@
       },
       "docs": "Install tokens first. Replaces shadcn/ui's Button. Give each surface one primary or hero button. Name an icon-only button with aria-label and wrap it in a tooltip that shows the same words; it takes neither useHoldAction nor useConfirmAction. Announce the work of a loading button in a polite live region beside it. For an action that cannot be undone, spread useHoldAction or useConfirmAction on it, or open an AlertDialog when a consequence must be stated or there is a choice to make. Put a count or key beside the label in ButtonAddon, as a direct child so it stays while the button asks or is held; pass a Figure the page's locale when the page renders on the server. Render a link that looks like a button with ButtonLink. Playground: https://design-system.wpei.me/playground/components/button",
       "meta": {
-        "status": "beta",
-        "a11yReviewed": null,
         "critiqued": "2026-12-23"
       }
     }

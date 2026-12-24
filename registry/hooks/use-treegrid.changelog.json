@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
+  },
+  {
+    "date": "2026-12-24",
     "description": "Added selectableValues, with which Control+A or Meta+A selects every selectable row. ← and → now scroll a wide table where they neither expand, collapse nor move focus, and Shift+← and Shift+→ scroll it from any row."
   },
   {
