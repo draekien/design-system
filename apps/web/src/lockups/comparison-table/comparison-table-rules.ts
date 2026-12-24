@@ -50,7 +50,7 @@ export const comparisonTableRules: ReadonlyArray<Rule<StoryGoal<typeof compariso
     serves: "Compare values across records down a column",
   },
   {
-    rule: "The table is one keyboard stop whose arrow keys move through rows, expand and collapse groups and invoices, and reach the column headers.",
+    rule: "The table is one keyboard stop whose arrow keys move through rows, expand and collapse groups and invoices, and reach the column headers. Where ← and → neither expand, collapse nor move focus, they scroll a table wider than its space; Shift+← and Shift+→ scroll it from any row.",
     detail:
       "The table is a treegrid with one tab stop, on the rows. ↑ ↓ Home End move between rows; → expands a collapsed group or invoice, then moves to its first row; ← collapses it, or moves from a line to its invoice and from an invoice to its group. ↑ from the first row moves to the sorted column's header; ← → move between headers; ↓ returns to the rows.",
     source:
@@ -79,7 +79,7 @@ export const comparisonTableRules: ReadonlyArray<Rule<StoryGoal<typeof compariso
     serves: "Open the record",
   },
   {
-    rule: "Selecting an invoice, a whole group or every invoice is a keyboard and checkbox action, and lines cannot be selected.",
+    rule: "Selecting an invoice, a whole group or every invoice is a keyboard and checkbox action, Control+A or ⌘+A selects every invoice, and lines cannot be selected.",
     detail:
       "X or Shift+Space selects the focused invoice, and on a group header selects every invoice in the group; a group checkbox and the header's Select all checkbox show mixed while only some are selected. Lines draw no checkbox and cannot be selected.",
     source: "WAI-ARIA APG treegrid (Shift+Space); this design system's own decision",

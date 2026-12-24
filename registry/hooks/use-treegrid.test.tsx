@@ -55,6 +55,7 @@ type InvoiceTableProps = {
   without?: ReadonlyArray<State>
   keys?: Partial<TreegridKeys>
   defaultExpandedValues?: ReadonlyArray<string>
+  selectableValues?: ReadonlyArray<string> | undefined
 }
 
 type RowContext = {
@@ -166,6 +167,7 @@ function InvoiceTable({
   without = [],
   keys,
   defaultExpandedValues = ["sent"],
+  selectableValues,
 }: InvoiceTableProps) {
   const selection = useSelection({ onSelectedValuesChange })
   const peek = usePeek({ onPeekValueChange })
@@ -176,6 +178,7 @@ function InvoiceTable({
     peek: without.includes("peek") ? undefined : peek,
     expansion: without.includes("expansion") ? undefined : expansion,
     keys,
+    selectableValues,
   })
   const context: RowContext = { grid, expansion, onOpen, onRowRender }
   return (
@@ -351,7 +354,7 @@ describe("useTreegrid focus", () => {
     await user.keyboard("x")
     expect(row("Birch").getAttribute("aria-selected")).toBe("true")
     expect(row("Birch").getAttribute("aria-keyshortcuts")).toBe(
-      "X Shift+Space Enter ArrowUp j Home End Escape"
+      "X Shift+Space Enter ArrowUp j Home End Shift+ArrowLeft Shift+ArrowRight Escape"
     )
   })
 
@@ -439,13 +442,13 @@ describe("useTreegrid rows", () => {
     await user.click(within(row("Acme")).getByRole("button", { name: "Expand" }))
 
     expect(row("Sent").getAttribute("aria-keyshortcuts")).toBe(
-      "X Shift+Space Enter Space ArrowUp ArrowDown Home End ArrowLeft ArrowRight Escape"
+      "X Shift+Space Enter Space ArrowUp ArrowDown Home End ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight Escape"
     )
     expect(row("Acme").getAttribute("aria-keyshortcuts")).toBe(
-      "Space X Shift+Space Enter ArrowUp ArrowDown Home End ArrowLeft ArrowRight Escape"
+      "Space X Shift+Space Enter ArrowUp ArrowDown Home End ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight Escape"
     )
     expect(row("Design").getAttribute("aria-keyshortcuts")).toBe(
-      "Space Enter ArrowUp ArrowDown Home End Escape"
+      "Space Enter ArrowUp ArrowDown Home End Shift+ArrowLeft Shift+ArrowRight Escape"
     )
   })
 })
@@ -790,5 +793,58 @@ describe("useTreegrid actions", () => {
     await user.click(await screen.findByRole("menuitem", { name: "Send reminder" }))
     expect(onRemind).toHaveBeenCalledOnce()
     expect(onOpen).not.toHaveBeenCalled()
+  })
+})
+
+describe("useTreegrid select all and sideways keys", () => {
+  it("selects every selectable value with Control+A or Meta+A, including rows not drawn, and never deselects", async () => {
+    const user = userEvent.setup()
+    const onSelectedValuesChange = vi.fn()
+    render(
+      <InvoiceTable
+        defaultExpandedValues={[]}
+        selectableValues={invoiceIds}
+        onSelectedValuesChange={onSelectedValuesChange}
+      />
+    )
+
+    await user.tab()
+    await user.keyboard("{ArrowDown}{Control>}a{/Control}")
+    expect(onSelectedValuesChange).toHaveBeenLastCalledWith(["INV-104", "INV-105"])
+    await user.keyboard("{Meta>}a{/Meta}")
+    expect(onSelectedValuesChange).toHaveBeenCalledTimes(1)
+    expect(row("Sent").getAttribute("aria-keyshortcuts")).toContain("Control+A Meta+A")
+  })
+
+  it("leaves Control+A to the browser without selectableValues or selection", () => {
+    const { unmount } = render(<InvoiceTable />)
+    expect(fireEvent.keyDown(row("Acme"), { key: "a", ctrlKey: true })).toBe(true)
+    unmount()
+
+    render(<InvoiceTable without={["selection"]} selectableValues={invoiceIds} />)
+    expect(fireEvent.keyDown(row("Acme"), { key: "a", ctrlKey: true })).toBe(true)
+  })
+
+  it("leaves ← and → to the browser only where they neither expand, collapse nor move", async () => {
+    const user = userEvent.setup()
+    render(<InvoiceTable />)
+
+    expect(fireEvent.keyDown(row("Birch"), { key: "ArrowRight" })).toBe(true)
+    expect(fireEvent.keyDown(row("Birch"), { key: "ArrowLeft" })).toBe(false)
+    expect(fireEvent.keyDown(row("Acme"), { key: "ArrowRight" })).toBe(false)
+    await user.click(within(row("Sent")).getByRole("button", { name: "Collapse" }))
+    expect(fireEvent.keyDown(row("Sent"), { key: "ArrowLeft" })).toBe(true)
+  })
+
+  it("scrolls the table 40px with Shift+→ and Shift+← from any row", () => {
+    render(<InvoiceTable />)
+    const scrollBy = vi.fn()
+    const container = row("Acme").closest('[data-slot="table-container"]')
+    Object.assign(container ?? {}, { scrollBy })
+
+    expect(fireEvent.keyDown(row("Acme"), { key: "ArrowRight", shiftKey: true })).toBe(false)
+    expect(scrollBy).toHaveBeenLastCalledWith({ left: 40 })
+    fireEvent.keyDown(row("Acme"), { key: "ArrowLeft", shiftKey: true })
+    expect(scrollBy).toHaveBeenLastCalledWith({ left: -40 })
   })
 })

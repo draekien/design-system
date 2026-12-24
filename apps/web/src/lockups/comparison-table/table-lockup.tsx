@@ -187,8 +187,10 @@ function Invoices({
   const groups = statusGroups(invoices, sort)
   const peeked = invoices.find((invoice) => invoice.id === peekValue) ?? null
   const opened = invoices.find((invoice) => invoice.id === openValue) ?? null
+  const invoiceIds = invoices.map((invoice) => invoice.id)
   const table = useTableWiring({
     isSelectable,
+    selectableValues: invoiceIds,
     sort,
     onSortChange: handleSortChange,
     expandedValues,
@@ -294,9 +296,7 @@ function Invoices({
               <InvoiceHeaderRow
                 table={table}
                 isSelectable={isSelectable}
-                selectValues={groups.flatMap((group) =>
-                  group.invoices.map((invoice) => invoice.id)
-                )}
+                selectValues={invoiceIds}
               />
             </TableHeader>
             <TableBody>
