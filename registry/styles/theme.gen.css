@@ -57,7 +57,9 @@
   --spacing-peek: 22rem;
   --spacing-related: 0.5rem;
   --spacing-row: 2.75rem;
+  --spacing-row-compact: 2.25rem;
   --spacing-row-inset: 0.5rem;
+  --spacing-row-spacious: 3.25rem;
   --spacing-run: 0rem;
   --spacing-section: 1.5rem;
   --text-body: 0.875rem;
@@ -96,4 +98,5 @@
   --container-card-abbreviate: 16rem;
   --container-card-hide: 13rem;
   --container-hide: 40rem;
+  --container-stack: 28rem;
 }

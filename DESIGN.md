@@ -66,6 +66,8 @@ spacing:
   hit-outset: "10px"
   hit-coarse-gap: "20px"
   row: "44px"
+  row-compact: "36px"
+  row-spacious: "52px"
   row-inset: "8px"
   list-id-min: "64px"
   list-id-max: "96px"
@@ -387,18 +389,19 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Behaviour:** focus stays on the row; nothing is drawn while peek is closed. A table keeps its own peek beside or under the table.
 
 ### Table
-- **Shape:** no line under the header or between rows, and no surface of its own. A body row's tint is square; the header row draws a Quiet Grey fill rounded at its top corners with `{rounded.sm}`, and the footer row one rounded at its bottom corners. Each fill is drawn on the row's first cell's `::before` across the row, below the cell content, so it draws in every engine and when the last column hides. The table fills its container, which scrolls sideways when the columns do not fit.
-- **Record row:** 44px high, hover and selection tint it with Ink at 4%, a selected row under the pointer at 7%; a row with keyboard focus takes Ink at 4% and a 2px inset Signal Ring, and a row with open peek takes Ink at 4% and a 1px inset Signal Ring at 40%, so the focused row stays distinct while peek is open. A click anywhere on the row follows its `TableRowLink`, except on its checkbox, chevron or other controls and while text is selected; Enter on the focused row does too.
+- **Shape:** no line under the header or between rows, and no surface of its own. A body row's tint is square; the header row draws a Quiet Grey fill rounded at its top corners with `{rounded.sm}`, and the footer row one rounded at its bottom corners. Each cell draws its share of the row's fill and focus ring, so a pinned cell keeps them. The table fills its container, which scrolls sideways when the columns do not fit.
+- **Record row:** 44px high by default, 36px compact and 52px spacious; a coarse pointer never draws one under 44px. Hover and selection tint it with Ink at 4%, a selected row under the pointer at 7%; a row with keyboard focus takes Ink at 4% and a 2px inset Signal Ring, and a row with open peek takes Ink at 4% and a 1px inset Signal Ring at 40%, so the focused row stays distinct while peek is open. A click anywhere on the row follows its `TableRowLink`, except on its checkbox, chevron or other controls and while text is selected; Enter on the focused row does too.
 - **Group row:** 36px high on Quiet Grey at 40%, square, 44px on a coarse pointer; hover deepens the fill to 70%, and keyboard focus draws a 2px inset Signal Ring, as a record row does. Its name starts in the first data column, not under a column it does not belong to, and its sums stay in their columns.
 - **Row header:** a row header that holds the row's `TableRowLink` is the record's name: it takes the spare width and truncates. Any other row header, such as a label or a prop name, fits its content.
-- **Column header:** 36px high, 12px medium Muted Ink; a sortable header is a button with an arrow, drawn on hover and focus until the column is sorted, then always, turned over when descending, and the sorted header takes Ink; the sorted column carries `aria-sort`. The button is 24px high, 44px on a coarse pointer.
+- **Column header:** 36px high, 12px medium Muted Ink; a sortable header is a button with up and down chevrons, drawn on hover, focus and a coarse pointer until the column is sorted, then an arrow, always drawn, turned over when descending, and the sorted header takes Ink; the sorted column carries `aria-sort`. The button is 24px high, 44px on a coarse pointer.
 - **Row action:** the row's one action is a 24px ghost icon button in Muted Ink in the row's last, content-width cell, under a header only screen readers read, and 44×44px on a coarse pointer. It appears on row hover or focus and always on a coarse pointer, and keeps the row's tint while it has keyboard focus; a toggle, or a trigger whose menu, popover or dialog is open, stays shown in Ink. Its tooltip names the action.
 - **Meter cell:** a column that holds a share, such as Paid %, draws a `Meter` with its percentage, not the figure alone.
 - **Caption:** above the table, 14px medium; it names the table for screen readers and may be hidden when a heading beside the table does.
 - **Footer:** Quiet Grey fill, its bottom corners at `{rounded.sm}`, medium weight, no line above it.
-- **Revealed controls:** the selection checkbox and the expand chevron are 24×24px, 44×44px on a coarse pointer; the checkbox is invisible at rest and shows on row hover, focus or selection, and is always visible on a coarse pointer.
-- **Narrow:** below the `abbreviate` container width (48rem) a column marked `abbreviate` or `hide` shows its short form; below the `hide` container width (40rem) a column marked `hide` disappears and the `TableCellDetail` line, 12px Muted Ink, appears under the cell's value to carry it.
-- **Loading:** a loading row is 44px and draws a pulsing Quiet Grey bar in place of each cell's content; no pulse under reduced motion.
+- **Revealed controls:** the selection checkbox and the expand chevron are 24×24px, 44×44px on a coarse pointer; the checkbox is invisible at rest and shows on row hover, focus or selection, and is always visible on a coarse pointer. The header's select-all checkbox is always visible.
+- **Narrow:** below the `abbreviate` container width (48rem) a column marked `abbreviate` or `hide` shows its short form; below the `hide` container width (40rem) a column marked `hide` disappears and the `TableCellDetail` line, 12px Muted Ink, appears under the cell's value to carry it. A comparison table keeps its other columns and scrolls sideways; a pinned column stays at its start or end edge on `--table-surface`, the colour behind the table. A content table below the `stack` container width (28rem) draws each row as a card with a Hairline border, `{rounded.lg}` and 12px padding, each value under its column's name in 12px Muted Ink.
+- **Alignment:** text is left-aligned and numbers right-aligned in tabular figures; nothing is centred, including the empty and error rows. A code or figure compared character by character may use the monospace font.
+- **Loading:** a loading row is as high as a record row and draws a pulsing Quiet Grey bar in place of each cell's content; no pulse under reduced motion.
 
 ### List and table surface
 - **List:** no surface; its rows sit on the page.
@@ -513,6 +516,6 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Don't** draw the accent (Signal Orange by default) at full chroma on anything the caller cannot act on.
 - **Don't** show a state by colour alone, or draw a shape alone that does not disclose its word.
 - **Don't** put a shadow on a surface that sits in the page flow.
-- **Don't** add a second typeface; use Mona Sans weights and widths.
+- **Don't** add a second typeface; use Mona Sans weights and widths. The monospace font in a `mono` table cell is the one exception.
 - **Don't** give a component margin or a hard-coded radius; both come from its container.
 - **Don't** write an untokenised value such as `text-[0.625rem]`, `z-50` or `duration-150` in a published component; add a token instead.

@@ -9,10 +9,44 @@ import { cn } from "@/lib/cn"
 /** The order of a sorted column. */
 export type TableSortDirection = "ascending" | "descending"
 
-const TableGridContext = React.createContext(false)
+/**
+ * How a table draws when it is narrower than 28rem: `"comparison"` keeps its columns and scrolls
+ * sideways, `"content"` draws each row as a card.
+ */
+export type TableLayout = "comparison" | "content"
+
+/** The height of a record row: 36, 44 or 52px. A touch screen never draws one under 44px. */
+export type TableDensity = "compact" | "default" | "spacious"
+
+/** Where a pinned cell stays while its table scrolls sideways. */
+export type TablePinned = Readonly<{
+  side: "start" | "end"
+  /** The total width of the pinned columns between this one and that side: pixels, or a CSS length. */
+  offset: number | string
+}>
+
+type TableContextValue = Readonly<{
+  isGrid: boolean
+  layout: TableLayout
+  density: TableDensity
+}>
+
+const TableContext = React.createContext<TableContextValue>({
+  isGrid: false,
+  layout: "comparison",
+  density: "default",
+})
 
 /** Props for {@link Table}. */
-export type TableProps = useRender.ComponentProps<"table">
+export type TableProps = useRender.ComponentProps<"table"> & {
+  /**
+   * Set `"content"` when each row is read on its own; give its cells a `label`. Its header row is
+   * hidden on a card and shows while a control in it has focus.
+   */
+  layout?: TableLayout | undefined
+  /** The height of record rows; a touch screen never draws one under 44px. */
+  density?: TableDensity | undefined
+}
 
 /**
  * A table for comparing values down a column, in place of shadcn/ui's `Table`.
@@ -24,26 +58,42 @@ export type TableProps = useRender.ComponentProps<"table">
  * expanded rows.
  *
  * Screen readers announce the table by its `TableCaption`. Mark a column's `TableHead` and its
- * `TableCell`s alike with `narrow`, and keep hidden values in peek and on the row's page.
+ * `TableCell`s alike with `narrow` and `pinned`, and keep hidden values in peek and on the row's
+ * page. A pinned cell takes the colour in `--table-surface`, the page's background unless you set
+ * it, such as to `var(--card)` inside a card. Pin few, narrow columns, so that the others have room
+ * to scroll on a phone.
  */
-export function Table({ render, className, ...props }: TableProps): React.ReactElement {
+export function Table({
+  layout = "comparison",
+  density = "default",
+  render,
+  className,
+  ...props
+}: TableProps): React.ReactElement {
   const isGrid = props.role === "treegrid" || props.role === "grid"
   const element = useRender({
     defaultTagName: "table",
     render,
-    state: { slot: "table" },
+    state: { slot: "table", layout },
     props: mergeProps<"table">(
-      { className: cn("w-full caption-top border-collapse text-sm", className) },
+      {
+        className: cn(
+          "w-full caption-top border-separate border-spacing-0 text-sm",
+          layout === "content" && "@max-stack:block",
+          className
+        ),
+      },
       props
     ),
   })
+  const context = React.useMemo(() => ({ isGrid, layout, density }), [isGrid, layout, density])
 
   return (
-    <TableGridContext.Provider value={isGrid}>
+    <TableContext.Provider value={context}>
       <div data-slot="table-container" className="@container relative w-full overflow-x-auto">
         {element}
       </div>
-    </TableGridContext.Provider>
+    </TableContext.Provider>
   )
 }
 
@@ -98,11 +148,20 @@ export function TableHeader({
   className,
   ...props
 }: useRender.ComponentProps<"thead">): React.ReactElement {
+  const { layout } = React.useContext(TableContext)
   const element = useRender({
     defaultTagName: "thead",
     render,
     state: { slot: "table-header" },
-    props: mergeProps<"thead">({ className }, props),
+    props: mergeProps<"thead">(
+      {
+        className: cn(
+          layout === "content" && "@max-stack:sr-only @max-stack:focus-within:not-sr-only",
+          className
+        ),
+      },
+      props
+    ),
   })
   return <SectionContext.Provider value="head">{element}</SectionContext.Provider>
 }
@@ -110,13 +169,23 @@ export function TableHeader({
 /** The body rows. */
 export function TableBody({
   render,
+  className,
   ...props
 }: useRender.ComponentProps<"tbody">): React.ReactElement {
+  const { layout } = React.useContext(TableContext)
   const element = useRender({
     defaultTagName: "tbody",
     render,
     state: { slot: "table-body" },
-    props,
+    props: mergeProps<"tbody">(
+      {
+        className: cn(
+          layout === "content" && "@max-stack:flex @max-stack:flex-col @max-stack:gap-related",
+          className
+        ),
+      },
+      props
+    ),
   })
   return <SectionContext.Provider value="body">{element}</SectionContext.Provider>
 }
@@ -127,11 +196,17 @@ export function TableFooter({
   className,
   ...props
 }: useRender.ComponentProps<"tfoot">): React.ReactElement {
+  const { layout } = React.useContext(TableContext)
   const element = useRender({
     defaultTagName: "tfoot",
     render,
     state: { slot: "table-footer" },
-    props: mergeProps<"tfoot">({ className: cn("font-medium", className) }, props),
+    props: mergeProps<"tfoot">(
+      {
+        className: cn("font-medium", layout === "content" && "@max-stack:block", className),
+      },
+      props
+    ),
   })
   return <SectionContext.Provider value="foot">{element}</SectionContext.Provider>
 }
@@ -144,21 +219,31 @@ type RowContextValue =
 const RowContext = React.createContext<RowContextValue>({ kind: "static" })
 
 const rowClass =
-  "group/table-row relative isolate *:first:before:pointer-events-none *:first:before:absolute *:first:before:inset-0 *:first:before:-z-1"
+  "group/table-row relative [--row-ring:0px] [--row-ring-color:transparent] [--row-tint:transparent]"
 
-const edgeRowClass =
-  "relative isolate *:first:before:pointer-events-none *:first:before:absolute *:first:before:inset-0 *:first:before:-z-1 *:first:before:bg-muted"
-
-const staticRowClass: Record<Exclude<Section, "body">, string> = {
-  head: cn(edgeRowClass, "*:first:before:rounded-t-sm"),
-  foot: cn(edgeRowClass, "*:first:before:rounded-b-sm"),
-}
+const cardRowClass =
+  "@max-stack:flex @max-stack:h-auto @max-stack:flex-col @max-stack:gap-related @max-stack:rounded-lg @max-stack:border @max-stack:bg-[linear-gradient(var(--row-tint),var(--row-tint))] @max-stack:p-3 @max-stack:[box-shadow:inset_0_0_0_var(--row-ring)_var(--row-ring-color)]"
 
 const gridRowClass =
-  "has-data-[slot=table-row-link]:cursor-pointer data-opens:cursor-pointer outline-none focus-visible:*:first:before:inset-ring-2 focus-visible:*:first:before:inset-ring-ring data-peeked:not-focus-visible:*:first:before:inset-ring data-peeked:not-focus-visible:*:first:before:inset-ring-ring/40"
+  "has-data-[slot=table-row-link]:cursor-pointer data-opens:cursor-pointer outline-none focus-visible:[--row-ring:2px] focus-visible:[--row-ring-color:var(--ring)] data-peeked:not-focus-visible:[--row-ring:1px] data-peeked:not-focus-visible:[--row-ring-color:color-mix(in_oklab,var(--ring)_40%,transparent)]"
 
 const gridRecordClass =
-  "h-11 hover:*:first:before:bg-state-hover focus-visible:*:first:before:bg-state-hover data-peeked:*:first:before:bg-state-hover aria-selected:*:first:before:bg-state-hover aria-selected:hover:*:first:before:bg-state-active has-[[data-table-row-action]:focus-visible]:*:first:before:bg-state-hover"
+  "hover:[--row-tint:var(--state-hover)] focus-visible:[--row-tint:var(--state-hover)] data-peeked:[--row-tint:var(--state-hover)] aria-selected:[--row-tint:var(--state-hover)] aria-selected:hover:[--row-tint:var(--state-active)] has-[[data-table-row-action]:focus-visible]:[--row-tint:var(--state-hover)]"
+
+const rowHeight: Readonly<Record<TableDensity, string>> = {
+  compact: "h-row-compact pointer-coarse:h-row",
+  default: "h-row",
+  spacious: "h-row-spacious",
+}
+
+const cellPaint =
+  "bg-[linear-gradient(var(--row-tint,transparent),var(--row-tint,transparent))] [box-shadow:inset_0_var(--row-ring,0px)_0_var(--row-ring-color,transparent),inset_0_calc(-1*var(--row-ring,0px))_0_var(--row-ring-color,transparent),inset_var(--edge-start)_0_0_var(--row-ring-color,transparent),inset_calc(-1*var(--edge-end))_0_0_var(--row-ring-color,transparent)] [--edge-end:0px] [--edge-start:0px] first:[--edge-start:var(--row-ring,0px)] last:[--edge-end:var(--row-ring,0px)] @max-hide:[&:nth-last-child(1_of_:not([data-narrow=hide]))]:[--edge-end:var(--row-ring,0px)]"
+
+const sectionCorners: Readonly<Record<Section, string>> = {
+  head: "first:rounded-tl-sm last:rounded-tr-sm @max-hide:[&:nth-last-child(1_of_:not([data-narrow=hide]))]:rounded-tr-sm",
+  body: "",
+  foot: "first:rounded-bl-sm last:rounded-br-sm @max-hide:[&:nth-last-child(1_of_:not([data-narrow=hide]))]:rounded-br-sm",
+}
 
 /** Props for {@link TableRow} and {@link TableGroupRow}. */
 export type TableRowProps = useRender.ComponentProps<"tr"> & {
@@ -188,12 +273,21 @@ function StaticRow({
   ...props
 }: TableRowProps) {
   const section = React.useContext(SectionContext)
+  const { layout, density } = React.useContext(TableContext)
   return useRender({
     defaultTagName: "tr",
     render,
     state: { slot: "table-row" },
     props: mergeProps<"tr">(
-      { className: cn(section === "body" ? rowClass : staticRowClass[section], className) },
+      {
+        className: cn(
+          rowClass,
+          section !== "body" && "[--row-tint:var(--muted)]",
+          section === "foot" && rowHeight[density],
+          layout === "content" && section !== "head" && cardRowClass,
+          className
+        ),
+      },
       props
     ),
   })
@@ -209,7 +303,7 @@ function BodyRow({
   className,
   ...props
 }: TableRowProps & { kind: "record" | "group" }) {
-  const isGrid = React.useContext(TableGridContext)
+  const { isGrid, layout, density } = React.useContext(TableContext)
   const nameId = React.useId()
   const context = React.useMemo<RowContextValue>(() => ({ kind, nameId }), [kind, nameId])
   const element = useRender({
@@ -227,10 +321,12 @@ function BodyRow({
           isGrid && gridRowClass,
           kind === "group"
             ? cn(
-                "h-9 *:first:before:bg-muted/40 pointer-coarse:h-11",
-                isGrid && "hover:*:first:before:bg-muted/70"
+                rowHeight.compact,
+                "[--row-tint:color-mix(in_oklab,var(--muted)_40%,transparent)]",
+                isGrid && "hover:[--row-tint:color-mix(in_oklab,var(--muted)_70%,transparent)]"
               )
-            : isGrid && gridRecordClass,
+            : cn(rowHeight[density], isGrid && gridRecordClass),
+          layout === "content" && cardRowClass,
           className
         ),
       },
@@ -254,12 +350,21 @@ export function TableRowLoading({
   className,
   ...props
 }: useRender.ComponentProps<"tr">): React.ReactElement {
+  const { layout, density } = React.useContext(TableContext)
   const element = useRender({
     defaultTagName: "tr",
     render,
     state: { slot: "table-row-loading" },
     props: mergeProps<"tr">(
-      { className: cn(rowClass, "h-11", className), "aria-hidden": true },
+      {
+        className: cn(
+          rowClass,
+          rowHeight[density],
+          layout === "content" && cardRowClass,
+          className
+        ),
+        "aria-hidden": true,
+      },
       props
     ),
   })
@@ -282,6 +387,12 @@ type CellOptions = {
   align?: "start" | "end"
   /** Set on a column's `TableHead` and `TableCell`s alike. */
   narrow?: TableNarrow
+  /**
+   * Keeps the column in view while the table scrolls sideways; set it on the column's `TableHead`
+   * and `TableCell`s alike. With TanStack Table, pass `column.getStart("start")` or
+   * `column.getAfter("end")` and size the column to `column.getSize()`.
+   */
+  pinned?: TablePinned | undefined
 }
 
 function Bar({ className }: { className: string }) {
@@ -292,12 +403,35 @@ function Bar({ className }: { className: string }) {
   )
 }
 
-function cellClass({ align = "start", narrow = "keep" }: CellOptions): string {
+function cellClass(
+  { align = "start", narrow = "keep", pinned }: CellOptions,
+  layout: TableLayout,
+  section: Section
+): string {
   return cn(
     "whitespace-nowrap px-2 align-middle",
+    cellPaint,
+    sectionCorners[section],
+    pinned !== undefined && "z-raised bg-(--table-surface,var(--background))",
     align === "end" && "text-right tabular-nums",
-    narrowClass[narrow]
+    narrowClass[narrow],
+    layout === "content" &&
+      section !== "head" &&
+      cn(
+        "@max-stack:w-full @max-stack:max-w-none @max-stack:whitespace-normal @max-stack:bg-none @max-stack:p-0 @max-stack:text-left @max-stack:[box-shadow:none] @max-stack:wrap-anywhere @max-stack:has-data-[slot=table-row-link]:max-w-none",
+        narrow !== "hide" && "@max-stack:block",
+        pinned !== undefined && "@max-stack:bg-transparent"
+      )
   )
+}
+
+function pinnedStyle(pinned: TablePinned | undefined): React.CSSProperties | undefined {
+  if (pinned === undefined) {
+    return undefined
+  }
+  return pinned.side === "start"
+    ? { position: "sticky", insetInlineStart: pinned.offset }
+    : { position: "sticky", insetInlineEnd: pinned.offset }
 }
 
 /** Props for {@link TableHead}. */
@@ -311,6 +445,7 @@ export type TableHeadProps = Omit<useRender.ComponentProps<"th">, "align"> & Cel
 export function TableHead({
   align,
   narrow,
+  pinned,
   render,
   className,
   children,
@@ -318,25 +453,31 @@ export function TableHead({
 }: TableHeadProps): React.ReactElement {
   const section = React.useContext(SectionContext)
   const row = React.useContext(RowContext)
+  const { layout } = React.useContext(TableContext)
   const isColumnHeader = section === "head"
 
   return useRender({
     defaultTagName: "th",
     render,
-    state: { slot: "table-head", align: align === "end" ? "end" : undefined },
+    state: {
+      slot: "table-head",
+      align: align === "end" ? "end" : undefined,
+      narrow: narrow === "hide" ? "hide" : undefined,
+    },
     props: mergeProps<"th">(
       {
         scope: isColumnHeader ? "col" : "row",
         id: row.kind === "record" || row.kind === "group" ? row.nameId : undefined,
         className: cn(
           "text-left",
-          cellClass({ align, narrow }),
+          cellClass({ align, narrow, pinned }, layout, section),
           isColumnHeader
             ? "h-9 font-medium text-muted-foreground text-xs"
             : "font-normal has-data-[slot=table-row-link]:w-full has-data-[slot=table-row-link]:max-w-0",
           !isColumnHeader && row.kind === "loading" && "w-full max-w-0",
           className
         ),
+        style: pinnedStyle(pinned),
         children:
           row.kind === "loading" && children !== undefined && children !== null ? (
             <Bar className="w-32 max-w-full" />
@@ -356,7 +497,8 @@ export type TableSortButtonProps = useRender.ComponentProps<"button"> & {
 }
 
 /**
- * The button in a column's `TableHead` that sorts by the column, with an arrow showing the order.
+ * The button in a column's `TableHead` that sorts by the column, with an arrow showing the order,
+ * or up and down chevrons while another column is sorted.
  * Spread `useSortHeader(sort, column).buttonProps` on it to sort on a press, and
  * `useTreegridSortButton(grid)` to move between headers with ← →. In a table `useTreegrid` wires it
  * is not a tab stop while the table has rows: ↑ from the first row reaches it, so name that key in a
@@ -377,7 +519,7 @@ export function TableSortButton({
       {
         type: "button",
         className: cn(
-          "group/sort inline-flex min-h-6 cursor-pointer items-center gap-related rounded-sm font-medium outline-hidden hover:text-foreground focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-ring [[data-align=end]_&]:flex-row-reverse pointer-coarse:min-h-11",
+          "group/sort inline-flex min-h-6 cursor-pointer items-center gap-related rounded-sm text-left font-medium outline-hidden hover:text-foreground focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-ring [[data-align=end]_&]:flex-row-reverse [[data-align=end]_&]:text-right pointer-coarse:min-h-11",
           direction !== null && "text-foreground",
           className
         ),
@@ -395,7 +537,11 @@ export function TableSortButton({
               )}
             >
               <path
-                d="M8 12.5v-9M4.5 7 8 3.5 11.5 7"
+                d={
+                  direction === null
+                    ? "M5 6.5 8 3.5l3 3M5 9.5l3 3 3-3"
+                    : "M8 12.5v-9M4.5 7 8 3.5 11.5 7"
+                }
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.5"
@@ -412,7 +558,16 @@ export function TableSortButton({
 }
 
 /** Props for {@link TableCell}. */
-export type TableCellProps = Omit<useRender.ComponentProps<"td">, "align"> & CellOptions
+export type TableCellProps = Omit<useRender.ComponentProps<"td">, "align"> &
+  CellOptions & {
+    /**
+     * The column's name, drawn above the value when a `"content"` table draws rows as cards. Screen
+     * readers read the column header instead.
+     */
+    label?: string | undefined
+    /** Sets the value in the monospace font, for codes and figures compared character by character. */
+    mono?: boolean | undefined
+  }
 
 function isRowControl(children: React.ReactNode): boolean {
   return (
@@ -425,29 +580,52 @@ function isRowControl(children: React.ReactNode): boolean {
 export function TableCell({
   align,
   narrow,
+  pinned,
+  label,
+  mono = false,
   render,
   className,
   children,
   ...props
 }: TableCellProps): React.ReactElement {
   const row = React.useContext(RowContext)
-  const isGrid = React.useContext(TableGridContext)
+  const section = React.useContext(SectionContext)
+  const { isGrid, layout } = React.useContext(TableContext)
+  const value =
+    row.kind === "loading" &&
+    children !== undefined &&
+    children !== null &&
+    !isRowControl(children) ? (
+      <Bar className={cn("w-16", align === "end" && "ml-auto")} />
+    ) : (
+      children
+    )
   return useRender({
     defaultTagName: "td",
     render,
-    state: { slot: "table-cell" },
+    state: { slot: "table-cell", narrow: narrow === "hide" ? "hide" : undefined },
     props: mergeProps<"td">(
       {
         role: isGrid ? "gridcell" : undefined,
-        className: cn(cellClass({ align, narrow }), className),
+        className: cn(
+          cellClass({ align, narrow, pinned }, layout, section),
+          mono && "font-mono",
+          className
+        ),
+        style: pinnedStyle(pinned),
         children:
-          row.kind === "loading" &&
-          children !== undefined &&
-          children !== null &&
-          !isRowControl(children) ? (
-            <Bar className={cn("w-16", align === "end" && "ml-auto")} />
+          layout === "content" && label !== undefined ? (
+            <>
+              <span
+                aria-hidden="true"
+                className="hidden font-sans text-muted-foreground text-xs @max-stack:block"
+              >
+                {label}
+              </span>
+              {value}
+            </>
           ) : (
-            children
+            value
           ),
       },
       props
@@ -484,6 +662,82 @@ function useBodyRowPart(part: string) {
 
 const controlClass = "flex size-6 shrink-0 items-center justify-center pointer-coarse:size-11"
 
+/** Props for {@link TableSelectAll}. */
+export type TableSelectAllProps = CheckboxProps &
+  Readonly<{
+    /** The action in words, such as "Select all"; its tooltip shows it. */
+    label: string
+  }>
+
+/**
+ * The checkbox in a column's `TableHead` that selects every selectable row. Spread
+ * `useSelectionCheckbox` on it, and `useSelectionClear`'s `onKeyDown` so that Esc on it clears. A `"content"` table hides it while it draws cards, so
+ * give the caller another way to select every row there.
+ */
+export function TableSelectAll({
+  label,
+  className,
+  ...props
+}: TableSelectAllProps): React.ReactElement {
+  const { layout } = React.useContext(TableContext)
+  return (
+    <span
+      data-slot="table-select-all"
+      className={cn(controlClass, layout === "content" && "@max-stack:invisible")}
+    >
+      <Tooltip>
+        <TooltipTrigger render={<Checkbox aria-label={label} className={className} {...props} />} />
+        <TooltipContent>{label}</TooltipContent>
+      </Tooltip>
+    </span>
+  )
+}
+
+/** Props for {@link TableRowMessage}. */
+export type TableRowMessageProps = useRender.ComponentProps<"tr"> & {
+  /** How many columns the message spans: every column of the table. */
+  colSpan: number
+}
+
+/**
+ * A row holding one message across the table, in `TableBody`: that there are no rows, or what failed
+ * to load with the control that retries it.
+ */
+export function TableRowMessage({
+  colSpan,
+  render,
+  className,
+  children,
+  ...props
+}: TableRowMessageProps): React.ReactElement {
+  const { isGrid, layout } = React.useContext(TableContext)
+  return useRender({
+    defaultTagName: "tr",
+    render,
+    state: { slot: "table-row-message" },
+    props: mergeProps<"tr">(
+      {
+        className: cn(layout === "content" && "@max-stack:block", className),
+        children: (
+          <td
+            role={isGrid ? "gridcell" : undefined}
+            colSpan={colSpan}
+            className={cn(
+              "px-2 py-6 text-left text-muted-foreground",
+              layout === "content" && "@max-stack:block"
+            )}
+          >
+            <div className="sticky start-2 [max-width:calc(100cqw-var(--spacing)*4)]">
+              {children}
+            </div>
+          </td>
+        ),
+      },
+      props
+    ),
+  })
+}
+
 /** Props for {@link TableRowSelect}. */
 export type TableRowSelectProps = CheckboxProps & ControlLabelProps
 
@@ -507,7 +761,7 @@ export function TableRowSelect({
   ...props
 }: TableRowSelectProps): React.ReactElement {
   const row = useBodyRowPart("TableRowSelect")
-  const isGrid = React.useContext(TableGridContext)
+  const { isGrid } = React.useContext(TableContext)
   const labelId = React.useId()
 
   if (row.kind === "loading") {
@@ -566,7 +820,7 @@ export function TableRowExpand({
   ...props
 }: TableRowExpandProps): React.ReactElement {
   const row = useBodyRowPart("TableRowExpand")
-  const isGrid = React.useContext(TableGridContext)
+  const { isGrid } = React.useContext(TableContext)
 
   if (row.kind === "loading") {
     return <span data-slot="table-row-expand" className={controlClass} />
@@ -650,7 +904,7 @@ export function TableRowAction({
   ...props
 }: TableRowActionProps): React.ReactElement {
   const row = useBodyRowPart("TableRowAction")
-  const isGrid = React.useContext(TableGridContext)
+  const { isGrid } = React.useContext(TableContext)
   const labelId = React.useId()
 
   if (row.kind === "group") {
@@ -699,7 +953,7 @@ export function TableRowLink({
   ...props
 }: useRender.ComponentProps<"a">): React.ReactElement {
   const row = useBodyRowPart("TableRowLink")
-  const isGrid = React.useContext(TableGridContext)
+  const { isGrid } = React.useContext(TableContext)
   const isLoading = row.kind === "loading"
   return useRender({
     defaultTagName: "a",

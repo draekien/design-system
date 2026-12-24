@@ -186,43 +186,62 @@ function PropsTable({
   notes: Readonly<Record<string, string>>
 }): React.ReactElement {
   return (
-    <div className="overflow-hidden rounded-lg border bg-card text-card-foreground">
-      <Table className="min-w-xl text-sm">
-        <TableCaption className="sr-only">{name} props</TableCaption>
-        <TableHeader>
-          <TableRow>
-            <TableHead className="w-0">Prop</TableHead>
-            <TableHead>Type</TableHead>
-            <TableHead className="w-0">Default</TableHead>
-            <TableHead className="w-1/2">Description</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {props.map(([name, prop]) => (
-            <TableRow key={name}>
-              <TableHead
-                className={cn(propCell, "whitespace-nowrap font-medium font-mono text-[0.8125rem]")}
-              >
-                {name}
-                {prop.required ? (
-                  <span className="ml-1 font-normal font-sans text-muted-foreground text-xs">
-                    required
-                  </span>
-                ) : null}
-              </TableHead>
-              <TableCell className={cn(propCell, "font-mono text-[0.8125rem]")}>
-                {prop.type}
-              </TableCell>
-              <TableCell className={cn(propCell, "font-mono text-[0.8125rem]")}>
-                {prop.default ?? <span className="text-muted-foreground">—</span>}
-              </TableCell>
-              <TableCell className={cn(propCell, "text-pretty")}>
-                <NoteText text={notes[name] ?? ""} />
-              </TableCell>
+    <div className="@container">
+      <div className="overflow-hidden rounded-lg border bg-card text-card-foreground [--table-surface:var(--card)] @max-stack:overflow-visible @max-stack:border-0 @max-stack:bg-transparent">
+        <Table layout="content">
+          <TableCaption className="sr-only">{name} props</TableCaption>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-0">Prop</TableHead>
+              <TableHead>Type</TableHead>
+              <TableHead className="w-0">Default</TableHead>
+              <TableHead className="w-1/2">Description</TableHead>
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+          </TableHeader>
+          <TableBody>
+            {props.map(([name, prop]) => (
+              <TableRow key={name}>
+                <TableHead
+                  pinned={{ side: "start", offset: 0 }}
+                  className={cn(
+                    propCell,
+                    "whitespace-nowrap font-medium font-mono text-[0.8125rem] @max-stack:font-semibold @max-stack:text-sm"
+                  )}
+                >
+                  {name}
+                  {prop.required ? (
+                    <span className="ml-1 font-normal font-sans text-muted-foreground text-xs">
+                      required
+                    </span>
+                  ) : null}
+                </TableHead>
+                <TableCell label="Type" mono className={cn(propCell, "text-[0.8125rem]")}>
+                  {prop.type}
+                </TableCell>
+                <TableCell
+                  label="Default"
+                  mono
+                  className={cn(
+                    propCell,
+                    "text-[0.8125rem]",
+                    prop.default === null && "@max-stack:hidden"
+                  )}
+                >
+                  {prop.default ?? <span className="text-muted-foreground">—</span>}
+                </TableCell>
+                <TableCell
+                  label="Description"
+                  className={cn(propCell, "text-pretty", !notes[name] && "@max-stack:hidden")}
+                >
+                  <div className="min-w-64 @max-stack:min-w-0">
+                    <NoteText text={notes[name] ?? ""} />
+                  </div>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
     </div>
   )
 }

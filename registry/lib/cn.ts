@@ -30,7 +30,9 @@ export const cn = createCn({
         "peek",
         "related",
         "row",
+        "row-compact",
         "row-inset",
+        "row-spacious",
         "run",
         "section"
       ],
@@ -52,7 +54,8 @@ export const cn = createCn({
         "bar-abbreviate",
         "card-abbreviate",
         "card-hide",
-        "hide"
+        "hide",
+        "stack"
       ]
     },
     "classGroups": {

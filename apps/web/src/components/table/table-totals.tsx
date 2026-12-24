@@ -21,7 +21,7 @@ const lines = [
 export function TableTotals(): React.ReactElement {
   return (
     <div className="w-full max-w-lg">
-      <Table>
+      <Table density="compact">
         <TableCaption>INV-2041 lines</TableCaption>
         <TableColumnGroup>
           <TableColumn />
@@ -36,7 +36,7 @@ export function TableTotals(): React.ReactElement {
         </TableHeader>
         <TableBody>
           {lines.map((line) => (
-            <TableRow key={line.id} className="h-9">
+            <TableRow key={line.id}>
               <TableHead>{line.description}</TableHead>
               <TableCell align="end">{line.hours}</TableCell>
               <TableCell align="end">{line.amount}</TableCell>
@@ -44,7 +44,7 @@ export function TableTotals(): React.ReactElement {
           ))}
         </TableBody>
         <TableFooter>
-          <TableRow className="h-9">
+          <TableRow>
             <TableHead>Total</TableHead>
             <TableCell align="end">12</TableCell>
             <TableCell align="end">$3,600.00</TableCell>

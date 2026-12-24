@@ -11,7 +11,7 @@ const mixedPath = "M4 8 L8 8 L12 8"
 const boxClass = cn(
   "group/checkbox relative inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-checkbox [corner-shape:squircle] border border-control-border bg-background text-primary-foreground outline-none transition-colors duration-quick ease-out",
   "after:absolute after:top-1/2 after:left-1/2 after:size-hit-min after:-translate-1/2 pointer-coarse:after:size-hit-coarse",
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+  "focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
   "not-data-checked:not-data-indeterminate:not-data-disabled:not-data-readonly:not-aria-invalid:hover:border-muted-foreground",
   "aria-invalid:not-data-checked:not-data-indeterminate:border-destructive",
   "data-checked:border-ring data-checked:bg-primary data-indeterminate:border-ring data-indeterminate:bg-primary",

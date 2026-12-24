@@ -15,10 +15,16 @@ import {
   TableRowExpand,
   TableRowLink,
   TableRowSelect,
+  TableSelectAll,
   TableSortButton,
 } from "@/components/table.tsx"
 import { useExpansion } from "@/hooks/use-expansion.ts"
-import { useSelection } from "@/hooks/use-selection.ts"
+import {
+  type Selection,
+  useSelection,
+  useSelectionCheckbox,
+  useSelectionClear,
+} from "@/hooks/use-selection.ts"
 import { type SortState, useSort, useSortHeader, useSortValue } from "@/hooks/use-sort.ts"
 import {
   type Treegrid,
@@ -177,6 +183,16 @@ function GroupRows({
   )
 }
 
+function SelectAll({ selection }: { selection: Selection }): React.ReactElement {
+  const checkbox = useSelectionCheckbox(
+    selection,
+    groups.flatMap((group) => group.invoices.map((invoice) => invoice.id))
+  )
+  const { onKeyDown } = useSelectionClear({ onClear: selection.clear })
+
+  return <TableSelectAll label="Select all" onKeyDown={onKeyDown} {...checkbox} />
+}
+
 export function TableInvoices(): React.ReactElement {
   const hintId = React.useId()
   const selection = useSelection()
@@ -191,7 +207,7 @@ export function TableInvoices(): React.ReactElement {
         <TableHeader>
           <TableRow>
             <TableHead className={controlCell}>
-              <span className="sr-only">Selected</span>
+              <SelectAll selection={selection} />
             </TableHead>
             <TableHead className={controlCell}>
               <span className="sr-only">Group</span>

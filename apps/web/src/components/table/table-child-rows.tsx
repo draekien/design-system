@@ -62,7 +62,7 @@ function LineRow({
   const row = useTreegridRow(grid, line.id, { selectable: false })
 
   return (
-    <TableRow {...row.rowProps} level={2} className="h-9">
+    <TableRow {...row.rowProps} level={2} className="h-row-compact pointer-coarse:h-row">
       <TableCell className="w-0 px-1 first:pl-2" />
       <TableHead className="text-muted-foreground">{line.description}</TableHead>
       <TableCell />
@@ -78,7 +78,7 @@ export function TableChildRows(): React.ReactElement {
   const grid = useTreegrid({ expansion })
 
   return (
-    <div className="w-full max-w-lg overflow-hidden rounded-lg border bg-card text-card-foreground">
+    <div className="w-full max-w-lg overflow-hidden rounded-lg border bg-card text-card-foreground [--table-surface:var(--card)]">
       <Table {...grid.getTableProps()}>
         <TableCaption className="sr-only">Invoices</TableCaption>
         <TableHeader>

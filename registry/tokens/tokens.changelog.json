@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-24",
+    "description": "Adds --spacing-row-compact (h-row-compact, 36px) and --spacing-row-spacious (h-row-spacious, 52px), a table's compact and spacious row heights, and --container-stack (28rem), the width below which a content table draws its rows as cards (@max-stack:)."
+  },
+  {
     "date": "2026-12-23",
     "description": "Fixed: the light --control-border goes from zinc 450 to the new zinc 460 (lightness 0.62), so the edge of an unchecked control is at least 3:1 on hovered and selected rows; it was 2.97:1 on a hovered row on the background. --meter-value-min goes from 4ch to 5ch, so a meter reading 100% starts its bar on the same edge as the others."
   },

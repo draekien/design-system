@@ -23,6 +23,7 @@ import {
   TableRow,
   TableRowExpand,
   TableRowSelect,
+  TableSelectAll,
 } from "@workspace/registry/components/table.tsx"
 import * as React from "react"
 import { type TreegridRowState, useTreegridGroupRow, useTreegridRow } from "@/hooks/use-treegrid.ts"
@@ -60,7 +61,7 @@ import {
   statusLabel,
 } from "../lockups/comparison-table/table-model.ts"
 import { tableParts } from "../lockups/comparison-table/table-parts.ts"
-import { controlCell, tableSurface } from "../lockups/comparison-table/table-styles.ts"
+import { controlCell, pinOffsets, tableSurface } from "../lockups/comparison-table/table-styles.ts"
 import { type TableWiring, useTableWiring } from "../lockups/comparison-table/table-wiring.ts"
 import { useIsWide } from "../lockups/comparison-table/use-is-wide.ts"
 import { randomInvoices } from "../lockups/record-list/random-records.ts"
@@ -179,7 +180,7 @@ function SpecimenTable({
   })
   return (
     <div data-anchor={anchor} className={cn(header && tableSurface, className)}>
-      <Table {...table.grid.getTableProps()}>
+      <Table {...table.grid.getTableProps()} className={pinOffsets(isSelectable, true)}>
         <TableCaption className="sr-only">{label}</TableCaption>
         {header ? (
           <TableHeader>
@@ -202,17 +203,24 @@ const rowSpecimens: ReadonlyArray<{
   { label: "At rest" },
   {
     label: "Hovered",
-    className: "*:first:before:bg-foreground/4 [&_[data-slot=table-row-select]]:visible",
+    className: "[--row-tint:var(--state-hover)] [&_[data-slot=table-row-select]]:visible",
   },
   {
     label: "Focused",
     className:
-      "*:first:before:bg-foreground/4 *:first:before:inset-ring-2 *:first:before:inset-ring-ring [&_[data-slot=table-row-select]]:visible",
+      "[--row-ring-color:var(--ring)] [--row-ring:2px] [--row-tint:var(--state-hover)] [&_[data-slot=table-row-select]]:visible",
   },
   { label: "Selected", selected: true },
   { label: "Peeked", peeked: true },
   { label: "Expanded", expanded: true },
 ]
+
+const selectAllSpecimens = [
+  { name: "None", checked: false },
+  { name: "Some", checked: false, indeterminate: true },
+  { name: "All", checked: true },
+  { name: "Loading", disabled: true },
+] as const
 
 const narrowSpecimens = [
   { label: "640px and wider: every column", width: "w-[44rem]" },
@@ -241,10 +249,10 @@ function StatesView({
       return (
         <StatesSection title="Loading">
           <div className={tableSurface}>
-            <Table aria-busy="true">
+            <Table aria-busy="true" className={pinOffsets(isSelectable, true)}>
               <TableCaption className="sr-only">Invoices, loading</TableCaption>
               <TableHeader>
-                <InvoiceHeaderRow isSelectable={isSelectable} />
+                <InvoiceHeaderRow isSelectable={isSelectable} isLoading />
               </TableHeader>
               <TableBody>
                 <LoadingGroupRow />
@@ -296,6 +304,18 @@ function StatesView({
               ))}
             </div>
           </StatesSection>
+          {isRowSelectable ? (
+            <StatesSection title="Select all">
+              <div className="flex flex-wrap gap-section">
+                {selectAllSpecimens.map(({ name, ...props }) => (
+                  <div key={name} className="flex flex-col items-center gap-1.5">
+                    <p className="text-muted-foreground text-xs">{name}</p>
+                    <TableSelectAll label={`Select all, ${name.toLowerCase()}`} {...props} />
+                  </div>
+                ))}
+              </div>
+            </StatesSection>
+          ) : null}
           {isRowSelectable ? (
             <StatesSection title="Selection bar">
               <div className="grid gap-4">
@@ -562,10 +582,10 @@ function tableDrawing(state: FixtureState): Drawing {
 function loadingDrawing(): Drawing {
   const table = (anchors: boolean) => (
     <div data-anchor={anchors ? 1 : undefined} className={cn(tableSurface, drawingWidth)}>
-      <Table aria-busy="true">
+      <Table aria-busy="true" className={pinOffsets(true, true)}>
         <TableCaption className="sr-only">Invoices, loading</TableCaption>
         <TableHeader data-anchor={anchors ? 2 : undefined}>
-          <InvoiceHeaderRow isSelectable={true} />
+          <InvoiceHeaderRow isSelectable={true} isLoading />
         </TableHeader>
         <TableBody data-anchor={anchors ? 3 : undefined}>
           <LoadingGroupRow />
@@ -590,7 +610,7 @@ function loadingDrawing(): Drawing {
         note: "Column names; sorting is off until the invoices load",
         specimen: (
           <div className={cn(tableSurface, drawingWidth)}>
-            <Table>
+            <Table className={pinOffsets(true, true)}>
               <TableCaption className="sr-only">Invoices header</TableCaption>
               <TableHeader>
                 <InvoiceHeaderRow isSelectable={true} />
@@ -606,7 +626,7 @@ function loadingDrawing(): Drawing {
         note: "A 36px group bar, then 44px rows with a bar in each column",
         specimen: (
           <div className={cn(tableSurface, drawingWidth)}>
-            <Table>
+            <Table className={pinOffsets(true, true)}>
               <TableCaption className="sr-only">Loading rows</TableCaption>
               <TableBody>
                 <LoadingGroupRow />
@@ -773,7 +793,7 @@ function partSpecs(state: RowState): ReadonlyArray<PartSpec> {
                 table={table}
                 invoice={invoice}
                 isSelectable={isSelectable}
-                className="*:first:before:bg-foreground/4 *:first:before:inset-ring-2 *:first:before:inset-ring-ring"
+                className="[--row-ring-color:var(--ring)] [--row-ring:2px] [--row-tint:var(--state-hover)]"
               />
             </>
           )}
@@ -1060,7 +1080,7 @@ function DrawnTable({ state, anchors }: { state: RowState; anchors?: Anchors }) 
   })
   return (
     <div data-anchor={anchors?.table} className={cn(tableSurface, drawingWidth)}>
-      <Table {...table.grid.getTableProps()}>
+      <Table {...table.grid.getTableProps()} className={pinOffsets(isSelectable, true)}>
         <TableCaption className="sr-only">Invoices</TableCaption>
         <TableHeader>
           <InvoiceHeaderRow

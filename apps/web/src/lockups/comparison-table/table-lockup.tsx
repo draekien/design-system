@@ -43,13 +43,15 @@ import {
   TableRowExpand,
   TableRowLink,
   TableRowLoading,
+  TableRowMessage,
   TableRowSelect,
+  TableSelectAll,
   TableSortButton,
 } from "@workspace/registry/components/table.tsx"
 import * as React from "react"
 import { flushSync } from "react-dom"
 import { useHoldAction } from "@/hooks/use-hold-action.ts"
-import { useSelectionClear } from "@/hooks/use-selection.ts"
+import { useSelectionCheckbox, useSelectionClear } from "@/hooks/use-selection.ts"
 import { useSortHeader } from "@/hooks/use-sort.ts"
 import {
   type TreegridRowState,
@@ -90,7 +92,17 @@ import {
   statusLabel,
 } from "./table-model.ts"
 import type { TablePart } from "./table-parts.ts"
-import { controlCell, firstColumnInset, tableFrame, tableSurface } from "./table-styles.ts"
+import {
+  controlCell,
+  expandPin,
+  firstColumnInset,
+  invoicePin,
+  namePin,
+  pinOffsets,
+  selectPin,
+  tableFrame,
+  tableSurface,
+} from "./table-styles.ts"
 import { type TableWiring, useTableWiring } from "./table-wiring.ts"
 import { useIsWide } from "./use-is-wide.ts"
 
@@ -272,10 +284,20 @@ function Invoices({
         )}
       >
         <div className={tableFrame}>
-          <Table {...table.grid.getTableProps()} aria-describedby={`${sortId} ${hintId}`}>
+          <Table
+            {...table.grid.getTableProps()}
+            aria-describedby={`${sortId} ${hintId}`}
+            className={pinOffsets(isSelectable, shown("invoice"))}
+          >
             <TableCaption className="sr-only">Invoices</TableCaption>
             <TableHeader>
-              <InvoiceHeaderRow table={table} isSelectable={isSelectable} />
+              <InvoiceHeaderRow
+                table={table}
+                isSelectable={isSelectable}
+                selectValues={groups.flatMap((group) =>
+                  group.invoices.map((invoice) => invoice.id)
+                )}
+              />
             </TableHeader>
             <TableBody>
               {groups.map((group) => (
@@ -315,11 +337,13 @@ function Invoices({
                                 colSpan={columnSpan}
                                 className="bg-foreground/4 p-3 text-sm"
                               >
-                                <PeekContent
-                                  invoice={invoice}
-                                  onOpen={handleOpen}
-                                  onClose={handleClosePeek}
-                                />
+                                <div className="sticky left-3 w-[calc(100cqw-1.5rem)]">
+                                  <PeekContent
+                                    invoice={invoice}
+                                    onOpen={handleOpen}
+                                    onClose={handleClosePeek}
+                                  />
+                                </div>
                               </td>
                             </tr>
                           ) : null}
@@ -334,6 +358,7 @@ function Invoices({
             state={state}
             count={invoices.length}
             sort={sort}
+            onSortChange={setSort}
             sortId={sortId}
             hintId={hintId}
             isSelectable={isSelectable}
@@ -385,7 +410,8 @@ function Invoices({
 function handleLoadingSortChange() {}
 
 function LoadingInvoices({ invoices }: { invoices: ReadonlyArray<SampleInvoice> }) {
-  const isSelectable = useShown()("select")
+  const shown = useShown()
+  const isSelectable = shown("select")
   const table = useTableWiring({
     isSelectable: false,
     sort: defaultSort,
@@ -393,10 +419,14 @@ function LoadingInvoices({ invoices }: { invoices: ReadonlyArray<SampleInvoice> 
   })
   return (
     <div className={tableFrame}>
-      <Table {...table.grid.getTableProps()} aria-busy="true">
+      <Table
+        {...table.grid.getTableProps()}
+        aria-busy="true"
+        className={pinOffsets(isSelectable, shown("invoice"))}
+      >
         <TableCaption className="sr-only">Invoices, loading</TableCaption>
         <TableHeader>
-          <InvoiceHeaderRow table={table} isSelectable={isSelectable} />
+          <InvoiceHeaderRow table={table} isSelectable={isSelectable} isLoading />
         </TableHeader>
         <TableBody>
           {statusGroups(invoices, defaultSort).map((group) => (
@@ -448,6 +478,12 @@ function WiredColumnHead({ table, column, ...props }: ColumnHeadProps & { table:
   )
 }
 
+function SelectAll({ table, values }: { table: TableWiring; values: ReadonlyArray<string> }) {
+  const checkbox = useSelectionCheckbox(table.selection, values)
+  const { onKeyDown } = useSelectionClear({ onClear: table.selection.clear })
+  return <TableSelectAll label="Select all" onKeyDown={onKeyDown} {...checkbox} />
+}
+
 function expandLabel(isExpanded: boolean) {
   return isExpanded
     ? { label: "Collapse", shortcut: "ArrowLeft" }
@@ -458,27 +494,41 @@ function expandLabel(isExpanded: boolean) {
 export function InvoiceHeaderRow({
   table,
   isSelectable,
+  selectValues,
+  isLoading = false,
   anchors,
 }: {
   table?: TableWiring
   isSelectable: boolean
+  selectValues?: ReadonlyArray<string>
+  isLoading?: boolean
   anchors?: { column?: number }
 }): React.ReactElement {
   const shown = useShown()
   return (
     <TableRow>
       {isSelectable ? (
-        <TableHead className={controlCell}>
-          <span className="sr-only">Selected</span>
+        <TableHead className={controlCell} pinned={selectPin}>
+          {table === undefined || selectValues === undefined ? (
+            <TableSelectAll label="Select all" disabled={isLoading} />
+          ) : (
+            <SelectAll table={table} values={selectValues} />
+          )}
         </TableHead>
       ) : null}
-      <TableHead className={controlCell}>
+      <TableHead className={controlCell} pinned={expandPin}>
         <span className="sr-only">Expand</span>
       </TableHead>
       {shown("invoice") ? (
-        <ColumnHead table={table} column="invoice" narrow="hide" className="min-w-20" />
+        <ColumnHead
+          table={table}
+          column="invoice"
+          narrow="hide"
+          pinned={invoicePin}
+          className="w-20 min-w-20"
+        />
       ) : null}
-      <ColumnHead table={table} column="customer" className="w-full" />
+      <ColumnHead table={table} column="customer" pinned={namePin} className="w-full" />
       {shown("lines") ? (
         <ColumnHead table={table} column="lines" align="end" narrow="hide" className="min-w-20" />
       ) : null}
@@ -560,14 +610,14 @@ function GroupRowView({
   return (
     <TableGroupRow {...row?.rowProps} data-anchor={anchors?.row} className={className}>
       {isSelectable ? (
-        <TableCell className={controlCell} data-anchor={anchors?.select}>
+        <TableCell className={controlCell} pinned={selectPin} data-anchor={anchors?.select}>
           <TableRowSelect label="Select group" {...row?.selectProps} />
         </TableCell>
       ) : null}
-      <TableCell className={controlCell} data-anchor={anchors?.toggle}>
+      <TableCell className={controlCell} pinned={expandPin} data-anchor={anchors?.toggle}>
         <TableRowExpand {...(row?.expandProps ?? expandLabel(false))} />
       </TableCell>
-      <TableHead data-anchor={anchors?.name} className="relative w-0">
+      <TableHead pinned={invoicePin} data-anchor={anchors?.name} className="relative w-0">
         <span className="absolute inset-y-0 left-2 flex items-center gap-related whitespace-nowrap">
           <Status className="font-medium">
             <StatusMedia fill={statusFill[group.status]} />
@@ -663,19 +713,23 @@ function InvoiceRowView({
       className={className}
     >
       {isSelectable ? (
-        <TableCell className={controlCell} data-anchor={anchors?.select}>
+        <TableCell className={controlCell} pinned={selectPin} data-anchor={anchors?.select}>
           <TableRowSelect label="Select" {...row?.selectProps} />
         </TableCell>
       ) : null}
-      <TableCell className={controlCell} data-anchor={anchors?.expand}>
+      <TableCell className={controlCell} pinned={expandPin} data-anchor={anchors?.expand}>
         {isExpandable ? <TableRowExpand {...(row?.expandProps ?? expandLabel(false))} /> : null}
       </TableCell>
       {shown("invoice") ? (
-        <TableCell narrow="hide" className="text-muted-foreground text-xs tabular-nums">
+        <TableCell
+          narrow="hide"
+          pinned={invoicePin}
+          className="text-muted-foreground text-xs tabular-nums"
+        >
           {invoice.id}
         </TableCell>
       ) : null}
-      <TableHead data-anchor={anchors?.link}>
+      <TableHead pinned={namePin} data-anchor={anchors?.link}>
         <TableRowLink
           href={`#${invoice.id}`}
           onClick={(event) => {
@@ -742,7 +796,7 @@ function InvoiceChildRows({
   )
 }
 
-const childRowClass = "h-9 pointer-coarse:h-11"
+const childRowClass = "h-row-compact pointer-coarse:h-row"
 
 /** One line of an invoice, drawn under it in the invoice's columns. */
 export function LineRow({
@@ -788,10 +842,10 @@ function LineRowView({
   const shown = useShown()
   return (
     <TableRow {...row?.rowProps} level={3} data-anchor={anchor} className={childRowClass}>
-      {isSelectable ? <TableCell className={controlCell} /> : null}
-      <TableCell className={controlCell} />
-      {shown("invoice") ? <TableCell narrow="hide" /> : null}
-      <TableHead className="text-muted-foreground">
+      {isSelectable ? <TableCell className={controlCell} pinned={selectPin} /> : null}
+      <TableCell className={controlCell} pinned={expandPin} />
+      {shown("invoice") ? <TableCell narrow="hide" pinned={invoicePin} /> : null}
+      <TableHead pinned={namePin} className="text-muted-foreground">
         <span className="block truncate">{line.description}</span>
       </TableHead>
       {shown("lines") ? <TableCell narrow="hide" /> : null}
@@ -854,10 +908,13 @@ function LinesErrorRowView({
   const shown = useShown()
   return (
     <TableRow {...row?.rowProps} level={3} data-anchor={anchor} className={childRowClass}>
-      {isSelectable ? <TableCell className={controlCell} /> : null}
-      <TableCell className={controlCell} />
-      {shown("invoice") ? <TableCell narrow="hide" /> : null}
-      <TableHead className="whitespace-normal py-1.5 text-muted-foreground text-xs">
+      {isSelectable ? <TableCell className={controlCell} pinned={selectPin} /> : null}
+      <TableCell className={controlCell} pinned={expandPin} />
+      {shown("invoice") ? <TableCell narrow="hide" pinned={invoicePin} /> : null}
+      <TableHead
+        pinned={namePin}
+        className="whitespace-normal py-1.5 text-muted-foreground text-xs"
+      >
         Lines for {invoice.id} could not load: the billing service did not respond.{" "}
         <TableRowLink
           render={<button type="button" onClick={onRetry} />}
@@ -878,16 +935,19 @@ function LinesErrorRowView({
 export function LoadingGroupRow(): React.ReactElement {
   const shown = useShown()
   return (
-    <TableRowLoading className="h-9 *:first:before:bg-muted/40">
+    <TableRowLoading className="h-row-compact pointer-coarse:h-row [--row-tint:color-mix(in_oklab,var(--muted)_40%,transparent)]">
       {shown("select") ? (
-        <TableCell className={controlCell}>
+        <TableCell className={controlCell} pinned={selectPin}>
           <TableRowSelect label="Select" />
         </TableCell>
       ) : null}
-      <TableCell className={controlCell}>
+      <TableCell className={controlCell} pinned={expandPin}>
         <TableRowExpand label="Expand" />
       </TableCell>
-      <TableHead className="relative w-0 *:absolute *:inset-y-0 *:left-2 *:my-auto">
+      <TableHead
+        pinned={invoicePin}
+        className="relative w-0 *:absolute *:inset-y-0 *:left-2 *:my-auto"
+      >
         Status
       </TableHead>
       {shown("invoice") ? <TableCell narrow="hide" /> : null}
@@ -909,15 +969,19 @@ export function LoadingInvoiceRow(): React.ReactElement {
   return (
     <TableRowLoading>
       {shown("select") ? (
-        <TableCell className={controlCell}>
+        <TableCell className={controlCell} pinned={selectPin}>
           <TableRowSelect label="Select" />
         </TableCell>
       ) : null}
-      <TableCell className={controlCell}>
+      <TableCell className={controlCell} pinned={expandPin}>
         <TableRowExpand label="Expand" />
       </TableCell>
-      {shown("invoice") ? <TableCell narrow="hide">ID</TableCell> : null}
-      <TableHead>Customer</TableHead>
+      {shown("invoice") ? (
+        <TableCell narrow="hide" pinned={invoicePin}>
+          ID
+        </TableCell>
+      ) : null}
+      <TableHead pinned={namePin}>Customer</TableHead>
       {shown("lines") ? (
         <TableCell align="end" narrow="hide">
           Lines
@@ -962,11 +1026,45 @@ function ContactCard({ invoice }: { invoice: SampleInvoice }): React.ReactElemen
   )
 }
 
+const sortDirections = ["ascending", "descending"] as const
+
+/** Sorts by any column, including one a narrow table hides. */
+function SortSelect({ sort, onSortChange }: { sort: Sort; onSortChange: (sort: Sort) => void }) {
+  const hidden = React.useContext(HiddenPartsContext)
+  const options = shownColumns(hidden).flatMap((column) =>
+    sortDirections.map((direction) => ({ column, direction }))
+  )
+  return (
+    <label className="hidden w-full min-w-0 flex-wrap items-center gap-related @max-hide:flex">
+      Sorted by
+      <select
+        value={`${sort.column} ${sort.direction}`}
+        onChange={(event) => {
+          const next = options.find(
+            ({ column, direction }) => `${column} ${direction}` === event.target.value
+          )
+          if (next !== undefined) {
+            onSortChange(next)
+          }
+        }}
+        className="min-h-8 min-w-0 max-w-full rounded-sm border border-control-border bg-background px-1 text-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid pointer-coarse:min-h-11"
+      >
+        {options.map(({ column, direction }) => (
+          <option key={`${column} ${direction}`} value={`${column} ${direction}`}>
+            {columnLabel[column]}, {direction}
+          </option>
+        ))}
+      </select>
+    </label>
+  )
+}
+
 /** The text under the table: the invoice count, the sort, and the key hints. */
 export function InvoicesFooter({
   state,
   count,
   sort,
+  onSortChange,
   sortId,
   hintId,
   isSelectable,
@@ -976,6 +1074,7 @@ export function InvoicesFooter({
   state: RowState
   count: number
   sort: Sort
+  onSortChange?: (sort: Sort) => void
   sortId?: string
   hintId?: string
   isSelectable: boolean
@@ -996,9 +1095,10 @@ export function InvoicesFooter({
           ? ". Selecting invoices needs the Billing admin role. Ask a workspace admin for it."
           : null}
       </span>
-      <span id={sortId}>
+      <span id={sortId} className={cn(onSortChange !== undefined && "@max-hide:hidden")}>
         Sorted by {columnLabel[sort.column]}, {sort.direction}
       </span>
+      {onSortChange === undefined ? null : <SortSelect sort={sort} onSortChange={onSortChange} />}
       {result}
       <span id={hintId} className="ml-auto pointer-coarse:hidden">
         <span className="whitespace-nowrap">
@@ -1186,7 +1286,7 @@ function InvoiceLines({
         <span className="font-normal text-muted-foreground tabular-nums">{lines.length}</span>
       </Collapsible.Trigger>
       <Collapsible.Panel hiddenUntilFound className="w-full">
-        <Table>
+        <Table density="compact">
           <TableCaption className="sr-only">Lines</TableCaption>
           <TableHeader>
             <TableRow>
@@ -1196,7 +1296,7 @@ function InvoiceLines({
           </TableHeader>
           <TableBody>
             {lines.map((line) => (
-              <TableRow key={line.id} className="h-9">
+              <TableRow key={line.id}>
                 <TableCell>{line.description}</TableCell>
                 <TableCell align="end">{formatAmount(line.amount)}</TableCell>
               </TableRow>
@@ -1209,25 +1309,34 @@ function InvoiceLines({
 }
 
 function TableError() {
+  const shown = useShown()
+  const isSelectable = shown("select")
+  const columnSpan = useColumnSpan(isSelectable)
   return (
-    <section
-      role="alert"
-      className={cn(
-        tableSurface,
-        "flex min-h-56 flex-col items-center justify-center gap-related p-3 text-center"
-      )}
-    >
-      <p className="font-medium">The invoices could not load.</p>
-      <p className="max-w-sm text-pretty text-muted-foreground text-sm">
-        The request timed out after 10 seconds.
-      </p>
-      <ButtonLink
-        variant="outline"
-        render={<Link to="." search={(previous) => ({ ...previous, state: "loaded" })} />}
-      >
-        Retry
-      </ButtonLink>
-    </section>
+    <div className={tableFrame}>
+      <Table className={pinOffsets(isSelectable, shown("invoice"))}>
+        <TableCaption className="sr-only">Invoices</TableCaption>
+        <TableHeader>
+          <InvoiceHeaderRow isSelectable={isSelectable} />
+        </TableHeader>
+        <TableBody>
+          <TableRowMessage colSpan={columnSpan}>
+            <div role="alert" className="flex min-h-40 flex-col items-start gap-related">
+              <p className="font-medium text-foreground">The invoices could not load.</p>
+              <p className="max-w-sm whitespace-normal text-pretty">
+                The request timed out after 10 seconds. Check your connection, then retry.
+              </p>
+              <ButtonLink
+                variant="outline"
+                render={<Link to="." search={(previous) => ({ ...previous, state: "loaded" })} />}
+              >
+                Retry
+              </ButtonLink>
+            </div>
+          </TableRowMessage>
+        </TableBody>
+      </Table>
+    </div>
   )
 }
 

@@ -9,9 +9,15 @@ import {
   TableRow,
   TableRowLink,
   TableRowSelect,
+  TableSelectAll,
   TableSortButton,
 } from "@/components/table.tsx"
-import { useSelection } from "@/hooks/use-selection.ts"
+import {
+  type Selection,
+  useSelection,
+  useSelectionCheckbox,
+  useSelectionClear,
+} from "@/hooks/use-selection.ts"
 import { type SortState, useSort, useSortHeader, useSortValue } from "@/hooks/use-sort.ts"
 import {
   type Treegrid,
@@ -97,6 +103,16 @@ function SortedRows({ grid, sort }: { grid: Treegrid; sort: SortState }): React.
   )
 }
 
+function SelectAll({ selection }: { selection: Selection }): React.ReactElement {
+  const checkbox = useSelectionCheckbox(
+    selection,
+    invoices.map((invoice) => invoice.id)
+  )
+  const { onKeyDown } = useSelectionClear({ onClear: selection.clear })
+
+  return <TableSelectAll label="Select all" onKeyDown={onKeyDown} {...checkbox} />
+}
+
 export function TableSortable(): React.ReactElement {
   const selection = useSelection()
   const sort = useSort({ defaultSort: { column: "amount", direction: "descending" } })
@@ -105,13 +121,13 @@ export function TableSortable(): React.ReactElement {
 
   return (
     <div className="w-full max-w-lg">
-      <div className="overflow-hidden rounded-lg border bg-card text-card-foreground">
+      <div className="overflow-hidden rounded-lg border bg-card text-card-foreground [--table-surface:var(--card)]">
         <Table {...grid.getTableProps()} aria-describedby={hintId}>
           <TableCaption className="sr-only">Invoices</TableCaption>
           <TableHeader>
             <TableRow>
               <TableHead className="w-0 px-1 first:pl-2">
-                <span className="sr-only">Selected</span>
+                <SelectAll selection={selection} />
               </TableHead>
               <SortableHead grid={grid} sort={sort} column="customer">
                 Customer
