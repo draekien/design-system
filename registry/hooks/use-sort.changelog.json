@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-24",
+    "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
+  },
+  {
     "date": "2026-12-20",
     "description": "useSort returns one stable object that does not re-render its owner. Read the sort with useSortValue and each header's direction, headerProps and buttonProps with useSortHeader. Removed sort, getHeaderProps and getButtonProps."
   },

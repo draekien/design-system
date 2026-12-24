@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
+  },
+  {
+    "date": "2026-12-24",
     "description": "Fixed: a focused checkbox draws its focus outline."
   },
   {

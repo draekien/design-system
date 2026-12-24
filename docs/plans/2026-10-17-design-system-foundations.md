@@ -9,6 +9,8 @@ supersedes:
 
 Follows `docs/explorations/2026-10-17-design-system-gap-analysis.md`. The repository owner approved its decisions on 2026-10-17: general-purpose scope with the disclosure and composition rules as the differentiator, DTCG token files as the source of truth, three token tiers, tokens shipped as a registry item, quality gates in CI, a lifecycle with entry criteria, no versioning, and a dated changelog per component.
 
+`meta.status`, `meta.a11yReviewed` and the `beta` and `stable` statuses were removed on 2026-12-24 (draekien/design-system#262). Do not follow the steps below that add them; `docs/contexts/component-lifecycle.md` states the current criteria.
+
 ## Goal
 
 Every registry item installs with the tokens it renders with, every token a component uses comes from one DTCG source, every pull request runs the checks and the accessibility and screenshot tests, and every component carries a status with written entry criteria and a dated changelog. New components wait for this foundation.

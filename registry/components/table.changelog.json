@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
+  },
+  {
+    "date": "2026-12-24",
     "description": "Table takes layout (\"content\" draws each row as a card under 28rem, using each TableCell's label) and density (compact, default or spacious rows). TableHead and TableCell take pinned to stay at the start or end while the table scrolls sideways, and TableCell takes mono. Adds TableSelectAll and TableRowMessage. An unsorted TableSortButton draws up and down chevrons, not an up arrow, and its text no longer centres when it wraps. A footer row is as high as a record row, and a TableRowMessage stays in view while the table scrolls sideways."
   },
   {

@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-24",
+    "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
+  },
+  {
     "date": "2026-12-20",
     "description": "useList takes selection, peek and expansion from useSelection, usePeek and useExpansion in place of their value, default and change options, holds only the active row, and never renders again when they change. Its getters move to per-part hooks that render again only when their own state changes: getRowProps, getRowLinkProps and getPeekTriggerProps to useListRow(list, value)'s rowProps, linkProps and peekTriggerProps; getGroupProps and getGroupTriggerProps to useListGroup(list, value, values)'s groupProps and triggerProps; getPeekProps to useListPeek(list). list.selection, list.peek and list.expansion are removed; collapse a group through list.setExpanded. A state left out turns off its keys and leaves its shortcuts out of aria-keyshortcuts, and a row's aria-expanded is set only while the list has a peek."
   },
