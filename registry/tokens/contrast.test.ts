@@ -41,6 +41,25 @@ describe("control edge contrast on a tinted row", () => {
   })
 })
 
+describe("status colour contrast", () => {
+  it.each(["info", "success", "warning", "error"])(
+    "draws %s text at least 4.5:1 on its fill, the background and a card in both themes",
+    (status) => {
+      for (const theme of [themes.light, themes.dark]) {
+        for (const surface of [status, "background", "card"]) {
+          const text = theme[`${status}-foreground`]
+          const behind = theme[surface]
+          if (!text || !behind) {
+            throw new Error(`${status}-foreground or ${surface} is not an opaque OKLCH colour.`)
+          }
+
+          expect(contrastRatio(text, behind)).toBeGreaterThanOrEqual(4.5)
+        }
+      }
+    }
+  )
+})
+
 describe("readThemes", () => {
   it("throws rather than reading a missing dark block as the light values", () => {
     expect(() => readThemes(":root {\n  --card: oklch(1 0 0);\n}")).toThrow(".dark")

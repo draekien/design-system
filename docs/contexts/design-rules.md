@@ -269,6 +269,8 @@ Every error or refusal states what went wrong, then how the caller fixes it; apo
 
 Draw surfaces in neutrals that may carry the accent's hue at chroma 0.04 or less, plus one full-chroma accent; the accent marks only what can be acted on, and a hovered or selected state may carry a hue within 30° of the accent at chroma 0.04 or less. A person's picture, a photo or one generated from a seed, is exempt and may carry any hue at chroma 0.11 or less. This follows the Von Restorff Effect. Stories: every story.
 
+Four status colours, info, success, warning and error, mark the state of a message or verdict, always beside its symbol and word. They never mark what can be acted on. This is this design system's own decision. Stories: every story.
+
 Syntax highlighting in a code block is the one exception to monochrome. Stories: none; it governs the docs site's Code views, the one rule kept without a story.
 
 Every mouse interaction has a keyboard route; every hit area is at least 24×24px. The minimum follows Fitts's Law; the 24px figure is from the Primer designer checklist. Stories: every story.
@@ -288,7 +290,7 @@ Each row checks one law from Laws of UX against the rule it backs: the micro tes
 | Chunking | Grouping and nesting: the group header | A group header holds the group's name and record count, and in a table its column sums. | Collapse every group: each still shows its name and count, and in a table its sums. |
 | Hick's Law | Selecting records: the selection bar | A bar or `CardAside` shows at most two actions, then a menu. | No bar, row or card on the page shows more than two actions outside a menu; a segmented group or select that picks one value counts as one control. |
 | Fitts's Law | Rules adopted without a component yet: hit areas | Every control's hit area is at least 24×24px. | At the narrowest width with a coarse pointer, no two hit areas overlap. |
-| Von Restorff Effect | Rules adopted without a component yet: one accent colour | The accent colour appears at full chroma only on a part that can be acted on, or on the focus ring. | Every element in a screenshot of the page with chroma above 0.04 can be acted on, or is a person's picture. |
+| Von Restorff Effect | Rules adopted without a component yet: one accent colour | The accent colour appears at full chroma only on a part that can be acted on, or on the focus ring; a status colour appears only beside its symbol and word. | Every element in a screenshot of the page with chroma above 0.04 can be acted on, is a person's picture, or is a status mark beside its symbol and word. |
 | Doherty Threshold | Loading, results and help: loading | Render the component in its `loading` fixture state: every rank 1 and 2 slot has a placeholder, and a pressed control shows its pending state. | Switch the lockup from `loading` to `loaded`: no part moves. |
 | Peak-End Rule | Loading, results and help: results | Run each action: success names what changed and how many; failure follows the error rule. | After each action its result shows on the surface it started from. |
 | Paradox of the Active User | Loading, results and help: help | Every icon-only control has a tooltip naming its action, and its key when it has one. | The story's primary action completes with no link to a separate guide. |

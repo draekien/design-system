@@ -13,6 +13,14 @@ colors:
   muted-ink: "oklch(0.49 0.012 286)"
   hairline: "oklch(0.925 0.003 286)"
   control-edge: "oklch(0.62 0.012 286)"
+  info: "oklch(0.945 0.03 250)"
+  info-foreground: "oklch(0.48 0.11 255)"
+  success: "oklch(0.95 0.045 155)"
+  success-foreground: "oklch(0.46 0.09 155)"
+  warning: "oklch(0.955 0.055 88)"
+  warning-foreground: "oklch(0.49 0.095 68)"
+  error: "oklch(0.945 0.03 18)"
+  error-foreground: "oklch(0.5 0.14 22)"
   streak-white: "oklch(1 0 0 / 28%)"
   state-hover: "oklch(0.145 0 0 / 4%)"
   state-active: "oklch(0.145 0 0 / 7%)"
@@ -247,7 +255,7 @@ Four principles decide any case no rule covers, in this order, and the reading t
 
 Clear overrules Quiet: a unit, a state's word or an action's name is never hidden to draw less.
 
-The palette is monochrome with a single accent, Signal Orange by default, that marks only what can be acted on. Density is high: 44px rows, 10–14px type, no line between rows and no decorative fills, so a list of hundreds of records stays scannable. Depth is flat; only layers that float above the page (hover cards, menus, the list peek card, the table peek panel and toasts) cast a shadow.
+The palette is monochrome with a single accent, Signal Orange by default, that marks only what can be acted on, and four status colours for messages and verdicts. Density is high: 44px rows, 10–14px type, no line between rows and no decorative fills, so a list of hundreds of records stays scannable. Depth is flat; only layers that float above the page (hover cards, menus, the list peek card, the table peek panel and toasts) cast a shadow.
 
 **Key Characteristics:**
 - Quiet, Clear, Precise and Sleek, in that order, decide what the rules do not.
@@ -261,7 +269,7 @@ The palette is monochrome with a single accent, Signal Orange by default, that m
 
 ## Colors
 
-Monochrome neutrals with a faint cool cast, plus one accent derived from a seed colour; the default seed is Signal Orange.
+Monochrome neutrals with a faint cool cast, plus one accent derived from a seed colour (the default seed is Signal Orange) and four pastel status colours.
 
 ### Seed
 A consumer sets `--seed` to any CSS colour, and `--primary`, `--ring`, `--primary-foreground` and the neutrals derive from it at runtime with CSS relative colour (`registry/tokens/derive.ts`, generated into `registry/styles/seed.gen.css`). With no `--seed` set, the seed is Signal Orange (`{colors.signal-orange}`), so the default theme is unchanged.
@@ -291,6 +299,13 @@ The values below are the default seed's results.
 - **Alert Red** (`{colors.alert-red}`): destructive actions and invalid inputs only.
 - **Streak White** (`{colors.streak-white}`, the same in dark mode): the hero button's streak, blended soft-light over Signal Orange, and the sheen on a shiny generated picture; never a fill or text.
 
+### Status
+Four pastel fills, each with a `-foreground` for the text, symbol and edge on it. The foreground is at least 4.5:1 on its fill, on Paper and on Sheet in both themes. Dark mode swaps to a fill at lightness 0.29 to 0.30 and a foreground at 0.83 to 0.87. They do not follow `--seed`, a preset, a mood or a harmony.
+- **Info** (`{colors.info}`, `{colors.info-foreground}`): information that asks nothing of the reader.
+- **Success** (`{colors.success}`, `{colors.success-foreground}`): something worked, or a recommended example.
+- **Warning** (`{colors.warning}`, `{colors.warning-foreground}`): something needs care.
+- **Error** (`{colors.error}`, `{colors.error-foreground}`): something failed, or an example to avoid. A destructive action or an invalid input stays Alert Red.
+
 ### Generated art
 A person with no picture gets one generated from a seed string, such as their id. `artPalette(seed)` and `artCover(seed)` in `registry/lib/generated-art.ts` return a tier and the style `--art-hue-1`, `--art-hue-2` and `--art-hue-3`; spread it on an element marked `data-art`, and the art colours below draw in those hues at chroma 0.11. Most seeds draw one hue; 1 in 8 draw two, the third hue turned 60°; 1 in 256 draw three, 60° apart. No hue lands on a yellow from 75° to 115°: a hue there moves 41° past it. Outside `data-art` the art colours fall back to zinc greys. `registry/tokens/derive.ts` (`art` recipe) generates the rules into `registry/styles/seed.gen.css`.
 - **Art Avatar Start, Mid, End** (`{colors.art-avatar-start}`, `{colors.art-avatar-mid}`, `{colors.art-avatar-end}`; dark mode lightness 0.5, 0.42, 0.34): the stops of a generated avatar's 135° gradient. Initials on it in black or white clear 4.5:1 at every hue.
@@ -298,7 +313,9 @@ A person with no picture gets one generated from a seed string, such as their id
 - **Art Tone 1, 2, 3** (`{colors.art-tone-1}` to `{colors.art-tone-3}`; dark mode lightness 0.33, 0.42, 0.52): a cover's shapes from least to most emphasis; light mode gets darker with emphasis, dark mode lighter. A cover draws one of four patterns: hills, contours, dots or waves.
 
 ### Named Rules
-**The Act-Only Accent Rule.** Neutrals may carry the accent's hue at chroma 0.04 or less; full chroma appears only on something the caller can act on, or on the focus ring. A person's picture, a photo or one generated from a seed, is exempt and may carry any hue at chroma 0.11 or less. A status, a count or a heading is never drawn in the accent. With the default seed the accent is Signal Orange.
+**The Act-Only Accent Rule.** Neutrals may carry the accent's hue at chroma 0.04 or less; full chroma appears only on something the caller can act on, on the focus ring, or on a status mark. A person's picture, a photo or one generated from a seed, is exempt and may carry any hue at chroma 0.11 or less. A status, a count or a heading is never drawn in the accent. With the default seed the accent is Signal Orange.
+
+**The Status Colour Rule.** Info, success, warning and error mark the state of a message or verdict, always beside its symbol and word. They never mark what can be acted on.
 
 **The No-Colour-Alone Rule.** A state is carried by a shape and a word (the status's filled, half or hollow dot and its name), so it reads in greyscale and to colour-blind callers. The word is drawn beside the shape or disclosed by it: a dot drawn alone keeps its word in the accessible name, shows it in a preview card on hover, and peek or the record's page reaches it by keyboard.
 

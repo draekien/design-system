@@ -20,7 +20,11 @@
   --color-card-foreground: var(--card-foreground);
   --color-control-border: var(--control-border);
   --color-destructive: var(--destructive);
+  --color-error: var(--error);
+  --color-error-foreground: var(--error-foreground);
   --color-foreground: var(--foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
   --color-input: var(--input);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
@@ -34,6 +38,10 @@
   --color-state-active: var(--state-active);
   --color-state-hover: var(--state-hover);
   --color-streak: var(--streak);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);

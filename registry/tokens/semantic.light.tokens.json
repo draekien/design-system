@@ -335,6 +335,38 @@
             }
           }
         }
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{color.blue.100}"
+      },
+      "info-foreground": {
+        "$type": "color",
+        "$value": "{color.blue.700}"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{color.green.100}"
+      },
+      "success-foreground": {
+        "$type": "color",
+        "$value": "{color.green.700}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{color.amber.100}"
+      },
+      "warning-foreground": {
+        "$type": "color",
+        "$value": "{color.amber.700}"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{color.red.100}"
+      },
+      "error-foreground": {
+        "$type": "color",
+        "$value": "{color.red.700}"
       }
     }
   }
