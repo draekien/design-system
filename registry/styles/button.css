@@ -1,10 +1,9 @@
-@keyframes button-shimmer {
-  0% {
-    translate: var(--button-shimmer-from) 0;
+@keyframes button-progress {
+  from {
+    translate: -100% 0;
   }
-  75%,
-  100% {
-    translate: 0 0;
+  to {
+    translate: 250% 0;
   }
 }
 
@@ -97,69 +96,52 @@
     }
   }
   [data-loading] > [data-slot="button-content"] {
-    --button-shimmer-base: color-mix(in oklab, currentColor 55%, transparent);
-    --button-shimmer-band: currentColor;
-    --button-shimmer-angle: 102deg;
-    position: relative;
+    -webkit-text-fill-color: currentColor;
+    background: none;
+    animation: none;
   }
-  [data-loading]
-    > [data-slot="button-content"]:has([data-slot="button-shimmer-label"]:not(:empty)) {
-    -webkit-text-fill-color: transparent;
-  }
-  [data-slot="button-shimmer"] {
+  [data-slot="button-progress"] {
     position: absolute;
+    right: var(--button-progress-inset, calc(var(--spacing) * 1.5));
+    bottom: var(--button-progress-bottom, calc(var(--spacing) * 0.5));
+    left: var(--button-progress-inset, calc(var(--spacing) * 1.5));
+    height: calc(var(--spacing) * 0.5);
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: calc(var(--spacing) * 0.5);
+  }
+  [data-variant="inline"] > [data-slot="button-progress"] {
+    top: calc(50% + 0.375em + 4px);
+    right: 0;
+    bottom: auto;
+    left: 0;
+    height: calc(var(--spacing) * 0.25);
+    border-radius: 0;
+  }
+  [data-slot="button-progress"]::before,
+  [data-slot="button-progress"]::after {
+    position: absolute;
+    content: "";
+    background: currentColor;
+  }
+  [data-slot="button-progress"]::before {
     inset: 0;
-    overflow: clip;
+    opacity: 0.25;
   }
-  [data-slot="button-shimmer-window"] {
-    --button-shimmer-from: -75%;
-    position: absolute;
+  [data-variant="inline"] > [data-slot="button-progress"]::before {
+    opacity: 0.15;
+  }
+  [data-slot="button-progress"]::after {
     inset-block: 0;
     left: 0;
-    width: 400%;
-    isolation: isolate;
-    animation: button-shimmer var(--transition-duration-shimmer) linear infinite;
+    width: 40%;
+    animation: button-progress var(--transition-duration-progress) var(--ease-in-out) infinite;
   }
-  [data-slot="button-shimmer-base"],
-  [data-slot="button-shimmer-band"] {
-    position: absolute;
-    inset: 0;
-  }
-  [data-slot="button-shimmer-base"] {
-    -webkit-text-fill-color: var(--button-shimmer-base);
-    mask-image: linear-gradient(
-      var(--button-shimmer-angle),
-      #000 30%,
-      transparent 45% 55%,
-      #000 70%
-    );
-  }
-  [data-slot="button-shimmer-band"] {
-    -webkit-text-fill-color: var(--button-shimmer-band);
-    mix-blend-mode: plus-lighter;
-    mask-image: linear-gradient(
-      var(--button-shimmer-angle),
-      transparent 30%,
-      #000 45% 55%,
-      transparent 70%
-    );
-  }
-  [data-slot="button-shimmer-label"] {
-    --button-shimmer-from: 300%;
-    position: absolute;
-    inset-block: 0;
-    left: 0;
-    width: 25%;
-    animation: button-shimmer var(--transition-duration-shimmer) linear infinite;
-  }
-  [data-slot="button-shimmer-label"] * {
-    text-decoration-color: transparent !important;
-    background: none !important;
-    border-color: transparent !important;
-    box-shadow: none !important;
-  }
-  [data-slot="button-shimmer-label"] :is(svg, img, picture, video, canvas) {
-    visibility: hidden !important;
+  @media (forced-colors: active) {
+    [data-slot="button-progress"]::before,
+    [data-slot="button-progress"]::after {
+      background: CanvasText;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     [data-slot="button-disk"] {
@@ -173,19 +155,9 @@
     [data-loading] > [data-slot="button-content"] {
       background: none;
     }
-    [data-slot="button-shimmer"] {
-      display: block;
-    }
-    [data-slot="button-shimmer-window"],
-    [data-slot="button-shimmer-label"] {
-      width: 100%;
+    [data-slot="button-progress"]::after {
+      translate: 75% 0;
       animation: none;
-    }
-    [data-slot="button-shimmer-base"] {
-      mask-image: linear-gradient(90deg, #000 25%, transparent);
-    }
-    [data-slot="button-shimmer-band"] {
-      mask-image: linear-gradient(90deg, transparent 25%, #000);
     }
   }
   [data-slot="button"][data-pressed] {
@@ -261,20 +233,6 @@
       --button-disk: oklch(from currentColor clamp(0, (0.6 - l) * 1000, 1) 0 0);
       --button-disk-opacity: 0.24;
     }
-    [data-loading] > [data-slot="button-content"] {
-      --button-shimmer-base: oklch(from currentColor min(l, 0.7) c h);
-      --button-shimmer-band: oklch(from currentColor calc(min(l, 0.7) + 0.3) c h);
-    }
-  }
-  [data-slot="button"][data-variant="filled"][data-color="destructive"][data-loading]
-    > [data-slot="button-content"] {
-    --button-shimmer-base: currentColor;
-    --button-shimmer-band: color-mix(in oklab, currentColor 85%, var(--color-destructive));
-  }
-  [data-slot="button"][data-variant="ghost"][data-color="destructive"][data-loading]
-    > [data-slot="button-content"] {
-    --button-shimmer-base: currentColor;
-    --button-shimmer-band: color-mix(in oklab, currentColor 70%, var(--color-foreground));
   }
   [data-slot="button"][data-variant="filled"][data-color="destructive"]
     > [data-slot="hold-button-fill"] {

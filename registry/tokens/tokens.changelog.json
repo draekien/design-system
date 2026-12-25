@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-25",
+    "description": "Breaking: the shimmer duration (2000ms) is replaced by progress (1400ms). Replace duration-shimmer with duration-progress. Adds --ease-in-out."
+  },
+  {
+    "date": "2026-12-25",
     "description": "Changed: --destructive is a deeper red in light, oklch(0.49 0.208 27.5), so destructive text is 4.5:1 or higher on the page, a card, a muted highlight and a hovered row. Add tokens again to update an installed copy."
   },
   {

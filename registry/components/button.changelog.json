@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-25",
+    "description": "Changed: a loading button draws a bar along its bottom edge instead of shimmering its label, and holds its label in the DOM once. Add tokens and button again to update an installed copy."
+  },
+  {
+    "date": "2026-12-25",
     "description": "Breaking: variant and color are separate props. Replace variant=\"primary\" with no prop, variant=\"secondary\" with color=\"secondary\" and variant=\"destructive\" with color=\"destructive\". CSS that selects those data-variant values selects data-variant=\"filled\" with data-color."
   },
   {

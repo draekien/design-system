@@ -77,19 +77,6 @@ describe.each(["button", "card"])("%s.css", (name) => {
     expect(JSON.stringify(stylesheet)).not.toContain("background-clip")
   })
 
-  it("overrides the reduced motion declarations an earlier install left behind", () => {
-    if (name === "button") {
-      expect(stylesheet).toMatchObject({
-        "@layer components": {
-          "@media (prefers-reduced-motion: reduce)": {
-            '[data-loading] > [data-slot="button-content"]': { background: "none" },
-            '[data-slot="button-shimmer"]': { display: "block" },
-          },
-        },
-      })
-    }
-  })
-
   it("animates and transitions only properties the compositor runs without layout or paint", () => {
     const animated = Object.entries(stylesheet)
       .filter(([selector]) => selector.startsWith("@keyframes"))
@@ -106,12 +93,65 @@ describe.each(["button", "card"])("%s.css", (name) => {
 })
 
 describe("button.css", () => {
-  it("moves the streak with a transition, so it also eases out when hover ends", () => {
-    const [stylesheet] = parseBlock(
-      readFileSync(join(import.meta.dirname, "button.css"), "utf8"),
-      0
-    )
+  const [stylesheet] = parseBlock(readFileSync(join(import.meta.dirname, "button.css"), "utf8"), 0)
 
+  it("holds the loading segment still under reduced motion", () => {
+    expect(stylesheet).toMatchObject({
+      "@layer components": {
+        "@media (prefers-reduced-motion: reduce)": {
+          '[data-slot="button-progress"]::after': { animation: "none", translate: "75% 0" },
+        },
+      },
+    })
+  })
+
+  it("starts and ends the loading segment off the track, so the loop restarts unseen", () => {
+    expect(stylesheet).toMatchObject({
+      "@keyframes button-progress": {
+        from: { translate: "-100% 0" },
+        to: { translate: "250% 0" },
+      },
+    })
+  })
+
+  it("overrides the label shimmer an earlier install left behind", () => {
+    expect(stylesheet).toMatchObject({
+      "@layer components": {
+        '[data-loading] > [data-slot="button-content"]': {
+          "-webkit-text-fill-color": "currentColor",
+          background: "none",
+          animation: "none",
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          '[data-loading] > [data-slot="button-content"]': { background: "none" },
+        },
+      },
+    })
+  })
+
+  it("offsets the inline bar by the underline's fixed 4px, whatever the spacing", () => {
+    expect(stylesheet).toMatchObject({
+      "@layer components": {
+        '[data-variant="inline"] > [data-slot="button-progress"]': {
+          top: "calc(50% + 0.375em + 4px)",
+        },
+      },
+    })
+  })
+
+  it("draws the loading bar in forced colours", () => {
+    expect(stylesheet).toMatchObject({
+      "@layer components": {
+        "@media (forced-colors: active)": {
+          '[data-slot="button-progress"]::before, [data-slot="button-progress"]::after': {
+            background: "CanvasText",
+          },
+        },
+      },
+    })
+  })
+
+  it("moves the streak with a transition, so it also eases out when hover ends", () => {
     expect(stylesheet).toMatchObject({
       "@layer components": {
         "@media (pointer: fine) and (prefers-reduced-motion: no-preference)": {

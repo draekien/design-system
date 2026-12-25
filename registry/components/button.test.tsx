@@ -126,6 +126,40 @@ describe("Button", () => {
     expect(onMount).toHaveBeenCalledOnce()
   })
 
+  it("draws one copy of its label while loading, beside a bar hidden from screen readers", () => {
+    render(<Button loading>Send reminder</Button>)
+
+    const bar = screen.getByRole("button").querySelector("[data-slot=button-progress]")
+
+    expect(screen.getAllByText("Send reminder")).toHaveLength(1)
+    expect(bar?.getAttribute("aria-hidden")).toBe("true")
+  })
+
+  it("hides an inline button's underline while loading, so the bar is its only line", () => {
+    render(
+      <Button variant="inline" loading>
+        Retry lines
+      </Button>
+    )
+
+    expect(screen.getByRole("button").className).toContain("data-loading:no-underline")
+  })
+
+  it.each([
+    <Button key="sm" size="sm" loading aria-label="Retry" />,
+    <Button key="icon-sm" size="icon-sm" loading aria-label="Retry" />,
+  ])("drops the loading bar to the bottom edge at a 24px size (%#)", (button) => {
+    render(button)
+
+    expect(screen.getByRole("button").className).toContain("[--button-progress-bottom:1px]")
+  })
+
+  it("draws the bar only while loading", () => {
+    render(<Button>Send reminder</Button>)
+
+    expect(screen.getByRole("button").querySelector("[data-slot=button-progress]")).toBeNull()
+  })
+
   it("is skipped by Tab while disabled", async () => {
     render(
       <>

@@ -1635,19 +1635,10 @@ for (const scheme of ["light", "dark"]) {
             paintBehind()
             const behind = luminance()
             const label = button.querySelector("[data-slot=button-content]") ?? button
-            const inks = [
-              ...button.querySelectorAll(
-                "[data-slot=button-shimmer-base], [data-slot=button-shimmer-band]"
-              ),
-            ].map((copy) => getComputedStyle(copy).webkitTextFillColor)
-            const ratio = Math.min(
-              ...(inks.length === 0 ? [getComputedStyle(label).color] : inks).map((colour) => {
-                paintBehind()
-                paint(colour, 1)
-                const ink = luminance()
-                return (Math.max(ink, behind) + 0.05) / (Math.min(ink, behind) + 0.05)
-              })
-            )
+            paintBehind()
+            paint(getComputedStyle(label).color, 1)
+            const ink = luminance()
+            const ratio = (Math.max(ink, behind) + 0.05) / (Math.min(ink, behind) + 0.05)
             const state = [...button.attributes].map((attribute) => attribute.name).join(" ")
             return ratio < 4.5 ? [`${ratio.toFixed(2)} ${state}`] : []
           })

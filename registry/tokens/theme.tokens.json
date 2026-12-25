@@ -501,10 +501,10 @@
           "unit": "ms"
         }
       },
-      "shimmer": {
+      "progress": {
         "$type": "duration",
         "$value": {
-          "value": 2000,
+          "value": 1400,
           "unit": "ms"
         }
       }
@@ -522,6 +522,10 @@
       "out": {
         "$type": "cubicBezier",
         "$value": [0, 0, 0.2, 1]
+      },
+      "in-out": {
+        "$type": "cubicBezier",
+        "$value": [0.4, 0, 0.2, 1]
       }
     },
     "z-index": {

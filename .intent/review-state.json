@@ -3,40 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "17f94ca4de9fece91e94dab5c0bc6fc6e02b3a1da08cad5519b6d71e74e0bd8a",
+      "fingerprint": "25d05e88ad48ee1d3ed78107e8a47d9cf06b1aaf6228b2010fde7681e31bf8ee",
       "snapshot": {
-        "DESIGN.md": "90249b6896bdff8ab83beb3e384f0a02b247ae5a843667517648efca32b83d56",
+        "DESIGN.md": "8f05f7937f06212faf2ed295ad58fc8049fdd410d6166bb39f33bb1731b117fb",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "3a3d9d45491145b68d8ffa90c7cdca42d759e6a0c86786926b769c27a5e9c6b8",
-        "registry/registry.json": "9b422a7c0b46e3e4cd99c9a301ad9abbd97ab28e6602eef128cc972b7ae91571",
+        "registry/registry.json": "88a610f617c9daa58d2bddd1c1a46af54b4c9ac3420efc57472db825bc648668",
         "skills/using-design-system/SKILL.md": "1d04f9b707c2c4f0a348f3d03643cfea77df100ce97112cb72010c485846fe18",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "8a5a6a0b1219d62207eee76f559cdada61cec851",
+      "head": "5206a844d500d49385bcff7aca0b5b712eb3661c",
       "outcome": "no-change",
-      "reason": "The light destructive red is deeper, a filled destructive button deepens while asking, and docs pages changed. The guidance names no colour value, contrast figure or asking treatment, and keeps the rule that destructive is for destructive actions and invalid inputs.",
+      "reason": "The loading bar's travel starts and ends off its track. The guidance names no button animation.",
       "evidence": [
-        "Changed: DESIGN.md, registry/registry.json at 8a5a6a0b1219d62207eee76f559cdada61cec851"
+        "DESIGN.md changes only the Button Loading bullet; registry.json changes only the button item's keyframes"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "44f465247c53150041b358e5c45eedaf63b0c36a2d8065b76c754f92dbcb6de1",
+      "fingerprint": "9699f57574edec59e7606655aea3e563bffe7d94907c25d7f3d2500816940245",
       "snapshot": {
-        "DESIGN.md": "90249b6896bdff8ab83beb3e384f0a02b247ae5a843667517648efca32b83d56",
+        "DESIGN.md": "8f05f7937f06212faf2ed295ad58fc8049fdd410d6166bb39f33bb1731b117fb",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "f8a49f0a36e9b81c437f18b6c8754e24adf604aef34c5594fde822f1df268051",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "3a3d9d45491145b68d8ffa90c7cdca42d759e6a0c86786926b769c27a5e9c6b8",
-        "registry/registry.json": "9b422a7c0b46e3e4cd99c9a301ad9abbd97ab28e6602eef128cc972b7ae91571",
+        "registry/registry.json": "88a610f617c9daa58d2bddd1c1a46af54b4c9ac3420efc57472db825bc648668",
         "skills/using-design-system/SKILL.md": "1d04f9b707c2c4f0a348f3d03643cfea77df100ce97112cb72010c485846fe18",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "8a5a6a0b1219d62207eee76f559cdada61cec851",
+      "head": "5206a844d500d49385bcff7aca0b5b712eb3661c",
       "outcome": "no-change",
-      "reason": "The light destructive red is deeper, a filled destructive button deepens while asking, and docs pages changed. The guidance names no colour value, contrast figure or asking treatment, and keeps the rule that destructive is for destructive actions and invalid inputs.",
+      "reason": "The loading bar's travel starts and ends off its track. The guidance names no button animation.",
       "evidence": [
-        "Changed: DESIGN.md, registry/registry.json at 8a5a6a0b1219d62207eee76f559cdada61cec851"
+        "DESIGN.md changes only the Button Loading bullet; registry.json changes only the button item's keyframes"
       ]
     },
     "source:.github/workflows/ci.yml": {
