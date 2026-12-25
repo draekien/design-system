@@ -1227,3 +1227,60 @@ it("draws each group's name, uncovered, in the first data column", async ({ page
   ).toBe(true)
   expect((box?.x ?? 0) - (header?.x ?? 0)).toBeLessThan(40)
 })
+
+function touchAreas(page: Page) {
+  return page.locator("[data-slot=button]").evaluateAll((buttons) =>
+    buttons.flatMap((button) => {
+      const box = button.getBoundingClientRect()
+      if (box.height !== 24) {
+        return []
+      }
+      const after = getComputedStyle(button, "::after")
+      const grown = after.content !== "none" && after.position === "absolute"
+      const width = grown ? Number.parseFloat(after.width) : box.width
+      const height = grown ? Number.parseFloat(after.height) : box.height
+      const left = box.left + box.width / 2 - width / 2
+      const top = box.top + box.height / 2 - height / 2
+      return [{ width, height, left, top }]
+    })
+  )
+}
+
+it.describe("with small buttons on a touch screen", () => {
+  it.use({ hasTouch: true, isMobile: true, viewport: { width: 320, height: 844 } })
+
+  it("gives every sm and icon-sm button a hit area of at least 44 by 44px", async ({ page }) => {
+    await page.goto("/playground/components/button/guidelines", { waitUntil: "networkidle" })
+
+    const areas = await touchAreas(page)
+
+    expect(areas.length).toBeGreaterThan(0)
+    expect(areas.filter(({ width, height }) => width < 44 || height < 44)).toEqual([])
+  })
+
+  for (const path of [
+    "/playground/components/button/guidelines",
+    "/playground/components/toast",
+    "/playground/hooks/use-expansion",
+    "/playground/hooks/use-peek",
+    "/playground/hooks/use-store",
+  ]) {
+    it(`keeps small buttons' hit areas apart on ${path}`, async ({ page }) => {
+      await page.goto(path, { waitUntil: "networkidle" })
+
+      const areas = await touchAreas(page)
+      const overlapping = areas.filter((a, index) =>
+        areas
+          .slice(index + 1)
+          .some(
+            (b) =>
+              Math.min(a.left + a.width, b.left + b.width) - Math.max(a.left, b.left) > 0.5 &&
+              Math.min(a.top + a.height, b.top + b.height) - Math.max(a.top, b.top) > 0.5
+          )
+      )
+
+      expect(areas.length).toBeGreaterThan(0)
+      expect(overlapping).toEqual([])
+    })
+  }
+})

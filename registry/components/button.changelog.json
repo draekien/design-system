@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-25",
+    "description": "Fixed: sm and icon-sm buttons have a 44px hit area on a coarse pointer, not 42px."
+  },
+  {
+    "date": "2026-12-25",
+    "description": "Changed: the item docs say how to space a row of sm or icon-sm buttons on a touch screen."
+  },
+  {
     "date": "2026-12-24",
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },

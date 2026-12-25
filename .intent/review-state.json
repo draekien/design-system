@@ -3,26 +3,24 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "c81a31e4bfe8bbe9f9bdf65c11628bdea3c7f58915fb2ea7b79cb4cf4fff8827",
+      "fingerprint": "842ac7b76ade98d42acf5ba4971e8197d14a50ea093f9a534573ef034c3c9f75",
       "snapshot": {
         "DESIGN.md": "486d75a5e11e84439bbeddb16c854a4d8d33a6302a59501519e6c212e048b0ff",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "fb12d64136415aa668aa75cb14d1fa30d1dba1b4dc835702327044dfb96978d5",
-        "registry/registry.json": "ff37efd75e7dc6a768844ef94144f3f2bd48ba22bd9a210fddf2c6ca13e9c934",
+        "registry/registry.json": "565da3564b5fe094e6d63f06bc0a7952aa1533057a7ba8f14334a4d5637904eb",
         "skills/using-design-system/SKILL.md": "1d04f9b707c2c4f0a348f3d03643cfea77df100ce97112cb72010c485846fe18",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "25e5d556bc3fe7d96b9fe83dd6b722d6c29fc97d",
-      "outcome": "updated",
-      "reason": "The skill now states the status colour rule in Composition and accepts a status mark in its Done check.",
+      "head": "3a6957b4cb139da2eb1b99d2cb40f25f495a8e47",
+      "outcome": "no-change",
+      "reason": "The skill names no component spacing wiring; it tells readers to read each item's docs field, which now holds it.",
       "evidence": [
-        "skills/using-design-system/SKILL.md",
-        "docs/contexts/design-rules.md status colour rule",
-        "registry/tokens/contrast.test.ts status colour contrast"
+        "git diff origin/main -- registry/registry.json: one sentence added to the button item's docs field and its meta.critiqued date changed."
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "4b5bc9cf1f0e6d6be4b70523de372ebe1c464bcd1f565c72ea7b7b0bec136a5c",
+      "fingerprint": "203fd26ac2567c3ef8875f23de6b460412b16ffb6a8a03a24f6ad4165cf586b2",
       "snapshot": {
         "DESIGN.md": "486d75a5e11e84439bbeddb16c854a4d8d33a6302a59501519e6c212e048b0ff",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
@@ -30,15 +28,15 @@
         "_artifacts/skill_spec.md": "f8a49f0a36e9b81c437f18b6c8754e24adf604aef34c5594fde822f1df268051",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "fb12d64136415aa668aa75cb14d1fa30d1dba1b4dc835702327044dfb96978d5",
-        "registry/registry.json": "ff37efd75e7dc6a768844ef94144f3f2bd48ba22bd9a210fddf2c6ca13e9c934",
+        "registry/registry.json": "565da3564b5fe094e6d63f06bc0a7952aa1533057a7ba8f14334a4d5637904eb",
         "skills/using-design-system/SKILL.md": "1d04f9b707c2c4f0a348f3d03643cfea77df100ce97112cb72010c485846fe18",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "25e5d556bc3fe7d96b9fe83dd6b722d6c29fc97d",
+      "head": "3a6957b4cb139da2eb1b99d2cb40f25f495a8e47",
       "outcome": "no-change",
-      "reason": "The planning files record no colour rule or token list that the four status tokens change; no skill task is added or removed.",
+      "reason": "No skill scope, task or decision changed; only one item's docs field and critiqued date.",
       "evidence": [
-        "searched _artifacts/ for colour, accent, seed and monochrome: one line, about install order"
+        "git diff origin/main -- registry/registry.json: one sentence added to the button item's docs field and its meta.critiqued date changed."
       ]
     },
     "source:.github/workflows/ci.yml": {

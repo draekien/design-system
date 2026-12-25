@@ -12,7 +12,7 @@ export function UsePeekRecords(): React.ReactElement {
   const peekId = React.useId()
   return (
     <div className="flex flex-col gap-related text-sm">
-      <ul className="flex flex-col gap-related">
+      <ul className="flex flex-col gap-related pointer-coarse:gap-hit-coarse-gap">
         {records.map((record) => (
           <RecordRow key={record.id} peek={peek} peekId={peekId} record={record} />
         ))}

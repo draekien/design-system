@@ -6,8 +6,23 @@ import { Chip } from "@/components/chip.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
 
-export function Row({ children }: { children: React.ReactNode }): React.ReactElement {
-  return <div className="flex flex-wrap items-center justify-center gap-related">{children}</div>
+export function Row({
+  touchTargets = false,
+  children,
+}: {
+  touchTargets?: boolean
+  children: React.ReactNode
+}): React.ReactElement {
+  return (
+    <div
+      className={cn(
+        "flex flex-wrap items-center justify-center gap-related",
+        touchTargets && "pointer-coarse:gap-hit-coarse-gap"
+      )}
+    >
+      {children}
+    </div>
+  )
 }
 
 export function Stack({ children }: { children: React.ReactNode }): React.ReactElement {
@@ -136,7 +151,7 @@ export function ExportIconButton(): React.ReactElement {
 
 export function ChipRow({ variant }: { variant: "ghost" | "outline" }): React.ReactElement {
   return (
-    <Row>
+    <Row touchTargets>
       <Chip>Finance</Chip>
       <Chip>Overdue</Chip>
       <Button variant={variant} size="sm">

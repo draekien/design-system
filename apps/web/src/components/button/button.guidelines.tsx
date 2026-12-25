@@ -320,7 +320,7 @@ export const buttonGuidelines: Guidelines = [
         verdict: "dont",
         caption: "Mixed heights in one group read as two ranks of control.",
         Specimen: () => (
-          <Row>
+          <Row touchTargets>
             <Button variant="outline" size="sm">
               Preview
             </Button>
@@ -528,7 +528,7 @@ export const buttonGuidelines: Guidelines = [
   {
     id: "width",
     title: "Width and touch",
-    body: "On a touch screen, md, icon and hero buttons grow to full touch size.",
+    body: "On a touch screen, every button takes a full-height touch area.",
     options: [],
     examples: [
       {
@@ -562,8 +562,16 @@ export const buttonGuidelines: Guidelines = [
       },
       {
         verdict: "caution",
-        caption: "sm and icon-sm have a smaller touch area than the other sizes.",
-        Specimen: () => <ExportButton size="sm" />,
+        caption:
+          "The touch areas of sm and icon-sm reach past their edges, so a touch screen needs a wider gap.",
+        Specimen: () => (
+          <Row touchTargets>
+            <ExportButton size="sm" />
+            <Button variant="outline" size="sm">
+              Share
+            </Button>
+          </Row>
+        ),
       },
     ],
   },

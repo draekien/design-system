@@ -26,7 +26,7 @@ const toasts = [
 function AddButtons(): React.ReactElement {
   const manager = useToastManager()
   return (
-    <div className="flex flex-wrap gap-related">
+    <div className="flex flex-wrap gap-related pointer-coarse:gap-hit-coarse-gap">
       {toasts.map((toast) => (
         <Button key={toast.type} variant="outline" size="sm" onClick={() => manager.add(toast)}>
           Show {toast.type}

@@ -12,7 +12,7 @@ export function UseStoreRecords(): React.ReactElement {
   const [pinned] = React.useState(() => createStore<string | null>(null))
   return (
     <div className="flex flex-col gap-related text-sm">
-      <ul className="flex flex-col gap-related">
+      <ul className="flex flex-col gap-related pointer-coarse:gap-hit-coarse-gap">
         {records.map((record) => (
           <PinButton key={record.id} pinned={pinned} record={record} />
         ))}
