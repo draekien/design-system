@@ -1,6 +1,7 @@
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Link } from "@tanstack/react-router"
+import { ButtonLink } from "@workspace/registry/components/button.tsx"
 import * as React from "react"
 import { cn } from "@/lib/cn.ts"
 import { recordListLockup } from "../lockups/lockups.ts"
@@ -72,23 +73,13 @@ export function PlaygroundIndex(): React.ReactElement {
               <dt className="text-muted-foreground">Data</dt>
               <dd>Sample records, or random records</dd>
             </dl>
-            <Link
-              to="/playground/lockups/record-list"
-              data-slot="button"
-              data-variant="primary"
-              className={cn(
-                "relative isolate mt-auto inline-flex min-h-9 items-center gap-2 self-start rounded-lg bg-primary px-4 font-semibold text-primary-foreground text-sm shadow-[0_1px_0_rgb(255_255_255/0.25)_inset,0_4px_12px_-4px_color-mix(in_oklab,var(--primary)_55%,transparent)]",
-                focusRing
-              )}
+            <ButtonLink
+              render={<Link to="/playground/lockups/record-list" />}
+              className="mt-auto self-start"
             >
               Open the list
-              <HugeiconsIcon
-                icon={ArrowRight02Icon}
-                size={16}
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-            </Link>
+              <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" aria-hidden="true" />
+            </ButtonLink>
           </div>
           <div className="flex h-80 border-t bg-muted/50 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[16px_16px] p-3 lg:h-auto lg:min-h-80 lg:border-t-0 lg:border-l">
             <CanvasFrame

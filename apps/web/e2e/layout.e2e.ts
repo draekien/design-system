@@ -1421,3 +1421,118 @@ for (const scheme of ["light", "dark"]) {
     expect(nested).toBe(alone)
   })
 }
+
+it("lights the surface of a bordered or filled button", async ({ page }) => {
+  await page.goto("/playground/components/button/specifications", { waitUntil: "networkidle" })
+  const read = (variant: string) =>
+    page
+      .locator(`[data-slot=button][data-variant=${variant}]:visible`)
+      .first()
+      .evaluate((button) => {
+        const style = getComputedStyle(button)
+        return {
+          edged: style.boxShadow.includes("inset"),
+          sheen: style.backgroundImage.startsWith("linear-gradient"),
+        }
+      })
+
+  for (const variant of ["primary", "secondary", "hero"]) {
+    expect(await read(variant), variant).toEqual({ edged: true, sheen: true })
+  }
+  for (const variant of ["outline", "destructive"]) {
+    expect(await read(variant), variant).toEqual({ edged: true, sheen: false })
+  }
+  for (const variant of ["ghost", "inline"]) {
+    expect(await read(variant), variant).toEqual({ edged: false, sheen: false })
+  }
+  await expect(
+    page.locator("[data-slot=button][data-variant=secondary]:visible").first()
+  ).toHaveCSS("background-origin", "border-box")
+})
+
+for (const motion of ["no-preference", "reduce"] as const) {
+  it(`shades the pressed edge nearest the pointer with motion ${motion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: motion })
+    await page.goto("/playground/components/button", { waitUntil: "networkidle" })
+    const button = page.locator("[data-slot=button][data-variant=primary]:visible").first()
+    await button.scrollIntoViewIfNeeded()
+    const bounds = await button.boundingBox()
+    if (bounds === null) {
+      throw new Error("The primary button is not on screen.")
+    }
+
+    await page.mouse.move(bounds.x + bounds.width - 2, bounds.y + bounds.height / 2)
+    await page.mouse.down()
+
+    await expect(button).toHaveCSS("box-shadow", /-[\d.]+px 0px 3px 0px inset/)
+    await expect(button).toHaveCSS("transform", "none")
+    const disk = button.locator("[data-slot=button-disk]")
+    if (motion === "reduce") {
+      await expect(disk).toBeHidden()
+    } else {
+      await expect(disk).toBeVisible()
+    }
+
+    await page.mouse.up()
+    await expect(button).not.toHaveCSS("box-shadow", /0px 3px 0px inset/)
+  })
+}
+
+it("stays on the guidelines when a specimen link is clicked", async ({ page }) => {
+  await page.goto("/playground/components/button/guidelines", { waitUntil: "networkidle" })
+  const links = page.getByRole("link", { name: "View records" })
+  const count = await links.count()
+  expect(count).toBeGreaterThan(0)
+  for (let index = 0; index < count; index++) {
+    await links.nth(index).click()
+    await page.waitForTimeout(300)
+    await expect(page).toHaveURL(/\/button\/guidelines/)
+  }
+})
+
+for (const [theme, ink] of [
+  ["ember", 1],
+  ["iris", 0],
+] as const) {
+  it(`draws a press disk that contrasts with the label under ${theme}`, async ({ page }) => {
+    await page.goto("/playground/components/button", { waitUntil: "networkidle" })
+    await page.evaluate((name) => {
+      document.documentElement.classList.remove("dark")
+      document.documentElement.dataset.theme = name
+    }, theme)
+    const button = page.locator("[data-slot=button][data-variant=primary]:visible").first()
+    await button.hover()
+    await page.mouse.down()
+
+    await expect(button.locator("[data-slot=button-disk]")).toHaveCSS(
+      "background-color",
+      new RegExp(`^oklch\\(${ink} 0 `)
+    )
+  })
+}
+
+it("tints a button pressed with Enter under reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto("/playground/components/button", { waitUntil: "networkidle" })
+  const button = page.locator("[data-slot=button][data-variant=secondary]:visible").first()
+  await button.focus()
+  await page.keyboard.down("Enter")
+
+  await expect
+    .poll(() => button.evaluate((el) => getComputedStyle(el, "::before").opacity))
+    .toBe("0.07")
+})
+
+it("darkens a destructive label while it is pressed in light", async ({ page }) => {
+  await page.goto("/playground/components/button", { waitUntil: "networkidle" })
+  await page.evaluate(() => document.documentElement.classList.remove("dark"))
+  const button = page.locator("[data-slot=button][data-variant=destructive]:visible").first()
+  const fill = () => button.evaluate((el) => getComputedStyle(el).webkitTextFillColor)
+  const rest = await fill()
+  await button.hover()
+  await page.mouse.down()
+
+  await expect.poll(fill).not.toBe(rest)
+  const icon = button.locator("[data-slot=button-content]")
+  await expect.poll(() => icon.evaluate((el) => getComputedStyle(el).color)).toBe(await fill())
+})

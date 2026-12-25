@@ -12,7 +12,7 @@ A rule applies at a single surface and the components inside it, never to a jour
 
 Encode a layout rule through component composition and Base UI capabilities, so the layout the rule forbids cannot be composed from the parts.
 
-Encode a behaviour rule, such as a key binding, as the default of a hook in `registry/hooks`; a component holds no state, effect, or key or pointer handler (ADR 0008).
+Encode a behaviour rule, such as a key binding, as the default of a hook in `registry/hooks`; a component holds no state, effect, or key or pointer handler, except one that draws feedback on the component itself (ADR 0008).
 
 Every part that holds content the consumer supplies is its own exported component that accepts `render`; no part takes another part or an icon through a prop. A string prop is not a part, and a control's own drawing, such as a check mark or a switch's track, is not content.
 
@@ -252,6 +252,22 @@ Check with a hold or a confirm when the label and the surface say everything the
 An icon-only trigger takes neither a hold nor a confirm: where a text-labelled trigger would take one, it opens a popover or a dialog. This is this design system's own decision. Stories: pending-changes.
 
 Never stack one check on another: when a dialog or a popover checks intent, its buttons, and the control that opens it, take neither a hold nor a confirm. This is this design system's own decision. Stories: pending-changes.
+
+## Surfaces
+
+Stories: every story.
+
+A primary, secondary, outline, destructive or hero button has a lit surface at rest: a 1px light edge at the top and a 1px dark edge at the bottom inside its border, and on a filled button a faint light gradient. It casts no shadow. A ghost or inline button has no lit surface. This is this design system's own decision.
+
+## Pressing
+
+Stories: every story.
+
+A button pressed with a pointer draws an inset shadow from its top edge, deepened on the edges nearest the point pressed. A press in the middle 35% of its width or height deepens neither edge on that axis, and a press with Space or Enter deepens no edge. The button does not move or tilt. This is this design system's own decision.
+
+While pressed, a button also draws a disk of one flat colour, which grows from the point pressed until it covers the button and fades after release. The disk contrasts with the label: white under a dark label, black under a light one. A hold button draws no disk, so its fill is the only thing that grows across it. An inline, disabled or loading button has no press effect. This is this design system's own decision.
+
+The press effect ends when the pointer leaves the button, and starts again if the pointer comes back while still held, except on a hold button, whose hold has ended. Under reduced motion a button grows no disk; it keeps the inset shadow and the pressed tint. This is this design system's own decision.
 
 ## Loading, results and help
 

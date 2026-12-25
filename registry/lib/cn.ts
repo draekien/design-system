@@ -62,6 +62,7 @@ export const cn = createCn({
       "duration": [
         {
           "duration": [
+            "disk",
             "hold",
             "quick",
             "shimmer",

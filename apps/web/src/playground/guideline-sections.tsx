@@ -28,6 +28,13 @@ const verdicts: Readonly<
   },
 }
 
+function handleSpecimenClick(event: React.MouseEvent): void {
+  const onLink = event.target instanceof Element && event.target.closest("a") !== null
+  if (onLink && !(event.metaKey || event.ctrlKey || event.shiftKey)) {
+    event.preventDefault()
+  }
+}
+
 function Example({ verdict, caption, Specimen }: GuidelineExample): React.ReactElement {
   const { word, icon, frame, chip } = verdicts[verdict]
   return (
@@ -47,7 +54,9 @@ function Example({ verdict, caption, Specimen }: GuidelineExample): React.ReactE
           <HugeiconsIcon icon={icon} size={14} strokeWidth={2} aria-hidden="true" />
           {word}
         </span>
-        <Specimen />
+        <div className="contents" onClickCapture={handleSpecimenClick}>
+          <Specimen />
+        </div>
       </div>
       <figcaption className="text-pretty text-muted-foreground text-sm">{caption}</figcaption>
     </figure>
@@ -63,7 +72,7 @@ export function GuidelineSections({ guidelines }: { guidelines: Guidelines }): R
             <ul className="flex flex-col gap-section py-3">
               {options.map(({ name, use, Specimen }) => (
                 <li key={name} className="grid items-center gap-related sm:grid-cols-[12rem_1fr]">
-                  <div className="flex text-body">
+                  <div className="flex text-body" onClickCapture={handleSpecimenClick}>
                     <Specimen />
                   </div>
                   <p className="text-pretty text-muted-foreground text-sm">

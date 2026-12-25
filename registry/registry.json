@@ -175,10 +175,14 @@
           "color-info": "var(--info)",
           "color-info-foreground": "var(--info-foreground)",
           "color-input": "var(--input)",
+          "color-lit-edge-bottom": "var(--lit-edge-bottom)",
+          "color-lit-edge-top": "var(--lit-edge-top)",
+          "color-lit-sheen": "var(--lit-sheen)",
           "color-muted": "var(--muted)",
           "color-muted-foreground": "var(--muted-foreground)",
           "color-popover": "var(--popover)",
           "color-popover-foreground": "var(--popover-foreground)",
+          "color-press-shadow": "var(--press-shadow)",
           "color-primary": "var(--primary)",
           "color-primary-foreground": "var(--primary-foreground)",
           "color-ring": "var(--ring)",
@@ -240,6 +244,7 @@
           "text-title--line-height": "1.43",
           "text-title--letter-spacing": "0rem",
           "shadow-popover": "0px 1px 2px rgb(0% 0% 0% / 0.05), 0px 10px 28px -8px rgb(0% 0% 0% / 0.18)",
+          "transition-duration-disk": "250ms",
           "transition-duration-hold": "1200ms",
           "transition-duration-quick": "150ms",
           "transition-duration-shimmer": "2000ms",
@@ -287,10 +292,14 @@
           "info": "oklch(0.945 0.03 250)",
           "info-foreground": "oklch(0.48 0.11 255)",
           "input": "oklch(0.925 0.003 286)",
+          "lit-edge-bottom": "oklch(0 0 0 / 5%)",
+          "lit-edge-top": "oklch(1 0 0 / 22%)",
+          "lit-sheen": "oklch(1 0 0 / 9%)",
           "muted": "oklch(0.967 0.001 286.375)",
           "muted-foreground": "oklch(0.49 0.012 286)",
           "popover": "oklch(1 0 0)",
           "popover-foreground": "oklch(0.145 0 0)",
+          "press-shadow": "oklch(0 0 0 / 20%)",
           "primary": "oklch(0.6895 0.181 45.98)",
           "primary-foreground": "oklch(0.145 0 0)",
           "ring": "oklch(0.64 0.2 40)",
@@ -326,10 +335,14 @@
           "info": "oklch(0.29 0.045 255)",
           "info-foreground": "oklch(0.83 0.07 250)",
           "input": "oklch(1 0 0 / 15%)",
+          "lit-edge-bottom": "oklch(0 0 0 / 10%)",
+          "lit-edge-top": "oklch(1 0 0 / 10%)",
+          "lit-sheen": "oklch(1 0 0 / 5%)",
           "muted": "oklch(0.274 0.006 286.033)",
           "muted-foreground": "oklch(0.705 0.015 286.067)",
           "popover": "oklch(0.21 0.006 285.885)",
           "popover-foreground": "oklch(0.985 0 0)",
+          "press-shadow": "oklch(0 0 0 / 40%)",
           "primary": "oklch(0.6895 0.181 45.98)",
           "primary-foreground": "oklch(0.145 0 0)",
           "ring": "oklch(0.6895 0.181 45.98)",
@@ -1233,6 +1246,11 @@
             "translate": "0 0"
           }
         },
+        "@keyframes button-disk": {
+          "from": {
+            "scale": "0.1"
+          }
+        },
         "@layer components": {
           "[data-slot=\"button\"]:not([data-variant=\"inline\"])::before": {
             "position": "absolute",
@@ -1250,8 +1268,11 @@
               "opacity": "0.04"
             }
           },
-          "[data-slot=\"button\"]:not([data-variant=\"inline\"], [data-disabled]):is( :hover:active, [data-popup-open], :focus-visible:active )::before": {
+          "[data-slot=\"button\"]:not([data-variant=\"inline\"], [data-disabled]):is( :hover:active, [data-popup-open], :focus-visible:active, [data-pressed] )::before": {
             "opacity": "0.07"
+          },
+          ".button-lit-edge": {
+            "box-shadow": "inset 0 1px 0 var(--color-lit-edge-top), inset 0 -1px 0 var(--color-lit-edge-bottom)"
           },
           "[data-slot=\"button-streak\"]": {
             "position": "absolute",
@@ -1354,6 +1375,9 @@
             "visibility": "hidden !important"
           },
           "@media (prefers-reduced-motion: reduce)": {
+            "[data-slot=\"button-disk\"]": {
+              "display": "none"
+            },
             "[data-loading] > [data-slot=\"button-content\"]": {
               "background": "none"
             },
@@ -1371,7 +1395,49 @@
               "mask-image": "linear-gradient(90deg, transparent 25%, #000)"
             }
           },
+          "[data-slot=\"button\"][data-pressed]": {
+            "box-shadow": "inset 0 1px 2px var(--color-press-shadow), inset calc(var(--button-press-x) * -2px) calc(var(--button-press-y) * -1.5px) 3px var(--color-press-shadow)"
+          },
+          "[data-slot=\"button-press\"]": {
+            "position": "absolute",
+            "inset": "-1px",
+            "z-index": "-1",
+            "overflow": "hidden",
+            "pointer-events": "none",
+            "border-radius": "inherit"
+          },
+          "[data-slot=\"button-disk\"]": {
+            "position": "absolute",
+            "background": "var(--button-disk, currentColor)",
+            "border-radius": "50%",
+            "opacity": "var(--button-disk-opacity, 0.08)",
+            "translate": "-50% -50%",
+            "transition": "opacity var(--transition-duration-disk) var(--ease-out)",
+            "animation": "button-disk var(--transition-duration-disk) var(--ease-out) both"
+          },
+          "[data-slot=\"button\"]:not([data-pressed]) [data-slot=\"button-disk\"][data-grown]": {
+            "opacity": "0"
+          },
+          "[data-slot=\"button\"][data-variant=\"destructive\"]": {
+            "--button-disk-opacity": "0.12"
+          },
+          "[data-slot=\"button\"][data-variant=\"destructive\"][data-pressed]:not(.button-disk-light)": {
+            "--button-press-ink": "color-mix(in oklab, var(--color-destructive) 80%, var(--color-foreground))",
+            "-webkit-text-fill-color": "var(--button-press-ink)"
+          },
+          "[data-slot=\"button\"][data-variant=\"destructive\"][data-pressed]:not(.button-disk-light) :is([data-slot=\"button-content\"], svg)": {
+            "color": "var(--button-press-ink)"
+          },
+          "@media (prefers-reduced-motion: no-preference)": {
+            "[data-slot=\"button\"][data-pressed]:has(> [data-slot=\"button-press\"]):not( [data-popup-open] )::before": {
+              "opacity": "0.04"
+            }
+          },
           "@supports (color: oklch(from currentColor l c h))": {
+            "[data-slot=\"button\"][data-variant].button-disk-light": {
+              "--button-disk": "oklch(from currentColor clamp(0, (0.6 - l) * 1000, 1) 0 0)",
+              "--button-disk-opacity": "0.24"
+            },
             "[data-loading] > [data-slot=\"button-content\"]": {
               "--button-shimmer-base": "oklch(from currentColor min(l, 0.7) c h)",
               "--button-shimmer-band": "oklch(from currentColor calc(min(l, 0.7) + 0.3) c h)"
@@ -1379,7 +1445,7 @@
           }
         }
       },
-      "docs": "Install tokens first. Replaces shadcn/ui's Button. Give each surface one primary or hero button. Name an icon-only button with aria-label and wrap it in a tooltip that shows the same words; it takes neither useHoldAction nor useConfirmAction. Set pointer-coarse:gap-hit-coarse-gap on a row holding sm or icon-sm buttons so their touch areas stay apart. Announce the work of a loading button in a polite live region beside it. For an action that cannot be undone, spread useHoldAction or useConfirmAction on it, or open an AlertDialog when a consequence must be stated or there is a choice to make. Put a count or key beside the label in ButtonAddon, as a direct child so it stays while the button asks or is held; pass a Figure the page's locale when the page renders on the server. Render a link that looks like a button with ButtonLink. Playground: https://design-system.wpei.me/playground/components/button",
+      "docs": "Install tokens first. Replaces shadcn/ui's Button. Give each surface one primary or hero button. Name an icon-only button with aria-label and wrap it in a tooltip that shows the same words; it takes neither useHoldAction nor useConfirmAction. Set pointer-coarse:gap-hit-coarse-gap on a row holding sm or icon-sm buttons so their touch areas stay apart. Announce the work of a loading button in a polite live region beside it. For an action that cannot be undone, spread useHoldAction or useConfirmAction on it, or open an AlertDialog when a consequence must be stated or there is a choice to make. Put a count or key beside the label in ButtonAddon, as a direct child so it stays while the button asks or is held; pass a Figure the page's locale when the page renders on the server. Render a link that looks like a button with ButtonLink. Button and ButtonLink deepen their inset shadow towards a press and spread a disk from it; an element styled with buttonClass gets neither. Playground: https://design-system.wpei.me/playground/components/button",
       "meta": {
         "critiqued": "2026-12-25"
       }

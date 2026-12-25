@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
-import { render, screen } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import * as React from "react"
 import { describe, expect, it, vi } from "vitest"
@@ -150,22 +150,40 @@ describe("Button", () => {
   })
 })
 
+const hold = {
+  kind: "hold",
+  verb: "send",
+  question: "Send 2 reminders?",
+  isAsking: false,
+  isHinting: false,
+} as const
+
 describe("Button while it checks intent", () => {
   const press = { kind: "press", verb: "send", question: "Send 2 reminders?" } as const
-  const hold = {
-    kind: "hold",
-    verb: "send",
-    question: "Send 2 reminders?",
-    isAsking: false,
-    isHinting: false,
-  } as const
-
   const reminderAddon = (
     <ButtonAddon>
       <Figure value={2} />
       <span className="sr-only">reminders</span>
     </ButtonAddon>
   )
+
+  it.each([
+    ["primary", true, true],
+    ["secondary", true, true],
+    ["outline", true, true],
+    ["destructive", true, false],
+    ["ghost", false, false],
+  ] as const)("lights an asking %s button by the look it draws", (variant, edged, sheen) => {
+    render(
+      <Button variant={variant} confirmation={{ ...press, isAsking: true }}>
+        Send reminder
+      </Button>
+    )
+    const classes = screen.getByRole("button").className
+
+    expect(classes.split(" ").includes("button-lit-edge")).toBe(edged)
+    expect(classes.includes("from-lit-sheen")).toBe(sheen)
+  })
 
   it("keeps a ghost button ghost while it asks", () => {
     render(
@@ -289,5 +307,248 @@ describe("ButtonAddon", () => {
     )
 
     expect(screen.getByRole("button", { name: "N New invoice" })).toBeDefined()
+  })
+})
+
+describe("press feedback", () => {
+  function measure(element: HTMLElement): void {
+    Object.defineProperties(element, {
+      offsetWidth: { value: 100, configurable: true },
+      offsetHeight: { value: 40, configurable: true },
+    })
+    element.getBoundingClientRect = () => new DOMRect(0, 0, 100, 40)
+  }
+
+  function pressAt(element: HTMLElement, clientX: number, clientY: number): void {
+    fireEvent.pointerDown(element, { button: 0, clientX, clientY })
+  }
+
+  function depth(element: HTMLElement): ReadonlyArray<number> {
+    return ["x", "y"].map((axis) =>
+      Number(element.style.getPropertyValue(`--button-press-${axis}`))
+    )
+  }
+
+  function disk(element: HTMLElement): HTMLElement | null {
+    return element.querySelector("[data-slot=button-disk]")
+  }
+
+  function renderButton(props: React.ComponentProps<typeof Button> = {}): HTMLElement {
+    render(<Button {...props}>Save</Button>)
+    const button = screen.getByRole("button")
+    measure(button)
+    return button
+  }
+
+  it("deepens the shadow towards the pointer, more the nearer the edge", () => {
+    const button = renderButton()
+
+    pressAt(button, 100, 20)
+    const edge = depth(button)[0] ?? 0
+    fireEvent.pointerUp(button)
+    pressAt(button, 80, 20)
+    const nearer = depth(button)[0] ?? 0
+
+    expect(edge).toBeCloseTo(1)
+    expect(nearer).toBeGreaterThan(0)
+    expect(nearer).toBeLessThan(edge)
+  })
+
+  it("deepens no edge for a press in the middle or with a key", () => {
+    const button = renderButton()
+
+    pressAt(button, 60, 22)
+    expect(depth(button)).toEqual([0, 0])
+    fireEvent.pointerUp(button)
+
+    fireEvent.keyDown(button, { key: "Enter" })
+    expect(button.hasAttribute("data-pressed")).toBe(true)
+    expect(depth(button)).toEqual([0, 0])
+  })
+
+  it("grows a disk from the point pressed and ends the press on release", () => {
+    const button = renderButton()
+
+    pressAt(button, 10, 20)
+
+    expect(disk(button)?.style.left).toBe("10px")
+    fireEvent.pointerUp(button)
+    expect(button.hasAttribute("data-pressed")).toBe(false)
+  })
+
+  it("ends the press when the pointer leaves", () => {
+    const button = renderButton()
+
+    pressAt(button, 10, 20)
+    fireEvent.pointerLeave(button)
+
+    expect(button.hasAttribute("data-pressed")).toBe(false)
+  })
+
+  it("draws no disk on a hold button", () => {
+    const button = renderButton({ confirmation: { ...hold, isHolding: false } })
+
+    pressAt(button, 10, 20)
+
+    expect(button.hasAttribute("data-pressed")).toBe(true)
+    expect(disk(button)).toBeNull()
+  })
+
+  it.each([
+    ["an inline", { variant: "inline" }],
+    ["a disabled", { disabled: true }],
+    ["a loading", { loading: true }],
+  ] as const)("gives %s button no press effect", (_name, props) => {
+    const button = renderButton(props)
+
+    pressAt(button, 10, 20)
+
+    expect(button.hasAttribute("data-pressed")).toBe(false)
+    expect(disk(button)).toBeNull()
+  })
+
+  it("still runs the caller's press handlers", () => {
+    const onPointerDown = vi.fn()
+    const button = renderButton({ onPointerDown })
+
+    pressAt(button, 10, 20)
+
+    expect(onPointerDown).toHaveBeenCalledOnce()
+    expect(button.hasAttribute("data-pressed")).toBe(true)
+  })
+
+  it("gives a link that looks like a button the same press", () => {
+    render(<ButtonLink href="/invoices">Invoices</ButtonLink>)
+    const link = screen.getByRole("link")
+    measure(link)
+
+    pressAt(link, 10, 20)
+
+    expect(link.hasAttribute("data-pressed")).toBe(true)
+    expect(disk(link)).not.toBeNull()
+  })
+
+  it("ends a key press released after the button became disabled", () => {
+    const { rerender } = render(<Button>Save</Button>)
+    const button = screen.getByRole("button")
+    measure(button)
+
+    fireEvent.keyDown(button, { key: "Enter" })
+    rerender(<Button loading>Save</Button>)
+    fireEvent.keyUp(button, { key: "Enter" })
+
+    expect(button.hasAttribute("data-pressed")).toBe(false)
+  })
+
+  it("presses again when a held pointer comes back", () => {
+    const button = renderButton()
+
+    pressAt(button, 10, 20)
+    fireEvent.pointerLeave(button)
+    fireEvent.pointerEnter(button, { buttons: 1, clientX: 90, clientY: 20 })
+
+    expect(button.hasAttribute("data-pressed")).toBe(true)
+  })
+
+  it("does not press for a pointer held from somewhere else or already released", () => {
+    const button = renderButton()
+
+    fireEvent.pointerEnter(button, { buttons: 1, clientX: 90, clientY: 20 })
+    expect(button.hasAttribute("data-pressed")).toBe(false)
+
+    pressAt(button, 10, 20)
+    fireEvent.pointerLeave(button)
+    fireEvent.pointerUp(document.body)
+    fireEvent.pointerEnter(button, { buttons: 1, clientX: 90, clientY: 20 })
+    expect(button.hasAttribute("data-pressed")).toBe(false)
+  })
+
+  it.each(["animationcancel", "transitioncancel"])("removes the disk on %s", (type) => {
+    const button = renderButton()
+
+    pressAt(button, 10, 20)
+    fireEvent(disk(button) ?? button, new Event(type))
+
+    expect(disk(button)).toBeNull()
+  })
+
+  it("does not press a hold button again when the pointer comes back", () => {
+    const button = renderButton({ confirmation: { ...hold, isHolding: false } })
+
+    pressAt(button, 10, 20)
+    fireEvent.pointerLeave(button)
+    fireEvent.pointerEnter(button, { buttons: 1, clientX: 90, clientY: 20 })
+
+    expect(button.hasAttribute("data-pressed")).toBe(false)
+  })
+
+  it("does not press again for a pointer that was cancelled", () => {
+    const button = renderButton()
+
+    pressAt(button, 10, 20)
+    fireEvent.pointerCancel(button)
+    fireEvent.pointerEnter(button, { buttons: 1, clientX: 90, clientY: 20 })
+
+    expect(button.hasAttribute("data-pressed")).toBe(false)
+  })
+
+  it("removes both release listeners once the pointer is up", () => {
+    const listen = vi.spyOn(document, "addEventListener")
+    const button = renderButton()
+
+    pressAt(button, 10, 20)
+    fireEvent.pointerUp(button)
+    const releases = listen.mock.calls.filter(([type]) =>
+      ["pointerup", "pointercancel"].includes(type)
+    )
+    listen.mockRestore()
+
+    expect(releases).toHaveLength(2)
+    for (const [, , options] of releases) {
+      expect(options).toMatchObject({ signal: { aborted: true } })
+    }
+  })
+
+  it("ends a pointer press released after the button became disabled", () => {
+    const { rerender } = render(<Button>Save</Button>)
+    const button = screen.getByRole("button")
+    measure(button)
+
+    pressAt(button, 10, 20)
+    rerender(<Button disabled>Save</Button>)
+    fireEvent.pointerUp(document.body)
+
+    expect(button.hasAttribute("data-pressed")).toBe(false)
+  })
+
+  it("keeps a key press while another key is released", () => {
+    const button = renderButton()
+
+    fireEvent.keyDown(button, { key: " " })
+    fireEvent.keyUp(button, { key: "Shift" })
+    expect(button.hasAttribute("data-pressed")).toBe(true)
+
+    fireEvent.keyUp(button, { key: " " })
+    expect(button.hasAttribute("data-pressed")).toBe(false)
+  })
+
+  it("lets go of a touch so that sliding off ends the press", () => {
+    const button = renderButton()
+    const release = vi.fn()
+    Object.assign(button, { hasPointerCapture: () => true, releasePointerCapture: release })
+
+    pressAt(button, 10, 20)
+
+    expect(release).toHaveBeenCalledOnce()
+  })
+
+  it("draws no lit surface on an inline button that is asking", () => {
+    render(
+      <Button variant="inline" confirmation={{ ...hold, kind: "press", isAsking: true }}>
+        Send
+      </Button>
+    )
+
+    expect(screen.getByRole("button").classList.contains("button-lit-edge")).toBe(false)
   })
 })

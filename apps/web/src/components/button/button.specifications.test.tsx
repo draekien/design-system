@@ -65,7 +65,7 @@ describe("button specifications", () => {
     }
   )
 
-  it("forces the hover and pressed layers at the strength the stylesheet draws them", () => {
+  it("forces the hover layer at the strength the stylesheet draws them", () => {
     for (const [className, percent] of forcedLayers) {
       expect(className).toBe(`before:opacity-${percent}`)
       expect(styles).toContain(`opacity: 0.0${percent};`)

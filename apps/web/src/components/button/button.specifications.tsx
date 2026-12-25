@@ -149,12 +149,20 @@ export const buttonMeasurements = [
 
 const hoverLayer = "before:opacity-4"
 
-const pressedLayer = "before:opacity-7"
+export const forcedLayers = [[hoverLayer, 4]] as const
 
-export const forcedLayers = [
-  [hoverLayer, 4],
-  [pressedLayer, 7],
-] as const
+const pressedNearEnd: React.CSSProperties &
+  Record<"--button-press-x" | "--button-press-y", number> = {
+  "--button-press-x": 0.8,
+  "--button-press-y": 0,
+}
+
+function drawSettledDisk(button: HTMLElement | null): void {
+  const disk = document.createElement("span")
+  disk.dataset.slot = "button-disk"
+  Object.assign(disk.style, { left: "90%", top: "50%", width: "220%", aspectRatio: "1" })
+  button?.querySelector("[data-slot=button-press]")?.replaceChildren(disk)
+}
 
 const asked = { verb: "archive", question: "Archive this record?" }
 
@@ -171,8 +179,9 @@ const holding: ButtonConfirmation = {
 export const buttonStates = [
   {
     name: "Rest",
-    change: null,
-    from: [],
+    change:
+      "Light top and dark bottom edge; a gradient on `primary`, `secondary` and `hero`; neither on `ghost` or `inline`",
+    from: ["button-lit-edge", "from-lit-sheen"],
     Specimen: () => <Button variant="secondary">Archive</Button>,
   },
   {
@@ -187,10 +196,11 @@ export const buttonStates = [
   },
   {
     name: "Pressed",
-    change: "7% layer of the label color; none on `inline`",
-    from: ["opacity: 0.07;"],
+    change:
+      "Inset shadow, deepened on the edges nearest the pointer, while a disk spreads from that point; under reduced motion, the shadow and a 7% layer of the label color; none on `inline`",
+    from: ["data-pressed", "button-disk", "opacity: 0.07;"],
     Specimen: () => (
-      <Button variant="secondary" className={pressedLayer}>
+      <Button variant="secondary" ref={drawSettledDisk} data-pressed="" style={pressedNearEnd}>
         Archive
       </Button>
     ),

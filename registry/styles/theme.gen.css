@@ -26,10 +26,14 @@
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
   --color-input: var(--input);
+  --color-lit-edge-bottom: var(--lit-edge-bottom);
+  --color-lit-edge-top: var(--lit-edge-top);
+  --color-lit-sheen: var(--lit-sheen);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+  --color-press-shadow: var(--press-shadow);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-ring: var(--ring);
@@ -91,6 +95,7 @@
   --text-title--line-height: 1.43;
   --text-title--letter-spacing: 0rem;
   --shadow-popover: 0px 1px 2px rgb(0% 0% 0% / 0.05), 0px 10px 28px -8px rgb(0% 0% 0% / 0.18);
+  --transition-duration-disk: 250ms;
   --transition-duration-hold: 1200ms;
   --transition-duration-quick: 150ms;
   --transition-duration-shimmer: 2000ms;

@@ -39,6 +39,34 @@
           "alpha": 0.15
         }
       },
+      "white-a5": {
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.05 }
+      },
+      "white-a9": {
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.09 }
+      },
+      "white-a22": {
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.22 }
+      },
+      "black-a5": {
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.05 }
+      },
+      "black-a10": {
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.1 }
+      },
+      "black-a20": {
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.2 }
+      },
+      "black-a40": {
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.4 }
+      },
       "white-a28": {
         "$type": "color",
         "$value": {

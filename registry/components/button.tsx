@@ -49,14 +49,24 @@ const sizeClass = {
     "h-auto border-0 p-0 underline decoration-current/30 underline-offset-4 hover:decoration-current after:absolute after:inset-x-0 after:top-1/2 after:h-hit-min after:-translate-y-1/2 pointer-coarse:after:h-hit-coarse [&_svg]:size-4",
 } as const
 
-const primaryClass = "border-ring bg-primary text-primary-foreground"
+const litEdgeClass = "button-lit-edge"
+
+const litFillClass = cn(
+  litEdgeClass,
+  "bg-linear-to-b bg-origin-border from-lit-sheen to-transparent to-55%"
+)
+
+const primaryClass = cn(
+  "button-disk-light border-ring bg-primary text-primary-foreground",
+  litFillClass
+)
 
 const variantClass = {
   primary: primaryClass,
-  secondary: "bg-secondary text-secondary-foreground",
-  outline: "border-control-border text-foreground",
+  secondary: cn("bg-secondary text-secondary-foreground", litFillClass),
+  outline: cn("border-control-border text-foreground", litEdgeClass),
   ghost: "text-foreground data-loading:bg-state-active",
-  destructive: "border-destructive text-destructive",
+  destructive: cn("border-destructive text-destructive", litEdgeClass),
   hero: primaryClass,
   inline: "",
 } as const
@@ -77,6 +87,123 @@ function lookClass(
 ): string {
   const look = variant === "inline" || variant === "hero" ? variant : (size ?? "md")
   return cn(baseClass, sizeClass[look], variantClass[variant])
+}
+
+const pressDeadZone = 0.35
+
+function pressOffset(position: number, size: number): number {
+  const fromCentre = Math.max(-1, Math.min(1, (position / size) * 2 - 1))
+  const pastDeadZone = Math.max(0, Math.abs(fromCentre) - pressDeadZone) / (1 - pressDeadZone)
+  return Math.sign(fromCentre) * pastDeadZone
+}
+
+function growDisk(layer: Element, x: number, y: number, width: number, height: number): void {
+  const radius = Math.hypot(Math.max(x, width - x), Math.max(y, height - y))
+  const disk = document.createElement("span")
+  disk.dataset.slot = "button-disk"
+  disk.style.left = `${x}px`
+  disk.style.top = `${y}px`
+  disk.style.width = disk.style.height = `${radius * 2}px`
+  disk.addEventListener("animationend", () => {
+    disk.dataset.grown = ""
+  })
+  for (const type of ["transitionend", "transitioncancel", "animationcancel"]) {
+    disk.addEventListener(type, () => disk.remove())
+  }
+  layer.replaceChildren(disk)
+}
+
+function pressLayerOf(button: HTMLElement): Element | null {
+  return button.querySelector(":scope > [data-slot=button-press]")
+}
+
+function startPress(button: HTMLElement, point: { x: number; y: number } | null): void {
+  if (button.dataset.variant === "inline" || button.hasAttribute("data-disabled")) {
+    return
+  }
+  const width = button.offsetWidth || 1
+  const height = button.offsetHeight || 1
+  const { x, y } = point ?? { x: width / 2, y: height / 2 }
+  button.style.setProperty("--button-press-x", String(pressOffset(x, width)))
+  button.style.setProperty("--button-press-y", String(pressOffset(y, height)))
+  button.dataset.pressed = ""
+  const layer = pressLayerOf(button)
+  if (layer !== null) {
+    growDisk(layer, x, y, width, height)
+  }
+}
+
+function endPress({ currentTarget }: { currentTarget: HTMLElement }): void {
+  delete currentTarget.dataset.pressed
+}
+
+function onNextRelease(
+  button: HTMLElement,
+  types: ReadonlyArray<"keyup" | "pointerup" | "pointercancel">,
+  run: () => void,
+  key?: string
+): void {
+  const listeners = new AbortController()
+  const release = (event: Event): void => {
+    if (key !== undefined && event instanceof KeyboardEvent && event.key !== key) {
+      return
+    }
+    listeners.abort()
+    run()
+  }
+  for (const type of types) {
+    button.ownerDocument.addEventListener(type, release, {
+      capture: true,
+      signal: listeners.signal,
+    })
+  }
+}
+
+function pointIn(button: HTMLElement, event: React.PointerEvent): { x: number; y: number } {
+  const bounds = button.getBoundingClientRect()
+  return { x: event.clientX - bounds.left, y: event.clientY - bounds.top }
+}
+
+const pressHandlers = {
+  onPointerDown(event: React.PointerEvent<HTMLElement>): void {
+    if (event.button !== 0) {
+      return
+    }
+    const button = event.currentTarget
+    if (button.hasPointerCapture?.(event.pointerId)) {
+      button.releasePointerCapture(event.pointerId)
+    }
+    button.dataset.held = ""
+    onNextRelease(button, ["pointerup", "pointercancel"], () => {
+      delete button.dataset.held
+      endPress({ currentTarget: button })
+    })
+    startPress(button, pointIn(button, event))
+  },
+  onPointerEnter(event: React.PointerEvent<HTMLElement>): void {
+    const button = event.currentTarget
+    const held = button.dataset.held !== undefined && event.buttons % 2 === 1
+    if (held && pressLayerOf(button) !== null) {
+      startPress(button, pointIn(button, event))
+    }
+  },
+  onKeyDown(event: React.KeyboardEvent<HTMLElement>): void {
+    const activates =
+      event.key === "Enter" || (event.key === " " && event.currentTarget.tagName !== "A")
+    if (activates && !event.repeat) {
+      const button = event.currentTarget
+      startPress(button, null)
+      onNextRelease(button, ["keyup"], () => endPress({ currentTarget: button }), event.key)
+    }
+  },
+  onPointerUp: endPress,
+  onPointerLeave: endPress,
+  onPointerCancel: endPress,
+  onBlur: endPress,
+}
+
+function PressLayer(): React.ReactElement {
+  return <span data-slot="button-press" aria-hidden="true" />
 }
 
 function copyLabel(content: HTMLElement | null): void {
@@ -131,9 +258,9 @@ const armedClass = {
   secondary: primaryClass,
   outline: primaryClass,
   ghost: "bg-state-active",
-  destructive: "border-destructive bg-destructive text-background",
+  destructive: "button-disk-light border-destructive bg-destructive text-background",
   hero: primaryClass,
-  inline: primaryClass,
+  inline: "border-ring bg-primary text-primary-foreground",
 } as const satisfies Record<keyof typeof variantClass, string>
 
 function relabel(children: React.ReactNode, text: string): React.ReactElement {
@@ -204,7 +331,8 @@ function confirmationLabel(
  * `useHoldAction` or `useConfirmAction` when the label and the surface say everything a person
  * needs, and open an `AlertDialog` when the person needs a consequence stated or has a choice to
  * make. An icon-only button takes neither hook: open a popover or a dialog from it. A hold button
- * brings its own tooltip, so do not wrap it in another.
+ * brings its own tooltip, so do not wrap it in another. A press deepens the inset shadow towards
+ * the pointer and grows a disk from it; a hold button draws no disk, and an `inline` button neither.
  * Render a link that looks like a button with `ButtonLink`, never through `render`.
  */
 export function Button({
@@ -229,8 +357,9 @@ export function Button({
       disabled={disabled || loading}
       focusableWhenDisabled={loading ? true : focusableWhenDisabled}
       className={cn(lookClass(variant, size), className, isAsking && armedClass[variant])}
-      {...props}
+      {...mergeProps<typeof ButtonPrimitive>(pressHandlers, props)}
     >
+      {variant === "inline" || confirmation?.kind === "hold" ? null : <PressLayer />}
       {variant === "hero" ? heroStreak : null}
       {confirmation?.kind === "hold" ? (
         <span data-slot="hold-button-fill" aria-hidden="true" />
@@ -311,9 +440,11 @@ export function ButtonLink({
     state: { slot: "button", variant },
     props: mergeProps<"a">(
       {
+        ...pressHandlers,
         className: cn(lookClass(variant, size), className),
         children: (
           <>
+            {variant === "inline" ? null : <PressLayer />}
             {variant === "hero" ? heroStreak : null}
             {children}
           </>

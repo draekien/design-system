@@ -57,6 +57,12 @@ describe.each(["button", "card"])("%s.css", (name) => {
     expect(item?.css).toEqual(stylesheet)
   })
 
+  it("installs the rules in the order the stylesheet cascades them", () => {
+    const item = registry.items.find((entry) => entry.name === name)
+
+    expect(JSON.stringify(item?.css)).toBe(JSON.stringify(stylesheet))
+  })
+
   it("never clips a background to text, which also paints visually hidden text", () => {
     expect(JSON.stringify(stylesheet)).not.toContain("background-clip")
   })

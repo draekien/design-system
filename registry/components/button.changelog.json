@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-25",
+    "description": "Added: a press draws an inset shadow, deepened on the edges nearest the pointer, and grows a disk from the point pressed. A hold button draws no disk, an inline button has no press effect, and under reduced motion only the inset shadow and the pressed tint show. ButtonLink presses the same way."
+  },
+  {
+    "date": "2026-12-25",
+    "description": "Changed: a primary, secondary, outline, destructive or hero button has a light top edge and a dark bottom edge inside its border, and a filled one a faint gradient. In light mode the top edge shows only on a filled button."
+  },
+  {
+    "date": "2026-12-25",
     "description": "Changed: a secondary button is a filled button with no visible edge, so it differs from outline at rest. Fixed: the fill that grows while a button is held reaches its outer edge."
   },
   {

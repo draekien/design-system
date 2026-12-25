@@ -23,6 +23,10 @@ colors:
   error: "oklch(0.945 0.03 18)"
   error-foreground: "oklch(0.5 0.14 22)"
   streak-white: "oklch(1 0 0 / 28%)"
+  lit-sheen: "oklch(1 0 0 / 9%)"
+  lit-edge-top: "oklch(1 0 0 / 22%)"
+  lit-edge-bottom: "oklch(0 0 0 / 5%)"
+  press-shadow: "oklch(0 0 0 / 20%)"
   state-hover: "oklch(0.145 0 0 / 4%)"
   state-active: "oklch(0.145 0 0 / 7%)"
   art-avatar-start: "oklch(0.86 0.11 var(--art-hue-1))"
@@ -255,14 +259,14 @@ Four principles decide any case no rule covers, in this order, and the reading t
 
 | Principle | Rule | Test |
 | --- | --- | --- |
-| Quiet | Nothing draws at rest that the caller does not need at rest; what they need only sometimes is revealed on hover, focus or selection | Remove the element at rest: if the caller loses nothing, it stays removed or becomes revealed |
+| Quiet | Nothing draws at rest that the caller does not need at rest; what they need only sometimes is revealed on hover, focus or selection; a button's lit surface is the one exception | Remove the element at rest: if the caller loses nothing, it stays removed or becomes revealed |
 | Clear | Every value carries its meaning: a figure names its unit, a state shows its word, a control names its action | A first-time reader names the value and its unit or state without a hover card |
 | Precise | Every part sits in the column and on the edge it belongs to | The part shares a left edge or a baseline with the part above or below it |
 | Sleek | A container is no thicker than its contents need: 4px of padding around controls, 12px around content | Its padding and radius match one row of the container table in Shapes |
 
 Clear overrules Quiet: a unit, a state's word or an action's name is never hidden to draw less.
 
-The palette is monochrome with a single accent, Signal Orange by default, that marks only what can be acted on, and four status colours for messages and verdicts. Density is high: 44px rows, 10–14px type, no line between rows and no decorative fills, so a list of hundreds of records stays scannable. Depth is flat; only layers that float above the page (hover cards, menus, the list peek card, the table peek panel and toasts) cast a shadow.
+The palette is monochrome with a single accent, Signal Orange by default, that marks only what can be acted on, and four status colours for messages and verdicts. Density is high: 44px rows, 10–14px type, no line between rows and no decorative fills but the button's lit surface, so a list of hundreds of records stays scannable. Depth is flat apart from that lit surface; only layers that float above the page (hover cards, menus, the list peek card, the table peek panel and toasts) cast a shadow.
 
 **Key Characteristics:**
 - Quiet, Clear, Precise and Sleek, in that order, decide what the rules do not.
@@ -306,6 +310,8 @@ The values below are the default seed's results.
 - **State Active** (`{colors.state-active}`, Tailwind `bg-state-active`): the foreground at 7% alpha. It tints a hovered selected row and a hovered icon button. With no `data-harmony` it renders the same as `bg-foreground/7`.
 - **Alert Red** (`{colors.alert-red}`): destructive actions and invalid inputs only.
 - **Streak White** (`{colors.streak-white}`, the same in dark mode): the hero button's streak, blended soft-light over Signal Orange, and the sheen on a shiny generated picture; never a fill or text.
+- **Lit Sheen** (`{colors.lit-sheen}`, oklch(1 0 0 / 5%) in dark mode): the top of a lit button's gradient; never text.
+- **Lit Edge Top, Lit Edge Bottom** (`{colors.lit-edge-top}`, `{colors.lit-edge-bottom}`; oklch(1 0 0 / 10%) and oklch(0 0 0 / 10%) in dark mode): the 1px light and dark edges of a lit button.
 
 ### Status
 Four pastel fills, each with a `-foreground` for the text, symbol and edge on it. The foreground is at least 4.5:1 on its fill, on Paper and on Sheet in both themes. Dark mode swaps to a fill at lightness 0.29 to 0.30 and a foreground at 0.83 to 0.87. They do not follow `--seed`, a preset, a mood or a harmony.
@@ -355,7 +361,7 @@ The container sets the gap between its children by how the two neighbours relate
 
 ## Elevation & Depth
 
-Surfaces are flat and separated by Hairline borders and Paper/Sheet contrast. Shadows appear only on layers that float above the page.
+Surfaces are flat, the lit button excepted (see Buttons), and separated by Hairline borders and Paper/Sheet contrast. Shadows appear only on layers that float above the page.
 
 ### Shadow Vocabulary
 - **Raised** (`--z-index-raised`, 1): a control inside a card sits on this layer, above the card's full-card link, so a click on it does not follow the link. No shadow.
@@ -363,7 +369,7 @@ Surfaces are flat and separated by Hairline borders and Paper/Sheet contrast. Sh
 - **Tooltip** (`--z-index-tooltip`, 70): a tooltip sits above every popover and toast, so the tooltip on a toast's close button or a control inside a hover card stays visible. No shadow: its Ink fill already separates it from the page.
 
 ### Named Rules
-**The Flat-At-Rest Rule.** Nothing on the page casts a shadow at rest; a shadow means the layer floats and will close.
+**The Flat-At-Rest Rule.** Nothing on the page casts a shadow at rest; a shadow means the layer floats and will close. A lit button's inset edges cast no shadow.
 
 ## Shapes
 
@@ -389,8 +395,10 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Shape:** `{rounded.sm}` with a 1px edge at every size. md is 32px high with 12px side padding and a 14px medium label; sm is 24px with 8px padding and a 12px label; icon and icon-sm are 32px and 24px squares; hero is 40px with 20px padding and a semibold semi-expanded label. Each grows to 44px, or a 44px hit area, on a coarse pointer.
 - **Icons:** 16px (14px at sm), 8px from the label; the side padding trims by 2px beside a leading or trailing icon so the icon looks centred in its space.
 - **Ranks:** primary and hero fill Signal Orange with an orange edge so the fill reads on the page (3.51:1); secondary fills Button Grey and has no visible edge (its 1px border is transparent); outline draws a Control Edge on no fill; ghost has no edge or fill; destructive draws Alert Red edge and word; inline is underlined text with a 24px hit area that takes the size of the sentence around it. A surface has one primary or hero.
+- **Lit surface:** at rest, primary, secondary, outline, destructive and hero draw a 1px Lit Edge Top and a 1px Lit Edge Bottom inside their border and cast no shadow; primary, secondary and hero also draw a gradient from Lit Sheen at the top to transparent at 55%. A button asking to confirm draws both, unless it is ghost; a destructive one draws the edges only, so its light label keeps its contrast. Ghost and inline have no lit surface.
 - **Addon:** `ButtonAddon` sits 12px before or after the label (8px at sm) and trims the side padding as an icon does: its icons at 55% of the text colour, full on hover, 4px apart from a regular-weight value; a `Figure` in it shows its compact form, and screen readers hear the full value.
-- **Hover / Pressed / Focus:** a layer of the text colour at 4% on hover and 7% while pressed or its menu is open; the press shows only while the pointer stays on the button, and releasing off it runs nothing. Focus draws a 2px Signal Ring 2px outside. Disabled draws at 50% opacity.
+- **Hover / Pressed / Focus:** a layer of the text colour at 4% on hover and 7% while its menu is open. A press is drawn as below, and releasing off the button runs nothing. Focus draws a 2px Signal Ring 2px outside. Disabled draws at 50% opacity.
+- **Press:** `Button` and `ButtonLink` draw an inset shadow in `--color-press-shadow` from the top edge, deepened by up to 2px at the left or right edge and 1.5px at the top or bottom edge nearest the pointer; a press in the middle 35% of an axis, or by Space or Enter, deepens no edge on it. The button does not move. A flat disk grows from the point over `--transition-duration-disk` (250ms, `--ease-out`) and fades after release: 24% white under a dark label and 24% black under a light one on primary, hero and armed destructive, the text colour at 8% on secondary, outline and ghost, 12% on destructive, whose label mixes 20% towards the foreground while pressed. The press returns if a held pointer comes back, except on a hold button. A hold button draws no disk; a disabled, loading or `inline` button draws nothing. Under reduced motion the shadow draws with the 7% layer and no disk. An element styled with `buttonClass` draws the 7% layer only.
 - **Streak:** on a fine pointer, a hero button draws a 12° streak in `--color-streak` (white at 28%, soft-light) that enters from its right edge and stops where the label starts over `--transition-duration-streak` (700ms) when the pointer enters, stays there while the pointer rests on it, and moves back out to the right when the pointer leaves, over the same duration or less if it had not finished entering, turning round from where it is if the pointer returns; it does not enter while the button is disabled or loading, moves back out if the button becomes either while hovered, and is not drawn moving under reduced motion.
 - **Loading:** the label shimmers: a band 0.3 lighter in the text's own hue, slanted 12°, crosses it from left to right every `--transition-duration-shimmer` (2s). Under reduced motion the label holds a still fade. Without relative colour syntax the band is the full text colour over a 55% base. A ghost button, which has no fill or edge, also holds the `bg-state-active` tint while it loads. The button keeps its width and focus, sets `aria-busy` and ignores presses.
 - **Hold:** a button given `useHoldAction` shows the tooltip Press and hold on hover and keyboard focus. While held by pointer, Space or Enter it reads Hold to and the verb and fills at 14% of its text colour from left to right over `--transition-duration-hold` (1.2s), acts when full, and drains over 150ms if released early, dragged off or cancelled with Esc. A press released early keeps the held label for 2 seconds and announces it. A `ButtonAddon` stays beside the held label. Reduced motion keeps the fill, which shows the hold's progress. A screen-reader click asks to confirm instead.
@@ -537,10 +545,10 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Do** use tabular figures for any number compared down a column.
 
 ### Don't:
-- **Don't** draw a line, border, fill or hint at rest that the caller does not need at rest.
+- **Don't** draw a line, border, fill or hint at rest that the caller does not need at rest; the button's lit surface is the one exception.
 - **Don't** draw the accent (Signal Orange by default) at full chroma on anything the caller cannot act on.
 - **Don't** show a state by colour alone, or draw a shape alone that does not disclose its word.
-- **Don't** put a shadow on a surface that sits in the page flow.
+- **Don't** put a shadow on a surface that sits in the page flow; a lit button's inset edges are not a cast shadow.
 - **Don't** add a second typeface; use Mona Sans weights and widths. The monospace font in a `mono` table cell is the one exception.
 - **Don't** give a component margin or a hard-coded radius; both come from its container.
 - **Don't** write an untokenised value such as `text-[0.625rem]`, `z-50` or `duration-150` in a published component; add a token instead.
