@@ -41,11 +41,11 @@ function PendingAction({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-related">
+    <div className="flex flex-col items-center gap-related">
       <Button variant={variant} loading={state === "pending"} onClick={handleClick}>
         {label}
       </Button>
-      <p role="status" className="text-muted-foreground">
+      <p role="status" className="min-h-lh text-muted-foreground">
         {state === "pending" ? pending : null}
         {state === "done" ? done : null}
       </p>

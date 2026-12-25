@@ -62,17 +62,20 @@ const heroStreak = <span data-slot="button-streak" aria-hidden="true" />
 const coarseOutsetClass =
   "pointer-coarse:after:absolute pointer-coarse:after:-inset-hit-outset pointer-coarse:after:-m-px"
 
+const smallProgressClass = "[--button-progress-bottom:1px] [--button-progress-inset:--spacing(1)]"
+
 const sizeClass = {
   sm: cn(
     "h-6 px-2 text-label has-data-[icon=inline-start]:ps-1.5 has-data-[icon=inline-end]:pe-1.5 has-data-[align=inline-start]:ps-1.5 has-data-[align=inline-end]:pe-1.5 [&_svg]:size-3.5",
-    coarseOutsetClass
+    coarseOutsetClass,
+    smallProgressClass
   ),
   md: "h-8 px-3 text-body has-data-[icon=inline-start]:ps-2.5 has-data-[icon=inline-end]:pe-2.5 has-data-[align=inline-start]:ps-2.5 has-data-[align=inline-end]:pe-2.5 pointer-coarse:h-hit-coarse [&_[data-align=inline-end]]:ms-1 [&_[data-align=inline-start]]:me-1 [&_svg]:size-4",
-  "icon-sm": cn("size-6 [&_svg]:size-3.5", coarseOutsetClass),
+  "icon-sm": cn("size-6 [&_svg]:size-3.5", coarseOutsetClass, smallProgressClass),
   icon: "size-8 pointer-coarse:size-hit-coarse [&_svg]:size-4",
   hero: "h-10 px-5 font-semibold font-stretch-semi-expanded text-body has-data-[icon=inline-start]:ps-4 has-data-[icon=inline-end]:pe-4 has-data-[align=inline-start]:ps-4 has-data-[align=inline-end]:pe-4 pointer-coarse:h-hit-coarse [&_[data-align=inline-end]]:ms-1 [&_[data-align=inline-start]]:me-1 [&_svg]:size-4",
   inline:
-    "h-auto border-0 p-0 underline decoration-current/30 underline-offset-4 hover:decoration-current after:absolute after:inset-x-0 after:top-1/2 after:h-hit-min after:-translate-y-1/2 pointer-coarse:after:h-hit-coarse [&_svg]:size-4",
+    "h-auto border-0 p-0 underline decoration-current/30 underline-offset-4 hover:decoration-current data-loading:no-underline after:absolute after:inset-x-0 after:top-1/2 after:h-hit-min after:-translate-y-1/2 pointer-coarse:after:h-hit-coarse [&_svg]:size-4",
 } as const
 
 const litEdgeClass = "button-lit-edge"
@@ -258,20 +261,6 @@ function PressLayer(): React.ReactElement {
   return <span data-slot="button-press" aria-hidden="true" />
 }
 
-function copyLabel(content: HTMLElement | null): void {
-  const shimmer = content?.querySelector("[data-slot=button-shimmer]")
-  if (content == null || shimmer == null) {
-    return
-  }
-  const label = [...content.childNodes].filter((node) => node !== shimmer)
-  for (const copy of shimmer.querySelectorAll("[data-slot=button-shimmer-label]")) {
-    copy.replaceChildren(...label.map((node) => node.cloneNode(true)))
-    for (const element of copy.querySelectorAll("[id]")) {
-      element.removeAttribute("id")
-    }
-  }
-}
-
 /** What `useConfirmAction` or `useHoldAction` gives `Button` to draw while it asks or is held. */
 export type ButtonConfirmation = { verb: string; question: string; isAsking: boolean } & (
   | { kind: "press" }
@@ -284,13 +273,9 @@ export type ButtonProps = Omit<ButtonPrimitive.Props, "className" | "color"> &
   ButtonNaming & {
     className?: string | undefined
     /**
-     * Set while the action runs: the label shimmers, a ghost button also holds a tint, screen
-     * readers hear the button as busy, it keeps focus and ignores presses. Announce the work in a
-     * polite live region beside it.
-     * The shimmer copies the label's text twice more into the DOM, hidden from screen readers, so
-     * query a loading button by its role and name, not by its text. The copies follow the label each
-     * time `Button` renders, so a component in the label that changes its own text while loading
-     * shows its old text until `Button` renders again.
+     * Set while the action runs: a bar slides along the bottom edge, a ghost button also holds a
+     * tint, screen readers hear the button as busy, it keeps focus and ignores presses. Announce
+     * the work in a polite live region beside it.
      */
     loading?: boolean | undefined
     /**
@@ -425,24 +410,10 @@ export function Button({
       {confirmation?.kind === "hold" ? (
         <span data-slot="hold-button-fill" aria-hidden="true" />
       ) : null}
-      <span
-        ref={loading ? (content) => copyLabel(content) : undefined}
-        data-slot="button-content"
-        className={contentClass}
-      >
+      <span data-slot="button-content" className={contentClass}>
         {confirmation === undefined ? children : confirmationLabel(confirmation, children)}
-        {loading ? (
-          <span data-slot="button-shimmer" aria-hidden="true" inert>
-            <span data-slot="button-shimmer-window">
-              {(["base", "band"] as const).map((tone) => (
-                <span key={tone} data-slot={`button-shimmer-${tone}`}>
-                  <span data-slot="button-shimmer-label" className={contentClass} />
-                </span>
-              ))}
-            </span>
-          </span>
-        ) : null}
       </span>
+      {loading ? <span data-slot="button-progress" aria-hidden="true" /> : null}
     </ButtonPrimitive>
   )
 

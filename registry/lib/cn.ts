@@ -47,6 +47,7 @@ export const cn = createCn({
         "popover"
       ],
       "ease": [
+        "in-out",
         "out"
       ],
       "container": [
@@ -64,8 +65,8 @@ export const cn = createCn({
           "duration": [
             "disk",
             "hold",
+            "progress",
             "quick",
-            "shimmer",
             "streak"
           ]
         }

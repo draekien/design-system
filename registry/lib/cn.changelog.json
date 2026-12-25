@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-25",
+    "description": "Knows the progress duration and the in-out easing in place of the shimmer duration."
+  },
+  {
     "date": "2026-12-24",
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },

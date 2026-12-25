@@ -236,8 +236,8 @@ export const buttonStates = [
   },
   {
     name: "Loading",
-    change: "The label shimmers; `ghost` also takes a tint",
-    from: ["data-loading:bg-state-active", "button-shimmer"],
+    change: "A bar slides along the bottom edge; `ghost` also takes a tint",
+    from: ["data-loading:bg-state-active", "button-progress"],
     Specimen: () => <Looks loading />,
   },
   {

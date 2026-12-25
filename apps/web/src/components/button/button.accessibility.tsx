@@ -19,7 +19,7 @@ export const buttonAccessibility: Accessibility = {
   topics: [
     {
       title: "Color contrast",
-      body: "Text needs 4.5:1 against its fill; an edge or a focus ring needs 3:1 against what is around it. Measured at rest on the default theme; the shimmer on a loading label is not measured.",
+      body: "Text needs 4.5:1 against its fill; an edge or a focus ring needs 3:1 against what is around it. Measured at rest on the default theme.",
       examples: [
         {
           Specimen: SendInvoice,
@@ -98,7 +98,7 @@ export const buttonAccessibility: Accessibility = {
     },
     {
       title: "Reduced motion",
-      body: "No circle grows from a press, the hero streak does not move and a loading label stops shimmering. A hold button keeps its fill, which shows its progress.",
+      body: "No circle grows from a press, the hero streak does not move and the loading bar stays still. A hold button keeps its fill, which shows its progress.",
       examples: [],
     },
   ],
