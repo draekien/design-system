@@ -4,6 +4,7 @@ import type * as React from "react"
 import { CodeBlock } from "./code-block.tsx"
 import { ColorSwatch } from "./color-token.tsx"
 import { ItemChanges } from "./item-record.tsx"
+import { NoteText } from "./note-text.tsx"
 import { InstallCommand, PageSection } from "./playground-controls.tsx"
 import { textLink } from "./playground-styles.ts"
 import { installCommand, requireRegistryItem, tokensItemName, usageText } from "./registry-items.ts"
@@ -24,6 +25,8 @@ const presetsItem = requireRegistryItem("theme-presets")
 const seedCss = `:root {
   --seed: oklch(0.6 0.15 240);
 }`
+
+const codeText = /(?<![\w-])(--[a-z][\w-]*|data-[a-z]+(="[\w-]+")?)|"[\w-]+"/g
 
 const seedMarkup = `<main data-mood="tinted" data-harmony="analogous-next">
   <aside data-theme="nord" data-mood="vivid">{children}</aside>
@@ -58,13 +61,20 @@ export function TokensPage(): React.ReactElement {
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-12 px-5 py-8 sm:px-8 lg:py-10">
-      <header className="max-w-2xl">
+      <header className="max-w-lg">
         <h1 className="font-semibold text-3xl tracking-[-0.03em] [font-stretch:108%]">
           {tokensItem.title}
         </h1>
-        <p className="mt-2 text-pretty text-muted-foreground leading-relaxed">
-          {tokensItem.description} {usageText(tokensItem.docs)}
-        </p>
+        <div className="mt-2 flex flex-col gap-related text-pretty text-muted-foreground leading-relaxed [&_code]:whitespace-nowrap">
+          <p>{tokensItem.description}</p>
+          {usageText(tokensItem.docs)
+            .split(/(?<=\.) (?=[A-Z])/)
+            .map((sentence) => (
+              <p key={sentence}>
+                <NoteText text={sentence.replace(codeText, "`$&`")} />
+              </p>
+            ))}
+        </div>
         <InstallCommand command={installCommand(tokensItemName)} className="mt-5" />
       </header>
 
@@ -116,7 +126,7 @@ export function TokensPage(): React.ReactElement {
 
       <PageSection
         title="Theme from a seed"
-        description="Set one colour and every accent and its text follow it; a mood tints the neutrals with it, and a harmony tints hovered and selected states with a hue 30° away. A data-theme, data-mood or data-harmony attribute themes only the element it is on."
+        description="Set one colour and every accent and its text follow it; a mood tints the neutrals with it, and a harmony tints secondary buttons and hovered and selected states with a hue 30° away. A data-theme, data-mood or data-harmony attribute themes only the element it is on."
       >
         <CodeBlock code={seedCss} fileName="app.css" className="rounded-xl border" />
         <CodeBlock code={seedMarkup} fileName="layout.tsx" className="rounded-xl border" />

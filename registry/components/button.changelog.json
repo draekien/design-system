@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-25",
+    "description": "Changed: a secondary button is a filled button with no visible edge, so it differs from outline at rest. Fixed: the fill that grows while a button is held reaches its outer edge."
+  },
+  {
+    "date": "2026-12-25",
     "description": "Fixed: sm and icon-sm buttons have a 44px hit area on a coarse pointer, not 42px."
   },
   {

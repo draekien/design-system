@@ -267,7 +267,7 @@ A control, group or field draws no supporting text. Add one line only when it st
 
 Every error or refusal states what went wrong, then how the caller fixes it; apologise only when the product itself failed. Stories: every story.
 
-Draw surfaces in neutrals that may carry the accent's hue at chroma 0.04 or less, plus one full-chroma accent; the accent marks only what can be acted on, and a hovered or selected state may carry a hue within 30° of the accent at chroma 0.04 or less. A person's picture, a photo or one generated from a seed, is exempt and may carry any hue at chroma 0.11 or less. This follows the Von Restorff Effect. Stories: every story.
+Draw surfaces in neutrals that may carry the accent's hue at chroma 0.04 or less, plus one full-chroma accent; the accent marks only what can be acted on, and a secondary button's fill, or a hovered or selected state, may carry a hue within 30° of the accent at chroma 0.04 or less. A person's picture, a photo or one generated from a seed, is exempt and may carry any hue at chroma 0.11 or less. This follows the Von Restorff Effect. Stories: every story.
 
 Four status colours, info, success, warning and error, mark the state of a message or verdict, always beside its symbol and word. They never mark what can be acted on. This is this design system's own decision. Stories: every story.
 

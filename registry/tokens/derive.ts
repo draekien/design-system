@@ -2,7 +2,7 @@ export type Recipe =
   | { kind: "accent" }
   | { kind: "edge" }
   | { kind: "on-accent" }
-  | { kind: "neutral"; chroma: number }
+  | { kind: "neutral"; chroma: number; harmony?: number }
   | { kind: "state"; alpha: number; tint: Readonly<Record<Mode, StateTint>> }
   | { kind: "art"; hue: 1 | 2 | 3; chroma: number; lightness: Readonly<Record<Mode, number>> }
 
@@ -69,7 +69,9 @@ export function parseRecipe(name: string, value: unknown): Recipe | null {
         return { kind: value.kind }
       case "neutral":
         if ("chroma" in value && typeof value.chroma === "number") {
-          return { kind: "neutral", chroma: value.chroma }
+          return "harmony" in value && typeof value.harmony === "number"
+            ? { kind: "neutral", chroma: value.chroma, harmony: value.harmony }
+            : { kind: "neutral", chroma: value.chroma }
         }
         break
       case "state":
@@ -133,9 +135,19 @@ function percent(alpha: number): string {
   return `${Number((alpha * 100).toFixed(2))}%`
 }
 
+function turned(lightness: number | string, chroma: number, alpha = ""): string {
+  return `oklch(from var(--seed) ${lightness} min(c, ${chroma}) calc(h + var(--harmony-turn, 0))${alpha})`
+}
+
+function harmonyMix(plain: string, tinted: string): string {
+  return `color-mix(in oklab, ${plain}, ${tinted} var(--harmony-mix, 0%))`
+}
+
 function state(alpha: number, tint: StateTint): string {
-  const tinted = `oklch(from var(--seed) ${tint.lightness} min(c, ${tint.chroma}) calc(h + var(--harmony-turn, 0)) / ${percent(tint.alpha)})`
-  return `color-mix(in oklab, oklch(from var(--foreground) l c h / ${percent(alpha)}), ${tinted} var(--harmony-mix, 0%))`
+  return harmonyMix(
+    `oklch(from var(--foreground) l c h / ${percent(alpha)})`,
+    turned(tint.lightness, tint.chroma, ` / ${percent(tint.alpha)}`)
+  )
 }
 
 function accent(mode: Mode): string {
@@ -158,13 +170,25 @@ const onAccentByLightness = `oklch(from var(--primary) calc(${ink} + clamp(0, (0
 
 const onAccentByContrast = `oklch(from contrast-color(var(--primary)) calc(${ink} + l * ${inkToPaper}) 0 0)`
 
-function neutral(token: SourceToken, chroma: number): string {
-  const match = staticPattern.exec(token.css)
-  if (match === null) {
+function neutralParts(token: SourceToken): { lightness: string; alpha: string } {
+  const [, lightness, alpha] = staticPattern.exec(token.css) ?? []
+  if (lightness === undefined) {
     throw new Error(`${token.name} must be an oklch colour to take a neutral recipe.`)
   }
-  const alpha = match[2] === undefined ? "" : ` / ${match[2]}`
-  return `oklch(from var(--seed) ${match[1]} calc(var(--mood-chroma) * ${chroma}) h${alpha})`
+  return { lightness, alpha: alpha === undefined ? "" : ` / ${alpha}` }
+}
+
+function withHarmony(token: SourceToken, plain: string, harmony: number | undefined): string {
+  if (harmony === undefined) {
+    return plain
+  }
+  const { lightness, alpha } = neutralParts(token)
+  return harmonyMix(plain, turned(lightness, harmony, alpha))
+}
+
+function neutral(token: SourceToken, chroma: number): string {
+  const { lightness, alpha } = neutralParts(token)
+  return `oklch(from var(--seed) ${lightness} calc(var(--mood-chroma) * ${chroma}) h${alpha})`
 }
 
 function inDark(selectors: ReadonlyArray<string>): ReadonlyArray<string> {
@@ -179,7 +203,14 @@ function rule(selectors: ReadonlyArray<string>, declarations: Declarations): Rul
 
 const accentSelectors = [":root", "[data-theme]", "[data-mood]", "[data-harmony]"]
 
-const neutralSelectors = [moodOn, `${moodOn} :is([data-theme], [data-mood])`]
+const analogousOn = '[data-harmony^="analogous"]'
+
+const harmonySelectors = [
+  analogousOn,
+  `${analogousOn} :is([data-theme], [data-mood], [data-harmony]):not(:where(${moodOn}))`,
+]
+
+const neutralSelectors = [moodOn, `${moodOn} :is([data-theme], [data-mood], [data-harmony])`]
 
 const resetSelectors = ['[data-mood="neutral"]', `${moodOn} [data-mood="neutral"]`]
 
@@ -212,7 +243,17 @@ function modeRules(mode: Mode, tokens: ReadonlyArray<SourceToken>) {
     }
   })
   const neutrals = recipes.flatMap(({ token, recipe }) =>
-    recipe.kind === "neutral" ? [{ token, chroma: recipe.chroma }] : []
+    recipe.kind === "neutral" ? [{ token, chroma: recipe.chroma, harmony: recipe.harmony }] : []
+  )
+  const declare = (entries: typeof neutrals, base: (entry: (typeof neutrals)[number]) => string) =>
+    entries.map(
+      (entry) =>
+        [`--${entry.token.name}`, withHarmony(entry.token, base(entry), entry.harmony)] as const
+    )
+  const plain = ({ token }: (typeof neutrals)[number]) => token.css
+  const harmonised = declare(
+    neutrals.filter(({ harmony }) => harmony !== undefined),
+    plain
   )
   const contrast = recipes.flatMap(
     ({ token, recipe }): Declarations =>
@@ -234,13 +275,14 @@ function modeRules(mode: Mode, tokens: ReadonlyArray<SourceToken>) {
     supported: [
       rule(select(accentSelectors), accentDeclarations),
       rule(
-        select(neutralSelectors),
-        neutrals.map(({ token, chroma }) => [`--${token.name}`, neutral(token, chroma)] as const)
+        mode === "light" ? harmonySelectors : [...inDark(harmonySelectors), `${analogousOn} .dark`],
+        harmonised
       ),
       rule(
-        select(resetSelectors),
-        neutrals.map(({ token }) => [`--${token.name}`, token.css] as const)
+        select(neutralSelectors),
+        declare(neutrals, ({ token, chroma }) => neutral(token, chroma))
       ),
+      rule(select(resetSelectors), declare(neutrals, plain)),
     ],
     contrast: [rule(select(accentSelectors), contrast)],
   }

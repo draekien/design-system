@@ -1284,3 +1284,140 @@ it.describe("with small buttons on a touch screen", () => {
     })
   }
 })
+
+function fills(page: Page) {
+  return page.locator("body").evaluate((body) => {
+    const read = (variant: string) => {
+      const button = [
+        ...body.querySelectorAll<HTMLElement>(`[data-slot=button][data-variant=${variant}]`),
+      ].find((candidate) => candidate.offsetWidth > 0)
+      if (button === undefined) {
+        throw new Error(`No ${variant} button is shown.`)
+      }
+      const style = getComputedStyle(button)
+      const canvas = document.createElement("canvas").getContext("2d")
+      if (canvas === null) {
+        throw new Error("No canvas to read a colour with.")
+      }
+      const rgba = (colour: string) => {
+        canvas.clearRect(0, 0, 1, 1)
+        canvas.fillStyle = colour
+        canvas.fillRect(0, 0, 1, 1)
+        return [...canvas.getImageData(0, 0, 1, 1).data]
+      }
+      return { fill: rgba(style.backgroundColor), edge: rgba(style.borderTopColor) }
+    }
+    return { secondary: read("secondary"), outline: read("outline") }
+  })
+}
+
+it("keeps a consumer's secondary fill under a monochrome harmony", async ({ page }) => {
+  await page.goto("/playground/components/button/specifications", { waitUntil: "networkidle" })
+  await page.addStyleTag({
+    content: ":root { --secondary: rgb(255, 0, 0); } * { transition: none !important; }",
+  })
+  await page.evaluate(() => {
+    document.body.setAttribute("data-harmony", "monochrome")
+  })
+
+  const fill = await page
+    .locator("[data-slot=button][data-variant=secondary]:visible")
+    .first()
+    .evaluate((button) => getComputedStyle(button).backgroundColor)
+
+  expect(fill).toBe("rgb(255, 0, 0)")
+})
+
+it("sets every attribute value in the tokens intro as code", async ({ page }) => {
+  await page.goto("/playground/tokens", { waitUntil: "networkidle" })
+
+  const prose = await page
+    .locator("header")
+    .first()
+    .locator("p")
+    .evaluateAll((paragraphs) =>
+      paragraphs.map((paragraph) =>
+        [...paragraph.childNodes]
+          .filter((node) => node.nodeName !== "CODE")
+          .map((node) => node.textContent)
+          .join("")
+      )
+    )
+
+  expect(prose.length).toBeGreaterThan(0)
+  expect(prose.join(" ")).not.toContain('"')
+})
+
+for (const scheme of ["light", "dark"]) {
+  it(`fills a secondary button and edges an outline one in ${scheme}`, async ({ page }) => {
+    await page.goto("/playground/components/button/specifications", { waitUntil: "networkidle" })
+    await page.evaluate((name) => {
+      document.documentElement.classList.toggle("dark", name === "dark")
+    }, scheme)
+    await page.addStyleTag({ content: "* { transition: none !important; }" })
+    const under = async (harmony: string) => {
+      await page.evaluate((name) => {
+        document.documentElement.setAttribute("data-harmony", name)
+      }, harmony)
+      return fills(page)
+    }
+    const spread = (colour: number[]) =>
+      Math.max(...colour.slice(0, 3)) - Math.min(...colour.slice(0, 3))
+
+    const plain = await under("monochrome")
+    const next = await under("analogous-next")
+    const previous = await under("analogous-previous")
+
+    expect(plain.secondary.edge[3]).toBe(0)
+    expect(plain.outline.edge[3]).toBe(255)
+    expect(plain.outline.fill[3]).toBe(0)
+    expect(plain.secondary.fill[3]).toBe(255)
+    expect(spread(plain.secondary.fill)).toBeLessThan(12)
+    expect(spread(next.secondary.fill)).toBeGreaterThan(spread(plain.secondary.fill))
+    expect(spread(previous.secondary.fill)).toBeGreaterThan(spread(plain.secondary.fill))
+    expect(next.secondary.fill).not.toEqual(previous.secondary.fill)
+  })
+}
+
+it("grows a held button's fill to the button's outer edge", async ({ page }) => {
+  await page.goto("/playground/components/button/specifications", { waitUntil: "networkidle" })
+  const button = page.locator("[data-slot=button][data-holding]").first()
+  const fill = button.locator("[data-slot=hold-button-fill]")
+  await button.scrollIntoViewIfNeeded()
+
+  await expect.poll(async () => fill.boundingBox()).toEqual(await button.boundingBox())
+})
+
+it("keeps a held inline button's fill inside its box", async ({ page }) => {
+  await page.goto("/playground/components/button/specifications", { waitUntil: "networkidle" })
+  const button = page.locator("[data-slot=button][data-holding]").first()
+  const fill = button.locator("[data-slot=hold-button-fill]")
+  await button.scrollIntoViewIfNeeded()
+  await button.evaluate((element) => {
+    element.setAttribute("data-variant", "inline")
+    element.classList.add("border-0")
+  })
+
+  await expect.poll(async () => fill.boundingBox()).toEqual(await button.boundingBox())
+})
+
+for (const scheme of ["light", "dark"]) {
+  it(`gives a vivid monochrome panel inside a harmony its own secondary fill in ${scheme}`, async ({
+    page,
+  }) => {
+    await page.goto("/playground/components/button/specifications", { waitUntil: "networkidle" })
+    const [alone, nested] = await page.evaluate((name) => {
+      document.documentElement.classList.toggle("dark", name === "dark")
+      const host = document.createElement("div")
+      host.innerHTML =
+        '<div data-mood="vivid"><i style="background: var(--secondary)"></i></div>' +
+        '<div data-harmony="analogous-next"><div data-mood="vivid" data-harmony="monochrome"><i style="background: var(--secondary)"></i></div></div>'
+      document.body.append(host)
+      return [...host.querySelectorAll("i")].map(
+        (swatch) => getComputedStyle(swatch).backgroundColor
+      )
+    }, scheme)
+
+    expect(nested).toBe(alone)
+  })
+}

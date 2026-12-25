@@ -9,6 +9,7 @@ colors:
   paper: "oklch(0.985 0 0)"
   sheet: "oklch(1 0 0)"
   quiet-grey: "oklch(0.967 0.001 286.375)"
+  button-grey: "oklch(0.925 0.003 286)"
   slate-ink: "oklch(0.21 0.006 285.885)"
   muted-ink: "oklch(0.49 0.012 286)"
   hairline: "oklch(0.925 0.003 286)"
@@ -88,6 +89,12 @@ components:
   button-primary:
     backgroundColor: "{colors.signal-orange}"
     textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "0 12px"
+    height: "32px"
+  button-secondary:
+    backgroundColor: "{colors.button-grey}"
+    textColor: "{colors.slate-ink}"
     rounded: "{rounded.sm}"
     padding: "0 12px"
     height: "32px"
@@ -277,7 +284,7 @@ A consumer sets `--seed` to any CSS colour, and `--primary`, `--ring`, `--primar
 - **Dark primary:** the seed's lightness clamps to 0.65–0.8 and chroma to at most 0.2.
 - **Ring and primary foreground:** the ring derives from primary. The primary foreground is Ink or Paper chosen with `contrast-color()`, falling back to a lightness threshold at L 0.565 where it is unsupported.
 - **Mood:** `data-mood` sets how much of the seed's hue the neutrals carry: `neutral` (zinc, chroma 0), `tinted` (the seed's hue at chroma 0.012) and `vivid` (chroma 0.03), each scaled per token.
-- **Harmony:** `data-harmony` on any element sets the tint of the two state colours (`--state-hover`, `--state-active`) for that element and its descendants. `analogous-next` and `analogous-previous` turn the seed's hue +30° and −30° at a fixed lightness, giving a final chroma of 0.02 or less; `monochrome`, and no attribute, keeps the foreground overlay. Light mode tints with oklch(0.5 C h±30) at 6% (hover) and 10% (active), where C is the seed's chroma up to 0.2; dark mode with oklch(0.8 C h±30), C up to 0.12, at 5.5% and 9.5%. A seed with no chroma gives no tint. `registry/tokens/derive.ts` (`state()`) generates it into `registry/styles/seed.gen.css`.
+- **Harmony:** `data-harmony` on any element sets the tint of the two state colours (`--state-hover`, `--state-active`) and of the secondary button's fill (`--secondary`) for that element and its descendants. `analogous-next` and `analogous-previous` turn the seed's hue +30° and −30° at a fixed lightness, giving a final chroma of 0.02 or less; `monochrome`, and no attribute, keeps the foreground overlay. Light mode tints with oklch(0.5 C h±30) at 6% (hover) and 10% (active), where C is the seed's chroma up to 0.2; dark mode with oklch(0.8 C h±30), C up to 0.12, at 5.5% and 9.5%. A seed with no chroma gives no tint. Under `analogous-next` and `analogous-previous`, `--secondary` also turns the seed's hue +30° or −30° at its own lightness (0.925 light, 0.37 dark), with the seed's chroma up to 0.02; under `monochrome` it stays neutral. `registry/tokens/derive.ts` generates these into `registry/styles/seed.gen.css`.
 - **Theme presets:** `data-theme` sets a preset's seed. The 13 presets are ember (the default), ocean, forest, iris, rose, slate, stone, sage, heather, catppuccin, nord, tokyo-night and rose-pine, shipped as the separate `theme-presets` registry item (`registry/styles/theme-presets.gen.css`).
 
 ### Primary
@@ -289,8 +296,9 @@ The values below are the default seed's results.
 - **Ink** (`{colors.ink}`): primary text, rank 1 and 2 values, and the text on Signal Orange.
 - **Paper** (`{colors.paper}`): the page background.
 - **Sheet** (`{colors.sheet}`): cards and popovers that sit above Paper.
-- **Quiet Grey** (`{colors.quiet-grey}`): muted fills: skeletons, initials circles, secondary buttons.
-- **Slate Ink** (`{colors.slate-ink}`): text on Quiet Grey.
+- **Quiet Grey** (`{colors.quiet-grey}`): muted fills: skeletons, initials circles.
+- **Button Grey** (`{colors.button-grey}`, oklch(0.37 0.013 285.805) in dark mode; `--secondary`): the secondary button's fill.
+- **Slate Ink** (`{colors.slate-ink}`): text on Quiet Grey and Button Grey.
 - **Muted Ink** (`{colors.muted-ink}`): secondary text, column headers, timestamps and hints.
 - **Hairline** (`{colors.hairline}`): card and popover borders and input strokes; never a line between rows.
 - **Control Edge** (`{colors.control-edge}`, oklch(0.552 0.012 286) in dark mode): the 3:1 edge and dividers of a control with no fill, such as a filter chip.
@@ -313,7 +321,7 @@ A person with no picture gets one generated from a seed string, such as their id
 - **Art Tone 1, 2, 3** (`{colors.art-tone-1}` to `{colors.art-tone-3}`; dark mode lightness 0.33, 0.42, 0.52): a cover's shapes from least to most emphasis; light mode gets darker with emphasis, dark mode lighter. A cover draws one of four patterns: hills, contours, dots or waves.
 
 ### Named Rules
-**The Act-Only Accent Rule.** Neutrals may carry the accent's hue at chroma 0.04 or less; full chroma appears only on something the caller can act on, on the focus ring, or on a status mark. A person's picture, a photo or one generated from a seed, is exempt and may carry any hue at chroma 0.11 or less. A status, a count or a heading is never drawn in the accent. With the default seed the accent is Signal Orange.
+**The Act-Only Accent Rule.** Neutrals may carry the accent's hue at chroma 0.04 or less, and a secondary button's fill, or a hovered or selected state, may carry a hue within 30° of the accent at chroma 0.04 or less; full chroma appears only on something the caller can act on, on the focus ring, or on a status mark. A person's picture, a photo or one generated from a seed, is exempt and may carry any hue at chroma 0.11 or less. A status, a count or a heading is never drawn in the accent. With the default seed the accent is Signal Orange.
 
 **The Status Colour Rule.** Info, success, warning and error mark the state of a message or verdict, always beside its symbol and word. They never mark what can be acted on.
 
@@ -380,7 +388,7 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 ### Buttons
 - **Shape:** `{rounded.sm}` with a 1px edge at every size. md is 32px high with 12px side padding and a 14px medium label; sm is 24px with 8px padding and a 12px label; icon and icon-sm are 32px and 24px squares; hero is 40px with 20px padding and a semibold semi-expanded label. Each grows to 44px, or a 44px hit area, on a coarse pointer.
 - **Icons:** 16px (14px at sm), 8px from the label; the side padding trims by 2px beside a leading or trailing icon so the icon looks centred in its space.
-- **Ranks:** primary and hero fill Signal Orange with an orange edge so the fill reads on the page (3.51:1); secondary fills Secondary with a Control Edge; outline draws a Control Edge on no fill; ghost has no edge or fill; destructive draws Alert Red edge and word; inline is underlined text with a 24px hit area that takes the size of the sentence around it. A surface has one primary or hero.
+- **Ranks:** primary and hero fill Signal Orange with an orange edge so the fill reads on the page (3.51:1); secondary fills Button Grey and has no visible edge (its 1px border is transparent); outline draws a Control Edge on no fill; ghost has no edge or fill; destructive draws Alert Red edge and word; inline is underlined text with a 24px hit area that takes the size of the sentence around it. A surface has one primary or hero.
 - **Addon:** `ButtonAddon` sits 12px before or after the label (8px at sm) and trims the side padding as an icon does: its icons at 55% of the text colour, full on hover, 4px apart from a regular-weight value; a `Figure` in it shows its compact form, and screen readers hear the full value.
 - **Hover / Pressed / Focus:** a layer of the text colour at 4% on hover and 7% while pressed or its menu is open; the press shows only while the pointer stays on the button, and releasing off it runs nothing. Focus draws a 2px Signal Ring 2px outside. Disabled draws at 50% opacity.
 - **Streak:** on a fine pointer, a hero button draws a 12° streak in `--color-streak` (white at 28%, soft-light) that enters from its right edge and stops where the label starts over `--transition-duration-streak` (700ms) when the pointer enters, stays there while the pointer rests on it, and moves back out to the right when the pointer leaves, over the same duration or less if it had not finished entering, turning round from where it is if the pointer returns; it does not enter while the button is disabled or loading, moves back out if the button becomes either while hovered, and is not drawn moving under reduced motion.

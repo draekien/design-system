@@ -26,7 +26,7 @@ export const buttonColors = [
     name: "secondary",
     container: "bg-secondary",
     label: "text-secondary-foreground",
-    border: "border-control-border",
+    border: null,
   },
   {
     name: "outline",
@@ -266,7 +266,6 @@ const containerDetails = [
   },
   { label: "Radius", value: "6px", from: "rounded-sm" },
   { label: "Fill", value: "secondary", from: "bg-secondary" },
-  { label: "Border", value: "control-border", from: "border-control-border" },
 ] as const
 
 const iconDetails = [

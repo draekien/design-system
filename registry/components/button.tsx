@@ -53,7 +53,7 @@ const primaryClass = "border-ring bg-primary text-primary-foreground"
 
 const variantClass = {
   primary: primaryClass,
-  secondary: "border-control-border bg-secondary text-secondary-foreground",
+  secondary: "bg-secondary text-secondary-foreground",
   outline: "border-control-border text-foreground",
   ghost: "text-foreground data-loading:bg-state-active",
   destructive: "border-destructive text-destructive",

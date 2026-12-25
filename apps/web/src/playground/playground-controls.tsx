@@ -137,9 +137,7 @@ export function PageSection({
           {title}
         </h2>
         {description === undefined ? null : (
-          <p className="mt-0.5 max-w-2xl text-pretty text-muted-foreground text-sm">
-            {description}
-          </p>
+          <p className="mt-0.5 max-w-lg text-pretty text-muted-foreground text-sm">{description}</p>
         )}
       </header>
       {children}
