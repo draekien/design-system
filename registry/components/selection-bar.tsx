@@ -300,26 +300,26 @@ export function SelectionBarMenu({
 }
 
 /** Props for {@link SelectionBarMenuItem}. */
-export type SelectionBarMenuItemProps = Omit<Menu.Item.Props, "className"> &
+export type SelectionBarMenuItemProps = Omit<Menu.Item.Props, "className" | "color"> &
   Readonly<{
     className?: string | undefined
     /** `destructive` draws the item in red, for an action that removes or cannot be undone. */
-    variant?: "default" | "destructive" | undefined
+    color?: "neutral" | "destructive" | undefined
   }>
 
 /** One action in the bar's menu. */
 export function SelectionBarMenuItem({
-  variant = "default",
+  color = "neutral",
   className,
   ...props
 }: SelectionBarMenuItemProps): React.ReactElement {
   return (
     <Menu.Item
       data-slot="selection-bar-menu-item"
-      data-variant={variant}
+      data-color={color}
       className={cn(
-        "flex min-h-8 w-full cursor-default items-center rounded-sm px-2 text-left text-sm outline-hidden data-highlighted:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring pointer-coarse:min-h-11",
-        variant === "destructive" && "text-destructive",
+        "flex min-h-8 w-full cursor-default items-center rounded-sm px-2 text-left text-sm outline-hidden data-disabled:opacity-50 data-highlighted:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring pointer-coarse:min-h-11",
+        color === "destructive" && "text-destructive",
         className
       )}
       {...props}

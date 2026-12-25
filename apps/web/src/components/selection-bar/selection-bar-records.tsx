@@ -87,7 +87,7 @@ export function SelectionBarRecords(): React.ReactElement {
             Print
           </SelectionBarMenuItem>
           <SelectionBarMenuSeparator />
-          <SelectionBarMenuItem variant="destructive" onClick={handleRemove}>
+          <SelectionBarMenuItem color="destructive" onClick={handleRemove}>
             Remove
           </SelectionBarMenuItem>
         </SelectionBarMenu>

@@ -459,7 +459,7 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Narrow:** below 40rem Clear is a cross icon button with a Clear tooltip; below 24rem the count is a bare number and the divider before Clear is gone.
 - **Overflow:** actions that do not fit scroll; the menu and Clear stay on screen.
 - **Running:** while an action runs, the other actions and the menu stay focusable and ignore presses; Clear stays enabled.
-- **Menu:** the ⋯ menu takes the same 4px padding and `{rounded.lg}`; its items are 32px high with `{rounded.sm}`.
+- **Menu:** the ⋯ menu takes the same 4px padding and `{rounded.lg}`; its items are 32px high with `{rounded.sm}`, and a disabled item draws at 50% opacity.
 
 ### Preview card (hover card)
 - **Corner Style:** `{rounded.lg}` (10px), the radius of every container of content.

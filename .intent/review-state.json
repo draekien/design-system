@@ -3,40 +3,44 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "f026d95708be4386117ee94e6033308abc47c93c2425e1f106453af6463a5908",
+      "fingerprint": "7ddb5697d86f41b0340c3b6a952d90fed63b51fe9fc07439734d3f5294118384",
       "snapshot": {
-        "DESIGN.md": "5e8eeffc05b935a1448e83fa61439de8f8a2f8dbc8624f6b3e2099e7990ec195",
+        "DESIGN.md": "16d89459fe91810692a50f46eb9bbabd52f84793c9202935d6f9229ceb01951e",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "3a3d9d45491145b68d8ffa90c7cdca42d759e6a0c86786926b769c27a5e9c6b8",
-        "registry/registry.json": "a6a23ff0acecb116b650f70f9841ccec9cfae22a5c9b0ef6a9971f00b8c4aaf9",
-        "skills/using-design-system/SKILL.md": "1d04f9b707c2c4f0a348f3d03643cfea77df100ce97112cb72010c485846fe18",
+        "registry/registry.json": "8c926fe32bfbd5de156b9e09e6efcb34df17f14d4c00adc435de3c5b64828207",
+        "skills/using-design-system/SKILL.md": "8adc614ad072cfa2503c510ca3cea5b49debf12f4b47626302e9d24f6c67838a",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "88513ee4b8d3554cf3b9466587b0e7d4e4a28cc6",
-      "outcome": "no-change",
-      "reason": "DESIGN.md and registry.json changes cover the inline button's bottom border, the confirm look and the loading bar offset. The skill states when to use hold and confirm, not how they or inline are drawn, so no guidance changes.",
+      "head": "a4cd7d5c0ed4f4cf7a6be258c716e31d7099dff7",
+      "outcome": "updated",
+      "reason": "The SelectionBar line now says to label an action with one verb and at most one noun, matching the Triggers rule. The skill names no SelectionBarMenuItem prop, so the variant to color rename needs no edit.",
       "evidence": [
-        "Changed: DESIGN.md, registry/registry.json at 88513ee4b8d3554cf3b9466587b0e7d4e4a28cc6"
+        "registry/components/selection-bar.tsx: SelectionBarMenuItem color and data-disabled:opacity-50",
+        "docs/contexts/design-rules.md Triggers: one verb and at most one noun",
+        "skills/using-design-system/SKILL.md SelectionBar rule"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "41f915bd57c70435bba500a768b5ac032d186cab28bd7dfa3ec66acc6cdff1ac",
+      "fingerprint": "c32f97653a6e10bc3e0e6e6d96bc2e640bfea1e0351a6bfb769adb05589978d2",
       "snapshot": {
-        "DESIGN.md": "5e8eeffc05b935a1448e83fa61439de8f8a2f8dbc8624f6b3e2099e7990ec195",
+        "DESIGN.md": "16d89459fe91810692a50f46eb9bbabd52f84793c9202935d6f9229ceb01951e",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "f8a49f0a36e9b81c437f18b6c8754e24adf604aef34c5594fde822f1df268051",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "3a3d9d45491145b68d8ffa90c7cdca42d759e6a0c86786926b769c27a5e9c6b8",
-        "registry/registry.json": "a6a23ff0acecb116b650f70f9841ccec9cfae22a5c9b0ef6a9971f00b8c4aaf9",
-        "skills/using-design-system/SKILL.md": "1d04f9b707c2c4f0a348f3d03643cfea77df100ce97112cb72010c485846fe18",
+        "registry/registry.json": "8c926fe32bfbd5de156b9e09e6efcb34df17f14d4c00adc435de3c5b64828207",
+        "skills/using-design-system/SKILL.md": "8adc614ad072cfa2503c510ca3cea5b49debf12f4b47626302e9d24f6c67838a",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "88513ee4b8d3554cf3b9466587b0e7d4e4a28cc6",
+      "head": "a4cd7d5c0ed4f4cf7a6be258c716e31d7099dff7",
       "outcome": "no-change",
-      "reason": "DESIGN.md and registry.json changes cover the inline button's bottom border, the confirm look and the loading bar offset. The skill states when to use hold and confirm, not how they or inline are drawn, so no guidance changes.",
+      "reason": "A prop rename, a disabled menu item style and a wording correction add no task, skill or remaining work to the planning records.",
       "evidence": [
-        "Changed: DESIGN.md, registry/registry.json at 88513ee4b8d3554cf3b9466587b0e7d4e4a28cc6"
+        "registry/components/selection-bar.tsx: SelectionBarMenuItem color and data-disabled:opacity-50",
+        "docs/contexts/design-rules.md Triggers: one verb and at most one noun",
+        "skills/using-design-system/SKILL.md SelectionBar rule"
       ]
     },
     "source:.github/workflows/ci.yml": {
