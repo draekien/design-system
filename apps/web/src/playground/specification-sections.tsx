@@ -96,8 +96,14 @@ export function DocTable({
   )
 }
 
-function Code({ children }: { children: string }): React.ReactElement {
-  return <code className="whitespace-normal font-mono text-xs">{children}</code>
+function Code({
+  children,
+  className,
+}: {
+  children: string
+  className?: string
+}): React.ReactElement {
+  return <code className={cn("font-mono text-xs", className)}>{children}</code>
 }
 
 const absent = <span className="text-muted-foreground">—</span>
@@ -115,7 +121,7 @@ function colorToken(className: string | null): React.ReactNode {
       <span data-swatch={token} className="flex self-center">
         <ColorSwatch value={`var(--${token})`} className="size-3 rounded-full" />
       </span>
-      <Code>{token}</Code>
+      <Code className="whitespace-nowrap">{token}</Code>
     </span>
   )
 }
@@ -137,7 +143,9 @@ function contentFor(
         rows={variants.map(({ name, use, Specimen }) => ({
           key: name,
           cells: [
-            <Code key="name">{name}</Code>,
+            <Code key="name" className="whitespace-normal">
+              {name}
+            </Code>,
             <div key="specimen" inert>
               <Specimen />
             </div>,
@@ -175,7 +183,9 @@ function contentFor(
         rows={color.map((row) => ({
           key: row.name,
           cells: [
-            <Code key="name">{row.name}</Code>,
+            <Code key="name" className="whitespace-normal">
+              {row.name}
+            </Code>,
             colorToken(row.container),
             colorToken(row.label),
             colorToken(row.border),

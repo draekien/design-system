@@ -4,7 +4,7 @@ import { expect, test as it, type Locator, type Page } from "@playwright/test"
 it("crops a person card's cover to 3:1 and draws its 40px avatar half over the cover's edge", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 800, height: 900 })
+  await page.setViewportSize({ width: 640, height: 900 })
   await page.goto("/canvas/lockups/profile-card", { waitUntil: "networkidle" })
   const card = page.getByRole("region", { name: "Mira Okafor" })
 
@@ -641,6 +641,7 @@ it("keeps every anatomy popover inside a narrow viewport", async ({ page }) => {
 })
 
 it("sets each colour token on the same baseline as its variant name", async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 900 })
   await page.goto("/playground/components/button/specifications", { waitUntil: "networkidle" })
 
   const tops = await page
