@@ -3,42 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "f7e5d855bc85d152e009f64374bd55d2a8adfa3b3aafabd5a5afa79e550e5e01",
+      "fingerprint": "25d05e88ad48ee1d3ed78107e8a47d9cf06b1aaf6228b2010fde7681e31bf8ee",
       "snapshot": {
-        "DESIGN.md": "23b84b6527010f7bdc70797fa05825ee4d4863732b1d7017c6e1a96c8a3da0c8",
+        "DESIGN.md": "8f05f7937f06212faf2ed295ad58fc8049fdd410d6166bb39f33bb1731b117fb",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "3a3d9d45491145b68d8ffa90c7cdca42d759e6a0c86786926b769c27a5e9c6b8",
-        "registry/registry.json": "72dfb1ca3580d25a5d7a2d5bbe9d6f4b630493ead0d96cd5cd4b7888692c7956",
+        "registry/registry.json": "88a610f617c9daa58d2bddd1c1a46af54b4c9ac3420efc57472db825bc648668",
         "skills/using-design-system/SKILL.md": "1d04f9b707c2c4f0a348f3d03643cfea77df100ce97112cb72010c485846fe18",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "eeb401cd0240b893d316b033f0b64f442de42f15",
+      "head": "5206a844d500d49385bcff7aca0b5b712eb3661c",
       "outcome": "no-change",
-      "reason": "A loading button draws a bar instead of shimmering its label. The guidance states what a loading surface shows and that a pressed control shows pending at once, and names no button animation, shimmer or token.",
+      "reason": "The loading bar's travel starts and ends off its track. The guidance names no button animation.",
       "evidence": [
-        "grep -rn -i 'shimmer|loading' skills _artifacts finds only placeholder and pending-state rules, which still hold",
-        "DESIGN.md changes only the Button Loading bullet; registry.json changes only the button item's description and css"
+        "DESIGN.md changes only the Button Loading bullet; registry.json changes only the button item's keyframes"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e8e03accf249c1cd7e462a2bda55d40e5fc46b1cc69543a60a76b2767578101c",
+      "fingerprint": "9699f57574edec59e7606655aea3e563bffe7d94907c25d7f3d2500816940245",
       "snapshot": {
-        "DESIGN.md": "23b84b6527010f7bdc70797fa05825ee4d4863732b1d7017c6e1a96c8a3da0c8",
+        "DESIGN.md": "8f05f7937f06212faf2ed295ad58fc8049fdd410d6166bb39f33bb1731b117fb",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "f8a49f0a36e9b81c437f18b6c8754e24adf604aef34c5594fde822f1df268051",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "3a3d9d45491145b68d8ffa90c7cdca42d759e6a0c86786926b769c27a5e9c6b8",
-        "registry/registry.json": "72dfb1ca3580d25a5d7a2d5bbe9d6f4b630493ead0d96cd5cd4b7888692c7956",
+        "registry/registry.json": "88a610f617c9daa58d2bddd1c1a46af54b4c9ac3420efc57472db825bc648668",
         "skills/using-design-system/SKILL.md": "1d04f9b707c2c4f0a348f3d03643cfea77df100ce97112cb72010c485846fe18",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "eeb401cd0240b893d316b033f0b64f442de42f15",
+      "head": "5206a844d500d49385bcff7aca0b5b712eb3661c",
       "outcome": "no-change",
-      "reason": "A loading button draws a bar instead of shimmering its label. The guidance states what a loading surface shows and that a pressed control shows pending at once, and names no button animation, shimmer or token.",
+      "reason": "The loading bar's travel starts and ends off its track. The guidance names no button animation.",
       "evidence": [
-        "grep -rn -i 'shimmer|loading' skills _artifacts finds only placeholder and pending-state rules, which still hold",
-        "DESIGN.md changes only the Button Loading bullet; registry.json changes only the button item's description and css"
+        "DESIGN.md changes only the Button Loading bullet; registry.json changes only the button item's keyframes"
       ]
     },
     "source:.github/workflows/ci.yml": {

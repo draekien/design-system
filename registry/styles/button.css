@@ -1,9 +1,9 @@
 @keyframes button-progress {
   from {
-    translate: -75% 0;
+    translate: -100% 0;
   }
   to {
-    translate: 225% 0;
+    translate: 250% 0;
   }
 }
 

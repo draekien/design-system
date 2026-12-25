@@ -105,11 +105,11 @@ describe("button.css", () => {
     })
   })
 
-  it("keeps part of the loading segment on the track at both ends of its travel", () => {
+  it("starts and ends the loading segment off the track, so the loop restarts unseen", () => {
     expect(stylesheet).toMatchObject({
       "@keyframes button-progress": {
-        from: { translate: "-75% 0" },
-        to: { translate: "225% 0" },
+        from: { translate: "-100% 0" },
+        to: { translate: "250% 0" },
       },
     })
   })
