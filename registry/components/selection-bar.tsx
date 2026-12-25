@@ -202,7 +202,7 @@ export function SelectionBarActions({
 /** Props for {@link SelectionBarAction}. */
 export type SelectionBarActionProps = Omit<
   ButtonProps,
-  "variant" | "size" | "focusableWhenDisabled" | "confirmation"
+  "variant" | "color" | "size" | "focusableWhenDisabled" | "confirmation"
 > &
   Readonly<{
     /** Spread from `useHoldAction` or `useConfirmAction`, as on `Button`. */

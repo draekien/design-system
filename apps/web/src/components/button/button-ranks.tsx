@@ -5,16 +5,19 @@ export function ButtonRanks(): React.ReactElement {
   return (
     <div className="flex flex-col items-start gap-section">
       <div className="flex items-center gap-related">
-        <Button variant="secondary">Save draft</Button>
+        <Button color="secondary">Save draft</Button>
         <Button>Review invoice</Button>
       </div>
       <div className="flex items-center gap-related">
         <Button variant="ghost">Export</Button>
         <Button variant="ghost">Clear</Button>
+        <Button variant="ghost" color="destructive">
+          Delete
+        </Button>
       </div>
       <div className="flex items-center gap-related">
         <Button variant="outline">Cancel</Button>
-        <Button variant="destructive">Void 2 invoices</Button>
+        <Button color="destructive">Void 2 invoices</Button>
       </div>
       <p className="text-body text-muted-foreground">
         Lines could not load: the billing service did not respond.{" "}

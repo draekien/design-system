@@ -12,7 +12,7 @@ export function ButtonConfirm(): React.ReactElement {
 
   return (
     <div className="flex flex-col items-center gap-related text-body">
-      <Button variant="destructive" disabled={isRemoved} focusableWhenDisabled {...confirm}>
+      <Button color="destructive" disabled={isRemoved} focusableWhenDisabled {...confirm}>
         Remove Priya Shah
       </Button>
       <p role="status" className="min-h-lh text-muted-foreground">

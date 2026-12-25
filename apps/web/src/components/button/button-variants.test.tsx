@@ -13,6 +13,6 @@ describe("ButtonVariants", () => {
 
     expect(names("Leading actions")).toEqual(["primary", "hero"])
     expect(names("Supporting actions")).toEqual(["secondary", "outline", "ghost"])
-    expect(names("Special actions")).toEqual(["destructive", "inline"])
+    expect(names("Special actions")).toEqual(["destructive", "ghost destructive", "inline"])
   })
 })

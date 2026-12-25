@@ -47,7 +47,7 @@ export function SelectionBarHold(): React.ReactElement {
           </p>
           <Button
             ref={restoreRef}
-            variant="secondary"
+            color="secondary"
             size="sm"
             onClick={() => {
               setCount(3)

@@ -257,7 +257,7 @@ Never stack one check on another: when a dialog or a popover checks intent, its 
 
 Stories: every story.
 
-A primary, secondary, outline, destructive or hero button has a lit surface at rest: a 1px light edge at the top and a 1px dark edge at the bottom inside its border, and on a filled button a faint light gradient. It casts no shadow. A ghost or inline button has no lit surface. This is this design system's own decision.
+A filled, outline or hero button has a lit surface at rest: a 1px light edge at the top and a 1px dark edge at the bottom inside its border, and on a hero button and a primary or secondary filled button a faint light gradient. It casts no shadow. A ghost or inline button has no lit surface, whatever its colour. This is this design system's own decision.
 
 ## Pressing
 

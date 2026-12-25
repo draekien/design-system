@@ -19,8 +19,6 @@ export type AccessibilityTopic = {
   title: string
   body: string
   examples: ReadonlyArray<AccessibilityExample>
-  /** A failure the component has today, with the issue that tracks its fix. */
-  warning: { text: string; issue: number } | null
 }
 
 /** An example with the role and accessible name assistive technology gets from it. */

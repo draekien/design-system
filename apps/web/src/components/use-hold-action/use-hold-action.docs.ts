@@ -17,7 +17,7 @@ export const useHoldActionDocs: LibDocs = {
   onHold: discardDraft,
 })
 
-<Button variant="destructive" {...hold}>Discard INV-2045</Button>`,
+<Button color="destructive" {...hold}>Discard INV-2045</Button>`,
     description: `Use for an action that cannot be undone, when the label and the surface say everything a person needs. Button shows Press and hold, then Hold to and the verb. Screen readers click instead, so Button asks the question and the second click runs onHold.`,
   },
   examples: [

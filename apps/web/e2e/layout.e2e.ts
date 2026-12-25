@@ -510,7 +510,7 @@ for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto("/playground/components/button", { waitUntil: "networkidle" })
 
-    await expect(page.getByRole("listitem").filter({ hasText: "Seven variants:" })).toBeVisible()
+    await expect(page.getByRole("listitem").filter({ hasText: "Five variants:" })).toBeVisible()
     for (const group of ["Leading actions", "Supporting actions", "Special actions"]) {
       await expect(page.getByRole("list", { name: group })).toBeVisible()
     }
@@ -1309,9 +1309,9 @@ it.describe("with small buttons on a touch screen", () => {
 function fills(page: Page) {
   return page.locator("body").evaluate((body) => {
     const read = (variant: string) => {
-      const button = [
-        ...body.querySelectorAll<HTMLElement>(`[data-slot=button][data-variant=${variant}]`),
-      ].find((candidate) => candidate.offsetWidth > 0)
+      const button = [...body.querySelectorAll<HTMLElement>(`[data-slot=button]${variant}`)].find(
+        (candidate) => candidate.offsetWidth > 0
+      )
       if (button === undefined) {
         throw new Error(`No ${variant} button is shown.`)
       }
@@ -1328,7 +1328,7 @@ function fills(page: Page) {
       }
       return { fill: rgba(style.backgroundColor), edge: rgba(style.borderTopColor) }
     }
-    return { secondary: read("secondary"), outline: read("outline") }
+    return { secondary: read("[data-color=secondary]"), outline: read("[data-variant=outline]") }
   })
 }
 
@@ -1342,7 +1342,7 @@ it("keeps a consumer's secondary fill under a monochrome harmony", async ({ page
   })
 
   const fill = await page
-    .locator("[data-slot=button][data-variant=secondary]:visible")
+    .locator("[data-slot=button][data-variant=filled][data-color=secondary]:visible")
     .first()
     .evaluate((button) => getComputedStyle(button).backgroundColor)
 
@@ -1445,9 +1445,9 @@ for (const scheme of ["light", "dark"]) {
 
 it("lights the surface of a bordered or filled button", async ({ page }) => {
   await page.goto("/playground/components/button/specifications", { waitUntil: "networkidle" })
-  const read = (variant: string) =>
+  const read = ([variant, color]: ReadonlyArray<string>) =>
     page
-      .locator(`[data-slot=button][data-variant=${variant}]:visible`)
+      .locator(`[data-slot=button][data-variant=${variant}][data-color=${color}]:visible`)
       .first()
       .evaluate((button) => {
         const style = getComputedStyle(button)
@@ -1457,17 +1457,28 @@ it("lights the surface of a bordered or filled button", async ({ page }) => {
         }
       })
 
-  for (const variant of ["primary", "secondary", "hero"]) {
-    expect(await read(variant), variant).toEqual({ edged: true, sheen: true })
+  for (const look of [
+    ["filled", "primary"],
+    ["filled", "secondary"],
+    ["hero", "primary"],
+  ]) {
+    expect(await read(look), look.join(" ")).toEqual({ edged: true, sheen: true })
   }
-  for (const variant of ["outline", "destructive"]) {
-    expect(await read(variant), variant).toEqual({ edged: true, sheen: false })
+  for (const look of [
+    ["outline", "neutral"],
+    ["filled", "destructive"],
+  ]) {
+    expect(await read(look), look.join(" ")).toEqual({ edged: true, sheen: false })
   }
-  for (const variant of ["ghost", "inline"]) {
-    expect(await read(variant), variant).toEqual({ edged: false, sheen: false })
+  for (const look of [
+    ["ghost", "neutral"],
+    ["ghost", "destructive"],
+    ["inline", "neutral"],
+  ]) {
+    expect(await read(look), look.join(" ")).toEqual({ edged: false, sheen: false })
   }
   await expect(
-    page.locator("[data-slot=button][data-variant=secondary]:visible").first()
+    page.locator("[data-slot=button][data-variant=filled][data-color=secondary]:visible").first()
   ).toHaveCSS("background-origin", "border-box")
 })
 
@@ -1475,7 +1486,9 @@ for (const motion of ["no-preference", "reduce"] as const) {
   it(`shades the pressed edge nearest the pointer with motion ${motion}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: motion })
     await page.goto("/playground/components/button", { waitUntil: "networkidle" })
-    const button = page.locator("[data-slot=button][data-variant=primary]:visible").first()
+    const button = page
+      .locator("[data-slot=button][data-variant=filled][data-color=primary]:visible")
+      .first()
     await button.scrollIntoViewIfNeeded()
     const bounds = await button.boundingBox()
     if (bounds === null) {
@@ -1521,7 +1534,9 @@ for (const [theme, ink] of [
       document.documentElement.classList.remove("dark")
       document.documentElement.dataset.theme = name
     }, theme)
-    const button = page.locator("[data-slot=button][data-variant=primary]:visible").first()
+    const button = page
+      .locator("[data-slot=button][data-variant=filled][data-color=primary]:visible")
+      .first()
     await button.hover()
     await page.mouse.down()
 
@@ -1535,7 +1550,9 @@ for (const [theme, ink] of [
 it("tints a button pressed with Enter under reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/playground/components/button", { waitUntil: "networkidle" })
-  const button = page.locator("[data-slot=button][data-variant=secondary]:visible").first()
+  const button = page
+    .locator("[data-slot=button][data-variant=filled][data-color=secondary]:visible")
+    .first()
   await button.focus()
   await page.keyboard.down("Enter")
 
@@ -1544,10 +1561,12 @@ it("tints a button pressed with Enter under reduced motion", async ({ page }) =>
     .toBe("0.07")
 })
 
-it("darkens a destructive label while it is pressed in light", async ({ page }) => {
+it("darkens a ghost destructive label on hover and press in light", async ({ page }) => {
   await page.goto("/playground/components/button", { waitUntil: "networkidle" })
   await page.evaluate(() => document.documentElement.classList.remove("dark"))
-  const button = page.locator("[data-slot=button][data-variant=destructive]:visible").first()
+  const button = page
+    .locator("[data-slot=button][data-variant=ghost][data-color=destructive]:visible")
+    .first()
   const fill = () => button.evaluate((el) => getComputedStyle(el).webkitTextFillColor)
   const rest = await fill()
   await button.hover()
@@ -1557,6 +1576,93 @@ it("darkens a destructive label while it is pressed in light", async ({ page }) 
   const icon = button.locator("[data-slot=button-content]")
   await expect.poll(() => icon.evaluate((el) => getComputedStyle(el).color)).toBe(await fill())
 })
+
+it("deepens a filled destructive button's fill on hover and while it is pressed", async ({
+  page,
+}) => {
+  await page.goto("/playground/components/button", { waitUntil: "networkidle" })
+  const button = page
+    .locator("[data-slot=button][data-variant=filled][data-color=destructive]:visible")
+    .first()
+  const layer = () => button.evaluate((el) => getComputedStyle(el, "::before").opacity)
+
+  await expect.poll(layer).toBe("0")
+  await button.hover()
+  await expect.poll(layer).toBe("0.15")
+  await page.mouse.down()
+  await expect(button).toHaveAttribute("data-pressed", "")
+  await expect.poll(layer).toBe("0.15")
+})
+
+for (const scheme of ["light", "dark"]) {
+  it(`keeps every destructive label at 4.5:1 in the states view in ${scheme}`, async ({ page }) => {
+    await page.goto("/playground/components/button/specifications", { waitUntil: "networkidle" })
+    await page.evaluate((name) => {
+      document.documentElement.classList.toggle("dark", name === "dark")
+    }, scheme)
+    await page.addStyleTag({ content: "* { transition: none !important; }" })
+
+    const failing = await page
+      .locator("[data-slot=button][data-color=destructive]:visible")
+      .evaluateAll((buttons) => {
+        const context = new OffscreenCanvas(1, 1).getContext("2d")
+        if (context === null) {
+          throw new Error("No canvas to read a colour with.")
+        }
+        const paint = (colour: string, alpha: number) => {
+          context.globalAlpha = alpha
+          context.fillStyle = colour
+          context.fillRect(0, 0, 1, 1)
+        }
+        const luminance = () => {
+          const [r = 0, g = 0, b = 0] = [...context.getImageData(0, 0, 1, 1).data]
+            .slice(0, 3)
+            .map((v) => v / 255)
+            .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b
+        }
+        const under = (element: Element | null) => {
+          const chain: string[] = []
+          for (let node = element; node !== null; node = node.parentElement) {
+            chain.unshift(getComputedStyle(node).backgroundColor)
+          }
+          paint(getComputedStyle(document.body).backgroundColor, 1)
+          for (const colour of chain) {
+            paint(colour, 1)
+          }
+        }
+        return buttons
+          .filter(
+            (button) => !button.hasAttribute("data-disabled") || button.hasAttribute("data-loading")
+          )
+          .flatMap((button) => {
+            under(button)
+            const layer = getComputedStyle(button, "::before")
+            paint(layer.backgroundColor, Number(layer.opacity))
+            const fill = button.querySelector("[data-slot=hold-button-fill]")
+            if (button.hasAttribute("data-holding") && fill !== null) {
+              const style = getComputedStyle(fill)
+              paint(style.backgroundColor, Number(style.opacity))
+            }
+            const behind = luminance()
+            const label = button.querySelector("[data-slot=button-content]") ?? button
+            const shimmer = button.querySelector("[data-slot=button-shimmer-base]")
+            paint(
+              shimmer === null
+                ? getComputedStyle(label).color
+                : getComputedStyle(shimmer).webkitTextFillColor,
+              1
+            )
+            const ink = luminance()
+            const ratio = (Math.max(ink, behind) + 0.05) / (Math.min(ink, behind) + 0.05)
+            const state = [...button.attributes].map((attribute) => attribute.name).join(" ")
+            return ratio < 4.5 ? [`${ratio.toFixed(2)} ${state}`] : []
+          })
+      })
+
+    expect(failing).toEqual([])
+  })
+}
 
 it("keeps the section tabs on one row and the current one in view at 320px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 })

@@ -1221,9 +1221,10 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "A button for one action, ranked by variant, with a shimmering loading state and an addon beside its label.",
+      "description": "A button for one action, ranked by variant and color, with a shimmering loading state and an addon beside its label.",
       "dependencies": [
-        "@base-ui/react@1.8.0"
+        "@base-ui/react@1.8.0",
+        "class-variance-authority@0.7.1"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -1264,8 +1265,8 @@
             "transition": "opacity var(--transition-duration-quick) var(--ease-out)"
           },
           "@media (hover: hover)": {
-            "[data-slot=\"button\"]:not([data-variant=\"inline\"], [data-disabled]):hover::before": {
-              "opacity": "0.04"
+            "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"]:where( :not([data-disabled]) ):hover::before": {
+              "opacity": "0.15"
             }
           },
           "[data-slot=\"button\"]:not([data-variant=\"inline\"], [data-disabled]):is( :hover:active, [data-popup-open], :focus-visible:active, [data-pressed] )::before": {
@@ -1378,6 +1379,9 @@
             "[data-slot=\"button-disk\"]": {
               "display": "none"
             },
+            "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"][data-pressed]:not( [data-disabled] )::before": {
+              "opacity": "0.3"
+            },
             "[data-loading] > [data-slot=\"button-content\"]": {
               "background": "none"
             },
@@ -1418,20 +1422,35 @@
           "[data-slot=\"button\"]:not([data-pressed]) [data-slot=\"button-disk\"][data-grown]": {
             "opacity": "0"
           },
-          "[data-slot=\"button\"][data-variant=\"destructive\"]": {
+          "[data-slot=\"button\"][data-variant=\"ghost\"][data-color=\"destructive\"]": {
             "--button-disk-opacity": "0.12"
           },
-          "[data-slot=\"button\"][data-variant=\"destructive\"][data-pressed]:not(.button-disk-light)": {
-            "--button-press-ink": "color-mix(in oklab, var(--color-destructive) 80%, var(--color-foreground))",
-            "-webkit-text-fill-color": "var(--button-press-ink)"
+          "[data-slot=\"button\"][data-variant=\"ghost\"][data-color=\"destructive\"]:not([data-disabled]):is( [data-popup-open], [data-pressed], [data-holding], [data-asking] )": {
+            "--button-ink": "color-mix(in oklab, var(--color-destructive) 80%, var(--color-foreground))",
+            "-webkit-text-fill-color": "var(--button-ink)"
           },
-          "[data-slot=\"button\"][data-variant=\"destructive\"][data-pressed]:not(.button-disk-light) :is([data-slot=\"button-content\"], svg)": {
-            "color": "var(--button-press-ink)"
+          "[data-slot=\"button\"][data-variant=\"ghost\"][data-color=\"destructive\"] :is([data-slot=\"button-content\"], svg)": {
+            "color": "var(--button-ink)"
           },
           "@media (prefers-reduced-motion: no-preference)": {
             "[data-slot=\"button\"][data-pressed]:has(> [data-slot=\"button-press\"]):not( [data-popup-open] )::before": {
               "opacity": "0.04"
             }
+          },
+          "[data-slot=\"button\"][data-color=\"destructive\"]::before": {
+            "background": "var(--color-foreground)"
+          },
+          "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"]:where( :not([data-disabled]) )[data-pressed]::before": {
+            "opacity": "0.15"
+          },
+          "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"]:not([data-disabled]):is( [aria-expanded=\"true\"], [data-holding] )::before": {
+            "opacity": "0.3"
+          },
+          "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"]:not( :has(> [data-slot=\"button-press\"]) ):is(:hover:active, :focus-visible:active)::before": {
+            "opacity": "0.3"
+          },
+          "[data-slot=\"button\"][data-variant=\"ghost\"][data-color=\"destructive\"][data-holding]::before": {
+            "opacity": "0.04"
           },
           "@supports (color: oklch(from currentColor l c h))": {
             "[data-slot=\"button\"][data-variant].button-disk-light": {

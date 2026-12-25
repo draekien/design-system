@@ -6,55 +6,73 @@ import {
   ButtonAddon,
   type ButtonConfirmation,
   type ButtonLook,
-  type ButtonProps,
   buttonClass,
 } from "@/components/button.tsx"
 import { cn } from "@/lib/cn.ts"
 import { AnatomyContainer, AnatomyPart } from "../../playground/anatomy.tsx"
 import type { SourcedValue, Specification } from "../specification.ts"
-
-type ButtonVariant = NonNullable<ButtonProps["variant"]>
+import { Looks } from "./button-looks.specifications.tsx"
 
 export const buttonColors = [
   {
     name: "primary",
+    look: { color: "primary" },
     container: "bg-primary",
     label: "text-primary-foreground",
     border: "border-ring",
   },
   {
     name: "secondary",
+    look: { color: "secondary" },
     container: "bg-secondary",
     label: "text-secondary-foreground",
     border: null,
   },
   {
     name: "outline",
+    look: { variant: "outline" },
     container: null,
     label: "text-foreground",
     border: "border-control-border",
   },
   {
     name: "ghost",
+    look: { variant: "ghost" },
     container: null,
     label: "text-foreground",
     border: null,
   },
   {
     name: "destructive",
-    container: null,
-    label: "text-destructive",
+    look: { color: "destructive" },
+    container: "bg-destructive",
+    label: "text-background",
     border: "border-destructive",
   },
   {
+    name: "ghost destructive",
+    look: { variant: "ghost", color: "destructive" },
+    container: null,
+    label: "text-destructive",
+    border: null,
+  },
+  {
     name: "hero",
+    look: { variant: "hero" },
     container: "bg-primary",
     label: "text-primary-foreground",
     border: "border-ring",
   },
-  { name: "inline", container: null, label: "inherits", border: null },
+  {
+    name: "inline",
+    look: { variant: "inline" },
+    container: null,
+    label: "inherits",
+    border: null,
+  },
 ] as const satisfies ReadonlyArray<{
-  name: ButtonVariant
+  name: string
+  look: ButtonLook
   container: string | null
   label: string | null
   border: string | null
@@ -149,7 +167,12 @@ export const buttonMeasurements = [
 
 const hoverLayer = "before:opacity-4"
 
-export const forcedLayers = [[hoverLayer, 4]] as const
+const destructiveHoverLayer = "before:opacity-15"
+
+export const forcedLayers = [
+  [hoverLayer, 4],
+  [destructiveHoverLayer, 15],
+] as const
 
 const pressedNearEnd: React.CSSProperties &
   Record<"--button-press-x" | "--button-press-y", number> = {
@@ -180,30 +203,27 @@ export const buttonStates = [
   {
     name: "Rest",
     change:
-      "Light top and dark bottom edge; a gradient on `primary`, `secondary` and `hero`; neither on `ghost` or `inline`",
+      "A light top and dark bottom edge, with a gradient on `hero`, `primary` and `secondary`",
     from: ["button-lit-edge", "from-lit-sheen"],
-    Specimen: () => <Button variant="secondary">Archive</Button>,
+    Specimen: () => <Looks />,
   },
   {
     name: "Hover",
-    change: "4% layer of the label color; `inline` darkens its underline",
-    from: ["opacity: 0.04;"],
+    change: "A 4% layer; 15% on `destructive`; a deeper label on `ghost destructive`",
+    from: ["opacity: 0.04;", "opacity: 0.15;", "--button-ink"],
     Specimen: () => (
-      <Button variant="secondary" className={hoverLayer}>
-        Archive
-      </Button>
+      <Looks
+        className={hoverLayer}
+        destructiveClassName={destructiveHoverLayer}
+        ghostProps={{ "data-popup-open": "" }}
+      />
     ),
   },
   {
     name: "Pressed",
-    change:
-      "Inset shadow, deepened on the edges nearest the pointer, while a disk spreads from that point; under reduced motion, the shadow and a 7% layer of the label color; none on `inline`",
+    change: "An inset shadow and a disk from the pointer; no disk under reduced motion",
     from: ["data-pressed", "button-disk", "opacity: 0.07;"],
-    Specimen: () => (
-      <Button variant="secondary" ref={drawSettledDisk} data-pressed="" style={pressedNearEnd}>
-        Archive
-      </Button>
-    ),
+    Specimen: () => <Looks ref={drawSettledDisk} data-pressed="" style={pressedNearEnd} />,
   },
   {
     name: "Focus",
@@ -213,51 +233,31 @@ export const buttonStates = [
       "focus-visible:outline-offset-2",
       "focus-visible:outline-ring",
     ],
-    Specimen: () => (
-      <Button variant="secondary" className="outline-2 outline-ring outline-offset-2 outline-solid">
-        Archive
-      </Button>
-    ),
+    Specimen: () => <Looks className="outline-2 outline-ring outline-offset-2 outline-solid" />,
   },
   {
     name: "Disabled",
     change: "50% opacity",
     from: ["data-disabled:opacity-50"],
-    Specimen: () => (
-      <Button variant="secondary" disabled>
-        Archive
-      </Button>
-    ),
+    Specimen: () => <Looks disabled />,
   },
   {
     name: "Loading",
     change: "The label shimmers; `ghost` also takes a tint",
     from: ["data-loading:bg-state-active", "button-shimmer"],
-    Specimen: () => (
-      <Button variant="secondary" loading>
-        Archive
-      </Button>
-    ),
+    Specimen: () => <Looks loading />,
   },
   {
     name: "Confirming",
-    change: "The primary look; `destructive` fills red and `ghost` takes a tint",
-    from: ["bg-destructive text-background", 'ghost: "bg-state-active"'],
-    Specimen: () => (
-      <Button variant="secondary" confirmation={confirming}>
-        Archive
-      </Button>
-    ),
+    change: "The primary look; `destructive` keeps its own, and `ghost` takes a tint",
+    from: ["bg-destructive text-background", 'return "bg-state-active"'],
+    Specimen: () => <Looks confirmation={confirming} />,
   },
   {
     name: "Holding",
-    change: "A 14% fill grows from the start",
-    from: ["opacity: 0.14;"],
-    Specimen: () => (
-      <Button variant="secondary" confirmation={holding}>
-        Archive
-      </Button>
-    ),
+    change: "A 14% fill grows from the start; `destructive` also deepens",
+    from: ["opacity: 0.14;", "opacity: 0.3;"],
+    Specimen: () => <Looks confirmation={holding} />,
   },
 ] as const satisfies ReadonlyArray<{
   name: string
@@ -304,7 +304,7 @@ function ButtonAnatomy(): React.ReactElement {
       <div
         data-anatomy-box
         className={cn(
-          buttonClass({ variant: "secondary" }),
+          buttonClass({ color: "secondary" }),
           "cursor-default sm:h-16 sm:gap-4 sm:text-3xl sm:has-data-[align=inline-end]:pe-5 sm:has-data-[icon=inline-start]:ps-5 sm:pointer-coarse:h-16 sm:[&_svg]:size-8"
         )}
       >
@@ -332,7 +332,7 @@ export const buttonSpecification: Specification = {
     {
       name: "secondary",
       use: "The next rank below the main action",
-      Specimen: () => <Button variant="secondary">Save draft</Button>,
+      Specimen: () => <Button color="secondary">Save draft</Button>,
     },
     {
       name: "outline",
@@ -347,7 +347,16 @@ export const buttonSpecification: Specification = {
     {
       name: "destructive",
       use: "An action that deletes or voids a record",
-      Specimen: () => <Button variant="destructive">Void invoice</Button>,
+      Specimen: () => <Button color="destructive">Void invoice</Button>,
+    },
+    {
+      name: "ghost destructive",
+      use: "Deleting or voiding among ghost buttons",
+      Specimen: () => (
+        <Button variant="ghost" color="destructive">
+          Remove
+        </Button>
+      ),
     },
     {
       name: "hero",

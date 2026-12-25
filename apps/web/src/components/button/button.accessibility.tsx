@@ -35,15 +35,20 @@ export const buttonAccessibility: Accessibility = {
           ],
         },
         {
-          Specimen: () => <Button variant="destructive">Void invoice</Button>,
+          Specimen: () => <Button color="destructive">Void invoice</Button>,
+          text: null,
+          measures: [{ term: "Label", foreground: "background", background: "destructive" }],
+        },
+        {
+          Specimen: () => (
+            <Button variant="ghost" color="destructive">
+              Remove
+            </Button>
+          ),
           text: null,
           measures: [{ term: "Label", foreground: "destructive", background: "background" }],
         },
       ],
-      warning: {
-        text: "In the light theme, the destructive button's label drops below 4.5:1 on hover, while its menu is open and while it is held.",
-        issue: 278,
-      },
     },
     {
       title: "Focus and target size",
@@ -68,25 +73,21 @@ export const buttonAccessibility: Accessibility = {
           measures: [],
         },
       ],
-      warning: null,
     },
     {
       title: "Text size",
       body: "The button grows with the text size. Its label does not wrap, so a long label overflows a narrow screen. Keep it to a verb and a noun.",
       examples: [],
-      warning: null,
     },
     {
       title: "Rapid clicks",
       body: "Each press restarts the circle that grows from the pointer. Each click on a plain button runs the action, so set loading while it runs to ignore repeats. A double-click never confirms.",
       examples: [],
-      warning: null,
     },
     {
       title: "Reduced motion",
       body: "No circle grows from a press, the hero streak does not move and a loading label stops shimmering. A hold button keeps its fill, which shows its progress.",
       examples: [],
-      warning: null,
     },
   ],
   keyboard: {

@@ -1,5 +1,3 @@
-import { Alert02Icon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 // biome-ignore lint/correctness/noUnresolvedImports: Vite resolves the ?raw suffix to the file as a string
 import tokenCss from "@workspace/registry/styles/tokens.gen.css?raw"
 import type * as React from "react"
@@ -14,11 +12,9 @@ import {
   type LabelledExample,
 } from "../components/accessibility.ts"
 import { PageSection } from "./playground-controls.tsx"
-import { textLink } from "./playground-styles.ts"
 import { DocTable } from "./specification-sections.tsx"
 
 const themes = readThemes(tokenCss)
-const issues = "https://github.com/draekien/design-system/issues"
 
 function colourOf(theme: keyof typeof themes, token: string): Oklch {
   const colour = themes[theme][token]
@@ -64,38 +60,16 @@ function Examples({
   )
 }
 
-function Warning({ text, issue }: { text: string; issue: number }): React.ReactElement {
-  return (
-    <p className="flex max-w-2xl gap-related rounded-md bg-error px-3 py-2 text-error-foreground text-sm">
-      <HugeiconsIcon
-        icon={Alert02Icon}
-        size={16}
-        strokeWidth={2}
-        aria-hidden="true"
-        className="mt-0.5 shrink-0"
-      />
-      <span className="text-pretty">
-        <strong className="font-semibold">Known issue:</strong> {text}{" "}
-        <a href={`${issues}/${issue}`} className={textLink}>
-          Issue #{issue}
-        </a>{" "}
-        tracks the fix.
-      </span>
-    </p>
-  )
-}
-
 function Body({ children }: { children: string }): React.ReactElement {
   return <p className="max-w-2xl text-pretty text-muted-foreground text-sm">{children}</p>
 }
 
-function Topic({ title, body, examples, warning }: AccessibilityTopic): React.ReactElement {
+function Topic({ title, body, examples }: AccessibilityTopic): React.ReactElement {
   return (
     <div className="flex flex-col gap-related">
       <h3 className="font-semibold text-sm">{title}</h3>
       <Body>{body}</Body>
       <Examples examples={examples} />
-      {warning === null ? null : <Warning {...warning} />}
     </div>
   )
 }

@@ -12,7 +12,7 @@ export function ButtonHold(): React.ReactElement {
 
   return (
     <div className="flex flex-col items-center gap-related text-body">
-      <Button variant="destructive" disabled={isDeleted} focusableWhenDisabled {...hold}>
+      <Button color="destructive" disabled={isDeleted} focusableWhenDisabled {...hold}>
         Delete INV-2039
       </Button>
       <p role="status" className="min-h-lh text-muted-foreground">
