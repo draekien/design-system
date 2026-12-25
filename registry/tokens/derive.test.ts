@@ -24,7 +24,7 @@ const light: SourceToken[] = [
   { name: "ring", css: "oklch(0.64 0.2 40)", recipe: { kind: "edge" } },
   { name: "primary-foreground", css: "oklch(0.145 0 0)", recipe: { kind: "on-accent" } },
   { name: "background", css: "oklch(0.985 0 0)", recipe: { kind: "neutral", chroma: 0.67 } },
-  { name: "destructive", css: "oklch(0.577 0.245 27.325)", recipe: undefined },
+  { name: "destructive", css: "oklch(0.49 0.208 27.5)", recipe: undefined },
   {
     name: "state-hover",
     css: "oklch(0.145 0 0 / 4%)",

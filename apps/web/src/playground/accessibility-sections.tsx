@@ -29,7 +29,8 @@ function measure({ term, foreground, background }: ContrastPair): string {
     const value = contrastRatio(colourOf(theme, foreground), colourOf(theme, background))
     return `${value.toFixed(2)}:1 ${theme}`
   })
-  return `${term} ${ratios.join(", ")}`
+  const needed = term === "Label" ? "4.5:1" : "3:1"
+  return `${term} ${ratios.join(", ")}, needs ${needed}`
 }
 
 function Examples({
@@ -41,10 +42,10 @@ function Examples({
     return null
   }
   return (
-    <ul className="flex flex-col items-start gap-section rounded-lg border bg-background p-3 text-body sm:flex-row sm:flex-wrap">
+    <ul className="grid justify-items-start gap-section rounded-lg border bg-background p-3 text-body sm:grid-cols-2">
       {examples.map(({ Specimen, text, measures }) => (
         <li
-          key={text ?? measures.map((pair) => pair.foreground).join()}
+          key={text ?? measures.map((pair) => `${pair.foreground} ${pair.background}`).join()}
           className="flex flex-col items-start gap-related"
         >
           <Specimen />
@@ -61,7 +62,7 @@ function Examples({
 }
 
 function Body({ children }: { children: string }): React.ReactElement {
-  return <p className="max-w-2xl text-pretty text-muted-foreground text-sm">{children}</p>
+  return <p className="max-w-lg text-pretty text-muted-foreground text-sm">{children}</p>
 }
 
 function Topic({ title, body, examples }: AccessibilityTopic): React.ReactElement {
@@ -95,7 +96,7 @@ export function AccessibilitySections({
     "use-cases": (
       <>
         <Body>Someone using a keyboard or a screen reader can:</Body>
-        <ul className="flex max-w-2xl list-disc flex-col gap-related pl-5 text-pretty text-muted-foreground text-sm">
+        <ul className="flex max-w-lg list-disc flex-col gap-related pl-5 text-pretty text-muted-foreground text-sm">
           {cases.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -127,7 +128,7 @@ export function AccessibilitySections({
     "labelling-elements": (
       <>
         <Body>{labelling.body}</Body>
-        <ul className="flex flex-col items-start gap-section rounded-lg border bg-background p-3 text-body sm:flex-row sm:flex-wrap">
+        <ul className="grid justify-items-start gap-section rounded-lg border bg-background p-3 text-body sm:grid-cols-2">
           {labelling.examples.map((example) => (
             <Labelled key={example.name} {...example} />
           ))}

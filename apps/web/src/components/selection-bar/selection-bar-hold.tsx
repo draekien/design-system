@@ -22,9 +22,9 @@ export function SelectionBarHold(): React.ReactElement {
   }
 
   const hold = useHoldAction({
-    verb: "archive",
-    question: "Archive 3 invoices?",
-    onHold: () => close("Archived 3 invoices"),
+    verb: "void",
+    question: "Void 3 invoices?",
+    onHold: () => close("Voided 3 invoices"),
   })
 
   return (
@@ -37,7 +37,7 @@ export function SelectionBarHold(): React.ReactElement {
         className="static w-full"
       >
         <SelectionBarActions>
-          <SelectionBarAction {...hold}>Archive invoices</SelectionBarAction>
+          <SelectionBarAction {...hold}>Void invoices</SelectionBarAction>
         </SelectionBarActions>
       </SelectionBar>
       {count === 0 ? (

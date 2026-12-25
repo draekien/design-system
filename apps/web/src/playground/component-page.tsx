@@ -39,9 +39,7 @@ function PageTitle({ item }: { item: RegistryItem }): React.ReactElement {
 
 function Description({ item }: { item: RegistryItem }): React.ReactElement {
   return (
-    <p className="max-w-2xl text-pretty text-muted-foreground leading-relaxed">
-      {item.description}
-    </p>
+    <p className="max-w-lg text-pretty text-muted-foreground leading-relaxed">{item.description}</p>
   )
 }
 
@@ -50,9 +48,14 @@ export function ComponentHeader({ item }: { item: RegistryItem }): React.ReactEl
   const tabs = React.useRef<HTMLElement>(null)
 
   React.useEffect(() => {
-    tabs.current
-      ?.querySelector(`a[href$="${pathname.replace(/\/$/, "")}"]`)
-      ?.scrollIntoView?.({ block: "nearest", inline: "nearest" })
+    const nav = tabs.current
+    const tab = nav?.querySelector(`a[href$="${pathname.replace(/\/$/, "")}"]`)
+    if (nav == null || tab == null) {
+      return
+    }
+    const frame = nav.getBoundingClientRect()
+    const box = tab.getBoundingClientRect()
+    nav.scrollLeft += Math.max(box.right - frame.right, 0) + Math.min(box.left - frame.left, 0)
   }, [pathname])
 
   return (
@@ -91,7 +94,7 @@ export function ComponentHeader({ item }: { item: RegistryItem }): React.ReactEl
 
 function Install({ item }: { item: RegistryItem }): React.ReactElement {
   return (
-    <div className="flex max-w-2xl flex-col gap-2">
+    <div className="flex max-w-lg flex-col gap-2">
       <InstallCommand command={installCommand(item.name)} />
       {item.registryDependencies.includes(tokensItemName) ? (
         <p className="text-muted-foreground text-sm">
@@ -193,7 +196,7 @@ function UsedIn({ item }: { item: RegistryItem }): React.ReactElement {
               >
                 {lockup.title}
               </Link>
-              <p className="mt-0.5 max-w-2xl text-pretty text-muted-foreground">
+              <p className="mt-0.5 max-w-lg text-pretty text-muted-foreground">
                 {lockup.description}
               </p>
             </li>
@@ -238,7 +241,7 @@ export function ComponentOverview({
       <div className="flex flex-col gap-section">
         <Description item={item} />
         {summary === undefined ? null : (
-          <ul className="flex max-w-2xl list-disc text-pretty flex-col gap-related pl-5 text-muted-foreground text-sm">
+          <ul className="flex max-w-lg list-disc text-pretty flex-col gap-related pl-5 text-muted-foreground text-sm">
             {summary.map(({ term, detail }) => (
               <li key={term}>
                 <span className="font-medium text-foreground">{term}:</span> {detail}

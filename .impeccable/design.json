@@ -17,7 +17,7 @@
       "alert-red": {
         "role": "destructive",
         "displayName": "Alert Red",
-        "canonical": "oklch(0.577 0.245 27.325)"
+        "canonical": "oklch(0.49 0.208 27.5)"
       },
       "ink": {
         "role": "neutral",
@@ -278,9 +278,9 @@
       "name": "Ghost Destructive Button",
       "kind": "button",
       "refersTo": "button-ghost-destructive",
-      "description": "The destructive action among ghost buttons: no edge or fill, an Alert Red label that mixes 20% towards the foreground on hover, press, hold, open and while asking.",
+      "description": "The destructive action among ghost buttons: no edge or fill, an Alert Red label in every state.",
       "html": "<button class=\"ds-btn-ghost-destructive\">Delete</button>",
-      "css": ".ds-btn-ghost-destructive { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: calc(var(--radius) * 0.6); font: 500 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; border: 1px solid transparent; background: transparent; color: var(--destructive); } .ds-btn-ghost-destructive:hover { background: color-mix(in srgb, var(--foreground) 4%, transparent); color: color-mix(in oklab, var(--destructive) 80%, var(--foreground)); } .ds-btn-ghost-destructive:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }"
+      "css": ".ds-btn-ghost-destructive { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: calc(var(--radius) * 0.6); font: 500 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; border: 1px solid transparent; background: transparent; color: var(--destructive); } .ds-btn-ghost-destructive:hover { background: color-mix(in srgb, var(--foreground) 4%, transparent); } .ds-btn-ghost-destructive:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }"
     },
     {
       "name": "Ghost Button",

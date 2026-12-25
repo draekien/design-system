@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
+import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 import { Button, buttonClass } from "@/components/button.tsx"
 import { readThemes, tintedContrastRatio } from "../tokens/contrast.ts"
@@ -49,6 +50,20 @@ describe("button colour", () => {
     expect(ghost).toContain("text-destructive")
     expect(ghost).not.toContain("bg-destructive")
     expect(ghost).not.toContain("button-lit-edge")
+  })
+
+  it("deepens a filled destructive fill while it asks", () => {
+    render(
+      <Button
+        color="destructive"
+        confirmation={{ kind: "press", verb: "void", question: "Void it?", isAsking: true }}
+      >
+        Void invoice
+      </Button>
+    )
+
+    expect(screen.getByRole("button").hasAttribute("data-asking")).toBe(true)
+    expect(layerOpacity("[data-asking]")).toBe(0.3)
   })
 
   it("accepts a variant chosen while the page runs", () => {

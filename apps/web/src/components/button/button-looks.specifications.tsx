@@ -5,12 +5,10 @@ import { cn } from "@/lib/cn.ts"
 export function Looks({
   className,
   destructiveClassName,
-  ghostProps,
   ...props
 }: {
   className?: string
   destructiveClassName?: string
-  ghostProps?: { "data-popup-open": "" }
   disabled?: boolean
   loading?: boolean
   confirmation?: ButtonConfirmation
@@ -18,16 +16,21 @@ export function Looks({
   "data-pressed"?: ""
   style?: React.CSSProperties
 }): React.ReactElement {
+  const { confirmation } = props
+  const voiding = {
+    ...props,
+    confirmation: confirmation && { ...confirmation, verb: "void", question: "Void this record?" },
+  }
   return (
-    <span className="flex flex-wrap items-center justify-center gap-related">
+    <span className="flex flex-col items-center gap-3 pb-section">
       <Button color="secondary" className={className} {...props}>
-        Archive
+        {confirmation ? "Close March" : "Archive"}
       </Button>
-      <Button color="destructive" className={cn(className, destructiveClassName)} {...props}>
-        Archive
+      <Button color="destructive" className={cn(className, destructiveClassName)} {...voiding}>
+        Void
       </Button>
-      <Button variant="ghost" color="destructive" className={className} {...ghostProps} {...props}>
-        Archive
+      <Button variant="ghost" color="destructive" className={className} {...voiding}>
+        Void
       </Button>
     </span>
   )

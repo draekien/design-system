@@ -12,7 +12,7 @@ import { Figure } from "@/components/figure.tsx"
 import { Spinner } from "@/components/spinner.tsx"
 import { Switch } from "@/components/switch.tsx"
 import type { GuidelineOption, Guidelines } from "../guideline.ts"
-import type { buttonColors } from "./button.specifications.tsx"
+import { asProps, buttonColors } from "./button.specifications.tsx"
 import { ButtonConfirm } from "./button-confirm.tsx"
 import { ButtonHold } from "./button-hold.tsx"
 import {
@@ -90,6 +90,10 @@ const sizes: Readonly<Record<ButtonSize, Omit<GuidelineOption, "name">>> = {
   },
 }
 
+const propsByColor = new Map<string, string>(
+  buttonColors.map((row) => [row.name, asProps(row.look)])
+)
+
 function options(
   record: Readonly<Record<string, Omit<GuidelineOption, "name">>>
 ): ReadonlyArray<GuidelineOption> {
@@ -138,7 +142,10 @@ export const buttonGuidelines: Guidelines = [
     id: "emphasis",
     title: "Emphasis",
     body: "Give a surface one primary, hero or filled destructive button, and step the others down by how often they are used.",
-    options: options(variants),
+    options: options(variants).map((option) => ({
+      ...option,
+      name: propsByColor.get(option.name) ?? option.name,
+    })),
     examples: [
       {
         verdict: "do",
@@ -291,7 +298,7 @@ export const buttonGuidelines: Guidelines = [
             Star
             <ButtonAddon>
               <HugeiconsIcon icon={StarIcon} />
-              <Figure value={9999} />
+              <Figure value={12000} />
               <span className="sr-only">stars</span>
             </ButtonAddon>
           </Button>
@@ -300,7 +307,7 @@ export const buttonGuidelines: Guidelines = [
       {
         verdict: "dont",
         caption: "A count written into the label reads as part of the action's name.",
-        Specimen: () => <Button variant="outline">Star 9999</Button>,
+        Specimen: () => <Button variant="outline">Star 12000</Button>,
       },
       {
         verdict: "do",
@@ -540,7 +547,7 @@ export const buttonGuidelines: Guidelines = [
             <Button color="destructive" disabled>
               Void invoice
             </Button>
-            <p className="text-center text-muted-foreground">
+            <p className="text-pretty text-center text-muted-foreground">
               Only an admin can void it. Ask Mira Okafor.
             </p>
           </Stack>

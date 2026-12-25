@@ -13,7 +13,11 @@
   },
   {
     "date": "2026-12-25",
-    "description": "Fixed: a destructive label stays at 4.5:1 or higher on the page and on a card at rest, on hover, while its menu is open, while asking and while held."
+    "description": "Changed: a filled destructive button mixes its fill 30% towards the foreground while it asks, and draws its hold fill at 25%. Fixed: a destructive label stays at 4.5:1 or higher while loading."
+  },
+  {
+    "date": "2026-12-25",
+    "description": "Fixed: a destructive label stays at 4.5:1 or higher on the page, a card and a hovered row at rest, on hover, while its menu is open, while asking and while held."
   },
   {
     "date": "2026-12-25",

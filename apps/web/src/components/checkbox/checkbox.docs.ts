@@ -2,6 +2,7 @@ import type { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox"
 import type { Checkbox } from "@/components/checkbox.tsx"
 import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
 import { CheckboxField } from "./checkbox-field.tsx"
+import { CheckboxInvalid } from "./checkbox-invalid.tsx"
 import { CheckboxStates } from "./checkbox-states.tsx"
 
 export const checkboxSources = import.meta.glob<string>("./*.tsx", {
@@ -34,6 +35,13 @@ import { Checkbox } from "@/components/checkbox"`,
       description: "Use when a checkbox sits in a form and needs a visible label.",
       Preview: CheckboxField,
       source: requireSource(checkboxSources, "./checkbox-field.tsx"),
+    },
+    {
+      name: "checkbox-invalid",
+      title: "Invalid",
+      description: "Use a Field.Error to say what is wrong and how to fix it.",
+      Preview: CheckboxInvalid,
+      source: requireSource(checkboxSources, "./checkbox-invalid.tsx"),
     },
     {
       name: "checkbox-states",

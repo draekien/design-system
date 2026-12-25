@@ -296,7 +296,7 @@ export type ButtonProps = Omit<ButtonPrimitive.Props, "className" | "color"> &
     /**
      * Spread from `useConfirmAction` or `useHoldAction`, on a button with a text label. While the
      * button asks, it reads `Confirm` and the verb and announces `question`; a filled destructive
-     * button keeps its look, a ghost button stays ghost under a tint and every other button takes
+     * button mixes its fill 30% towards the foreground, a ghost button stays ghost under a tint and every other button takes
      * the primary look. A hold
      * button shows the tooltip `Press and hold`, draws a fill that grows while it is held, and reads
      * `Hold to` and the verb while held and for 2 seconds after an early release, which it also

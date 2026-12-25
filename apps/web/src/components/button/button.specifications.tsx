@@ -187,7 +187,7 @@ function drawSettledDisk(button: HTMLElement | null): void {
   button?.querySelector("[data-slot=button-press]")?.replaceChildren(disk)
 }
 
-const asked = { verb: "archive", question: "Archive this record?" }
+const asked = { verb: "close", question: "Close March?" }
 
 const confirming: ButtonConfirmation = { ...asked, kind: "press", isAsking: true }
 
@@ -202,22 +202,15 @@ const holding: ButtonConfirmation = {
 export const buttonStates = [
   {
     name: "Rest",
-    change:
-      "A light top and dark bottom edge, with a gradient on `hero`, `primary` and `secondary`",
+    change: "A light top and dark bottom edge, with a gradient on `secondary`",
     from: ["button-lit-edge", "from-lit-sheen"],
     Specimen: () => <Looks />,
   },
   {
     name: "Hover",
-    change: "A 4% layer; 15% on `destructive`; a deeper label on `ghost destructive`",
-    from: ["opacity: 0.04;", "opacity: 0.15;", "--button-ink"],
-    Specimen: () => (
-      <Looks
-        className={hoverLayer}
-        destructiveClassName={destructiveHoverLayer}
-        ghostProps={{ "data-popup-open": "" }}
-      />
-    ),
+    change: "A 4% layer; 15% on filled `destructive`",
+    from: ["opacity: 0.04;", "opacity: 0.15;"],
+    Specimen: () => <Looks className={hoverLayer} destructiveClassName={destructiveHoverLayer} />,
   },
   {
     name: "Pressed",
@@ -249,14 +242,15 @@ export const buttonStates = [
   },
   {
     name: "Confirming",
-    change: "The primary look; `destructive` keeps its own, and `ghost` takes a tint",
+    change:
+      "The primary look; filled `destructive` mixes its fill 30% towards the foreground, and `ghost` takes a tint",
     from: ["bg-destructive text-background", 'return "bg-state-active"'],
     Specimen: () => <Looks confirmation={confirming} />,
   },
   {
     name: "Holding",
-    change: "A 14% fill grows from the start; `destructive` also deepens",
-    from: ["opacity: 0.14;", "opacity: 0.3;"],
+    change: "A fill grows from the start, 25% on filled `destructive` and 14% on the others",
+    from: ["opacity: 0.14;", "opacity: 0.25;"],
     Specimen: () => <Looks confirmation={holding} />,
   },
 ] as const satisfies ReadonlyArray<{
@@ -322,58 +316,73 @@ function ButtonAnatomy(): React.ReactElement {
   )
 }
 
+export function asProps(look: ButtonLook): string {
+  return Object.entries(look)
+    .map(([prop, value]) => `${prop}="${value}"`)
+    .join(" ")
+}
+
+const variantRows = [
+  {
+    name: asProps({ color: "primary" }),
+    use: "The one main action of a surface",
+    Specimen: () => <Button>Review invoice</Button>,
+  },
+  {
+    name: asProps({ color: "secondary" }),
+    use: "The next rank below the main action",
+    Specimen: () => <Button color="secondary">Save draft</Button>,
+  },
+  {
+    name: asProps({ variant: "outline" }),
+    use: "A lower rank beside a filled button",
+    Specimen: () => <Button variant="outline">Cancel</Button>,
+  },
+  {
+    name: asProps({ variant: "ghost" }),
+    use: "An action in a row or a toolbar",
+    Specimen: () => <Button variant="ghost">Export</Button>,
+  },
+  {
+    name: asProps({ color: "destructive" }),
+    use: "An action that deletes or voids a record",
+    Specimen: () => <Button color="destructive">Void invoice</Button>,
+  },
+  {
+    name: asProps({ variant: "ghost", color: "destructive" }),
+    use: "Deleting or voiding among ghost buttons",
+    Specimen: () => (
+      <Button variant="ghost" color="destructive">
+        Remove
+      </Button>
+    ),
+  },
+  {
+    name: asProps({ variant: "hero" }),
+    use: "Once, on a page that asks the reader to start",
+    Specimen: () => (
+      <Button variant="hero">
+        Create a workspace
+        <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" aria-hidden="true" />
+      </Button>
+    ),
+  },
+  {
+    name: asProps({ variant: "inline" }),
+    use: "An action inside a sentence",
+    Specimen: () => <Button variant="inline">Retry lines</Button>,
+  },
+] as const
+
+const [firstColor, ...otherColors] = buttonColors
+
+function namedByProps<TRow extends { name: string; look: ButtonLook }>(row: TRow): TRow {
+  return { ...row, name: asProps(row.look) }
+}
+
 export const buttonSpecification: Specification = {
-  variants: [
-    {
-      name: "primary",
-      use: "The one main action of a surface",
-      Specimen: () => <Button>Review invoice</Button>,
-    },
-    {
-      name: "secondary",
-      use: "The next rank below the main action",
-      Specimen: () => <Button color="secondary">Save draft</Button>,
-    },
-    {
-      name: "outline",
-      use: "A lower rank beside a filled button",
-      Specimen: () => <Button variant="outline">Cancel</Button>,
-    },
-    {
-      name: "ghost",
-      use: "An action in a row or a toolbar",
-      Specimen: () => <Button variant="ghost">Export</Button>,
-    },
-    {
-      name: "destructive",
-      use: "An action that deletes or voids a record",
-      Specimen: () => <Button color="destructive">Void invoice</Button>,
-    },
-    {
-      name: "ghost destructive",
-      use: "Deleting or voiding among ghost buttons",
-      Specimen: () => (
-        <Button variant="ghost" color="destructive">
-          Remove
-        </Button>
-      ),
-    },
-    {
-      name: "hero",
-      use: "Once, on a page that asks the reader to start",
-      Specimen: () => (
-        <Button variant="hero">
-          Create a workspace
-          <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" aria-hidden="true" />
-        </Button>
-      ),
-    },
-    {
-      name: "inline",
-      use: "An action inside a sentence",
-      Specimen: () => <Button variant="inline">Retry lines</Button>,
-    },
-  ],
+  variantColumn: "Props",
+  variants: variantRows,
   configurations: [
     {
       setting: "Size",
@@ -403,7 +412,7 @@ export const buttonSpecification: Specification = {
       { name: "Addon", details: addonDetails },
     ],
   },
-  color: buttonColors,
+  color: [namedByProps(firstColor), ...otherColors.map(namedByProps)],
   states: buttonStates,
   measurements: {
     columns: [

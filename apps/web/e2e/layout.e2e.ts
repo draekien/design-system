@@ -634,7 +634,7 @@ it("keeps every anatomy popover inside a narrow viewport", async ({ page }) => {
   for (const name of ["Container", "Icon", "Label", "Addon"]) {
     await page.getByRole("button", { name: new RegExp(`^\\d ${name}$`) }).click()
     const popover = page.getByRole("dialog", { name })
-    await expect(popover).toBeInViewport({ ratio: 0.95 })
+    await expect(popover).toBeInViewport({ ratio: 1 })
     await page.keyboard.press("Escape")
     await expect(popover).toHaveCount(0)
   }
@@ -1561,22 +1561,6 @@ it("tints a button pressed with Enter under reduced motion", async ({ page }) =>
     .toBe("0.07")
 })
 
-it("darkens a ghost destructive label on hover and press in light", async ({ page }) => {
-  await page.goto("/playground/components/button", { waitUntil: "networkidle" })
-  await page.evaluate(() => document.documentElement.classList.remove("dark"))
-  const button = page
-    .locator("[data-slot=button][data-variant=ghost][data-color=destructive]:visible")
-    .first()
-  const fill = () => button.evaluate((el) => getComputedStyle(el).webkitTextFillColor)
-  const rest = await fill()
-  await button.hover()
-  await page.mouse.down()
-
-  await expect.poll(fill).not.toBe(rest)
-  const icon = button.locator("[data-slot=button-content]")
-  await expect.poll(() => icon.evaluate((el) => getComputedStyle(el).color)).toBe(await fill())
-})
-
 it("deepens a filled destructive button's fill on hover and while it is pressed", async ({
   page,
 }) => {
@@ -1636,25 +1620,33 @@ for (const scheme of ["light", "dark"]) {
             (button) => !button.hasAttribute("data-disabled") || button.hasAttribute("data-loading")
           )
           .flatMap((button) => {
-            under(button)
             const layer = getComputedStyle(button, "::before")
-            paint(layer.backgroundColor, Number(layer.opacity))
             const fill = button.querySelector("[data-slot=hold-button-fill]")
-            if (button.hasAttribute("data-holding") && fill !== null) {
-              const style = getComputedStyle(fill)
-              paint(style.backgroundColor, Number(style.opacity))
+            const held =
+              button.hasAttribute("data-holding") && fill !== null ? getComputedStyle(fill) : null
+            const paintBehind = () => {
+              under(button)
+              paint(layer.backgroundColor, Number(layer.opacity))
+              if (held !== null) {
+                paint(held.backgroundColor, Number(held.opacity))
+              }
             }
+            paintBehind()
             const behind = luminance()
             const label = button.querySelector("[data-slot=button-content]") ?? button
-            const shimmer = button.querySelector("[data-slot=button-shimmer-base]")
-            paint(
-              shimmer === null
-                ? getComputedStyle(label).color
-                : getComputedStyle(shimmer).webkitTextFillColor,
-              1
+            const inks = [
+              ...button.querySelectorAll(
+                "[data-slot=button-shimmer-base], [data-slot=button-shimmer-band]"
+              ),
+            ].map((copy) => getComputedStyle(copy).webkitTextFillColor)
+            const ratio = Math.min(
+              ...(inks.length === 0 ? [getComputedStyle(label).color] : inks).map((colour) => {
+                paintBehind()
+                paint(colour, 1)
+                const ink = luminance()
+                return (Math.max(ink, behind) + 0.05) / (Math.min(ink, behind) + 0.05)
+              })
             )
-            const ink = luminance()
-            const ratio = (Math.max(ink, behind) + 0.05) / (Math.min(ink, behind) + 0.05)
             const state = [...button.attributes].map((attribute) => attribute.name).join(" ")
             return ratio < 4.5 ? [`${ratio.toFixed(2)} ${state}`] : []
           })
@@ -1663,6 +1655,42 @@ for (const scheme of ["light", "dark"]) {
     expect(failing).toEqual([])
   })
 }
+
+it("keeps the props table's Type column readable at 1280px", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto("/playground/components/button/code", { waitUntil: "networkidle" })
+  const width = await page
+    .getByRole("columnheader", { name: "Type" })
+    .first()
+    .evaluate((cell) => cell.getBoundingClientRect().width)
+
+  expect(width).toBeGreaterThanOrEqual(120)
+})
+
+it("keeps a filled destructive fill deepened on hover while its tooltip is open", async ({
+  page,
+}) => {
+  await page.goto("/playground/components/button", { waitUntil: "networkidle" })
+  const button = page
+    .locator("[data-slot=button][data-variant=filled][data-color=destructive]:visible")
+    .first()
+  await button.hover()
+  await button.evaluate((el) => el.setAttribute("data-popup-open", ""))
+
+  await expect
+    .poll(() => button.evaluate((el) => getComputedStyle(el, "::before").opacity))
+    .toBe("0.15")
+})
+
+it("stays at a section anchor when a component tab loads", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 600 })
+  await page.goto("/playground/components/button/specifications#color", {
+    waitUntil: "networkidle",
+  })
+  await page.waitForTimeout(500)
+
+  await expect(page.locator("#color")).toBeInViewport()
+})
 
 it("keeps the section tabs on one row and the current one in view at 320px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 })

@@ -30,12 +30,6 @@
     [data-slot="button"]:not([data-variant="inline"], [data-disabled]):hover::before {
       opacity: 0.04;
     }
-    [data-slot="button"][data-variant="ghost"][data-color="destructive"]:not(
-        [data-disabled]
-      ):hover {
-      --button-ink: color-mix(in oklab, var(--color-destructive) 80%, var(--color-foreground));
-      -webkit-text-fill-color: var(--button-ink);
-    }
     [data-slot="button"][data-variant="filled"][data-color="destructive"]:where(
         :not([data-disabled])
       ):hover::before {
@@ -223,22 +217,6 @@
   [data-slot="button"][data-variant="ghost"][data-color="destructive"] {
     --button-disk-opacity: 0.12;
   }
-  [data-slot="button"][data-variant="ghost"][data-color="destructive"][data-loading] {
-    --button-ink: color-mix(in oklab, var(--color-destructive) 80%, var(--color-foreground));
-  }
-  [data-slot="button"][data-variant="ghost"][data-color="destructive"]:not([data-disabled]):is(
-    [data-popup-open],
-    [data-pressed],
-    [data-holding],
-    [data-asking]
-  ) {
-    --button-ink: color-mix(in oklab, var(--color-destructive) 80%, var(--color-foreground));
-    -webkit-text-fill-color: var(--button-ink);
-  }
-  [data-slot="button"][data-variant="ghost"][data-color="destructive"]
-    :is([data-slot="button-content"], svg) {
-    color: var(--button-ink);
-  }
   @media (prefers-reduced-motion: no-preference) {
     [data-slot="button"][data-pressed]:has(> [data-slot="button-press"]):not(
         [data-popup-open]
@@ -256,7 +234,8 @@
   }
   [data-slot="button"][data-variant="filled"][data-color="destructive"]:not([data-disabled]):is(
     [aria-expanded="true"],
-    [data-holding]
+    [data-holding],
+    [data-asking]
   )::before {
     opacity: 0.3;
   }
@@ -265,6 +244,14 @@
     :has(> [data-slot="button-press"])
   ):is(:hover:active, :focus-visible:active)::before {
     opacity: 0.3;
+  }
+  [data-slot="button"][data-variant="filled"][data-color="destructive"][data-popup-open]:not(
+    [data-disabled],
+    [aria-expanded="true"],
+    [data-holding],
+    [data-asking]
+  )::before {
+    opacity: 0.15;
   }
   [data-slot="button"][data-variant="ghost"][data-color="destructive"][data-holding]::before {
     opacity: 0.04;
@@ -282,6 +269,15 @@
   [data-slot="button"][data-variant="filled"][data-color="destructive"][data-loading]
     > [data-slot="button-content"] {
     --button-shimmer-base: currentColor;
-    --button-shimmer-band: color-mix(in oklab, currentColor 70%, var(--color-destructive));
+    --button-shimmer-band: color-mix(in oklab, currentColor 85%, var(--color-destructive));
+  }
+  [data-slot="button"][data-variant="ghost"][data-color="destructive"][data-loading]
+    > [data-slot="button-content"] {
+    --button-shimmer-base: currentColor;
+    --button-shimmer-band: color-mix(in oklab, currentColor 70%, var(--color-foreground));
+  }
+  [data-slot="button"][data-variant="filled"][data-color="destructive"]
+    > [data-slot="hold-button-fill"] {
+    opacity: 0.25;
   }
 }

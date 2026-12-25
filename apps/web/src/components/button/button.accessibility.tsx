@@ -18,13 +18,25 @@ export const buttonAccessibility: Accessibility = {
   ],
   topics: [
     {
-      title: "Colour contrast",
+      title: "Color contrast",
       body: "Text needs 4.5:1 against its fill; an edge or a focus ring needs 3:1 against what is around it. Measured at rest on the default theme; the shimmer on a loading label is not measured.",
       examples: [
         {
           Specimen: SendInvoice,
           text: null,
           measures: [{ term: "Label", foreground: "primary-foreground", background: "primary" }],
+        },
+        {
+          Specimen: () => <Button color="secondary">Save draft</Button>,
+          text: null,
+          measures: [
+            { term: "Label", foreground: "secondary-foreground", background: "secondary" },
+          ],
+        },
+        {
+          Specimen: () => <Button variant="ghost">Export</Button>,
+          text: null,
+          measures: [{ term: "Label", foreground: "foreground", background: "background" }],
         },
         {
           Specimen: () => <Button variant="outline">Preview</Button>,

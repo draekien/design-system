@@ -97,7 +97,7 @@ export function DocTable({
 }
 
 function Code({ children }: { children: string }): React.ReactElement {
-  return <code className="font-mono text-xs">{children}</code>
+  return <code className="whitespace-normal font-mono text-xs">{children}</code>
 }
 
 const absent = <span className="text-muted-foreground">—</span>
@@ -125,6 +125,7 @@ function contentFor(
   specification: Specification
 ): Readonly<Partial<Record<SpecificationSectionId, React.ReactNode>>> {
   const { variants, configurations, anatomy, color, states, measurements } = specification
+  const variantColumn = specification.variantColumn ?? "Variant"
   const tokens = tokensOf(item)
   const sections: Partial<Record<SpecificationSectionId, React.ReactNode>> = {}
 
@@ -132,7 +133,7 @@ function contentFor(
     sections.variants = (
       <DocTable
         caption="Variants"
-        columns={["Variant", "Specimen", "Use"]}
+        columns={[variantColumn, "Specimen", "Use"]}
         rows={variants.map(({ name, use, Specimen }) => ({
           key: name,
           cells: [
@@ -170,7 +171,7 @@ function contentFor(
       <DocTable
         caption="Color"
         compared
-        columns={["Variant", "Container", "Label", "Border"]}
+        columns={[variantColumn, "Container", "Label", "Border"]}
         rows={color.map((row) => ({
           key: row.name,
           cells: [

@@ -71,7 +71,7 @@ function Variant({
   return (
     <li className="flex min-w-16 flex-col items-center gap-related">
       <span className="flex h-11 items-center">{children}</span>
-      <code className="font-mono text-label text-muted-foreground">{name}</code>
+      <span className="text-label text-muted-foreground">{name}</span>
     </li>
   )
 }

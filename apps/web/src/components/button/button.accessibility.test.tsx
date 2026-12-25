@@ -32,8 +32,8 @@ describe("button accessibility tab", () => {
       "keyboard-navigation",
       "labelling-elements",
     ])
-    expect(screen.getAllByText("Label 4.56:1 light, 6.88:1 dark")).toHaveLength(2)
-    expect(screen.getByText("Ring 3.51:1 light, 6.70:1 dark")).toBeDefined()
+    expect(screen.getAllByText("Label 6.52:1 light, 6.88:1 dark, needs 4.5:1")).toHaveLength(2)
+    expect(screen.getByText("Ring 3.51:1 light, 6.70:1 dark, needs 3:1")).toBeDefined()
   })
 
   it.each(buttonAccessibility.labelling.examples)(
