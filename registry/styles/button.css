@@ -52,7 +52,7 @@
   }
   [data-slot="hold-button-fill"] {
     position: absolute;
-    inset: 0;
+    inset: -1px;
     z-index: -1;
     pointer-events: none;
     background: currentColor;
@@ -61,6 +61,9 @@
     transform-origin: left;
     scale: 0 1;
     transition: scale var(--transition-duration-quick) linear;
+  }
+  [data-variant="inline"] > [data-slot="hold-button-fill"] {
+    inset: 0;
   }
   [data-holding] > [data-slot="hold-button-fill"] {
     scale: 1 1;

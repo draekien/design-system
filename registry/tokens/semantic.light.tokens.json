@@ -82,11 +82,12 @@
       },
       "secondary": {
         "$type": "color",
-        "$value": "{color.zinc.100}",
+        "$value": "{color.zinc.200}",
         "$extensions": {
           "me.wpei.derive": {
             "kind": "neutral",
-            "chroma": 1
+            "chroma": 1,
+            "harmony": 0.02
           }
         }
       },

@@ -3,40 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "842ac7b76ade98d42acf5ba4971e8197d14a50ea093f9a534573ef034c3c9f75",
+      "fingerprint": "8b93de6090b30ff35dc9d16fa57cefc2803eac062766b94bd599fc414e8d7cd7",
       "snapshot": {
-        "DESIGN.md": "486d75a5e11e84439bbeddb16c854a4d8d33a6302a59501519e6c212e048b0ff",
+        "DESIGN.md": "dc5923f75fcc5eeeeea73d04edae844ff4a458f55cbdaff529e1f842323d6af1",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
-        "docs/contexts/design-rules.md": "fb12d64136415aa668aa75cb14d1fa30d1dba1b4dc835702327044dfb96978d5",
-        "registry/registry.json": "565da3564b5fe094e6d63f06bc0a7952aa1533057a7ba8f14334a4d5637904eb",
+        "docs/contexts/design-rules.md": "cbe79c0d797033df4b4421a2f3fa1aa9a8523f1d7cdd1a0b6deca9b609272950",
+        "registry/registry.json": "698a5ce8f89d37ad3dbdbd1944d8655c577d6e70e797488e6d9b7a0aa59d3df9",
         "skills/using-design-system/SKILL.md": "1d04f9b707c2c4f0a348f3d03643cfea77df100ce97112cb72010c485846fe18",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "3a6957b4cb139da2eb1b99d2cb40f25f495a8e47",
+      "head": "e88fa4e1b62ad42467fea2fbac5b0c147c21459e",
       "outcome": "no-change",
-      "reason": "The skill names no component spacing wiring; it tells readers to read each item's docs field, which now holds it.",
+      "reason": "registry.json changed the secondary fill, the harmony tint of --secondary and the hold fill inset; no guidance states any of these.",
       "evidence": [
-        "git diff origin/main -- registry/registry.json: one sentence added to the button item's docs field and its meta.critiqued date changed."
+        "skills/using-design-system/SKILL.md names data-harmony only for bg-state-hover and bg-state-active, which are unchanged, and does not describe the secondary variant's fill."
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "203fd26ac2567c3ef8875f23de6b460412b16ffb6a8a03a24f6ad4165cf586b2",
+      "fingerprint": "5c8d31d7b8aa107237f163233b1fed57776d8d612ab45c510f34dda07e15deac",
       "snapshot": {
-        "DESIGN.md": "486d75a5e11e84439bbeddb16c854a4d8d33a6302a59501519e6c212e048b0ff",
+        "DESIGN.md": "dc5923f75fcc5eeeeea73d04edae844ff4a458f55cbdaff529e1f842323d6af1",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "f8a49f0a36e9b81c437f18b6c8754e24adf604aef34c5594fde822f1df268051",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
-        "docs/contexts/design-rules.md": "fb12d64136415aa668aa75cb14d1fa30d1dba1b4dc835702327044dfb96978d5",
-        "registry/registry.json": "565da3564b5fe094e6d63f06bc0a7952aa1533057a7ba8f14334a4d5637904eb",
+        "docs/contexts/design-rules.md": "cbe79c0d797033df4b4421a2f3fa1aa9a8523f1d7cdd1a0b6deca9b609272950",
+        "registry/registry.json": "698a5ce8f89d37ad3dbdbd1944d8655c577d6e70e797488e6d9b7a0aa59d3df9",
         "skills/using-design-system/SKILL.md": "1d04f9b707c2c4f0a348f3d03643cfea77df100ce97112cb72010c485846fe18",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "3a6957b4cb139da2eb1b99d2cb40f25f495a8e47",
+      "head": "e88fa4e1b62ad42467fea2fbac5b0c147c21459e",
       "outcome": "no-change",
-      "reason": "No skill scope, task or decision changed; only one item's docs field and critiqued date.",
+      "reason": "registry.json changed the secondary fill, the harmony tint of --secondary and the hold fill inset; no guidance states any of these.",
       "evidence": [
-        "git diff origin/main -- registry/registry.json: one sentence added to the button item's docs field and its meta.critiqued date changed."
+        "skills/using-design-system/SKILL.md names data-harmony only for bg-state-hover and bg-state-active, which are unchanged, and does not describe the secondary variant's fill."
       ]
     },
     "source:.github/workflows/ci.yml": {

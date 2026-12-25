@@ -130,7 +130,7 @@ describe("buildDerivedRules", () => {
 
   it("tints neutrals with the seed hue only under a tinted or vivid mood, keeping each lightness and alpha", () => {
     expect(css).toContain(
-      ':is([data-mood="tinted"], [data-mood="vivid"]), :is([data-mood="tinted"], [data-mood="vivid"]) :is([data-theme], [data-mood]) {\n    --background: oklch(from var(--seed) 0.985 calc(var(--mood-chroma) * 0.67) h);'
+      ':is([data-mood="tinted"], [data-mood="vivid"]), :is([data-mood="tinted"], [data-mood="vivid"]) :is([data-theme], [data-mood], [data-harmony]) {\n    --background: oklch(from var(--seed) 0.985 calc(var(--mood-chroma) * 0.67) h);'
     )
     expect(css).toContain(
       "--border: oklch(from var(--seed) 1 calc(var(--mood-chroma) * 1) h / 10%);"
@@ -214,5 +214,29 @@ describe("art recipes", () => {
         ),
       })
     ).toThrow(/art-tone-2/)
+  })
+})
+
+describe("a neutral token with a harmony chroma", () => {
+  const fill = {
+    name: "secondary",
+    css: "oklch(0.925 0.003 286)",
+    recipe: { kind: "neutral", chroma: 1, harmony: 0.02 },
+  }
+  const tinted = toCss(buildDerivedRules({ light: [...light, fill], dark: [...dark, fill] }))
+  const turned =
+    "oklch(from var(--seed) 0.925 min(c, 0.02) calc(h + var(--harmony-turn, 0))) var(--harmony-mix, 0%)"
+
+  it("turns the fill under a harmony, from the neutral it has without one", () => {
+    expect(tinted).toContain(`--secondary: color-mix(in oklab, oklch(0.925 0.003 286), ${turned});`)
+    expect(tinted).toContain(
+      '[data-harmony^="analogous"], [data-harmony^="analogous"] :is([data-theme], [data-mood], [data-harmony]):not(:where(:is([data-mood="tinted"], [data-mood="vivid"])))'
+    )
+  })
+
+  it("keeps the mood's neutral as the base of the turn", () => {
+    expect(tinted).toContain(
+      `--secondary: color-mix(in oklab, oklch(from var(--seed) 0.925 calc(var(--mood-chroma) * 1) h), ${turned});`
+    )
   })
 })
