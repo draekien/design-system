@@ -184,6 +184,10 @@
           }
         }
       },
+      "lit-sheen": { "$type": "color", "$value": "{color.neutral.white-a5}" },
+      "lit-edge-top": { "$type": "color", "$value": "{color.neutral.white-a10}" },
+      "lit-edge-bottom": { "$type": "color", "$value": "{color.neutral.black-a10}" },
+      "press-shadow": { "$type": "color", "$value": "{color.neutral.black-a40}" },
       "streak": {
         "$type": "color",
         "$value": "{color.neutral.white-a28}"

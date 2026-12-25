@@ -69,6 +69,21 @@
         "displayName": "Streak White",
         "canonical": "oklch(1 0 0 / 28%)"
       },
+      "lit-sheen": {
+        "role": "neutral",
+        "displayName": "Lit Sheen",
+        "canonical": "oklch(1 0 0 / 9%)"
+      },
+      "lit-edge-top": {
+        "role": "neutral",
+        "displayName": "Lit Edge Top",
+        "canonical": "oklch(1 0 0 / 22%)"
+      },
+      "lit-edge-bottom": {
+        "role": "neutral",
+        "displayName": "Lit Edge Bottom",
+        "canonical": "oklch(0 0 0 / 5%)"
+      },
       "state-hover": {
         "role": "neutral",
         "displayName": "State Hover",
@@ -196,6 +211,11 @@
         "purpose": "How long a moving part's trailing edge waits after its leading edge, as the switch thumb does; no delay under reduced motion."
       },
       {
+        "name": "duration-disk",
+        "value": "250ms",
+        "purpose": "The press disk spreading from the point, and fading after release; no disk under reduced motion."
+      },
+      {
         "name": "ease-out",
         "value": "cubic-bezier(0, 0, 0.2, 1)",
         "purpose": "Easing for a layer that opens."
@@ -234,23 +254,23 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one accent-filled control on a surface: Signal Orange with an orange edge, 32px high, 12px padding, a 14px medium label. Hover and press lay the text colour over it at 4% and 7%; while loading, the label shimmers from left to right.",
+      "description": "The one accent-filled control on a surface: Signal Orange with an orange edge, 32px high, 12px padding, a 14px medium label. Hover lays the text colour over it at 4%; while loading, the label shimmers from left to right. At rest it has a lit surface: a faint gradient from the top, a light top edge and a dark bottom edge. A press draws an inset shadow, deepened on the edges nearest the pointer, and spreads a disk from the point; reduced motion keeps the shadow and a 7% layer.",
       "html": "<button class=\"ds-btn-primary\">Send reminder</button>",
-      "css": ".ds-btn-primary { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid var(--ring); border-radius: calc(var(--radius) * 0.6); background: var(--primary); color: var(--primary-foreground); font: 500 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; } .ds-btn-primary:hover { box-shadow: inset 0 0 0 999px color-mix(in oklab, currentColor 4%, transparent); } .ds-btn-primary:active { box-shadow: inset 0 0 0 999px color-mix(in oklab, currentColor 7%, transparent); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }"
+      "css": ".ds-btn-primary { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid var(--ring); border-radius: calc(var(--radius) * 0.6); background: linear-gradient(var(--lit-sheen), transparent 55%), var(--primary); box-shadow: inset 0 1px 0 var(--lit-edge-top), inset 0 -1px 0 var(--lit-edge-bottom); color: var(--primary-foreground); font: 500 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; } .ds-btn-primary:hover { box-shadow: inset 0 1px 0 var(--lit-edge-top), inset 0 -1px 0 var(--lit-edge-bottom), inset 0 0 0 999px color-mix(in oklab, currentColor 4%, transparent); } .ds-btn-primary:active { box-shadow: inset 0 1px 0 var(--lit-edge-top), inset 0 -1px 0 var(--lit-edge-bottom), inset 0 0 0 999px color-mix(in oklab, currentColor 7%, transparent); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "A filled button with no visible edge: Button Grey with Slate Ink, 32px high, 12px padding, a 14px medium label. Under an analogous harmony the fill carries the seed's hue turned 30°. Hover and press lay the text colour over it at 4% and 7%.",
+      "description": "A filled button with no visible edge: Button Grey with Slate Ink, 32px high, 12px padding, a 14px medium label. Under an analogous harmony the fill carries the seed's hue turned 30°. Hover lays the text colour over it at 4%. At rest it has a lit surface: a faint gradient from the top, a light top edge and a dark bottom edge. A press draws an inset shadow, deepened on the edges nearest the pointer, and spreads a disk from the point; reduced motion keeps the shadow and a 7% layer.",
       "html": "<button class=\"ds-btn-secondary\">Save draft</button>",
-      "css": ".ds-btn-secondary { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid transparent; border-radius: calc(var(--radius) * 0.6); background: var(--secondary); color: var(--secondary-foreground); font: 500 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; } .ds-btn-secondary:hover { box-shadow: inset 0 0 0 999px color-mix(in oklab, currentColor 4%, transparent); } .ds-btn-secondary:active { box-shadow: inset 0 0 0 999px color-mix(in oklab, currentColor 7%, transparent); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }"
+      "css": ".ds-btn-secondary { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid transparent; border-radius: calc(var(--radius) * 0.6); background: linear-gradient(var(--lit-sheen), transparent 55%), var(--secondary); box-shadow: inset 0 1px 0 var(--lit-edge-top), inset 0 -1px 0 var(--lit-edge-bottom); color: var(--secondary-foreground); font: 500 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; } .ds-btn-secondary:hover { box-shadow: inset 0 1px 0 var(--lit-edge-top), inset 0 -1px 0 var(--lit-edge-bottom), inset 0 0 0 999px color-mix(in oklab, currentColor 4%, transparent); } .ds-btn-secondary:active { box-shadow: inset 0 1px 0 var(--lit-edge-top), inset 0 -1px 0 var(--lit-edge-bottom), inset 0 0 0 999px color-mix(in oklab, currentColor 7%, transparent); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }"
     },
     {
       "name": "Ghost Button",
       "kind": "button",
       "refersTo": "button-ghost",
-      "description": "An action with no fill or edge, such as Send reminder in a selection bar; hover and press lay the text colour over it at 4% and 7%, and it stays ghost while it asks or is held, and holds the state-active tint while it loads.",
+      "description": "An action with no fill or edge, such as Send reminder in a selection bar; hover lays the text colour over it at 4%, and it stays ghost while it asks or is held, and holds the state-active tint while it loads. A press draws an inset shadow, deepened on the edges nearest the pointer, and spreads a disk from the point; reduced motion keeps the shadow and a 7% layer.",
       "html": "<button class=\"ds-btn-ghost\">Clear</button>",
       "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid transparent; border-radius: calc(var(--radius) * 0.6); background: transparent; color: var(--foreground); font: 500 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; } .ds-btn-ghost:hover { background: color-mix(in oklab, currentColor 4%, transparent); } .ds-btn-ghost:active { background: color-mix(in oklab, currentColor 7%, transparent); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; } .ds-btn-ghost[aria-busy=true] { background: color-mix(in oklab, currentColor 7%, transparent); cursor: progress; }"
     },
@@ -393,7 +413,7 @@
   ],
   "narrative": {
     "northStar": "Rules Between Components",
-    "overview": "The system is defined by the relationships between components, not by the components alone: how data is ranked, which parts fit into which slots, which components render on which surface, which sit next to each other, how much space separates one type from another, and how a radius builds outward from its content. Each component encodes the relationships it takes part in, so callers assemble new surfaces freely and every assembly stays consistent. The palette is monochrome with one accent, Signal Orange by default, that marks only what can be acted on, and four status colours for messages and verdicts; density is high and depth is flat. Four principles decide any case no rule covers, in this order: Quiet, Clear, Precise and Sleek.",
+    "overview": "The system is defined by the relationships between components, not by the components alone: how data is ranked, which parts fit into which slots, which components render on which surface, which sit next to each other, how much space separates one type from another, and how a radius builds outward from its content. Each component encodes the relationships it takes part in, so callers assemble new surfaces freely and every assembly stays consistent. The palette is monochrome with one accent, Signal Orange by default, that marks only what can be acted on, and four status colours for messages and verdicts; density is high and depth is flat apart from the button's lit surface. Four principles decide any case no rule covers, in this order: Quiet, Clear, Precise and Sleek.",
     "keyCharacteristics": [
       "Quiet, Clear, Precise and Sleek, in that order, decide what the rules do not.",
       "Components declare which components they contain, sit beside and sit inside.",
@@ -407,7 +427,7 @@
     "rules": [
       {
         "name": "The Quiet Rule",
-        "body": "Nothing draws at rest that the caller does not need at rest; what they need only sometimes is revealed on hover, focus or selection.",
+        "body": "Nothing draws at rest that the caller does not need at rest; what they need only sometimes is revealed on hover, focus or selection; a button's lit surface is the one exception.",
         "section": "overview"
       },
       {
@@ -447,7 +467,7 @@
       },
       {
         "name": "The Flat-At-Rest Rule",
-        "body": "Nothing on the page casts a shadow at rest; a shadow means the layer floats and will close.",
+        "body": "Nothing on the page casts a shadow at rest; a shadow means the layer floats and will close. A lit button's inset edges cast no shadow.",
         "section": "elevation"
       },
       {
@@ -467,10 +487,10 @@
       "**Do** use tabular figures for any number compared down a column."
     ],
     "donts": [
-      "**Don't** draw a line, border, fill or hint at rest that the caller does not need at rest.",
+      "**Don't** draw a line, border, fill or hint at rest that the caller does not need at rest; the button's lit surface is the one exception.",
       "**Don't** draw the accent (Signal Orange by default) at full chroma on anything the caller cannot act on.",
       "**Don't** show a state by colour alone, or draw a shape alone that does not disclose its word.",
-      "**Don't** put a shadow on a surface that sits in the page flow.",
+      "**Don't** put a shadow on a surface that sits in the page flow; a lit button's inset edges are not a cast shadow.",
       "**Don't** add a second typeface; use Mona Sans weights and widths.",
       "**Don't** give a component margin or a hard-coded radius; both come from its container.",
       "**Don't** write an untokenised value such as `text-[0.625rem]`, `z-50` or `duration-150` in a published component; add a token instead."
@@ -479,6 +499,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "dc5923f75fcc5eeeeea73d04edae844ff4a458f55cbdaff529e1f842323d6af1"
+    "digest": "1c1720589b32606f1107a054a09f2a78d6912c649fbf56bb77f59e53967219b5"
   }
 }

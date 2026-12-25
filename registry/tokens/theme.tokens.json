@@ -93,6 +93,10 @@
         "$type": "color",
         "$value": "{semantic.color.background}"
       },
+      "lit-sheen": { "$type": "color", "$value": "{semantic.color.lit-sheen}" },
+      "lit-edge-top": { "$type": "color", "$value": "{semantic.color.lit-edge-top}" },
+      "lit-edge-bottom": { "$type": "color", "$value": "{semantic.color.lit-edge-bottom}" },
+      "press-shadow": { "$type": "color", "$value": "{semantic.color.press-shadow}" },
       "streak": {
         "$type": "color",
         "$value": "{semantic.color.streak}"
@@ -482,6 +486,7 @@
           "unit": "ms"
         }
       },
+      "disk": { "$type": "duration", "$value": { "value": 250, "unit": "ms" } },
       "streak": {
         "$type": "duration",
         "$value": {

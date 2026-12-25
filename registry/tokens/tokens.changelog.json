@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-25",
+    "description": "Adds --press-shadow and the disk duration."
+  },
+  {
+    "date": "2026-12-25",
+    "description": "Adds --lit-sheen, --lit-edge-top and --lit-edge-bottom, the gradient and the top and bottom edges of a lit surface, in light and dark."
+  },
+  {
+    "date": "2026-12-25",
     "description": "Changed: --secondary is a stronger grey, oklch(0.925 0.003 286) in light and oklch(0.37 0.013 285.805) in dark, and data-harmony=\"analogous-next\" or \"analogous-previous\" turns its hue 30° with the hovered and selected states, replacing a --secondary you set yourself."
   },
   {
