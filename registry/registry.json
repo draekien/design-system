@@ -1213,9 +1213,9 @@
           "target": "@components/selection-bar.tsx"
         }
       ],
-      "docs": "Import SelectionBar and its parts from @/components/selection-bar; it needs the tokens item's CSS. Pass count, label and onClear, or install use-selection and spread useSelectionClear to clear on Esc too. Keep action labels to one verb and one noun so the bar fits 320px on one row, move the second action into the menu on a narrow screen, leave space below your content while records are selected, and move focus yourself when the bar closes. Playground: https://design-system.wpei.me/playground/components/selection-bar",
+      "docs": "Import SelectionBar and its parts from @/components/selection-bar; it needs the tokens item's CSS. Pass count, label and onClear, or install use-selection and spread useSelectionClear to clear on Esc too. Keep action labels to one verb and at most one noun so the bar fits 320px on one row, move the second action into the menu on a narrow screen, leave space below your content while records are selected, and move focus yourself when the bar closes. Playground: https://design-system.wpei.me/playground/components/selection-bar",
       "meta": {
-        "critiqued": "2026-12-25"
+        "critiqued": "2026-12-26"
       }
     },
     {

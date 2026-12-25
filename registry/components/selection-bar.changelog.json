@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-26",
+    "description": "Fixed: a disabled SelectionBarMenuItem draws at 50% opacity, as a disabled Button does."
+  },
+  {
+    "date": "2026-12-26",
+    "description": "Changed: the item's docs say to label an action with one verb and at most one noun."
+  },
+  {
+    "date": "2026-12-26",
+    "description": "Breaking: SelectionBarMenuItem takes color instead of variant, as Button does. Replace variant=\"destructive\" with color=\"destructive\", and variant=\"default\" with no prop. CSS that selects data-variant on a menu item selects data-color, whose values are neutral and destructive."
+  },
+  {
     "date": "2026-12-25",
     "description": "Changed: SelectionBarAction takes no color prop, following Button's variant and color props."
   },

@@ -1700,3 +1700,19 @@ it("names the accessibility tab's addon example as its tag says", async ({ page 
 
   await expect(page.getByRole("button", { name: "Star 128,400 stars", exact: true })).toBeVisible()
 })
+
+it("draws a destructive selection menu item in red and a disabled one at half opacity", async ({
+  page,
+}) => {
+  await page.goto("/canvas/lockups/comparison-table", { waitUntil: "networkidle" })
+  await page.getByRole("checkbox", { name: "Select all" }).click()
+  await page.getByRole("button", { name: "Show actions" }).click()
+  const neutral = page.getByRole("menuitem", { name: "Record payment" })
+  const destructive = page.getByRole("menuitem", { name: /^Void/ })
+  const colorOf = (element: Element) => getComputedStyle(element).color
+
+  expect(await destructive.evaluate(colorOf)).not.toBe(await neutral.evaluate(colorOf))
+  await neutral.evaluate((element) => element.setAttribute("data-disabled", ""))
+
+  await expect(neutral).toHaveCSS("opacity", "0.5")
+})

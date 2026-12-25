@@ -52,7 +52,7 @@ import { useSelectionClear } from "@/hooks/use-selection"`,
   </SelectionBarActions>
 </SelectionBar>`,
     description:
-      "Use while records are selected. Give it the one or two actions used most and put the rest in SelectionBarMenu, destructive items last. Label each action with one verb and one noun, and on a phone keep one action in the bar.",
+      "Use while records are selected. Give it the one or two actions used most and put the rest in SelectionBarMenu, destructive items last. Label each action with one verb and at most one noun, and on a phone keep one action in the bar.",
   },
   composition: {
     name: "SelectionBar",
@@ -147,7 +147,7 @@ import { useSelectionClear } from "@/hooks/use-selection"`,
       name: "SelectionBarMenuItem",
       spreads: { label: "Base UI Menu.Item", href: menuReference },
       props: {
-        variant: { type: '"default" | "destructive"', required: false, default: '"default"' },
+        color: { type: '"neutral" | "destructive"', required: false, default: '"neutral"' },
         className: stringProp,
         ref: { type: "Ref<HTMLElement>", required: false, default: null },
       } satisfies ApiTable<typeof SelectionBarMenuItem, typeof Menu.Item>,

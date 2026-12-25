@@ -137,6 +137,24 @@ describe("SelectionBar", () => {
     }
   })
 
+  it("names a menu item's color in data-color and keeps color off the element", async () => {
+    render(
+      <SelectionBar count={3} label="Selected invoices" onClear={() => {}}>
+        <SelectionBarMenu defaultOpen>
+          <SelectionBarMenuItem>Record payment</SelectionBarMenuItem>
+          <SelectionBarMenuItem color="destructive">Void</SelectionBarMenuItem>
+        </SelectionBarMenu>
+      </SelectionBar>
+    )
+
+    const neutral = await screen.findByRole("menuitem", { name: "Record payment" })
+    const destructive = screen.getByRole("menuitem", { name: "Void" })
+
+    expect(neutral.getAttribute("data-color")).toBe("neutral")
+    expect(destructive.getAttribute("data-color")).toBe("destructive")
+    expect(destructive.hasAttribute("color")).toBe(false)
+  })
+
   it("takes no third action", () => {
     const actions: SelectionBarActionsProps["children"] = [
       <SelectionBarAction key="send">Send reminder</SelectionBarAction>,

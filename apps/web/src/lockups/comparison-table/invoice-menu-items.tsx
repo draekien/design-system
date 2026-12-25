@@ -24,7 +24,7 @@ export function InvoiceMenuItems({
       )}
       <SelectionBarMenuItem onClick={onRecordPayment}>Record payment</SelectionBarMenuItem>
       <SelectionBarMenuSeparator />
-      <SelectionBarMenuItem variant="destructive" onClick={onVoid}>
+      <SelectionBarMenuItem color="destructive" onClick={onVoid}>
         Void {invoiceCount(count)}
       </SelectionBarMenuItem>
     </>
