@@ -1,6 +1,7 @@
 // biome-ignore lint/correctness/noUnresolvedImports: the registry-jsdoc Vite plugin serves this virtual module
 import registryJsdoc from "virtual:registry-jsdoc"
 import { Tabs } from "@base-ui/react/tabs"
+import { Switch } from "@workspace/registry/components/switch.tsx"
 import {
   Table,
   TableBody,
@@ -19,6 +20,7 @@ import {
   type CompositionNode,
   consumerSource,
   type DocExample,
+  type ExampleStates,
   type Usage,
 } from "../components/item-docs.ts"
 import { CodeBlock } from "./code-block.tsx"
@@ -83,8 +85,27 @@ export function CompositionTree({ root }: { root: CompositionNode }): React.Reac
   )
 }
 
+const narrowQuery = "(width < 64rem)"
+
+function subscribeNarrow(onChange: () => void): () => void {
+  const query = window.matchMedia(narrowQuery)
+  query.addEventListener("change", onChange)
+  return () => query.removeEventListener("change", onChange)
+}
+
+function useIsPickerRow(): boolean {
+  return React.useSyncExternalStore(
+    subscribeNarrow,
+    () => window.matchMedia(narrowQuery).matches,
+    () => false
+  )
+}
+
+const stateLabels = { loading: "Loading", disabled: "Disabled" } as const
+
 function ExampleFrame({ example }: { example: DocExample }): React.ReactElement {
   const [tab, setTab] = React.useState<SectionTab>("preview")
+  const [on, setOn] = React.useState<ExampleStates>({})
   return (
     <PreviewFrame
       label={`${example.title} example view`}
@@ -93,7 +114,28 @@ function ExampleFrame({ example }: { example: DocExample }): React.ReactElement 
       code={consumerSource(example.source)}
       fileName={`${example.name}.tsx`}
       Preview={example.Preview}
-      className="max-h-112 min-h-64"
+      previewProps={on}
+      side={
+        example.states === undefined ? null : (
+          <fieldset className="absolute top-3 right-3 z-raised flex w-40 flex-col max-sm:top-auto max-sm:bottom-3 gap-run rounded-lg border bg-card p-1 shadow-popover">
+            <legend className="sr-only">{example.title} states</legend>
+            {example.states.map((state) => (
+              // biome-ignore lint/a11y/noLabelWithoutControl: Switch renders the control
+              <label
+                key={state}
+                className="flex min-h-8 items-center justify-between gap-related px-2 text-sm pointer-coarse:min-h-hit-coarse"
+              >
+                {stateLabels[state]}
+                <Switch
+                  checked={on[state] === true}
+                  onCheckedChange={(checked) => setOn((prev) => ({ ...prev, [state]: checked }))}
+                />
+              </label>
+            ))}
+          </fieldset>
+        )
+      }
+      fill
     />
   )
 }
@@ -117,60 +159,86 @@ function Example({ example }: { example: DocExample }): React.ReactElement {
 
 export function ExampleList({
   examples,
+  heading,
+  selected,
+  onSelect,
 }: {
   examples: ReadonlyArray<DocExample>
+  heading?: React.ReactNode
+  /** The `name` of the example to show; the list keeps its own choice when left out. */
+  selected?: string | undefined
+  onSelect?: ((name: string) => void) | undefined
 }): React.ReactElement {
-  const idPrefix = React.useId()
+  const [chosen, setChosen] = React.useState<string | null>(null)
+  const [opened, setOpened] = React.useState<ReadonlySet<string>>(new Set())
+  const isRow = useIsPickerRow()
+  const descriptionId = React.useId()
   const [first] = examples
   if (first === undefined || examples.length === 1) {
     return (
       <div className="flex flex-col gap-8">
+        {heading}
         {examples.map((example) => (
           <Example key={example.name} example={example} />
         ))}
       </div>
     )
   }
+  const wanted = onSelect === undefined ? chosen : selected
+  const shown = examples.find((example) => example.name === wanted) ?? first
+  if (!opened.has(shown.name)) {
+    setOpened(new Set(opened).add(shown.name))
+  }
   return (
     <Tabs.Root
-      defaultValue={first.name}
-      orientation="vertical"
-      className="grid items-start gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]"
+      value={shown.name}
+      onValueChange={(name: string) => {
+        setChosen(name)
+        onSelect?.(name)
+      }}
+      orientation={isRow ? "horizontal" : "vertical"}
+      className="grid gap-x-4 gap-y-2 lg:grid-cols-[10rem_minmax(0,1fr)]"
     >
-      <Tabs.List activateOnFocus aria-label="Examples" className="flex flex-col gap-0.5">
+      {heading === undefined ? null : (
+        <div className="self-end lg:col-start-1 lg:row-start-1">{heading}</div>
+      )}
+      <Tabs.List
+        activateOnFocus
+        aria-label="Examples"
+        className="relative flex flex-wrap content-start gap-0.5 lg:col-start-1 lg:row-start-2 lg:max-h-[75dvh] lg:flex-col lg:self-start lg:flex-nowrap lg:overflow-y-auto"
+      >
         {examples.map((example) => (
           <Tabs.Tab
             key={example.name}
             value={example.name}
-            aria-labelledby={`${idPrefix}-${example.name}-title`}
-            aria-describedby={`${idPrefix}-${example.name}-description`}
             className={cn(
-              "flex cursor-pointer flex-col items-start gap-0.5 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-muted data-active:bg-muted",
+              "shrink-0 cursor-pointer rounded-lg px-3 py-2 text-left font-medium text-sm transition-colors hover:bg-muted data-active:bg-state-active pointer-coarse:min-h-hit-coarse",
               focusRing
             )}
           >
-            <span id={`${idPrefix}-${example.name}-title`} className="font-medium">
-              {example.title}
-            </span>
-            <span
-              id={`${idPrefix}-${example.name}-description`}
-              className="text-pretty text-muted-foreground"
-            >
-              <NoteText text={example.description} />
-            </span>
+            {example.title}
           </Tabs.Tab>
         ))}
       </Tabs.List>
-      {examples.map((example) => (
-        <Tabs.Panel
-          key={example.name}
-          value={example.name}
-          keepMounted
-          className={cn("min-w-0 rounded-xl", focusRing)}
-        >
-          <ExampleFrame example={example} />
-        </Tabs.Panel>
-      ))}
+      <p
+        id={descriptionId}
+        className="max-w-lg self-end text-pretty text-muted-foreground text-sm lg:col-start-2 lg:row-start-1"
+      >
+        <NoteText text={shown.description} />
+      </p>
+      <div className="min-w-0 lg:col-start-2 lg:row-start-2">
+        {examples.map((example) => (
+          <Tabs.Panel
+            key={example.name}
+            value={example.name}
+            keepMounted
+            aria-describedby={descriptionId}
+            className={cn("rounded-xl", focusRing)}
+          >
+            {opened.has(example.name) ? <ExampleFrame example={example} /> : null}
+          </Tabs.Panel>
+        ))}
+      </div>
     </Tabs.Root>
   )
 }

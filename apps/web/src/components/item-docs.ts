@@ -82,11 +82,18 @@ export type CompositionNode = {
   children: ReadonlyArray<CompositionNode>
 }
 
+export type ExampleStates = Readonly<{
+  loading?: boolean | undefined
+  disabled?: boolean | undefined
+}>
+
 export type DocExample = {
   name: string
   title: string
   description: string
-  Preview: React.ComponentType
+  Preview: React.ComponentType<ExampleStates>
+  /** The states the reader can switch on beside the preview. */
+  states?: ReadonlyArray<keyof ExampleStates>
   source: string
 }
 

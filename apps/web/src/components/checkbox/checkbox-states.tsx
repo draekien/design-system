@@ -14,7 +14,7 @@ const states = [
 export function CheckboxStates(): React.ReactElement {
   return (
     <div className="@container w-full">
-      <ul className="grid grid-cols-2 gap-related text-sm @lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-related pointer-coarse:gap-y-hit-coarse-gap text-sm @lg:grid-cols-4">
         {states.map(({ label, props }) => (
           <li key={label}>
             <span className="flex items-center gap-related">

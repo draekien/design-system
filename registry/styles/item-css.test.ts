@@ -129,11 +129,11 @@ describe("button.css", () => {
     })
   })
 
-  it("offsets the inline bar by the underline's fixed 4px, whatever the spacing", () => {
+  it("draws the inline bar where the bottom border is", () => {
     expect(stylesheet).toMatchObject({
       "@layer components": {
         '[data-variant="inline"] > [data-slot="button-progress"]': {
-          top: "calc(50% + 0.375em + 4px)",
+          bottom: "-1px",
         },
       },
     })

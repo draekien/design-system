@@ -8,6 +8,7 @@ import { componentSections, sectionLabel } from "./component-sections.ts"
 import { componentSpecimens } from "./component-specimens.tsx"
 import { ApiReference, CompositionTree, ExampleList, UsageContent } from "./item-docs-sections.tsx"
 import { ItemChanges } from "./item-record.tsx"
+import { overviewExamples } from "./overview-examples.ts"
 import { PageBody, PageNav, type PageNavSection, PageWithNav } from "./page-nav.tsx"
 import { InstallCommand, PageSection } from "./playground-controls.tsx"
 import type { SectionTab } from "./playground-search.ts"
@@ -120,9 +121,6 @@ function Specimen({
 }): React.ReactElement | null {
   const specimen = componentSpecimens[item.name]
   if (specimen === undefined) {
-    if (item.type === "registry:ui") {
-      throw new Error(`No specimen for ${item.name}; add it to componentSpecimens.`)
-    }
     return null
   }
   return (
@@ -140,40 +138,53 @@ function Specimen({
   )
 }
 
-function codeNav(docs: ItemDocs): ReadonlyArray<PageNavSection> {
-  return [
-    { id: sectionId.usage, label: "Usage" },
-    ...(docs.kind === "component" ? [{ id: sectionId.composition, label: "Composition" }] : []),
-    { id: sectionId.examples, label: "Examples" },
-    {
-      id: sectionId.api,
-      label: "API Reference",
-      children: docs.api.map((entry) => ({ id: apiEntryId(entry.name), label: entry.name })),
-    },
-  ]
+const usageLink = { id: sectionId.usage, label: "Usage" }
+
+const examplesLink = { id: sectionId.examples, label: "Examples" }
+
+function apiLink(docs: ItemDocs): PageNavSection {
+  return {
+    id: sectionId.api,
+    label: "API Reference",
+    children: docs.api.map((entry) => ({ id: apiEntryId(entry.name), label: entry.name })),
+  }
 }
 
-function CodeSections({ docs }: { docs: ItemDocs }): React.ReactElement {
+function UsageSection({ docs }: { docs: ItemDocs }): React.ReactElement {
   return (
-    <>
-      <PageSection id={sectionId.usage} title="Usage">
-        <UsageContent usage={docs.usage} />
-      </PageSection>
+    <PageSection id={sectionId.usage} title="Usage">
+      <UsageContent usage={docs.usage} />
+    </PageSection>
+  )
+}
 
-      {docs.kind === "component" && (
-        <PageSection id={sectionId.composition} title="Composition">
-          <CompositionTree root={docs.composition} />
-        </PageSection>
-      )}
+function ExamplesSection(
+  list: Omit<Parameters<typeof ExampleList>[0], "heading">
+): React.ReactElement {
+  const headingId = React.useId()
+  return (
+    <section
+      id={sectionId.examples}
+      aria-labelledby={headingId}
+      className="scroll-mt-8 max-lg:scroll-mt-16"
+    >
+      <ExampleList
+        heading={
+          <h2 id={headingId} className="font-semibold text-lg tracking-tight">
+            Examples
+          </h2>
+        }
+        {...list}
+      />
+    </section>
+  )
+}
 
-      <PageSection id={sectionId.examples} title="Examples">
-        <ExampleList examples={docs.examples} />
-      </PageSection>
-
-      <PageSection id={sectionId.api} title="API Reference">
-        <ApiReference entries={docs.api} />
-      </PageSection>
-    </>
+function ApiSection({ docs }: { docs: ItemDocs }): React.ReactElement {
+  return (
+    <PageSection id={sectionId.api} title="API Reference">
+      <ApiReference entries={docs.api} />
+    </PageSection>
   )
 }
 
@@ -190,7 +201,7 @@ function UsedIn({ item }: { item: RegistryItem }): React.ReactElement {
               <Link
                 to={lockup.page}
                 className={cn(
-                  "rounded-sm font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground",
+                  "inline-flex min-h-6 items-center rounded-sm font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground",
                   focusRing
                 )}
               >
@@ -217,21 +228,25 @@ function Changes({ item }: { item: RegistryItem }): React.ReactElement {
 
 export function ComponentOverview({
   item,
-  tab,
-  onTabChange,
+  example,
+  onExampleChange,
 }: {
   item: RegistryItem
-  tab: SectionTab
-  onTabChange: (tab: SectionTab) => void
+  example: string | undefined
+  onExampleChange: (name: string) => void
 }): React.ReactElement {
   const docs = requireItemDocs(item.name)
-  const summary = docs.kind === "component" ? docs.summary : undefined
+  const specimen = componentSpecimens[item.name]
+  if (docs.kind !== "component" || specimen === undefined) {
+    throw new Error(`No component docs or specimen for ${item.name}.`)
+  }
+  const { summary } = docs
   return (
     <PageBody
       rail={
         <PageNav
           sections={[
-            { id: sectionId.specimen, label: "Specimen" },
+            examplesLink,
             { id: sectionId.usedIn, label: "Used in" },
             { id: sectionId.changes, label: "Changes" },
           ]}
@@ -250,7 +265,11 @@ export function ComponentOverview({
           </ul>
         )}
       </div>
-      <Specimen item={item} tab={tab} onTabChange={onTabChange} />
+      <ExamplesSection
+        examples={overviewExamples(docs, specimen)}
+        selected={example}
+        onSelect={onExampleChange}
+      />
       <UsedIn item={item} />
       <Changes item={item} />
     </PageBody>
@@ -259,9 +278,22 @@ export function ComponentOverview({
 
 export function ComponentCode({ item }: { item: RegistryItem }): React.ReactElement {
   const docs = requireItemDocs(item.name)
+  if (docs.kind !== "component") {
+    throw new Error(`${item.name} has no component docs.`)
+  }
   return (
-    <PageBody rail={<PageNav sections={codeNav(docs)} />}>
-      <CodeSections docs={docs} />
+    <PageBody
+      rail={
+        <PageNav
+          sections={[usageLink, { id: sectionId.composition, label: "Composition" }, apiLink(docs)]}
+        />
+      }
+    >
+      <UsageSection docs={docs} />
+      <PageSection id={sectionId.composition} title="Composition">
+        <CompositionTree root={docs.composition} />
+      </PageSection>
+      <ApiSection docs={docs} />
     </PageBody>
   )
 }
@@ -288,14 +320,18 @@ export function ItemPage({ item }: { item: RegistryItem }): React.ReactElement {
         <PageNav
           sections={[
             ...(hasSpecimen ? [{ id: sectionId.specimen, label: "Specimen" }] : []),
-            ...codeNav(docs),
+            usageLink,
+            examplesLink,
+            apiLink(docs),
             { id: sectionId.changes, label: "Changes" },
           ]}
         />
       }
     >
       <Specimen item={item} tab={tab} onTabChange={setTab} />
-      <CodeSections docs={docs} />
+      <UsageSection docs={docs} />
+      <ExamplesSection examples={docs.examples} />
+      <ApiSection docs={docs} />
       <Changes item={item} />
     </PageWithNav>
   )

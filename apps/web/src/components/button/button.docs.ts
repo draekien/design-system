@@ -7,7 +7,6 @@ import { ButtonHero } from "./button-hero.tsx"
 import { ButtonHold } from "./button-hold.tsx"
 import { ButtonIcons } from "./button-icons.tsx"
 import { ButtonLink } from "./button-link.tsx"
-import { ButtonLoading } from "./button-loading.tsx"
 import { ButtonRanks } from "./button-ranks.tsx"
 
 export const buttonSources = import.meta.glob<string>(
@@ -82,6 +81,7 @@ export const buttonDocs: ComponentDocs = {
       name: "button-ranks",
       title: "Ranks",
       description: "Pair one primary with lower ranks; each group is one surface's actions.",
+      states: ["loading", "disabled"],
       Preview: ButtonRanks,
       source: requireSource(buttonSources, "./button-ranks.tsx"),
     },
@@ -89,6 +89,7 @@ export const buttonDocs: ComponentDocs = {
       name: "button-icons",
       title: "Icons",
       description: "Mark the icon's side; name an icon-only button with aria-label.",
+      states: ["loading", "disabled"],
       Preview: ButtonIcons,
       source: requireSource(buttonSources, "./button-icons.tsx"),
     },
@@ -96,27 +97,23 @@ export const buttonDocs: ComponentDocs = {
       name: "button-addon",
       title: "Addon",
       description: "Use for a count that belongs to the action, such as stars.",
+      states: ["loading", "disabled"],
       Preview: ButtonAddonExample,
       source: requireSource(buttonSources, "./button-addon.tsx"),
     },
     {
-      name: "button-loading",
-      title: "Loading",
-      description: "Use while the action runs; announce the work beside it.",
-      Preview: ButtonLoading,
-      source: requireSource(buttonSources, "./button-loading.tsx"),
-    },
-    {
       name: "button-hold",
       title: "Hold",
-      description: "Use for an action that cannot be undone, which releasing early cancels.",
+      description: "Hold to run an action that cannot be undone; releasing early cancels.",
+      states: ["loading", "disabled"],
       Preview: ButtonHold,
       source: requireSource(buttonSources, "./button-hold.tsx"),
     },
     {
       name: "button-confirm",
       title: "Confirm",
-      description: "Use for an action that cannot be undone, which the second press runs.",
+      description: "Press twice to run an action that cannot be undone.",
+      states: ["loading", "disabled"],
       Preview: ButtonConfirm,
       source: requireSource(buttonSources, "./button-confirm.tsx"),
     },
@@ -124,6 +121,7 @@ export const buttonDocs: ComponentDocs = {
       name: "button-hero",
       title: "Hero",
       description: "Use once on a page that asks the reader to start something.",
+      states: ["loading", "disabled"],
       Preview: ButtonHero,
       source: requireSource(buttonSources, "./button-hero.tsx"),
     },

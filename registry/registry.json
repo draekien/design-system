@@ -1342,9 +1342,9 @@
             "border-radius": "calc(var(--spacing) * 0.5)"
           },
           "[data-variant=\"inline\"] > [data-slot=\"button-progress\"]": {
-            "top": "calc(50% + 0.375em + 4px)",
+            "top": "auto",
             "right": "0",
-            "bottom": "auto",
+            "bottom": "-1px",
             "left": "0",
             "height": "calc(var(--spacing) * 0.25)",
             "border-radius": "0"

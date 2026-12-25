@@ -75,7 +75,7 @@ const sizeClass = {
   icon: "size-8 pointer-coarse:size-hit-coarse [&_svg]:size-4",
   hero: "h-10 px-5 font-semibold font-stretch-semi-expanded text-body has-data-[icon=inline-start]:ps-4 has-data-[icon=inline-end]:pe-4 has-data-[align=inline-start]:ps-4 has-data-[align=inline-end]:pe-4 pointer-coarse:h-hit-coarse [&_[data-align=inline-end]]:ms-1 [&_[data-align=inline-start]]:me-1 [&_svg]:size-4",
   inline:
-    "h-auto border-0 p-0 underline decoration-current/30 underline-offset-4 hover:decoration-current data-loading:no-underline after:absolute after:inset-x-0 after:top-1/2 after:h-hit-min after:-translate-y-1/2 pointer-coarse:after:h-hit-coarse [&_svg]:size-4",
+    "h-auto rounded-none border-0 border-current/30 border-b p-0 hover:border-current data-loading:border-transparent after:absolute after:top-1/2 after:left-1/2 after:h-hit-min after:w-full after:-translate-x-1/2 after:-translate-y-1/2 pointer-coarse:after:h-hit-coarse pointer-coarse:after:min-w-hit-coarse [&_svg]:size-4",
 } as const
 
 const litEdgeClass = "button-lit-edge"
@@ -280,9 +280,9 @@ export type ButtonProps = Omit<ButtonPrimitive.Props, "className" | "color"> &
     loading?: boolean | undefined
     /**
      * Spread from `useConfirmAction` or `useHoldAction`, on a button with a text label. While the
-     * button asks, it reads `Confirm` and the verb and announces `question`; a filled destructive
-     * button mixes its fill 30% towards the foreground, a ghost button stays ghost under a tint and every other button takes
-     * the primary look. A hold
+     * button asks, it reads `Confirm` and the verb and announces `question`, and keeps its variant and
+     * color: a filled destructive button mixes its fill 30% towards the foreground, and a ghost or
+     * outline button takes a tint. A hold
      * button shows the tooltip `Press and hold`, draws a fill that grows while it is held, and reads
      * `Hold to` and the verb while held and for 2 seconds after an early release, which it also
      * announces. A `ButtonAddon` that is a direct child stays beside each of those labels, so its
@@ -291,14 +291,13 @@ export type ButtonProps = Omit<ButtonPrimitive.Props, "className" | "color"> &
     confirmation?: ButtonConfirmation | undefined
   }
 
-function armedClass(variant: ButtonVariant, color: ButtonColor): string {
-  if (variant === "ghost") {
-    return "bg-state-active"
-  }
-  if (variant === "inline") {
-    return "border-ring bg-primary text-primary-foreground"
-  }
-  return color === "destructive" ? "" : primaryClass
+function armedClass(variant: ButtonVariant): string {
+  return variant === "ghost" || variant === "outline" ? "bg-state-active" : ""
+}
+
+function slotOf(props: object): unknown {
+  const given = "data-slot" in props ? props["data-slot"] : undefined
+  return given === undefined || given === "tooltip-trigger" ? "button" : given
 }
 
 function relabel(children: React.ReactNode, text: string): React.ReactElement {
@@ -389,7 +388,6 @@ export function Button({
   const drawn = colorOf(variant, color)
   const button = (
     <ButtonPrimitive
-      data-slot="button"
       data-variant={variant}
       data-color={drawn}
       data-loading={loading ? "" : undefined}
@@ -398,12 +396,9 @@ export function Button({
       aria-busy={loading ? true : undefined}
       disabled={disabled || loading}
       focusableWhenDisabled={loading ? true : focusableWhenDisabled}
-      className={cn(
-        lookClass(variant, drawn, size),
-        className,
-        isAsking && armedClass(variant, drawn)
-      )}
+      className={cn(lookClass(variant, drawn, size), className, isAsking && armedClass(variant))}
       {...mergeProps<typeof ButtonPrimitive>(pressHandlers, props)}
+      data-slot={slotOf(props)}
     >
       {variant === "inline" || confirmation?.kind === "hold" ? null : <PressLayer />}
       {variant === "hero" ? heroStreak : null}
@@ -468,11 +463,8 @@ export function ButtonLink({
   ...props
 }: ButtonLinkProps): React.ReactElement {
   const drawn = colorOf(variant, color)
-  return useRender({
-    defaultTagName: "a",
-    render,
-    state: { slot: "button", variant, color: drawn },
-    props: mergeProps<"a">(
+  const linkProps = {
+    ...mergeProps<"a">(
       {
         ...pressHandlers,
         className: cn(lookClass(variant, drawn, size), className),
@@ -486,6 +478,13 @@ export function ButtonLink({
       },
       props
     ),
+    "data-slot": slotOf(props),
+  }
+  return useRender({
+    defaultTagName: "a",
+    render,
+    state: { slot: "button", variant, color: drawn },
+    props: linkProps,
   })
 }
 

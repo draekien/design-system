@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
+import { render } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 import { buttonClass } from "@/components/button.tsx"
 import {
@@ -22,6 +23,52 @@ function classesOf(look: Parameters<typeof buttonClass>[0]): ReadonlyArray<strin
 }
 
 describe("button specifications", () => {
+  const variantTables = buttonSpecification.variants ?? []
+
+  function drawnIn(by: string): ReadonlyArray<string> {
+    const rows = variantTables.find((table) => table.by === by)?.rows ?? []
+    return rows.flatMap(({ name, Specimen }) => {
+      const { container, unmount } = render(<Specimen />)
+      const drawn = Array.from(
+        container.querySelectorAll<HTMLElement>("[data-slot=button]"),
+        (button) => `${name}: ${button.dataset.variant} ${button.dataset.color}`
+      )
+      unmount()
+      return drawn
+    })
+  }
+
+  it("splits the variants by variant, color, size and content", () => {
+    expect(variantTables.map(({ by, rows }) => [by, rows.map((row) => row.name)])).toEqual([
+      [
+        "Variant",
+        [
+          'variant="filled"',
+          'variant="outline"',
+          'variant="ghost"',
+          'variant="hero"',
+          'variant="inline"',
+        ],
+      ],
+      ["Color", ['color="primary"', 'color="secondary"', 'color="destructive"', 'color="neutral"']],
+      ["Size", ['size="sm"', 'size="md"', 'size="icon-sm"', 'size="icon"']],
+      ["Content", ["Label", "Icon before", "Icon after", "Addon", "Icon and addon", "Icon only"]],
+    ])
+  })
+
+  it("draws each color on every variant that takes it", () => {
+    expect(drawnIn("Color")).toEqual([
+      'color="primary": filled primary',
+      'color="primary": hero primary',
+      'color="secondary": filled secondary',
+      'color="destructive": filled destructive',
+      'color="destructive": ghost destructive',
+      'color="neutral": outline neutral',
+      'color="neutral": ghost neutral',
+      'color="neutral": inline neutral',
+    ])
+  })
+
   it.each(buttonColors)("lists only colour classes a $name button has", (row) => {
     const classes = classesOf(row.look)
     for (const name of [row.container, row.label, row.border]) {

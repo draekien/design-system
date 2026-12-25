@@ -6,6 +6,7 @@ import * as React from "react"
 import { describe, expect, it, vi } from "vitest"
 import { Button, ButtonAddon, ButtonLink, buttonClass } from "@/components/button.tsx"
 import { Figure } from "@/components/figure.tsx"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 
 const theme = readFileSync(join(import.meta.dirname, "../styles/theme.gen.css"), "utf8")
 
@@ -29,6 +30,34 @@ function coarseHitHeight(size: "sm" | "icon-sm"): number {
 describe("Button", () => {
   it.each(["sm", "icon-sm"] as const)("gives a %s button a full touch hit area", (size) => {
     expect(coarseHitHeight(size)).toBeGreaterThanOrEqual(spacingPx("hit-coarse"))
+  })
+
+  it("stays a button to its styles when a tooltip names it", () => {
+    render(
+      <Tooltip>
+        <TooltipTrigger render={<Button size="icon" aria-label="More actions" />} />
+        <TooltipContent>More actions</TooltipContent>
+      </Tooltip>
+    )
+
+    const button = screen.getByRole("button", { name: "More actions" })
+
+    expect(button.matches('[data-slot="button"]')).toBe(true)
+  })
+
+  it("keeps a link styled as a button when a tooltip names it", () => {
+    render(
+      <Tooltip>
+        <TooltipTrigger
+          render={<ButtonLink size="icon" aria-label="View records" href="#records" />}
+        />
+        <TooltipContent>View records</TooltipContent>
+      </Tooltip>
+    )
+
+    const link = screen.getByRole("link", { name: "View records" })
+
+    expect(link.matches('[data-slot="button"]')).toBe(true)
   })
 
   it("takes no confirmation at an icon size", () => {
@@ -135,14 +164,36 @@ describe("Button", () => {
     expect(bar?.getAttribute("aria-hidden")).toBe("true")
   })
 
-  it("hides an inline button's underline while loading, so the bar is its only line", () => {
+  it("draws an inline button's line as a bottom border, under its whole content", () => {
+    render(<Button variant="inline">Retry lines</Button>)
+
+    const classes = screen.getByRole("button").className.split(" ")
+    expect(classes).toContain("border-b")
+    expect(classes).toContain("rounded-none")
+    expect(classes).not.toContain("rounded-sm")
+    expect(classes).not.toContain("underline")
+  })
+
+  it("gives a short inline button a touch area as wide as it is tall", () => {
+    render(<Button variant="inline">Undo</Button>)
+
+    expect(screen.getByRole("button").classList).toContain("pointer-coarse:after:min-w-hit-coarse")
+  })
+
+  it("keeps the data-slot of a trigger that is not a tooltip", () => {
+    render(<Button {...{ "data-slot": "preview-card-trigger" }}>Priya Shah</Button>)
+
+    expect(screen.getByRole("button").dataset.slot).toBe("preview-card-trigger")
+  })
+
+  it("hides an inline button's bottom border while loading, so the bar is its only line", () => {
     render(
       <Button variant="inline" loading>
         Retry lines
       </Button>
     )
 
-    expect(screen.getByRole("button").className).toContain("data-loading:no-underline")
+    expect(screen.getByRole("button").className).toContain("data-loading:border-transparent")
   })
 
   it.each([
@@ -204,7 +255,7 @@ describe("Button while it checks intent", () => {
   it.each([
     ["filled primary", { color: "primary" }, true, true],
     ["filled secondary", { color: "secondary" }, true, true],
-    ["outline", { variant: "outline" }, true, true],
+    ["outline", { variant: "outline" }, true, false],
     ["filled destructive", { color: "destructive" }, true, false],
     ["ghost", { variant: "ghost" }, false, false],
     ["ghost destructive", { variant: "ghost", color: "destructive" }, false, false],
@@ -240,14 +291,29 @@ describe("Button while it checks intent", () => {
     expect(screen.getByRole("button").classList).toContain("data-loading:bg-state-active")
   })
 
-  it("gives a secondary button the primary look while it asks", () => {
-    render(
-      <Button color="secondary" confirmation={{ ...press, isAsking: true }}>
+  it.each([
+    [
+      "secondary",
+      <Button key="secondary" color="secondary" confirmation={{ ...press, isAsking: true }}>
         Send reminder
-      </Button>
-    )
+      </Button>,
+    ],
+    [
+      "outline",
+      <Button key="outline" variant="outline" confirmation={{ ...press, isAsking: true }}>
+        Send reminder
+      </Button>,
+    ],
+    [
+      "inline",
+      <Button key="inline" variant="inline" confirmation={{ ...press, isAsking: true }}>
+        Send reminder
+      </Button>,
+    ],
+  ])("keeps the %s look while a button asks", (_, button) => {
+    render(button)
 
-    expect(screen.getByRole("button").classList).toContain("bg-primary")
+    expect(screen.getByRole("button").classList).not.toContain("bg-primary")
   })
 
   it("keeps its addon beside Confirm and the verb", () => {

@@ -19,6 +19,8 @@ import {
   type SpecificationSectionId,
   specificationNav,
   tokensOf,
+  variantTableId,
+  variantTableTitle,
 } from "./specification-nav.ts"
 import { TableFrame } from "./table-frame.tsx"
 
@@ -38,12 +40,14 @@ export function DocTable({
   rows,
   compared = false,
   numeric = false,
+  widths,
 }: {
   caption: string
   columns: ReadonlyArray<string>
   rows: ReadonlyArray<Row>
   compared?: boolean
   numeric?: boolean
+  widths?: ReadonlyArray<string | undefined>
 }): React.ReactElement {
   const align = (index: number) => (numeric && index > 0 ? "end" : "start")
   return (
@@ -56,6 +60,7 @@ export function DocTable({
               <TableHead
                 key={column}
                 align={align(index)}
+                className={widths?.[index]}
                 pinned={index === 0 ? { side: "start", offset: 0 } : undefined}
               >
                 {column}
@@ -131,28 +136,43 @@ function contentFor(
   specification: Specification
 ): Readonly<Partial<Record<SpecificationSectionId, React.ReactNode>>> {
   const { variants, configurations, anatomy, color, states, measurements } = specification
-  const variantColumn = specification.variantColumn ?? "Variant"
+  const colorColumn = specification.colorColumn ?? "Variant"
   const tokens = tokensOf(item)
   const sections: Partial<Record<SpecificationSectionId, React.ReactNode>> = {}
 
   if (variants !== undefined) {
     sections.variants = (
-      <DocTable
-        caption="Variants"
-        columns={[variantColumn, "Specimen", "Use"]}
-        rows={variants.map(({ name, use, Specimen }) => ({
-          key: name,
-          cells: [
-            <Code key="name" className="whitespace-normal">
-              {name}
-            </Code>,
-            <div key="specimen" inert>
-              <Specimen />
-            </div>,
-            use,
-          ],
-        }))}
-      />
+      <div className="flex flex-col gap-section">
+        {variants.map(({ by, rows }) => (
+          <div key={by} id={variantTableId(by)} className="flex scroll-mt-8 flex-col gap-2">
+            <h3 className="font-medium text-sm">{variantTableTitle(by)}</h3>
+            <DocTable
+              caption={variantTableTitle(by)}
+              widths={["w-44", "w-80"]}
+              columns={[by, "Specimen", "Use"]}
+              rows={rows.map(({ name, use, Specimen }) => ({
+                key: name,
+                cells: [
+                  name.includes("=") ? (
+                    <Code key="name" className="whitespace-normal">
+                      {name}
+                    </Code>
+                  ) : (
+                    name
+                  ),
+                  <div
+                    key="specimen"
+                    className="flex flex-wrap items-center gap-related pointer-coarse:gap-hit-coarse-gap"
+                  >
+                    <Specimen />
+                  </div>,
+                  use,
+                ],
+              }))}
+            />
+          </div>
+        ))}
+      </div>
     )
   }
   if (configurations !== undefined) {
@@ -179,7 +199,7 @@ function contentFor(
       <DocTable
         caption="Color"
         compared
-        columns={[variantColumn, "Container", "Label", "Border"]}
+        columns={[colorColumn, "Container", "Label", "Border"]}
         rows={color.map((row) => ({
           key: row.name,
           cells: [
