@@ -1,63 +1,107 @@
+import { Link01Icon, MoreHorizontalIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 import type * as React from "react"
-import { Button } from "@/components/button.tsx"
+import { Button, type ButtonProps } from "@/components/button.tsx"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 
-export function ButtonVariants(): React.ReactElement {
+type States = Pick<ButtonProps, "loading" | "disabled">
+
+export function ButtonVariants({ loading, disabled }: States): React.ReactElement {
   return (
-    <div className="@container w-full text-body">
-      <div className="flex @2xl:flex-row flex-col justify-center @2xl:divide-x @2xl:divide-y-0 divide-y *:py-2 @2xl:*:py-0">
-        <Group title="Leading actions">
-          <Variant name="primary">
-            <Button>Send invoice</Button>
-          </Variant>
-          <Variant name="hero">
-            <Button variant="hero">Get started</Button>
-          </Variant>
-        </Group>
-        <Group title="Supporting actions">
-          <Variant name="secondary">
-            <Button color="secondary">Save draft</Button>
-          </Variant>
-          <Variant name="outline">
-            <Button variant="outline">Preview</Button>
-          </Variant>
-          <Variant name="ghost">
-            <Button variant="ghost">Duplicate</Button>
-          </Variant>
-        </Group>
-        <Group title="Special actions">
-          <Variant name="destructive">
-            <Button color="destructive">Void</Button>
-          </Variant>
-          <Variant name="ghost destructive">
-            <Button variant="ghost" color="destructive">
-              Remove
-            </Button>
-          </Variant>
-          <Variant name="inline">
-            <Button variant="inline">Undo</Button>
-          </Variant>
-        </Group>
-      </div>
-    </div>
+    <ul
+      aria-label="Button variants"
+      className="grid w-full max-w-3xl grid-cols-[repeat(auto-fit,minmax(8rem,1fr))] gap-x-related gap-y-section text-body"
+    >
+      <Variant name="filled primary">
+        <Button loading={loading} disabled={disabled}>
+          Send invoice
+        </Button>
+      </Variant>
+      <Variant name="filled secondary">
+        <Button loading={loading} disabled={disabled} color="secondary">
+          Save draft
+        </Button>
+      </Variant>
+      <Variant name="filled destructive">
+        <Button loading={loading} disabled={disabled} color="destructive">
+          Void
+        </Button>
+      </Variant>
+      <Variant name="hero">
+        <Button loading={loading} disabled={disabled} variant="hero">
+          Get started
+        </Button>
+      </Variant>
+      <Variant name="outline">
+        <Button loading={loading} disabled={disabled} variant="outline">
+          Preview
+        </Button>
+      </Variant>
+      <Variant name="ghost">
+        <Button loading={loading} disabled={disabled} variant="ghost">
+          Duplicate
+        </Button>
+      </Variant>
+      <Variant name="ghost destructive">
+        <Button loading={loading} disabled={disabled} variant="ghost" color="destructive">
+          Remove
+        </Button>
+      </Variant>
+      <Variant name="inline">
+        <Button loading={loading} disabled={disabled} variant="inline">
+          Undo
+        </Button>
+      </Variant>
+      <Variant name="icon">
+        <IconButton
+          loading={loading}
+          disabled={disabled}
+          size="icon"
+          label="Show actions"
+          icon={MoreHorizontalIcon}
+        />
+      </Variant>
+      <Variant name="icon-sm">
+        <IconButton
+          loading={loading}
+          disabled={disabled}
+          size="icon-sm"
+          label="Copy link"
+          icon={Link01Icon}
+        />
+      </Variant>
+    </ul>
   )
 }
 
-function Group({
-  title,
-  children,
-}: {
-  title: string
-  children: React.ReactNode
+function IconButton({
+  size,
+  loading,
+  disabled,
+  label,
+  icon,
+}: States & {
+  size: "icon" | "icon-sm"
+  label: string
+  icon: IconSvgElement
 }): React.ReactElement {
   return (
-    <div className="flex flex-col items-center gap-related @2xl:px-3">
-      <p aria-hidden="true" className="text-label text-muted-foreground">
-        {title}
-      </p>
-      <ul aria-label={title} className="flex flex-wrap items-end justify-center gap-related">
-        {children}
-      </ul>
-    </div>
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <Button
+            loading={loading}
+            disabled={disabled}
+            variant="ghost"
+            size={size}
+            aria-label={label}
+          />
+        }
+      >
+        <HugeiconsIcon icon={icon} />
+      </TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
   )
 }
 
@@ -69,7 +113,7 @@ function Variant({
   children: React.ReactNode
 }): React.ReactElement {
   return (
-    <li className="flex min-w-16 flex-col items-center gap-related">
+    <li className="flex flex-col items-center gap-related">
       <span className="flex h-11 items-center">{children}</span>
       <span className="text-label text-muted-foreground">{name}</span>
     </li>

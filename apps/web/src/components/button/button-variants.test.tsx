@@ -3,24 +3,27 @@ import { describe, expect, it } from "vitest"
 import { ButtonVariants } from "./button-variants.tsx"
 
 describe("ButtonVariants", () => {
-  it("lists every variant under the group that names its job", () => {
+  it("lists every variant with its color or size, icon-only ones named", () => {
     render(<ButtonVariants />)
 
-    const names = (group: string) =>
-      within(screen.getByRole("list", { name: group }))
-        .getAllByRole("listitem")
-        .map((item) => item.textContent)
+    const items = within(screen.getByRole("list", { name: "Button variants" }))
+      .getAllByRole("listitem")
+      .map((item) => item.textContent)
 
-    expect(names("Leading actions")).toEqual(["Send invoiceprimary", "Get startedhero"])
-    expect(names("Supporting actions")).toEqual([
-      "Save draftsecondary",
+    expect(items).toEqual([
+      "Send invoicefilled primary",
+      "Save draftfilled secondary",
+      "Voidfilled destructive",
+      "Get startedhero",
       "Previewoutline",
       "Duplicateghost",
-    ])
-    expect(names("Special actions")).toEqual([
-      "Voiddestructive",
       "Removeghost destructive",
       "Undoinline",
+      "icon",
+      "icon-sm",
     ])
+    for (const name of ["Show actions", "Copy link"]) {
+      expect(screen.getByRole("button", { name })).toBeDefined()
+    }
   })
 })

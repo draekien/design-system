@@ -1,6 +1,22 @@
 [
   {
     "date": "2026-12-25",
+    "description": "Fixed: a short inline button, such as Undo, has a touch area at least 44px wide on a coarse pointer."
+  },
+  {
+    "date": "2026-12-25",
+    "description": "Changed: an inline button draws a square-ended 1px bottom border in place of a text underline, so one line runs under its label, icon and addon."
+  },
+  {
+    "date": "2026-12-25",
+    "description": "Changed: a secondary, outline or inline button keeps its own look while it asks Confirm, instead of taking the primary look; an outline button takes a tint."
+  },
+  {
+    "date": "2026-12-25",
+    "description": "Fixed: a button or ButtonLink wrapped in a tooltip, and a hold button, draws its hover and press styles again."
+  },
+  {
+    "date": "2026-12-25",
     "description": "Changed: a loading button draws a bar along its bottom edge instead of shimmering its label, and holds its label in the DOM once. Add tokens and button again to update an installed copy."
   },
   {

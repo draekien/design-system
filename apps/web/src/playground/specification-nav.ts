@@ -25,12 +25,36 @@ const sections = [
 
 export type SpecificationSectionId = (typeof sections)[number]["id"]
 
+export function variantTableId(by: string): string {
+  return `variants-${by.toLowerCase()}`
+}
+
+export function variantTableTitle(by: string): string {
+  return `By ${by.toLowerCase()}`
+}
+
 /** The sections a specification draws, in page order, as "On this page" entries. */
 export function specificationNav(
   item: string,
   specification: Specification
-): ReadonlyArray<{ id: SpecificationSectionId; label: string }> {
-  return sections.filter(({ id }) =>
-    id === "tokens" ? tokensOf(item) !== undefined : specification[id] !== undefined
-  )
+): ReadonlyArray<{
+  id: SpecificationSectionId
+  label: string
+  children?: ReadonlyArray<{ id: string; label: string }>
+}> {
+  return sections
+    .filter(({ id }) =>
+      id === "tokens" ? tokensOf(item) !== undefined : specification[id] !== undefined
+    )
+    .map((section) =>
+      section.id === "variants" && specification.variants !== undefined
+        ? {
+            ...section,
+            children: specification.variants.map(({ by }) => ({
+              id: variantTableId(by),
+              label: variantTableTitle(by),
+            })),
+          }
+        : section
+    )
 }

@@ -24,7 +24,7 @@ it("draws a name in a sentence as a 20px chip, its avatar inset 2px, whose name 
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
-  await page.goto("/playground/components/entity/code", { waitUntil: "networkidle" })
+  await page.goto("/playground/components/entity", { waitUntil: "networkidle" })
   await page.getByRole("tab", { name: "In a sentence" }).click()
   const sentence = page.locator("p", { hasText: "the record's owner, can change its priority" })
 
@@ -346,7 +346,7 @@ it("draws the sticky menu bar above a focused button that scrolls under it", asy
 
 it("draws every checkbox state label inside its own cell", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
-  await page.goto("/playground/components/checkbox/code", { waitUntil: "networkidle" })
+  await page.goto("/playground/components/checkbox", { waitUntil: "networkidle" })
   await page.getByRole("tab", { name: /^States/ }).click()
   const cells = page.getByRole("tabpanel").getByRole("listitem")
 
@@ -442,7 +442,7 @@ it("splits a component page into Overview and Code, each with its own path", asy
   const overview = tabs.getByRole("link", { name: "Overview" })
   const code = tabs.getByRole("link", { name: "Code" })
   const api = page.getByRole("heading", { name: "API Reference" })
-  const specimen = page.getByRole("heading", { name: "Specimen" })
+  const examples = page.getByRole("heading", { level: 2, name: "Examples" })
 
   await expect(tabs.getByRole("link")).toHaveText([
     "Overview",
@@ -452,14 +452,14 @@ it("splits a component page into Overview and Code, each with its own path", asy
     "Code",
   ])
   await expect(overview).toHaveAttribute("aria-current", "page")
-  await expect(specimen).toBeVisible()
+  await expect(examples).toBeVisible()
   await expect(api).toHaveCount(0)
 
   await code.click()
 
   await expect(page).toHaveURL(/\/playground\/components\/button\/code$/)
   await expect(api).toBeVisible()
-  await expect(specimen).toHaveCount(0)
+  await expect(examples).toHaveCount(0)
   await expect(code).toHaveAttribute("aria-current", "page")
   await expect(overview).not.toHaveAttribute("aria-current", "page")
   await expect(code).toBeFocused()
@@ -504,17 +504,16 @@ for (const width of [1440, 390]) {
 }
 
 for (const width of [1440, 390]) {
-  it(`summarises the button and draws its variants inside the specimen at ${width}px`, async ({
+  it(`summarises the button and draws all its variants without scrolling at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.goto("/playground/components/button", { waitUntil: "networkidle" })
 
     await expect(page.getByRole("listitem").filter({ hasText: "Five variants:" })).toBeVisible()
-    for (const group of ["Leading actions", "Supporting actions", "Special actions"]) {
-      await expect(page.getByRole("list", { name: group })).toBeVisible()
-    }
-    const scroll = await page.getByRole("list", { name: "Supporting actions" }).evaluate((list) => {
+    const variants = page.getByRole("list", { name: "Button variants" })
+    await expect(variants).toBeVisible()
+    const scroll = await variants.evaluate((list) => {
       const frame = list.closest(".overflow-auto")
       if (frame === null) {
         throw new Error("The specimen frame was not found.")
@@ -645,7 +644,7 @@ it("sets each colour token on the same baseline as its variant name", async ({ p
   await page.goto("/playground/components/button/specifications", { waitUntil: "networkidle" })
 
   const tops = await page
-    .getByRole("table", { name: "Color" })
+    .getByRole("table", { name: "Color", exact: true })
     .getByRole("row", { name: /primary/ })
     .first()
     .locator("code")
@@ -971,7 +970,7 @@ async function positionsDuring(row: Locator, act: () => Promise<unknown>) {
 async function fillLabelField(page: Page, path: string) {
   await page.setViewportSize({ width: 320, height: 700 })
   await openSettled(page, path)
-  if (path === "/playground/components/chip/code") {
+  if (path === "/playground/components/chip") {
     await page.getByRole("tab", { name: "Input" }).click()
   }
   const input = page.getByRole("combobox", { name: "Labels" })
@@ -985,7 +984,7 @@ async function fillLabelField(page: Page, path: string) {
   return { input, row, scrolled }
 }
 
-for (const path of ["/canvas/lockups/label-picker", "/playground/components/chip/code"]) {
+for (const path of ["/canvas/lockups/label-picker", "/playground/components/chip"]) {
   for (const motion of ["no-preference", "reduce"] as const) {
     it(`moves the label field on ${path} ${motion === "reduce" ? "in one jump under reduced motion" : "smoothly"}`, async ({
       page,
@@ -1131,7 +1130,7 @@ it("keeps a comparison table's pinned columns at its edges while it scrolls side
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await openSettled(page, "/playground/components/table/code")
+  await openSettled(page, "/playground/components/table")
   await page.getByRole("tab", { name: /^Pinned columns/ }).click()
   const table = page.getByRole("tabpanel").getByRole("table")
   await expect(table).toHaveCount(1)
@@ -1156,7 +1155,7 @@ it("keeps a comparison table's pinned columns at its edges while it scrolls side
 
 it("draws the three densities at 36, 44 and 52px", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
-  await openSettled(page, "/playground/components/table/code")
+  await openSettled(page, "/playground/components/table")
   await page.getByRole("tab", { name: /^Density/ }).click()
   const rows = page.getByRole("tabpanel").getByRole("row", { name: /Harbour Print/ })
   const heights = await Promise.all(

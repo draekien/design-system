@@ -13,8 +13,8 @@ import { Spinner } from "@/components/spinner.tsx"
 import { Switch } from "@/components/switch.tsx"
 import type { GuidelineOption, Guidelines } from "../guideline.ts"
 import { asProps, buttonColors } from "./button.specifications.tsx"
-import { ButtonConfirm } from "./button-confirm.tsx"
-import { ButtonHold } from "./button-hold.tsx"
+import { ButtonConfirm } from "./button-confirm.guidelines.tsx"
+import { ButtonHold } from "./button-hold.guidelines.tsx"
 import {
   ChipRow,
   Dialog,

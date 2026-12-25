@@ -61,9 +61,7 @@ const width = z.enum(canvasWidths).default("fill").catch("fill")
 
 const tab = z.enum(sectionTabs).default("preview").catch("preview")
 
-export const componentSearch = z.object({ tab })
-
-export type ComponentSearch = z.output<typeof componentSearch>
+export const componentSearch = z.object({ example: z.string().optional().catch(undefined) })
 
 export const playgroundSearch = canvasSearch.omit({ view: true }).extend({
   pointer,

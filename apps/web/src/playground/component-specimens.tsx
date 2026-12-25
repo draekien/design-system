@@ -32,6 +32,7 @@ import { checkboxSources } from "../components/checkbox/checkbox.docs.ts"
 import { CheckboxField } from "../components/checkbox/checkbox-field.tsx"
 import { chipSources } from "../components/chip/chip.docs.ts"
 import { ChipLabels } from "../components/chip/chip-labels.tsx"
+import type { ExampleStates } from "../components/item-docs.ts"
 import { consumerSource, requireSource } from "../components/item-docs.ts"
 import { selectionBarSources } from "../components/selection-bar/selection-bar.docs.ts"
 import { SelectionBarHold } from "../components/selection-bar/selection-bar-hold.tsx"
@@ -50,7 +51,11 @@ import { ListPreview } from "./list-preview.tsx"
 export type ComponentSpecimen = {
   fileName: string
   code: string
-  Preview: () => React.ReactElement
+  Preview: React.ComponentType<ExampleStates>
+  states?: ReadonlyArray<keyof ExampleStates>
+  /** Names the specimen on Overview, for one that is not also an example. */
+  title?: string
+  description?: string
 }
 
 const listCode = `import { CardName, CardSubject } from "@/components/card"
@@ -346,9 +351,12 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
     Preview: ChipLabels,
   },
   button: {
+    title: "All variants",
+    description: "Use to compare every variant side by side.",
     fileName: "button-example.tsx",
     code: consumerSource(requireSource(buttonSources, "./button-variants.tsx")),
     Preview: ButtonVariants,
+    states: ["loading", "disabled"],
   },
   spinner: {
     fileName: "spinner-example.tsx",
@@ -361,6 +369,8 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
     Preview: SwitchSetting,
   },
   toast: {
+    title: "Types",
+    description: "Use the type that matches what the message reports.",
     fileName: "toast-example.tsx",
     code: consumerSource(requireSource(toastSources, "./toast-types.tsx")),
     Preview: ToastTypes,
@@ -376,6 +386,8 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
     Preview: TooltipShortcutExample,
   },
   list: {
+    title: "Records",
+    description: "Use for records the reader scans to find one.",
     fileName: "list-example.tsx",
     code: listCode,
     Preview: ListPreview,
@@ -385,16 +397,44 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
     code: consumerSource(requireSource(tableSources, "./table-sortable.tsx")),
     Preview: TableSortable,
   },
-  status: { fileName: "status-example.tsx", code: statusCode, Preview: StatusPreview },
-  entity: { fileName: "entity-example.tsx", code: entityCode, Preview: EntityPreview },
-  figure: { fileName: "figure-example.tsx", code: figureCode, Preview: FigurePreview },
-  meter: { fileName: "meter-example.tsx", code: meterCode, Preview: MeterPreview },
+  status: {
+    title: "Fills",
+    description: "Use the fill that matches how far the record has got.",
+    fileName: "status-example.tsx",
+    code: statusCode,
+    Preview: StatusPreview,
+  },
+  entity: {
+    title: "Person",
+    description: "Use to name a person with their team.",
+    fileName: "entity-example.tsx",
+    code: entityCode,
+    Preview: EntityPreview,
+  },
+  figure: {
+    title: "Currency",
+    description: "Use for an amount of money.",
+    fileName: "figure-example.tsx",
+    code: figureCode,
+    Preview: FigurePreview,
+  },
+  meter: {
+    title: "Percent",
+    description: "Use for how much of a whole is done.",
+    fileName: "meter-example.tsx",
+    code: meterCode,
+    Preview: MeterPreview,
+  },
   "relative-time": {
+    title: "Hours ago",
+    description: "Use for when something recently happened.",
     fileName: "relative-time-example.tsx",
     code: relativeTimeCode,
     Preview: RelativeTimePreview,
   },
   "preview-card": {
+    title: "Person card",
+    description: "Use to show more about a person without leaving.",
     fileName: "preview-card-example.tsx",
     code: previewCardCode,
     Preview: PreviewCardPreview,

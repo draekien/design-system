@@ -1,8 +1,7 @@
-import { ArrowRight02Icon, StarIcon } from "@hugeicons/core-free-icons"
+import { StarIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type * as React from "react"
 import {
-  Button,
   ButtonAddon,
   type ButtonConfirmation,
   type ButtonLook,
@@ -12,6 +11,7 @@ import { cn } from "@/lib/cn.ts"
 import { AnatomyContainer, AnatomyPart } from "../../playground/anatomy.tsx"
 import type { SourcedValue, Specification } from "../specification.ts"
 import { Looks } from "./button-looks.specifications.tsx"
+import { buttonVariantTables } from "./button-variants.specifications.tsx"
 
 export const buttonColors = [
   {
@@ -243,8 +243,11 @@ export const buttonStates = [
   {
     name: "Confirming",
     change:
-      "The primary look; filled `destructive` mixes its fill 30% towards the foreground, and `ghost` takes a tint",
-    from: ["bg-destructive text-background", 'return "bg-state-active"'],
+      "Its own look; filled `destructive` mixes its fill 30% towards the foreground, and `ghost` and `outline` take a tint",
+    from: [
+      "bg-destructive text-background",
+      '"ghost" || variant === "outline" ? "bg-state-active"',
+    ],
     Specimen: () => <Looks confirmation={confirming} />,
   },
   {
@@ -322,58 +325,6 @@ export function asProps(look: ButtonLook): string {
     .join(" ")
 }
 
-const variantRows = [
-  {
-    name: asProps({ color: "primary" }),
-    use: "The one main action of a surface",
-    Specimen: () => <Button>Review invoice</Button>,
-  },
-  {
-    name: asProps({ color: "secondary" }),
-    use: "The next rank below the main action",
-    Specimen: () => <Button color="secondary">Save draft</Button>,
-  },
-  {
-    name: asProps({ variant: "outline" }),
-    use: "A lower rank beside a filled button",
-    Specimen: () => <Button variant="outline">Cancel</Button>,
-  },
-  {
-    name: asProps({ variant: "ghost" }),
-    use: "An action in a row or a toolbar",
-    Specimen: () => <Button variant="ghost">Export</Button>,
-  },
-  {
-    name: asProps({ color: "destructive" }),
-    use: "An action that deletes or voids a record",
-    Specimen: () => <Button color="destructive">Void invoice</Button>,
-  },
-  {
-    name: asProps({ variant: "ghost", color: "destructive" }),
-    use: "Deleting or voiding among ghost buttons",
-    Specimen: () => (
-      <Button variant="ghost" color="destructive">
-        Remove
-      </Button>
-    ),
-  },
-  {
-    name: asProps({ variant: "hero" }),
-    use: "Once, on a page that asks the reader to start",
-    Specimen: () => (
-      <Button variant="hero">
-        Create a workspace
-        <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" aria-hidden="true" />
-      </Button>
-    ),
-  },
-  {
-    name: asProps({ variant: "inline" }),
-    use: "An action inside a sentence",
-    Specimen: () => <Button variant="inline">Retry lines</Button>,
-  },
-] as const
-
 const [firstColor, ...otherColors] = buttonColors
 
 function namedByProps<TRow extends { name: string; look: ButtonLook }>(row: TRow): TRow {
@@ -381,8 +332,8 @@ function namedByProps<TRow extends { name: string; look: ButtonLook }>(row: TRow
 }
 
 export const buttonSpecification: Specification = {
-  variantColumn: "Props",
-  variants: variantRows,
+  colorColumn: "Props",
+  variants: buttonVariantTables,
   configurations: [
     {
       setting: "Size",

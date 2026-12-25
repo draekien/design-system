@@ -30,7 +30,50 @@ const anatomy: Specification = {
   },
 }
 
+const variants: Specification = {
+  variants: [
+    {
+      by: "Variant",
+      rows: [
+        { name: "ghost", use: "In a row", Specimen: () => <button type="button">Export</button> },
+      ],
+    },
+    {
+      by: "Size",
+      rows: [{ name: "sm", use: "In a card", Specimen: () => <button type="button">Copy</button> }],
+    },
+  ],
+}
+
 describe("SpecificationSections", () => {
+  it("draws one table for each kind of variant and lists each under Variants", () => {
+    render(<SpecificationSections item="button" specification={variants} />)
+
+    expect(screen.getByRole("table", { name: "By variant" })).toBeDefined()
+    expect(screen.getByRole("table", { name: "By size" })).toBeDefined()
+    expect(specificationNav("button", variants)).toEqual([
+      {
+        id: "variants",
+        label: "Variants",
+        children: [
+          { id: "variants-variant", label: "By variant" },
+          { id: "variants-size", label: "By size" },
+        ],
+      },
+    ])
+  })
+
+  it("lets a variant specimen be focused and pressed", async () => {
+    const user = userEvent.setup()
+    render(<SpecificationSections item="button" specification={variants} />)
+
+    const specimen = screen.getByRole("button", { name: "Export" })
+    await user.tab()
+
+    expect(specimen.closest("[inert]")).toBeNull()
+    expect(document.activeElement).toBe(specimen)
+  })
+
   it("draws only the sections that have something to list", () => {
     render(<SpecificationSections item="button" specification={color} />)
 
