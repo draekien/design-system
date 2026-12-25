@@ -1,11 +1,36 @@
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
 import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import * as React from "react"
 import { describe, expect, it, vi } from "vitest"
-import { Button, ButtonAddon, ButtonLink } from "@/components/button.tsx"
+import { Button, ButtonAddon, ButtonLink, buttonClass } from "@/components/button.tsx"
 import { Figure } from "@/components/figure.tsx"
 
+const theme = readFileSync(join(import.meta.dirname, "../styles/theme.gen.css"), "utf8")
+
+function spacingPx(name: string): number {
+  return Number(new RegExp(`--spacing-${name}: ([\\d.]+)rem`).exec(theme)?.[1]) * 16
+}
+
+function coarseHitHeight(size: "sm" | "icon-sm"): number {
+  const classes = buttonClass({ size }).split(" ")
+  const height = Number(/^(?:h|size)-(\d+)$/m.exec(classes.join("\n"))?.[1]) * 4
+  const border = classes.includes("border") ? 1 : 0
+  const outset =
+    classes.includes("pointer-coarse:after:absolute") &&
+    classes.includes("pointer-coarse:after:-inset-hit-outset")
+      ? spacingPx("hit-outset")
+      : 0
+  const margin = classes.includes("pointer-coarse:after:-m-px") ? 1 : 0
+  return height + 2 * (outset + margin - border)
+}
+
 describe("Button", () => {
+  it.each(["sm", "icon-sm"] as const)("gives a %s button a full touch hit area", (size) => {
+    expect(coarseHitHeight(size)).toBeGreaterThanOrEqual(spacingPx("hit-coarse"))
+  })
+
   it("takes no confirmation at an icon size", () => {
     const confirmation = {
       kind: "press",

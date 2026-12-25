@@ -40,11 +40,11 @@ function ChangeDays({ days }: { days: ReadonlyArray<ChangelogDay> }): React.Reac
             {formatDate(day.date)}
           </time>
           {day.descriptions.length === 1 ? (
-            <span className="text-pretty">{day.descriptions[0]}</span>
+            <span className="max-w-lg text-pretty">{day.descriptions[0]}</span>
           ) : (
             <ul className="flex flex-col gap-1.5">
               {day.descriptions.map((description) => (
-                <li key={description} className="text-pretty">
+                <li key={description} className="max-w-lg text-pretty">
                   {description}
                 </li>
               ))}

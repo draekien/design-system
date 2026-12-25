@@ -16,7 +16,7 @@ const groups = [
 export function UseExpansionGroups(): React.ReactElement {
   const expansion = useExpansion({ defaultExpandedValues: ["in-review"] })
   return (
-    <div className="flex flex-col gap-related text-sm">
+    <div className="flex flex-col gap-related text-sm pointer-coarse:gap-hit-coarse-gap">
       {groups.map((group) => (
         <Group key={group.value} expansion={expansion} group={group} />
       ))}

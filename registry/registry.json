@@ -1370,9 +1370,9 @@
           }
         }
       },
-      "docs": "Install tokens first. Replaces shadcn/ui's Button. Give each surface one primary or hero button. Name an icon-only button with aria-label and wrap it in a tooltip that shows the same words; it takes neither useHoldAction nor useConfirmAction. Announce the work of a loading button in a polite live region beside it. For an action that cannot be undone, spread useHoldAction or useConfirmAction on it, or open an AlertDialog when a consequence must be stated or there is a choice to make. Put a count or key beside the label in ButtonAddon, as a direct child so it stays while the button asks or is held; pass a Figure the page's locale when the page renders on the server. Render a link that looks like a button with ButtonLink. Playground: https://design-system.wpei.me/playground/components/button",
+      "docs": "Install tokens first. Replaces shadcn/ui's Button. Give each surface one primary or hero button. Name an icon-only button with aria-label and wrap it in a tooltip that shows the same words; it takes neither useHoldAction nor useConfirmAction. Set pointer-coarse:gap-hit-coarse-gap on a row holding sm or icon-sm buttons so their touch areas stay apart. Announce the work of a loading button in a polite live region beside it. For an action that cannot be undone, spread useHoldAction or useConfirmAction on it, or open an AlertDialog when a consequence must be stated or there is a choice to make. Put a count or key beside the label in ButtonAddon, as a direct child so it stays while the button asks or is held; pass a Figure the page's locale when the page renders on the server. Render a link that looks like a button with ButtonLink. Playground: https://design-system.wpei.me/playground/components/button",
       "meta": {
-        "critiqued": "2026-12-23"
+        "critiqued": "2026-12-25"
       }
     }
   ]

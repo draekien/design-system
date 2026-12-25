@@ -33,7 +33,8 @@ const contentClass = "inline-flex items-center gap-related"
 
 const heroStreak = <span data-slot="button-streak" aria-hidden="true" />
 
-const coarseOutsetClass = "pointer-coarse:after:absolute pointer-coarse:after:-inset-hit-outset"
+const coarseOutsetClass =
+  "pointer-coarse:after:absolute pointer-coarse:after:-inset-hit-outset pointer-coarse:after:-m-px"
 
 const sizeClass = {
   sm: cn(

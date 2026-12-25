@@ -64,9 +64,9 @@ function px(value: number, from: string): SourcedValue {
   return { value: `${value}px`, from }
 }
 
-const smallTouch = px(42, "pointer-coarse:after:-inset-hit-outset")
+const smallTouch = px(44, "pointer-coarse:after:-inset-hit-outset pointer-coarse:after:-m-px")
 
-const medium: SourcedValue = { value: "medium", from: "font-medium" }
+const medium: SourcedValue = { value: "500", from: "font-medium" }
 
 const inherited: SourcedValue = { value: "inherits", from: null }
 
@@ -76,12 +76,12 @@ export const buttonMeasurements = [
     look: { size: "sm" },
     cells: [
       px(24, "h-6"),
+      smallTouch,
       px(8, "px-2"),
       px(6, "has-data-[icon=inline-start]:ps-1.5"),
       px(12, "text-label"),
       medium,
       px(14, "[&_svg]:size-3.5"),
-      smallTouch,
     ],
   },
   {
@@ -89,30 +89,30 @@ export const buttonMeasurements = [
     look: { size: "md" },
     cells: [
       px(32, "h-8"),
+      px(44, "pointer-coarse:h-hit-coarse"),
       px(12, "px-3"),
       px(10, "has-data-[icon=inline-start]:ps-2.5"),
       px(14, "text-body"),
       medium,
       px(16, "[&_svg]:size-4"),
-      px(44, "pointer-coarse:h-hit-coarse"),
     ],
   },
   {
     name: "icon-sm",
     look: { size: "icon-sm" },
-    cells: [px(24, "size-6"), null, null, null, null, px(14, "[&_svg]:size-3.5"), smallTouch],
+    cells: [px(24, "size-6"), smallTouch, null, null, null, null, px(14, "[&_svg]:size-3.5")],
   },
   {
     name: "icon",
     look: { size: "icon" },
     cells: [
       px(32, "size-8"),
+      px(44, "pointer-coarse:size-hit-coarse"),
       null,
       null,
       null,
       null,
       px(16, "[&_svg]:size-4"),
-      px(44, "pointer-coarse:size-hit-coarse"),
     ],
   },
   {
@@ -120,12 +120,12 @@ export const buttonMeasurements = [
     look: { variant: "hero" },
     cells: [
       px(40, "h-10"),
+      px(44, "pointer-coarse:h-hit-coarse"),
       px(20, "px-5"),
       px(16, "has-data-[icon=inline-start]:ps-4"),
       px(14, "text-body"),
-      { value: "semibold", from: "font-semibold" },
+      { value: "600", from: "font-semibold" },
       px(16, "[&_svg]:size-4"),
-      px(44, "pointer-coarse:h-hit-coarse"),
     ],
   },
   {
@@ -133,12 +133,12 @@ export const buttonMeasurements = [
     look: { variant: "inline" },
     cells: [
       { value: "auto", from: "h-auto" },
+      px(44, "pointer-coarse:after:h-hit-coarse"),
       px(0, "p-0"),
       px(0, "p-0"),
       inherited,
       medium,
       px(16, "[&_svg]:size-4"),
-      px(44, "pointer-coarse:after:h-hit-coarse"),
     ],
   },
 ] as const satisfies ReadonlyArray<{
@@ -278,13 +278,13 @@ const iconDetails = [
 
 const labelDetails = [
   { label: "Text", value: "14px", from: "text-body" },
-  { label: "Weight", value: "medium", from: "font-medium" },
+  { label: "Weight", ...medium },
   { label: "Color", value: "secondary-foreground", from: "text-secondary-foreground" },
 ] as const
 
 const addonDetails = [
   { label: "Gap to label", value: "12px", from: "[&_[data-align=inline-end]]:ms-1" },
-  { label: "Weight", value: "normal", from: "font-normal" },
+  { label: "Weight", value: "400", from: "font-normal" },
   { label: "Figures", value: "tabular", from: "tabular-nums" },
   { label: "Part", value: "ButtonAddon", from: null },
 ] as const
@@ -390,12 +390,12 @@ export const buttonSpecification: Specification = {
   measurements: {
     columns: [
       "Height",
+      "Touch height",
       "Side padding",
-      "Beside an icon or addon",
-      "Text",
+      "Padding by icon or addon",
+      "Text size",
       "Weight",
       "Icon",
-      "Touch target",
     ],
     rows: buttonMeasurements,
   },
