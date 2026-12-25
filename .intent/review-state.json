@@ -3,40 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "7e70c5b47161a32e2f72639ad24faca582432589eef496480c189f13d73ab077",
+      "fingerprint": "17f94ca4de9fece91e94dab5c0bc6fc6e02b3a1da08cad5519b6d71e74e0bd8a",
       "snapshot": {
-        "DESIGN.md": "b299e0de85cfc11273eed560476f855aaedcf97e46d641d23e368ad0f41f0a54",
+        "DESIGN.md": "90249b6896bdff8ab83beb3e384f0a02b247ae5a843667517648efca32b83d56",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "3a3d9d45491145b68d8ffa90c7cdca42d759e6a0c86786926b769c27a5e9c6b8",
-        "registry/registry.json": "43d86c28762a449450a0698906535226d3f49e8b84ea973a59a247c6c1428473",
+        "registry/registry.json": "9b422a7c0b46e3e4cd99c9a301ad9abbd97ab28e6602eef128cc972b7ae91571",
         "skills/using-design-system/SKILL.md": "1d04f9b707c2c4f0a348f3d03643cfea77df100ce97112cb72010c485846fe18",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "72c9932f1750af308db84a0451e65aa9aa999f73",
+      "head": "8a5a6a0b1219d62207eee76f559cdada61cec851",
       "outcome": "no-change",
-      "reason": "Button splits variant from color and filled destructive replaces the outline one. skills/using-design-system and _artifacts name no Button variant or colour value and state no rank rule this contradicts; the design-rules edit rewords only the lit-surface sentence, which neither quotes.",
+      "reason": "The light destructive red is deeper, a filled destructive button deepens while asking, and docs pages changed. The guidance names no colour value, contrast figure or asking treatment, and keeps the rule that destructive is for destructive actions and invalid inputs.",
       "evidence": [
-        "Changed: DESIGN.md, docs/contexts/design-rules.md, registry/registry.json at 72c9932f1750af308db84a0451e65aa9aa999f73"
+        "Changed: DESIGN.md, registry/registry.json at 8a5a6a0b1219d62207eee76f559cdada61cec851"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "c53bc1c3515095fac90ed5a6fb8755ca576a37a2ea4f9c720b0fd8c697d9388d",
+      "fingerprint": "44f465247c53150041b358e5c45eedaf63b0c36a2d8065b76c754f92dbcb6de1",
       "snapshot": {
-        "DESIGN.md": "b299e0de85cfc11273eed560476f855aaedcf97e46d641d23e368ad0f41f0a54",
+        "DESIGN.md": "90249b6896bdff8ab83beb3e384f0a02b247ae5a843667517648efca32b83d56",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "f8a49f0a36e9b81c437f18b6c8754e24adf604aef34c5594fde822f1df268051",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "3a3d9d45491145b68d8ffa90c7cdca42d759e6a0c86786926b769c27a5e9c6b8",
-        "registry/registry.json": "43d86c28762a449450a0698906535226d3f49e8b84ea973a59a247c6c1428473",
+        "registry/registry.json": "9b422a7c0b46e3e4cd99c9a301ad9abbd97ab28e6602eef128cc972b7ae91571",
         "skills/using-design-system/SKILL.md": "1d04f9b707c2c4f0a348f3d03643cfea77df100ce97112cb72010c485846fe18",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "72c9932f1750af308db84a0451e65aa9aa999f73",
+      "head": "8a5a6a0b1219d62207eee76f559cdada61cec851",
       "outcome": "no-change",
-      "reason": "Button splits variant from color and filled destructive replaces the outline one. skills/using-design-system and _artifacts name no Button variant or colour value and state no rank rule this contradicts; the design-rules edit rewords only the lit-surface sentence, which neither quotes.",
+      "reason": "The light destructive red is deeper, a filled destructive button deepens while asking, and docs pages changed. The guidance names no colour value, contrast figure or asking treatment, and keeps the rule that destructive is for destructive actions and invalid inputs.",
       "evidence": [
-        "Changed: DESIGN.md, docs/contexts/design-rules.md, registry/registry.json at 72c9932f1750af308db84a0451e65aa9aa999f73"
+        "Changed: DESIGN.md, registry/registry.json at 8a5a6a0b1219d62207eee76f559cdada61cec851"
       ]
     },
     "source:.github/workflows/ci.yml": {
