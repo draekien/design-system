@@ -1265,6 +1265,13 @@
             "transition": "opacity var(--transition-duration-quick) var(--ease-out)"
           },
           "@media (hover: hover)": {
+            "[data-slot=\"button\"]:not([data-variant=\"inline\"], [data-disabled]):hover::before": {
+              "opacity": "0.04"
+            },
+            "[data-slot=\"button\"][data-variant=\"ghost\"][data-color=\"destructive\"]:not( [data-disabled] ):hover": {
+              "--button-ink": "color-mix(in oklab, var(--color-destructive) 80%, var(--color-foreground))",
+              "-webkit-text-fill-color": "var(--button-ink)"
+            },
             "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"]:where( :not([data-disabled]) ):hover::before": {
               "opacity": "0.15"
             }
@@ -1425,6 +1432,9 @@
           "[data-slot=\"button\"][data-variant=\"ghost\"][data-color=\"destructive\"]": {
             "--button-disk-opacity": "0.12"
           },
+          "[data-slot=\"button\"][data-variant=\"ghost\"][data-color=\"destructive\"][data-loading]": {
+            "--button-ink": "color-mix(in oklab, var(--color-destructive) 80%, var(--color-foreground))"
+          },
           "[data-slot=\"button\"][data-variant=\"ghost\"][data-color=\"destructive\"]:not([data-disabled]):is( [data-popup-open], [data-pressed], [data-holding], [data-asking] )": {
             "--button-ink": "color-mix(in oklab, var(--color-destructive) 80%, var(--color-foreground))",
             "-webkit-text-fill-color": "var(--button-ink)"
@@ -1446,7 +1456,7 @@
           "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"]:not([data-disabled]):is( [aria-expanded=\"true\"], [data-holding] )::before": {
             "opacity": "0.3"
           },
-          "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"]:not( :has(> [data-slot=\"button-press\"]) ):is(:hover:active, :focus-visible:active)::before": {
+          "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"]:not( [data-disabled], :has(> [data-slot=\"button-press\"]) ):is(:hover:active, :focus-visible:active)::before": {
             "opacity": "0.3"
           },
           "[data-slot=\"button\"][data-variant=\"ghost\"][data-color=\"destructive\"][data-holding]::before": {
@@ -1461,10 +1471,14 @@
               "--button-shimmer-base": "oklch(from currentColor min(l, 0.7) c h)",
               "--button-shimmer-band": "oklch(from currentColor calc(min(l, 0.7) + 0.3) c h)"
             }
+          },
+          "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"][data-loading] > [data-slot=\"button-content\"]": {
+            "--button-shimmer-base": "currentColor",
+            "--button-shimmer-band": "color-mix(in oklab, currentColor 70%, var(--color-destructive))"
           }
         }
       },
-      "docs": "Install tokens first. Replaces shadcn/ui's Button. Give each surface one primary or hero button. Name an icon-only button with aria-label and wrap it in a tooltip that shows the same words; it takes neither useHoldAction nor useConfirmAction. Set pointer-coarse:gap-hit-coarse-gap on a row holding sm or icon-sm buttons so their touch areas stay apart. Announce the work of a loading button in a polite live region beside it. For an action that cannot be undone, spread useHoldAction or useConfirmAction on it, or open an AlertDialog when a consequence must be stated or there is a choice to make. Put a count or key beside the label in ButtonAddon, as a direct child so it stays while the button asks or is held; pass a Figure the page's locale when the page renders on the server. Render a link that looks like a button with ButtonLink. Button and ButtonLink deepen their inset shadow towards a press and spread a disk from it; an element styled with buttonClass gets neither. Playground: https://design-system.wpei.me/playground/components/button",
+      "docs": "Install tokens first. Replaces shadcn/ui's Button. Give each surface one primary, hero or filled destructive button. Name an icon-only button with aria-label and wrap it in a tooltip that shows the same words; it takes neither useHoldAction nor useConfirmAction. Set pointer-coarse:gap-hit-coarse-gap on a row holding sm or icon-sm buttons so their touch areas stay apart. Announce the work of a loading button in a polite live region beside it. For an action that cannot be undone, spread useHoldAction or useConfirmAction on it, or open an AlertDialog when a consequence must be stated or there is a choice to make. Put a count or key beside the label in ButtonAddon, as a direct child so it stays while the button asks or is held; pass a Figure the page's locale when the page renders on the server. Render a link that looks like a button with ButtonLink. Button and ButtonLink deepen their inset shadow towards a press and spread a disk from it; an element styled with buttonClass gets neither. Playground: https://design-system.wpei.me/playground/components/button",
       "meta": {
         "critiqued": "2026-12-25"
       }

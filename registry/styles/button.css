@@ -30,6 +30,17 @@
     [data-slot="button"]:not([data-variant="inline"], [data-disabled]):hover::before {
       opacity: 0.04;
     }
+    [data-slot="button"][data-variant="ghost"][data-color="destructive"]:not(
+        [data-disabled]
+      ):hover {
+      --button-ink: color-mix(in oklab, var(--color-destructive) 80%, var(--color-foreground));
+      -webkit-text-fill-color: var(--button-ink);
+    }
+    [data-slot="button"][data-variant="filled"][data-color="destructive"]:where(
+        :not([data-disabled])
+      ):hover::before {
+      opacity: 0.15;
+    }
   }
   [data-slot="button"]:not([data-variant="inline"], [data-disabled]):is(
     :hover:active,
@@ -212,13 +223,8 @@
   [data-slot="button"][data-variant="ghost"][data-color="destructive"] {
     --button-disk-opacity: 0.12;
   }
-  @media (hover: hover) {
-    [data-slot="button"][data-variant="ghost"][data-color="destructive"]:not(
-        [data-disabled]
-      ):hover {
-      --button-ink: color-mix(in oklab, var(--color-destructive) 80%, var(--color-foreground));
-      -webkit-text-fill-color: var(--button-ink);
-    }
+  [data-slot="button"][data-variant="ghost"][data-color="destructive"][data-loading] {
+    --button-ink: color-mix(in oklab, var(--color-destructive) 80%, var(--color-foreground));
   }
   [data-slot="button"][data-variant="ghost"][data-color="destructive"]:not([data-disabled]):is(
     [data-popup-open],
@@ -243,13 +249,6 @@
   [data-slot="button"][data-color="destructive"]::before {
     background: var(--color-foreground);
   }
-  @media (hover: hover) {
-    [data-slot="button"][data-variant="filled"][data-color="destructive"]:where(
-        :not([data-disabled])
-      ):hover::before {
-      opacity: 0.15;
-    }
-  }
   [data-slot="button"][data-variant="filled"][data-color="destructive"]:where(
     :not([data-disabled])
   )[data-pressed]::before {
@@ -262,6 +261,7 @@
     opacity: 0.3;
   }
   [data-slot="button"][data-variant="filled"][data-color="destructive"]:not(
+    [data-disabled],
     :has(> [data-slot="button-press"])
   ):is(:hover:active, :focus-visible:active)::before {
     opacity: 0.3;
@@ -278,5 +278,10 @@
       --button-shimmer-base: oklch(from currentColor min(l, 0.7) c h);
       --button-shimmer-band: oklch(from currentColor calc(min(l, 0.7) + 0.3) c h);
     }
+  }
+  [data-slot="button"][data-variant="filled"][data-color="destructive"][data-loading]
+    > [data-slot="button-content"] {
+    --button-shimmer-base: currentColor;
+    --button-shimmer-band: color-mix(in oklab, currentColor 70%, var(--color-destructive));
   }
 }
