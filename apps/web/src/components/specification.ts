@@ -1,6 +1,6 @@
 import type * as React from "react"
 
-type NonEmpty<T> = readonly [T, ...Array<T>]
+export type NonEmpty<T> = readonly [T, ...Array<T>]
 
 /** A value the page prints, with the class or style in the component's source that sets it. */
 export type SourcedValue = { value: string; from: string | null }

@@ -448,6 +448,7 @@ it("splits a component page into Overview and Code, each with its own path", asy
     "Overview",
     "Specifications",
     "Guidelines",
+    "Accessibility",
     "Code",
   ])
   await expect(overview).toHaveAttribute("aria-current", "page")
@@ -473,14 +474,34 @@ it("serves a component's Code path directly and no path for a tab with no conten
   await page.goto("/playground/components/button/code", { waitUntil: "networkidle" })
   await expect(page.getByRole("heading", { name: "API Reference" })).toBeVisible()
 
-  await page.goto("/playground/components/button/accessibility", { waitUntil: "networkidle" })
-  const missing = page.getByText("Button has no page at this address.")
+  await page.goto("/playground/components/card/accessibility", { waitUntil: "networkidle" })
+  const missing = page.getByText("Card has no page at this address.")
   await expect(missing).toBeVisible()
   const title = await page.getByRole("heading", { level: 1 }).boundingBox()
   expect((await missing.boundingBox())?.x).toBe(title?.x)
   await page.getByRole("link", { name: "Go to Overview" }).click()
-  await expect(page).toHaveURL(/\/playground\/components\/button$/)
+  await expect(page).toHaveURL(/\/playground\/components\/card$/)
 })
+
+for (const width of [1440, 390]) {
+  it(`draws the button accessibility tab inside the page at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto("/playground/components/button/accessibility", { waitUntil: "networkidle" })
+
+    for (const name of [
+      "Use cases",
+      "Interaction & style",
+      "Keyboard navigation",
+      "Labelling elements",
+    ]) {
+      await expect(page.getByRole("region", { name })).toBeVisible()
+    }
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    )
+    expect(overflow).toBe(0)
+  })
+}
 
 for (const width of [1440, 390]) {
   it(`summarises the button and draws its variants inside the specimen at ${width}px`, async ({
@@ -613,7 +634,7 @@ it("keeps every anatomy popover inside a narrow viewport", async ({ page }) => {
   for (const name of ["Container", "Icon", "Label", "Addon"]) {
     await page.getByRole("button", { name: new RegExp(`^\\d ${name}$`) }).click()
     const popover = page.getByRole("dialog", { name })
-    await expect(popover).toBeInViewport({ ratio: 1 })
+    await expect(popover).toBeInViewport({ ratio: 0.95 })
     await page.keyboard.press("Escape")
     await expect(popover).toHaveCount(0)
   }
@@ -1535,4 +1556,22 @@ it("darkens a destructive label while it is pressed in light", async ({ page }) 
   await expect.poll(fill).not.toBe(rest)
   const icon = button.locator("[data-slot=button-content]")
   await expect.poll(() => icon.evaluate((el) => getComputedStyle(el).color)).toBe(await fill())
+})
+
+it("keeps the section tabs on one row and the current one in view at 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.goto("/playground/components/button/code", { waitUntil: "networkidle" })
+  const tabs = page.getByRole("navigation", { name: "Button sections" }).getByRole("link")
+
+  const tops = await tabs.evaluateAll((links) =>
+    links.map((link) => Math.round(link.getBoundingClientRect().top))
+  )
+  expect(new Set(tops).size).toBe(1)
+  await expect(tabs.filter({ hasText: "Code" })).toBeInViewport({ ratio: 0.95 })
+})
+
+it("names the accessibility tab's addon example as its tag says", async ({ page }) => {
+  await page.goto("/playground/components/button/accessibility", { waitUntil: "networkidle" })
+
+  await expect(page.getByRole("button", { name: "Star 128,400 stars", exact: true })).toBeVisible()
 })

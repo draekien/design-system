@@ -1,4 +1,6 @@
 import { createFileRoute, getRouteApi, Link, notFound } from "@tanstack/react-router"
+import { accessibilityNav } from "../../../../components/accessibility.ts"
+import { AccessibilitySections } from "../../../../playground/accessibility-sections.tsx"
 import { sectionContent } from "../../../../playground/component-content.ts"
 import { ComponentCode } from "../../../../playground/component-page.tsx"
 import { componentSections, sectionLabel } from "../../../../playground/component-sections.ts"
@@ -86,6 +88,20 @@ function SectionRoute() {
       </PageBody>
     )
   }
-  const Content = sectionContent[item.name]?.[section]
-  return <PageBody>{Content === undefined ? null : <Content />}</PageBody>
+  if (section === "accessibility") {
+    const accessibility = sectionContent[item.name]?.accessibility
+    if (accessibility === undefined) {
+      return <PageBody>{null}</PageBody>
+    }
+    return (
+      <PageBody rail={<PageNav sections={accessibilityNav} />}>
+        <AccessibilitySections accessibility={accessibility} />
+      </PageBody>
+    )
+  }
+  return assertNever(section)
+}
+
+function assertNever(value: never): never {
+  throw new Error(`No tab for ${String(value)}.`)
 }

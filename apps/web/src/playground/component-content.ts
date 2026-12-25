@@ -1,4 +1,5 @@
-import type * as React from "react"
+import type { Accessibility } from "../components/accessibility.ts"
+import { buttonAccessibility } from "../components/button/button.accessibility.tsx"
 import { buttonGuidelines } from "../components/button/button.guidelines.tsx"
 import { buttonSpecification } from "../components/button/button.specifications.tsx"
 import type { Guidelines } from "../components/guideline.ts"
@@ -12,10 +13,14 @@ export const sectionContent: Readonly<
       {
         specifications?: Specification
         guidelines?: Guidelines
-        accessibility?: React.ComponentType
+        accessibility?: Accessibility
       }
     >
   >
 > = {
-  button: { specifications: buttonSpecification, guidelines: buttonGuidelines },
+  button: {
+    specifications: buttonSpecification,
+    guidelines: buttonGuidelines,
+    accessibility: buttonAccessibility,
+  },
 }

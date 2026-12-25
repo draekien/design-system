@@ -32,7 +32,7 @@ type Row = { key: string; cells: ReadonlyArray<React.ReactNode> }
 
 const cell = "whitespace-normal py-2.5 align-middle"
 
-function DocTable({
+export function DocTable({
   caption,
   columns,
   rows,
