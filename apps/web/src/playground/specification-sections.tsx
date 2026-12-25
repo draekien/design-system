@@ -96,8 +96,14 @@ export function DocTable({
   )
 }
 
-function Code({ children }: { children: string }): React.ReactElement {
-  return <code className="font-mono text-xs">{children}</code>
+function Code({
+  children,
+  className,
+}: {
+  children: string
+  className?: string
+}): React.ReactElement {
+  return <code className={cn("font-mono text-xs", className)}>{children}</code>
 }
 
 const absent = <span className="text-muted-foreground">—</span>
@@ -115,7 +121,7 @@ function colorToken(className: string | null): React.ReactNode {
       <span data-swatch={token} className="flex self-center">
         <ColorSwatch value={`var(--${token})`} className="size-3 rounded-full" />
       </span>
-      <Code>{token}</Code>
+      <Code className="whitespace-nowrap">{token}</Code>
     </span>
   )
 }
@@ -125,6 +131,7 @@ function contentFor(
   specification: Specification
 ): Readonly<Partial<Record<SpecificationSectionId, React.ReactNode>>> {
   const { variants, configurations, anatomy, color, states, measurements } = specification
+  const variantColumn = specification.variantColumn ?? "Variant"
   const tokens = tokensOf(item)
   const sections: Partial<Record<SpecificationSectionId, React.ReactNode>> = {}
 
@@ -132,11 +139,13 @@ function contentFor(
     sections.variants = (
       <DocTable
         caption="Variants"
-        columns={["Variant", "Specimen", "Use"]}
+        columns={[variantColumn, "Specimen", "Use"]}
         rows={variants.map(({ name, use, Specimen }) => ({
           key: name,
           cells: [
-            <Code key="name">{name}</Code>,
+            <Code key="name" className="whitespace-normal">
+              {name}
+            </Code>,
             <div key="specimen" inert>
               <Specimen />
             </div>,
@@ -170,11 +179,13 @@ function contentFor(
       <DocTable
         caption="Color"
         compared
-        columns={["Variant", "Container", "Label", "Border"]}
+        columns={[variantColumn, "Container", "Label", "Border"]}
         rows={color.map((row) => ({
           key: row.name,
           cells: [
-            <Code key="name">{row.name}</Code>,
+            <Code key="name" className="whitespace-normal">
+              {row.name}
+            </Code>,
             colorToken(row.container),
             colorToken(row.label),
             colorToken(row.border),

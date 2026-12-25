@@ -60,6 +60,27 @@ describe("status colour contrast", () => {
   )
 })
 
+describe("destructive text contrast", () => {
+  it.each([
+    ["the background", "background", 0],
+    ["a card", "card", 0],
+    ["a muted highlight", "muted", 0],
+    ["a hovered row", "background", 0.04],
+    ["a hovered selected row", "background", 0.07],
+  ])("is at least 4.5:1 on %s in both themes", (_name, under, alpha) => {
+    for (const theme of [themes.light, themes.dark]) {
+      const { destructive, foreground } = theme
+      const below = theme[under]
+      if (!(destructive && foreground && below)) {
+        throw new Error(`destructive, foreground or ${under} is not an opaque OKLCH colour.`)
+      }
+
+      const ratio = tintedContrastRatio(destructive, { under: below, over: foreground, alpha })
+      expect(ratio).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+})
+
 describe("readThemes", () => {
   it("throws rather than reading a missing dark block as the light values", () => {
     expect(() => readThemes(":root {\n  --card: oklch(1 0 0);\n}")).toThrow(".dark")

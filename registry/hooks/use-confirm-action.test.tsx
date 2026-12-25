@@ -14,7 +14,7 @@ function VoidButton(
 ): React.ReactElement {
   const confirm = useConfirmAction({ verb: "void", question: "Void 2 invoices?", ...options })
   return (
-    <Button variant="destructive" {...confirm}>
+    <Button color="destructive" {...confirm}>
       Void
     </Button>
   )

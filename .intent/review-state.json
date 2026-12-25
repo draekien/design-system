@@ -3,44 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "860f3eeaf4a4d414e964f3113bac8beadf13b41e608b4982bf6585d8c1c7d301",
+      "fingerprint": "17f94ca4de9fece91e94dab5c0bc6fc6e02b3a1da08cad5519b6d71e74e0bd8a",
       "snapshot": {
-        "DESIGN.md": "b60dc655b85f9265730b81a46220ba10475d6f5e699d9bd6ad93c585f79655f1",
+        "DESIGN.md": "90249b6896bdff8ab83beb3e384f0a02b247ae5a843667517648efca32b83d56",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
-        "docs/contexts/design-rules.md": "906063a06a195b64d16acc53e33b6bb3c75b15781fe54106e28ac30e23b2d520",
-        "registry/registry.json": "30020e2cb967a376cf17e7962b864a8f21282f059c905d30a902f262b172129f",
+        "docs/contexts/design-rules.md": "3a3d9d45491145b68d8ffa90c7cdca42d759e6a0c86786926b769c27a5e9c6b8",
+        "registry/registry.json": "9b422a7c0b46e3e4cd99c9a301ad9abbd97ab28e6602eef128cc972b7ae91571",
         "skills/using-design-system/SKILL.md": "1d04f9b707c2c4f0a348f3d03643cfea77df100ce97112cb72010c485846fe18",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "7e2c5068225537027ce9056ed471e389204bb359",
+      "head": "8a5a6a0b1219d62207eee76f559cdada61cec851",
       "outcome": "no-change",
-      "reason": "The change adds a lit surface and press feedback that Button draws itself; no prop, hook, token name a consumer must write, or composition rule in the skill changes. The skill's shadow rule concerns surfaces a consumer builds, and Button still holds no state.",
+      "reason": "The light destructive red is deeper, a filled destructive button deepens while asking, and docs pages changed. The guidance names no colour value, contrast figure or asking treatment, and keeps the rule that destructive is for destructive actions and invalid inputs.",
       "evidence": [
-        "docs/contexts/design-rules.md: new Surfaces and Pressing sections describe Button's own drawing",
-        "registry/registry.json: button item css and docs, and token cssVars",
-        "skills/using-design-system/SKILL.md lines 52, 63, 71 remain accurate"
+        "Changed: DESIGN.md, registry/registry.json at 8a5a6a0b1219d62207eee76f559cdada61cec851"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "7d8d68070b4dc0dc9fd169442715d7ed55809594f495a9ecc0eb458ce0c9f687",
+      "fingerprint": "44f465247c53150041b358e5c45eedaf63b0c36a2d8065b76c754f92dbcb6de1",
       "snapshot": {
-        "DESIGN.md": "b60dc655b85f9265730b81a46220ba10475d6f5e699d9bd6ad93c585f79655f1",
+        "DESIGN.md": "90249b6896bdff8ab83beb3e384f0a02b247ae5a843667517648efca32b83d56",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "f8a49f0a36e9b81c437f18b6c8754e24adf604aef34c5594fde822f1df268051",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
-        "docs/contexts/design-rules.md": "906063a06a195b64d16acc53e33b6bb3c75b15781fe54106e28ac30e23b2d520",
-        "registry/registry.json": "30020e2cb967a376cf17e7962b864a8f21282f059c905d30a902f262b172129f",
+        "docs/contexts/design-rules.md": "3a3d9d45491145b68d8ffa90c7cdca42d759e6a0c86786926b769c27a5e9c6b8",
+        "registry/registry.json": "9b422a7c0b46e3e4cd99c9a301ad9abbd97ab28e6602eef128cc972b7ae91571",
         "skills/using-design-system/SKILL.md": "1d04f9b707c2c4f0a348f3d03643cfea77df100ce97112cb72010c485846fe18",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "7e2c5068225537027ce9056ed471e389204bb359",
+      "head": "8a5a6a0b1219d62207eee76f559cdada61cec851",
       "outcome": "no-change",
-      "reason": "The change adds a lit surface and press feedback that Button draws itself; no prop, hook, token name a consumer must write, or composition rule in the skill changes. The skill's shadow rule concerns surfaces a consumer builds, and Button still holds no state.",
+      "reason": "The light destructive red is deeper, a filled destructive button deepens while asking, and docs pages changed. The guidance names no colour value, contrast figure or asking treatment, and keeps the rule that destructive is for destructive actions and invalid inputs.",
       "evidence": [
-        "docs/contexts/design-rules.md: new Surfaces and Pressing sections describe Button's own drawing",
-        "registry/registry.json: button item css and docs, and token cssVars",
-        "skills/using-design-system/SKILL.md lines 52, 63, 71 remain accurate"
+        "Changed: DESIGN.md, registry/registry.json at 8a5a6a0b1219d62207eee76f559cdada61cec851"
       ]
     },
     "source:.github/workflows/ci.yml": {

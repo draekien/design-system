@@ -15,6 +15,8 @@ export type AnatomyPartDoc = {
 /** A component's hand-written Specifications tab; a section with no list is left out. */
 export type Specification = {
   anatomy?: { Drawing: React.ComponentType; parts: NonEmpty<AnatomyPartDoc> }
+  /** Heads the first column of the Variants and Color tables; `Variant` when left out. */
+  variantColumn?: string
   variants?: NonEmpty<{ name: string; use: string; Specimen: React.ComponentType }>
   configurations?: NonEmpty<{ setting: string; values: string; unavailable: string | null }>
   color?: NonEmpty<{

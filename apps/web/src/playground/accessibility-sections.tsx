@@ -1,5 +1,3 @@
-import { Alert02Icon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 // biome-ignore lint/correctness/noUnresolvedImports: Vite resolves the ?raw suffix to the file as a string
 import tokenCss from "@workspace/registry/styles/tokens.gen.css?raw"
 import type * as React from "react"
@@ -14,11 +12,9 @@ import {
   type LabelledExample,
 } from "../components/accessibility.ts"
 import { PageSection } from "./playground-controls.tsx"
-import { textLink } from "./playground-styles.ts"
 import { DocTable } from "./specification-sections.tsx"
 
 const themes = readThemes(tokenCss)
-const issues = "https://github.com/draekien/design-system/issues"
 
 function colourOf(theme: keyof typeof themes, token: string): Oklch {
   const colour = themes[theme][token]
@@ -33,7 +29,8 @@ function measure({ term, foreground, background }: ContrastPair): string {
     const value = contrastRatio(colourOf(theme, foreground), colourOf(theme, background))
     return `${value.toFixed(2)}:1 ${theme}`
   })
-  return `${term} ${ratios.join(", ")}`
+  const needed = term === "Label" ? "4.5:1" : "3:1"
+  return `${term} ${ratios.join(", ")}, needs ${needed}`
 }
 
 function Examples({
@@ -45,10 +42,10 @@ function Examples({
     return null
   }
   return (
-    <ul className="flex flex-col items-start gap-section rounded-lg border bg-background p-3 text-body sm:flex-row sm:flex-wrap">
+    <ul className="grid justify-items-start gap-section rounded-lg border bg-background p-3 text-body sm:grid-cols-2">
       {examples.map(({ Specimen, text, measures }) => (
         <li
-          key={text ?? measures.map((pair) => pair.foreground).join()}
+          key={text ?? measures.map((pair) => `${pair.foreground} ${pair.background}`).join()}
           className="flex flex-col items-start gap-related"
         >
           <Specimen />
@@ -64,38 +61,16 @@ function Examples({
   )
 }
 
-function Warning({ text, issue }: { text: string; issue: number }): React.ReactElement {
-  return (
-    <p className="flex max-w-2xl gap-related rounded-md bg-error px-3 py-2 text-error-foreground text-sm">
-      <HugeiconsIcon
-        icon={Alert02Icon}
-        size={16}
-        strokeWidth={2}
-        aria-hidden="true"
-        className="mt-0.5 shrink-0"
-      />
-      <span className="text-pretty">
-        <strong className="font-semibold">Known issue:</strong> {text}{" "}
-        <a href={`${issues}/${issue}`} className={textLink}>
-          Issue #{issue}
-        </a>{" "}
-        tracks the fix.
-      </span>
-    </p>
-  )
-}
-
 function Body({ children }: { children: string }): React.ReactElement {
-  return <p className="max-w-2xl text-pretty text-muted-foreground text-sm">{children}</p>
+  return <p className="max-w-lg text-pretty text-muted-foreground text-sm">{children}</p>
 }
 
-function Topic({ title, body, examples, warning }: AccessibilityTopic): React.ReactElement {
+function Topic({ title, body, examples }: AccessibilityTopic): React.ReactElement {
   return (
     <div className="flex flex-col gap-related">
       <h3 className="font-semibold text-sm">{title}</h3>
       <Body>{body}</Body>
       <Examples examples={examples} />
-      {warning === null ? null : <Warning {...warning} />}
     </div>
   )
 }
@@ -121,7 +96,7 @@ export function AccessibilitySections({
     "use-cases": (
       <>
         <Body>Someone using a keyboard or a screen reader can:</Body>
-        <ul className="flex max-w-2xl list-disc flex-col gap-related pl-5 text-pretty text-muted-foreground text-sm">
+        <ul className="flex max-w-lg list-disc flex-col gap-related pl-5 text-pretty text-muted-foreground text-sm">
           {cases.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -153,7 +128,7 @@ export function AccessibilitySections({
     "labelling-elements": (
       <>
         <Body>{labelling.body}</Body>
-        <ul className="flex flex-col items-start gap-section rounded-lg border bg-background p-3 text-body sm:flex-row sm:flex-wrap">
+        <ul className="grid justify-items-start gap-section rounded-lg border bg-background p-3 text-body sm:grid-cols-2">
           {labelling.examples.map((example) => (
             <Labelled key={example.name} {...example} />
           ))}

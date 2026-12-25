@@ -43,7 +43,7 @@ export function UsageContent({ usage }: { usage: Usage }): React.ReactElement {
         </div>
       ))}
       {usage.description === null ? null : (
-        <p className="max-w-2xl text-pretty text-sm leading-relaxed">
+        <p className="max-w-lg text-pretty text-sm leading-relaxed">
           <NoteText text={usage.description} />
         </p>
       )}
@@ -106,7 +106,7 @@ function Example({ example }: { example: DocExample }): React.ReactElement {
         <h3 id={headingId} className="font-medium text-sm">
           {example.title}
         </h3>
-        <p className="mt-0.5 max-w-2xl text-pretty text-muted-foreground text-sm">
+        <p className="mt-0.5 max-w-lg text-pretty text-muted-foreground text-sm">
           <NoteText text={example.description} />
         </p>
       </header>
@@ -203,7 +203,7 @@ function PropsTable({
         <TableHeader>
           <TableRow>
             <TableHead className="w-0">Prop</TableHead>
-            <TableHead>Type</TableHead>
+            <TableHead className="w-48">Type</TableHead>
             <TableHead className="w-0">Default</TableHead>
             <TableHead>Description</TableHead>
           </TableRow>
@@ -276,7 +276,7 @@ function PartReference({ part, open }: { part: ApiPart; open: boolean }): React.
         {part.name}
       </h3>
       {notes.description === "" ? null : (
-        <p className="max-w-2xl text-pretty text-sm">
+        <p className="max-w-lg text-pretty text-sm">
           <NoteText text={notes.description} />
         </p>
       )}
@@ -316,7 +316,7 @@ function FunctionReference({ fn }: { fn: ApiFunction }): React.ReactElement {
       <pre className="overflow-x-auto rounded-xl border bg-card px-4 py-3 font-mono text-[0.8125rem]">
         {fn.signature}
       </pre>
-      <p className="max-w-2xl text-pretty text-sm">
+      <p className="max-w-lg text-pretty text-sm">
         <NoteText text={fn.description} />
       </p>
     </section>

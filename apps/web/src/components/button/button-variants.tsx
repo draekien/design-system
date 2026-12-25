@@ -15,7 +15,7 @@ export function ButtonVariants(): React.ReactElement {
         </Group>
         <Group title="Supporting actions">
           <Variant name="secondary">
-            <Button variant="secondary">Save draft</Button>
+            <Button color="secondary">Save draft</Button>
           </Variant>
           <Variant name="outline">
             <Button variant="outline">Preview</Button>
@@ -26,7 +26,12 @@ export function ButtonVariants(): React.ReactElement {
         </Group>
         <Group title="Special actions">
           <Variant name="destructive">
-            <Button variant="destructive">Void</Button>
+            <Button color="destructive">Void</Button>
+          </Variant>
+          <Variant name="ghost destructive">
+            <Button variant="ghost" color="destructive">
+              Remove
+            </Button>
           </Variant>
           <Variant name="inline">
             <Button variant="inline">Undo</Button>
@@ -66,7 +71,7 @@ function Variant({
   return (
     <li className="flex min-w-16 flex-col items-center gap-related">
       <span className="flex h-11 items-center">{children}</span>
-      <code className="font-mono text-label text-muted-foreground">{name}</code>
+      <span className="text-label text-muted-foreground">{name}</span>
     </li>
   )
 }

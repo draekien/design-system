@@ -12,7 +12,7 @@ export function UseHoldActionDiscard(): React.ReactElement {
 
   return (
     <div className="flex flex-col items-center gap-related text-body">
-      <Button variant="destructive" disabled={isDiscarded} focusableWhenDisabled {...hold}>
+      <Button color="destructive" disabled={isDiscarded} focusableWhenDisabled {...hold}>
         Discard INV-2045
       </Button>
       <p role="status" className="min-h-lh text-muted-foreground">

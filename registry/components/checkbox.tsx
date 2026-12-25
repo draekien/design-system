@@ -32,7 +32,8 @@ const markClass = cn(
 /**
  * A checkbox on Base UI Checkbox. Name it with a `<label>` around it, `aria-label`, or a Base UI
  * `Field.Label`. Pair `aria-invalid` with a `Field.Error` saying what is wrong, as the edge alone
- * does not reach a screen reader.
+ * does not reach a screen reader. The destructive edge shows only on an unchecked box, so clear
+ * `aria-invalid` once the box no longer holds an error.
  */
 export function Checkbox({
   className,

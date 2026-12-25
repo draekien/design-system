@@ -23,7 +23,7 @@ function HoldToVoid({
   const hold = useHoldAction({ verb: "void", question: "Void 2 invoices?", ...options })
   return (
     <Button
-      variant="destructive"
+      color="destructive"
       disabled={disabled}
       loading={loading}
       focusableWhenDisabled={focusableWhenDisabled}

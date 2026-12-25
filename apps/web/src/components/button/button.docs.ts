@@ -20,9 +20,15 @@ export const buttonSources = import.meta.glob<string>(
 )
 
 const variantProp = {
-  type: '"primary" | "secondary" | "outline" | "ghost" | "destructive" | "inline" | "hero"',
+  type: '"filled" | "outline" | "ghost" | "hero" | "inline"',
   required: false,
-  default: '"primary"',
+  default: '"filled"',
+} as const
+
+const colorProp = {
+  type: '"primary" | "secondary" | "destructive" | "neutral"',
+  required: false,
+  default: '"primary" for filled and hero, else "neutral"',
 } as const
 
 const sizeProp = {
@@ -41,8 +47,12 @@ export const buttonDocs: ComponentDocs = {
   kind: "component",
   summary: [
     {
-      term: "Seven variants",
-      detail: "primary, hero, secondary, outline, ghost, destructive and inline",
+      term: "Five variants",
+      detail: "filled, hero, outline, ghost and inline",
+    },
+    {
+      term: "Color",
+      detail: "filled takes primary, secondary or destructive; ghost takes neutral or destructive",
     },
     {
       term: "Four sizes",
@@ -60,7 +70,7 @@ export const buttonDocs: ComponentDocs = {
     imports: `import { Button } from "@/components/button"`,
     code: `<Button onClick={saveDraft}>Save draft</Button>`,
     description:
-      "Use for an action on the current page. Give a surface one primary or hero button and rank the rest secondary, outline or ghost. Releasing the pointer off the button runs nothing. If an action cannot be undone, check intent with useHoldAction, useConfirmAction or an AlertDialog.",
+      "Use for an action on the current page. Give a surface one primary, hero or filled destructive button and rank the rest secondary, outline or ghost. Releasing the pointer off the button runs nothing. If an action cannot be undone, check intent with useHoldAction, useConfirmAction or an AlertDialog.",
   },
   composition: {
     name: "Button",
@@ -135,6 +145,7 @@ export const buttonDocs: ComponentDocs = {
       },
       props: {
         variant: variantProp,
+        color: colorProp,
         size: sizeProp,
         loading: { type: "boolean", required: false, default: "false" },
         confirmation: {
@@ -161,6 +172,7 @@ export const buttonDocs: ComponentDocs = {
       spreads: { label: "<a>", href: null },
       props: {
         variant: variantProp,
+        color: colorProp,
         size: sizeProp,
         render: renderProp,
       } satisfies ApiTable<typeof ButtonLinkPart, "a">,

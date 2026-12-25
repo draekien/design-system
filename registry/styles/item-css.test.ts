@@ -9,6 +9,8 @@ const registry: { items: ReadonlyArray<{ name: string; css?: CssObject }> } = JS
   readFileSync(join(packageDir, "registry.json"), "utf8")
 )
 
+const repeated: string[] = []
+
 function parseBlock(source: string, start: number): readonly [CssObject, number] {
   const block: CssObject = {}
   let buffer = ""
@@ -17,7 +19,11 @@ function parseBlock(source: string, start: number): readonly [CssObject, number]
     const character = source[index]
     if (character === "{") {
       const [child, end] = parseBlock(source, index + 1)
-      block[buffer.trim().replace(/\s+/g, " ")] = child
+      const selector = buffer.trim().replace(/\s+/g, " ")
+      if (selector in block) {
+        repeated.push(selector)
+      }
+      block[selector] = child
       buffer = ""
       index = end
     } else if (character === ";") {
@@ -50,6 +56,10 @@ function transitioned(block: CssObject): ReadonlyArray<string> {
 
 describe.each(["button", "card"])("%s.css", (name) => {
   const [stylesheet] = parseBlock(readFileSync(join(import.meta.dirname, `${name}.css`), "utf8"), 0)
+
+  it("repeats no selector in a block, which the registry's JSON keys would drop", () => {
+    expect(repeated).toEqual([])
+  })
 
   it("matches the css the item installs", () => {
     const item = registry.items.find((entry) => entry.name === name)

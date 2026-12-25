@@ -1,6 +1,26 @@
 [
   {
     "date": "2026-12-25",
+    "description": "Breaking: variant and color are separate props. Replace variant=\"primary\" with no prop, variant=\"secondary\" with color=\"secondary\" and variant=\"destructive\" with color=\"destructive\". CSS that selects those data-variant values selects data-variant=\"filled\" with data-color."
+  },
+  {
+    "date": "2026-12-25",
+    "description": "Changed: a destructive button is filled red."
+  },
+  {
+    "date": "2026-12-25",
+    "description": "Added: variant=\"ghost\" color=\"destructive\", a ghost button with a red label. Adds class-variance-authority@0.7.1."
+  },
+  {
+    "date": "2026-12-25",
+    "description": "Changed: a filled destructive button mixes its fill 30% towards the foreground while it asks, and draws its hold fill at 25%. Fixed: a destructive label stays at 4.5:1 or higher while loading."
+  },
+  {
+    "date": "2026-12-25",
+    "description": "Fixed: a destructive label stays at 4.5:1 or higher on the page, a card and a hovered row at rest, on hover, while its menu is open, while asking and while held."
+  },
+  {
+    "date": "2026-12-25",
     "description": "Added: a press draws an inset shadow, deepened on the edges nearest the pointer, and grows a disk from the point pressed. A hold button draws no disk, an inline button has no press effect, and under reduced motion only the inset shadow and the pressed tint show. ButtonLink presses the same way."
   },
   {

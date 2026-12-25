@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-25",
+    "description": "Changed: --destructive is a deeper red in light, oklch(0.49 0.208 27.5), so destructive text is 4.5:1 or higher on the page, a card, a muted highlight and a hovered row. Add tokens again to update an installed copy."
+  },
+  {
+    "date": "2026-12-25",
     "description": "Adds --press-shadow and the disk duration."
   },
   {

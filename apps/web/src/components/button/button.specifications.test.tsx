@@ -23,7 +23,7 @@ function classesOf(look: Parameters<typeof buttonClass>[0]): ReadonlyArray<strin
 
 describe("button specifications", () => {
   it.each(buttonColors)("lists only colour classes a $name button has", (row) => {
-    const classes = classesOf({ variant: row.name })
+    const classes = classesOf(row.look)
     for (const name of [row.container, row.label, row.border]) {
       if (name !== null && name !== "inherits") {
         expect(classes).toContain(name)
@@ -51,7 +51,7 @@ describe("button specifications", () => {
   it.each(buttonSpecification.anatomy?.parts ?? [])(
     "lists only anatomy classes the drawn button has for its $name",
     ({ name, details }) => {
-      const classes = classesOf({ variant: "secondary" })
+      const classes = classesOf({ color: "secondary" })
       for (const { from } of details) {
         if (from === null) {
           continue
@@ -68,7 +68,7 @@ describe("button specifications", () => {
   it("forces the hover layer at the strength the stylesheet draws them", () => {
     for (const [className, percent] of forcedLayers) {
       expect(className).toBe(`before:opacity-${percent}`)
-      expect(styles).toContain(`opacity: 0.0${percent};`)
+      expect(styles).toContain(`opacity: ${percent / 100};`)
     }
   })
 })

@@ -49,7 +49,7 @@ export function ConsequenceDialog({
               Cancel
             </AlertDialog.Close>
             <Button
-              variant="destructive"
+              color="destructive"
               onClick={() => {
                 isConfirmed.current = true
                 onOpenChange(false)

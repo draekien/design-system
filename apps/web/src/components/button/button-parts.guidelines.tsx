@@ -60,15 +60,18 @@ export function IconButton({
   icon,
   size = "icon",
   variant = "ghost",
+  color,
 }: {
   label: string
   icon: IconSvgElement
   size?: "icon" | "icon-sm"
-  variant?: "ghost" | "outline" | "destructive"
+  variant?: "ghost" | "outline"
+  color?: "destructive"
 }): React.ReactElement {
+  const look = variant === "ghost" ? { variant, color } : { variant }
   return (
     <Tooltip>
-      <TooltipTrigger render={<Button variant={variant} size={size} aria-label={label} />}>
+      <TooltipTrigger render={<Button {...look} size={size} aria-label={label} />}>
         <HugeiconsIcon icon={icon} />
       </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>

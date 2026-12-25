@@ -285,7 +285,7 @@
           "card": "oklch(1 0 0)",
           "card-foreground": "oklch(0.145 0 0)",
           "control-border": "oklch(0.62 0.012 286)",
-          "destructive": "oklch(0.577 0.245 27.325)",
+          "destructive": "oklch(0.49 0.208 27.5)",
           "error": "oklch(0.945 0.03 18)",
           "error-foreground": "oklch(0.5 0.14 22)",
           "foreground": "oklch(0.145 0 0)",
@@ -1086,7 +1086,7 @@
       ],
       "docs": "Install tokens first. Name every Checkbox with a wrapping <label>, an aria-label, or a Base UI Field.Label. Pair an invalid box with a Field.Error stating the problem in words. Pass indeterminate for a partly selected group. Set pointer-coarse:gap-y-hit-coarse-gap on a run of checkboxes. Playground: https://design-system.wpei.me/playground/components/checkbox",
       "meta": {
-        "critiqued": "2026-12-24"
+        "critiqued": "2026-12-25"
       }
     },
     {
@@ -1214,16 +1214,17 @@
       ],
       "docs": "Import SelectionBar and its parts from @/components/selection-bar; it needs the tokens item's CSS. Pass count, label and onClear, or install use-selection and spread useSelectionClear to clear on Esc too. Keep action labels to one verb and one noun so the bar fits 320px on one row, move the second action into the menu on a narrow screen, leave space below your content while records are selected, and move focus yourself when the bar closes. Playground: https://design-system.wpei.me/playground/components/selection-bar",
       "meta": {
-        "critiqued": "2026-12-23"
+        "critiqued": "2026-12-25"
       }
     },
     {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "A button for one action, ranked by variant, with a shimmering loading state and an addon beside its label.",
+      "description": "A button for one action, ranked by variant and color, with a shimmering loading state and an addon beside its label.",
       "dependencies": [
-        "@base-ui/react@1.8.0"
+        "@base-ui/react@1.8.0",
+        "class-variance-authority@0.7.1"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -1266,6 +1267,9 @@
           "@media (hover: hover)": {
             "[data-slot=\"button\"]:not([data-variant=\"inline\"], [data-disabled]):hover::before": {
               "opacity": "0.04"
+            },
+            "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"]:where( :not([data-disabled]) ):hover::before": {
+              "opacity": "0.15"
             }
           },
           "[data-slot=\"button\"]:not([data-variant=\"inline\"], [data-disabled]):is( :hover:active, [data-popup-open], :focus-visible:active, [data-pressed] )::before": {
@@ -1378,6 +1382,9 @@
             "[data-slot=\"button-disk\"]": {
               "display": "none"
             },
+            "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"][data-pressed]:not( [data-disabled] )::before": {
+              "opacity": "0.3"
+            },
             "[data-loading] > [data-slot=\"button-content\"]": {
               "background": "none"
             },
@@ -1418,20 +1425,31 @@
           "[data-slot=\"button\"]:not([data-pressed]) [data-slot=\"button-disk\"][data-grown]": {
             "opacity": "0"
           },
-          "[data-slot=\"button\"][data-variant=\"destructive\"]": {
+          "[data-slot=\"button\"][data-variant=\"ghost\"][data-color=\"destructive\"]": {
             "--button-disk-opacity": "0.12"
-          },
-          "[data-slot=\"button\"][data-variant=\"destructive\"][data-pressed]:not(.button-disk-light)": {
-            "--button-press-ink": "color-mix(in oklab, var(--color-destructive) 80%, var(--color-foreground))",
-            "-webkit-text-fill-color": "var(--button-press-ink)"
-          },
-          "[data-slot=\"button\"][data-variant=\"destructive\"][data-pressed]:not(.button-disk-light) :is([data-slot=\"button-content\"], svg)": {
-            "color": "var(--button-press-ink)"
           },
           "@media (prefers-reduced-motion: no-preference)": {
             "[data-slot=\"button\"][data-pressed]:has(> [data-slot=\"button-press\"]):not( [data-popup-open] )::before": {
               "opacity": "0.04"
             }
+          },
+          "[data-slot=\"button\"][data-color=\"destructive\"]::before": {
+            "background": "var(--color-foreground)"
+          },
+          "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"]:where( :not([data-disabled]) )[data-pressed]::before": {
+            "opacity": "0.15"
+          },
+          "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"]:not([data-disabled]):is( [aria-expanded=\"true\"], [data-holding], [data-asking] )::before": {
+            "opacity": "0.3"
+          },
+          "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"]:not( [data-disabled], :has(> [data-slot=\"button-press\"]) ):is(:hover:active, :focus-visible:active)::before": {
+            "opacity": "0.3"
+          },
+          "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"][data-popup-open]:not( [data-disabled], [aria-expanded=\"true\"], [data-holding], [data-asking] )::before": {
+            "opacity": "0.15"
+          },
+          "[data-slot=\"button\"][data-variant=\"ghost\"][data-color=\"destructive\"][data-holding]::before": {
+            "opacity": "0.04"
           },
           "@supports (color: oklch(from currentColor l c h))": {
             "[data-slot=\"button\"][data-variant].button-disk-light": {
@@ -1442,10 +1460,21 @@
               "--button-shimmer-base": "oklch(from currentColor min(l, 0.7) c h)",
               "--button-shimmer-band": "oklch(from currentColor calc(min(l, 0.7) + 0.3) c h)"
             }
+          },
+          "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"][data-loading] > [data-slot=\"button-content\"]": {
+            "--button-shimmer-base": "currentColor",
+            "--button-shimmer-band": "color-mix(in oklab, currentColor 85%, var(--color-destructive))"
+          },
+          "[data-slot=\"button\"][data-variant=\"ghost\"][data-color=\"destructive\"][data-loading] > [data-slot=\"button-content\"]": {
+            "--button-shimmer-base": "currentColor",
+            "--button-shimmer-band": "color-mix(in oklab, currentColor 70%, var(--color-foreground))"
+          },
+          "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"] > [data-slot=\"hold-button-fill\"]": {
+            "opacity": "0.25"
           }
         }
       },
-      "docs": "Install tokens first. Replaces shadcn/ui's Button. Give each surface one primary or hero button. Name an icon-only button with aria-label and wrap it in a tooltip that shows the same words; it takes neither useHoldAction nor useConfirmAction. Set pointer-coarse:gap-hit-coarse-gap on a row holding sm or icon-sm buttons so their touch areas stay apart. Announce the work of a loading button in a polite live region beside it. For an action that cannot be undone, spread useHoldAction or useConfirmAction on it, or open an AlertDialog when a consequence must be stated or there is a choice to make. Put a count or key beside the label in ButtonAddon, as a direct child so it stays while the button asks or is held; pass a Figure the page's locale when the page renders on the server. Render a link that looks like a button with ButtonLink. Button and ButtonLink deepen their inset shadow towards a press and spread a disk from it; an element styled with buttonClass gets neither. Playground: https://design-system.wpei.me/playground/components/button",
+      "docs": "Install tokens first. Replaces shadcn/ui's Button. Give each surface one primary, hero or filled destructive button. Name an icon-only button with aria-label and wrap it in a tooltip that shows the same words; it takes neither useHoldAction nor useConfirmAction. Set pointer-coarse:gap-hit-coarse-gap on a row holding sm or icon-sm buttons so their touch areas stay apart. Announce the work of a loading button in a polite live region beside it. For an action that cannot be undone, spread useHoldAction or useConfirmAction on it, or open an AlertDialog when a consequence must be stated or there is a choice to make. Put a count or key beside the label in ButtonAddon, as a direct child so it stays while the button asks or is held; pass a Figure the page's locale when the page renders on the server. Render a link that looks like a button with ButtonLink. Button and ButtonLink deepen their inset shadow towards a press and spread a disk from it; an element styled with buttonClass gets neither. Playground: https://design-system.wpei.me/playground/components/button",
       "meta": {
         "critiqued": "2026-12-25"
       }

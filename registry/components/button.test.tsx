@@ -168,14 +168,15 @@ describe("Button while it checks intent", () => {
   )
 
   it.each([
-    ["primary", true, true],
-    ["secondary", true, true],
-    ["outline", true, true],
-    ["destructive", true, false],
-    ["ghost", false, false],
-  ] as const)("lights an asking %s button by the look it draws", (variant, edged, sheen) => {
+    ["filled primary", { color: "primary" }, true, true],
+    ["filled secondary", { color: "secondary" }, true, true],
+    ["outline", { variant: "outline" }, true, true],
+    ["filled destructive", { color: "destructive" }, true, false],
+    ["ghost", { variant: "ghost" }, false, false],
+    ["ghost destructive", { variant: "ghost", color: "destructive" }, false, false],
+  ] as const)("lights an asking %s button by the look it draws", (_name, look, edged, sheen) => {
     render(
-      <Button variant={variant} confirmation={{ ...press, isAsking: true }}>
+      <Button {...look} confirmation={{ ...press, isAsking: true }}>
         Send reminder
       </Button>
     )
@@ -207,7 +208,7 @@ describe("Button while it checks intent", () => {
 
   it("gives a secondary button the primary look while it asks", () => {
     render(
-      <Button variant="secondary" confirmation={{ ...press, isAsking: true }}>
+      <Button color="secondary" confirmation={{ ...press, isAsking: true }}>
         Send reminder
       </Button>
     )
@@ -239,7 +240,7 @@ describe("Button while it checks intent", () => {
 
   it("keeps a leading addon before the held label", () => {
     render(
-      <Button variant="secondary" confirmation={{ ...hold, isHolding: true }}>
+      <Button color="secondary" confirmation={{ ...hold, isHolding: true }}>
         <ButtonAddon align="inline-start">
           <kbd>S</kbd>
         </ButtonAddon>
@@ -298,7 +299,7 @@ describe("ButtonAddon", () => {
 
   it("reads content placed before the label before the label", () => {
     render(
-      <Button variant="secondary">
+      <Button color="secondary">
         <ButtonAddon align="inline-start">
           <kbd>N</kbd>
         </ButtonAddon>

@@ -6,55 +6,73 @@ import {
   ButtonAddon,
   type ButtonConfirmation,
   type ButtonLook,
-  type ButtonProps,
   buttonClass,
 } from "@/components/button.tsx"
 import { cn } from "@/lib/cn.ts"
 import { AnatomyContainer, AnatomyPart } from "../../playground/anatomy.tsx"
 import type { SourcedValue, Specification } from "../specification.ts"
-
-type ButtonVariant = NonNullable<ButtonProps["variant"]>
+import { Looks } from "./button-looks.specifications.tsx"
 
 export const buttonColors = [
   {
     name: "primary",
+    look: { color: "primary" },
     container: "bg-primary",
     label: "text-primary-foreground",
     border: "border-ring",
   },
   {
     name: "secondary",
+    look: { color: "secondary" },
     container: "bg-secondary",
     label: "text-secondary-foreground",
     border: null,
   },
   {
     name: "outline",
+    look: { variant: "outline" },
     container: null,
     label: "text-foreground",
     border: "border-control-border",
   },
   {
     name: "ghost",
+    look: { variant: "ghost" },
     container: null,
     label: "text-foreground",
     border: null,
   },
   {
     name: "destructive",
-    container: null,
-    label: "text-destructive",
+    look: { color: "destructive" },
+    container: "bg-destructive",
+    label: "text-background",
     border: "border-destructive",
   },
   {
+    name: "ghost destructive",
+    look: { variant: "ghost", color: "destructive" },
+    container: null,
+    label: "text-destructive",
+    border: null,
+  },
+  {
     name: "hero",
+    look: { variant: "hero" },
     container: "bg-primary",
     label: "text-primary-foreground",
     border: "border-ring",
   },
-  { name: "inline", container: null, label: "inherits", border: null },
+  {
+    name: "inline",
+    look: { variant: "inline" },
+    container: null,
+    label: "inherits",
+    border: null,
+  },
 ] as const satisfies ReadonlyArray<{
-  name: ButtonVariant
+  name: string
+  look: ButtonLook
   container: string | null
   label: string | null
   border: string | null
@@ -149,7 +167,12 @@ export const buttonMeasurements = [
 
 const hoverLayer = "before:opacity-4"
 
-export const forcedLayers = [[hoverLayer, 4]] as const
+const destructiveHoverLayer = "before:opacity-15"
+
+export const forcedLayers = [
+  [hoverLayer, 4],
+  [destructiveHoverLayer, 15],
+] as const
 
 const pressedNearEnd: React.CSSProperties &
   Record<"--button-press-x" | "--button-press-y", number> = {
@@ -164,7 +187,7 @@ function drawSettledDisk(button: HTMLElement | null): void {
   button?.querySelector("[data-slot=button-press]")?.replaceChildren(disk)
 }
 
-const asked = { verb: "archive", question: "Archive this record?" }
+const asked = { verb: "close", question: "Close March?" }
 
 const confirming: ButtonConfirmation = { ...asked, kind: "press", isAsking: true }
 
@@ -179,31 +202,21 @@ const holding: ButtonConfirmation = {
 export const buttonStates = [
   {
     name: "Rest",
-    change:
-      "Light top and dark bottom edge; a gradient on `primary`, `secondary` and `hero`; neither on `ghost` or `inline`",
+    change: "A light top and dark bottom edge, with a gradient on `secondary`",
     from: ["button-lit-edge", "from-lit-sheen"],
-    Specimen: () => <Button variant="secondary">Archive</Button>,
+    Specimen: () => <Looks />,
   },
   {
     name: "Hover",
-    change: "4% layer of the label color; `inline` darkens its underline",
-    from: ["opacity: 0.04;"],
-    Specimen: () => (
-      <Button variant="secondary" className={hoverLayer}>
-        Archive
-      </Button>
-    ),
+    change: "A 4% layer; 15% on filled `destructive`",
+    from: ["opacity: 0.04;", "opacity: 0.15;"],
+    Specimen: () => <Looks className={hoverLayer} destructiveClassName={destructiveHoverLayer} />,
   },
   {
     name: "Pressed",
-    change:
-      "Inset shadow, deepened on the edges nearest the pointer, while a disk spreads from that point; under reduced motion, the shadow and a 7% layer of the label color; none on `inline`",
+    change: "An inset shadow and a disk from the pointer; no disk under reduced motion",
     from: ["data-pressed", "button-disk", "opacity: 0.07;"],
-    Specimen: () => (
-      <Button variant="secondary" ref={drawSettledDisk} data-pressed="" style={pressedNearEnd}>
-        Archive
-      </Button>
-    ),
+    Specimen: () => <Looks ref={drawSettledDisk} data-pressed="" style={pressedNearEnd} />,
   },
   {
     name: "Focus",
@@ -213,51 +226,32 @@ export const buttonStates = [
       "focus-visible:outline-offset-2",
       "focus-visible:outline-ring",
     ],
-    Specimen: () => (
-      <Button variant="secondary" className="outline-2 outline-ring outline-offset-2 outline-solid">
-        Archive
-      </Button>
-    ),
+    Specimen: () => <Looks className="outline-2 outline-ring outline-offset-2 outline-solid" />,
   },
   {
     name: "Disabled",
     change: "50% opacity",
     from: ["data-disabled:opacity-50"],
-    Specimen: () => (
-      <Button variant="secondary" disabled>
-        Archive
-      </Button>
-    ),
+    Specimen: () => <Looks disabled />,
   },
   {
     name: "Loading",
     change: "The label shimmers; `ghost` also takes a tint",
     from: ["data-loading:bg-state-active", "button-shimmer"],
-    Specimen: () => (
-      <Button variant="secondary" loading>
-        Archive
-      </Button>
-    ),
+    Specimen: () => <Looks loading />,
   },
   {
     name: "Confirming",
-    change: "The primary look; `destructive` fills red and `ghost` takes a tint",
-    from: ["bg-destructive text-background", 'ghost: "bg-state-active"'],
-    Specimen: () => (
-      <Button variant="secondary" confirmation={confirming}>
-        Archive
-      </Button>
-    ),
+    change:
+      "The primary look; filled `destructive` mixes its fill 30% towards the foreground, and `ghost` takes a tint",
+    from: ["bg-destructive text-background", 'return "bg-state-active"'],
+    Specimen: () => <Looks confirmation={confirming} />,
   },
   {
     name: "Holding",
-    change: "A 14% fill grows from the start",
-    from: ["opacity: 0.14;"],
-    Specimen: () => (
-      <Button variant="secondary" confirmation={holding}>
-        Archive
-      </Button>
-    ),
+    change: "A fill grows from the start, 25% on filled `destructive` and 14% on the others",
+    from: ["opacity: 0.14;", "opacity: 0.25;"],
+    Specimen: () => <Looks confirmation={holding} />,
   },
 ] as const satisfies ReadonlyArray<{
   name: string
@@ -304,7 +298,7 @@ function ButtonAnatomy(): React.ReactElement {
       <div
         data-anatomy-box
         className={cn(
-          buttonClass({ variant: "secondary" }),
+          buttonClass({ color: "secondary" }),
           "cursor-default sm:h-16 sm:gap-4 sm:text-3xl sm:has-data-[align=inline-end]:pe-5 sm:has-data-[icon=inline-start]:ps-5 sm:pointer-coarse:h-16 sm:[&_svg]:size-8"
         )}
       >
@@ -322,49 +316,73 @@ function ButtonAnatomy(): React.ReactElement {
   )
 }
 
+export function asProps(look: ButtonLook): string {
+  return Object.entries(look)
+    .map(([prop, value]) => `${prop}="${value}"`)
+    .join(" ")
+}
+
+const variantRows = [
+  {
+    name: asProps({ color: "primary" }),
+    use: "The one main action of a surface",
+    Specimen: () => <Button>Review invoice</Button>,
+  },
+  {
+    name: asProps({ color: "secondary" }),
+    use: "The next rank below the main action",
+    Specimen: () => <Button color="secondary">Save draft</Button>,
+  },
+  {
+    name: asProps({ variant: "outline" }),
+    use: "A lower rank beside a filled button",
+    Specimen: () => <Button variant="outline">Cancel</Button>,
+  },
+  {
+    name: asProps({ variant: "ghost" }),
+    use: "An action in a row or a toolbar",
+    Specimen: () => <Button variant="ghost">Export</Button>,
+  },
+  {
+    name: asProps({ color: "destructive" }),
+    use: "An action that deletes or voids a record",
+    Specimen: () => <Button color="destructive">Void invoice</Button>,
+  },
+  {
+    name: asProps({ variant: "ghost", color: "destructive" }),
+    use: "Deleting or voiding among ghost buttons",
+    Specimen: () => (
+      <Button variant="ghost" color="destructive">
+        Remove
+      </Button>
+    ),
+  },
+  {
+    name: asProps({ variant: "hero" }),
+    use: "Once, on a page that asks the reader to start",
+    Specimen: () => (
+      <Button variant="hero">
+        Create a workspace
+        <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" aria-hidden="true" />
+      </Button>
+    ),
+  },
+  {
+    name: asProps({ variant: "inline" }),
+    use: "An action inside a sentence",
+    Specimen: () => <Button variant="inline">Retry lines</Button>,
+  },
+] as const
+
+const [firstColor, ...otherColors] = buttonColors
+
+function namedByProps<TRow extends { name: string; look: ButtonLook }>(row: TRow): TRow {
+  return { ...row, name: asProps(row.look) }
+}
+
 export const buttonSpecification: Specification = {
-  variants: [
-    {
-      name: "primary",
-      use: "The one main action of a surface",
-      Specimen: () => <Button>Review invoice</Button>,
-    },
-    {
-      name: "secondary",
-      use: "The next rank below the main action",
-      Specimen: () => <Button variant="secondary">Save draft</Button>,
-    },
-    {
-      name: "outline",
-      use: "A lower rank beside a filled button",
-      Specimen: () => <Button variant="outline">Cancel</Button>,
-    },
-    {
-      name: "ghost",
-      use: "An action in a row or a toolbar",
-      Specimen: () => <Button variant="ghost">Export</Button>,
-    },
-    {
-      name: "destructive",
-      use: "An action that deletes or voids a record",
-      Specimen: () => <Button variant="destructive">Void invoice</Button>,
-    },
-    {
-      name: "hero",
-      use: "Once, on a page that asks the reader to start",
-      Specimen: () => (
-        <Button variant="hero">
-          Create a workspace
-          <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" aria-hidden="true" />
-        </Button>
-      ),
-    },
-    {
-      name: "inline",
-      use: "An action inside a sentence",
-      Specimen: () => <Button variant="inline">Retry lines</Button>,
-    },
-  ],
+  variantColumn: "Props",
+  variants: variantRows,
   configurations: [
     {
       setting: "Size",
@@ -394,7 +412,7 @@ export const buttonSpecification: Specification = {
       { name: "Addon", details: addonDetails },
     ],
   },
-  color: buttonColors,
+  color: [namedByProps(firstColor), ...otherColors.map(namedByProps)],
   states: buttonStates,
   measurements: {
     columns: [

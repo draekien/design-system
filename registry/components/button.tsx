@@ -1,16 +1,42 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
+import { cva } from "class-variance-authority"
 import * as React from "react"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"
 import { cn } from "@/lib/cn"
 
-type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive"
+type ButtonSize = "sm" | "md" | "icon-sm" | "icon"
 
-/** A button's look: a variant with a size, or `inline` or `hero`, which take no size. */
+/**
+ * A button's look: a `variant`, the shape it is drawn in; a `color` that variant allows; and a
+ * `size`, which `inline` and `hero` do not take. `filled`, the default variant, and `hero` default
+ * to `primary`; the others default to `neutral`.
+ */
 export type ButtonLook =
-  | { variant?: ButtonVariant | undefined; size?: "sm" | "md" | "icon-sm" | "icon" | undefined }
-  | { variant: "inline" | "hero"; size?: undefined }
+  | {
+      variant?: "filled" | "outline" | "ghost" | undefined
+      color?: undefined
+      size?: ButtonSize | undefined
+    }
+  | {
+      variant?: "filled" | undefined
+      /** `filled` takes `primary`, `secondary` or `destructive`; `ghost` takes `neutral` or `destructive`; `hero` takes `primary`; `outline` and `inline` take `neutral`. */
+      color?: "primary" | "secondary" | "destructive" | undefined
+      size?: ButtonSize | undefined
+    }
+  | { variant: "outline"; color?: "neutral" | undefined; size?: ButtonSize | undefined }
+  | {
+      variant: "ghost"
+      color?: "neutral" | "destructive" | undefined
+      size?: ButtonSize | undefined
+    }
+  | { variant: "hero"; color?: "primary" | undefined; size?: undefined }
+  | { variant: "inline"; color?: "neutral" | undefined; size?: undefined }
+
+type ButtonVariant = NonNullable<ButtonLook["variant"]>
+
+type ButtonColor = NonNullable<ButtonLook["color"]>
 
 type ButtonNaming =
   | {
@@ -61,32 +87,58 @@ const primaryClass = cn(
   litFillClass
 )
 
-const variantClass = {
-  primary: primaryClass,
-  secondary: cn("bg-secondary text-secondary-foreground", litFillClass),
-  outline: cn("border-control-border text-foreground", litEdgeClass),
-  ghost: "text-foreground data-loading:bg-state-active",
-  destructive: cn("border-destructive text-destructive", litEdgeClass),
-  hero: primaryClass,
-  inline: "",
-} as const
+const destructiveFillClass = cn(
+  "button-disk-light border-destructive bg-destructive text-background",
+  litEdgeClass
+)
+
+const buttonVariants = cva(baseClass, {
+  variants: {
+    size: sizeClass,
+    variant: {
+      filled: "",
+      outline: cn("border-control-border text-foreground", litEdgeClass),
+      ghost: "data-loading:bg-state-active",
+      hero: "",
+      inline: "",
+    },
+    color: { primary: "", secondary: "", destructive: "", neutral: "" },
+  },
+  compoundVariants: [
+    { variant: ["filled", "hero"], color: "primary", class: primaryClass },
+    {
+      variant: "filled",
+      color: "secondary",
+      class: cn("bg-secondary text-secondary-foreground", litFillClass),
+    },
+    { variant: "filled", color: "destructive", class: destructiveFillClass },
+    { variant: "ghost", color: "neutral", class: "text-foreground" },
+    { variant: "ghost", color: "destructive", class: "text-destructive" },
+  ],
+})
+
+function colorOf(variant: ButtonVariant, color: ButtonColor | undefined): ButtonColor {
+  return color ?? (variant === "filled" || variant === "hero" ? "primary" : "neutral")
+}
 
 /**
  * The classes of a button with this look, for an `<a>` that navigates but looks like a button.
- * Set `data-slot="button"` and `data-variant` on the link too, so it takes the hover and press
- * layers. For a link, use {@link ButtonLink}, which sets both and draws the `hero` streak.
+ * Set `data-slot="button"`, `data-variant` and `data-color` on the link too, so it takes the hover
+ * and press layers. For a link, use {@link ButtonLink}, which sets all three and draws the `hero`
+ * streak.
  */
 // biome-ignore lint/style/useComponentExportOnlyModules: links that look like buttons take their classes from this function
-export function buttonClass({ variant = "primary", size }: ButtonLook = {}): string {
-  return lookClass(variant, size)
+export function buttonClass({ variant = "filled", color, size }: ButtonLook = {}): string {
+  return lookClass(variant, colorOf(variant, color), size)
 }
 
 function lookClass(
-  variant: keyof typeof variantClass,
-  size: "sm" | "md" | "icon-sm" | "icon" | undefined
+  variant: ButtonVariant,
+  color: ButtonColor,
+  size: ButtonSize | undefined
 ): string {
-  const look = variant === "inline" || variant === "hero" ? variant : (size ?? "md")
-  return cn(baseClass, sizeClass[look], variantClass[variant])
+  const sized = variant === "inline" || variant === "hero" ? variant : (size ?? "md")
+  return cn(buttonVariants({ size: sized, variant, color }))
 }
 
 const pressDeadZone = 0.35
@@ -227,7 +279,7 @@ export type ButtonConfirmation = { verb: string; question: string; isAsking: boo
 )
 
 /** Props for {@link Button}. */
-export type ButtonProps = Omit<ButtonPrimitive.Props, "className"> &
+export type ButtonProps = Omit<ButtonPrimitive.Props, "className" | "color"> &
   ButtonLook &
   ButtonNaming & {
     className?: string | undefined
@@ -243,8 +295,9 @@ export type ButtonProps = Omit<ButtonPrimitive.Props, "className"> &
     loading?: boolean | undefined
     /**
      * Spread from `useConfirmAction` or `useHoldAction`, on a button with a text label. While the
-     * button asks, it reads `Confirm` and the verb and announces `question`; a destructive button
-     * fills red, a ghost button stays ghost under a tint and every other variant takes the primary look. A hold
+     * button asks, it reads `Confirm` and the verb and announces `question`; a filled destructive
+     * button mixes its fill 30% towards the foreground, a ghost button stays ghost under a tint and every other button takes
+     * the primary look. A hold
      * button shows the tooltip `Press and hold`, draws a fill that grows while it is held, and reads
      * `Hold to` and the verb while held and for 2 seconds after an early release, which it also
      * announces. A `ButtonAddon` that is a direct child stays beside each of those labels, so its
@@ -253,15 +306,15 @@ export type ButtonProps = Omit<ButtonPrimitive.Props, "className"> &
     confirmation?: ButtonConfirmation | undefined
   }
 
-const armedClass = {
-  primary: primaryClass,
-  secondary: primaryClass,
-  outline: primaryClass,
-  ghost: "bg-state-active",
-  destructive: "button-disk-light border-destructive bg-destructive text-background",
-  hero: primaryClass,
-  inline: "border-ring bg-primary text-primary-foreground",
-} as const satisfies Record<keyof typeof variantClass, string>
+function armedClass(variant: ButtonVariant, color: ButtonColor): string {
+  if (variant === "ghost") {
+    return "bg-state-active"
+  }
+  if (variant === "inline") {
+    return "border-ring bg-primary text-primary-foreground"
+  }
+  return color === "destructive" ? "" : primaryClass
+}
 
 function relabel(children: React.ReactNode, text: string): React.ReactElement {
   const addons = React.Children.toArray(children).filter(
@@ -336,7 +389,8 @@ function confirmationLabel(
  * Render a link that looks like a button with `ButtonLink`, never through `render`.
  */
 export function Button({
-  variant = "primary",
+  variant = "filled",
+  color,
   size,
   loading = false,
   disabled = false,
@@ -347,16 +401,23 @@ export function Button({
   ...props
 }: ButtonProps): React.ReactElement {
   const isAsking = confirmation?.isAsking === true
+  const drawn = colorOf(variant, color)
   const button = (
     <ButtonPrimitive
       data-slot="button"
       data-variant={variant}
+      data-color={drawn}
       data-loading={loading ? "" : undefined}
+      data-asking={isAsking ? "" : undefined}
       data-holding={confirmation?.kind === "hold" && confirmation.isHolding ? "" : undefined}
       aria-busy={loading ? true : undefined}
       disabled={disabled || loading}
       focusableWhenDisabled={loading ? true : focusableWhenDisabled}
-      className={cn(lookClass(variant, size), className, isAsking && armedClass[variant])}
+      className={cn(
+        lookClass(variant, drawn, size),
+        className,
+        isAsking && armedClass(variant, drawn)
+      )}
       {...mergeProps<typeof ButtonPrimitive>(pressHandlers, props)}
     >
       {variant === "inline" || confirmation?.kind === "hold" ? null : <PressLayer />}
@@ -418,7 +479,7 @@ type ButtonLinkNaming =
   | { size?: "sm" | "md" | undefined }
 
 /** Props for {@link ButtonLink}. */
-export type ButtonLinkProps = Omit<useRender.ComponentProps<"a">, "className"> &
+export type ButtonLinkProps = Omit<useRender.ComponentProps<"a">, "className" | "color"> &
   ButtonLook &
   ButtonLinkNaming & { className?: string | undefined }
 
@@ -427,21 +488,23 @@ export type ButtonLinkProps = Omit<useRender.ComponentProps<"a">, "className"> &
  * announce a link. Pass a router's link as `render`. A `hero` link draws the hero streak.
  */
 export function ButtonLink({
-  variant = "primary",
+  variant = "filled",
+  color,
   size,
   render,
   className,
   children,
   ...props
 }: ButtonLinkProps): React.ReactElement {
+  const drawn = colorOf(variant, color)
   return useRender({
     defaultTagName: "a",
     render,
-    state: { slot: "button", variant },
+    state: { slot: "button", variant, color: drawn },
     props: mergeProps<"a">(
       {
         ...pressHandlers,
-        className: cn(lookClass(variant, size), className),
+        className: cn(lookClass(variant, drawn, size), className),
         children: (
           <>
             {variant === "inline" ? null : <PressLayer />}

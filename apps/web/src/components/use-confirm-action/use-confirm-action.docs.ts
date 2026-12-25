@@ -17,7 +17,7 @@ export const useConfirmActionDocs: LibDocs = {
   onConfirm: removeMember,
 })
 
-<Button variant="destructive" {...confirm}>Remove Priya Shah</Button>`,
+<Button color="destructive" {...confirm}>Remove Priya Shah</Button>`,
     description: `Use for an action that cannot be undone, when the label and the surface say everything a person needs. After the first press Button reads Confirm and the verb, and announces the question. Esc, moving focus away or the timeout stop the asking.`,
   },
   examples: [

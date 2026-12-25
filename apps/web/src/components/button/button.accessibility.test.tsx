@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs"
-import { join } from "node:path"
 import { act, fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import type * as React from "react"
@@ -7,18 +5,8 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { Button, ButtonLink } from "@/components/button.tsx"
 import { useConfirmAction } from "@/hooks/use-confirm-action.ts"
 import { useHoldAction } from "@/hooks/use-hold-action.ts"
-import { readThemes, tintedContrastRatio } from "@/tokens/contrast.ts"
 import { AccessibilitySections } from "../../playground/accessibility-sections.tsx"
 import { buttonAccessibility } from "./button.accessibility.tsx"
-
-const tokens = readFileSync(
-  join(import.meta.dirname, "../../../../../registry/styles/tokens.gen.css"),
-  "utf8"
-)
-const styles = readFileSync(
-  join(import.meta.dirname, "../../../../../registry/styles/button.css"),
-  "utf8"
-)
 
 function Hold({ onHold }: { onHold: () => void }): React.ReactElement {
   const hold = useHoldAction({ verb: "delete", question: "Delete INV-2039?", onHold })
@@ -44,9 +32,8 @@ describe("button accessibility tab", () => {
       "keyboard-navigation",
       "labelling-elements",
     ])
-    expect(screen.getByText("Label 4.56:1 light, 6.88:1 dark")).toBeDefined()
-    expect(screen.getByText("Ring 3.51:1 light, 6.70:1 dark")).toBeDefined()
-    expect(screen.getByRole("link", { name: "Issue #278" })).toBeDefined()
+    expect(screen.getAllByText("Label 6.52:1 light, 6.88:1 dark, needs 4.5:1")).toHaveLength(2)
+    expect(screen.getByText("Ring 3.51:1 light, 6.70:1 dark, needs 3:1")).toBeDefined()
   })
 
   it.each(buttonAccessibility.labelling.examples)(
@@ -60,20 +47,6 @@ describe("button accessibility tab", () => {
       expect(named).toBeDefined()
     }
   )
-
-  it("warns about the destructive label only while it is under 4.5:1", () => {
-    const { light } = readThemes(tokens)
-    const { destructive, background } = light
-    if (destructive == null || background == null) {
-      throw new Error("The destructive colours are missing.")
-    }
-    const tint = { under: background, over: destructive }
-
-    for (const alpha of [0.04, 0.07, 0.14]) {
-      expect(tintedContrastRatio(destructive, { ...tint, alpha })).toBeLessThan(4.5)
-    }
-    expect(styles).toMatch(/:hover::before \{\s*opacity: 0\.04;/)
-  })
 })
 
 describe("what the button accessibility tab states", () => {

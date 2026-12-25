@@ -12,6 +12,7 @@ import { Figure } from "@/components/figure.tsx"
 import { Spinner } from "@/components/spinner.tsx"
 import { Switch } from "@/components/switch.tsx"
 import type { GuidelineOption, Guidelines } from "../guideline.ts"
+import { asProps, buttonColors } from "./button.specifications.tsx"
 import { ButtonConfirm } from "./button-confirm.tsx"
 import { ButtonHold } from "./button-hold.tsx"
 import {
@@ -28,17 +29,17 @@ import {
   Stack,
 } from "./button-parts.guidelines.tsx"
 
-type ButtonVariant = NonNullable<ButtonProps["variant"]>
+type ButtonRank = (typeof buttonColors)[number]["name"]
 type ButtonSize = NonNullable<ButtonProps["size"]>
 
-const variants: Readonly<Record<ButtonVariant, Omit<GuidelineOption, "name">>> = {
+const variants: Readonly<Record<ButtonRank, Omit<GuidelineOption, "name">>> = {
   primary: {
     use: "For the one action most people came to do.",
     Specimen: () => <Button>Send invoice</Button>,
   },
   secondary: {
     use: "For an action used often beside the primary one.",
-    Specimen: () => <Button variant="secondary">Save draft</Button>,
+    Specimen: () => <Button color="secondary">Save draft</Button>,
   },
   outline: {
     use: "For an action used on some visits, with an edge that shows where it is.",
@@ -50,7 +51,15 @@ const variants: Readonly<Record<ButtonVariant, Omit<GuidelineOption, "name">>> =
   },
   destructive: {
     use: "For an action that deletes, removes or voids something.",
-    Specimen: () => <Button variant="destructive">Void invoice</Button>,
+    Specimen: () => <Button color="destructive">Void invoice</Button>,
+  },
+  "ghost destructive": {
+    use: "For deleting, removing or voiding in a bar or a row of ghost buttons.",
+    Specimen: () => (
+      <Button variant="ghost" color="destructive">
+        Remove
+      </Button>
+    ),
   },
   inline: {
     use: "For an action inside a sentence.",
@@ -80,6 +89,10 @@ const sizes: Readonly<Record<ButtonSize, Omit<GuidelineOption, "name">>> = {
     Specimen: () => <IconButton size="icon-sm" label="Show actions" icon={MoreHorizontalIcon} />,
   },
 }
+
+const propsByColor = new Map<string, string>(
+  buttonColors.map((row) => [row.name, asProps(row.look)])
+)
 
 function options(
   record: Readonly<Record<string, Omit<GuidelineOption, "name">>>
@@ -128,8 +141,11 @@ export const buttonGuidelines: Guidelines = [
   {
     id: "emphasis",
     title: "Emphasis",
-    body: "Give a surface one primary or hero button, and step the others down by how often they are used.",
-    options: options(variants),
+    body: "Give a surface one primary, hero or filled destructive button, and step the others down by how often they are used.",
+    options: options(variants).map((option) => ({
+      ...option,
+      name: propsByColor.get(option.name) ?? option.name,
+    })),
     examples: [
       {
         verdict: "do",
@@ -157,7 +173,7 @@ export const buttonGuidelines: Guidelines = [
         Specimen: () => (
           <Row>
             <Button variant="outline">Cancel</Button>
-            <Button variant="destructive">Void invoice</Button>
+            <Button color="destructive">Void invoice</Button>
           </Row>
         ),
       },
@@ -166,7 +182,7 @@ export const buttonGuidelines: Guidelines = [
         caption: "Red on Cancel warns about the button that changes nothing.",
         Specimen: () => (
           <Row>
-            <Button variant="destructive">Cancel</Button>
+            <Button color="destructive">Cancel</Button>
             <Button>Save</Button>
           </Row>
         ),
@@ -192,12 +208,12 @@ export const buttonGuidelines: Guidelines = [
       {
         verdict: "do",
         caption: "The label says what happens and to how many.",
-        Specimen: () => <Button variant="destructive">Void 2 invoices</Button>,
+        Specimen: () => <Button color="destructive">Void 2 invoices</Button>,
       },
       {
         verdict: "dont",
         caption: "A sentence is slower to read, and Click here names no action.",
-        Specimen: () => <Button variant="destructive">Click here to void these</Button>,
+        Specimen: () => <Button color="destructive">Click here to void these</Button>,
       },
       {
         verdict: "do",
@@ -205,7 +221,7 @@ export const buttonGuidelines: Guidelines = [
         Specimen: () => (
           <Dialog title="Discard this draft?" consequence="The 3 lines you added are lost.">
             <Button variant="outline">Cancel</Button>
-            <Button variant="destructive">Discard</Button>
+            <Button color="destructive">Discard</Button>
           </Dialog>
         ),
       },
@@ -215,7 +231,7 @@ export const buttonGuidelines: Guidelines = [
         Specimen: () => (
           <Dialog title="Discard this draft?" consequence="The 3 lines you added are lost.">
             <Button variant="outline">No</Button>
-            <Button variant="destructive">Yes</Button>
+            <Button color="destructive">Yes</Button>
           </Dialog>
         ),
       },
@@ -237,7 +253,7 @@ export const buttonGuidelines: Guidelines = [
       {
         verdict: "dont",
         caption: "A hold button adds Hold to while held, so the resting label leaves it out.",
-        Specimen: () => <Button variant="destructive">Hold to delete</Button>,
+        Specimen: () => <Button color="destructive">Hold to delete</Button>,
       },
     ],
   },
@@ -282,7 +298,7 @@ export const buttonGuidelines: Guidelines = [
             Star
             <ButtonAddon>
               <HugeiconsIcon icon={StarIcon} />
-              <Figure value={9999} />
+              <Figure value={12000} />
               <span className="sr-only">stars</span>
             </ButtonAddon>
           </Button>
@@ -291,7 +307,7 @@ export const buttonGuidelines: Guidelines = [
       {
         verdict: "dont",
         caption: "A count written into the label reads as part of the action's name.",
-        Specimen: () => <Button variant="outline">Star 9999</Button>,
+        Specimen: () => <Button variant="outline">Star 12000</Button>,
       },
       {
         verdict: "do",
@@ -338,11 +354,34 @@ export const buttonGuidelines: Guidelines = [
     examples: [
       {
         verdict: "do",
+        caption: "Beside a primary button, draw the destructive action as a ghost button.",
+        Specimen: () => (
+          <Row>
+            <Button variant="ghost" color="destructive">
+              Delete draft
+            </Button>
+            <Button>Send invoice</Button>
+          </Row>
+        ),
+      },
+      {
+        verdict: "dont",
+        caption:
+          "Two filled buttons compete, so the reader cannot tell which one the surface is for.",
+        Specimen: () => (
+          <Row>
+            <Button color="destructive">Delete draft</Button>
+            <Button>Send invoice</Button>
+          </Row>
+        ),
+      },
+      {
+        verdict: "do",
         caption: "At the end of a dialog, put Cancel first and the action last.",
         Specimen: () => (
           <Dialog title="Void INV-2041?" consequence="The customer is told it is void.">
             <Button variant="outline">Cancel</Button>
-            <Button variant="destructive">Void invoice</Button>
+            <Button color="destructive">Void invoice</Button>
           </Dialog>
         ),
       },
@@ -351,7 +390,7 @@ export const buttonGuidelines: Guidelines = [
         caption: "The reader finishes at the last button, so Cancel there is pressed by mistake.",
         Specimen: () => (
           <Dialog title="Void INV-2041?" consequence="The customer is told it is void.">
-            <Button variant="destructive">Void invoice</Button>
+            <Button color="destructive">Void invoice</Button>
             <Button variant="outline">Cancel</Button>
           </Dialog>
         ),
@@ -389,10 +428,10 @@ export const buttonGuidelines: Guidelines = [
         caption: "An icon-only button takes no hold or confirm, so open a dialog from it.",
         Specimen: () => (
           <Stack>
-            <IconButton variant="destructive" label="Delete draft" icon={Delete02Icon} />
+            <IconButton color="destructive" label="Delete draft" icon={Delete02Icon} />
             <Dialog title="Delete draft INV-2039?" consequence="The draft cannot be restored.">
               <Button variant="outline">Cancel</Button>
-              <Button variant="destructive">Delete draft</Button>
+              <Button color="destructive">Delete draft</Button>
             </Dialog>
           </Stack>
         ),
@@ -402,7 +441,7 @@ export const buttonGuidelines: Guidelines = [
         caption: "An icon-only button that deletes on the first press gives no chance to check.",
         Specimen: () => (
           <Row>
-            <IconButton variant="destructive" label="Delete draft" icon={Delete02Icon} />
+            <IconButton color="destructive" label="Delete draft" icon={Delete02Icon} />
             <span className="text-muted-foreground">Draft INV-2039 deleted</span>
           </Row>
         ),
@@ -423,7 +462,7 @@ export const buttonGuidelines: Guidelines = [
         Specimen: () => (
           <Dialog title="Delete draft INV-2039?" consequence="The draft cannot be restored.">
             <Button variant="outline">Cancel</Button>
-            <Button variant="destructive">Hold to delete</Button>
+            <Button color="destructive">Hold to delete</Button>
           </Dialog>
         ),
       },
@@ -505,10 +544,10 @@ export const buttonGuidelines: Guidelines = [
         caption: "Say why a button is unavailable and who can change that.",
         Specimen: () => (
           <Stack>
-            <Button variant="destructive" disabled>
+            <Button color="destructive" disabled>
               Void invoice
             </Button>
-            <p className="text-center text-muted-foreground">
+            <p className="text-pretty text-center text-muted-foreground">
               Only an admin can void it. Ask Mira Okafor.
             </p>
           </Stack>
@@ -518,7 +557,7 @@ export const buttonGuidelines: Guidelines = [
         verdict: "caution",
         caption: "A disabled button with no reason leaves the person unable to continue.",
         Specimen: () => (
-          <Button variant="destructive" disabled>
+          <Button color="destructive" disabled>
             Void invoice
           </Button>
         ),

@@ -9,10 +9,18 @@ describe("ButtonVariants", () => {
     const names = (group: string) =>
       within(screen.getByRole("list", { name: group }))
         .getAllByRole("listitem")
-        .map((item) => item.querySelector("code")?.textContent)
+        .map((item) => item.textContent)
 
-    expect(names("Leading actions")).toEqual(["primary", "hero"])
-    expect(names("Supporting actions")).toEqual(["secondary", "outline", "ghost"])
-    expect(names("Special actions")).toEqual(["destructive", "inline"])
+    expect(names("Leading actions")).toEqual(["Send invoiceprimary", "Get startedhero"])
+    expect(names("Supporting actions")).toEqual([
+      "Save draftsecondary",
+      "Previewoutline",
+      "Duplicateghost",
+    ])
+    expect(names("Special actions")).toEqual([
+      "Voiddestructive",
+      "Removeghost destructive",
+      "Undoinline",
+    ])
   })
 })
