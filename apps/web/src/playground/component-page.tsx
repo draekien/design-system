@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router"
+import { Link, useLocation } from "@tanstack/react-router"
 import * as React from "react"
 import { cn } from "@/lib/cn.ts"
 import { requireItemDocs } from "../components/docs-index.ts"
@@ -26,8 +26,9 @@ const sectionId = {
 } as const
 
 const tabLink = cn(
-  "-mb-px flex min-h-9 items-center justify-center rounded-t-md border-transparent border-b-2 px-1 font-medium first:-ml-1 text-muted-foreground text-sm transition-colors hover:text-foreground data-[status=active]:border-foreground data-[status=active]:text-foreground pointer-coarse:min-h-hit-coarse pointer-coarse:min-w-hit-coarse",
-  focusRing
+  "flex min-h-9 items-center justify-center rounded-t-md border-transparent border-b-2 px-1 font-medium first:-ml-1 text-muted-foreground text-sm transition-colors hover:text-foreground data-[status=active]:border-foreground data-[status=active]:text-foreground pointer-coarse:min-h-hit-coarse pointer-coarse:min-w-hit-coarse",
+  focusRing,
+  "shrink-0 focus-visible:-outline-offset-2"
 )
 
 function PageTitle({ item }: { item: RegistryItem }): React.ReactElement {
@@ -45,13 +46,26 @@ function Description({ item }: { item: RegistryItem }): React.ReactElement {
 }
 
 export function ComponentHeader({ item }: { item: RegistryItem }): React.ReactElement {
+  const pathname = useLocation({ select: (location) => location.pathname })
+  const tabs = React.useRef<HTMLElement>(null)
+
+  React.useEffect(() => {
+    tabs.current
+      ?.querySelector(`a[href$="${pathname.replace(/\/$/, "")}"]`)
+      ?.scrollIntoView?.({ block: "nearest", inline: "nearest" })
+  }, [pathname])
+
   return (
     <>
       <PageTitle item={item} />
       <div className="mt-5">
         <Install item={item} />
       </div>
-      <nav aria-label={`${item.title} sections`} className="mt-4 flex flex-wrap gap-x-3 border-b">
+      <nav
+        ref={tabs}
+        aria-label={`${item.title} sections`}
+        className="section-tabs mt-4 flex gap-x-3 overflow-x-auto"
+      >
         <Link
           to="/playground/components/$component"
           params={{ component: item.name }}
