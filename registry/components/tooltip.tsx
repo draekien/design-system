@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn"
 
 /**
  * Names an icon-only control's action, and its key when it has one, 300ms after the pointer enters
- * the control or it takes focus; set another `delay` on `TooltipTrigger`. Set `disabled` to keep it
+ * the control, or at once when it takes keyboard focus; set another hover `delay` on `TooltipTrigger`. Set `disabled` to keep it
  * closed, such as while the control's own menu is open.
  */
 export function Tooltip(props: BaseTooltip.Root.Props): React.ReactElement {
@@ -209,7 +209,7 @@ export type TooltipShortcutProps = Omit<useRender.ComponentProps<"kbd">, "childr
     keys: string
   }>
 
-/** The control's key, after the action in a `TooltipContent`, in a lighter colour than the action. */
+/** The control's key, after the action in a `TooltipContent`, in a lighter color than the action. */
 export function TooltipShortcut({
   keys,
   render,

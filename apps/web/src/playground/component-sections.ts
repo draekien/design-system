@@ -17,6 +17,24 @@ export const sectionLabel: Readonly<Record<ComponentSection, string>> = {
 /** The content tabs each component has written, by item name. */
 export const sectionPresence: SectionPresence = {
   button: ["specifications", "guidelines", "accessibility"],
+  list: ["specifications", "guidelines", "accessibility"],
+  table: ["specifications", "guidelines", "accessibility"],
+  status: ["specifications", "guidelines", "accessibility"],
+  avatar: ["specifications", "guidelines", "accessibility"],
+  bullet: ["specifications", "guidelines", "accessibility"],
+  entity: ["specifications", "guidelines", "accessibility"],
+  figure: ["specifications", "guidelines", "accessibility"],
+  meter: ["specifications", "guidelines", "accessibility"],
+  "relative-time": ["specifications", "guidelines", "accessibility"],
+  "preview-card": ["specifications", "guidelines", "accessibility"],
+  tooltip: ["specifications", "guidelines", "accessibility"],
+  card: ["specifications", "guidelines", "accessibility"],
+  checkbox: ["specifications", "guidelines", "accessibility"],
+  chip: ["specifications", "guidelines", "accessibility"],
+  spinner: ["specifications", "guidelines", "accessibility"],
+  switch: ["specifications", "guidelines", "accessibility"],
+  toast: ["specifications", "guidelines", "accessibility"],
+  "selection-bar": ["specifications", "guidelines", "accessibility"],
 }
 
 /** The tabs a component's page has after Overview: each section it has content for, then Code and Changelog. */

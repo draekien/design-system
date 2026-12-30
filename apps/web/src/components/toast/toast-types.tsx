@@ -25,10 +25,26 @@ const toasts = [
 
 function AddButtons(): React.ReactElement {
   const manager = useToastManager()
+  function handleShow(toast: (typeof toasts)[number]) {
+    if (toast.type !== "error") {
+      manager.add(toast)
+      return
+    }
+    const id = manager.add({
+      ...toast,
+      actionProps: {
+        ...toast.actionProps,
+        onClick: () => {
+          manager.close(id)
+          manager.add({ type: "success", title: "REC-104 archived" })
+        },
+      },
+    })
+  }
   return (
     <div className="flex flex-wrap gap-related pointer-coarse:gap-hit-coarse-gap">
       {toasts.map((toast) => (
-        <Button key={toast.type} variant="outline" size="sm" onClick={() => manager.add(toast)}>
+        <Button key={toast.type} variant="outline" size="sm" onClick={() => handleShow(toast)}>
           Show {toast.type}
         </Button>
       ))}

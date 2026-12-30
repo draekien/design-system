@@ -30,4 +30,14 @@ describe("Bullet", () => {
 
     expect(screen.getByRole("button", { name: "High" })).toBeTruthy()
   })
+
+  it("keeps a link or button at least the minimum hit width", () => {
+    render(
+      <Bullet render={<button type="button" />}>
+        <BulletLabel>High</BulletLabel>
+      </Bullet>
+    )
+
+    expect(screen.getByRole("button").classList).toContain("[&:is(button,a)]:min-w-hit-min")
+  })
 })

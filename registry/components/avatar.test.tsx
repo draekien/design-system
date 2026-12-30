@@ -12,6 +12,15 @@ function people(count: number) {
 }
 
 describe("Avatar", () => {
+  it("draws a 2px outline on a focused group", () => {
+    render(<AvatarGroup label="3 watchers" render={<button type="button" />} />)
+
+    const classes = screen.getByRole("button", { name: "3 watchers" }).className.split(" ")
+
+    expect(classes).toContain("[&:is(button,a)]:focus-visible:outline-2")
+    expect(classes.filter((name) => /outline-(hidden|none)/.test(name))).toEqual([])
+  })
+
   it("is hidden from screen readers, so the control around it carries the name", () => {
     render(
       <button type="button">

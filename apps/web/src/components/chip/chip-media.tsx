@@ -27,7 +27,7 @@ export function ChipMediaExample(): React.ReactElement {
         <Chip>
           <ChipMedia>
             <Avatar>
-              <AvatarFallback>PS</AvatarFallback>
+              <AvatarFallback>P</AvatarFallback>
             </Avatar>
           </ChipMedia>
           <ChipName>Priya Shah</ChipName>

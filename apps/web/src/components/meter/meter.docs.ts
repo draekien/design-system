@@ -4,14 +4,31 @@ import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.t
 import { MeterFill } from "./meter-fill.tsx"
 import { MeterRange } from "./meter-range.tsx"
 
-const sources = import.meta.glob<string>("./*.tsx", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+const sources = import.meta.glob<string>(
+  [
+    "./*.tsx",
+    "!./*.test.tsx",
+    "!./*.specifications.tsx",
+    "!./*.guidelines.tsx",
+    "!./*.accessibility.tsx",
+  ],
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }
+)
 
 export const meterDocs: ComponentDocs = {
   kind: "component",
+  summary: [
+    { term: "Range", detail: "min to max, 0 to 100 unless you pass them" },
+    { term: "Value as text", detail: "written beside the bar" },
+    { term: "Format", detail: "any Intl number format, or a percentage of the range" },
+    { term: "Name", detail: "passed as aria-label" },
+    { term: "Outside the range", detail: "drawn and read as the nearest end" },
+    { term: "Abbreviated rows", detail: "the bar is dropped and the value stays" },
+  ],
   usage: {
     imports: `import { Meter } from "@/components/meter"`,
     code: `<Meter value={0.4} max={1} format={{ style: "percent" }} aria-label="Paid" />`,
@@ -33,7 +50,7 @@ export const meterDocs: ComponentDocs = {
     {
       name: "meter-range",
       title: "Range",
-      description: "Use when the range does not start at zero.",
+      description: "Use when values are counts or units rather than a share of 1.",
       Preview: MeterRange,
       source: requireSource(sources, "./meter-range.tsx"),
     },

@@ -232,7 +232,7 @@ export type CardMediaProps = Omit<React.HTMLAttributes<HTMLElement>, "children">
       }
     | {
         kind: "generated"
-        /** The same stable id the record's `Avatar` takes as `seed`, so the cover matches its colours. */
+        /** The same stable id the record's `Avatar` takes as `seed`, so the cover matches its colors. */
         seed: string
       }
   )
@@ -464,10 +464,10 @@ function GeneratedCover({
 }
 
 /**
- * The picture a caller recognises the record by, first in `CardSubject`. A picture that fails to load
+ * The picture a caller recognizes the record by, first in `CardSubject`. A picture that fails to load
  * draws the same empty box as `kind="missing"`, so every card in a run starts its ID at the same
  * height. On a person card an empty box draws a blank banner, because the avatar names the person;
- * `kind="generated"` draws a cover in the person's colours instead. Its pattern moves while a mouse
+ * `kind="generated"` draws a cover in the person's colors instead. Its pattern moves while a mouse
  * or pen is over the card, and stays still for touch, on a device whose primary pointer is coarse and
  * under reduced motion.
  */
@@ -772,8 +772,8 @@ export function CardFact({
 }
 
 /**
- * The last part of the card: one line about the record, such as when it last changed. It throws on a
- * link or a button among its children, which belong in `CardAside`.
+ * The last part of the card: one line about the record, such as when it last changed. It throws on an
+ * `<a>`, `<button>`, `CardAction` or `CardLink` that is its direct child; put those in `CardAside`.
  */
 export function CardFooter({
   render,

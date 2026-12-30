@@ -527,7 +527,7 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Motion:** a toast enters from its edge, fades and shifts over `--transition-duration-quick` (150ms) with `--ease-out`; under reduced motion only opacity fades.
 
 ### Tooltip
-- **Style:** an Ink fill with Paper text at 12px, `{rounded.sm}` (6px), 2px by 6px padding, 4px above the control it names, on the `--z-index-tooltip` layer (70). It opens 300ms after the pointer enters the control or the control takes keyboard focus, closes when either leaves, and has no motion.
+- **Style:** an Ink fill with Paper text at 12px, `{rounded.sm}` (6px), 2px by 6px padding, 4px above the control it names, on the `--z-index-tooltip` layer (70). It opens 300ms after the pointer enters the control, or at once when the control takes keyboard focus, closes when either leaves, and has no motion.
 - **Content:** the action in words, such as "Peek", then its key, when it has one, in a `<kbd>` in Paper at 70%, `{spacing.related}` after the words, with no separator. A key is written in `aria-keyshortcuts` syntax and drawn as a symbol where one exists: ArrowRight as →, Escape as Esc. The words clear 18.96:1 on the fill and the key 9.33:1 (light) and 7.55:1 (dark).
 - **Naming:** every icon-only control has one. The control's `aria-label` holds the same words and its `aria-keyshortcuts` the same key, because touch and screen-reader users never see the tooltip.
 - **Closed:** a disabled control opens no tooltip, and a control whose menu, popover or dialog is open keeps its tooltip closed.

@@ -9,7 +9,8 @@ import {
 } from "@/components/button.tsx"
 import { cn } from "@/lib/cn.ts"
 import { AnatomyContainer, AnatomyPart } from "../../playground/anatomy.tsx"
-import type { SourcedValue, Specification } from "../specification.ts"
+import { forcedFocus } from "../forced-focus.ts"
+import { px, type SourcedState, type SourcedValue, type Specification } from "../specification.ts"
 import { Looks } from "./button-looks.specifications.tsx"
 import { buttonVariantTables } from "./button-variants.specifications.tsx"
 
@@ -77,10 +78,6 @@ export const buttonColors = [
   label: string | null
   border: string | null
 }>
-
-function px(value: number, from: string): SourcedValue {
-  return { value: `${value}px`, from }
-}
 
 const smallTouch = px(44, "pointer-coarse:after:-inset-hit-outset pointer-coarse:after:-m-px")
 
@@ -226,7 +223,7 @@ export const buttonStates = [
       "focus-visible:outline-offset-2",
       "focus-visible:outline-ring",
     ],
-    Specimen: () => <Looks className="outline-2 outline-ring outline-offset-2 outline-solid" />,
+    Specimen: () => <Looks className={forcedFocus} />,
   },
   {
     name: "Disabled",
@@ -256,12 +253,7 @@ export const buttonStates = [
     from: ["opacity: 0.14;", "opacity: 0.25;"],
     Specimen: () => <Looks confirmation={holding} />,
   },
-] as const satisfies ReadonlyArray<{
-  name: string
-  change: string | null
-  from: ReadonlyArray<string>
-  Specimen: React.ComponentType
-}>
+] as const satisfies ReadonlyArray<SourcedState>
 
 const containerDetails = [
   { label: "Height", value: "32px", from: "h-8" },

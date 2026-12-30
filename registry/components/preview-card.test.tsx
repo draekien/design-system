@@ -59,6 +59,22 @@ describe("PreviewCardContent", () => {
     expect(await screen.findByRole("heading", { name: "Mira Okafor" })).toBeTruthy()
   })
 
+  it("draws the 2px focus ring on a focusable trigger", () => {
+    render(
+      <PreviewCard>
+        <PreviewCardTrigger tabIndex={0}>Mira Okafor</PreviewCardTrigger>
+      </PreviewCard>
+    )
+
+    expect(screen.getByText("Mira Okafor").className.split(" ")).toEqual(
+      expect.arrayContaining([
+        "[&[tabindex='0']]:focus-visible:outline-2",
+        "[&[tabindex='0']]:focus-visible:outline-offset-2",
+        "[&[tabindex='0']]:focus-visible:outline-ring",
+      ])
+    )
+  })
+
   it("draws its content with the card's parts", () => {
     render(
       <PreviewCard open>

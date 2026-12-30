@@ -19,11 +19,20 @@ import {
 import { SelectionBarHold } from "./selection-bar-hold.tsx"
 import { SelectionBarRecords } from "./selection-bar-records.tsx"
 
-export const selectionBarSources = import.meta.glob<string>("./*.tsx", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+export const selectionBarSources = import.meta.glob<string>(
+  [
+    "./*.tsx",
+    "!./*.test.tsx",
+    "!./*.specifications.tsx",
+    "!./*.guidelines.tsx",
+    "!./*.accessibility.tsx",
+  ],
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }
+)
 
 const menuReference = "https://base-ui.com/react/components/menu#api-reference"
 
@@ -41,6 +50,15 @@ const booleanProp = {
 
 export const selectionBarDocs: ComponentDocs = {
   kind: "component",
+  summary: [
+    { term: "Contents", detail: "the count, at most two actions, a menu and Clear, on one row" },
+    { term: "Placement", detail: "fixed to the bottom of the viewport while records are selected" },
+    { term: "Narrow", detail: "Clear is a cross below 40rem; the count is a number below 24rem" },
+    { term: "Menu items", detail: "color is neutral (default) or destructive" },
+    { term: "Running", detail: "pending disables actions and the menu; Clear stays enabled" },
+    { term: "Announced", detail: "a live region reads the count, or your announcement" },
+    { term: "Esc", detail: "clears the selection when you spread useSelectionClear on the bar" },
+  ],
   usage: {
     imports: `import { SelectionBar, SelectionBarAction, SelectionBarActions } from "@/components/selection-bar"
 import { useSelectionClear } from "@/hooks/use-selection"`,

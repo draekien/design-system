@@ -353,6 +353,25 @@ describe("Table layouts and columns", () => {
     expect(screen.getByRole("cell", { name: "No invoices yet." }).getAttribute("colspan")).toBe("3")
   })
 
+  it("draws the chevron's 2px ring outline on keyboard focus", () => {
+    render(
+      <Table>
+        <TableBody>
+          <TableRow>
+            <TableCell>
+              <TableRowExpand label="Expand" />
+            </TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    )
+
+    const { classList } = screen.getByRole("button", { name: "Expand" })
+    expect(classList).toContain("focus-visible:outline-solid")
+    expect(classList).toContain("focus-visible:outline-2")
+    expect(classList).toContain("outline-ring")
+  })
+
   it("shows a content table's hidden header while a control in it has focus", () => {
     render(
       <Table layout="content">

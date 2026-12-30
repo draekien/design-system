@@ -39,11 +39,20 @@ import { TableSortable } from "./table-sortable.tsx"
 import { TableTanstack } from "./table-tanstack.tsx"
 import { TableTotals } from "./table-totals.tsx"
 
-export const tableSources = import.meta.glob<string>("./*.tsx", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+export const tableSources = import.meta.glob<string>(
+  [
+    "./*.tsx",
+    "!./*.test.tsx",
+    "!./*.specifications.tsx",
+    "!./*.guidelines.tsx",
+    "!./*.accessibility.tsx",
+  ],
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }
+)
 
 const tr = { label: "<tr>", href: null }
 
@@ -77,6 +86,20 @@ const levelProp = {
 
 export const tableDocs: ComponentDocs = {
   kind: "component",
+  summary: [
+    {
+      term: "Two layouts",
+      detail: "comparison scrolls sideways; content draws narrow rows as cards",
+    },
+    { term: "Three densities", detail: "compact, default and spacious rows" },
+    { term: "Columns", detail: "align, abbreviate, hide or pin to the start or end" },
+    { term: "Rows", detail: "record, child, group, footer, loading and message rows" },
+    { term: "No state", detail: "useSort holds the order and your code sorts the rows" },
+    {
+      term: "Keyboard",
+      detail: "useTreegrid adds row keys, selection, expansion and preview",
+    },
+  ],
   usage: {
     imports: `import {
   Table,

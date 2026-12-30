@@ -50,6 +50,15 @@ describe("agent markdown", () => {
     expect(markdown).not.toContain("[object Object]")
   })
 
+  it("prints color and component tokens by the names the page prints", () => {
+    const list = renderAgentFile("/playground/components/list/specifications/index.md") ?? ""
+    const avatar = renderAgentFile("/playground/components/avatar/specifications/index.md") ?? ""
+
+    expect(list).toContain("ring 40%")
+    expect(list).not.toMatch(/inset-ring-|\| bg-/)
+    expect(avatar).toContain("--avatar-overlap")
+  })
+
   function sourceLinks(markdown: string): ReadonlyArray<string> {
     return Array.from(markdown.matchAll(/\]\((\/source\/[^)]+)\)/g), ([, path = ""]) => path)
   }

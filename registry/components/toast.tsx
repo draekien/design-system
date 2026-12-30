@@ -152,8 +152,8 @@ export function ToastProvider(props: BaseToast.Provider.Props): React.ReactEleme
 }
 
 /**
- * Draws the toasts as one stack in a corner or at the centre of an edge: the newest in front, up to
- * two behind it, spread out while the stack is hovered or focused. F6 moves focus to the stack.
+ * Draws the toasts as one stack in a corner or at the center of an edge: the newest in front, by default
+ * up to two behind it, spread out while the stack is hovered or focused. F6 moves focus to the stack.
  */
 export function Toast({
   position = "bottom-end",

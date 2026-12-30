@@ -3,14 +3,31 @@ import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "..
 import { FigureColumn } from "./figure-column.tsx"
 import { FigureFormats } from "./figure-formats.tsx"
 
-const sources = import.meta.glob<string>("./*.tsx", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+const sources = import.meta.glob<string>(
+  [
+    "./*.tsx",
+    "!./*.test.tsx",
+    "!./*.specifications.tsx",
+    "!./*.guidelines.tsx",
+    "!./*.accessibility.tsx",
+  ],
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }
+)
 
 export const figureDocs: ComponentDocs = {
   kind: "component",
+  summary: [
+    { term: "Any number format", detail: "currency, percent, unit and the other Intl options" },
+    { term: "Locale", detail: "en unless you pass one" },
+    { term: "Tabular digits", detail: "digits line up down a column" },
+    { term: "One line", detail: "the value never wraps" },
+    { term: "Compact form", detail: "in a ButtonAddon or an abbreviated list, table or card fact" },
+    { term: "Full value read", detail: "screen readers hear it in either form" },
+  ],
   usage: {
     imports: `import { Figure } from "@/components/figure"`,
     code: `<Figure value={12_840.5} format={{ style: "currency", currency: "AUD" }} locale="en-AU" />`,

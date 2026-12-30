@@ -755,7 +755,7 @@
           "target": "@components/table.tsx"
         }
       ],
-      "docs": "Install tokens first, use-sort for sorting, and use-treegrid for selection, peek, expanded rows and the keyboard model. Table holds TableCaption, then TableHeader, TableBody and TableFooter of TableRow with TableHead and TableCell. Put a TableSortButton in each sortable column's TableHead. You sort the rows and render peek yourself. Put a row's action in TableRowAction in its last cell, with a label and an icon; put more actions in a menu it triggers. Mark a column's head and cells alike with narrow and pinned. Set layout to content and give cells a label when each row is read on its own. Set --table-surface to the colour behind a table with pinned columns. Playground: https://design-system.wpei.me/playground/components/table",
+      "docs": "Install tokens first, use-sort for sorting, and use-treegrid for selection, peek, expanded rows and the keyboard model. Table holds TableCaption, then TableHeader, TableBody and TableFooter of TableRow with TableHead and TableCell. Put a TableSortButton in each sortable column's TableHead. You sort the rows and render peek yourself. Put a row's action in TableRowAction in its last cell, with a label and an icon; put more actions in a menu it triggers. Mark a column's head and cells alike with narrow and pinned. Set layout to content and give cells a label when each row is read on its own. Set --table-surface to the color behind a table with pinned columns. Playground: https://design-system.wpei.me/playground/components/table",
       "meta": {
         "critiqued": "2026-12-24"
       }
@@ -806,7 +806,7 @@
       ],
       "docs": "Install tokens first. Give an Avatar no accessible name of its own: it is hidden from screen readers, so name the person beside it or on the control around it. Pass label to an AvatarGroup rendered as a trigger. Playground: https://design-system.wpei.me/playground/components/avatar",
       "meta": {
-        "critiqued": "2026-12-20"
+        "critiqued": "2026-12-31"
       }
     },
     {
@@ -830,14 +830,14 @@
       ],
       "docs": "Install tokens first. Compose Bullet holding BulletMedia, an Avatar or AvatarGroup, and a BulletLabel, in drawing order. Pass BulletMedia a label when the icon adds meaning, such as \", restricted\". Render Bullet as a trigger or link to open something. Playground: https://design-system.wpei.me/playground/components/bullet",
       "meta": {
-        "critiqued": "2026-12-19"
+        "critiqued": "2026-12-31"
       }
     },
     {
       "name": "entity",
       "type": "registry:ui",
       "title": "Entity",
-      "description": "A person, team or organisation drawn as its initials or picture, then its name and an optional description.",
+      "description": "A person, team or organization drawn as its initials or picture, then its name and an optional description.",
       "dependencies": [
         "@base-ui/react@1.8.0"
       ],
@@ -950,9 +950,9 @@
           "target": "@components/preview-card.tsx"
         }
       ],
-      "docs": "Install tokens first. Compose PreviewCard, PreviewCardTrigger around the value, then PreviewCardContent holding card parts. The trigger is not focusable, so every field in the card must also appear in peek and on the item's page; pass tabIndex={0} where neither reaches it. It may hold links only. Pass container to render inside a scaled surface. Playground: https://design-system.wpei.me/playground/components/preview-card",
+      "docs": "Install tokens first. Compose PreviewCard, PreviewCardTrigger around the value, then PreviewCardContent holding card parts. The trigger is not focusable by default. In a row, every field in the card must also appear in peek and on the item's page; where a surface has neither, pass tabIndex={0}. It may hold links only. Pass container to render inside a scaled surface. Playground: https://design-system.wpei.me/playground/components/preview-card",
       "meta": {
-        "critiqued": null
+        "critiqued": "2026-12-31"
       }
     },
     {
@@ -1153,7 +1153,7 @@
           "target": "@components/spinner.tsx"
         }
       ],
-      "docs": "Install tokens first. Replaces shadcn/ui's Spinner; unlike it, this one is hidden from screen readers, so state the work beside it in a status region that stays mounted, or set aria-busy on the region the work changes. Set its size with className; it draws in the current text colour. Playground: https://design-system.wpei.me/playground/components/spinner",
+      "docs": "Install tokens first. Replaces shadcn/ui's Spinner; unlike it, this one is hidden from screen readers, so state the work beside it in a status region that stays mounted, or set aria-busy on the region the work changes. Set its size with className; it draws in the current text color. Playground: https://design-system.wpei.me/playground/components/spinner",
       "meta": {
         "critiqued": "2026-12-13"
       }

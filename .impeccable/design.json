@@ -390,7 +390,7 @@
       "name": "Tooltip",
       "kind": "custom",
       "refersTo": "tooltip",
-      "description": "Names an icon-only control's action, and its key when it has one: Ink fill, Paper text at 12px, 6px radius, 2px by 6px padding, 4px above the control on the tooltip layer (z-index 70), opening 300ms after hover or focus with no motion. The key follows the words in a kbd in Paper at 70%, 6px after them, with no separator, drawn as a symbol where one exists (→, Esc). The control's aria-label and aria-keyshortcuts hold the same words and key.",
+      "description": "Names an icon-only control's action, and its key when it has one: Ink fill, Paper text at 12px, 6px radius, 2px by 6px padding, 4px above the control on the tooltip layer (z-index 70), opening 300ms after hover, or at once on keyboard focus, with no motion. The key follows the words in a kbd in Paper at 70%, 6px after them, with no separator, drawn as a symbol where one exists (→, Esc). The control's aria-label and aria-keyshortcuts hold the same words and key.",
       "html": "<span class=\"ds-tooltip\" role=\"presentation\">Peek<kbd class=\"ds-tooltip-key\">Space</kbd></span>",
       "css": ".ds-tooltip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 6px; border-radius: 6px; background: var(--foreground); color: var(--background); font: 400 0.75rem/1rem \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-tooltip-key { font: inherit; color: color-mix(in srgb, var(--background) 70%, transparent); }"
     },

@@ -9,7 +9,7 @@ import { artPalette } from "@/lib/generated-art"
 export type AvatarProps = BaseAvatar.Root.Props & {
   /** Inside an `AvatarGroup`, the group's size sets it instead. */
   size?: "default" | "lg"
-  /** `"square"` for a team or organisation. */
+  /** `"square"` for a team or organization. */
   shape?: "circle" | "square"
   /** The person's stable id, or their username or email when there is none; while there is no picture, the initials sit on a gradient drawn from it. Never a name that can change. */
   seed?: string
@@ -113,7 +113,7 @@ export function AvatarGroup({
     props: mergeProps<"span">(
       {
         className: cn(
-          "data-[size=default]:*:[--avatar-size:--spacing(5)] data-[size=lg]:*:[--avatar-size:--spacing(6)] inline-flex min-h-6 shrink-0 items-center outline-hidden [&:is(button,a)]:rounded-sm [&:is(button,a)]:focus-ring [&:is(button,a)]:pointer-coarse:min-h-11 [&:is(button,a)]:min-w-6 [&:is(button,a)]:pointer-coarse:min-w-11",
+          "data-[size=default]:*:[--avatar-size:--spacing(5)] data-[size=lg]:*:[--avatar-size:--spacing(6)] inline-flex min-h-6 shrink-0 items-center [&:is(button,a)]:rounded-sm [&:is(button,a)]:focus-visible:outline-2 [&:is(button,a)]:focus-visible:outline-foreground [&:is(button,a)]:pointer-coarse:min-h-11 [&:is(button,a)]:min-w-6 [&:is(button,a)]:pointer-coarse:min-w-11",
           spreadClass,
           className
         ),

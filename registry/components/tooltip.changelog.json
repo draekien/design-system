@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-30",
+    "description": "Docs: Tooltip's JSDoc says it opens at once on keyboard focus and only hover waits 300ms, which is what it already did. Its JSDoc uses American spelling."
+  },
+  {
+    "date": "2026-12-30",
     "description": "Added: RichTooltip, RichTooltipTrigger, RichTooltipContent, RichTooltipTitle and RichTooltipDescription, for a title, text and a link or action. Install use-rich-tooltip to open RichTooltip on keyboard focus."
   },
   {

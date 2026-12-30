@@ -1,5 +1,6 @@
 // biome-ignore lint/correctness/noUnresolvedImports: @playwright/test re-exports Page as a type from playwright-core, which Biome cannot follow
 import { expect, test as it, type Locator, type Page } from "@playwright/test"
+import { sectionPresence } from "../src/playground/component-sections.ts"
 
 it("crops a person card's cover to 3:1 and draws its 40px avatar half over the cover's edge", async ({
   page,
@@ -501,13 +502,13 @@ it("puts each change date above its entries on a narrow screen", async ({ page }
   expect(entry.x).toBe(date.x)
 })
 
-it("serves a component's Code path directly and no path for a tab with no content", async ({
+it("serves a component's Code path directly and no page for an address that is not a tab", async ({
   page,
 }) => {
   await page.goto("/playground/components/button/code", { waitUntil: "networkidle" })
   await expect(page.getByRole("heading", { name: "API Reference" })).toBeVisible()
 
-  await page.goto("/playground/components/card/accessibility", { waitUntil: "networkidle" })
+  await page.goto("/playground/components/card/tokens", { waitUntil: "networkidle" })
   const missing = page.getByText("Card has no page at this address.")
   await expect(missing).toBeVisible()
   const title = await page.getByRole("heading", { level: 1 }).boundingBox()
@@ -525,7 +526,7 @@ for (const width of [1440, 390]) {
       "Use cases",
       "Interaction & style",
       "Keyboard navigation",
-      "Labelling elements",
+      "Labeling elements",
     ]) {
       await expect(page.getByRole("region", { name })).toBeVisible()
     }
@@ -1749,3 +1750,46 @@ it("draws a destructive selection menu item in red and a disabled one at half op
 
   await expect(neutral).toHaveCSS("opacity", "0.5")
 })
+
+for (const name of Object.keys(sectionPresence)) {
+  for (const width of [1440, 390]) {
+    it(`draws every ${name} content tab inside the page at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+
+      for (const tab of sectionPresence[name] ?? []) {
+        await page.goto(`/playground/components/${name}/${tab}`, { waitUntil: "networkidle" })
+        await expect(page.getByRole("heading", { level: 2 }).first()).toBeVisible()
+        const faults = await page.evaluate(() => {
+          const root = document.documentElement
+          const balloons = Array.from(
+            document.querySelectorAll("button[data-part][tabindex='-1']"),
+            (balloon) => balloon.getBoundingClientRect()
+          )
+          return {
+            overflow: root.scrollWidth - root.clientWidth,
+            clipped: Array.from(document.querySelectorAll("figure"))
+              .filter((figure) => figure.scrollWidth > figure.clientWidth + 1)
+              .map((figure) => figure.textContent),
+            emptySwatches: Array.from(document.querySelectorAll("[data-swatch] > span")).filter(
+              (swatch) => getComputedStyle(swatch).backgroundImage === "none"
+            ).length,
+            overlappingBalloons: balloons.filter((a, index) =>
+              balloons
+                .slice(index + 1)
+                .some(
+                  (b) =>
+                    a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
+                )
+            ).length,
+          }
+        })
+        expect(faults, tab).toEqual({
+          overflow: 0,
+          clipped: [],
+          emptySwatches: 0,
+          overlappingBalloons: 0,
+        })
+      }
+    })
+  }
+}

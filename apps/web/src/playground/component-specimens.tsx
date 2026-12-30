@@ -251,7 +251,8 @@ export function FigureExample() {
 
 function MeterPreview() {
   return (
-    <div className="text-sm">
+    <div className="flex items-center gap-related text-sm">
+      Paid
       <Meter value={0.4} max={1} format={{ style: "percent" }} aria-label="Paid" />
     </div>
   )
@@ -260,14 +261,19 @@ function MeterPreview() {
 const meterCode = `import { Meter } from "@/components/meter"
 
 export function MeterExample() {
-  return <Meter value={0.4} max={1} format={{ style: "percent" }} aria-label="Paid" />
+  return (
+    <div className="flex items-center gap-related text-sm">
+      Paid
+      <Meter value={0.4} max={1} format={{ style: "percent" }} aria-label="Paid" />
+    </div>
+  )
 }
 `
 
 function RelativeTimePreview() {
   return (
     <div className="text-sm">
-      <RelativeTime dateTime="2026-10-15T09:12:00Z" now="2026-10-15T11:12:00Z" />
+      Updated <RelativeTime dateTime="2026-10-15T09:12:00Z" now="2026-10-15T11:12:00Z" />
     </div>
   )
 }
@@ -275,7 +281,11 @@ function RelativeTimePreview() {
 const relativeTimeCode = `import { RelativeTime } from "@/components/relative-time"
 
 export function RelativeTimeExample() {
-  return <RelativeTime dateTime="2026-10-15T09:12:00Z" now="2026-10-15T11:12:00Z" />
+  return (
+    <p className="text-sm">
+      Updated <RelativeTime dateTime="2026-10-15T09:12:00Z" now="2026-10-15T11:12:00Z" />
+    </p>
+  )
 }
 `
 

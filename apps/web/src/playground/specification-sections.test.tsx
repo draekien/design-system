@@ -1,9 +1,9 @@
-import { render, screen, waitFor } from "@testing-library/react"
+import { render, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it } from "vitest"
 import type { Specification } from "../components/specification.ts"
 import { AnatomyContainer, AnatomyPart } from "./anatomy.tsx"
-import { specificationNav } from "./specification-nav.ts"
+import { specificationNav, variantTableTitle } from "./specification-nav.ts"
 import { SpecificationSections } from "./specification-sections.tsx"
 
 const color: Specification = {
@@ -63,6 +63,11 @@ describe("SpecificationSections", () => {
     ])
   })
 
+  it("keeps the capitals of a part's name in a variant heading", () => {
+    expect(variantTableTitle("Size")).toBe("By size")
+    expect(variantTableTitle("CardFacts layout")).toBe("By CardFacts layout")
+  })
+
   it("lets a variant specimen be focused and pressed", async () => {
     const user = userEvent.setup()
     render(<SpecificationSections item="button" specification={variants} />)
@@ -91,6 +96,35 @@ describe("SpecificationSections", () => {
     expect(screen.queryByText("bg-primary")).toBeNull()
   })
 
+  it.each([
+    "inset-ring-border",
+    "ring-border",
+    "outline-border",
+    "stroke-border",
+    "fill-border",
+    "hover:border-border",
+    "group-data-checked/switch:border-border",
+    "aria-selected:hover:[--row-tint:var(--border)]",
+    "hover:[--card-tint:var(--color-border)]",
+  ])("prints %s as its token name", (border) => {
+    const edge: Specification = {
+      color: [{ name: "Card", container: null, label: null, border }],
+    }
+    render(<SpecificationSections item="button" specification={edge} />)
+
+    expect(screen.getByText("border", { selector: "td code" })).toBeDefined()
+  })
+
+  it("prints a color's opacity and mixes it into the swatch", () => {
+    const edge: Specification = {
+      color: [{ name: "Row", container: null, label: null, border: "inset-ring-ring/40" }],
+    }
+    render(<SpecificationSections item="button" specification={edge} />)
+
+    const cell = screen.getByText("ring 40%", { selector: "td code" }).closest("td")
+    expect(cell?.innerHTML).toContain("color-mix(in oklab, var(--ring) 40%, transparent)")
+  })
+
   it("names each variant row by its variant, and says when there is no colour", () => {
     render(<SpecificationSections item="button" specification={color} />)
 
@@ -112,8 +146,28 @@ describe("SpecificationSections", () => {
     render(<SpecificationSections item="avatar" specification={color} />)
 
     expect(screen.getByRole("heading", { name: "Tokens" })).toBeDefined()
-    expect(screen.getByText("overlap")).toBeDefined()
+    expect(screen.getByText("--avatar-overlap")).toBeDefined()
     expect(specificationNav("avatar", color).at(-1)).toEqual({ id: "tokens", label: "Tokens" })
+  })
+
+  it("names the Color and Measurements columns for the parts a component has", () => {
+    const meter: Specification = {
+      colorParts: { container: "Track", label: "Fill" },
+      color: [{ name: "Bar", container: "bg-muted", label: "bg-primary", border: null }],
+      measurements: {
+        heading: "Part",
+        columns: ["Height"],
+        rows: [{ name: "track", cells: [{ value: "4px", from: "h-1" }] }],
+      },
+    }
+    render(<SpecificationSections item="button" specification={meter} />)
+    const headsOf = (name: string) =>
+      within(screen.getByRole("table", { name }))
+        .getAllByRole("columnheader")
+        .map((head) => head.textContent)
+
+    expect(headsOf("Color")).toEqual(["Variant", "Track", "Fill", "Border"])
+    expect(headsOf("Measurements")).toEqual(["Part", "Height"])
   })
 
   it("opens a part's details from its balloon and returns focus on Escape", async () => {

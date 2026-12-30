@@ -10,11 +10,9 @@ import {
   ListRowId,
   ListRowLink,
   ListRowName,
-  ListRowPeek,
   ListRowSubject,
 } from "@/components/list.tsx"
 import { type ListInstance, useList, useListRow } from "@/hooks/use-list.ts"
-import { usePeek } from "@/hooks/use-peek.ts"
 
 const invoices = [
   { id: "INV-2041", name: "Harbour Print Co.", total: 12_840.5 },
@@ -23,8 +21,7 @@ const invoices = [
 ] as const
 
 export function ListAction(): React.ReactElement {
-  const peek = usePeek()
-  const list = useList({ peek })
+  const list = useList()
   const hintId = React.useId()
   const [result, setResult] = React.useState<string | null>(null)
 
@@ -79,7 +76,6 @@ function InvoiceRow({
           />
         </ListRowFact>
       </ListRowLink>
-      <ListRowPeek label="Peek" shortcut="Space" {...row.peekTriggerProps} />
       <ListRowAction label="Copy link" onClick={() => onCopy(invoice.id)}>
         <HugeiconsIcon icon={Link01Icon} />
       </ListRowAction>

@@ -8,16 +8,36 @@ import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.t
 import { PreviewCardLink } from "./preview-card-link.tsx"
 import { PreviewCardPlacement } from "./preview-card-placement.tsx"
 
-const sources = import.meta.glob<string>("./*.tsx", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+const sources = import.meta.glob<string>(
+  [
+    "./*.tsx",
+    "!./*.test.tsx",
+    "!./*.specifications.tsx",
+    "!./*.guidelines.tsx",
+    "!./*.accessibility.tsx",
+  ],
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }
+)
 
 const reference = "https://base-ui.com/react/components/preview-card#api-reference"
 
 export const previewCardDocs: ComponentDocs = {
   kind: "component",
+  summary: [
+    { term: "Content", detail: "Card parts about one value already on screen; links only" },
+    { term: "Opens", detail: "300ms after hover, and closes when the pointer leaves" },
+    { term: "Keyboard", detail: "off by default; tabIndex={0} opens it on focus" },
+    { term: "Touch", detail: "a tap does not open it" },
+    { term: "Position", detail: "240px wide, 4px below the start of its trigger" },
+    {
+      term: "Elsewhere",
+      detail: "in a row, every field in it also appears in peek and on the item's page",
+    },
+  ],
   usage: {
     imports: `import {
   PreviewCard,
@@ -41,7 +61,7 @@ import { Entity, EntityMedia, EntityName } from "@/components/entity"`,
   </PreviewCardContent>
 </PreviewCard>`,
     description:
-      "The trigger is not focusable by default, so every field in the card must also appear in peek and on the item's page; pass tabIndex={0} where neither reaches it, and focus opens the card.",
+      "In a row, where the trigger takes no focus, keep every field in the card in peek and on the item's page. Where a surface has no peek or link to these fields, such as a standalone value, pass tabIndex={0}, and focus opens the card.",
   },
   composition: {
     name: "PreviewCard",
@@ -98,7 +118,7 @@ import { Entity, EntityMedia, EntityName } from "@/components/entity"`,
         sideOffset: {
           type: "number | OffsetFunction",
           required: false,
-          default: "6",
+          default: "4",
         },
         collisionAvoidance: {
           type: "CollisionAvoidance",

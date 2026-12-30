@@ -59,7 +59,7 @@ export type TableProps = useRender.ComponentProps<"table"> & {
  *
  * Screen readers announce the table by its `TableCaption`. Mark a column's `TableHead` and its
  * `TableCell`s alike with `narrow` and `pinned`, and keep hidden values in peek and on the row's
- * page. A pinned cell takes the colour in `--table-surface`, the page's background unless you set
+ * page. A pinned cell takes the color in `--table-surface`, the page's background unless you set
  * it, such as to `var(--card)` inside a card. Pin few, narrow columns, so that the others have room
  * to scroll on a phone.
  */
@@ -839,7 +839,7 @@ export function TableRowExpand({
             "aria-describedby": row.nameId,
             className: cn(
               controlClass,
-              "cursor-pointer rounded-sm text-muted-foreground transition-colors hover:bg-state-active hover:text-foreground",
+              "cursor-pointer rounded-sm text-muted-foreground outline-none outline-ring transition-colors hover:bg-state-active hover:text-foreground focus-visible:outline-solid focus-visible:outline-2",
               className
             ),
           },

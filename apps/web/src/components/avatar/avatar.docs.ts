@@ -5,11 +5,20 @@ import { AvatarGroupPopover } from "./avatar-group-popover.tsx"
 import { AvatarPicture } from "./avatar-picture.tsx"
 import { AvatarSeed } from "./avatar-seed.tsx"
 
-export const avatarSources = import.meta.glob<string>("./*.tsx", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+export const avatarSources = import.meta.glob<string>(
+  [
+    "./*.tsx",
+    "!./*.test.tsx",
+    "!./*.specifications.tsx",
+    "!./*.guidelines.tsx",
+    "!./*.accessibility.tsx",
+  ],
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }
+)
 
 const reference = "https://base-ui.com/react/components/avatar#api-reference"
 
@@ -21,6 +30,21 @@ const size = {
 
 export const avatarDocs: ComponentDocs = {
   kind: "component",
+  summary: [
+    { term: "Parts", detail: "a picture or initials, alone or in an AvatarGroup" },
+    { term: "Two shapes", detail: "a circle for a person, a square for a team or organization" },
+    { term: "Two sizes", detail: "20px (the default) and lg at 24px" },
+    { term: "No picture", detail: "initials on a muted fill, or on a gradient drawn from seed" },
+    {
+      term: "Group",
+      detail:
+        "three avatars then +N, or all four when there are four; they spread on hover, focus or open",
+    },
+    {
+      term: "Screen readers",
+      detail: "the avatar is hidden; the name beside it or the control's label says who it is",
+    },
+  ],
   usage: {
     imports: `import { Avatar, AvatarFallback, AvatarImage } from "@/components/avatar"`,
     code: `<Avatar size="lg" seed={person.id}>
