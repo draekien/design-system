@@ -10,6 +10,7 @@ import { ApiReference, CompositionTree, ExampleList, UsageContent } from "./item
 import { ItemChanges } from "./item-record.tsx"
 import { overviewExamples } from "./overview-examples.ts"
 import { PageBody, PageNav, type PageNavSection, PageWithNav } from "./page-nav.tsx"
+import { PageTitle } from "./page-title.tsx"
 import { InstallCommand, PageSection } from "./playground-controls.tsx"
 import type { SectionTab } from "./playground-search.ts"
 import { focusRing, textLink } from "./playground-styles.ts"
@@ -31,12 +32,6 @@ const tabLink = cn(
   focusRing,
   "shrink-0 focus-visible:-outline-offset-2"
 )
-
-function PageTitle({ item }: { item: RegistryItem }): React.ReactElement {
-  return (
-    <h1 className="font-semibold text-3xl tracking-[-0.03em] [font-stretch:108%]">{item.title}</h1>
-  )
-}
 
 function Description({ item }: { item: RegistryItem }): React.ReactElement {
   return (
@@ -61,7 +56,7 @@ export function ComponentHeader({ item }: { item: RegistryItem }): React.ReactEl
 
   return (
     <>
-      <PageTitle item={item} />
+      <PageTitle>{item.title}</PageTitle>
       <div className="mt-5">
         <Install item={item} />
       </div>
@@ -309,7 +304,7 @@ export function ItemPage({ item }: { item: RegistryItem }): React.ReactElement {
     <PageWithNav
       header={
         <>
-          <PageTitle item={item} />
+          <PageTitle>{item.title}</PageTitle>
           <div className="mt-2">
             <Description item={item} />
           </div>

@@ -5,6 +5,7 @@ import { ColorSwatch } from "./color-token.tsx"
 import { ItemChanges } from "./item-record.tsx"
 import { NoteText } from "./note-text.tsx"
 import { scales, seedCss, seedDescription, seedMarkup } from "./page-prose.ts"
+import { PageTitle } from "./page-title.tsx"
 import { InstallCommand, PageSection } from "./playground-controls.tsx"
 import { textLink } from "./playground-styles.ts"
 import { installCommand, requireRegistryItem, tokensItemName, usageText } from "./registry-items.ts"
@@ -24,11 +25,9 @@ export function TokensPage(): React.ReactElement {
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-12 px-5 py-8 sm:px-8 lg:py-10">
-      <header className="max-w-lg">
-        <h1 className="font-semibold text-3xl tracking-[-0.03em] [font-stretch:108%]">
-          {tokensItem.title}
-        </h1>
-        <div className="mt-2 flex flex-col gap-related text-pretty text-muted-foreground leading-relaxed [&_code]:whitespace-nowrap">
+      <header>
+        <PageTitle>{tokensItem.title}</PageTitle>
+        <div className="mt-2 flex max-w-lg flex-col gap-related text-pretty text-muted-foreground leading-relaxed [&_code]:whitespace-nowrap">
           <p>{tokensItem.description}</p>
           {usageText(tokensItem.docs)
             .split(/(?<=\.) (?=[A-Z])/)
@@ -38,7 +37,7 @@ export function TokensPage(): React.ReactElement {
               </p>
             ))}
         </div>
-        <InstallCommand command={installCommand(tokensItemName)} className="mt-5" />
+        <InstallCommand command={installCommand(tokensItemName)} className="mt-5 max-w-lg" />
       </header>
 
       <PageSection

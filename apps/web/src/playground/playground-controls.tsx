@@ -3,6 +3,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
 import { Button } from "@/components/button.tsx"
 import { cn } from "@/lib/cn.ts"
+import { useCopyStatus } from "./use-copy-status.ts"
 
 export function Segmented({
   label,
@@ -55,27 +56,11 @@ export function CopyButton({
   label: string
   className?: string
 }): React.ReactElement {
-  const [status, setStatus] = React.useState<"idle" | "copied" | "failed">("idle")
-
-  React.useEffect(() => {
-    if (status === "idle") {
-      return
-    }
-    const timer = window.setTimeout(() => setStatus("idle"), 4000)
-    return () => window.clearTimeout(timer)
-  }, [status])
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(text)
-      setStatus("copied")
-    } catch {
-      setStatus("failed")
-    }
-  }
+  const { state, copy: handleCopy } = useCopyStatus(() => navigator.clipboard.writeText(text))
+  const { status } = state
 
   return (
-    <Button variant="ghost" size="sm" onClick={() => void copy()} className={className}>
+    <Button variant="ghost" size="sm" onClick={handleCopy} className={className}>
       <HugeiconsIcon
         icon={status === "copied" ? Tick02Icon : Copy01Icon}
         strokeWidth={1.75}
