@@ -3,14 +3,34 @@ import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "..
 import { BulletAsTrigger } from "./bullet-as-trigger.tsx"
 import { BulletSizes } from "./bullet-sizes.tsx"
 
-export const bulletSources = import.meta.glob<string>("./*.tsx", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+export const bulletSources = import.meta.glob<string>(
+  [
+    "./*.tsx",
+    "!./*.test.tsx",
+    "!./*.specifications.tsx",
+    "!./*.guidelines.tsx",
+    "!./*.accessibility.tsx",
+  ],
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }
+)
 
 export const bulletDocs: ComponentDocs = {
   kind: "component",
+  summary: [
+    { term: "Parts", detail: "icons, an avatar or avatar group and a label, in the order written" },
+    { term: "Two sizes", detail: "default for metadata under a title, lg for a details list" },
+    { term: "Color", detail: "the label takes the text color and every icon is muted" },
+    {
+      term: "Opening",
+      detail: "a link or trigger through render; it looks like a plain bullet at rest",
+    },
+    { term: "Narrow", detail: "the label truncates and the icons keep their size" },
+    { term: "Screen readers", detail: "an icon is hidden unless its media has a label" },
+  ],
   usage: {
     imports: `import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet"`,
     code: `<Bullet size="lg" render={<a href={workspace.url} />}>

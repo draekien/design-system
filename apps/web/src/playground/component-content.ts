@@ -2,6 +2,9 @@ import type { Accessibility } from "../components/accessibility.ts"
 import { avatarAccessibility } from "../components/avatar/avatar.accessibility.tsx"
 import { avatarGuidelines } from "../components/avatar/avatar.guidelines.tsx"
 import { avatarSpecification } from "../components/avatar/avatar.specifications.tsx"
+import { bulletAccessibility } from "../components/bullet/bullet.accessibility.tsx"
+import { bulletGuidelines } from "../components/bullet/bullet.guidelines.tsx"
+import { bulletSpecification } from "../components/bullet/bullet.specifications.tsx"
 import { buttonAccessibility } from "../components/button/button.accessibility.tsx"
 import { buttonGuidelines } from "../components/button/button.guidelines.tsx"
 import { buttonSpecification } from "../components/button/button.specifications.tsx"
@@ -54,5 +57,10 @@ export const sectionContent: Readonly<
     specifications: avatarSpecification,
     guidelines: avatarGuidelines,
     accessibility: avatarAccessibility,
+  },
+  bullet: {
+    specifications: bulletSpecification,
+    guidelines: bulletGuidelines,
+    accessibility: bulletAccessibility,
   },
 }

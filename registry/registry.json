@@ -830,7 +830,7 @@
       ],
       "docs": "Install tokens first. Compose Bullet holding BulletMedia, an Avatar or AvatarGroup, and a BulletLabel, in drawing order. Pass BulletMedia a label when the icon adds meaning, such as \", restricted\". Render Bullet as a trigger or link to open something. Playground: https://design-system.wpei.me/playground/components/bullet",
       "meta": {
-        "critiqued": "2026-12-19"
+        "critiqued": "2026-12-31"
       }
     },
     {

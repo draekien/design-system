@@ -3,24 +3,24 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "2f530ebbb857815473325536623a1cac2f6a5da283731556db0547ccc292ea49",
+      "fingerprint": "d398ab44219122938b70543b86b220ff12b3408d12f23860e5b4f29fd24474ee",
       "snapshot": {
         "DESIGN.md": "85f9e9c88e070e11e66b2e6ae2b2481876ebf9684dd1e2aa2e303db34b24abf8",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "3a3d9d45491145b68d8ffa90c7cdca42d759e6a0c86786926b769c27a5e9c6b8",
-        "registry/registry.json": "711e5df6237abc0c0881279844d2e2dc1e32c6010a99e1506dcaa76146ab6631",
+        "registry/registry.json": "32c874547548488dcca3b030d8bbbc3b9414d6ca2469ce2ca8d41dec2c8051ce",
         "skills/using-design-system/SKILL.md": "7365dc5fa9bfa4ff2d8379762f1e3eb2d0de04c14b7d6a50bf37599ee33080af",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "ab9a34cb8a2e06ed5149472920e1fc010e65f988",
+      "head": "096002c4b3d9d00d577dc900f1b0d95ae0dfd840",
       "outcome": "no-change",
-      "reason": "The change edits only the avatar item's own docs, description or critique date, or DESIGN.md's tooltip focus timing; the skill does not state any of them.",
+      "reason": "The change edits only the bullet item's own docs, description or critique date, or DESIGN.md's tooltip focus timing; the skill does not state any of them.",
       "evidence": [
-        "Changed: registry/registry.json at ab9a34cb8a2e06ed5149472920e1fc010e65f988"
+        "Changed: registry/registry.json at 096002c4b3d9d00d577dc900f1b0d95ae0dfd840"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "3209b9ae7abd9f1a620dfa2ce1c228701289f90b724fc6ced50756a671b1c962",
+      "fingerprint": "35489dcc45982097fa9cc0b29e7bde345fed9ef7ae197a6b7a01b26f22a8d3c0",
       "snapshot": {
         "DESIGN.md": "85f9e9c88e070e11e66b2e6ae2b2481876ebf9684dd1e2aa2e303db34b24abf8",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
@@ -28,15 +28,15 @@
         "_artifacts/skill_spec.md": "d8f7b1faaf8ac4e9d80a07e41b5af633bb7eeeb2d7298e30bdcf543a33aa9f0e",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "3a3d9d45491145b68d8ffa90c7cdca42d759e6a0c86786926b769c27a5e9c6b8",
-        "registry/registry.json": "711e5df6237abc0c0881279844d2e2dc1e32c6010a99e1506dcaa76146ab6631",
+        "registry/registry.json": "32c874547548488dcca3b030d8bbbc3b9414d6ca2469ce2ca8d41dec2c8051ce",
         "skills/using-design-system/SKILL.md": "7365dc5fa9bfa4ff2d8379762f1e3eb2d0de04c14b7d6a50bf37599ee33080af",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "ab9a34cb8a2e06ed5149472920e1fc010e65f988",
+      "head": "096002c4b3d9d00d577dc900f1b0d95ae0dfd840",
       "outcome": "no-change",
-      "reason": "The change edits only the avatar item's own docs, description or critique date, or DESIGN.md's tooltip focus timing; the skill does not state any of them.",
+      "reason": "The change edits only the bullet item's own docs, description or critique date, or DESIGN.md's tooltip focus timing; the skill does not state any of them.",
       "evidence": [
-        "Changed: registry/registry.json at ab9a34cb8a2e06ed5149472920e1fc010e65f988"
+        "Changed: registry/registry.json at 096002c4b3d9d00d577dc900f1b0d95ae0dfd840"
       ]
     },
     "source:.github/workflows/ci.yml": {
