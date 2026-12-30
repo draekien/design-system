@@ -120,6 +120,13 @@ export function setThemeToken(css: string, mode: ThemeMode, name: string, value:
   return css.slice(0, token.start) + value + css.slice(token.end)
 }
 
+export function setSharedThemeToken(css: string, name: string, value: string): string {
+  const light = tokensByName(css, "light").has(name)
+    ? setThemeToken(css, "light", name, value)
+    : `${css}\n\n:root {\n  ${name}: ${value};\n}`
+  return setThemeToken(light, "dark", name, value)
+}
+
 export function isColorValue(value: string): boolean {
   return colorPattern.test(value.trim())
 }

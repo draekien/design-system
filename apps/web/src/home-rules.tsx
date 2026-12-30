@@ -2,10 +2,13 @@ import { useHydrated } from "@tanstack/react-router"
 import { sampleRecords } from "@workspace/fixtures/records.ts"
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react"
 import * as React from "react"
+import { ButtonLink } from "@/components/button.tsx"
 import { Status, StatusMedia, StatusName } from "@/components/status.tsx"
 import { cn } from "@/lib/cn.ts"
+import { DocsLink } from "./agent-actions.tsx"
 import { groupItems, recordsDataset } from "./lockups/record-list/datasets.tsx"
 import { ListLockup } from "./lockups/record-list/list-lockup.tsx"
+import { installSectionId } from "./site.ts"
 
 const rules = [
   "Without rules, every record shows every field",
@@ -31,7 +34,7 @@ const peekedValue = sampleRecords[0] === undefined ? null : recordsDataset.value
 
 const move = { duration: 0.6, ease: [0.16, 1, 0.3, 1] } as const
 
-const shortViewport = "(max-height: 39.99rem)"
+const shortViewport = "(max-height: 39.99rem), (max-width: 63.99rem) and (max-height: 43.99rem)"
 
 function subscribeToHeight(onChange: () => void) {
   const query = window.matchMedia(shortViewport)
@@ -89,14 +92,20 @@ export function HomeRules(): React.ReactElement {
         )}
       >
         <div>
-          <h1 className="text-balance font-semibold text-[2.25rem] leading-[1.02] tracking-[-0.035em] [font-stretch:108%] sm:text-6xl">
+          <h1 className="text-balance font-semibold text-4xl leading-[1.02] tracking-[-0.035em] [font-stretch:108%] sm:text-6xl">
             <span className="whitespace-nowrap">Rule-driven</span> UI for{" "}
             <span className="whitespace-nowrap">data-dense</span> interfaces.
           </h1>
-          <p className="mt-section text-pretty text-muted-foreground leading-relaxed max-lg:hidden">
+          <p className="mt-section text-pretty text-muted-foreground leading-relaxed max-lg:hidden [@media(max-height:50rem)]:hidden">
             Show what matters, when it matters. Use the styled components, the headless hooks, or
             both. Built on Base UI, installed with shadcn.
           </p>
+          <div className="mt-section flex flex-wrap gap-related">
+            <ButtonLink variant="hero" href={`#${installSectionId}`}>
+              Install with shadcn
+            </ButtonLink>
+            <DocsLink />
+          </div>
           <ol className="mt-section flex flex-col">
             {rules.map((rule, index) => (
               <li
@@ -110,7 +119,7 @@ export function HomeRules(): React.ReactElement {
                   type="button"
                   aria-current={index === shown ? "step" : undefined}
                   onClick={() => handleSelect(index)}
-                  className="focus-ring relative flex min-h-11 w-full items-center py-2 text-left text-muted-foreground text-sm transition-colors hover:text-foreground aria-[current=step]:text-foreground"
+                  className="focus-ring relative flex min-h-11 w-full items-center py-2 text-left text-muted-foreground text-sm transition-colors lg:pointer-fine:min-h-9 hover:text-foreground aria-[current=step]:text-foreground"
                 >
                   {rule}
                   <span

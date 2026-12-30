@@ -70,7 +70,7 @@ export function Home(): React.ReactElement {
             id={installTitleId}
             className="text-balance text-center font-semibold text-4xl tracking-tight"
           >
-            Install from GitHub
+            Install with shadcn
           </h2>
           <InstallCommand command={installCommand(tokensItemName)} className="w-full" />
           <InstallCommand command={installCommand("table")} className="w-full" />

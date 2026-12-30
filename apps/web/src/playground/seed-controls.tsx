@@ -25,7 +25,7 @@ const harmonyLabels: Readonly<Record<Harmony, string>> = {
 
 const defaultCustomSeed = "#0f766e"
 
-function ControlRow({
+export function ControlRow({
   caption,
   children,
 }: {
@@ -126,6 +126,54 @@ export function SeedPicker({
   )
 }
 
+export function MoodPicker({
+  mood,
+  onMoodChange,
+}: {
+  mood: Mood
+  onMoodChange: (mood: Mood) => void
+}): React.ReactElement {
+  return (
+    <Segmented label="Mood" className="self-start">
+      {moods.map((candidate) => (
+        <button
+          key={candidate}
+          type="button"
+          aria-pressed={mood === candidate}
+          onClick={() => onMoodChange(candidate)}
+          className={segmentItem}
+        >
+          {moodLabels[candidate]}
+        </button>
+      ))}
+    </Segmented>
+  )
+}
+
+export function HarmonyPicker({
+  harmony,
+  onHarmonyChange,
+}: {
+  harmony: Harmony
+  onHarmonyChange: (harmony: Harmony) => void
+}): React.ReactElement {
+  return (
+    <Segmented label="Hover and selected" className="self-start">
+      {harmonies.map((candidate) => (
+        <button
+          key={candidate}
+          type="button"
+          aria-pressed={harmony === candidate}
+          onClick={() => onHarmonyChange(candidate)}
+          className={segmentItem}
+        >
+          {harmonyLabels[candidate]}
+        </button>
+      ))}
+    </Segmented>
+  )
+}
+
 export function SeedControls({
   accent,
   mood,
@@ -133,6 +181,7 @@ export function SeedControls({
   onAccentChange,
   onMoodChange,
   onHarmonyChange,
+  children,
 }: {
   accent: Accent
   mood: Mood
@@ -140,6 +189,7 @@ export function SeedControls({
   onAccentChange: (accent: Accent) => void
   onMoodChange: (mood: Mood) => void
   onHarmonyChange: (harmony: Harmony) => void
+  children?: React.ReactNode
 }): React.ReactElement {
   return (
     <div className="flex flex-col gap-4">
@@ -151,35 +201,12 @@ export function SeedControls({
         />
       </ControlRow>
       <ControlRow caption="Mood">
-        <Segmented label="Mood" className="self-start">
-          {moods.map((candidate) => (
-            <button
-              key={candidate}
-              type="button"
-              aria-pressed={mood === candidate}
-              onClick={() => onMoodChange(candidate)}
-              className={segmentItem}
-            >
-              {moodLabels[candidate]}
-            </button>
-          ))}
-        </Segmented>
+        <MoodPicker mood={mood} onMoodChange={onMoodChange} />
       </ControlRow>
       <ControlRow caption="Hover and selected">
-        <Segmented label="Hover and selected" className="self-start">
-          {harmonies.map((candidate) => (
-            <button
-              key={candidate}
-              type="button"
-              aria-pressed={harmony === candidate}
-              onClick={() => onHarmonyChange(candidate)}
-              className={segmentItem}
-            >
-              {harmonyLabels[candidate]}
-            </button>
-          ))}
-        </Segmented>
+        <HarmonyPicker harmony={harmony} onHarmonyChange={onHarmonyChange} />
       </ControlRow>
+      {children}
     </div>
   )
 }

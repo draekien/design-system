@@ -11,7 +11,7 @@ import { useCopyStatus } from "./playground/use-copy-status.ts"
 const indexDescription = "An index of the docs as Markdown"
 
 const copyLabel = {
-  idle: "Copy for my agent",
+  idle: "Copy prompt",
   copied: "Copied",
   failed: "Copy failed",
 } as const
@@ -31,6 +31,18 @@ const announcement = {
 
 function agentPrompt(origin: string): string {
   return `Read ${origin}${siteBase}/llms.txt, an index of this design system's docs as Markdown. Open the pages that match my task before you write UI code.`
+}
+
+export function DocsLink(): React.ReactElement {
+  return (
+    <ButtonLink
+      variant="outline"
+      className="h-10 px-5 font-semibold font-stretch-semi-expanded"
+      render={<Link to="/playground" />}
+    >
+      Read docs
+    </ButtonLink>
+  )
 }
 
 export function AgentActions(): React.ReactElement {
@@ -90,13 +102,7 @@ export function AgentActions(): React.ReactElement {
             ))}
           </span>
         </Button>
-        <ButtonLink
-          variant="outline"
-          className="h-10 px-5 font-semibold font-stretch-semi-expanded"
-          render={<Link to="/playground" />}
-        >
-          Open the playground
-        </ButtonLink>
+        <DocsLink />
       </div>
       <p
         role="status"

@@ -5,9 +5,9 @@ import {
   createRouter,
   RouterProvider,
 } from "@tanstack/react-router"
-import { fireEvent, render, screen, within } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { describe, expect, it, vi } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 import { Home } from "./home.tsx"
 import { themeOverrideCss } from "./playground/theme-css.ts"
 import { parsePlaygroundTheme, themeStorageKey } from "./playground/theme-store.ts"
@@ -23,11 +23,13 @@ function renderHome() {
 }
 
 describe("Home", () => {
+  afterEach(() => window.localStorage.clear())
+
   it("copies a prompt that points an agent at llms.txt", async () => {
     const user = userEvent.setup()
     renderHome()
 
-    await user.click(await screen.findByRole("button", { name: "Copy for my agent" }))
+    await user.click(await screen.findByRole("button", { name: "Copy prompt" }))
 
     expect(await navigator.clipboard.readText()).toContain(`${window.location.origin}/llms.txt`)
     expect(screen.getByRole("button", { name: "Copied" })).toBeDefined()
@@ -36,7 +38,7 @@ describe("Home", () => {
   it("shows the prompt to select when the browser blocks the copy", async () => {
     const user = userEvent.setup()
     renderHome()
-    const button = await screen.findByRole("button", { name: "Copy for my agent" })
+    const button = await screen.findByRole("button", { name: "Copy prompt" })
     vi.spyOn(navigator.clipboard, "writeText").mockRejectedValueOnce(new Error("blocked"))
 
     await user.click(button)
@@ -63,6 +65,21 @@ describe("Home", () => {
     expect(
       within(await screen.findByLabelText("Peek")).getByText(/Confirms who holds admin roles/)
     ).toBeDefined()
+  })
+
+  it("changes a radius the saved theme sets for dark mode", async () => {
+    window.localStorage.setItem(
+      themeStorageKey,
+      JSON.stringify({ mode: "dark", css: ".dark {\n  --radius: 1rem;\n}" })
+    )
+    renderHome()
+    const slider = await screen.findByRole("slider", { name: "Radius" }, { timeout: 10_000 })
+    await waitFor(() => expect(slider.getAttribute("aria-valuetext")).toBe("16 pixels"))
+
+    fireEvent.change(slider, { target: { value: "0" } })
+
+    const { css } = parsePlaygroundTheme(window.localStorage.getItem(themeStorageKey))
+    expect(css).not.toContain("--radius: 1rem")
   })
 
   it("saves the seed colour and radius the visitor picks", async () => {

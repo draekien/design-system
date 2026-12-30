@@ -19,7 +19,7 @@ export const featuredStates = "Loaded, loading, partial, error, no permission"
 export const featuredData = "Sample records, or random records"
 
 export const themeIntro =
-  "Pick a seed colour, a mood and a hover tint, pick a colour for any token, or paste the CSS variables from your app's `globals.css`, to see every component in your theme. This whole site uses it until you reset it. It is stored in this browser."
+  "Pick a seed colour, a mood, a hover tint and a radius, pick a colour for any token, or paste the CSS variables from your app's `globals.css`, to see every component in your theme. This whole site uses it until you reset it. It is stored in this browser."
 
 export const themeTokensNote =
   "Values are the default theme's. A value you change replaces the one the seed, mood and hover tint derive."

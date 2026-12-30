@@ -4,6 +4,7 @@ import {
   isColorValue,
   parseOklch,
   readThemeTokens,
+  setSharedThemeToken,
   setThemeToken,
   siteThemeCss,
   themeOverrideCss,
@@ -62,6 +63,14 @@ describe("colour values", () => {
 
     expect(color).toEqual({ l: 1, c: 0, h: 0, alpha: 0.1 })
     expect(color === null ? null : formatOklch(color)).toBe("oklch(1 0 0 / 10%)")
+  })
+})
+
+describe("setSharedThemeToken", () => {
+  it("adds a missing token and overwrites a dark declaration of it", () => {
+    expect(setSharedThemeToken(".dark {\n  --radius: 1rem;\n}", "--radius", "0rem")).toBe(
+      ".dark {\n  --radius: 0rem;\n}\n\n:root {\n  --radius: 0rem;\n}"
+    )
   })
 })
 
