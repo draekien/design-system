@@ -20,6 +20,7 @@ export const sectionPresence: SectionPresence = {
   list: ["specifications", "guidelines", "accessibility"],
   table: ["specifications", "guidelines", "accessibility"],
   status: ["specifications", "guidelines", "accessibility"],
+  avatar: ["specifications", "guidelines", "accessibility"],
 }
 
 /** The tabs a component's page has after Overview: each section it has content for, then Code and Changelog. */

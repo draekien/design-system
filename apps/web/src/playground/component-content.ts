@@ -1,4 +1,7 @@
 import type { Accessibility } from "../components/accessibility.ts"
+import { avatarAccessibility } from "../components/avatar/avatar.accessibility.tsx"
+import { avatarGuidelines } from "../components/avatar/avatar.guidelines.tsx"
+import { avatarSpecification } from "../components/avatar/avatar.specifications.tsx"
 import { buttonAccessibility } from "../components/button/button.accessibility.tsx"
 import { buttonGuidelines } from "../components/button/button.guidelines.tsx"
 import { buttonSpecification } from "../components/button/button.specifications.tsx"
@@ -46,5 +49,10 @@ export const sectionContent: Readonly<
     specifications: statusSpecification,
     guidelines: statusGuidelines,
     accessibility: statusAccessibility,
+  },
+  avatar: {
+    specifications: avatarSpecification,
+    guidelines: avatarGuidelines,
+    accessibility: avatarAccessibility,
   },
 }

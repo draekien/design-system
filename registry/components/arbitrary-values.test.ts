@@ -55,4 +55,8 @@ describe("registry source", () => {
   it.each(sources)("%s takes its values from tokens", (path) => {
     expect(untokenisedValues(readFileSync(join(packageDir, path), "utf8"))).toEqual([])
   })
+
+  it.each(sources)("%s does not use focus-ring, which only the docs site defines", (path) => {
+    expect(readFileSync(join(packageDir, path), "utf8")).not.toMatch(/(?<![\w-])focus-ring\b/)
+  })
 })

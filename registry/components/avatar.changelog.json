@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-30",
+    "description": "An AvatarGroup rendered as a button or link draws its 2px focus outline in an installed project; it used a focus-ring utility that only this docs site defines. A group no longer draws a box in forced colors. Its JSDoc uses American spelling."
+  },
+  {
     "date": "2026-12-24",
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
