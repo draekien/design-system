@@ -1,63 +1,26 @@
 import { Link } from "@tanstack/react-router"
-import registry from "@workspace/registry/registry.json" with { type: "json" }
 import type * as React from "react"
 import { CodeBlock } from "./code-block.tsx"
 import { ColorSwatch } from "./color-token.tsx"
 import { ItemChanges } from "./item-record.tsx"
 import { NoteText } from "./note-text.tsx"
+import { scales, seedCss, seedDescription, seedMarkup } from "./page-prose.ts"
 import { InstallCommand, PageSection } from "./playground-controls.tsx"
 import { textLink } from "./playground-styles.ts"
 import { installCommand, requireRegistryItem, tokensItemName, usageText } from "./registry-items.ts"
 import { SeedPalette } from "./seed-controls.tsx"
-import {
-  isColorValue,
-  siteThemeCss,
-  type ThemeToken,
-  themeModes,
-  tokensByName,
-} from "./theme-css.ts"
+import { isColorValue, themeModes, themeValues } from "./theme-css.ts"
 import { presetNames, usePlaygroundTheme } from "./theme-store.ts"
 
 const tokensItem = requireRegistryItem(tokensItemName)
 
 const presetsItem = requireRegistryItem("theme-presets")
 
-const seedCss = `:root {
-  --seed: oklch(0.6 0.15 240);
-}`
-
 const codeText = /(?<![\w-])(--[a-z][\w-]*|data-[a-z]+(="[\w-]+")?)|"[\w-]+"/g
-
-const seedMarkup = `<main data-mood="tinted" data-harmony="analogous-next">
-  <aside data-theme="nord" data-mood="vivid">{children}</aside>
-</main>`
-
-const scales = Object.entries(
-  registry.items.find((item) => item.name === tokensItemName)?.cssVars?.theme ?? {}
-).filter(([, value]) => !value.startsWith("var("))
-
-const site = {
-  light: tokensByName(siteThemeCss, "light"),
-  dark: tokensByName(siteThemeCss, "dark"),
-}
-
-function cascade(...layers: ReadonlyArray<ReadonlyMap<string, ThemeToken>>): Map<string, string> {
-  const values = new Map<string, string>()
-  for (const layer of layers) {
-    for (const [name, token] of layer) {
-      values.set(name, token.value)
-    }
-  }
-  return values
-}
 
 export function TokensPage(): React.ReactElement {
   const theme = usePlaygroundTheme()
-  const user = { light: tokensByName(theme.css, "light"), dark: tokensByName(theme.css, "dark") }
-  const values = {
-    light: cascade(site.light, user.light),
-    dark: cascade(site.light, site.dark, user.light, user.dark),
-  }
+  const values = themeValues(theme.css)
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-12 px-5 py-8 sm:px-8 lg:py-10">
@@ -124,10 +87,7 @@ export function TokensPage(): React.ReactElement {
         </table>
       </PageSection>
 
-      <PageSection
-        title="Theme from a seed"
-        description="Set one colour and every accent and its text follow it; a mood tints the neutrals with it, and a harmony tints secondary buttons and hovered and selected states with a hue 30° away. A data-theme, data-mood or data-harmony attribute themes only the element it is on."
-      >
+      <PageSection title="Theme from a seed" description={seedDescription}>
         <CodeBlock code={seedCss} fileName="app.css" className="rounded-xl border" />
         <CodeBlock code={seedMarkup} fileName="layout.tsx" className="rounded-xl border" />
       </PageSection>

@@ -15,20 +15,14 @@ import { ColorSwatch } from "./color-token.tsx"
 import { NoteText } from "./note-text.tsx"
 import { PageSection } from "./playground-controls.tsx"
 import {
-  type ComponentToken,
   type SpecificationSectionId,
   specificationNav,
   tokensOf,
+  tokenValue,
   variantTableId,
   variantTableTitle,
 } from "./specification-nav.ts"
 import { TableFrame } from "./table-frame.tsx"
-
-function tokenValue({ $value, $extensions }: ComponentToken): string {
-  return typeof $value === "number"
-    ? [$value, $extensions?.["me.wpei.unit"]].join("")
-    : [$value.value, $value.unit].join("")
-}
 
 type Row = { key: string; cells: ReadonlyArray<React.ReactNode> }
 

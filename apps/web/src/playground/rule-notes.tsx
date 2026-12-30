@@ -1,4 +1,5 @@
 import * as React from "react"
+import { groupRules, servesLabel, visitsLabel } from "./rule-groups.ts"
 
 export type Story = {
   who: string
@@ -26,11 +27,7 @@ export function RuleNotes({
   rules: ReadonlyArray<Rule<string>>
   story: Story
 }): React.ReactElement {
-  const order = new Set([...story.goals.map(({ goal }) => goal), story.primaryAction.action, "all"])
-  const groups = [...order].flatMap((serves) => {
-    const served = rules.filter((rule) => rule.serves === serves)
-    return served.length === 0 ? [] : [{ serves, rules: served }]
-  })
+  const groups = groupRules(rules, story)
 
   return (
     <div className="@container">
@@ -66,12 +63,6 @@ function RuleGroup({
     </section>
   )
 }
-
-function servesLabel(serves: string): string {
-  return serves === "all" ? "Every goal" : serves
-}
-
-const visitsLabel = { most: "Most visits", some: "Some visits", few: "Few visits" } as const
 
 export function StoryNotes({ story }: { story: Story }): React.ReactElement {
   return (

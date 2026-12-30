@@ -8,6 +8,8 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite"
 import viteReact, { reactCompilerPreset } from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 import { registryJsdoc } from "./registry-jsdoc.ts"
+import { sourcePagePath } from "./src/markdown/imports.ts"
+import { markdownPages, sourceFiles } from "./src/markdown/paths.ts"
 
 const isTest = process.env.VITEST === "true"
 const base = process.env.SITE_BASE_PATH || "/"
@@ -44,6 +46,11 @@ export default defineConfig({
           { path: "/canvas/lockups/metric-card" },
           { path: "/canvas/lockups/record-list" },
           { path: "/canvas/lockups/comparison-table" },
+          { path: "/llms.txt", prerender: { crawlLinks: false } },
+          ...[
+            ...markdownPages().map((page) => `${page}/index.md`),
+            ...sourceFiles().map(sourcePagePath),
+          ].map((path) => ({ path, prerender: { crawlLinks: false } })),
         ],
         prerender: {
           enabled: true,

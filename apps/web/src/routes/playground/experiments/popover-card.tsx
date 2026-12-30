@@ -5,10 +5,11 @@ import {
   experimentSearchDefaults,
 } from "../../../experiments/experiment-search.ts"
 import { popoverCardRules } from "../../../experiments/popover-card-rules.ts"
-import { popoverCardStory } from "../../../experiments/popover-card-story.ts"
+import {
+  popoverCardDescription,
+  popoverCardStory,
+} from "../../../experiments/popover-card-story.ts"
 import { siteName } from "../../../site.ts"
-
-const DESCRIPTION = "For a card about one value that opens on press and holds the actions on it."
 
 export const Route = createFileRoute("/playground/experiments/popover-card")({
   validateSearch: experimentSearch,
@@ -16,7 +17,7 @@ export const Route = createFileRoute("/playground/experiments/popover-card")({
   head: () => ({
     meta: [
       { title: `Popover card · Experiments · Playground · ${siteName}` },
-      { name: "description", content: DESCRIPTION },
+      { name: "description", content: popoverCardDescription },
     ],
   }),
   component: PopoverCardExperiment,
@@ -29,7 +30,7 @@ function PopoverCardExperiment() {
     <ExperimentPage
       key={String(hydrated)}
       title="Popover card"
-      description={DESCRIPTION}
+      description={popoverCardDescription}
       canvas="/canvas/experiments/popover-card"
       search={hydrated ? search : experimentSearchDefaults}
       story={popoverCardStory}

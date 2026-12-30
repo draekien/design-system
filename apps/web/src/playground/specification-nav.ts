@@ -25,6 +25,12 @@ const sections = [
 
 export type SpecificationSectionId = (typeof sections)[number]["id"]
 
+export function tokenValue({ $value, $extensions }: ComponentToken): string {
+  return typeof $value === "number"
+    ? [$value, $extensions?.["me.wpei.unit"]].join("")
+    : [$value.value, $value.unit].join("")
+}
+
 export function variantTableId(by: string): string {
   return `variants-${by.toLowerCase()}`
 }

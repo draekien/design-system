@@ -137,3 +137,27 @@ export function formatOklch({ l, c, h, alpha }: Oklch): string {
   const channels = `${round(l, 4)} ${round(c, 4)} ${round(h, 2)}`
   return alpha < 1 ? `oklch(${channels} / ${round(alpha * 100, 0)}%)` : `oklch(${channels})`
 }
+
+function cascade(...layers: ReadonlyArray<ReadonlyMap<string, ThemeToken>>): Map<string, string> {
+  const values = new Map<string, string>()
+  for (const layer of layers) {
+    for (const [name, token] of layer) {
+      values.set(name, token.value)
+    }
+  }
+  return values
+}
+
+export function themeValues(
+  userCss: string
+): Readonly<Record<ThemeMode, ReadonlyMap<string, string>>> {
+  const site = {
+    light: tokensByName(siteThemeCss, "light"),
+    dark: tokensByName(siteThemeCss, "dark"),
+  }
+  const user = { light: tokensByName(userCss, "light"), dark: tokensByName(userCss, "dark") }
+  return {
+    light: cascade(site.light, user.light),
+    dark: cascade(site.light, site.dark, user.light, user.dark),
+  }
+}
