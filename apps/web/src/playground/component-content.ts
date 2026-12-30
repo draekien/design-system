@@ -8,6 +8,9 @@ import { bulletSpecification } from "../components/bullet/bullet.specifications.
 import { buttonAccessibility } from "../components/button/button.accessibility.tsx"
 import { buttonGuidelines } from "../components/button/button.guidelines.tsx"
 import { buttonSpecification } from "../components/button/button.specifications.tsx"
+import { cardAccessibility } from "../components/card/card.accessibility.tsx"
+import { cardGuidelines } from "../components/card/card.guidelines.tsx"
+import { cardSpecification } from "../components/card/card.specifications.tsx"
 import { entityAccessibility } from "../components/entity/entity.accessibility.tsx"
 import { entityGuidelines } from "../components/entity/entity.guidelines.tsx"
 import { entitySpecification } from "../components/entity/entity.specifications.tsx"
@@ -110,5 +113,10 @@ export const sectionContent: Readonly<
     specifications: tooltipSpecification,
     guidelines: tooltipGuidelines,
     accessibility: tooltipAccessibility,
+  },
+  card: {
+    specifications: cardSpecification,
+    guidelines: cardGuidelines,
+    accessibility: cardAccessibility,
   },
 }
