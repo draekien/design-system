@@ -3,26 +3,26 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "63dcedb8fa289f99816f6962544c00d59084f763a95ffb06e4b9070e8600670c",
+      "fingerprint": "c587f91b9569eb87343f05b5aef582404006402a2e21fa0fb26d3aa4cd29d59b",
       "snapshot": {
-        "DESIGN.md": "85f9e9c88e070e11e66b2e6ae2b2481876ebf9684dd1e2aa2e303db34b24abf8",
+        "DESIGN.md": "e331cc361be8f12f20754f81ddfedd8d22a6c214f212a3c767807f7459373b5d",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "3a3d9d45491145b68d8ffa90c7cdca42d759e6a0c86786926b769c27a5e9c6b8",
         "registry/registry.json": "47aa53f6c0527cd40dd4c8ac10ca22629051de3262f02733db873553f0d4380d",
         "skills/using-design-system/SKILL.md": "7365dc5fa9bfa4ff2d8379762f1e3eb2d0de04c14b7d6a50bf37599ee33080af",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "a16f14bc099c128d31d95b08c61229092ac1c2d0",
+      "head": "dad513ba2d578ab35ce74b7183d3f8cb545455c0",
       "outcome": "no-change",
-      "reason": "The change edits only the preview-card item's own docs, description or critique date, or DESIGN.md's tooltip focus timing; the skill does not state any of them.",
+      "reason": "The change edits only the tooltip item's own docs, description or critique date, or DESIGN.md's tooltip focus timing; the skill does not state any of them.",
       "evidence": [
-        "Changed: registry/registry.json at a16f14bc099c128d31d95b08c61229092ac1c2d0"
+        "Changed: DESIGN.md at dad513ba2d578ab35ce74b7183d3f8cb545455c0"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "6426fba2b8ce05161d006ac9a55b2e8d3e3088794efc5914bb47135dcc9ba908",
+      "fingerprint": "b0c08fc285c13117df16d6dbdd6f80588ae867917ec334eae19bdffda3eedaa9",
       "snapshot": {
-        "DESIGN.md": "85f9e9c88e070e11e66b2e6ae2b2481876ebf9684dd1e2aa2e303db34b24abf8",
+        "DESIGN.md": "e331cc361be8f12f20754f81ddfedd8d22a6c214f212a3c767807f7459373b5d",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "d8f7b1faaf8ac4e9d80a07e41b5af633bb7eeeb2d7298e30bdcf543a33aa9f0e",
@@ -32,11 +32,11 @@
         "skills/using-design-system/SKILL.md": "7365dc5fa9bfa4ff2d8379762f1e3eb2d0de04c14b7d6a50bf37599ee33080af",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "a16f14bc099c128d31d95b08c61229092ac1c2d0",
+      "head": "dad513ba2d578ab35ce74b7183d3f8cb545455c0",
       "outcome": "no-change",
-      "reason": "The change edits only the preview-card item's own docs, description or critique date, or DESIGN.md's tooltip focus timing; the skill does not state any of them.",
+      "reason": "The change edits only the tooltip item's own docs, description or critique date, or DESIGN.md's tooltip focus timing; the skill does not state any of them.",
       "evidence": [
-        "Changed: registry/registry.json at a16f14bc099c128d31d95b08c61229092ac1c2d0"
+        "Changed: DESIGN.md at dad513ba2d578ab35ce74b7183d3f8cb545455c0"
       ]
     },
     "source:.github/workflows/ci.yml": {
