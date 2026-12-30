@@ -1,6 +1,9 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "agentGuidance": false,
+  "globalDependencies": ["tsconfig.json"],
+  "cacheMaxAge": "7d",
+  "cacheMaxSize": "100MB",
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
@@ -15,7 +18,11 @@
     "typecheck": {
       "dependsOn": ["^typecheck"]
     },
+    "transit": {
+      "dependsOn": ["^transit"]
+    },
     "test": {
+      "dependsOn": ["transit"],
       "env": ["VITEST"]
     },
     "dev": {

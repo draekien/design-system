@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   checks:
@@ -22,10 +22,17 @@ jobs:
           fetch-depth: 0
       - uses: pnpm/action-setup@v6.1.0
       - uses: actions/setup-node@v7.1.0
+        id: node
         with:
           node-version-file: package.json
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - &turbo-restore
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: .turbo/cache
+          key: ${{ runner.os }}-node${{ steps.node.outputs.node-version }}-turbo-${{ github.job }}-${{ strategy.job-index }}-${{ github.sha }}
+          restore-keys: ${{ runner.os }}-node${{ steps.node.outputs.node-version }}-turbo-${{ github.job }}-${{ strategy.job-index }}-
       - run: pnpm exec intent maintainer check --base "origin/$BASE_REF" --github-summary
         env:
           BASE_REF: ${{ github.base_ref || 'main' }}
@@ -33,6 +40,12 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      - &turbo-save
+        uses: actions/cache/save@v6.1.0
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: .turbo/cache
+          key: ${{ runner.os }}-node${{ steps.node.outputs.node-version }}-turbo-${{ github.job }}-${{ strategy.job-index }}-${{ github.sha }}
 
   a11y:
     name: a11y (${{ matrix.shard }})
@@ -46,15 +59,19 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: pnpm/action-setup@v6.1.0
       - uses: actions/setup-node@v7.1.0
+        id: node
         with:
           node-version-file: package.json
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build --filter web
+      - *turbo-restore
       - run: pnpm --filter web exec playwright install --with-deps chromium
-      - run: pnpm --filter web test:a11y --shard=${{ matrix.shard }}
+      - run: pnpm exec turbo run test:a11y --filter web --log-prefix=none
+        env:
+          A11Y_SHARD: ${{ matrix.shard }}
       - if: ${{ matrix.shard == '1/4' }}
-        run: pnpm --filter web test:layout
+        run: pnpm exec turbo run test:layout --filter web --log-prefix=none
+      - *turbo-save
 
   verify:
     needs: [checks, a11y]
