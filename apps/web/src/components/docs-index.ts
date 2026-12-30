@@ -27,6 +27,7 @@ import { useHoldActionDocs } from "./use-hold-action/use-hold-action.docs.ts"
 import { useKeyBindingsDocs } from "./use-key-bindings/use-key-bindings.docs.ts"
 import { useListDocs } from "./use-list/use-list.docs.ts"
 import { usePeekDocs } from "./use-peek/use-peek.docs.ts"
+import { useRichTooltipDocs } from "./use-rich-tooltip/use-rich-tooltip.docs.ts"
 import { useRovingFocusDocs } from "./use-roving-focus/use-roving-focus.docs.ts"
 import { useSelectionDocs } from "./use-selection/use-selection.docs.ts"
 import { useSortDocs } from "./use-sort/use-sort.docs.ts"
@@ -57,6 +58,7 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   tooltip: tooltipDocs,
   "use-confirm-action": useConfirmActionDocs,
   "use-hold-action": useHoldActionDocs,
+  "use-rich-tooltip": useRichTooltipDocs,
   "use-key-bindings": useKeyBindingsDocs,
   "use-list": useListDocs,
   "use-treegrid": useTreegridDocs,

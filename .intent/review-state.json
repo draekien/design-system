@@ -3,44 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "7ddb5697d86f41b0340c3b6a952d90fed63b51fe9fc07439734d3f5294118384",
+      "fingerprint": "263ee6a3e55f7e2ce0ba3971df69548b067d22a15491aaa897b3f56188704721",
       "snapshot": {
-        "DESIGN.md": "16d89459fe91810692a50f46eb9bbabd52f84793c9202935d6f9229ceb01951e",
+        "DESIGN.md": "85f9e9c88e070e11e66b2e6ae2b2481876ebf9684dd1e2aa2e303db34b24abf8",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "3a3d9d45491145b68d8ffa90c7cdca42d759e6a0c86786926b769c27a5e9c6b8",
-        "registry/registry.json": "8c926fe32bfbd5de156b9e09e6efcb34df17f14d4c00adc435de3c5b64828207",
-        "skills/using-design-system/SKILL.md": "8adc614ad072cfa2503c510ca3cea5b49debf12f4b47626302e9d24f6c67838a",
+        "registry/registry.json": "78dfcc7ee2fd3b9d3f57f4599b6b245b4f8e097564eba192abbb1fe021e14795",
+        "skills/using-design-system/SKILL.md": "7365dc5fa9bfa4ff2d8379762f1e3eb2d0de04c14b7d6a50bf37599ee33080af",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "a4cd7d5c0ed4f4cf7a6be258c716e31d7099dff7",
+      "head": "084bfd9c51fb562e79dc115b565010aaf45d43b5",
       "outcome": "updated",
-      "reason": "The SelectionBar line now says to label an action with one verb and at most one noun, matching the Triggers rule. The skill names no SelectionBarMenuItem prop, so the variant to color rename needs no edit.",
+      "reason": "Added when to use RichTooltip and useRichTooltip; the DESIGN.md and registry.json changes add that variant.",
       "evidence": [
-        "registry/components/selection-bar.tsx: SelectionBarMenuItem color and data-disabled:opacity-50",
-        "docs/contexts/design-rules.md Triggers: one verb and at most one noun",
-        "skills/using-design-system/SKILL.md SelectionBar rule"
+        "registry/components/tooltip.tsx, registry/hooks/use-rich-tooltip.ts, DESIGN.md Tooltip section; intent validate skills passed; no fresh consumer session run"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "c32f97653a6e10bc3e0e6e6d96bc2e640bfea1e0351a6bfb769adb05589978d2",
+      "fingerprint": "8749db30147465062b8e9102ea76528483b83899e874864b358fa2e1980d110a",
       "snapshot": {
-        "DESIGN.md": "16d89459fe91810692a50f46eb9bbabd52f84793c9202935d6f9229ceb01951e",
+        "DESIGN.md": "85f9e9c88e070e11e66b2e6ae2b2481876ebf9684dd1e2aa2e303db34b24abf8",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
-        "_artifacts/skill_spec.md": "f8a49f0a36e9b81c437f18b6c8754e24adf604aef34c5594fde822f1df268051",
+        "_artifacts/skill_spec.md": "d8f7b1faaf8ac4e9d80a07e41b5af633bb7eeeb2d7298e30bdcf543a33aa9f0e",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "3a3d9d45491145b68d8ffa90c7cdca42d759e6a0c86786926b769c27a5e9c6b8",
-        "registry/registry.json": "8c926fe32bfbd5de156b9e09e6efcb34df17f14d4c00adc435de3c5b64828207",
-        "skills/using-design-system/SKILL.md": "8adc614ad072cfa2503c510ca3cea5b49debf12f4b47626302e9d24f6c67838a",
+        "registry/registry.json": "78dfcc7ee2fd3b9d3f57f4599b6b245b4f8e097564eba192abbb1fe021e14795",
+        "skills/using-design-system/SKILL.md": "7365dc5fa9bfa4ff2d8379762f1e3eb2d0de04c14b7d6a50bf37599ee33080af",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "a4cd7d5c0ed4f4cf7a6be258c716e31d7099dff7",
-      "outcome": "no-change",
-      "reason": "A prop rename, a disabled menu item style and a wording correction add no task, skill or remaining work to the planning records.",
+      "head": "084bfd9c51fb562e79dc115b565010aaf45d43b5",
+      "outcome": "updated",
+      "reason": "Added the 2026-12-30 batch entry to skill_spec.md; domain_map.yaml and skill_tree.yaml scope is unchanged.",
       "evidence": [
-        "registry/components/selection-bar.tsx: SelectionBarMenuItem color and data-disabled:opacity-50",
-        "docs/contexts/design-rules.md Triggers: one verb and at most one noun",
-        "skills/using-design-system/SKILL.md SelectionBar rule"
+        "_artifacts/skill_spec.md Coverage and batch history"
       ]
     },
     "source:.github/workflows/ci.yml": {

@@ -1,5 +1,11 @@
+import type { Popover as BasePopover } from "@base-ui/react/popover"
 import type { Tooltip as BaseTooltip } from "@base-ui/react/tooltip"
 import type {
+  RichTooltip,
+  RichTooltipContent,
+  RichTooltipDescription,
+  RichTooltipTitle,
+  RichTooltipTrigger,
   Tooltip,
   TooltipContent,
   TooltipShortcut,
@@ -14,6 +20,7 @@ import {
 } from "../item-docs.ts"
 import { TooltipIconButton } from "./tooltip-icon-button.tsx"
 import { TooltipMenuTrigger } from "./tooltip-menu-trigger.tsx"
+import { TooltipRich } from "./tooltip-rich.tsx"
 import { TooltipShortcutExample } from "./tooltip-shortcut.tsx"
 
 export const tooltipSources = import.meta.glob<string>("./*.tsx", {
@@ -23,6 +30,7 @@ export const tooltipSources = import.meta.glob<string>("./*.tsx", {
 })
 
 const reference = "https://base-ui.com/react/components/tooltip#api-reference"
+const popoverReference = "https://base-ui.com/react/components/popover#api-reference"
 
 export const tooltipDocs: ComponentDocs = {
   kind: "component",
@@ -38,7 +46,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"`,
   <TooltipContent shortcut="Space">Peek</TooltipContent>
 </Tooltip>`,
     description:
-      "Put one on every icon-only control. Give the trigger an aria-label with the tooltip's words and aria-keyshortcuts with its key, so screen readers and touch users get both.",
+      "Put one on every icon-only control that runs an action, with an aria-label of its words and aria-keyshortcuts of its key. For a title, text and a link, put RichTooltip with useRichTooltip on a control with no action.",
   },
   composition: {
     name: "Tooltip",
@@ -52,6 +60,23 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"`,
       },
     ],
   },
+  alsoComposes: [
+    {
+      name: "RichTooltip",
+      item: null,
+      children: [
+        { name: "RichTooltipTrigger", item: null, children: [] },
+        {
+          name: "RichTooltipContent",
+          item: null,
+          children: [
+            { name: "RichTooltipTitle", item: null, children: [] },
+            { name: "RichTooltipDescription", item: null, children: [] },
+          ],
+        },
+      ],
+    },
+  ],
   examples: [
     {
       name: "tooltip-icon-button",
@@ -74,6 +99,13 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"`,
         "Use when the button opens a menu; the tooltip stays closed while the menu is open.",
       Preview: TooltipMenuTrigger,
       source: requireSource(tooltipSources, "./tooltip-menu-trigger.tsx"),
+    },
+    {
+      name: "tooltip-rich",
+      title: "Rich",
+      description: "Use for a title, text and a link or action; also install use-rich-tooltip.",
+      Preview: TooltipRich,
+      source: requireSource(tooltipSources, "./tooltip-rich.tsx"),
     },
   ],
   api: [
@@ -105,6 +137,39 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"`,
         keys: { type: "string", required: true, default: null },
         render: renderProp,
       } satisfies ApiTable<typeof TooltipShortcut, "kbd">,
+    },
+    {
+      kind: "part",
+      name: "RichTooltip",
+      spreads: { label: "Base UI Popover.Root", href: popoverReference },
+      props: {} satisfies ApiTable<typeof RichTooltip, typeof BasePopover.Root>,
+    },
+    {
+      kind: "part",
+      name: "RichTooltipTrigger",
+      spreads: { label: "Base UI Popover.Trigger", href: popoverReference },
+      props: {} satisfies ApiTable<typeof RichTooltipTrigger, typeof BasePopover.Trigger>,
+    },
+    {
+      kind: "part",
+      name: "RichTooltipContent",
+      spreads: { label: "Base UI Popover.Popup", href: popoverReference },
+      props: {
+        align: { type: '"start" | "center" | "end"', required: false, default: '"center"' },
+        side: { type: '"top" | "bottom" | "left" | "right"', required: false, default: '"top"' },
+      } satisfies ApiTable<typeof RichTooltipContent, typeof BasePopover.Popup>,
+    },
+    {
+      kind: "part",
+      name: "RichTooltipTitle",
+      spreads: { label: "Base UI Popover.Title", href: popoverReference },
+      props: {} satisfies ApiTable<typeof RichTooltipTitle, typeof BasePopover.Title>,
+    },
+    {
+      kind: "part",
+      name: "RichTooltipDescription",
+      spreads: { label: "Base UI Popover.Description", href: popoverReference },
+      props: {} satisfies ApiTable<typeof RichTooltipDescription, typeof BasePopover.Description>,
     },
   ],
 }
