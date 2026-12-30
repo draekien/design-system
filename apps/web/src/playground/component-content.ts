@@ -21,6 +21,9 @@ import { listSpecification } from "../components/list/list.specifications.tsx"
 import { meterAccessibility } from "../components/meter/meter.accessibility.tsx"
 import { meterGuidelines } from "../components/meter/meter.guidelines.tsx"
 import { meterSpecification } from "../components/meter/meter.specifications.tsx"
+import { relativeTimeAccessibility } from "../components/relative-time/relative-time.accessibility.tsx"
+import { relativeTimeGuidelines } from "../components/relative-time/relative-time.guidelines.tsx"
+import { relativeTimeSpecification } from "../components/relative-time/relative-time.specifications.tsx"
 import type { Specification } from "../components/specification.ts"
 import { statusAccessibility } from "../components/status/status.accessibility.tsx"
 import { statusGuidelines } from "../components/status/status.guidelines.tsx"
@@ -86,5 +89,10 @@ export const sectionContent: Readonly<
     specifications: meterSpecification,
     guidelines: meterGuidelines,
     accessibility: meterAccessibility,
+  },
+  "relative-time": {
+    specifications: relativeTimeSpecification,
+    guidelines: relativeTimeGuidelines,
+    accessibility: relativeTimeAccessibility,
   },
 }

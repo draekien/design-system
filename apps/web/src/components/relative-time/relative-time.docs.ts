@@ -3,14 +3,31 @@ import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "..
 import { RelativeTimeLocale } from "./relative-time-locale.tsx"
 import { RelativeTimeRanges } from "./relative-time-ranges.tsx"
 
-const sources = import.meta.glob<string>("./*.tsx", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+const sources = import.meta.glob<string>(
+  [
+    "./*.tsx",
+    "!./*.test.tsx",
+    "!./*.specifications.tsx",
+    "!./*.guidelines.tsx",
+    "!./*.accessibility.tsx",
+  ],
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }
+)
 
 export const relativeTimeDocs: ComponentDocs = {
   kind: "component",
+  summary: [
+    { term: "Units", detail: "minutes, hours, days, weeks, months and years" },
+    { term: "Past and future", detail: "written as ago or in" },
+    { term: "Fixed now", detail: "you pass it, so server and browser agree" },
+    { term: "Locale", detail: "en unless you pass one" },
+    { term: "Narrow form", detail: "in a ButtonAddon or an abbreviated list, table or card fact" },
+    { term: "Machine readable", detail: "the exact moment stays in the datetime attribute" },
+  ],
   usage: {
     imports: `import { RelativeTime } from "@/components/relative-time"`,
     code: `<RelativeTime dateTime="2026-10-15T09:12:00Z" now="2026-10-15T11:12:00Z" />`,
