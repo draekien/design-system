@@ -1,3 +1,4 @@
+import { lockups } from "../lockups/lockups.ts"
 import {
   generalRules,
   rankingRules,
@@ -5,38 +6,15 @@ import {
   rulesIntro,
   sourceRules,
 } from "../playground/design-rules.ts"
-import {
-  type Block,
-  intro,
-  outro,
-  type Segment,
-  steps,
-} from "../playground/getting-started-content.ts"
+import { type Block, intro, outro, steps } from "../playground/getting-started-content.ts"
 import { scales, seedCss, seedDescription, seedMarkup } from "../playground/page-prose.ts"
 import { requireRegistryItem, tokensItemName, usageText } from "../playground/registry-items.ts"
 import { themeModes, themeValues } from "../playground/theme-css.ts"
 import { presetNames } from "../playground/theme-store.ts"
 import { changes, install } from "./docs.ts"
 import { blocks, document, fence, list, table } from "./format.ts"
-import { itemHref, markdownHref, siteBase } from "./links.ts"
-
-function segment(value: Segment): string {
-  if (typeof value === "string") {
-    return value
-  }
-  switch (value.kind) {
-    case "external":
-      return `[${value.label}](${value.href})`
-    case "page":
-      return `[${value.label}](${value.to === "/playground" ? `${siteBase}/llms.txt` : markdownHref(value.to)})`
-    case "component":
-      return `[${value.label}](${itemHref(value.name)})`
-  }
-}
-
-function sentence(text: ReadonlyArray<Segment>): string {
-  return text.map(segment).join("")
-}
+import { markdownHref } from "./links.ts"
+import { sentence } from "./segments.ts"
 
 function body(content: ReadonlyArray<Block>): string {
   return blocks(
@@ -78,7 +56,9 @@ export function rules(): string {
     "## Where the rules come from",
     list(sourceRules),
     "## Rules for every surface",
-    list(generalRules)
+    list(generalRules),
+    "## Rules for each lockup",
+    list(lockups.map((lockup) => `[${lockup.title}](${markdownHref(lockup.page)})`))
   )
 }
 
@@ -92,6 +72,7 @@ export function tokens(): string {
     usageText(item.docs),
     install(item),
     "## Values",
+    `[Change them in the theme settings](${markdownHref("/playground/theme")})`,
     table(
       ["Token", ...themeModes.map(({ label }) => label)],
       [...values.dark.keys()].map((name) => [

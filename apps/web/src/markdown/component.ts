@@ -6,7 +6,11 @@ import { verdictWord } from "../components/guideline.ts"
 import type { ApiPart } from "../components/item-docs.ts"
 import { usedIn } from "../lockups/lockups.ts"
 import { sectionContent } from "../playground/component-content.ts"
-import { type ComponentSection, sectionLabel } from "../playground/component-sections.ts"
+import {
+  type ComponentSection,
+  componentSections,
+  sectionLabel,
+} from "../playground/component-sections.ts"
 import { componentSpecimens } from "../playground/component-specimens.tsx"
 import { measure } from "../playground/contrast-measure.ts"
 import { overviewExamples } from "../playground/overview-examples.ts"
@@ -53,7 +57,14 @@ export function overview(item: RegistryItem): string {
               (lockup) => `[${lockup.title}](${markdownHref(lockup.page)}): ${lockup.description}`
             )
           )
-        )
+        ),
+    "## Pages",
+    list(
+      componentSections(item.name).map(
+        (name) =>
+          `[${sectionLabel[name]}](${markdownHref(`/playground/components/${item.name}/${name}`)})`
+      )
+    )
   )
 }
 
@@ -131,7 +142,12 @@ function specifications(item: RegistryItem): ReadonlyArray<string | null> {
     color: [
       table(
         [specification.colorColumn ?? "Variant", "Container", "Label", "Border"],
-        (color ?? []).map((row) => [row.name, row.container, row.label, row.border])
+        (color ?? []).map(({ name, container, label, border }) => [
+          name,
+          container ?? "none",
+          label ?? "none",
+          border ?? "none",
+        ])
       ),
     ],
     states: [

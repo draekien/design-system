@@ -1,3 +1,4 @@
+import { popoverCardDescription } from "../experiments/popover-card-story.ts"
 import { lockups } from "../lockups/lockups.ts"
 import { componentSections, sectionLabel } from "../playground/component-sections.ts"
 import {
@@ -15,14 +16,22 @@ import { itemPage } from "./item.ts"
 import { markdownHref } from "./links.ts"
 import { lockupPage } from "./lockup.ts"
 import { sourcePage } from "./lockup-source.ts"
+import { overviewPage, popoverCardPage, themePage } from "./site-pages.ts"
 
-type Page = { path: string; title: string; description: string | null; render: () => string }
+type Page = {
+  path: string
+  title: string
+  description: string | null
+  listed: boolean
+  render: () => string
+}
 
 function hookOrLib(folder: string, items: ReadonlyArray<RegistryItem>): ReadonlyArray<Page> {
   return items.map((item) => ({
     path: `/playground/${folder}/${item.name}`,
     title: item.title,
     description: item.description,
+    listed: true,
     render: () => itemPage(item),
   }))
 }
@@ -32,13 +41,34 @@ export const markdownGroups: ReadonlyArray<{ title: string; pages: ReadonlyArray
     title: "Foundations",
     pages: [
       {
+        path: "/playground",
+        title: "Overview",
+        description: null,
+        listed: true,
+        render: overviewPage,
+      },
+      {
         path: "/playground/getting-started",
         title: "Getting started",
         description: null,
+        listed: true,
         render: gettingStarted,
       },
-      { path: "/playground/rules", title: "Rules", description: null, render: rules },
-      { path: "/playground/tokens", title: "Tokens", description: null, render: tokens },
+      { path: "/playground/rules", title: "Rules", description: null, listed: true, render: rules },
+      {
+        path: "/playground/theme",
+        title: "Theme",
+        description: null,
+        listed: true,
+        render: themePage,
+      },
+      {
+        path: "/playground/tokens",
+        title: "Tokens",
+        description: null,
+        listed: true,
+        render: tokens,
+      },
     ],
   },
   {
@@ -48,12 +78,14 @@ export const markdownGroups: ReadonlyArray<{ title: string; pages: ReadonlyArray
         path: `/playground/components/${item.name}`,
         title: item.title,
         description: item.description,
+        listed: true,
         render: () => overview(item),
       },
       ...componentSections(item.name).map((name) => ({
         path: `/playground/components/${item.name}/${name}`,
         title: `${item.title} ${sectionLabel[name].toLowerCase()}`,
         description: null,
+        listed: false,
         render: () => section(item, name),
       })),
     ]),
@@ -66,8 +98,21 @@ export const markdownGroups: ReadonlyArray<{ title: string; pages: ReadonlyArray
       path: lockup.page,
       title: lockup.title,
       description: lockup.description,
+      listed: true,
       render: () => lockupPage(lockup),
     })),
+  },
+  {
+    title: "Experiments",
+    pages: [
+      {
+        path: "/playground/experiments/popover-card",
+        title: "Popover card",
+        description: popoverCardDescription,
+        listed: true,
+        render: popoverCardPage,
+      },
+    ],
   },
 ]
 
@@ -77,10 +122,12 @@ function llmsIndex(): string {
     ...markdownGroups.flatMap(({ title, pages }) => [
       `## ${title}`,
       list(
-        pages.map(({ path, title, description }) => {
-          const link = `[${title}](${markdownHref(path)})`
-          return description === null ? link : `${link}: ${description}`
-        })
+        pages
+          .filter((page) => page.listed)
+          .map(({ path, title, description }) => {
+            const link = `[${title}](${markdownHref(path)})`
+            return description === null ? link : `${link}: ${description}`
+          })
       ),
     ])
   )

@@ -1,5 +1,5 @@
 import { blocks, codeBlock, document, list } from "./format.ts"
-import { fixtureRoot, linkedImports, sourcePagePath } from "./imports.ts"
+import { fixtureRoot, linkedImports, lockupLinks, sourcePagePath } from "./imports.ts"
 import { siteBase } from "./links.ts"
 
 const files = import.meta.glob<string>(
@@ -35,15 +35,10 @@ function sourceLinks(paths: ReadonlyArray<string>): string {
 }
 
 export function sourceSection(main: MainSource, examples: ReadonlyArray<SourceFile>): string {
-  const shown = new Set(examples.map(({ path }) => path))
-  const imported = examples.flatMap(({ path, code }) => linkedImports(path, code))
-  const linked = new Set(
-    [...(main.path === null ? [] : [main.path]), ...imported].filter((path) => !shown.has(path))
-  )
   return blocks(
     "## Source",
     main.path === null ? codeBlock(main.code) : null,
-    sourceLinks([...linked])
+    sourceLinks(lockupLinks(main.path, examples))
   )
 }
 

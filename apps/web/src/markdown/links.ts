@@ -15,7 +15,5 @@ const itemFolder: Readonly<Partial<Record<RegistryItem["type"], string>>> = {
 
 export function itemHref(name: string): string {
   const folder = itemFolder[requireRegistryItem(name).type]
-  return markdownHref(
-    folder === undefined ? `/playground/${name}` : `/playground/${folder}/${name}`
-  )
+  return markdownHref(folder === undefined ? "/playground/tokens" : `/playground/${folder}/${name}`)
 }

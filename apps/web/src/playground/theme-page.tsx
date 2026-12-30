@@ -6,9 +6,11 @@ import { Button } from "@/components/button.tsx"
 import { cn } from "@/lib/cn.ts"
 import { CanvasFrame } from "./canvas-frame.tsx"
 import { ColorToken } from "./color-token.tsx"
+import { NoteText } from "./note-text.tsx"
+import { themeIntro, themeTokensNote } from "./playground-content.ts"
 import { Segmented } from "./playground-controls.tsx"
 import { playgroundSearch } from "./playground-search.ts"
-import { focusRing, inlineCode, segmentItem } from "./playground-styles.ts"
+import { focusRing, segmentItem } from "./playground-styles.ts"
 import { SeedControls } from "./seed-controls.tsx"
 import {
   isColorValue,
@@ -140,12 +142,8 @@ export function ThemePage(): React.ReactElement {
     <div className="mx-auto grid max-w-[100rem] grid-cols-[minmax(0,1fr)] gap-8 px-5 py-8 sm:px-8 lg:py-10 2xl:grid-cols-[minmax(0,36rem)_minmax(0,1fr)] 2xl:gap-x-10">
       <div className="max-w-2xl">
         <h1 className="font-semibold text-3xl tracking-[-0.03em] [font-stretch:108%]">Theme</h1>
-        <p className="mt-2 text-pretty text-muted-foreground leading-relaxed">
-          Pick a seed colour, a mood and a hover tint, pick a colour for any token, or paste the CSS
-          variables from your app's{" "}
-          <code className={cn(inlineCode, "text-foreground")}>globals.css</code>, to see every
-          component in your theme. This whole site uses it until you reset it. It is stored in this
-          browser.
+        <p className="mt-2 text-pretty text-muted-foreground leading-relaxed [&_code]:text-foreground">
+          <NoteText text={themeIntro} />
         </p>
 
         <section aria-labelledby={seedId} className="mt-7 flex flex-col gap-2">
@@ -171,10 +169,7 @@ export function ThemePage(): React.ReactElement {
               {usesDefaultTheme(theme) ? "Using the default theme" : "Using your theme"}
             </span>
           </div>
-          <p className="text-pretty text-muted-foreground text-xs">
-            Values are the default theme's. A value you change replaces the one the seed, mood and
-            hover tint derive.
-          </p>
+          <p className="text-pretty text-muted-foreground text-xs">{themeTokensNote}</p>
           <table className="w-full table-fixed border-separate border-spacing-0 rounded-xl border bg-card">
             <thead>
               <tr className="text-left text-muted-foreground text-xs">

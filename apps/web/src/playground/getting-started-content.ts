@@ -10,7 +10,11 @@ import {
 export type Segment =
   | string
   | { kind: "external"; label: string; href: string; nowrap: boolean }
-  | { kind: "page"; label: string; to: "/playground" | "/playground/rules" }
+  | {
+      kind: "page"
+      label: string
+      to: "/playground" | "/playground/getting-started" | "/playground/rules" | "/playground/tokens"
+    }
   | { kind: "component"; label: string; name: string }
 
 export type Block =

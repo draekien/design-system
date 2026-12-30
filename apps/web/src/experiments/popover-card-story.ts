@@ -1,5 +1,8 @@
 import type { Story } from "../playground/rule-notes.tsx"
 
+export const popoverCardDescription =
+  "For a card about one value that opens on press and holds the actions on it."
+
 export const popoverCardStory = {
   who: "Anyone working on a record who needs something from one of its people",
   situation:

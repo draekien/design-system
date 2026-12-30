@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn.ts"
 import { recordListLockup } from "../lockups/lockups.ts"
 import { CanvasFrame } from "./canvas-frame.tsx"
 import { ItemPageLink } from "./item-page-link.tsx"
+import { featuredData, featuredStates, overviewIntro, registryIntro } from "./playground-content.ts"
 import { CopyButton } from "./playground-controls.tsx"
 import { playgroundSearch } from "./playground-search.ts"
 import { focusRing, textLink } from "./playground-styles.ts"
@@ -17,6 +18,7 @@ import {
   type RegistryItem,
   registryItems,
 } from "./registry-items.ts"
+import { Segments } from "./segments.tsx"
 import { usePlaygroundTheme, usesDefaultTheme } from "./theme-store.ts"
 
 const previewSearch = playgroundSearch.parse({})
@@ -44,12 +46,7 @@ export function PlaygroundIndex(): React.ReactElement {
           Playground
         </h1>
         <p className="mt-2 text-pretty text-muted-foreground leading-relaxed">
-          Try each lockup in every state, at phone to desktop widths, with a mouse or touch, in your
-          own theme. Read the{" "}
-          <Link to="/playground/rules" className={textLink}>
-            rules
-          </Link>{" "}
-          every component follows.
+          <Segments text={overviewIntro} />
         </p>
       </header>
 
@@ -69,9 +66,9 @@ export function PlaygroundIndex(): React.ReactElement {
                 {recordListLockup.components.map((item) => item.name).join(", ")}
               </dd>
               <dt className="text-muted-foreground">States</dt>
-              <dd>Loaded, loading, partial, error, no permission</dd>
+              <dd>{featuredStates}</dd>
               <dt className="text-muted-foreground">Data</dt>
-              <dd>Sample records, or random records</dd>
+              <dd>{featuredData}</dd>
             </dl>
             <ButtonLink
               render={<Link to="/playground/lockups/record-list" />}
@@ -107,15 +104,7 @@ export function PlaygroundIndex(): React.ReactElement {
             Registry items
           </h2>
           <p className="mt-1 text-pretty text-muted-foreground text-sm leading-relaxed">
-            Install{" "}
-            <Link to="/playground/tokens" className={textLink}>
-              tokens
-            </Link>{" "}
-            once before your first component.{" "}
-            <Link to="/playground/getting-started" className={textLink}>
-              Getting started
-            </Link>{" "}
-            covers every step. Hooks hold behaviour, and install with or without the components.
+            <Segments text={registryIntro} />
           </p>
         </div>
         {itemGroups.map((group) => (

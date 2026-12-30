@@ -26,11 +26,12 @@ import { listCode } from "../lockups/record-list/list-code.ts"
 import { recordListLockupDocs } from "../lockups/record-list/record-list.docs.ts"
 import { recordListRules } from "../lockups/record-list/record-list-rules.ts"
 import { summaryCardDocs } from "../lockups/summary-card/summary-card.docs.ts"
-import { groupRules, servesLabel, visitsLabel } from "../playground/rule-groups.ts"
 import type { Rule } from "../playground/rule-notes.tsx"
 import { composition, examples, usage } from "./docs.ts"
-import { document, list, table } from "./format.ts"
+import { document } from "./format.ts"
+import { lockupMain } from "./lockup-mains.ts"
 import { type MainSource, sourceFile, sourceSection } from "./lockup-source.ts"
+import { rulesSection, storySection } from "./story.ts"
 
 const content: Readonly<
   Record<
@@ -38,7 +39,6 @@ const content: Readonly<
     | {
         docs: LockupDocs
         rules: ReadonlyArray<Rule<string>>
-        main: () => MainSource
       }
     | undefined
   >
@@ -46,61 +46,52 @@ const content: Readonly<
   "comparison-table": {
     docs: comparisonTableLockupDocs,
     rules: comparisonTableRules,
-    main: () => sourceFile("lockups/comparison-table/table-lockup.tsx"),
   },
   "details-panel": {
     docs: detailsPanelLockupDocs,
     rules: detailsPanelRules,
-    main: () => sourceFile("lockups/details-panel/details-panel.tsx"),
   },
   "label-picker": {
     docs: labelPickerDocs,
     rules: labelPickerRules,
-    main: () => sourceFile("lockups/label-picker/label-picker.tsx"),
   },
   "metric-card": {
     docs: metricCardDocs,
     rules: metricCardRules,
-    main: () => sourceFile("lockups/metric-card/metric-card.tsx"),
   },
   "notification-settings": {
     docs: notificationSettingsDocs,
     rules: notificationSettingsRules,
-    main: () => sourceFile("lockups/notification-settings/notification-settings.tsx"),
   },
   "people-panel": {
     docs: peoplePanelLockupDocs,
     rules: peoplePanelRules,
-    main: () => sourceFile("lockups/people-panel/people-panel.tsx"),
   },
   "profile-card": {
     docs: profileCardDocs,
     rules: profileCardRules,
-    main: () => sourceFile("lockups/profile-card/profile-card.tsx"),
   },
   "record-card": {
     docs: recordCardDocs,
     rules: recordCardRules,
-    main: () => sourceFile("lockups/record-card/record-card.tsx"),
   },
   "record-labels": {
     docs: recordLabelsLockupDocs,
     rules: recordLabelsRules,
-    main: () => sourceFile("lockups/record-labels/label-list.tsx"),
   },
   "record-list": {
     docs: recordListLockupDocs,
     rules: recordListRules,
-    main: () => ({
-      path: null,
-      code: listCode(recordsDataset, new Set()),
-    }),
   },
   "summary-card": {
     docs: summaryCardDocs,
     rules: summaryCardRules,
-    main: () => sourceFile("lockups/summary-card/summary-card.tsx"),
   },
+}
+
+function mainSource(name: string): MainSource {
+  const path = lockupMain(name)
+  return path === null ? { path, code: listCode(recordsDataset, new Set()) } : sourceFile(path)
 }
 
 export function lockupPage({ name, title, description, story }: Lockup): string {
@@ -108,36 +99,22 @@ export function lockupPage({ name, title, description, story }: Lockup): string 
   if (written === undefined) {
     throw new Error(`No docs and rules for the ${name} lockup in markdown/lockup.ts.`)
   }
-  const { docs, rules, main } = written
+  const { docs, rules } = written
   return document(
     `# ${title}`,
     description,
-    "## Story",
-    list([
-      `Who: ${story.who}`,
-      `Situation: ${story.situation}`,
-      `Primary action: ${story.primaryAction.action}`,
-      `Never needs: ${story.neverNeeds.join("; ")}`,
-    ]),
-    table(
-      ["Goal", "Brought by"],
-      story.goals.map(({ goal, visits }) => [goal, visitsLabel[visits]])
-    ),
+    storySection(story),
     usage(docs.usage),
     "## Composition",
     composition(docs.composition),
     examples(docs.examples),
     sourceSection(
-      main(),
+      mainSource(name),
       docs.examples.map((example) => ({
         path: `lockups/${name}/${example.name}.tsx`,
         code: example.source,
       }))
     ),
-    "## Rules",
-    ...groupRules(rules, story).flatMap((group) => [
-      `### ${servesLabel(group.serves)}`,
-      list(group.rules.map(({ rule }) => rule)),
-    ])
+    rulesSection(rules, story)
   )
 }
