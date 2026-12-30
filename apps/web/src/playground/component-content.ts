@@ -36,6 +36,9 @@ import { previewCardSpecification } from "../components/preview-card/preview-car
 import { relativeTimeAccessibility } from "../components/relative-time/relative-time.accessibility.tsx"
 import { relativeTimeGuidelines } from "../components/relative-time/relative-time.guidelines.tsx"
 import { relativeTimeSpecification } from "../components/relative-time/relative-time.specifications.tsx"
+import { selectionBarAccessibility } from "../components/selection-bar/selection-bar.accessibility.tsx"
+import { selectionBarGuidelines } from "../components/selection-bar/selection-bar.guidelines.tsx"
+import { selectionBarSpecification } from "../components/selection-bar/selection-bar.specifications.tsx"
 import type { Specification } from "../components/specification.ts"
 import { spinnerAccessibility } from "../components/spinner/spinner.accessibility.tsx"
 import { spinnerGuidelines } from "../components/spinner/spinner.guidelines.tsx"
@@ -158,5 +161,10 @@ export const sectionContent: Readonly<
     specifications: toastSpecification,
     guidelines: toastGuidelines,
     accessibility: toastAccessibility,
+  },
+  "selection-bar": {
+    specifications: selectionBarSpecification,
+    guidelines: selectionBarGuidelines,
+    accessibility: selectionBarAccessibility,
   },
 }

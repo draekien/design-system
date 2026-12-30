@@ -34,6 +34,7 @@ export const sectionPresence: SectionPresence = {
   spinner: ["specifications", "guidelines", "accessibility"],
   switch: ["specifications", "guidelines", "accessibility"],
   toast: ["specifications", "guidelines", "accessibility"],
+  "selection-bar": ["specifications", "guidelines", "accessibility"],
 }
 
 /** The tabs a component's page has after Overview: each section it has content for, then Code and Changelog. */
