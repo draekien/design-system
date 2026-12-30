@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-31",
+    "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0. Under a disabled root, a trigger with `disabled={false}` no longer opens the tooltip."
+  },
+  {
     "date": "2026-12-30",
     "description": "Docs: Tooltip's JSDoc says it opens at once on keyboard focus and only hover waits 300ms, which is what it already did. Its JSDoc uses American spelling."
   },

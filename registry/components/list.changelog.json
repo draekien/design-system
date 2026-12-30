@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-31",
+    "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0."
+  },
+  {
     "date": "2026-12-30",
     "description": "Fixed: ListGroupAdd draws its 2px outline on keyboard focus. The ListRowName JSDoc says the name names the row's checkbox, peek button and action, and that ListRowLink is named by all its content; the JSDoc uses American spelling."
   },

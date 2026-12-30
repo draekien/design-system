@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-31",
+    "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0."
+  },
+  {
     "date": "2026-12-30",
     "description": "A link or button bullet is at least 24px wide so one that draws only an icon meets the minimum hit area."
   },

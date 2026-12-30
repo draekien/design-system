@@ -711,7 +711,7 @@
       "title": "List",
       "description": "A list of records the user scans for one that needs action, with one tab stop, keyboard selection, a floating peek card and collapsible groups.",
       "dependencies": [
-        "@base-ui/react@1.8.0"
+        "@base-ui/react@1.10.0"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -739,7 +739,7 @@
       "title": "Table",
       "description": "A table replacing shadcn/ui's Table, with sorting, child and group rows, selection, pinned columns, three densities and a card layout.",
       "dependencies": [
-        "@base-ui/react@1.8.0"
+        "@base-ui/react@1.10.0"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -766,7 +766,7 @@
       "title": "Status",
       "description": "A state shown as a shape-coded dot and its name, with an optional line of detail.",
       "dependencies": [
-        "@base-ui/react@1.8.0"
+        "@base-ui/react@1.10.0"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -790,7 +790,7 @@
       "title": "Avatar",
       "description": "One person or team drawn as a picture or initials, and a group of avatars that spread apart on hover.",
       "dependencies": [
-        "@base-ui/react@1.8.0"
+        "@base-ui/react@1.10.0"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -815,7 +815,7 @@
       "title": "Bullet",
       "description": "One fact on one line, an icon or avatar beside a label, that can render as the trigger or link that opens more.",
       "dependencies": [
-        "@base-ui/react@1.8.0"
+        "@base-ui/react@1.10.0"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -839,7 +839,7 @@
       "title": "Entity",
       "description": "A person, team or organization drawn as its initials or picture, then its name and an optional description.",
       "dependencies": [
-        "@base-ui/react@1.8.0"
+        "@base-ui/react@1.10.0"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -864,7 +864,7 @@
       "title": "Figure",
       "description": "A number the user compares down a list, formatted with Intl.NumberFormat, with a compact short form.",
       "dependencies": [
-        "@base-ui/react@1.8.0"
+        "@base-ui/react@1.10.0"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -888,7 +888,7 @@
       "title": "Meter",
       "description": "A bar and value for a measurement within a known range, such as how much of an invoice is paid.",
       "dependencies": [
-        "@base-ui/react@1.8.0"
+        "@base-ui/react@1.10.0"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -912,7 +912,7 @@
       "title": "Relative time",
       "description": "A moment stated relative to a reference time, such as \"2 hours ago\", with a narrow form for abbreviated rows.",
       "dependencies": [
-        "@base-ui/react@1.8.0"
+        "@base-ui/react@1.10.0"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -936,7 +936,7 @@
       "title": "Preview card",
       "description": "A hover card that shows more about one value already on screen, such as a person or a stage, opening after a short delay.",
       "dependencies": [
-        "@base-ui/react@1.8.0"
+        "@base-ui/react@1.10.0"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -961,7 +961,7 @@
       "title": "Tooltip",
       "description": "Names an icon-only control's action and key in a small label, or holds a title, text and a link in a rich one.",
       "dependencies": [
-        "@base-ui/react@1.8.0"
+        "@base-ui/react@1.10.0"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -985,7 +985,7 @@
       "title": "Card",
       "description": "A bordered container for one record or figure: a subject, an aside for a change or actions, facts, and a description that opens in place.",
       "dependencies": [
-        "@base-ui/react@1.8.0"
+        "@base-ui/react@1.10.0"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -1088,7 +1088,7 @@
       "title": "Checkbox",
       "description": "A checkbox with checked, mixed, invalid, disabled and read-only states, built on Base UI Checkbox.",
       "dependencies": [
-        "@base-ui/react@1.8.0"
+        "@base-ui/react@1.10.0"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -1112,7 +1112,7 @@
       "title": "Chip",
       "description": "One value of a property that holds several, such as a label, with an optional icon, filter segments or remove button, or as a toggle.",
       "dependencies": [
-        "@base-ui/react@1.8.0",
+        "@base-ui/react@1.10.0",
         "class-variance-authority@0.7.1"
       ],
       "registryDependencies": [
@@ -1140,7 +1140,7 @@
       "title": "Spinner",
       "description": "A turning ring that shows work is in progress, such as a setting saving.",
       "dependencies": [
-        "@base-ui/react@1.8.0"
+        "@base-ui/react@1.10.0"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -1164,7 +1164,7 @@
       "title": "Switch",
       "description": "A switch for one setting that saves as soon as it is pressed, built on Base UI Switch.",
       "dependencies": [
-        "@base-ui/react@1.8.0"
+        "@base-ui/react@1.10.0"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -1189,7 +1189,7 @@
       "title": "Toast",
       "description": "A stack of short messages in a corner of the screen, each marked info, success, warning or error, built on Base UI Toast.",
       "dependencies": [
-        "@base-ui/react@1.8.0"
+        "@base-ui/react@1.10.0"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -1214,7 +1214,7 @@
       "title": "Selection Bar",
       "description": "The bar shown while records are selected: their count, at most two actions, a menu and Clear.",
       "dependencies": [
-        "@base-ui/react@1.8.0"
+        "@base-ui/react@1.10.0"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -1240,7 +1240,7 @@
       "title": "Button",
       "description": "A button for one action, ranked by variant and color, with a loading bar and an addon beside its label.",
       "dependencies": [
-        "@base-ui/react@1.8.0",
+        "@base-ui/react@1.10.0",
         "class-variance-authority@0.7.1"
       ],
       "registryDependencies": [

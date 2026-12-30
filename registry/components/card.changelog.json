@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-31",
+    "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0."
+  },
+  {
+    "date": "2026-12-31",
     "description": "CardLink has 1px of bottom padding, so it is at least 24px high with its bottom border."
   },
   {

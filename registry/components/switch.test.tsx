@@ -70,6 +70,18 @@ describe("Switch", () => {
     expect(screen.getByRole("switch").querySelector('[data-slot="switch-lock"]')).toBeNull()
   })
 
+  it("takes its name from aria-label rather than the label around it", () => {
+    render(
+      // biome-ignore lint/a11y/noLabelWithoutControl: Switch renders the control
+      <label>
+        <Switch aria-label="Watch lease.pdf" />
+        lease.pdf
+      </label>
+    )
+
+    expect(screen.getByRole("switch", { name: "Watch lease.pdf" })).toBeDefined()
+  })
+
   it("takes its name from a Field label, not from its On or Off", () => {
     render(
       <Field.Root>

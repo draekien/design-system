@@ -9,7 +9,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@base-ui/react": "1.8.0",
+    "@base-ui/react": "1.10.0",
     "@fontsource-variable/mona-sans": "5.3.0",
     "@hugeicons/core-free-icons": "4.3.5",
     "@hugeicons/react": "1.1.10",
