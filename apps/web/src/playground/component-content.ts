@@ -7,6 +7,9 @@ import { listAccessibility } from "../components/list/list.accessibility.tsx"
 import { listGuidelines } from "../components/list/list.guidelines.tsx"
 import { listSpecification } from "../components/list/list.specifications.tsx"
 import type { Specification } from "../components/specification.ts"
+import { statusAccessibility } from "../components/status/status.accessibility.tsx"
+import { statusGuidelines } from "../components/status/status.guidelines.tsx"
+import { statusSpecification } from "../components/status/status.specifications.tsx"
 import { tableAccessibility } from "../components/table/table.accessibility.tsx"
 import { tableGuidelines } from "../components/table/table.guidelines.tsx"
 import { tableSpecification } from "../components/table/table.specifications.tsx"
@@ -38,5 +41,10 @@ export const sectionContent: Readonly<
     specifications: tableSpecification,
     guidelines: tableGuidelines,
     accessibility: tableAccessibility,
+  },
+  status: {
+    specifications: statusSpecification,
+    guidelines: statusGuidelines,
+    accessibility: statusAccessibility,
   },
 }
