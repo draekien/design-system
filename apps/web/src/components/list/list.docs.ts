@@ -37,11 +37,20 @@ import { ListGroups } from "./list-groups.tsx"
 import { ListMissing } from "./list-missing.tsx"
 import { ListNarrow } from "./list-narrow.tsx"
 
-const sources = import.meta.glob<string>("./*.tsx", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+const sources = import.meta.glob<string>(
+  [
+    "./*.tsx",
+    "!./*.test.tsx",
+    "!./*.specifications.tsx",
+    "!./*.guidelines.tsx",
+    "!./*.accessibility.tsx",
+  ],
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }
+)
 
 const li = { label: "<li>", href: null }
 const span = { label: "<span>", href: null }
@@ -52,11 +61,26 @@ const narrowProp = {
   required: false,
   default: '"keep"',
   description:
-    "How the part behaves when the list is narrow: keep draws it in full, abbreviate swaps it for its short form below 768px, hide also removes it below 640px.",
+    "How the part behaves when the list is narrow: keep draws it in full, abbreviate swaps it for its short form when the list is under 768px wide, hide also removes it under 640px. Both widths are the list's own, not the screen's.",
 } as const
 
 export const listDocs: ComponentDocs = {
   kind: "component",
+  summary: [
+    { term: "Row", detail: "the subject, up to eight facts and a link to the record's page" },
+    {
+      term: "Controls",
+      detail: "a checkbox, a peek button and one action, shown on hover or focus",
+    },
+    { term: "Groups", detail: "a pinned header with a count; collapsible, never nested" },
+    { term: "Keyboard", detail: "one tab stop and arrow keys once useList is wired" },
+    {
+      term: "Narrow",
+      detail:
+        "facts, IDs and media can shorten or hide, by the width of the list, not of the screen",
+    },
+    { term: "Loading", detail: "placeholder rows built from the same parts" },
+  ],
   usage: {
     imports: `import {
   List,

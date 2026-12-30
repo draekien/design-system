@@ -15,10 +15,14 @@ import { ColorSwatch } from "./color-token.tsx"
 import { NoteText } from "./note-text.tsx"
 import { PageSection } from "./playground-controls.tsx"
 import {
+  colorHeads,
+  colorName,
+  colorOf,
   type SpecificationSectionId,
   specificationNav,
   tokensOf,
   tokenValue,
+  tokenVariable,
   variantTableId,
   variantTableTitle,
 } from "./specification-nav.ts"
@@ -108,19 +112,20 @@ function Code({
 const absent = <span className="text-muted-foreground">—</span>
 
 function colorToken(className: string | null): React.ReactNode {
-  if (className === null) {
-    return "none"
+  if (className === null || className === "inherits") {
+    return colorName(className)
   }
-  if (className === "inherits") {
-    return className
-  }
-  const token = className.replace(/^(bg|text|border)-/, "")
+  const { token, opacity } = colorOf(className)
+  const value =
+    opacity === undefined
+      ? `var(--${token})`
+      : `color-mix(in oklab, var(--${token}) ${opacity}%, transparent)`
   return (
     <span className="inline-flex items-baseline gap-related">
       <span data-swatch={token} className="flex self-center">
-        <ColorSwatch value={`var(--${token})`} className="size-3 rounded-full" />
+        <ColorSwatch value={value} className="size-3 rounded-full" />
       </span>
-      <Code className="whitespace-nowrap">{token}</Code>
+      <Code className="whitespace-nowrap">{colorName(className)}</Code>
     </span>
   )
 }
@@ -193,7 +198,7 @@ function contentFor(
       <DocTable
         caption="Color"
         compared
-        columns={[colorColumn, "Container", "Label", "Border"]}
+        columns={[colorColumn, ...colorHeads(specification)]}
         rows={color.map((row) => ({
           key: row.name,
           cells: [
@@ -210,7 +215,14 @@ function contentFor(
   }
   if (states !== undefined) {
     sections.states = (
-      <ul className="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-related">
+      <ul
+        className={cn(
+          "grid gap-related",
+          specification.wideStates === true
+            ? "grid-cols-[repeat(auto-fill,minmax(min(100%,20rem),1fr))]"
+            : "grid-cols-[repeat(auto-fill,minmax(11rem,1fr))]"
+        )}
+      >
         {states.map(({ name, change, Specimen }) => (
           <li key={name} className="flex flex-col gap-1 rounded-lg border bg-card p-3">
             <div inert className="flex min-h-14 items-center justify-center">
@@ -233,7 +245,7 @@ function contentFor(
         caption="Measurements"
         compared
         numeric
-        columns={["Size", ...measurements.columns]}
+        columns={[measurements.heading ?? "Size", ...measurements.columns]}
         rows={measurements.rows.map((row) => ({
           key: row.name,
           cells: [
@@ -251,7 +263,7 @@ function contentFor(
         columns={["Token", "Value"]}
         rows={Object.entries(tokens).map(([name, token]) => ({
           key: name,
-          cells: [<Code key="name">{name}</Code>, tokenValue(token)],
+          cells: [<Code key="name">{tokenVariable(item, name)}</Code>, tokenValue(token)],
         }))}
       />
     )

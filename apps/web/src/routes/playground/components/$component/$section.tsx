@@ -97,7 +97,7 @@ function SectionRoute() {
       return <PageBody>{null}</PageBody>
     }
     return (
-      <PageBody rail={<PageNav sections={accessibilityNav} />}>
+      <PageBody rail={<PageNav sections={accessibilityNav(accessibility)} />}>
         <AccessibilitySections accessibility={accessibility} />
       </PageBody>
     )

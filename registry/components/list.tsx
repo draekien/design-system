@@ -371,7 +371,7 @@ export function ListRowLink({
 /** Props for a row part. */
 export type ListRowPartProps = useRender.ComponentProps<"span">
 
-/** Props for a row part whose narrow behaviour the caller chooses. */
+/** Props for a row part whose narrow behavior the caller chooses. */
 export type ListRowNarrowPartProps = ListRowPartProps & {
   narrow?: ListRowNarrow
 }
@@ -504,7 +504,10 @@ export function ListRowMedia(props: ListRowMediaProps): React.ReactElement {
   )
 }
 
-/** The item's name, which is the row's accessible name; it is never hidden on a narrow list. */
+/**
+ * The item's name, which names the row's checkbox, peek button and action; `ListRowLink` is named by
+ * all its content. It is never hidden on a narrow list.
+ */
 export function ListRowName(props: ListRowPartProps): React.ReactElement {
   const row = useRowContext("ListRowName")
   return usePart(
@@ -823,7 +826,7 @@ export function ListGroupAdd({
             "aria-keyshortcuts": shortcut,
             className: cn(
               peekClass,
-              "cursor-pointer text-muted-foreground opacity-0 outline-none transition-colors hover:bg-state-active hover:text-foreground focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:opacity-100 group-hover/list-row:opacity-100 group-has-[[data-slot=list-group-trigger]:focus-visible]/list-row:opacity-100",
+              "cursor-pointer text-muted-foreground opacity-0 outline-none transition-colors hover:bg-state-active hover:text-foreground outline-ring focus-visible:opacity-100 focus-visible:outline-solid focus-visible:outline-2 pointer-coarse:opacity-100 group-hover/list-row:opacity-100 group-has-[[data-slot=list-group-trigger]:focus-visible]/list-row:opacity-100",
               className
             ),
           },

@@ -18,6 +18,6 @@ export function measure({ term, foreground, background }: ContrastPair): string 
     const value = contrastRatio(colourOf(theme, foreground), colourOf(theme, background))
     return `${value.toFixed(2)}:1 ${theme}`
   })
-  const needed = term === "Label" ? "4.5:1" : "3:1"
+  const needed = term === "Label" || term === "Text" ? "4.5:1" : "3:1"
   return `${term} ${ratios.join(", ")}, needs ${needed}`
 }
