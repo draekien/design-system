@@ -3,7 +3,15 @@
   "extends": ["//"],
   "tasks": {
     "test": {
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/README.md"]
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/README.md", "$TURBO_ROOT$/turbo.json"]
+    },
+    "test:a11y": {
+      "dependsOn": ["build"],
+      "env": ["CI", "A11Y_SHARD"]
+    },
+    "test:layout": {
+      "dependsOn": ["build"],
+      "env": ["CI"]
     }
   }
 }
