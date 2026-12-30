@@ -14,6 +14,9 @@ import { cardSpecification } from "../components/card/card.specifications.tsx"
 import { checkboxAccessibility } from "../components/checkbox/checkbox.accessibility.tsx"
 import { checkboxGuidelines } from "../components/checkbox/checkbox.guidelines.tsx"
 import { checkboxSpecification } from "../components/checkbox/checkbox.specifications.tsx"
+import { chipAccessibility } from "../components/chip/chip.accessibility.tsx"
+import { chipGuidelines } from "../components/chip/chip.guidelines.tsx"
+import { chipSpecification } from "../components/chip/chip.specifications.tsx"
 import { entityAccessibility } from "../components/entity/entity.accessibility.tsx"
 import { entityGuidelines } from "../components/entity/entity.guidelines.tsx"
 import { entitySpecification } from "../components/entity/entity.specifications.tsx"
@@ -126,5 +129,10 @@ export const sectionContent: Readonly<
     specifications: checkboxSpecification,
     guidelines: checkboxGuidelines,
     accessibility: checkboxAccessibility,
+  },
+  chip: {
+    specifications: chipSpecification,
+    guidelines: chipGuidelines,
+    accessibility: chipAccessibility,
   },
 }
