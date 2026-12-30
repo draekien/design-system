@@ -12,7 +12,10 @@ function FailedSave(): React.ReactElement {
       timeout: 0,
       actionProps: {
         children: "Try again",
-        onClick: () => manager.close(id),
+        onClick: () => {
+          manager.close(id)
+          manager.add({ type: "success", title: "Turned on emails when someone comments" })
+        },
       },
     })
   }
