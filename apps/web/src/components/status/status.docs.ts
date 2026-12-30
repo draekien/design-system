@@ -3,16 +3,39 @@ import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "..
 import { StatusInRow } from "./status-in-row.tsx"
 import { StatusWithDescription } from "./status-with-description.tsx"
 
-const sources = import.meta.glob<string>("./*.tsx", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+const sources = import.meta.glob<string>(
+  [
+    "./*.tsx",
+    "!./*.test.tsx",
+    "!./*.specifications.tsx",
+    "!./*.guidelines.tsx",
+    "!./*.accessibility.tsx",
+  ],
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }
+)
 
 const span = { label: "<span>", href: null }
 
 export const statusDocs: ComponentDocs = {
   kind: "component",
+  summary: [
+    { term: "Parts", detail: "a dot, a name and an optional one-line description" },
+    { term: "Three fills", detail: "none (a dashed ring), half and full" },
+    {
+      term: "Color",
+      detail: "no status color; an empty dot is muted, the others take the text color",
+    },
+    {
+      term: "Dot alone",
+      detail: "in ListRowMedia, and in a list, table or card part abbreviated on a narrow width",
+    },
+    { term: "Narrow", detail: "the description truncates before the name" },
+    { term: "Screen readers", detail: "the dot is hidden, so the name states the state" },
+  ],
   usage: {
     imports: `import { Status, StatusMedia, StatusName } from "@/components/status"`,
     code: `<Status>
