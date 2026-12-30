@@ -13,7 +13,7 @@ export function CheckboxInvalid(): React.ReactElement {
       </span>
       <div className="min-h-lh">
         <Field.Error match={!accepted} className="text-destructive">
-          Tick the box to send the invoice.
+          Check the box to send the invoice.
         </Field.Error>
       </div>
     </Field.Root>

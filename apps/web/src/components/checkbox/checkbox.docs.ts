@@ -5,14 +5,31 @@ import { CheckboxField } from "./checkbox-field.tsx"
 import { CheckboxInvalid } from "./checkbox-invalid.tsx"
 import { CheckboxStates } from "./checkbox-states.tsx"
 
-export const checkboxSources = import.meta.glob<string>("./*.tsx", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+export const checkboxSources = import.meta.glob<string>(
+  [
+    "./*.tsx",
+    "!./*.test.tsx",
+    "!./*.specifications.tsx",
+    "!./*.guidelines.tsx",
+    "!./*.accessibility.tsx",
+  ],
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }
+)
 
 export const checkboxDocs: ComponentDocs = {
   kind: "component",
+  summary: [
+    { term: "Values", detail: "unchecked, checked or mixed, set with checked and indeterminate" },
+    { term: "Size", detail: "a 16px box with a 24px hit area, 44px on a touch screen" },
+    { term: "Name", detail: "none built in; add a Field.Label, a label or aria-label" },
+    { term: "Errors", detail: "aria-invalid draws a red edge on an unchecked box only" },
+    { term: "Locked", detail: "disabled dims the box; read-only keeps full opacity and focus" },
+    { term: "Forms", detail: "Space toggles it and Enter submits the form" },
+  ],
   usage: {
     imports: `import { Field } from "@base-ui/react/field"
 import { Checkbox } from "@/components/checkbox"`,
@@ -21,7 +38,7 @@ import { Checkbox } from "@/components/checkbox"`,
   <Field.Label>Email me a weekly summary</Field.Label>
 </Field.Root>`,
     description:
-      "Name every checkbox with a label. Show an invalid box with a Field.Error that says what is wrong.",
+      "Name every checkbox. Show an invalid box with a Field.Error that says what is wrong.",
   },
   composition: {
     name: "Checkbox",
