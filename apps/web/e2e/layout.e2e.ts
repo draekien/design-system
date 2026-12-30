@@ -508,7 +508,7 @@ it("serves a component's Code path directly and no page for an address that is n
   await page.goto("/playground/components/button/code", { waitUntil: "networkidle" })
   await expect(page.getByRole("heading", { name: "API Reference" })).toBeVisible()
 
-  await page.goto("/playground/components/card/accessibility", { waitUntil: "networkidle" })
+  await page.goto("/playground/components/card/tokens", { waitUntil: "networkidle" })
   const missing = page.getByText("Card has no page at this address.")
   await expect(missing).toBeVisible()
   const title = await page.getByRole("heading", { level: 1 }).boundingBox()

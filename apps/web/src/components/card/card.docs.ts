@@ -22,11 +22,20 @@ import { CardRecord } from "./card-record.tsx"
 import { CardTray } from "./card-tray.tsx"
 import { CardTypeset } from "./card-typeset.tsx"
 
-export const cardSources = import.meta.glob<string>(["./*.tsx", "!./*.test.tsx"], {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+export const cardSources = import.meta.glob<string>(
+  [
+    "./*.tsx",
+    "!./*.test.tsx",
+    "!./*.specifications.tsx",
+    "!./*.guidelines.tsx",
+    "!./*.accessibility.tsx",
+  ],
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }
+)
 
 const icon = {
   type: "ReactNode",
@@ -36,6 +45,15 @@ const icon = {
 
 export const cardDocs: ComponentDocs = {
   kind: "component",
+  summary: [
+    { term: "Holds", detail: "one record or one figure" },
+    { term: "Link", detail: "CardLink in the name covers the whole card" },
+    { term: "Facts", detail: "in a row (the default), labelled or as bullets" },
+    { term: "Actions", detail: "in CardAside, shown on hover or focus, and always on touch" },
+    { term: "Picture", detail: "a picture, an empty box with its reason, or a generated cover" },
+    { term: "Person", detail: "an Avatar in CardSubject crops the cover to 3:1" },
+    { term: "Narrow", detail: "facts can abbreviate or hide as the card narrows" },
+  ],
   usage: {
     imports: `import {
   Card,

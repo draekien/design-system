@@ -28,6 +28,7 @@ export const sectionPresence: SectionPresence = {
   "relative-time": ["specifications", "guidelines", "accessibility"],
   "preview-card": ["specifications", "guidelines", "accessibility"],
   tooltip: ["specifications", "guidelines", "accessibility"],
+  card: ["specifications", "guidelines", "accessibility"],
 }
 
 /** The tabs a component's page has after Overview: each section it has content for, then Code and Changelog. */
