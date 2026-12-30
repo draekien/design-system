@@ -30,6 +30,7 @@ export const sectionPresence: SectionPresence = {
   tooltip: ["specifications", "guidelines", "accessibility"],
   card: ["specifications", "guidelines", "accessibility"],
   checkbox: ["specifications", "guidelines", "accessibility"],
+  chip: ["specifications", "guidelines", "accessibility"],
 }
 
 /** The tabs a component's page has after Overview: each section it has content for, then Code and Changelog. */

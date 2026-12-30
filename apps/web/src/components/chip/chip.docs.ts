@@ -23,14 +23,31 @@ import { ChipMediaExample } from "./chip-media.tsx"
 import { ChipRemovable } from "./chip-removable.tsx"
 import { ChipToggle } from "./chip-toggle.tsx"
 
-export const chipSources = import.meta.glob<string>("./*.tsx", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+export const chipSources = import.meta.glob<string>(
+  [
+    "./*.tsx",
+    "!./*.test.tsx",
+    "!./*.specifications.tsx",
+    "!./*.guidelines.tsx",
+    "!./*.accessibility.tsx",
+  ],
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }
+)
 
 export const chipDocs: ComponentDocs = {
   kind: "component",
+  summary: [
+    { term: "Two shapes", detail: "pill (the default) and badge" },
+    { term: "Parts", detail: "ChipName, ChipMedia, ChipSegment and ChipAction" },
+    { term: "Overflow", detail: "ChipMore counts the values a run does not draw" },
+    { term: "Toggle", detail: "a badge chip rendered as a Base UI Toggle" },
+    { term: "Filter", detail: "ChipSegment parts for the operator and value" },
+    { term: "Size", detail: "24px high; a long name truncates" },
+  ],
   usage: {
     imports: `import { Chip, ChipMore, ChipName } from "@/components/chip"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card"`,
@@ -47,7 +64,7 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
   <ChipMore values={["Audit", "Compliance"]} noun={{ one: "label", other: "labels" }} />
 </span>`,
     description:
-      "End a run of chips with a ChipMore for the rest. Every chip shows its word, never a colour alone.",
+      "End a run of chips with a ChipMore for the rest. Every chip shows its word, never a color alone.",
   },
   composition: {
     name: "Chip",

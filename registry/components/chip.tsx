@@ -38,7 +38,7 @@ export type ChipProps = useRender.ComponentProps<"span"> & {
  *
  * Render a badge chip as a Base UI `Toggle`, `shape="badge" render={<Toggle value="owner" />}`, for a
  * choice that is on or off. Give it a `ChipMedia` icon that changes with the state, such as an eye
- * and a struck-through eye, so the state is never colour alone, and put a run of them in a
+ * and a struck-through eye, so the state is never color alone, and put a run of them in a
  * `ToggleGroup` with `multiple`.
  */
 export function Chip({
@@ -74,7 +74,7 @@ export function ChipName({
 
 /**
  * One icon, or an `Avatar` for a person, before the `ChipName`. It is hidden from screen readers:
- * the name says what the value is. Never a colour dot alone.
+ * the name says what the value is. Never a color dot alone.
  */
 export function ChipMedia({
   render,
