@@ -28,7 +28,7 @@ export function Entity({
 
 /**
  * An `Avatar` holding the entity's initials, or an `AvatarImage` and an `AvatarFallback`. Pass
- * `shape="square"` for a team or organisation. Hidden from screen readers, so `EntityName` carries
+ * `shape="square"` for a team or organization. Hidden from screen readers, so `EntityName` carries
  * the name.
  */
 export function EntityMedia({ size = "lg", className, ...props }: AvatarProps): React.ReactElement {

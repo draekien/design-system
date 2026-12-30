@@ -55,7 +55,7 @@ export function EntitySentence(): React.ReactElement {
       Only{" "}
       <NameChip
         name="Mira Okafor"
-        initials="MO"
+        initials="M"
         shape="circle"
         href="https://example.com/people/mo"
         fact={{ label: "Role", value: "Security lead" }}
@@ -63,7 +63,7 @@ export function EntitySentence(): React.ReactElement {
       , the record's owner, can change its priority. Ask{" "}
       <NameChip
         name="Security team"
-        initials="ST"
+        initials="S"
         shape="square"
         href="https://example.com/teams/security"
         fact={{ label: "Members", value: "6 members" }}

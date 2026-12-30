@@ -837,7 +837,7 @@
       "name": "entity",
       "type": "registry:ui",
       "title": "Entity",
-      "description": "A person, team or organisation drawn as its initials or picture, then its name and an optional description.",
+      "description": "A person, team or organization drawn as its initials or picture, then its name and an optional description.",
       "dependencies": [
         "@base-ui/react@1.8.0"
       ],

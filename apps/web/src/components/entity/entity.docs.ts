@@ -6,16 +6,36 @@ import { EntityPicture } from "./entity-picture.tsx"
 import { EntitySentence } from "./entity-sentence.tsx"
 import { EntityTruncation } from "./entity-truncation.tsx"
 
-const sources = import.meta.glob<string>("./*.tsx", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+const sources = import.meta.glob<string>(
+  [
+    "./*.tsx",
+    "!./*.test.tsx",
+    "!./*.specifications.tsx",
+    "!./*.guidelines.tsx",
+    "!./*.accessibility.tsx",
+  ],
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }
+)
 
 const span = { label: "<span>", href: null }
 
 export const entityDocs: ComponentDocs = {
   kind: "component",
+  summary: [
+    { term: "Parts", detail: "an avatar, a name and an optional one-line description" },
+    { term: "Media", detail: "initials, a picture or a gradient drawn from a seed" },
+    { term: "Two shapes", detail: "a circle for a person, a square for a team or organization" },
+    {
+      term: "Media alone",
+      detail: "in ListRowMedia, and in a list, table or card part abbreviated on a narrow width",
+    },
+    { term: "Narrow", detail: "the description truncates before the name" },
+    { term: "Screen readers", detail: "the media is hidden, so the name names the entity" },
+  ],
   usage: {
     imports: `import { Entity, EntityMedia, EntityName } from "@/components/entity"`,
     code: `<Entity>
