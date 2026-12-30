@@ -11,6 +11,9 @@ import { buttonSpecification } from "../components/button/button.specifications.
 import { cardAccessibility } from "../components/card/card.accessibility.tsx"
 import { cardGuidelines } from "../components/card/card.guidelines.tsx"
 import { cardSpecification } from "../components/card/card.specifications.tsx"
+import { checkboxAccessibility } from "../components/checkbox/checkbox.accessibility.tsx"
+import { checkboxGuidelines } from "../components/checkbox/checkbox.guidelines.tsx"
+import { checkboxSpecification } from "../components/checkbox/checkbox.specifications.tsx"
 import { entityAccessibility } from "../components/entity/entity.accessibility.tsx"
 import { entityGuidelines } from "../components/entity/entity.guidelines.tsx"
 import { entitySpecification } from "../components/entity/entity.specifications.tsx"
@@ -118,5 +121,10 @@ export const sectionContent: Readonly<
     specifications: cardSpecification,
     guidelines: cardGuidelines,
     accessibility: cardAccessibility,
+  },
+  checkbox: {
+    specifications: checkboxSpecification,
+    guidelines: checkboxGuidelines,
+    accessibility: checkboxAccessibility,
   },
 }
