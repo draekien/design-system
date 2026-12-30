@@ -755,7 +755,7 @@
           "target": "@components/table.tsx"
         }
       ],
-      "docs": "Install tokens first, use-sort for sorting, and use-treegrid for selection, peek, expanded rows and the keyboard model. Table holds TableCaption, then TableHeader, TableBody and TableFooter of TableRow with TableHead and TableCell. Put a TableSortButton in each sortable column's TableHead. You sort the rows and render peek yourself. Put a row's action in TableRowAction in its last cell, with a label and an icon; put more actions in a menu it triggers. Mark a column's head and cells alike with narrow and pinned. Set layout to content and give cells a label when each row is read on its own. Set --table-surface to the colour behind a table with pinned columns. Playground: https://design-system.wpei.me/playground/components/table",
+      "docs": "Install tokens first, use-sort for sorting, and use-treegrid for selection, peek, expanded rows and the keyboard model. Table holds TableCaption, then TableHeader, TableBody and TableFooter of TableRow with TableHead and TableCell. Put a TableSortButton in each sortable column's TableHead. You sort the rows and render peek yourself. Put a row's action in TableRowAction in its last cell, with a label and an icon; put more actions in a menu it triggers. Mark a column's head and cells alike with narrow and pinned. Set layout to content and give cells a label when each row is read on its own. Set --table-surface to the color behind a table with pinned columns. Playground: https://design-system.wpei.me/playground/components/table",
       "meta": {
         "critiqued": "2026-12-24"
       }
