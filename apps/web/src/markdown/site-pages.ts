@@ -48,7 +48,6 @@ export function themePage(): string {
     "# Theme",
     "The theme page sets a seed colour, a mood, a hover tint and any colour token for this site, stored in the reader's browser.",
     `Default values of every token: [Tokens](${markdownHref("/playground/tokens")}).`,
-    "The default theme's CSS variables:",
     "## CSS variables",
     fence("css", siteThemeCss)
   )
