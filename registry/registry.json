@@ -1153,7 +1153,7 @@
           "target": "@components/spinner.tsx"
         }
       ],
-      "docs": "Install tokens first. Replaces shadcn/ui's Spinner; unlike it, this one is hidden from screen readers, so state the work beside it in a status region that stays mounted, or set aria-busy on the region the work changes. Set its size with className; it draws in the current text colour. Playground: https://design-system.wpei.me/playground/components/spinner",
+      "docs": "Install tokens first. Replaces shadcn/ui's Spinner; unlike it, this one is hidden from screen readers, so state the work beside it in a status region that stays mounted, or set aria-busy on the region the work changes. Set its size with className; it draws in the current text color. Playground: https://design-system.wpei.me/playground/components/spinner",
       "meta": {
         "critiqued": "2026-12-13"
       }

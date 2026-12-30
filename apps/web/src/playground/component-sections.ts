@@ -31,6 +31,7 @@ export const sectionPresence: SectionPresence = {
   card: ["specifications", "guidelines", "accessibility"],
   checkbox: ["specifications", "guidelines", "accessibility"],
   chip: ["specifications", "guidelines", "accessibility"],
+  spinner: ["specifications", "guidelines", "accessibility"],
 }
 
 /** The tabs a component's page has after Overview: each section it has content for, then Code and Changelog. */
