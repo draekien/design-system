@@ -11,7 +11,7 @@ import { savePlaygroundTheme, usePlaygroundTheme } from "./playground/theme-stor
 
 function isSampleLink(event: React.MouseEvent): boolean {
   const anchor = event.target instanceof Element ? event.target.closest("a") : null
-  return anchor?.hostname.endsWith("example.com") === true
+  return anchor?.hostname === "example.com"
 }
 
 export function HomeTheme(): React.ReactElement {
