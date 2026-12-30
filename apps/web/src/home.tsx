@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router"
 import * as React from "react"
 import { ButtonLink } from "@/components/button.tsx"
-import { useDarkScope } from "./dark-scope.ts"
 import { HomeAgent } from "./home-agent.tsx"
 import { HomeRules } from "./home-rules.tsx"
 import { Mark } from "./mark.tsx"
@@ -18,45 +17,36 @@ const navLink = "border-transparent text-sm"
 
 export function Home(): React.ReactElement {
   const installTitleId = React.useId()
-  const darkScope = useDarkScope()
   return (
     <div className="flex min-h-svh flex-col">
-      <div {...darkScope} className="dark bg-background text-foreground">
-        <header className="mx-auto flex min-h-20 w-full max-w-7xl flex-wrap items-center px-5 py-2 sm:px-10 lg:px-16">
-          <a
-            href="https://wpei.me"
-            className="-m-2 inline-flex items-center gap-3 rounded-md p-2 focus-visible:outline-2 focus-visible:outline-ring"
-          >
-            <Mark className="h-5 w-auto text-primary" />
-            <span className="sr-only">William Pei</span>
-          </a>
-          <Wordmark />
-          <nav aria-label="Site" className="ml-auto flex gap-section">
-            <ButtonLink
-              variant="inline"
-              className={navLink}
-              render={<Link to="/playground/rules" />}
-            >
-              Rules
-            </ButtonLink>
-            <ButtonLink variant="inline" className={navLink} href={repositoryUrl}>
-              GitHub
-            </ButtonLink>
-          </nav>
-          <SiteThemeStatus className="min-w-0 justify-end pl-section empty:pl-0 data-message:basis-full" />
-        </header>
+      <header className="mx-auto flex min-h-20 w-full max-w-7xl flex-wrap items-center px-5 py-2 sm:px-10 lg:px-16">
         <a
-          href={`#${installSectionId}`}
-          className="focus-ring sr-only rounded-sm focus:not-sr-only"
+          href="https://wpei.me"
+          className="-m-2 inline-flex items-center gap-3 rounded-md p-2 focus-visible:outline-2 focus-visible:outline-ring"
         >
-          Skip to install
+          <Mark className="h-5 w-auto text-primary" />
+          <span className="sr-only">William Pei</span>
         </a>
-      </div>
+        <Wordmark />
+        <nav aria-label="Site" className="ml-auto flex gap-section">
+          <ButtonLink variant="inline" className={navLink} render={<Link to="/playground/rules" />}>
+            Rules
+          </ButtonLink>
+          <ButtonLink variant="inline" className={navLink} href={repositoryUrl}>
+            GitHub
+          </ButtonLink>
+        </nav>
+        <SiteThemeStatus className="min-w-0 justify-end pl-section empty:pl-0 data-message:basis-full" />
+      </header>
+      <a
+        href={`#${installSectionId}`}
+        className="focus-ring sr-only self-start rounded-sm focus:not-sr-only"
+      >
+        Skip to install
+      </a>
 
       <main>
-        <div {...darkScope} className="dark bg-background text-foreground">
-          <HomeRules />
-        </div>
+        <HomeRules />
         <React.Suspense fallback={<div className="min-h-svh bg-primary" />}>
           <HomeTheme />
         </React.Suspense>
