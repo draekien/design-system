@@ -116,7 +116,7 @@ export function CardAside({
     <div
       className={cn(
         "flex min-h-hit-min min-w-0 max-w-(--card-aside-max) items-center justify-end",
-        "[&>a]:inline-flex [&>a]:min-h-hit-min [&>a]:whitespace-nowrap [&>a]:text-xs [&>a]:items-center [&>a]:rounded-sm [&>a]:font-medium [&>a]:hover:underline [&>a]:hover:underline-offset-2 [&>a]:focus-visible:outline-2 [&>a]:focus-visible:outline-ring"
+        "[&>a]:relative [&>a]:inline-flex [&>a]:whitespace-nowrap [&>a]:text-xs [&>a]:items-center [&>a]:font-medium [&>a]:border-transparent [&>a]:border-b [&>a]:hover:border-current [&>a]:after:absolute [&>a]:after:inset-x-0 [&>a]:after:top-1/2 [&>a]:after:h-hit-min [&>a]:after:-translate-y-1/2 pointer-coarse:[&>a]:after:h-hit-coarse [&>a]:focus-visible:outline-2 [&>a]:focus-visible:outline-ring"
       )}
     >
       {children}
@@ -607,9 +607,11 @@ function DescriptionWithMore({
             <span className="truncate group-data-open/more:whitespace-normal">{children}</span>
             <Collapsible.Trigger
               aria-describedby={nameId}
-              className="relative z-raised -mb-2 inline-flex min-h-hit-min min-w-hit-min shrink-0 cursor-pointer items-start justify-center rounded-sm font-medium text-foreground underline decoration-foreground/25 underline-offset-2 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-ring group-data-open/more:ms-related pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:-top-3.5 pointer-coarse:after:bottom-0"
+              className="group/trigger relative z-raised -mb-2 inline-flex min-h-hit-min min-w-hit-min shrink-0 cursor-pointer items-start justify-center rounded-sm font-medium text-foreground focus-visible:outline-2 focus-visible:outline-ring group-data-open/more:ms-related pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:-top-3.5 pointer-coarse:after:bottom-0"
             >
-              {open ? "less" : "more"}
+              <span className="border-current/30 border-b group-hover/trigger:border-current">
+                {open ? "less" : "more"}
+              </span>
             </Collapsible.Trigger>
           </>
         ),
@@ -651,7 +653,7 @@ export function CardLink({
     props: mergeProps<"a">(
       {
         className: cn(
-          "outline-hidden after:absolute after:inset-0 after:rounded-lg hover:underline hover:underline-offset-2",
+          "border-transparent border-b outline-hidden after:absolute after:inset-0 after:rounded-lg hover:border-current",
           className
         ),
       },

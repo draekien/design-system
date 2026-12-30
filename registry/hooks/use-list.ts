@@ -471,9 +471,15 @@ export function useListPeek(list: ListInstance): ListPeekStateProps {
   useStoreValue(core.expansion ?? silentSource, () => core.expansion?.getExpandedValues() ?? null)
   const [anchor, setAnchor] = React.useState<Element | null>(null)
 
-  useIsoLayoutEffect(() => {
-    const row = peekValue === null ? null : core.findRow(peekValue)
-    setAnchor(row)
+  function findAnchor() {
+    setAnchor(peekValue === null ? null : core.findRow(peekValue))
+  }
+
+  useIsoLayoutEffect(findAnchor)
+  React.useEffect(() => {
+    if (anchor === null && peekValue !== null) {
+      findAnchor()
+    }
   })
 
   return {

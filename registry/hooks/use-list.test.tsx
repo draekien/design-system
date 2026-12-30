@@ -932,6 +932,12 @@ describe("useList states", () => {
     ).not.toContain("X")
   })
 
+  it("opens the peek on first render for a default peek value", async () => {
+    render(<Records withPeekCard defaultPeekValue="REC-103" />)
+
+    expect(await screen.findByRole("link", { name: "Open REC-103" })).toBeTruthy()
+  })
+
   it("shows every group's rows and keeps its header a plain focus target without an expansion", async () => {
     const user = userEvent.setup()
     render(<Groups without={["expansion"]} onAdd={vi.fn()} />)
