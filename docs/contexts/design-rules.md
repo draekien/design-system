@@ -253,6 +253,8 @@ An icon-only trigger takes neither a hold nor a confirm: where a text-labelled t
 
 Never stack one check on another: when a dialog or a popover checks intent, its buttons, and the control that opens it, take neither a hold nor a confirm. This is this design system's own decision. Stories: pending-changes.
 
+Every button inside a dialog or a modal, and inside a popover that checks intent, is a ghost button; a destructive action is a ghost destructive button. This is this design system's own decision. Stories: pending-changes.
+
 ## Surfaces
 
 Stories: every story.

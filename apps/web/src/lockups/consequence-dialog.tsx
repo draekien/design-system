@@ -45,10 +45,11 @@ export function ConsequenceDialog({
             {consequence}
           </AlertDialog.Description>
           <div className="flex justify-end gap-related">
-            <AlertDialog.Close ref={cancelRef} render={<Button variant="outline" />}>
+            <AlertDialog.Close ref={cancelRef} render={<Button variant="ghost" />}>
               Cancel
             </AlertDialog.Close>
             <Button
+              variant="ghost"
               color="destructive"
               onClick={() => {
                 isConfirmed.current = true

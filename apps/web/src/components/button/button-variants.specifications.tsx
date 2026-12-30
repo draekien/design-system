@@ -46,11 +46,11 @@ export const buttonVariantTables = [
       {
         name: 'variant="outline"',
         use: "A lower rank beside a filled button",
-        Specimen: () => <Button variant="outline">Cancel</Button>,
+        Specimen: () => <Button variant="outline">Preview</Button>,
       },
       {
         name: 'variant="ghost"',
-        use: "An action in a row or a toolbar",
+        use: "An action in a dialog, a row or a toolbar",
         Specimen: () => <Button variant="ghost">Export</Button>,
       },
       {

@@ -46,7 +46,7 @@ const variants: Readonly<Record<ButtonRank, Omit<GuidelineOption, "name">>> = {
     Specimen: () => <Button variant="outline">Preview</Button>,
   },
   ghost: {
-    use: "For an action in a bar or a dense row, where an edge on every control adds clutter.",
+    use: "For an action in a dialog, or in a bar or dense row where edges add clutter.",
     Specimen: () => <Button variant="ghost">Duplicate</Button>,
   },
   destructive: {
@@ -54,7 +54,7 @@ const variants: Readonly<Record<ButtonRank, Omit<GuidelineOption, "name">>> = {
     Specimen: () => <Button color="destructive">Void invoice</Button>,
   },
   "ghost destructive": {
-    use: "For deleting, removing or voiding in a bar or a row of ghost buttons.",
+    use: "For deleting, removing or voiding in a dialog, a bar or a row of ghost buttons.",
     Specimen: () => (
       <Button variant="ghost" color="destructive">
         Remove
@@ -220,8 +220,10 @@ export const buttonGuidelines: Guidelines = [
         caption: "Answer a question with the verb, in sentence case.",
         Specimen: () => (
           <Dialog title="Discard this draft?" consequence="The 3 lines you added are lost.">
-            <Button variant="outline">Cancel</Button>
-            <Button color="destructive">Discard</Button>
+            <Button variant="ghost">Cancel</Button>
+            <Button variant="ghost" color="destructive">
+              Discard
+            </Button>
           </Dialog>
         ),
       },
@@ -230,8 +232,10 @@ export const buttonGuidelines: Guidelines = [
         caption: "Yes and No make the reader go back to the question.",
         Specimen: () => (
           <Dialog title="Discard this draft?" consequence="The 3 lines you added are lost.">
-            <Button variant="outline">No</Button>
-            <Button color="destructive">Yes</Button>
+            <Button variant="ghost">No</Button>
+            <Button variant="ghost" color="destructive">
+              Yes
+            </Button>
           </Dialog>
         ),
       },
@@ -377,7 +381,19 @@ export const buttonGuidelines: Guidelines = [
       },
       {
         verdict: "do",
-        caption: "At the end of a dialog, put Cancel first and the action last.",
+        caption: "In a dialog, make every button a ghost button.",
+        Specimen: () => (
+          <Dialog title="Void INV-2041?" consequence="The customer is told it is void.">
+            <Button variant="ghost">Cancel</Button>
+            <Button variant="ghost" color="destructive">
+              Void invoice
+            </Button>
+          </Dialog>
+        ),
+      },
+      {
+        verdict: "dont",
+        caption: "Do not fill or outline a button inside a dialog.",
         Specimen: () => (
           <Dialog title="Void INV-2041?" consequence="The customer is told it is void.">
             <Button variant="outline">Cancel</Button>
@@ -386,12 +402,26 @@ export const buttonGuidelines: Guidelines = [
         ),
       },
       {
+        verdict: "do",
+        caption: "At the end of a dialog, put Cancel first and the action last.",
+        Specimen: () => (
+          <Dialog title="Delete draft INV-2039?" consequence="The draft cannot be restored.">
+            <Button variant="ghost">Cancel</Button>
+            <Button variant="ghost" color="destructive">
+              Delete draft
+            </Button>
+          </Dialog>
+        ),
+      },
+      {
         verdict: "dont",
         caption: "The reader finishes at the last button, so Cancel there is pressed by mistake.",
         Specimen: () => (
-          <Dialog title="Void INV-2041?" consequence="The customer is told it is void.">
-            <Button color="destructive">Void invoice</Button>
-            <Button variant="outline">Cancel</Button>
+          <Dialog title="Delete draft INV-2039?" consequence="The draft cannot be restored.">
+            <Button variant="ghost" color="destructive">
+              Delete draft
+            </Button>
+            <Button variant="ghost">Cancel</Button>
           </Dialog>
         ),
       },
@@ -430,8 +460,10 @@ export const buttonGuidelines: Guidelines = [
           <Stack>
             <IconButton color="destructive" label="Delete draft" icon={Delete02Icon} />
             <Dialog title="Delete draft INV-2039?" consequence="The draft cannot be restored.">
-              <Button variant="outline">Cancel</Button>
-              <Button color="destructive">Delete draft</Button>
+              <Button variant="ghost">Cancel</Button>
+              <Button variant="ghost" color="destructive">
+                Delete draft
+              </Button>
             </Dialog>
           </Stack>
         ),
@@ -444,26 +476,6 @@ export const buttonGuidelines: Guidelines = [
             <IconButton color="destructive" label="Delete draft" icon={Delete02Icon} />
             <span className="text-muted-foreground">Draft INV-2039 deleted</span>
           </Row>
-        ),
-      },
-      {
-        verdict: "do",
-        caption: "Use a dialog when the person needs a consequence stated or has a choice.",
-        Specimen: () => (
-          <Dialog title="Close March?" consequence="No one can edit its invoices afterwards.">
-            <Button variant="outline">Cancel</Button>
-            <Button>Close March</Button>
-          </Dialog>
-        ),
-      },
-      {
-        verdict: "dont",
-        caption: "A dialog already checks intent, so a hold button inside it checks twice.",
-        Specimen: () => (
-          <Dialog title="Delete draft INV-2039?" consequence="The draft cannot be restored.">
-            <Button variant="outline">Cancel</Button>
-            <Button color="destructive">Hold to delete</Button>
-          </Dialog>
         ),
       },
       {
@@ -491,8 +503,20 @@ export const buttonGuidelines: Guidelines = [
         caption: "Asking before an action that can be undone adds a step.",
         Specimen: () => (
           <Dialog title="Archive INV-2041?" consequence="You can restore it later.">
-            <Button variant="outline">Cancel</Button>
-            <Button>Archive</Button>
+            <Button variant="ghost">Cancel</Button>
+            <Button variant="ghost">Archive</Button>
+          </Dialog>
+        ),
+      },
+      {
+        verdict: "dont",
+        caption: "A dialog already checks intent, so a hold button inside it checks twice.",
+        Specimen: () => (
+          <Dialog title="Delete draft INV-2039?" consequence="The draft cannot be restored.">
+            <Button variant="ghost">Cancel</Button>
+            <Button variant="ghost" color="destructive">
+              Hold to delete
+            </Button>
           </Dialog>
         ),
       },
