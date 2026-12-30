@@ -3,24 +3,24 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "263ee6a3e55f7e2ce0ba3971df69548b067d22a15491aaa897b3f56188704721",
+      "fingerprint": "99ddb8d6048503b05e0c0d68c2ea01064f9c5c04345843006cd4343587e7edac",
       "snapshot": {
         "DESIGN.md": "85f9e9c88e070e11e66b2e6ae2b2481876ebf9684dd1e2aa2e303db34b24abf8",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "3a3d9d45491145b68d8ffa90c7cdca42d759e6a0c86786926b769c27a5e9c6b8",
-        "registry/registry.json": "78dfcc7ee2fd3b9d3f57f4599b6b245b4f8e097564eba192abbb1fe021e14795",
+        "registry/registry.json": "94b98ded4c09c20f365a6debad1d47d6a83fee59c7bb777b779ecaa543277467",
         "skills/using-design-system/SKILL.md": "7365dc5fa9bfa4ff2d8379762f1e3eb2d0de04c14b7d6a50bf37599ee33080af",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "084bfd9c51fb562e79dc115b565010aaf45d43b5",
-      "outcome": "updated",
-      "reason": "Added when to use RichTooltip and useRichTooltip; the DESIGN.md and registry.json changes add that variant.",
+      "head": "92ed7c110401bdc8ee34af7fae86d5f60a829825",
+      "outcome": "no-change",
+      "reason": "The change edits only the table item's own docs, description or critique date, or DESIGN.md's tooltip focus timing; the skill does not state any of them.",
       "evidence": [
-        "registry/components/tooltip.tsx, registry/hooks/use-rich-tooltip.ts, DESIGN.md Tooltip section; intent validate skills passed; no fresh consumer session run"
+        "Changed: registry/registry.json at 92ed7c110401bdc8ee34af7fae86d5f60a829825"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "8749db30147465062b8e9102ea76528483b83899e874864b358fa2e1980d110a",
+      "fingerprint": "317bac05b3ef060906331b33a8827f94109a695d2339a1c9adde4fa9f1775015",
       "snapshot": {
         "DESIGN.md": "85f9e9c88e070e11e66b2e6ae2b2481876ebf9684dd1e2aa2e303db34b24abf8",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
@@ -28,15 +28,15 @@
         "_artifacts/skill_spec.md": "d8f7b1faaf8ac4e9d80a07e41b5af633bb7eeeb2d7298e30bdcf543a33aa9f0e",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "3a3d9d45491145b68d8ffa90c7cdca42d759e6a0c86786926b769c27a5e9c6b8",
-        "registry/registry.json": "78dfcc7ee2fd3b9d3f57f4599b6b245b4f8e097564eba192abbb1fe021e14795",
+        "registry/registry.json": "94b98ded4c09c20f365a6debad1d47d6a83fee59c7bb777b779ecaa543277467",
         "skills/using-design-system/SKILL.md": "7365dc5fa9bfa4ff2d8379762f1e3eb2d0de04c14b7d6a50bf37599ee33080af",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "084bfd9c51fb562e79dc115b565010aaf45d43b5",
-      "outcome": "updated",
-      "reason": "Added the 2026-12-30 batch entry to skill_spec.md; domain_map.yaml and skill_tree.yaml scope is unchanged.",
+      "head": "92ed7c110401bdc8ee34af7fae86d5f60a829825",
+      "outcome": "no-change",
+      "reason": "The change edits only the table item's own docs, description or critique date, or DESIGN.md's tooltip focus timing; the skill does not state any of them.",
       "evidence": [
-        "_artifacts/skill_spec.md Coverage and batch history"
+        "Changed: registry/registry.json at 92ed7c110401bdc8ee34af7fae86d5f60a829825"
       ]
     },
     "source:.github/workflows/ci.yml": {

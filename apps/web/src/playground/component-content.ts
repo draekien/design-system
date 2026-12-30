@@ -7,6 +7,9 @@ import { listAccessibility } from "../components/list/list.accessibility.tsx"
 import { listGuidelines } from "../components/list/list.guidelines.tsx"
 import { listSpecification } from "../components/list/list.specifications.tsx"
 import type { Specification } from "../components/specification.ts"
+import { tableAccessibility } from "../components/table/table.accessibility.tsx"
+import { tableGuidelines } from "../components/table/table.guidelines.tsx"
+import { tableSpecification } from "../components/table/table.specifications.tsx"
 
 /** What each component has written for its Specifications, Guidelines and Accessibility tabs, by item name. */
 export const sectionContent: Readonly<
@@ -30,5 +33,10 @@ export const sectionContent: Readonly<
     specifications: listSpecification,
     guidelines: listGuidelines,
     accessibility: listAccessibility,
+  },
+  table: {
+    specifications: tableSpecification,
+    guidelines: tableGuidelines,
+    accessibility: tableAccessibility,
   },
 }
