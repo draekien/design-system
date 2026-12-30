@@ -292,6 +292,9 @@ export function ComponentCode({ item }: { item: RegistryItem }): React.ReactElem
       <UsageSection docs={docs} />
       <PageSection id={sectionId.composition} title="Composition">
         <CompositionTree root={docs.composition} />
+        {docs.alsoComposes?.map((root) => (
+          <CompositionTree key={root.name} root={root} />
+        ))}
       </PageSection>
       <ApiSection docs={docs} />
     </PageBody>

@@ -378,7 +378,7 @@ Surfaces are flat, the lit button excepted (see Buttons), and separated by Hairl
 ### Shadow Vocabulary
 - **Raised** (`--z-index-raised`, 1): a control inside a card sits on this layer, above the card's full-card link, so a click on it does not follow the link. No shadow.
 - **Popover** (`--shadow-popover`: `0 1px 2px rgb(0 0 0 / 0.05), 0 10px 28px -8px rgb(0 0 0 / 0.18)`): hover cards, menus, the list peek card and the table peek panel, which also sit on the `--z-index-popover` layer (50). A toast takes the same shadow on the `--z-index-toast` layer (60), above every popover.
-- **Tooltip** (`--z-index-tooltip`, 70): a tooltip sits above every popover and toast, so the tooltip on a toast's close button or a control inside a hover card stays visible. No shadow: its Ink fill already separates it from the page.
+- **Tooltip** (`--z-index-tooltip`, 70): a tooltip sits above every popover and toast, so the tooltip on a toast's close button or a control inside a hover card stays visible. A tooltip has no shadow, because its Ink fill already separates it from the page; a rich tooltip takes the popover shadow on the same layer.
 
 ### Named Rules
 **The Flat-At-Rest Rule.** Nothing on the page casts a shadow at rest; a shadow means the layer floats and will close. A lit button's inset edges cast no shadow.
@@ -527,6 +527,7 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Content:** the action in words, such as "Peek", then its key, when it has one, in a `<kbd>` in Paper at 70%, `{spacing.related}` after the words, with no separator. A key is written in `aria-keyshortcuts` syntax and drawn as a symbol where one exists: ArrowRight as →, Escape as Esc. The words clear 18.96:1 on the fill and the key 9.33:1 (light) and 7.55:1 (dark).
 - **Naming:** every icon-only control has one. The control's `aria-label` holds the same words and its `aria-keyshortcuts` the same key, because touch and screen-reader users never see the tooltip.
 - **Closed:** a disabled control opens no tooltip, and a control whose menu, popover or dialog is open keeps its tooltip closed.
+- **Rich:** for a title, supporting text and at most one link or action, `RichTooltip` draws a `{colors.sheet}` surface with the 1px inset Hairline ring, `--shadow-popover`, `{rounded.lg}`, 12px padding, 15rem wide and capped to the available width, 4px above its trigger on the `--z-index-tooltip` layer, with no motion. The title is 14px medium, everything else 12px with the description in Muted Ink, the parts `{spacing.related}` apart. Its trigger has no action of its own, since a press or tap opens it; it also opens 300ms after hover and, with `useRichTooltip`, on keyboard focus. Tab moves into it and Esc closes it; while keyboard focus opened it, neither a press nor the pointer leaving closes it. An icon-only trigger's `aria-label` matches the title. A link or action inside a surface opened by hover and focus is this design system's own decision.
 
 ### Entity
 - **Style:** an Avatar at size `lg` (24px), initials or a picture, then the name, then an optional one-line description in Muted Ink that truncates before the name; media alone at narrow widths.

@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-30",
+    "description": "Added: RichTooltip, RichTooltipTrigger, RichTooltipContent, RichTooltipTitle and RichTooltipDescription, for a title, text and a link or action. Install use-rich-tooltip to open RichTooltip on keyboard focus."
+  },
+  {
     "date": "2026-12-24",
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },

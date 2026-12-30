@@ -76,7 +76,11 @@ describe("itemDocs", () => {
 
   it.each(allDocs)("links the composition of %s only to published items", (_name, docs) => {
     const published = registryItems.map((item) => item.name)
-    const linked = docs.kind === "lib" ? [] : linkedItems(docs.composition)
+    const roots =
+      docs.kind === "lib"
+        ? []
+        : [docs.composition, ...("alsoComposes" in docs ? (docs.alsoComposes ?? []) : [])]
+    const linked = roots.flatMap(linkedItems)
 
     expect(linked.filter((name) => !published.includes(name))).toEqual([])
   })

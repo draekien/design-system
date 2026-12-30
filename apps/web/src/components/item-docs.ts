@@ -111,6 +111,8 @@ export type ComponentDocs = {
   summary?: ReadonlyArray<{ term: string; detail: string }>
   usage: Usage
   composition: CompositionNode
+  /** Trees for parts the item exports that are not used inside `composition`. */
+  alsoComposes?: ReadonlyArray<CompositionNode>
   examples: NonEmpty<DocExample>
   api: NonEmpty<ApiPart>
 }

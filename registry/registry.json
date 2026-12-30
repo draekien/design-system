@@ -642,6 +642,22 @@
       }
     },
     {
+      "name": "use-rich-tooltip",
+      "type": "registry:hook",
+      "title": "useRichTooltip",
+      "description": "Opens a rich tooltip on keyboard focus, so Tab can reach the link or action inside it.",
+      "files": [
+        {
+          "path": "hooks/use-rich-tooltip.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Import useRichTooltip from @/hooks/use-rich-tooltip and spread root, trigger and content on RichTooltip, RichTooltipTrigger and RichTooltipContent from the tooltip item. Playground: https://design-system.wpei.me/playground/hooks/use-rich-tooltip",
+      "meta": {
+        "critiqued": null
+      }
+    },
+    {
       "name": "use-list",
       "type": "registry:hook",
       "title": "useList",
@@ -943,7 +959,7 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "Names an icon-only control's action, and its key when it has one, in a small label above the control after a short delay.",
+      "description": "Names an icon-only control's action and key in a small label, or holds a title, text and a link in a rich one.",
       "dependencies": [
         "@base-ui/react@1.8.0"
       ],
@@ -958,9 +974,9 @@
           "target": "@components/tooltip.tsx"
         }
       ],
-      "docs": "Install tokens first. Compose Tooltip, TooltipTrigger around the control, then TooltipContent holding the action, with shortcut when the control has a key. Give the trigger an aria-label matching the text and aria-keyshortcuts matching the key. Playground: https://design-system.wpei.me/playground/components/tooltip",
+      "docs": "Install tokens first, and use-rich-tooltip for RichTooltip. Compose Tooltip, TooltipTrigger around the control, then TooltipContent holding the action, with shortcut when the control has a key. Give the trigger an aria-label matching the text and aria-keyshortcuts matching the key. For a title, text and a link or action, compose RichTooltip on a trigger with no action of its own, and spread useRichTooltip on its parts so keyboard focus opens it. Playground: https://design-system.wpei.me/playground/components/tooltip",
       "meta": {
-        "critiqued": "2026-12-20"
+        "critiqued": "2026-12-30"
       }
     },
     {
