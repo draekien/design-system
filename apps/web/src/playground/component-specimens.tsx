@@ -273,7 +273,7 @@ export function MeterExample() {
 function RelativeTimePreview() {
   return (
     <div className="text-sm">
-      <RelativeTime dateTime="2026-10-15T09:12:00Z" now="2026-10-15T11:12:00Z" />
+      Updated <RelativeTime dateTime="2026-10-15T09:12:00Z" now="2026-10-15T11:12:00Z" />
     </div>
   )
 }
@@ -281,7 +281,11 @@ function RelativeTimePreview() {
 const relativeTimeCode = `import { RelativeTime } from "@/components/relative-time"
 
 export function RelativeTimeExample() {
-  return <RelativeTime dateTime="2026-10-15T09:12:00Z" now="2026-10-15T11:12:00Z" />
+  return (
+    <p className="text-sm">
+      Updated <RelativeTime dateTime="2026-10-15T09:12:00Z" now="2026-10-15T11:12:00Z" />
+    </p>
+  )
 }
 `
 
