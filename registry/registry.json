@@ -806,7 +806,7 @@
       ],
       "docs": "Install tokens first. Give an Avatar no accessible name of its own: it is hidden from screen readers, so name the person beside it or on the control around it. Pass label to an AvatarGroup rendered as a trigger. Playground: https://design-system.wpei.me/playground/components/avatar",
       "meta": {
-        "critiqued": "2026-12-20"
+        "critiqued": "2026-12-31"
       }
     },
     {
