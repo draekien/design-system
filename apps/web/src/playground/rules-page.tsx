@@ -13,7 +13,7 @@ import {
 import * as React from "react"
 import { lockups } from "../lockups/lockups.ts"
 import { factProps, recordsDataset } from "../lockups/record-list/datasets.tsx"
-import { generalRules, rankingRules, ranks, sourceRules } from "./design-rules.ts"
+import { generalRules, rankingRules, ranks, rulesIntro, sourceRules } from "./design-rules.ts"
 import { textLink } from "./playground-styles.ts"
 
 const exampleRecord = sampleRecords[0]
@@ -28,10 +28,7 @@ export function RulesPage(): React.ReactElement {
     <div className="mx-auto flex max-w-5xl flex-col gap-page px-5 py-8 sm:px-8 lg:py-10">
       <header className="max-w-2xl">
         <h1 className="font-semibold text-3xl tracking-[-0.03em] [font-stretch:108%]">Rules</h1>
-        <p className="mt-2 text-pretty text-muted-foreground leading-relaxed">
-          The rules every component follows: how information is ranked, what a surface shows and
-          hides, and how hidden information is reached.
-        </p>
+        <p className="mt-2 text-pretty text-muted-foreground leading-relaxed">{rulesIntro}</p>
       </header>
 
       <section aria-labelledby={rankingId} className="flex flex-col gap-6">

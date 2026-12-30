@@ -2,26 +2,26 @@ import { Alert02Icon, Cancel01Icon, Tick02Icon } from "@hugeicons/core-free-icon
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 import type * as React from "react"
 import { cn } from "@/lib/cn.ts"
-import type { GuidelineExample, Guidelines, Verdict } from "../components/guideline.ts"
+import {
+  type GuidelineExample,
+  type Guidelines,
+  type Verdict,
+  verdictWord,
+} from "../components/guideline.ts"
 import { PageSection } from "./playground-controls.tsx"
 
-const verdicts: Readonly<
-  Record<Verdict, { word: string; icon: IconSvgElement; frame: string; chip: string }>
-> = {
+const verdicts: Readonly<Record<Verdict, { icon: IconSvgElement; frame: string; chip: string }>> = {
   do: {
-    word: "Do",
     icon: Tick02Icon,
     frame: "border-success-foreground",
     chip: "bg-success text-success-foreground",
   },
   dont: {
-    word: "Don't",
     icon: Cancel01Icon,
     frame: "border-error-foreground border-dashed",
     chip: "bg-error text-error-foreground",
   },
   caution: {
-    word: "Caution",
     icon: Alert02Icon,
     frame: "border-warning-foreground border-dashed",
     chip: "bg-warning text-warning-foreground",
@@ -36,7 +36,7 @@ function handleSpecimenClick(event: React.MouseEvent): void {
 }
 
 function Example({ verdict, caption, Specimen }: GuidelineExample): React.ReactElement {
-  const { word, icon, frame, chip } = verdicts[verdict]
+  const { icon, frame, chip } = verdicts[verdict]
   return (
     <figure className="row-span-2 grid min-w-0 grid-rows-subgrid gap-y-2">
       <div
@@ -52,7 +52,7 @@ function Example({ verdict, caption, Specimen }: GuidelineExample): React.ReactE
           )}
         >
           <HugeiconsIcon icon={icon} size={14} strokeWidth={2} aria-hidden="true" />
-          {word}
+          {verdictWord[verdict]}
         </span>
         <div className="contents" onClickCapture={handleSpecimenClick}>
           <Specimen />

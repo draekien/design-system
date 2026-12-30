@@ -73,3 +73,6 @@ export const generalRules: ReadonlyArray<string> = [
   "Four status colours, info, success, warning and error, mark the state of a message or verdict, always beside its symbol and word; they never mark what can be acted on.",
   "Every mouse interaction has a keyboard route, and every control keeps the minimum hit area.",
 ]
+
+export const rulesIntro =
+  "The rules every component follows: how information is ranked, what a surface shows and hides, and how hidden information is reached."

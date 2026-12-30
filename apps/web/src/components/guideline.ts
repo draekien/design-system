@@ -2,6 +2,12 @@ import type * as React from "react"
 
 export type Verdict = "do" | "dont" | "caution"
 
+export const verdictWord: Readonly<Record<Verdict, string>> = {
+  do: "Do",
+  dont: "Don't",
+  caution: "Caution",
+}
+
 export type GuidelineExample = {
   verdict: Verdict
   caption: string
