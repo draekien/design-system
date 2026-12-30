@@ -269,6 +269,14 @@ While pressed, a button also draws a disk of one flat colour, which grows from t
 
 The press effect ends when the pointer leaves the button, and starts again if the pointer comes back while still held, except on a hold button, whose hold has ended. Under reduced motion a button grows no disk; it keeps the inset shadow and the pressed tint. This is this design system's own decision.
 
+## Links
+
+Stories: every story.
+
+A link's line is a 1px bottom border, never `text-decoration`: in the text colour at 30% at rest and full on hover, as an inline button draws it. A link with no line at rest, such as a card's name or a person's name, draws the line in full on hover. This is this design system's own decision.
+
+A link with a line is as high as its text, so the line sits under the words; its hit area is 24px, and 44px on a coarse pointer. This is this design system's own decision.
+
 ## Loading, results and help
 
 While data loads, every rank 1 and 2 slot draws a placeholder at its loaded size, so no part moves when the data arrives; a control shows its pending state from the moment it is pressed. This follows the Doherty Threshold. Stories: list, table, record-card, metric-card.

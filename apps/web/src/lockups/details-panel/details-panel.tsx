@@ -34,6 +34,7 @@ import { menuItem, menuSurface } from "../comparison-table/table-styles.ts"
 import { mira } from "../entity-data.ts"
 import { EntityChip } from "../entity-people.tsx"
 import { PeopleGroup, PeoplePopup } from "../people-panel/people.tsx"
+import { retryClass } from "../record-card/card-styles.ts"
 
 const record = detailsRecord()
 
@@ -360,7 +361,7 @@ function ReviewersFailed() {
         </BulletMedia>
         <BulletLabel>Could not load</BulletLabel>
       </Bullet>
-      <RetryLink className="min-h-hit-min text-sm underline underline-offset-2 pointer-coarse:min-h-hit-coarse" />
+      <RetryLink className={cn(retryClass, "text-sm")} />
     </span>
   )
 }

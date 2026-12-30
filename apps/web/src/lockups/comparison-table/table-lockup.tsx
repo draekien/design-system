@@ -64,7 +64,7 @@ import { type ActionResult, type ActionResultHandle, ActionResultLine } from "..
 import { ConsequenceDialog } from "../consequence-dialog.tsx"
 import { Kbd } from "../kbd.tsx"
 import { keepUndoable } from "../keep-undoable.ts"
-import { textLink } from "../lockup-styles.ts"
+import { linkHit, linkLine, textLink } from "../lockup-styles.ts"
 import { InvoiceMenuItems } from "./invoice-menu-items.tsx"
 import { reminderAddon, reminderNoun } from "./reminder-addon.tsx"
 import {
@@ -135,9 +135,11 @@ function useColumnSpan(isSelectable: boolean) {
 export function TableLockup({
   state,
   invoices = sampleInvoices,
+  isBarBelowTable = false,
 }: {
   state: FixtureState
   invoices?: ReadonlyArray<SampleInvoice>
+  isBarBelowTable?: boolean
 }): React.ReactElement {
   switch (state) {
     case "error":
@@ -147,16 +149,20 @@ export function TableLockup({
     case "loaded":
     case "partial":
     case "no-permission":
-      return <Invoices key={state} state={state} invoices={invoices} />
+      return (
+        <Invoices key={state} state={state} invoices={invoices} isBarBelowTable={isBarBelowTable} />
+      )
   }
 }
 
 function Invoices({
   state,
   invoices,
+  isBarBelowTable,
 }: {
   state: RowState
   invoices: ReadonlyArray<SampleInvoice>
+  isBarBelowTable: boolean
 }) {
   const shown = useShown()
   const hidden = React.useContext(HiddenPartsContext)
@@ -387,6 +393,7 @@ function Invoices({
       </div>
       {isSelectable && opened === null ? (
         <InvoiceSelectionBar
+          isBelowTable={isBarBelowTable}
           count={selectedValues.length}
           reminderCount={remindableCount(invoices, selectedValues)}
           onClear={handleClearSelection}
@@ -919,7 +926,7 @@ function LinesErrorRowView({
         Lines for {invoice.id} could not load: the billing service did not respond.{" "}
         <TableRowLink
           render={<button type="button" onClick={onRetry} />}
-          className="inline-flex min-h-6 items-center font-medium text-foreground underline underline-offset-4 pointer-coarse:min-h-11"
+          className={cn("inline-flex items-center font-medium text-foreground", linkLine, linkHit)}
         >
           Retry lines
         </TableRowLink>
@@ -1341,12 +1348,16 @@ function TableError() {
   )
 }
 
+const belowTableBar = "mt-related h-12"
+
 function InvoiceSelectionBar({
+  isBelowTable,
   count,
   reminderCount,
   onClear,
   onResult,
 }: {
+  isBelowTable: boolean
   count: number
   reminderCount: number
   onClear: () => void
@@ -1387,8 +1398,10 @@ function InvoiceSelectionBar({
   const clear = useSelectionClear({ onClear: handleClear })
   return (
     <>
-      {count > 0 ? <div aria-hidden="true" className="h-24" /> : null}
+      {count > 0 && !isBelowTable ? <div aria-hidden="true" className="h-24" /> : null}
+      {count === 0 && isBelowTable ? <div aria-hidden="true" className={belowTableBar} /> : null}
       <SelectionBar
+        className={isBelowTable ? cn("sticky", belowTableBar) : undefined}
         count={count}
         label="Selected invoices"
         announcement={announceSelection(count, remindingCount)}

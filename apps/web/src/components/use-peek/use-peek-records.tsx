@@ -33,7 +33,7 @@ function RecordRow({
 }): React.ReactElement {
   return (
     <li className="flex items-center gap-related">
-      <a href={`#${record.id}`} className="underline">
+      <a href={`#${record.id}`} className="border-current/30 border-b hover:border-current">
         {record.title}
       </a>
       <Button

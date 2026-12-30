@@ -1,12 +1,10 @@
 import { cn } from "@/lib/cn.ts"
+import { linkHit, linkLine } from "../lockups/lockup-styles.ts"
 
 export const focusRing =
   "outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
 
-export const textLink = cn(
-  "rounded-sm py-1 font-medium text-foreground underline decoration-border underline-offset-3 hover:decoration-foreground",
-  focusRing
-)
+export const textLink = cn("rounded-sm font-medium text-foreground", linkLine, linkHit, focusRing)
 
 export const inlineCode = "font-mono text-[0.875em]"
 

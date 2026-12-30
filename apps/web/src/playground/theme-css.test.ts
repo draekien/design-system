@@ -75,7 +75,7 @@ describe("themeOverrideCss", () => {
     )
 
     expect(themeOverrideCss(edited)).toBe(
-      ":root:not(.dark) { --primary: red; }\n\n:root.dark { --ring: blue; }"
+      ":root:not(.dark) { --primary: red; }\n\n:is(:root.dark, :root .dark) { --ring: blue; }"
     )
   })
 

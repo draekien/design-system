@@ -63,19 +63,25 @@ import {
 
 export type ListState = Exclude<FixtureState, "error">
 
+const nothingHidden: Hidden = new Set()
+
 export function ListLockup<TItem>({
   dataset,
   state,
   items,
-  hidden,
+  hidden = nothingHidden,
+  peekValue,
+  onPeekValueChange,
 }: {
   dataset: Dataset<TItem>
   state: ListState
   items: ReadonlyArray<TItem>
-  hidden: Hidden
+  hidden?: Hidden
+  peekValue?: string | null
+  onPeekValueChange?: (value: string | null) => void
 }) {
   const selection = useSelection()
-  const peek = usePeek()
+  const peek = usePeek({ peekValue, onPeekValueChange })
   const expansion = useExpansion({
     defaultExpandedValues: dataset.groups.map((group) => group.value),
   })

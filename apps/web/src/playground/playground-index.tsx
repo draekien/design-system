@@ -11,7 +11,7 @@ import { PageTitle } from "./page-title.tsx"
 import { featuredData, featuredStates, overviewIntro, registryIntro } from "./playground-content.ts"
 import { CopyButton } from "./playground-controls.tsx"
 import { playgroundSearch } from "./playground-search.ts"
-import { focusRing, textLink } from "./playground-styles.ts"
+import { textLink } from "./playground-styles.ts"
 import {
   componentItems,
   hookItems,
@@ -147,13 +147,7 @@ function ItemGroup({
             />
             <div className="col-span-full text-muted-foreground sm:col-span-1">
               <p className="max-w-prose text-pretty">{item.description}</p>
-              <ItemPageLink
-                item={item}
-                className={cn(
-                  "mt-1 inline-block rounded-sm font-medium text-foreground text-xs underline decoration-border underline-offset-3 hover:decoration-foreground",
-                  focusRing
-                )}
-              >
+              <ItemPageLink item={item} className={cn(textLink, "mt-1 inline-block text-xs")}>
                 Open {item.title}
               </ItemPageLink>
             </div>

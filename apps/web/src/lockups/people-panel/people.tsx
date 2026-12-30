@@ -6,6 +6,7 @@ import { CardDescription, CardName, CardSubject } from "@/components/card.tsx"
 import { Entity, EntityDescription, EntityMedia, EntityName } from "@/components/entity.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
 import { cn } from "@/lib/cn.ts"
+import { entityNameLine } from "../lockup-styles.ts"
 import { popupSurface } from "./people-styles.ts"
 
 function shapeOf(person: SamplePerson): AvatarProps["shape"] {
@@ -55,7 +56,10 @@ export function PersonLink({ person }: { person: SamplePerson }): React.ReactEle
     <PreviewCard>
       <PreviewCardTrigger
         render={<a href={person.profileUrl} />}
-        className="focus-ring justify-start rounded-sm pointer-coarse:min-h-11 [&:hover_[data-slot=entity-name]]:underline"
+        className={cn(
+          "focus-ring justify-start rounded-sm pointer-coarse:min-h-11",
+          entityNameLine
+        )}
       >
         <PersonEntity person={person} />
       </PreviewCardTrigger>
@@ -94,7 +98,10 @@ export function PeopleList({
         <li key={person.name} className="flex">
           <a
             href={person.profileUrl}
-            className="focus-ring flex min-h-7 min-w-0 grow items-center rounded-sm [&:hover_[data-slot=entity-name]]:underline pointer-coarse:min-h-11"
+            className={cn(
+              "focus-ring flex min-h-7 min-w-0 grow items-center rounded-sm pointer-coarse:min-h-11",
+              entityNameLine
+            )}
           >
             <Entity className="min-w-0 grow">
               <EntityMedia shape={shapeOf(person)} seed={person.id}>

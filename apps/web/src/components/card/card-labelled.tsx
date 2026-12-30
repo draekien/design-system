@@ -34,7 +34,7 @@ export function CardLabelled(): React.ReactElement {
         <CardFacts layout="labelled">
           <CardFact label="Owner">
             <PreviewCard>
-              <PreviewCardTrigger className="relative z-raised min-w-0 justify-start [&:hover_[data-slot=entity-name]]:underline [&:hover_[data-slot=entity-name]]:underline-offset-2">
+              <PreviewCardTrigger className="relative z-raised min-w-0 justify-start [&_[data-slot=entity-name]]:border-b [&_[data-slot=entity-name]]:border-transparent [&:hover_[data-slot=entity-name]]:border-current">
                 <Entity>
                   <EntityMedia>JL</EntityMedia>
                   <EntityName>Jonas Lindqvist</EntityName>

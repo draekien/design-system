@@ -5,74 +5,87 @@ import {
   createRouter,
   RouterProvider,
 } from "@tanstack/react-router"
-import { render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { fixtureStateSearch } from "@workspace/fixtures/state.ts"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { Home } from "./home.tsx"
+import { themeOverrideCss } from "./playground/theme-css.ts"
+import { parsePlaygroundTheme, themeStorageKey } from "./playground/theme-store.ts"
 
-function renderHome(url: string) {
+function renderHome() {
   const rootRoute = createRootRoute()
-  const indexRoute = createRoute({
-    getParentRoute: () => rootRoute,
-    path: "/",
-    validateSearch: fixtureStateSearch,
-    component: function TestHome() {
-      const { state } = indexRoute.useSearch()
-      return <Home state={state} />
-    },
-  })
+  const indexRoute = createRoute({ getParentRoute: () => rootRoute, path: "/", component: Home })
   const router = createRouter({
     routeTree: rootRoute.addChildren([indexRoute]),
-    history: createMemoryHistory({ initialEntries: [url] }),
+    history: createMemoryHistory({ initialEntries: ["/"] }),
   })
   render(<RouterProvider router={router} />)
-  return router
 }
 
 describe("Home", () => {
-  it("links the primary action to the GitHub repository", async () => {
-    renderHome("/")
-
-    expect(await screen.findByRole("link", { name: "Watch on GitHub" })).toHaveProperty(
-      "href",
-      "https://github.com/draekien/design-system"
-    )
-  })
-
-  it("peeks a record's summary when Space is pressed on its row", async () => {
+  it("copies a prompt that points an agent at llms.txt", async () => {
     const user = userEvent.setup()
-    renderHome("/")
-    const row = await screen.findByRole("row", { name: /Retention policy update/ })
+    renderHome()
 
-    row.focus()
-    await user.keyboard(" ")
+    await user.click(await screen.findByRole("button", { name: "Copy for my agent" }))
 
-    expect(screen.getByText(/Shortens audit-log retention/)).toBeDefined()
+    expect(await navigator.clipboard.readText()).toContain(`${window.location.origin}/llms.txt`)
+    expect(screen.getByRole("button", { name: "Copied" })).toBeDefined()
   })
 
-  it("names the withheld owner and the role that can see it", async () => {
-    renderHome("/?state=no-permission")
-
-    expect(await screen.findAllByText("Hidden")).toHaveLength(4)
-    expect(screen.getByText(/visible to the Compliance viewer role/)).toBeDefined()
-  })
-
-  it("states the failure and offers a retry that loads the records", async () => {
+  it("shows the prompt to select when the browser blocks the copy", async () => {
     const user = userEvent.setup()
-    const router = renderHome("/?state=error")
+    renderHome()
+    const button = await screen.findByRole("button", { name: "Copy for my agent" })
+    vi.spyOn(navigator.clipboard, "writeText").mockRejectedValueOnce(new Error("blocked"))
 
-    await user.click(await screen.findByRole("link", { name: "Retry" }))
+    await user.click(button)
 
-    expect(await screen.findByText("Retention policy update")).toBeDefined()
-    expect(router.state.location.search).toEqual({ state: "loaded" })
+    expect(screen.getByText(/llms\.txt, an index of this design system/)).toBeDefined()
   })
 
-  it("falls back to the loaded state for an unknown state", async () => {
-    renderHome("/?state=broken")
+  it("links the repository at the end of the page", async () => {
+    renderHome()
 
     expect(
-      await screen.findByRole("heading", { name: "A row previews in place, by keyboard" })
+      await screen.findByRole("link", { name: "Star on GitHub" }, { timeout: 10_000 })
+    ).toHaveProperty("href", "https://github.com/draekien/design-system")
+  })
+
+  it("ends the rules on a list with a record already previewed", async () => {
+    vi.spyOn(window, "scrollTo").mockImplementation(() => {})
+    const user = userEvent.setup()
+    renderHome()
+    const stage = within(await screen.findByRole("region", { name: "Rules in action" }))
+
+    await user.click(stage.getByRole("button", { name: /Preview a record without leaving/ }))
+
+    expect(
+      within(await screen.findByLabelText("Peek")).getByText(/Confirms who holds admin roles/)
     ).toBeDefined()
+  })
+
+  it("saves the seed colour and radius the visitor picks", async () => {
+    const user = userEvent.setup()
+    renderHome()
+    const seeds = within(
+      await screen.findByRole("group", { name: "Seed colour" }, { timeout: 10_000 })
+    )
+    const preset = seeds.getAllByRole("button").at(-1)
+    if (preset === undefined) {
+      throw new Error("No preset to pick.")
+    }
+
+    await user.click(preset)
+    fireEvent.change(screen.getByRole("slider", { name: "Radius" }), { target: { value: "0" } })
+
+    const saved = parsePlaygroundTheme(window.localStorage.getItem(themeStorageKey))
+    expect(saved.accent).toEqual({ kind: "preset", name: preset.textContent })
+    expect(saved.css).toContain("--radius: 0rem")
+    expect(themeOverrideCss(saved.css)).toContain(":root:root { --radius: 0rem; }")
+
+    fireEvent.change(screen.getByRole("slider", { name: "Radius" }), { target: { value: "10" } })
+
+    expect(parsePlaygroundTheme(window.localStorage.getItem(themeStorageKey)).css).toBe("")
   })
 })

@@ -36,7 +36,7 @@ export function AvatarGroupPopover(): React.ReactElement {
                 <li key={watcher.initials} className="flex min-w-0">
                   <a
                     href={watcher.href}
-                    className="flex min-h-7 min-w-0 items-center rounded-sm pe-1 focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:min-h-hit-coarse [&:hover_[data-slot=entity-name]]:underline [&:hover_[data-slot=entity-name]]:underline-offset-2"
+                    className="flex min-h-7 min-w-0 items-center rounded-sm pe-1 focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:min-h-hit-coarse [&_[data-slot=entity-name]]:border-b [&_[data-slot=entity-name]]:border-transparent [&:hover_[data-slot=entity-name]]:border-current"
                   >
                     <Entity>
                       <EntityMedia>{watcher.initials}</EntityMedia>

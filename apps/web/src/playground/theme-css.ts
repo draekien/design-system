@@ -34,7 +34,14 @@ const siteTokens: Readonly<Record<ThemeMode, ReadonlyMap<string, ThemeToken>>> =
 
 const overrideSelector: Readonly<Record<ThemeMode, string>> = {
   light: ":root:not(.dark)",
-  dark: ":root.dark",
+  dark: ":is(:root.dark, :root .dark)",
+}
+
+const sharedSelector = ":root:root"
+
+function ruleFor(selector: string, tokens: ReadonlyArray<ThemeToken>): string {
+  const declarations = tokens.map((token) => `${token.name}: ${token.value};`).join(" ")
+  return declarations === "" ? "" : `${selector} { ${declarations} }`
 }
 
 const rulePattern = /(\s*)([^{}]*)\{([^{}]*)\}/g
@@ -67,8 +74,16 @@ export function themeOverrideCss(css: string): string {
       if (changed.length === 0) {
         return ""
       }
-      const declarations = changed.map((token) => `${token.name}: ${token.value};`).join(" ")
-      return `${overrideSelector[mode]} { ${declarations} }`
+      const isShared = (token: ThemeToken) => mode === "light" && !siteTokens.dark.has(token.name)
+      return [
+        ruleFor(
+          overrideSelector[mode],
+          changed.filter((token) => !isShared(token))
+        ),
+        ruleFor(sharedSelector, changed.filter(isShared)),
+      ]
+        .filter(Boolean)
+        .join("\n\n")
     })
     .replaceAll(/\n{3,}/g, "\n\n")
     .trim()

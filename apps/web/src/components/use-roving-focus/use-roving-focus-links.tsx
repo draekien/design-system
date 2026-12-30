@@ -44,7 +44,11 @@ function RecordLink({
 }): React.ReactElement {
   return (
     <li>
-      <a href={`#${record.id}`} className="underline" {...useRovingItem(roving, record.id)}>
+      <a
+        href={`#${record.id}`}
+        className="border-current/30 border-b hover:border-current"
+        {...useRovingItem(roving, record.id)}
+      >
         {record.title}
       </a>
     </li>
