@@ -450,6 +450,7 @@ it("splits a component page into Overview and Code, each with its own path", asy
     "Guidelines",
     "Accessibility",
     "Code",
+    "Changelog",
   ])
   await expect(overview).toHaveAttribute("aria-current", "page")
   await expect(examples).toBeVisible()
@@ -466,6 +467,38 @@ it("splits a component page into Overview and Code, each with its own path", asy
   await expect(
     page.getByRole("navigation", { name: "Playground" }).getByRole("link", { name: "button.tsx" })
   ).toHaveAttribute("aria-current", "page")
+})
+
+it("moves a component's changes from Overview to the Changelog tab", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/playground/components/button", { waitUntil: "networkidle" })
+  const changes = page.getByRole("heading", { level: 2, name: "Changes" })
+  const changelog = page
+    .getByRole("navigation", { name: "Button sections" })
+    .getByRole("link", { name: "Changelog" })
+  await expect(changes).toHaveCount(0)
+
+  await changelog.click()
+
+  await expect(page).toHaveURL(/\/playground\/components\/button\/changelog$/)
+  await expect(changes).toBeVisible()
+  await expect(changelog).toHaveAttribute("aria-current", "page")
+  await expect(page.getByRole("navigation", { name: "On this page" })).toHaveCount(0)
+})
+
+it("puts each change date above its entries on a narrow screen", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto("/playground/components/button/changelog", { waitUntil: "networkidle" })
+  const day = page.getByRole("region", { name: "Changes" }).getByRole("listitem").first()
+
+  const date = await day.locator("time").boundingBox()
+  const entry = await day.locator("time + *").boundingBox()
+
+  if (date === null || entry === null) {
+    throw new Error("The date or its first entry is not visible.")
+  }
+  expect(entry.y).toBeGreaterThanOrEqual(date.y + date.height)
+  expect(entry.x).toBe(date.x)
 })
 
 it("serves a component's Code path directly and no path for a tab with no content", async ({

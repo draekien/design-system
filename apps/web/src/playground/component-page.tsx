@@ -68,7 +68,7 @@ export function ComponentHeader({ item }: { item: RegistryItem }): React.ReactEl
       <nav
         ref={tabs}
         aria-label={`${item.title} sections`}
-        className="section-tabs mt-4 flex gap-x-3 overflow-x-auto"
+        className="section-tabs mt-4 flex gap-x-related overflow-x-auto"
       >
         <Link
           to="/playground/components/$component"
@@ -243,15 +243,7 @@ export function ComponentOverview({
   const { summary } = docs
   return (
     <PageBody
-      rail={
-        <PageNav
-          sections={[
-            examplesLink,
-            { id: sectionId.usedIn, label: "Used in" },
-            { id: sectionId.changes, label: "Changes" },
-          ]}
-        />
-      }
+      rail={<PageNav sections={[examplesLink, { id: sectionId.usedIn, label: "Used in" }]} />}
     >
       <div className="flex flex-col gap-section">
         <Description item={item} />
@@ -271,7 +263,6 @@ export function ComponentOverview({
         onSelect={onExampleChange}
       />
       <UsedIn item={item} />
-      <Changes item={item} />
     </PageBody>
   )
 }
@@ -294,6 +285,14 @@ export function ComponentCode({ item }: { item: RegistryItem }): React.ReactElem
         <CompositionTree root={docs.composition} />
       </PageSection>
       <ApiSection docs={docs} />
+    </PageBody>
+  )
+}
+
+export function ComponentChangelog({ item }: { item: RegistryItem }): React.ReactElement {
+  return (
+    <PageBody>
+      <Changes item={item} />
     </PageBody>
   )
 }
