@@ -8,7 +8,7 @@ const bulletClass = cn(
   "before:absolute before:inset-y-0 before:-inset-x-1 before:-z-10 before:rounded-sm",
   "[&:is(button,a):not([data-slot=preview-card-trigger])]:hover:before:bg-state-hover [&:is(button,a):not([data-slot=preview-card-trigger])]:data-popup-open:before:bg-state-active",
   "focus-visible:before:outline-2 focus-visible:before:outline-foreground focus-visible:before:outline-solid",
-  "[&:is(button,a)]:pointer-coarse:min-h-hit-coarse"
+  "[&:is(button,a)]:min-w-hit-min [&:is(button,a)]:pointer-coarse:min-h-hit-coarse"
 )
 
 /** Props for {@link Bullet}. */
