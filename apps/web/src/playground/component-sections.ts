@@ -2,7 +2,7 @@ const contentSections = ["specifications", "guidelines", "accessibility"] as con
 
 export type ContentSection = (typeof contentSections)[number]
 
-export type ComponentSection = ContentSection | "code"
+export type ComponentSection = ContentSection | "code" | "changelog"
 
 export type SectionPresence = Readonly<Partial<Record<string, ReadonlyArray<ContentSection>>>>
 
@@ -11,6 +11,7 @@ export const sectionLabel: Readonly<Record<ComponentSection, string>> = {
   guidelines: "Guidelines",
   accessibility: "Accessibility",
   code: "Code",
+  changelog: "Changelog",
 }
 
 /** The content tabs each component has written, by item name. */
@@ -18,10 +19,14 @@ export const sectionPresence: SectionPresence = {
   button: ["specifications", "guidelines", "accessibility"],
 }
 
-/** The tabs a component's page has after Overview: each section it has content for, then Code. */
+/** The tabs a component's page has after Overview: each section it has content for, then Code and Changelog. */
 export function componentSections(
   name: string,
   presence: SectionPresence = sectionPresence
 ): ReadonlyArray<ComponentSection> {
-  return [...contentSections.filter((section) => presence[name]?.includes(section)), "code"]
+  return [
+    ...contentSections.filter((section) => presence[name]?.includes(section)),
+    "code",
+    "changelog",
+  ]
 }

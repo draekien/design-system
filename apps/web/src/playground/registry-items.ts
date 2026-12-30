@@ -18,10 +18,10 @@ const changelogSchema = z
 
 export type Changelog = z.output<typeof changelogSchema>
 
-export type ChangelogDay = { date: string; descriptions: ReadonlyArray<string> }
+export type ChangelogDay = { date: string; descriptions: Readonly<[string, ...Array<string>]> }
 
 export function changelogByDate(changelog: Changelog): ReadonlyArray<ChangelogDay> {
-  const days = new Map<string, Array<string>>()
+  const days = new Map<string, [string, ...Array<string>]>()
   for (const entry of changelog) {
     const descriptions = days.get(entry.date)
     if (descriptions === undefined) {

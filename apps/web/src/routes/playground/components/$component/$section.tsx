@@ -2,7 +2,7 @@ import { createFileRoute, getRouteApi, Link, notFound } from "@tanstack/react-ro
 import { accessibilityNav } from "../../../../components/accessibility.ts"
 import { AccessibilitySections } from "../../../../playground/accessibility-sections.tsx"
 import { sectionContent } from "../../../../playground/component-content.ts"
-import { ComponentCode } from "../../../../playground/component-page.tsx"
+import { ComponentChangelog, ComponentCode } from "../../../../playground/component-page.tsx"
 import { componentSections, sectionLabel } from "../../../../playground/component-sections.ts"
 import { GuidelineSections } from "../../../../playground/guideline-sections.tsx"
 import { PageBody, PageNav } from "../../../../playground/page-nav.tsx"
@@ -63,6 +63,9 @@ function SectionRoute() {
   const { section } = Route.useLoaderData()
   if (section === "code") {
     return <ComponentCode item={item} />
+  }
+  if (section === "changelog") {
+    return <ComponentChangelog item={item} />
   }
   if (section === "specifications") {
     const specification = sectionContent[item.name]?.specifications
