@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-30",
+    "description": "The JSDoc and the registry docs scope the peek and item's page requirement to rows and state when to pass tabIndex={0}; code is unchanged."
+  },
+  {
+    "date": "2026-12-30",
+    "description": "Fixed: a PreviewCardTrigger with tabIndex={0} draws a 2px focus ring, 2px outside it, in place of the browser's own outline. Its corners are 6px unless className sets others."
+  },
+  {
     "date": "2026-12-24",
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },

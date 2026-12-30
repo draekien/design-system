@@ -21,6 +21,9 @@ import { listSpecification } from "../components/list/list.specifications.tsx"
 import { meterAccessibility } from "../components/meter/meter.accessibility.tsx"
 import { meterGuidelines } from "../components/meter/meter.guidelines.tsx"
 import { meterSpecification } from "../components/meter/meter.specifications.tsx"
+import { previewCardAccessibility } from "../components/preview-card/preview-card.accessibility.tsx"
+import { previewCardGuidelines } from "../components/preview-card/preview-card.guidelines.tsx"
+import { previewCardSpecification } from "../components/preview-card/preview-card.specifications.tsx"
 import { relativeTimeAccessibility } from "../components/relative-time/relative-time.accessibility.tsx"
 import { relativeTimeGuidelines } from "../components/relative-time/relative-time.guidelines.tsx"
 import { relativeTimeSpecification } from "../components/relative-time/relative-time.specifications.tsx"
@@ -94,5 +97,10 @@ export const sectionContent: Readonly<
     specifications: relativeTimeSpecification,
     guidelines: relativeTimeGuidelines,
     accessibility: relativeTimeAccessibility,
+  },
+  "preview-card": {
+    specifications: previewCardSpecification,
+    guidelines: previewCardGuidelines,
+    accessibility: previewCardAccessibility,
   },
 }

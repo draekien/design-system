@@ -26,6 +26,7 @@ export const sectionPresence: SectionPresence = {
   figure: ["specifications", "guidelines", "accessibility"],
   meter: ["specifications", "guidelines", "accessibility"],
   "relative-time": ["specifications", "guidelines", "accessibility"],
+  "preview-card": ["specifications", "guidelines", "accessibility"],
 }
 
 /** The tabs a component's page has after Overview: each section it has content for, then Code and Changelog. */

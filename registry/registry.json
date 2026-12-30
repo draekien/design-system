@@ -950,9 +950,9 @@
           "target": "@components/preview-card.tsx"
         }
       ],
-      "docs": "Install tokens first. Compose PreviewCard, PreviewCardTrigger around the value, then PreviewCardContent holding card parts. The trigger is not focusable, so every field in the card must also appear in peek and on the item's page; pass tabIndex={0} where neither reaches it. It may hold links only. Pass container to render inside a scaled surface. Playground: https://design-system.wpei.me/playground/components/preview-card",
+      "docs": "Install tokens first. Compose PreviewCard, PreviewCardTrigger around the value, then PreviewCardContent holding card parts. The trigger is not focusable by default. In a row, every field in the card must also appear in peek and on the item's page; where a surface has neither, pass tabIndex={0}. It may hold links only. Pass container to render inside a scaled surface. Playground: https://design-system.wpei.me/playground/components/preview-card",
       "meta": {
-        "critiqued": null
+        "critiqued": "2026-12-31"
       }
     },
     {
