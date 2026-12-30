@@ -37,6 +37,9 @@ import { relativeTimeAccessibility } from "../components/relative-time/relative-
 import { relativeTimeGuidelines } from "../components/relative-time/relative-time.guidelines.tsx"
 import { relativeTimeSpecification } from "../components/relative-time/relative-time.specifications.tsx"
 import type { Specification } from "../components/specification.ts"
+import { spinnerAccessibility } from "../components/spinner/spinner.accessibility.tsx"
+import { spinnerGuidelines } from "../components/spinner/spinner.guidelines.tsx"
+import { spinnerSpecification } from "../components/spinner/spinner.specifications.tsx"
 import { statusAccessibility } from "../components/status/status.accessibility.tsx"
 import { statusGuidelines } from "../components/status/status.guidelines.tsx"
 import { statusSpecification } from "../components/status/status.specifications.tsx"
@@ -134,5 +137,10 @@ export const sectionContent: Readonly<
     specifications: chipSpecification,
     guidelines: chipGuidelines,
     accessibility: chipAccessibility,
+  },
+  spinner: {
+    specifications: spinnerSpecification,
+    guidelines: spinnerGuidelines,
+    accessibility: spinnerAccessibility,
   },
 }

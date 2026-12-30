@@ -3,24 +3,24 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "c587f91b9569eb87343f05b5aef582404006402a2e21fa0fb26d3aa4cd29d59b",
+      "fingerprint": "c4a27a1539ca5e7d23961246cf33bc766a00ed77b488d0057ad787142cb21541",
       "snapshot": {
         "DESIGN.md": "e331cc361be8f12f20754f81ddfedd8d22a6c214f212a3c767807f7459373b5d",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "3a3d9d45491145b68d8ffa90c7cdca42d759e6a0c86786926b769c27a5e9c6b8",
-        "registry/registry.json": "47aa53f6c0527cd40dd4c8ac10ca22629051de3262f02733db873553f0d4380d",
+        "registry/registry.json": "98e6a96fd2ffec53843ebcbc0d6ac8891b8239212e356a627101d365c10f9626",
         "skills/using-design-system/SKILL.md": "7365dc5fa9bfa4ff2d8379762f1e3eb2d0de04c14b7d6a50bf37599ee33080af",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "dad513ba2d578ab35ce74b7183d3f8cb545455c0",
+      "head": "6b3af22a25e1f2bc86b982e07efa56f0d00a3f88",
       "outcome": "no-change",
-      "reason": "The change edits only the tooltip item's own docs, description or critique date, or DESIGN.md's tooltip focus timing; the skill does not state any of them.",
+      "reason": "The change edits only the spinner item's own docs, description or critique date, or DESIGN.md's tooltip focus timing; the skill does not state any of them.",
       "evidence": [
-        "Changed: DESIGN.md at dad513ba2d578ab35ce74b7183d3f8cb545455c0"
+        "Changed: registry/registry.json at 6b3af22a25e1f2bc86b982e07efa56f0d00a3f88"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "b0c08fc285c13117df16d6dbdd6f80588ae867917ec334eae19bdffda3eedaa9",
+      "fingerprint": "479c277c0a129a1d9597d106b4e351bcf80579fcad225b1a966624559f5b3bef",
       "snapshot": {
         "DESIGN.md": "e331cc361be8f12f20754f81ddfedd8d22a6c214f212a3c767807f7459373b5d",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
@@ -28,15 +28,15 @@
         "_artifacts/skill_spec.md": "d8f7b1faaf8ac4e9d80a07e41b5af633bb7eeeb2d7298e30bdcf543a33aa9f0e",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "3a3d9d45491145b68d8ffa90c7cdca42d759e6a0c86786926b769c27a5e9c6b8",
-        "registry/registry.json": "47aa53f6c0527cd40dd4c8ac10ca22629051de3262f02733db873553f0d4380d",
+        "registry/registry.json": "98e6a96fd2ffec53843ebcbc0d6ac8891b8239212e356a627101d365c10f9626",
         "skills/using-design-system/SKILL.md": "7365dc5fa9bfa4ff2d8379762f1e3eb2d0de04c14b7d6a50bf37599ee33080af",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "dad513ba2d578ab35ce74b7183d3f8cb545455c0",
+      "head": "6b3af22a25e1f2bc86b982e07efa56f0d00a3f88",
       "outcome": "no-change",
-      "reason": "The change edits only the tooltip item's own docs, description or critique date, or DESIGN.md's tooltip focus timing; the skill does not state any of them.",
+      "reason": "The change edits only the spinner item's own docs, description or critique date, or DESIGN.md's tooltip focus timing; the skill does not state any of them.",
       "evidence": [
-        "Changed: DESIGN.md at dad513ba2d578ab35ce74b7183d3f8cb545455c0"
+        "Changed: registry/registry.json at 6b3af22a25e1f2bc86b982e07efa56f0d00a3f88"
       ]
     },
     "source:.github/workflows/ci.yml": {

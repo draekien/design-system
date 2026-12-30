@@ -8,7 +8,7 @@ export type SpinnerProps = Omit<useRender.ComponentProps<"span">, "children" | "
 
 /**
  * A ring that turns while work is in progress. Hidden from screen readers: announce the work in a
- * polite live region, or set `aria-busy` on the region it changes. Set its size and colour only;
+ * polite live region, or set `aria-busy` on the region it changes. Set its size and color only;
  * the 2px ring width is fixed.
  */
 export function Spinner({ render, className, ...props }: SpinnerProps): React.ReactElement {
