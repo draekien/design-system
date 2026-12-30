@@ -43,6 +43,9 @@ import { spinnerSpecification } from "../components/spinner/spinner.specificatio
 import { statusAccessibility } from "../components/status/status.accessibility.tsx"
 import { statusGuidelines } from "../components/status/status.guidelines.tsx"
 import { statusSpecification } from "../components/status/status.specifications.tsx"
+import { switchAccessibility } from "../components/switch/switch.accessibility.tsx"
+import { switchGuidelines } from "../components/switch/switch.guidelines.tsx"
+import { switchSpecification } from "../components/switch/switch.specifications.tsx"
 import { tableAccessibility } from "../components/table/table.accessibility.tsx"
 import { tableGuidelines } from "../components/table/table.guidelines.tsx"
 import { tableSpecification } from "../components/table/table.specifications.tsx"
@@ -142,5 +145,10 @@ export const sectionContent: Readonly<
     specifications: spinnerSpecification,
     guidelines: spinnerGuidelines,
     accessibility: spinnerAccessibility,
+  },
+  switch: {
+    specifications: switchSpecification,
+    guidelines: switchGuidelines,
+    accessibility: switchAccessibility,
   },
 }

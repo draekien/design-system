@@ -5,14 +5,31 @@ import { SwitchFailed } from "./switch-failed.tsx"
 import { SwitchSetting } from "./switch-setting.tsx"
 import { SwitchStates } from "./switch-states.tsx"
 
-export const switchSources = import.meta.glob<string>("./*.tsx", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+export const switchSources = import.meta.glob<string>(
+  [
+    "./*.tsx",
+    "!./*.test.tsx",
+    "!./*.specifications.tsx",
+    "!./*.guidelines.tsx",
+    "!./*.accessibility.tsx",
+  ],
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }
+)
 
 export const switchDocs: ComponentDocs = {
   kind: "component",
+  summary: [
+    { term: "Saves on press", detail: "for one setting that is on or off, with no Save button" },
+    { term: "State", detail: "On or Off beside a 28px track" },
+    { term: "Pending", detail: "draws a spinner, is announced as busy and ignores presses" },
+    { term: "Locked", detail: "disabled dims the switch; read-only draws a lock and keeps focus" },
+    { term: "Name", detail: "none built in; add a Field.Label, a label or aria-label" },
+    { term: "Target size", detail: "a 24px high hit area, 44px on a touch screen" },
+  ],
   usage: {
     imports: `import { Field } from "@base-ui/react/field"
 import { Switch } from "@/components/switch"`,
