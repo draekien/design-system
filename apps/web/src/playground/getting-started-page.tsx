@@ -1,5 +1,6 @@
 import type * as React from "react"
 import { type Block, intro, outro, steps } from "./getting-started-content.ts"
+import { PageTitle } from "./page-title.tsx"
 import { InstallCommand, PageSection } from "./playground-controls.tsx"
 import { Segments } from "./segments.tsx"
 
@@ -9,11 +10,9 @@ const note =
 export function GettingStartedPage(): React.ReactElement {
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-page px-5 py-8 sm:px-8 lg:py-10">
-      <header className="max-w-2xl">
-        <h1 className="font-semibold text-3xl tracking-[-0.03em] [font-stretch:108%]">
-          Getting started
-        </h1>
-        <p className="mt-2 text-pretty text-muted-foreground leading-relaxed [&_code]:whitespace-nowrap">
+      <header>
+        <PageTitle>Getting started</PageTitle>
+        <p className="mt-2 max-w-2xl text-pretty text-muted-foreground leading-relaxed [&_code]:whitespace-nowrap">
           <Segments text={intro} />
         </p>
       </header>

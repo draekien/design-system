@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn.ts"
 import { recordListLockup } from "../lockups/lockups.ts"
 import { CanvasFrame } from "./canvas-frame.tsx"
 import { ItemPageLink } from "./item-page-link.tsx"
+import { PageTitle } from "./page-title.tsx"
 import { featuredData, featuredStates, overviewIntro, registryIntro } from "./playground-content.ts"
 import { CopyButton } from "./playground-controls.tsx"
 import { playgroundSearch } from "./playground-search.ts"
@@ -41,11 +42,9 @@ export function PlaygroundIndex(): React.ReactElement {
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-page px-5 py-8 sm:px-8 lg:py-10">
-      <header className="max-w-2xl">
-        <h1 className="font-semibold text-3xl tracking-[-0.03em] [font-stretch:108%]">
-          Playground
-        </h1>
-        <p className="mt-2 text-pretty text-muted-foreground leading-relaxed">
+      <header>
+        <PageTitle>Playground</PageTitle>
+        <p className="mt-2 max-w-2xl text-pretty text-muted-foreground leading-relaxed">
           <Segments text={overviewIntro} />
         </p>
       </header>

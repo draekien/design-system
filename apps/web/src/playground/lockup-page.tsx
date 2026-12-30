@@ -21,6 +21,7 @@ import { CanvasFrame, type CanvasMessageSearch, type CanvasRoute } from "./canva
 import { CodeBlock } from "./code-block.tsx"
 import { CompositionTree, ExampleList, UsageContent } from "./item-docs-sections.tsx"
 import { PageNav, PageWithNav } from "./page-nav.tsx"
+import { PageTitle } from "./page-title.tsx"
 import { ControlGroup, PageSection, Segmented } from "./playground-controls.tsx"
 import {
   type CanvasPointer,
@@ -92,9 +93,7 @@ export function LockupPage({
     <PageWithNav
       header={
         <>
-          <h1 className="font-semibold text-3xl tracking-[-0.03em] [font-stretch:108%]">
-            {lockup.title}
-          </h1>
+          <PageTitle>{lockup.title}</PageTitle>
           <p className="mt-2 max-w-2xl text-pretty text-muted-foreground leading-relaxed">
             {lockup.description}
           </p>

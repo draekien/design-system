@@ -3,6 +3,7 @@ import { fixtureStates } from "@workspace/fixtures/state.ts"
 import * as React from "react"
 import { cn } from "@/lib/cn.ts"
 import { SearchFrame } from "../playground/canvas-frame.tsx"
+import { PageTitle } from "../playground/page-title.tsx"
 import { Segmented } from "../playground/playground-controls.tsx"
 import { canvasPointers, canvasWidths } from "../playground/playground-search.ts"
 import { segmentItem } from "../playground/playground-styles.ts"
@@ -90,9 +91,9 @@ export function ExperimentPage({
     <div className="mx-auto flex max-w-[100rem] flex-col gap-page px-5 py-8 sm:px-8 lg:py-10">
       <header>
         <p className="font-medium text-muted-foreground text-xs">Experiment</p>
-        <h1 className="mt-1 font-semibold text-3xl tracking-[-0.03em] [font-stretch:108%]">
-          {title}
-        </h1>
+        <div className="mt-1">
+          <PageTitle>{title}</PageTitle>
+        </div>
         <p className="mt-2 max-w-2xl text-pretty text-muted-foreground leading-relaxed">
           {description}
         </p>
