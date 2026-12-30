@@ -23,17 +23,40 @@ import { TooltipMenuTrigger } from "./tooltip-menu-trigger.tsx"
 import { TooltipRich } from "./tooltip-rich.tsx"
 import { TooltipShortcutExample } from "./tooltip-shortcut.tsx"
 
-export const tooltipSources = import.meta.glob<string>("./*.tsx", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+export const tooltipSources = import.meta.glob<string>(
+  [
+    "./*.tsx",
+    "!./*.test.tsx",
+    "!./*.specifications.tsx",
+    "!./*.guidelines.tsx",
+    "!./*.accessibility.tsx",
+  ],
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }
+)
 
 const reference = "https://base-ui.com/react/components/tooltip#api-reference"
 const popoverReference = "https://base-ui.com/react/components/popover#api-reference"
 
 export const tooltipDocs: ComponentDocs = {
   kind: "component",
+  summary: [
+    {
+      term: "Two kinds",
+      detail: "Tooltip names a control; RichTooltip holds a title, text and one link",
+    },
+    {
+      term: "Opens",
+      detail: "300ms after hover, at once on keyboard focus; a rich one also on press",
+    },
+    { term: "Key", detail: "shortcut draws the control's key after the words" },
+    { term: "Touch", detail: "a tap opens a rich tooltip, never a plain one" },
+    { term: "Keyboard focus", detail: "a rich tooltip needs useRichTooltip to open on it" },
+    { term: "Position", detail: "4px from its trigger, above it unless there is no room" },
+  ],
   usage: {
     imports: `import { Button } from "@/components/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"`,

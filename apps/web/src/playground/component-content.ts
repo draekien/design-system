@@ -34,6 +34,9 @@ import { statusSpecification } from "../components/status/status.specifications.
 import { tableAccessibility } from "../components/table/table.accessibility.tsx"
 import { tableGuidelines } from "../components/table/table.guidelines.tsx"
 import { tableSpecification } from "../components/table/table.specifications.tsx"
+import { tooltipAccessibility } from "../components/tooltip/tooltip.accessibility.tsx"
+import { tooltipGuidelines } from "../components/tooltip/tooltip.guidelines.tsx"
+import { tooltipSpecification } from "../components/tooltip/tooltip.specifications.tsx"
 
 /** What each component has written for its Specifications, Guidelines and Accessibility tabs, by item name. */
 export const sectionContent: Readonly<
@@ -102,5 +105,10 @@ export const sectionContent: Readonly<
     specifications: previewCardSpecification,
     guidelines: previewCardGuidelines,
     accessibility: previewCardAccessibility,
+  },
+  tooltip: {
+    specifications: tooltipSpecification,
+    guidelines: tooltipGuidelines,
+    accessibility: tooltipAccessibility,
   },
 }
