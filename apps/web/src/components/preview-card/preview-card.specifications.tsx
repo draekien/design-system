@@ -103,7 +103,7 @@ const descriptionDetails = [
 
 const linkDetails = [
   { label: "Text", value: "12px", from: "[&>a]:text-xs" },
-  { label: "Smallest height", value: "24px", from: "[&>a]:min-h-hit-min" },
+  { label: "Hit area height", value: "24px", from: "[&>a]:after:h-hit-min" },
   { label: "Part", value: "a link in CardAside", from: null },
 ] as const
 

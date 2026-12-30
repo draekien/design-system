@@ -8,6 +8,7 @@ import { Entity, EntityMedia, EntityName } from "@/components/entity.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
 import { cn } from "@/lib/cn.ts"
 import type { EntityPerson } from "./entity-data.ts"
+import { entityNameLine } from "./lockup-styles.ts"
 
 function shapeOf(entity: EntityPerson): "circle" | "square" {
   return entity.person.kind === "team" ? "square" : "circle"
@@ -73,9 +74,6 @@ export function EntityCard({ entity }: { entity: EntityPerson }): React.ReactEle
   )
 }
 
-const nameUnderline =
-  "[&:hover_[data-slot=entity-name]]:underline [&:hover_[data-slot=entity-name]]:underline-offset-2"
-
 const linkRing =
   "relative focus-visible:z-raised focus-visible:outline-2 focus-visible:outline-ring"
 
@@ -125,7 +123,10 @@ export function EntityLink({
       entity={entity}
       render={<a href={entity.person.profileUrl} />}
       anchor={anchor}
-      className={cn("justify-start rounded-sm pe-1 pointer-coarse:min-h-hit-coarse", nameUnderline)}
+      className={cn(
+        "justify-start rounded-sm pe-1 pointer-coarse:min-h-hit-coarse",
+        entityNameLine
+      )}
     >
       <EntityValue entity={entity} />
     </EntityPreview>
@@ -146,7 +147,7 @@ export function EntityTrigger({
   return (
     <EntityPreview
       entity={entity}
-      className={cn("min-w-0 justify-start", nameUnderline, raised && "relative z-raised")}
+      className={cn("min-w-0 justify-start", entityNameLine, raised && "relative z-raised")}
     >
       <EntityValue entity={entity} />
     </EntityPreview>
@@ -154,7 +155,7 @@ export function EntityTrigger({
 }
 
 const sentenceChip =
-  "h-auto items-baseline align-baseline pl-px pe-1.5 leading-4.5 has-data-[slot=avatar]:pl-px [&:hover_[data-slot=chip-name]]:underline [&:hover_[data-slot=chip-name]]:underline-offset-2"
+  "h-auto items-baseline align-baseline pl-px pe-1.5 leading-4.5 has-data-[slot=avatar]:pl-px [&_[data-slot=chip-name]]:-mb-px [&_[data-slot=chip-name]]:border-b [&_[data-slot=chip-name]]:border-transparent [&:hover_[data-slot=chip-name]]:border-current"
 
 /**
  * An entity inside running text: a 20px chip whose name sits on the text's baseline, holding a 16px

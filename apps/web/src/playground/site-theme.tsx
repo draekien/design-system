@@ -1,6 +1,7 @@
 import { Link, useHydrated } from "@tanstack/react-router"
 import * as React from "react"
 import { cn } from "@/lib/cn.ts"
+import { linkHit, linkLine } from "../lockups/lockup-styles.ts"
 import { focusRing } from "./playground-styles.ts"
 import { themeOverrideCss } from "./theme-css.ts"
 import {
@@ -74,6 +75,8 @@ const statusControl = cn(
   focusRing
 )
 
+const statusLink = cn("min-h-0 pointer-coarse:min-h-0", linkLine, linkHit)
+
 type ResetResult =
   | { kind: "idle" }
   | { kind: "reset"; previous: PlaygroundTheme; isRestoreBlocked: boolean }
@@ -145,7 +148,7 @@ export function SiteThemeStatus({ className }: { className?: string }): React.Re
                   : { kind: "restored", theme: restored }
               )
             }}
-            className={cn(statusControl, "underline underline-offset-4")}
+            className={cn(statusControl, statusLink)}
           >
             Undo
           </button>
@@ -157,10 +160,7 @@ export function SiteThemeStatus({ className }: { className?: string }): React.Re
         <>
           <Link
             to="/playground/theme"
-            className={cn(
-              statusControl,
-              "underline underline-offset-4 data-[status=active]:hidden"
-            )}
+            className={cn(statusControl, statusLink, "data-[status=active]:hidden")}
           >
             Edit theme
           </Link>

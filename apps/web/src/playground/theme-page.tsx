@@ -12,7 +12,8 @@ import { themeIntro, themeTokensNote } from "./playground-content.ts"
 import { Segmented } from "./playground-controls.tsx"
 import { playgroundSearch } from "./playground-search.ts"
 import { focusRing, segmentItem } from "./playground-styles.ts"
-import { SeedControls } from "./seed-controls.tsx"
+import { RadiusControl } from "./radius-control.tsx"
+import { ControlRow, SeedControls } from "./seed-controls.tsx"
 import {
   isColorValue,
   readThemeTokens,
@@ -95,7 +96,10 @@ export function ThemePage(): React.ReactElement {
   }
 
   function changeToken(mode: ThemeMode, name: string, value: string) {
-    const css = setThemeToken(draft, mode, name, value)
+    handleCssChange(setThemeToken(draft, mode, name, value))
+  }
+
+  function handleCssChange(css: string) {
     setDraft(css)
     save({ ...theme, css: storedCss(css) }, { kind: "idle" })
   }
@@ -158,7 +162,11 @@ export function ThemePage(): React.ReactElement {
             onMoodChange={(mood) => save({ ...theme, mood }, { kind: "idle" })}
             harmony={theme.harmony}
             onHarmonyChange={(harmony) => save({ ...theme, harmony }, { kind: "idle" })}
-          />
+          >
+            <ControlRow caption="Radius">
+              <RadiusControl css={draft} mode={theme.mode} onCssChange={handleCssChange} />
+            </ControlRow>
+          </SeedControls>
         </section>
 
         <section aria-labelledby={tokensId} className="mt-7 flex flex-col gap-2">

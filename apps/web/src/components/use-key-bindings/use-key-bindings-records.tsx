@@ -87,7 +87,7 @@ function RecordRow({
       />
       <a
         href={`#${record.id}`}
-        className="underline"
+        className="border-current/30 border-b hover:border-current"
         aria-keyshortcuts="X Shift+Space Space Escape"
         {...useRovingItem(roving, record.id)}
       >

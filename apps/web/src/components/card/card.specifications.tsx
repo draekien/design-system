@@ -108,15 +108,13 @@ export const cardStates = [
   },
   {
     name: "Hover",
-    change: "A 4% tint on a card with a link, an underlined name and the actions",
+    change: "A 4% tint on a card with a link, a line under the name, and the actions",
     from: [
       "has-data-[slot=card-link]:hover:[--card-tint:var(--color-state-hover)]",
-      "hover:underline",
+      "hover:border-current",
       "group-hover/card:opacity-100",
     ],
-    Specimen: () => (
-      <ActionCard shown className={tinted} linkClassName="underline underline-offset-2" />
-    ),
+    Specimen: () => <ActionCard shown className={tinted} linkClassName="border-current" />,
   },
   {
     name: "Link focus",

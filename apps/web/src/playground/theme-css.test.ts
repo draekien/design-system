@@ -4,6 +4,7 @@ import {
   isColorValue,
   parseOklch,
   readThemeTokens,
+  setSharedThemeToken,
   setThemeToken,
   siteThemeCss,
   themeOverrideCss,
@@ -65,6 +66,14 @@ describe("colour values", () => {
   })
 })
 
+describe("setSharedThemeToken", () => {
+  it("adds a missing token and overwrites a dark declaration of it", () => {
+    expect(setSharedThemeToken(".dark {\n  --radius: 1rem;\n}", "--radius", "0rem")).toBe(
+      ".dark {\n  --radius: 0rem;\n}\n\n:root {\n  --radius: 0rem;\n}"
+    )
+  })
+})
+
 describe("themeOverrideCss", () => {
   it("keeps only the tokens that differ from this site's theme, each in its own mode", () => {
     const edited = setThemeToken(
@@ -75,7 +84,7 @@ describe("themeOverrideCss", () => {
     )
 
     expect(themeOverrideCss(edited)).toBe(
-      ":root:not(.dark) { --primary: red; }\n\n:root.dark { --ring: blue; }"
+      ":root:not(.dark) { --primary: red; }\n\n:is(:root.dark, :root .dark) { --ring: blue; }"
     )
   })
 

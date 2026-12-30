@@ -6,6 +6,8 @@ import {
 } from "@workspace/fixtures/record-details.ts"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
 import * as React from "react"
+import { cn } from "@/lib/cn.ts"
+import { linkHit, linkLine } from "../lockup-styles.ts"
 import { PeopleGroup, PeoplePopup, PersonEntity, PersonLink } from "./people.tsx"
 import { type RecordPeople, samplePeople } from "./people-data.ts"
 
@@ -42,8 +44,11 @@ const sectionClass = "flex w-full min-w-0 flex-col gap-related text-sm"
 const listClass =
   "grid grid-cols-[max-content_minmax(0,1fr)] items-center gap-x-related gap-y-run [&_dd]:flex [&_dd]:min-h-8 [&_dd]:min-w-0 [&_dd]:items-center [&_dt]:font-medium [&_dt]:text-muted-foreground [&_dt]:text-xs"
 
-const retryClass =
-  "focus-ring inline-flex min-h-6 items-center rounded-sm font-medium text-foreground underline underline-offset-4 pointer-coarse:min-h-11"
+const retryClass = cn(
+  "focus-ring inline-flex items-center rounded-sm font-medium text-foreground",
+  linkLine,
+  linkHit
+)
 
 function PanelSection({ busy, children }: { busy?: boolean; children: React.ReactNode }) {
   const titleId = React.useId()

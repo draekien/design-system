@@ -1,5 +1,18 @@
-export const textLink =
-  "inline-flex min-h-6 items-center rounded-sm font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-ring"
+import { cn } from "@/lib/cn.ts"
+
+export const linkLine = "rounded-none border-current/30 border-b hover:border-current"
+
+export const linkHit =
+  "relative after:absolute after:inset-x-0 after:top-1/2 after:h-hit-min after:-translate-y-1/2 pointer-coarse:after:h-hit-coarse"
+
+export const entityNameLine =
+  "[&_[data-slot=entity-name]]:border-b [&_[data-slot=entity-name]]:border-transparent [&:hover_[data-slot=entity-name]]:border-current"
+
+export const textLink = cn(
+  "inline-flex items-center rounded-sm font-medium focus-visible:outline-2 focus-visible:outline-ring",
+  linkLine,
+  linkHit
+)
 
 /** A preview card drawn open in a specimen: pass it to `Card`, as `PreviewCardContent` does. */
 export const previewCardSpecimen =

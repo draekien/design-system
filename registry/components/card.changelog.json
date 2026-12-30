@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-31",
+    "description": "CardLink has 1px of bottom padding, so it is at least 24px high with its bottom border."
+  },
+  {
+    "date": "2026-12-31",
+    "description": "CardLink, a link in CardAside and the more/less control in CardDescription draw their line as a 1px bottom border instead of an underline. A link in CardAside is as high as its text, with a 24px hit area, 44px on a coarse pointer."
+  },
+  {
     "date": "2026-12-30",
     "description": "Docs: CardFooter's JSDoc says it throws only on a link, button, CardAction or CardLink that is its direct child, which is what it already did. Its JSDoc uses American spelling."
   },

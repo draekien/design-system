@@ -193,13 +193,7 @@ function UsedIn({ item }: { item: RegistryItem }): React.ReactElement {
         <ul className="flex flex-col gap-2">
           {dependents.map((lockup) => (
             <li key={lockup.name} className="text-sm">
-              <Link
-                to={lockup.page}
-                className={cn(
-                  "inline-flex min-h-6 items-center rounded-sm font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground",
-                  focusRing
-                )}
-              >
+              <Link to={lockup.page} className={textLink}>
                 {lockup.title}
               </Link>
               <p className="mt-0.5 max-w-lg text-pretty text-muted-foreground">
