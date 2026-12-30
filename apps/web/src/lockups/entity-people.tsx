@@ -155,7 +155,7 @@ export function EntityTrigger({
 }
 
 const sentenceChip =
-  "h-auto items-baseline align-baseline pl-px pe-1.5 leading-4.5 has-data-[slot=avatar]:pl-px [&_[data-slot=chip-name]]:border-b [&_[data-slot=chip-name]]:border-transparent [&:hover_[data-slot=chip-name]]:border-current"
+  "h-auto items-baseline align-baseline pl-px pe-1.5 leading-4.5 has-data-[slot=avatar]:pl-px [&_[data-slot=chip-name]]:-mb-px [&_[data-slot=chip-name]]:border-b [&_[data-slot=chip-name]]:border-transparent [&:hover_[data-slot=chip-name]]:border-current"
 
 /**
  * An entity inside running text: a 20px chip whose name sits on the text's baseline, holding a 16px

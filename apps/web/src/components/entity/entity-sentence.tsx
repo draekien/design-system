@@ -29,7 +29,7 @@ function NameChip({
       >
         <Chip
           shape={shape === "square" ? "badge" : "pill"}
-          className="h-auto items-baseline pe-1.5 pl-px leading-4.5 has-data-[slot=avatar]:pl-px [&_[data-slot=chip-name]]:border-b [&_[data-slot=chip-name]]:border-transparent [&:hover_[data-slot=chip-name]]:border-current"
+          className="h-auto items-baseline pe-1.5 pl-px leading-4.5 has-data-[slot=avatar]:pl-px [&_[data-slot=chip-name]]:-mb-px [&_[data-slot=chip-name]]:border-b [&_[data-slot=chip-name]]:border-transparent [&:hover_[data-slot=chip-name]]:border-current"
         >
           <ChipMedia className="self-center">
             <Avatar shape={shape}>{initials}</Avatar>

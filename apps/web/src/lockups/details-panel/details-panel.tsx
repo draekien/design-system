@@ -361,7 +361,7 @@ function ReviewersFailed() {
         </BulletMedia>
         <BulletLabel>Could not load</BulletLabel>
       </Bullet>
-      <RetryLink className={cn(retryClass, "text-sm")} />
+      <RetryLink className={cn(retryClass, "min-h-hit-min text-sm")} />
     </span>
   )
 }

@@ -653,7 +653,7 @@ export function CardLink({
     props: mergeProps<"a">(
       {
         className: cn(
-          "border-transparent border-b outline-hidden after:absolute after:inset-0 after:rounded-lg hover:border-current",
+          "border-transparent border-b pb-px outline-hidden after:absolute after:inset-0 after:rounded-lg hover:border-current",
           className
         ),
       },
