@@ -11,6 +11,9 @@ import { buttonSpecification } from "../components/button/button.specifications.
 import { entityAccessibility } from "../components/entity/entity.accessibility.tsx"
 import { entityGuidelines } from "../components/entity/entity.guidelines.tsx"
 import { entitySpecification } from "../components/entity/entity.specifications.tsx"
+import { figureAccessibility } from "../components/figure/figure.accessibility.tsx"
+import { figureGuidelines } from "../components/figure/figure.guidelines.tsx"
+import { figureSpecification } from "../components/figure/figure.specifications.tsx"
 import type { Guidelines } from "../components/guideline.ts"
 import { listAccessibility } from "../components/list/list.accessibility.tsx"
 import { listGuidelines } from "../components/list/list.guidelines.tsx"
@@ -70,5 +73,10 @@ export const sectionContent: Readonly<
     specifications: entitySpecification,
     guidelines: entityGuidelines,
     accessibility: entityAccessibility,
+  },
+  figure: {
+    specifications: figureSpecification,
+    guidelines: figureGuidelines,
+    accessibility: figureAccessibility,
   },
 }

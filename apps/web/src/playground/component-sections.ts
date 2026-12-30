@@ -23,6 +23,7 @@ export const sectionPresence: SectionPresence = {
   avatar: ["specifications", "guidelines", "accessibility"],
   bullet: ["specifications", "guidelines", "accessibility"],
   entity: ["specifications", "guidelines", "accessibility"],
+  figure: ["specifications", "guidelines", "accessibility"],
 }
 
 /** The tabs a component's page has after Overview: each section it has content for, then Code and Changelog. */
