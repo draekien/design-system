@@ -1,3 +1,5 @@
+import { consumerSource } from "../components/item-docs.ts"
+
 export function blocks(...parts: ReadonlyArray<string | null>): string {
   return parts.filter((part) => part !== null && part !== "").join("\n\n")
 }
@@ -11,7 +13,13 @@ export function list(items: ReadonlyArray<string>): string {
 }
 
 export function fence(language: string, code: string): string {
-  return `\`\`\`${language}\n${code.trimEnd()}\n\`\`\``
+  const runs = Array.from(code.matchAll(/`+/g), ([run]) => run.length + 1)
+  const marks = "`".repeat(Math.max(3, ...runs))
+  return `${marks}${language}\n${code.trimEnd()}\n${marks}`
+}
+
+export function codeBlock(source: string): string {
+  return fence("tsx", consumerSource(source.replaceAll('"@workspace/registry/', '"@/')))
 }
 
 export function table(

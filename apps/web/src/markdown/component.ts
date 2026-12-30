@@ -53,8 +53,7 @@ export function overview(item: RegistryItem): string {
               (lockup) => `[${lockup.title}](${markdownHref(lockup.page)}): ${lockup.description}`
             )
           )
-        ),
-    changes(item)
+        )
   )
 }
 
@@ -91,6 +90,7 @@ function code(item: RegistryItem): ReadonlyArray<string> {
     usage(docs.usage),
     "## Composition",
     composition(docs.composition),
+    ...(docs.alsoComposes ?? []).map((root) => composition(root)),
     "## API Reference",
     ...docs.api.map(part),
   ]
@@ -209,7 +209,11 @@ function accessibility(item: RegistryItem): ReadonlyArray<string | null> {
   return accessibilityNav.flatMap(({ id, label }) => [`## ${label}`, ...content[id]])
 }
 
-const sectionBlocks = { specifications, guidelines, accessibility, code }
+function changelog(item: RegistryItem): ReadonlyArray<string> {
+  return [changes(item)]
+}
+
+const sectionBlocks = { specifications, guidelines, accessibility, code, changelog }
 
 export function section(item: RegistryItem, name: ComponentSection): string {
   return document(

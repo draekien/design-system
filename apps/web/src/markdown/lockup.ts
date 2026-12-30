@@ -30,71 +30,76 @@ import { groupRules, servesLabel, visitsLabel } from "../playground/rule-groups.
 import type { Rule } from "../playground/rule-notes.tsx"
 import { composition, examples, usage } from "./docs.ts"
 import { document, list, table } from "./format.ts"
-import { lockupFile, type SourceFile, sourceSection } from "./lockup-source.ts"
+import { type MainSource, sourceFile, sourceSection } from "./lockup-source.ts"
 
 const content: Readonly<
   Record<
     string,
-    { docs: LockupDocs; rules: ReadonlyArray<Rule<string>>; main: () => SourceFile } | undefined
+    | {
+        docs: LockupDocs
+        rules: ReadonlyArray<Rule<string>>
+        main: () => MainSource
+      }
+    | undefined
   >
 > = {
   "comparison-table": {
     docs: comparisonTableLockupDocs,
     rules: comparisonTableRules,
-    main: () => lockupFile("lockups/comparison-table/table-lockup.tsx"),
+    main: () => sourceFile("lockups/comparison-table/table-lockup.tsx"),
   },
   "details-panel": {
     docs: detailsPanelLockupDocs,
     rules: detailsPanelRules,
-    main: () => lockupFile("lockups/details-panel/details-panel.tsx"),
+    main: () => sourceFile("lockups/details-panel/details-panel.tsx"),
   },
   "label-picker": {
     docs: labelPickerDocs,
     rules: labelPickerRules,
-    main: () => lockupFile("lockups/label-picker/label-picker.tsx"),
+    main: () => sourceFile("lockups/label-picker/label-picker.tsx"),
   },
   "metric-card": {
     docs: metricCardDocs,
     rules: metricCardRules,
-    main: () => lockupFile("lockups/metric-card/metric-card.tsx"),
+    main: () => sourceFile("lockups/metric-card/metric-card.tsx"),
   },
   "notification-settings": {
     docs: notificationSettingsDocs,
     rules: notificationSettingsRules,
-    main: () => lockupFile("lockups/notification-settings/notification-settings.tsx"),
+    main: () => sourceFile("lockups/notification-settings/notification-settings.tsx"),
   },
   "people-panel": {
     docs: peoplePanelLockupDocs,
     rules: peoplePanelRules,
-    main: () => lockupFile("lockups/people-panel/people-panel.tsx"),
+    main: () => sourceFile("lockups/people-panel/people-panel.tsx"),
   },
   "profile-card": {
     docs: profileCardDocs,
     rules: profileCardRules,
-    main: () => lockupFile("lockups/profile-card/profile-card.tsx"),
+    main: () => sourceFile("lockups/profile-card/profile-card.tsx"),
   },
   "record-card": {
     docs: recordCardDocs,
     rules: recordCardRules,
-    main: () => lockupFile("lockups/record-card/record-card.tsx"),
+    main: () => sourceFile("lockups/record-card/record-card.tsx"),
   },
   "record-labels": {
     docs: recordLabelsLockupDocs,
     rules: recordLabelsRules,
-    main: () => lockupFile("lockups/record-labels/label-list.tsx"),
+    main: () => sourceFile("lockups/record-labels/label-list.tsx"),
   },
   "record-list": {
     docs: recordListLockupDocs,
     rules: recordListRules,
     main: () => ({
-      path: `lockups/record-list/${recordsDataset.noun}.tsx`,
+      path: null,
       code: listCode(recordsDataset, new Set()),
     }),
   },
   "summary-card": {
     docs: summaryCardDocs,
     rules: summaryCardRules,
-    main: () => lockupFile("lockups/summary-card/summary-card.tsx"),
+    main: () => sourceFile("lockups/summary-card/summary-card.tsx"),
   },
 }
 

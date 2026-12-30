@@ -1,16 +1,11 @@
-import {
-  type CompositionNode,
-  consumerSource,
-  type DocExample,
-  type Usage,
-} from "../components/item-docs.ts"
+import type { CompositionNode, DocExample, Usage } from "../components/item-docs.ts"
 import {
   changelogByDate,
   installCommand,
   type RegistryItem,
   tokensItemName,
 } from "../playground/registry-items.ts"
-import { blocks, fence, list } from "./format.ts"
+import { blocks, codeBlock, fence, list } from "./format.ts"
 import { itemHref } from "./links.ts"
 
 export function install(item: RegistryItem): string {
@@ -30,11 +25,7 @@ export function examples(docs: ReadonlyArray<DocExample>): string {
   return blocks(
     "## Examples",
     ...docs.map((example) =>
-      blocks(
-        `### ${example.title}`,
-        example.description,
-        fence("tsx", consumerSource(example.source))
-      )
+      blocks(`### ${example.title}`, example.description, codeBlock(example.source))
     )
   )
 }

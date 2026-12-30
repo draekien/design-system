@@ -1,52 +1,61 @@
-import { consumerSource } from "../components/item-docs.ts"
-import { blocks, fence } from "./format.ts"
+import { blocks, codeBlock, document, list } from "./format.ts"
+import { fixtureRoot, linkedImports, sourcePagePath } from "./imports.ts"
+import { siteBase } from "./links.ts"
 
 const files = import.meta.glob<string>(
   ["../**/*.{ts,tsx}", "!../**/*.test.*", "!../markdown/**", "!../routes/**"],
-  {
-    query: "?raw",
-    import: "default",
-    eager: true,
-  }
+  { query: "?raw", import: "default", eager: true }
 )
+
+const fixtures = import.meta.glob<string>(
+  ["../../../../packages/fixtures/src/**/*.{ts,tsx}", "!**/*.test.*"],
+  { query: "?raw", import: "default", eager: true }
+)
+
+function read(path: string): string | undefined {
+  return path.startsWith(fixtureRoot)
+    ? fixtures[`../../../../packages/fixtures/src/${path.slice(fixtureRoot.length)}`]
+    : files[`../${path}`]
+}
 
 export type SourceFile = { path: string; code: string }
 
-function resolve(from: string, specifier: string): string {
-  return new URL(specifier, `file:///${from}`).pathname.slice(1)
-}
+export type MainSource = SourceFile | { path: null; code: string }
 
-function relativeImports({ path, code }: SourceFile): ReadonlyArray<string> {
-  return Array.from(code.matchAll(/from "(\.\.?\/[^"]+)"/g), ([, specifier = ""]) =>
-    resolve(path, specifier)
-  )
-}
-
-export function lockupFile(path: string): SourceFile {
-  const code = files[`../${path}`]
+export function sourceFile(path: string): SourceFile {
+  const code = read(path)
   if (code === undefined) {
     throw new Error(`No source file at ${path}.`)
   }
   return { path, code }
 }
 
-export function sourceSection(main: SourceFile, examples: ReadonlyArray<SourceFile>): string {
+function sourceLinks(paths: ReadonlyArray<string>): string {
+  return list(paths.map((path) => `[${path}](${siteBase}${sourcePagePath(sourceFile(path).path)})`))
+}
+
+export function sourceSection(main: MainSource, examples: ReadonlyArray<SourceFile>): string {
   const shown = new Set(examples.map(({ path }) => path))
-  const found = new Map<string, SourceFile>([[main.path, main]])
-  const queue = [main, ...examples]
-  for (const file of queue) {
-    for (const path of relativeImports(file)) {
-      if (!found.has(path) && !shown.has(path)) {
-        const imported = lockupFile(path)
-        found.set(path, imported)
-        queue.push(imported)
-      }
-    }
-  }
+  const imported = examples.flatMap(({ path, code }) => linkedImports(path, code))
+  const linked = new Set(
+    [...(main.path === null ? [] : [main.path]), ...imported].filter((path) => !shown.has(path))
+  )
   return blocks(
     "## Source",
-    ...Array.from(found.values(), ({ path, code }) =>
-      blocks(`### ${path}`, fence("tsx", consumerSource(code)))
-    )
+    main.path === null ? codeBlock(main.code) : null,
+    sourceLinks([...linked])
+  )
+}
+
+export function sourcePage(path: string): string | null {
+  const code = read(path)
+  if (code === undefined) {
+    return null
+  }
+  const imports = new Set(linkedImports(path, code))
+  return document(
+    `# ${path}`,
+    codeBlock(code),
+    imports.size === 0 ? null : blocks("## Imports", sourceLinks([...imports]))
   )
 }

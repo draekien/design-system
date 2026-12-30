@@ -10,9 +10,11 @@ import { siteName } from "../site.ts"
 import { overview, section } from "./component.ts"
 import { document, list } from "./format.ts"
 import { gettingStarted, rules, tokens } from "./foundations.ts"
+import { sourceRoot } from "./imports.ts"
 import { itemPage } from "./item.ts"
 import { markdownHref } from "./links.ts"
 import { lockupPage } from "./lockup.ts"
+import { sourcePage } from "./lockup-source.ts"
 
 type Page = { path: string; title: string; description: string | null; render: () => string }
 
@@ -88,6 +90,9 @@ function llmsIndex(): string {
 export function renderAgentFile(path: string): string | null {
   if (path === "/llms.txt") {
     return llmsIndex()
+  }
+  if (path.startsWith(sourceRoot)) {
+    return sourcePage(path.slice(sourceRoot.length).replace(/\.md$/, ""))
   }
   const page = markdownGroups
     .flatMap((group) => group.pages)
