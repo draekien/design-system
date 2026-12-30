@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router"
 import * as React from "react"
 import { ButtonLink } from "@/components/button.tsx"
+import { ComponentPicker } from "./component-picker.tsx"
 import { HomeAgent } from "./home-agent.tsx"
 import { HomeRules } from "./home-rules.tsx"
 import { Mark } from "./mark.tsx"
@@ -17,6 +18,7 @@ const navLink = "border-transparent text-sm"
 
 export function Home(): React.ReactElement {
   const installTitleId = React.useId()
+  const [component, setComponent] = React.useState("table")
   return (
     <div className="flex min-h-svh flex-col">
       <header className="mx-auto flex min-h-20 w-full max-w-7xl flex-wrap items-center px-5 py-2 sm:px-10 lg:px-16">
@@ -54,7 +56,7 @@ export function Home(): React.ReactElement {
         <section
           id={installSectionId}
           aria-labelledby={installTitleId}
-          className="mx-auto flex w-full max-w-3xl flex-col items-center gap-section px-5 py-page"
+          className="mx-auto flex w-full max-w-3xl flex-col items-center gap-section px-5 pt-page pb-24"
         >
           <h2
             id={installTitleId}
@@ -63,14 +65,17 @@ export function Home(): React.ReactElement {
             Install with shadcn
           </h2>
           <InstallCommand command={installCommand(tokensItemName)} className="w-full" />
-          <InstallCommand command={installCommand("table")} className="w-full" />
+          <InstallCommand command={installCommand(component)} className="w-full">
+            {installCommand("")}
+            <ComponentPicker value={component} onValueChange={setComponent} />
+          </InstallCommand>
           <ButtonLink variant="outline" href={repositoryUrl}>
             Star on GitHub
           </ButtonLink>
         </section>
       </main>
 
-      <footer className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t px-5 py-6 text-muted-foreground text-xs sm:px-10 lg:px-16">
+      <footer className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t px-5 pt-page pb-24 text-muted-foreground text-xs sm:px-10 lg:px-16">
         <p>A personal project by William Pei.</p>
         <p>Records on this page are sample data.</p>
       </footer>

@@ -46,6 +46,24 @@ describe("Home", () => {
     expect(screen.getByText(/llms\.txt, an index of this design system/)).toBeDefined()
   })
 
+  it("copies the command for the component the visitor picks", async () => {
+    const user = userEvent.setup()
+    renderHome()
+
+    await user.click(await screen.findByRole("button", { name: "Choose a component, now table" }))
+    await user.click(await screen.findByRole("menuitemradio", { name: "list" }))
+    const install = within(screen.getByRole("region", { name: "Install with shadcn" }))
+    const copy = install.getAllByRole("button", { name: "Copy" }).at(-1)
+    if (copy === undefined) {
+      throw new Error("No command to copy.")
+    }
+    await user.click(copy)
+
+    expect(await navigator.clipboard.readText()).toBe(
+      "pnpm dlx shadcn@latest add draekien/design-system/list"
+    )
+  })
+
   it("links the repository at the end of the page", async () => {
     renderHome()
 

@@ -77,9 +77,11 @@ export function CopyButton({
 export function InstallCommand({
   command,
   className,
+  children = command,
 }: {
   command: string
   className?: string
+  children?: React.ReactNode
 }): React.ReactElement {
   return (
     <div
@@ -92,7 +94,7 @@ export function InstallCommand({
         <span aria-hidden="true" className="select-none text-muted-foreground">
           ${" "}
         </span>
-        {command}
+        {children}
       </code>
       <CopyButton text={command} label="Copy" />
     </div>
