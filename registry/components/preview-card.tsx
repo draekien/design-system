@@ -5,8 +5,8 @@ import { cn } from "@/lib/cn"
 
 /**
  * Rank 4: more about one value already on screen, in a hover card. Opens 300ms after the pointer
- * enters its trigger and closes as soon as it leaves. Every field in it must also appear in peek
- * and on the item's page.
+ * enters its trigger and closes as soon as it leaves. In a row, every field in it must also appear
+ * in peek and on the item's page.
  */
 export function PreviewCard(props: BasePreviewCard.Root.Props): React.ReactElement {
   return <BasePreviewCard.Root {...props} />
@@ -14,8 +14,8 @@ export function PreviewCard(props: BasePreviewCard.Root.Props): React.ReactEleme
 
 /**
  * The value that opens its `PreviewCard` on hover. Not focusable by default, so a row stays one tab
- * stop; pass `tabIndex={0}` where no peek or link reaches the same fields, and the card then opens
- * on keyboard focus.
+ * stop. Where a surface has no peek or link to these fields, such as a standalone value, pass
+ * `tabIndex={0}`, and the card then opens on keyboard focus.
  */
 export function PreviewCardTrigger({
   className,
@@ -28,7 +28,7 @@ export function PreviewCardTrigger({
       closeDelay={0}
       render={<span />}
       className={cn(
-        "inline-flex min-h-6 min-w-6 max-w-full items-center justify-center [&[tabindex='0']]:pointer-coarse:min-h-hit-coarse [&[tabindex='0']]:pointer-coarse:min-w-hit-coarse",
+        "inline-flex min-h-6 min-w-6 max-w-full items-center justify-center rounded-sm [&[tabindex='0']]:focus-visible:outline-2 [&[tabindex='0']]:focus-visible:outline-offset-2 [&[tabindex='0']]:focus-visible:outline-ring [&[tabindex='0']]:pointer-coarse:min-h-hit-coarse [&[tabindex='0']]:pointer-coarse:min-w-hit-coarse",
         className
       )}
       {...props}
