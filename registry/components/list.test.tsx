@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from "vitest"
 import {
   List,
   ListGroup,
+  ListGroupAdd,
   ListGroupHeader,
   ListGroupName,
   ListGroupRows,
@@ -246,6 +247,25 @@ describe("ListGroup", () => {
       </List>
     )
     expect(screen.getByRole("link", { name: "Quarterly access review" })).toBeDefined()
+  })
+
+  it("draws the add button's outline on keyboard focus", () => {
+    render(
+      <List aria-label="Records">
+        <ListGroup expanded>
+          <ListGroupHeader>
+            <ListGroupTrigger aria-expanded>
+              <ListGroupName>Approved</ListGroupName>
+            </ListGroupTrigger>
+            <ListGroupAdd label="Add" />
+          </ListGroupHeader>
+        </ListGroup>
+      </List>
+    )
+
+    expect(screen.getByRole("button", { name: "Add Approved" }).classList).toContain(
+      "focus-visible:outline-solid"
+    )
   })
 })
 

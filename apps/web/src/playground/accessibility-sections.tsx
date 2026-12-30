@@ -88,21 +88,22 @@ export function AccessibilitySections({
         ))}
       </div>
     ),
-    "keyboard-navigation": (
-      <>
-        <DocTable
-          caption="Keyboard navigation"
-          columns={["Keys", "Actions"]}
-          rows={keyboard.keys.map(({ keys, action }) => ({
-            key: action,
-            cells: [keys, action],
-          }))}
-        />
-        {keyboard.notes.map((note) => (
-          <Body key={note}>{note}</Body>
-        ))}
-      </>
-    ),
+    "keyboard-navigation":
+      keyboard === undefined ? null : (
+        <>
+          <DocTable
+            caption="Keyboard navigation"
+            columns={["Keys", "Actions"]}
+            rows={keyboard.keys.map(({ keys, action }) => ({
+              key: action,
+              cells: [keys, action],
+            }))}
+          />
+          {keyboard.notes.map((note) => (
+            <Body key={note}>{note}</Body>
+          ))}
+        </>
+      ),
     "labelling-elements": (
       <>
         <Body>{labelling.body}</Body>
@@ -116,7 +117,7 @@ export function AccessibilitySections({
   }
   return (
     <>
-      {accessibilityNav.map(({ id, label }) => (
+      {accessibilityNav(accessibility).map(({ id, label }) => (
         <PageSection key={id} id={id} title={label}>
           {content[id]}
         </PageSection>

@@ -3,7 +3,7 @@ import type { NonEmpty } from "./specification.ts"
 
 /** Two colours a reader has to tell apart, named by token. */
 export type ContrastPair = {
-  term: "Label" | "Edge" | "Ring"
+  term: "Label" | "Text" | "Mark" | "Fill" | "Edge" | "Ring"
   foreground: string
   background: string
 }
@@ -21,29 +21,37 @@ export type AccessibilityTopic = {
   examples: ReadonlyArray<AccessibilityExample>
 }
 
-/** An example with the role and accessible name assistive technology gets from it. */
+/** An example with the role and the name or text assistive technology gets from it. */
 export type LabelledExample = {
-  role: "button" | "link"
+  /** An ARIA role, or `text` for content with no role, whose `name` is the text that is read. */
+  role: React.AriaRole
   name: string
   Specimen: React.ComponentType
 }
 
-/** A component's hand-written Accessibility tab. */
+/** A component's hand-written Accessibility tab; one with nothing to press has no `keyboard`. */
 export type Accessibility = {
   cases: NonEmpty<string>
   topics: NonEmpty<AccessibilityTopic>
-  keyboard: {
+  keyboard?: {
     keys: NonEmpty<{ keys: string; action: string }>
     notes: ReadonlyArray<string>
   }
   labelling: { body: string; examples: NonEmpty<LabelledExample> }
 }
 
-export const accessibilityNav = [
+const sections = [
   { id: "use-cases", label: "Use cases" },
   { id: "interaction-style", label: "Interaction & style" },
   { id: "keyboard-navigation", label: "Keyboard navigation" },
-  { id: "labelling-elements", label: "Labelling elements" },
+  { id: "labelling-elements", label: "Labeling elements" },
 ] as const
 
-export type AccessibilitySectionId = (typeof accessibilityNav)[number]["id"]
+export type AccessibilitySectionId = (typeof sections)[number]["id"]
+
+/** The sections an Accessibility tab draws, in page order, as "On this page" entries. */
+export function accessibilityNav({
+  keyboard,
+}: Accessibility): ReadonlyArray<(typeof sections)[number]> {
+  return sections.filter(({ id }) => id !== "keyboard-navigation" || keyboard !== undefined)
+}

@@ -16,9 +16,12 @@ import { measure } from "../playground/contrast-measure.ts"
 import { overviewExamples } from "../playground/overview-examples.ts"
 import type { RegistryItem } from "../playground/registry-items.ts"
 import {
+  colorHeads,
+  colorName,
   specificationNav,
   tokensOf,
   tokenValue,
+  tokenVariable,
   variantTableTitle,
 } from "../playground/specification-nav.ts"
 import { changes, composition, examples, install, usage } from "./docs.ts"
@@ -141,12 +144,12 @@ function specifications(item: RegistryItem): ReadonlyArray<string | null> {
     ],
     color: [
       table(
-        [specification.colorColumn ?? "Variant", "Container", "Label", "Border"],
+        [specification.colorColumn ?? "Variant", ...colorHeads(specification)],
         (color ?? []).map(({ name, container, label, border }) => [
           name,
-          container ?? "none",
-          label ?? "none",
-          border ?? "none",
+          colorName(container),
+          colorName(label),
+          colorName(border),
         ])
       ),
     ],
@@ -155,7 +158,7 @@ function specifications(item: RegistryItem): ReadonlyArray<string | null> {
     ],
     measurements: [
       table(
-        ["Size", ...(measurements?.columns ?? [])],
+        [measurements?.heading ?? "Size", ...(measurements?.columns ?? [])],
         (measurements?.rows ?? []).map((row) => [
           row.name,
           ...row.cells.map((cell) => cell?.value ?? null),
@@ -165,7 +168,10 @@ function specifications(item: RegistryItem): ReadonlyArray<string | null> {
     tokens: [
       table(
         ["Token", "Value"],
-        Object.entries(tokensOf(item.name) ?? {}).map(([name, token]) => [name, tokenValue(token)])
+        Object.entries(tokensOf(item.name) ?? {}).map(([name, token]) => [
+          tokenVariable(item.name, name),
+          tokenValue(token),
+        ])
       ),
     ],
   }
@@ -210,19 +216,22 @@ function accessibility(item: RegistryItem): ReadonlyArray<string | null> {
         )
       ),
     ]),
-    "keyboard-navigation": [
-      table(
-        ["Keys", "Actions"],
-        keyboard.keys.map(({ keys, action }) => [keys, action])
-      ),
-      ...keyboard.notes,
-    ],
+    "keyboard-navigation":
+      keyboard === undefined
+        ? []
+        : [
+            table(
+              ["Keys", "Actions"],
+              keyboard.keys.map(({ keys, action }) => [keys, action])
+            ),
+            ...keyboard.notes,
+          ],
     "labelling-elements": [
       labelling.body,
       list(labelling.examples.map(({ role, name }) => `${role} · “${name}”`)),
     ],
   }
-  return accessibilityNav.flatMap(({ id, label }) => [`## ${label}`, ...content[id]])
+  return accessibilityNav(written).flatMap(({ id, label }) => [`## ${label}`, ...content[id]])
 }
 
 function changelog(item: RegistryItem): ReadonlyArray<string> {
