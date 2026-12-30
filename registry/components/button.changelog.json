@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-31",
+    "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0."
+  },
+  {
     "date": "2026-12-25",
     "description": "Fixed: a short inline button, such as Undo, has a touch area at least 44px wide on a coarse pointer."
   },

@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-31",
+    "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0."
+  },
+  {
     "date": "2026-12-30",
     "description": "Fixed: TableRowExpand draws the 2px ring outline on keyboard focus. Its JSDoc uses American spelling."
   },
