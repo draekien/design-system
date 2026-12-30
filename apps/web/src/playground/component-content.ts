@@ -18,6 +18,9 @@ import type { Guidelines } from "../components/guideline.ts"
 import { listAccessibility } from "../components/list/list.accessibility.tsx"
 import { listGuidelines } from "../components/list/list.guidelines.tsx"
 import { listSpecification } from "../components/list/list.specifications.tsx"
+import { meterAccessibility } from "../components/meter/meter.accessibility.tsx"
+import { meterGuidelines } from "../components/meter/meter.guidelines.tsx"
+import { meterSpecification } from "../components/meter/meter.specifications.tsx"
 import type { Specification } from "../components/specification.ts"
 import { statusAccessibility } from "../components/status/status.accessibility.tsx"
 import { statusGuidelines } from "../components/status/status.guidelines.tsx"
@@ -78,5 +81,10 @@ export const sectionContent: Readonly<
     specifications: figureSpecification,
     guidelines: figureGuidelines,
     accessibility: figureAccessibility,
+  },
+  meter: {
+    specifications: meterSpecification,
+    guidelines: meterGuidelines,
+    accessibility: meterAccessibility,
   },
 }

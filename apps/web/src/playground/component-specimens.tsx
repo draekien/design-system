@@ -251,7 +251,8 @@ export function FigureExample() {
 
 function MeterPreview() {
   return (
-    <div className="text-sm">
+    <div className="flex items-center gap-related text-sm">
+      Paid
       <Meter value={0.4} max={1} format={{ style: "percent" }} aria-label="Paid" />
     </div>
   )
@@ -260,7 +261,12 @@ function MeterPreview() {
 const meterCode = `import { Meter } from "@/components/meter"
 
 export function MeterExample() {
-  return <Meter value={0.4} max={1} format={{ style: "percent" }} aria-label="Paid" />
+  return (
+    <div className="flex items-center gap-related text-sm">
+      Paid
+      <Meter value={0.4} max={1} format={{ style: "percent" }} aria-label="Paid" />
+    </div>
+  )
 }
 `
 
