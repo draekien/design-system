@@ -4,14 +4,31 @@ import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.t
 import { ToastAction } from "./toast-action.tsx"
 import { ToastPlacement } from "./toast-placement.tsx"
 
-export const toastSources = import.meta.glob<string>("./*.tsx", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+export const toastSources = import.meta.glob<string>(
+  [
+    "./*.tsx",
+    "!./*.test.tsx",
+    "!./*.specifications.tsx",
+    "!./*.guidelines.tsx",
+    "!./*.accessibility.tsx",
+  ],
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }
+)
 
 export const toastDocs: ComponentDocs = {
   kind: "component",
+  summary: [
+    { term: "Four types", detail: "info, success, warning and error, each with its own mark" },
+    { term: "Six positions", detail: "a corner or the center of an edge; bottom-end by default" },
+    { term: "Content", detail: "a title, an optional description and one action, and Close" },
+    { term: "Stack", detail: "three by default, newest in front, spread out on hover or focus" },
+    { term: "Timing", detail: "closes after 5 seconds; timeout: 0 keeps it open" },
+    { term: "Keyboard", detail: "F6 moves to the stack and Esc closes the focused toast" },
+  ],
   usage: {
     imports: `import { ToastProvider, Toast, useToastManager } from "@/components/toast"`,
     code: `<ToastProvider>

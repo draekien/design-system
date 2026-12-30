@@ -1,15 +1,13 @@
 import * as React from "react"
+import { Button } from "@/components/button.tsx"
 import { Toast, type ToastPosition, ToastProvider, useToastManager } from "@/components/toast.tsx"
-
-const buttonClass =
-  "h-hit-min cursor-pointer rounded-sm px-2 font-medium text-xs ring-1 ring-border ring-inset hover:bg-foreground/7 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 aria-pressed:bg-foreground/7"
 
 const positions: ReadonlyArray<readonly [ToastPosition, string]> = [
   ["top-start", "the top left"],
-  ["top-center", "the top centre"],
+  ["top-center", "the top center"],
   ["top-end", "the top right"],
   ["bottom-start", "the bottom left"],
-  ["bottom-center", "the bottom centre"],
+  ["bottom-center", "the bottom center"],
   ["bottom-end", "the bottom right"],
 ]
 
@@ -22,20 +20,21 @@ function PositionButtons({
 }): React.ReactElement {
   const manager = useToastManager()
   return (
-    <div className="flex flex-wrap gap-related">
+    <div className="flex flex-wrap gap-related pointer-coarse:gap-hit-coarse-gap">
       {positions.map(([option, place]) => (
-        <button
+        <Button
           key={option}
-          type="button"
+          variant="outline"
+          size="sm"
           aria-pressed={option === position}
-          className={buttonClass}
+          className="aria-pressed:bg-state-active"
           onClick={() => {
             onPositionChange(option)
             manager.add({ type: "info", title: `Toasts now show at ${place}` })
           }}
         >
           {option}
-        </button>
+        </Button>
       ))}
     </div>
   )

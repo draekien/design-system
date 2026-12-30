@@ -49,6 +49,9 @@ import { switchSpecification } from "../components/switch/switch.specifications.
 import { tableAccessibility } from "../components/table/table.accessibility.tsx"
 import { tableGuidelines } from "../components/table/table.guidelines.tsx"
 import { tableSpecification } from "../components/table/table.specifications.tsx"
+import { toastAccessibility } from "../components/toast/toast.accessibility.tsx"
+import { toastGuidelines } from "../components/toast/toast.guidelines.tsx"
+import { toastSpecification } from "../components/toast/toast.specifications.tsx"
 import { tooltipAccessibility } from "../components/tooltip/tooltip.accessibility.tsx"
 import { tooltipGuidelines } from "../components/tooltip/tooltip.guidelines.tsx"
 import { tooltipSpecification } from "../components/tooltip/tooltip.specifications.tsx"
@@ -150,5 +153,10 @@ export const sectionContent: Readonly<
     specifications: switchSpecification,
     guidelines: switchGuidelines,
     accessibility: switchAccessibility,
+  },
+  toast: {
+    specifications: toastSpecification,
+    guidelines: toastGuidelines,
+    accessibility: toastAccessibility,
   },
 }
