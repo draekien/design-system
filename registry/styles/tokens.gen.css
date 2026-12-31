@@ -28,6 +28,10 @@
   --info: oklch(0.945 0.03 250);
   --info-foreground: oklch(0.48 0.11 255);
   --input: oklch(0.925 0.003 286);
+  --keycap-edge: oklch(0 0 0 / 14%);
+  --keycap-pressed: oklch(0 0 0 / 10%);
+  --keycap-shade: oklch(0 0 0 / 8%);
+  --keycap-sheen: oklch(1 0 0);
   --lit-edge-bottom: oklch(0 0 0 / 5%);
   --lit-edge-top: oklch(1 0 0 / 22%);
   --lit-sheen: oklch(1 0 0 / 9%);
@@ -76,6 +80,10 @@
   --info: oklch(0.29 0.045 255);
   --info-foreground: oklch(0.83 0.07 250);
   --input: oklch(1 0 0 / 15%);
+  --keycap-edge: oklch(1 0 0 / 18%);
+  --keycap-pressed: oklch(1 0 0 / 10%);
+  --keycap-shade: oklch(0 0 0 / 40%);
+  --keycap-sheen: oklch(1 0 0);
   --lit-edge-bottom: oklch(0 0 0 / 10%);
   --lit-edge-top: oklch(1 0 0 / 10%);
   --lit-sheen: oklch(1 0 0 / 5%);

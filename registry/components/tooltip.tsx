@@ -2,6 +2,15 @@ import { Popover as BasePopover } from "@base-ui/react/popover"
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip"
 import { useRender } from "@base-ui/react/use-render"
 import * as React from "react"
+import {
+  Kbd,
+  KbdArrowDown,
+  KbdArrowLeft,
+  KbdArrowRight,
+  KbdArrowUp,
+  KbdGroup,
+  type KbdProps,
+} from "@/components/kbd"
 import { cn } from "@/lib/cn"
 
 /**
@@ -181,25 +190,29 @@ export function RichTooltipDescription({
   )
 }
 
-const keyGlyphs: Readonly<Record<string, string>> = {
-  ArrowUp: "↑",
-  ArrowDown: "↓",
-  ArrowLeft: "←",
-  ArrowRight: "→",
-  Escape: "Esc",
-  Control: "Ctrl",
+const keyCaps: Readonly<Record<string, Pick<KbdProps, "label" | "children">>> = {
+  ArrowUp: { label: "Up arrow", children: <KbdArrowUp /> },
+  ArrowDown: { label: "Down arrow", children: <KbdArrowDown /> },
+  ArrowLeft: { label: "Left arrow", children: <KbdArrowLeft /> },
+  ArrowRight: { label: "Right arrow", children: <KbdArrowRight /> },
+  Escape: { children: "Esc" },
+  Control: { children: "Ctrl" },
 }
 
-function formatShortcut(shortcut: string): string {
-  return shortcut
-    .split(" ")
-    .map((combination) =>
-      combination
-        .split("+")
-        .map((key) => keyGlyphs[key] ?? key)
-        .join("+")
+function keycap(key: string): React.ReactElement {
+  return <Kbd key={key} {...(keyCaps[key] ?? { children: key })} />
+}
+
+function shortcutCaps(shortcut: string): ReadonlyArray<React.ReactElement> {
+  return shortcut.split(" ").map((combination, index) => {
+    const keys = combination.split("+")
+    return (
+      <React.Fragment key={combination}>
+        {index > 0 && <span>/</span>}
+        {keys.length === 1 ? keys.map(keycap) : <KbdGroup>{keys.map(keycap)}</KbdGroup>}
+      </React.Fragment>
     )
-    .join(" / ")
+  })
 }
 
 /** Props for {@link TooltipShortcut}. */
@@ -209,7 +222,7 @@ export type TooltipShortcutProps = Omit<useRender.ComponentProps<"kbd">, "childr
     keys: string
   }>
 
-/** The control's key, after the action in a `TooltipContent`, in a lighter color than the action. */
+/** The control's key, after the action in a `TooltipContent`, drawn as keycaps. */
 export function TooltipShortcut({
   keys,
   render,
@@ -222,8 +235,11 @@ export function TooltipShortcut({
     state: { slot: "tooltip-shortcut" },
     props: {
       ...props,
-      className: cn("font-sans text-background/70", className),
-      children: formatShortcut(keys),
+      className: cn(
+        "inline-flex items-center gap-related font-sans in-data-[slot=tooltip-content]:text-background/70",
+        className
+      ),
+      children: shortcutCaps(keys),
     },
   })
 }

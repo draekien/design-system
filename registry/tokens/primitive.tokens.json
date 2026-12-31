@@ -67,6 +67,18 @@
         "$type": "color",
         "$value": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.4 }
       },
+      "black-a8": {
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.08 }
+      },
+      "black-a14": {
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.14 }
+      },
+      "white-a18": {
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [1, 0, 0], "alpha": 0.18 }
+      },
       "white-a28": {
         "$type": "color",
         "$value": {

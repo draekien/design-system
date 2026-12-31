@@ -115,10 +115,7 @@ export function SelectionBar({
               {clearShortcut === undefined ? null : (
                 <>
                   {" "}
-                  <TooltipShortcut
-                    keys={clearShortcut}
-                    className="inline-flex h-5 min-w-5 items-center justify-center rounded-sm border bg-background px-1 text-foreground text-micro pointer-coarse:hidden"
-                  />
+                  <TooltipShortcut keys={clearShortcut} className="pointer-coarse:hidden" />
                 </>
               )}
             </Button>

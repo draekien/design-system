@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-25T00:00:00Z",
+  "generatedAt": "2027-01-01T00:00:00Z",
   "title": "Design System: design-system",
   "extensions": {
     "colorMeta": {
@@ -168,6 +168,26 @@
         "role": "status foreground",
         "displayName": "Error Foreground",
         "canonical": "oklch(0.5 0.14 22)"
+      },
+      "keycap-edge": {
+        "role": "neutral",
+        "displayName": "Keycap Edge",
+        "canonical": "oklch(0 0 0 / 14%)"
+      },
+      "keycap-shade": {
+        "role": "neutral",
+        "displayName": "Keycap Shade",
+        "canonical": "oklch(0 0 0 / 8%)"
+      },
+      "keycap-pressed": {
+        "role": "neutral",
+        "displayName": "Keycap Pressed",
+        "canonical": "oklch(0 0 0 / 10%)"
+      },
+      "keycap-sheen": {
+        "role": "neutral",
+        "displayName": "Keycap Sheen",
+        "canonical": "oklch(1 0 0)"
       }
     },
     "typographyMeta": {
@@ -441,6 +461,14 @@
       "description": "One record or one figure: Sheet, one hairline border, 12px padding and --radius-lg (10px), no shadow. The top right holds an aside whose actions show on hover or focus. A person card draws a 3:1 cover with a 40px avatar half over its bottom edge in a 2px card-colour ring, tinted with the card on hover or focus. A generated cover draws the seed's hills, contours, dots or waves in Art Tone 1–3 on Art Surface; on a fine pointer the pattern moves over the card's hover (ridges shift, contours darken in turn, dots grow, waves drift one wavelength at a constant speed), still under reduced motion; the motion is the design system's own decision.",
       "html": "<article class=\"ds-card\"><div class=\"ds-card-subject\"><span class=\"ds-card-id\">REC-104</span><h3 class=\"ds-card-name\"><a href=\"#REC-104\">Quarterly access review</a></h3></div><span class=\"ds-card-aside\">In review</span><dl class=\"ds-card-facts\"><dt>Owner</dt><dd>Mira Okafor</dd></dl></article>",
       "css": ".ds-card { display: grid; grid-template-columns: minmax(50%, 1fr) auto; gap: 8px; align-content: start; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); color: var(--card-foreground); font: 400 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-card-subject { display: flex; flex-direction: column; min-width: 0; } .ds-card-id { color: var(--muted-foreground); font-size: 0.75rem; font-weight: 500; font-variant-numeric: tabular-nums; } .ds-card-name { margin: 0; font-size: 1rem; line-height: 1.375; font-weight: 600; } .ds-card-name a { color: inherit; text-decoration: none; } .ds-card-aside { max-width: 33cqw; min-height: 24px; color: var(--muted-foreground); font-size: 0.75rem; text-align: end; } .ds-card-facts { grid-column: 1 / -1; display: flex; gap: 12px; margin: 0; font-size: 0.75rem; } .ds-card-facts dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .ds-card-facts dd { margin: 0; }"
+    },
+    {
+      "name": "Keycap",
+      "kind": "custom",
+      "refersTo": "kbd",
+      "description": "A key the caller can press: a 20px Quiet Grey kbd with a 2px inset bottom edge, a 3px inset shade and an 8px squircle corner, no border and no cast shadow. Keys pressed together share one cap split into segments by a 1px gap. A held key darkens; a completed shortcut moves its cap 2px down, and a sweep crosses it on success.",
+      "html": "<kbd class=\"ds-kbd-group\"><kbd class=\"ds-kbd\">Ctrl</kbd><kbd class=\"ds-kbd\">K</kbd></kbd>",
+      "css": ".ds-kbd-group{display:inline-flex;gap:1px}.ds-kbd{display:inline-flex;align-items:center;justify-content:center;height:20px;min-width:20px;padding:0 5px;background:oklch(0.967 0.001 286.375);color:oklch(0.145 0 0);font:500 12px 'Mona Sans Variable',sans-serif;border-radius:8px;corner-shape:squircle;box-shadow:inset 0 -2px 0 oklch(0 0 0 / 14%),inset 0 0 3px oklch(0 0 0 / 8%)}.ds-kbd-group>.ds-kbd:not(:first-child){border-start-start-radius:0;border-end-start-radius:0}.ds-kbd-group>.ds-kbd:not(:last-child){border-start-end-radius:0;border-end-end-radius:0}"
     }
   ],
   "narrative": {
@@ -531,6 +559,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "6c19241ec8af363d4eb6cbcb019d296364a7526ec6424a5ac07d8ba13cd769ad"
+    "digest": "b1f9467e894258c2d7cc780b1e31ed43d2170a3f2b8cafda521996585a609152"
   }
 }

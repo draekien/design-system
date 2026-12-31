@@ -50,6 +50,7 @@ import {
 } from "@workspace/registry/components/table.tsx"
 import * as React from "react"
 import { flushSync } from "react-dom"
+import { Kbd, KbdArrowDown, KbdArrowLeft, KbdArrowRight, KbdArrowUp } from "@/components/kbd.tsx"
 import { useHoldAction } from "@/hooks/use-hold-action.ts"
 import { useSelectionCheckbox, useSelectionClear } from "@/hooks/use-selection.ts"
 import { useSortHeader } from "@/hooks/use-sort.ts"
@@ -66,7 +67,6 @@ import {
   ActionResultLine,
 } from "../shared/action-result.tsx"
 import { ConsequenceDialog } from "../shared/consequence-dialog.tsx"
-import { Kbd } from "../shared/kbd.tsx"
 import { keepUndoable } from "../shared/keep-undoable.ts"
 import { linkHit, linkLine, textLink } from "../shared/lockup.styles.ts"
 import {
@@ -1114,15 +1114,30 @@ export function InvoicesFooter({
       {result}
       <span id={hintId} className="ml-auto pointer-coarse:hidden">
         <span className="whitespace-nowrap">
-          <Kbd>↑</Kbd> <Kbd>↓</Kbd> move
+          <Kbd label="Up arrow">
+            <KbdArrowUp />
+          </Kbd>{" "}
+          <Kbd label="Down arrow">
+            <KbdArrowDown />
+          </Kbd>{" "}
+          move
         </span>{" "}
         ·{" "}
         <span className="whitespace-nowrap">
-          <Kbd>↑</Kbd> from the first row to the headers
+          <Kbd label="Up arrow">
+            <KbdArrowUp />
+          </Kbd>{" "}
+          from the first row to the headers
         </span>{" "}
         ·{" "}
         <span className="whitespace-nowrap">
-          <Kbd>←</Kbd> <Kbd>→</Kbd> lines
+          <Kbd label="Left arrow">
+            <KbdArrowLeft />
+          </Kbd>{" "}
+          <Kbd label="Right arrow">
+            <KbdArrowRight />
+          </Kbd>{" "}
+          lines
         </span>{" "}
         ·{" "}
         <span className="whitespace-nowrap">

@@ -8,6 +8,7 @@
 @import "./theme-presets.gen.css";
 @import "./button.css";
 @import "./card.css";
+@import "./kbd.css";
 
 @custom-variant dark (&:is(.dark *));
 @source "../../apps/**/*.{ts,tsx}";

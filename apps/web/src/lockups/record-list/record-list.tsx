@@ -27,6 +27,7 @@ import {
 import { Status, StatusMedia, StatusName } from "@workspace/registry/components/status.tsx"
 import * as React from "react"
 import { flushSync } from "react-dom"
+import { Kbd, KbdArrowDown, KbdArrowLeft, KbdArrowRight, KbdArrowUp } from "@/components/kbd.tsx"
 import { useExpansion } from "@/hooks/use-expansion.ts"
 import {
   type ListGroupTriggerStateProps,
@@ -58,7 +59,6 @@ import {
   type RowState,
   shownFacts,
 } from "../shared/datasets.tsx"
-import { Kbd } from "../shared/kbd.tsx"
 import { textLink } from "../shared/lockup.styles.ts"
 
 export type ListState = Exclude<FixtureState, "error">
@@ -520,8 +520,21 @@ export function ListFooter<TItem>({
         id={hintId}
         className={cn("ml-auto pointer-coarse:hidden", state === "loading" && "invisible")}
       >
-        <Kbd>Space</Kbd> peek <Separator /> <Kbd>↑</Kbd> <Kbd>↓</Kbd> move <Separator />{" "}
-        <Kbd>←</Kbd> <Kbd>→</Kbd> group <Separator />{" "}
+        <Kbd>Space</Kbd> peek <Separator />{" "}
+        <Kbd label="Up arrow">
+          <KbdArrowUp />
+        </Kbd>{" "}
+        <Kbd label="Down arrow">
+          <KbdArrowDown />
+        </Kbd>{" "}
+        move <Separator />{" "}
+        <Kbd label="Left arrow">
+          <KbdArrowLeft />
+        </Kbd>{" "}
+        <Kbd label="Right arrow">
+          <KbdArrowRight />
+        </Kbd>{" "}
+        group <Separator />{" "}
         {isSelectable ? (
           <>
             <Kbd>X</Kbd> select <Separator />{" "}

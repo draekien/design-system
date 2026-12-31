@@ -1,0 +1,6 @@
+[
+  {
+    "date": "2027-01-01",
+    "description": "Added: useKeyPress, which presses a shortcut's keycaps while its keys are held and matches it."
+  }
+]

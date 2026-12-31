@@ -29,8 +29,10 @@ describe("Tooltip", () => {
       </Tooltip>
     )
 
-    expect(await screen.findByText("→", { selector: "kbd" })).toBeTruthy()
-    expect(screen.getByText("Ctrl+Esc", { selector: "kbd" })).toBeTruthy()
+    expect(await screen.findByText("Right arrow")).toBeTruthy()
+    const esc = screen.getByText("Esc", { selector: "kbd" })
+    expect(esc.parentElement?.getAttribute("data-slot")).toBe("kbd-group")
+    expect(esc.parentElement?.textContent).toBe("CtrlEsc")
   })
 
   it("opens on keyboard focus", async () => {
@@ -125,7 +127,8 @@ describe("Tooltip", () => {
       </Tooltip>
     )
 
-    expect(await screen.findByText("X / Shift+Space", { selector: "kbd" })).toBeTruthy()
+    const x = await screen.findByText("X", { selector: "kbd" })
+    expect(x.parentElement?.textContent).toBe("X/ShiftSpace")
   })
 
   it("stays closed while the tooltip is disabled", async () => {
