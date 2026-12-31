@@ -26,6 +26,7 @@ design-system is a shadcn registry of Base UI components served from its GitHub 
 - 2026-12-24, table layouts: added how to choose a `Table`'s `layout`, cell `label` and `pinned`, from `docs/contexts/design-rules.md` and `registry/components/table.tsx` on `feat/table-layouts`. No new skill: the choice belongs to composing a surface. Check: `intent validate .` passed; no fresh consumer session was run.
 - 2026-12-24, treegrid keys: added `selectableValues` to the `Table` wiring, from `docs/contexts/design-rules.md` and `registry/hooks/use-treegrid.ts` on `feat/treegrid-keys`. Check: `intent validate .` passed; no fresh consumer session was run.
 - 2026-12-30, rich tooltip: added when to use `RichTooltip` and `useRichTooltip`, from `DESIGN.md`, `registry/components/tooltip.tsx` and `registry/hooks/use-rich-tooltip.ts` on `feat/tooltip-rich-variant`. No new skill: the choice belongs to composing a surface. Check: `intent validate .` passed; no fresh consumer session was run.
+- 2026-12-31, links and chips: added how a link draws its line and that a `Chip` is never a link, from `DESIGN.md` and `docs/contexts/design-rules.md` on `chore/link-line-audit`. No new skill: both are choices made while composing a surface. Check: `intent validate .` passed; no fresh consumer session was run.
 
 ## Remaining work
 

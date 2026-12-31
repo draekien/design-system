@@ -68,6 +68,8 @@ Apply in this order: **Quiet** (draw nothing at rest the caller does not need at
 - Use the accent colour at full chroma only on what can be acted on and on the focus ring, so the accent always means "you can act here"; surfaces may carry its hue at chroma 0.04 or less, and a person's picture, a photo or one from `generated-art`, any hue at chroma 0.11 or less.
 - Mark the state of a message or verdict with a status colour, `info`, `success`, `warning` or `error`, always beside its symbol and word, as `bg-success text-success-foreground`; never mark what can be acted on with one, and keep `destructive` for destructive actions and invalid inputs.
 - Draw a hovered or selected row with `bg-state-hover`, and a hovered selected row or hovered icon button with `bg-state-active`, never a foreground opacity, so `data-harmony` can tint them.
+- Draw a link's line as a 1px bottom border, never `text-decoration`: at 30% of the text colour, full on hover. A link with no line at rest, such as a card name or a person's name, draws it on hover; a navigation item, a row link and a bullet draw none and show hover with their tint or text colour.
+- Never render a `Chip` as a link. To name a person inside a sentence, render the chip as a Base UI `Popover.Trigger` that opens their profile card, with the link to their profile inside it.
 - Show a state by shape and word, never by colour alone. A dot or initials drawn alone keep the word in the accessible name and in a hover card.
 - Give shadows only to layers that float above the page, such as hover cards, menus and peek; a shadow in the page flow reads as a layer that is not there.
 
