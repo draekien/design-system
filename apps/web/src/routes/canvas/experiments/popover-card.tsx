@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
+import { PopoverCardConstellation } from "../../../experiments/popover-card.drawing.tsx"
 import { PopoverCardLockup } from "../../../experiments/popover-card.tsx"
-import { PopoverCardConstellation } from "../../../experiments/popover-card-drawing.tsx"
 
 export const Route = createFileRoute("/canvas/experiments/popover-card")({
   head: () => ({ meta: [{ title: "Popover card canvas" }] }),

@@ -20,32 +20,32 @@ import {
   StatusName,
 } from "@workspace/registry/components/status.tsx"
 import type * as React from "react"
-import { avatarSources } from "../components/avatar/avatar.docs.ts"
-import { AvatarPicture } from "../components/avatar/avatar-picture.tsx"
-import { bulletSources } from "../components/bullet/bullet.docs.ts"
-import { BulletSizes } from "../components/bullet/bullet-sizes.tsx"
-import { buttonSources } from "../components/button/button.docs.ts"
-import { ButtonVariants } from "../components/button/button-variants.tsx"
-import { cardSources } from "../components/card/card.docs.ts"
-import { CardRecord } from "../components/card/card-record.tsx"
-import { checkboxSources } from "../components/checkbox/checkbox.docs.ts"
-import { CheckboxField } from "../components/checkbox/checkbox-field.tsx"
-import { chipSources } from "../components/chip/chip.docs.ts"
-import { ChipLabels } from "../components/chip/chip-labels.tsx"
-import type { ExampleStates } from "../components/item-docs.ts"
-import { consumerSource, requireSource } from "../components/item-docs.ts"
-import { selectionBarSources } from "../components/selection-bar/selection-bar.docs.ts"
-import { SelectionBarHold } from "../components/selection-bar/selection-bar-hold.tsx"
-import { spinnerSources } from "../components/spinner/spinner.docs.ts"
-import { SpinnerStatus } from "../components/spinner/spinner-status.tsx"
-import { switchSources } from "../components/switch/switch.docs.ts"
-import { SwitchSetting } from "../components/switch/switch-setting.tsx"
-import { tableSources } from "../components/table/table.docs.ts"
-import { TableSortable } from "../components/table/table-sortable.tsx"
-import { toastSources } from "../components/toast/toast.docs.ts"
-import { ToastTypes } from "../components/toast/toast-types.tsx"
-import { tooltipSources } from "../components/tooltip/tooltip.docs.ts"
-import { TooltipShortcutExample } from "../components/tooltip/tooltip-shortcut.tsx"
+import { avatarSources } from "../item-docs/avatar/avatar.docs.ts"
+import { AvatarPicture } from "../item-docs/avatar/avatar.picture.example.tsx"
+import { bulletSources } from "../item-docs/bullet/bullet.docs.ts"
+import { BulletSizes } from "../item-docs/bullet/bullet.sizes.example.tsx"
+import { buttonSources } from "../item-docs/button/button.docs.ts"
+import { ButtonVariants } from "../item-docs/button/button-variants.tsx"
+import { cardSources } from "../item-docs/card/card.docs.ts"
+import { CardRecord } from "../item-docs/card/card.record.example.tsx"
+import { checkboxSources } from "../item-docs/checkbox/checkbox.docs.ts"
+import { CheckboxField } from "../item-docs/checkbox/checkbox.field.example.tsx"
+import { chipSources } from "../item-docs/chip/chip.docs.ts"
+import { ChipLabels } from "../item-docs/chip/chip.labels.example.tsx"
+import type { ExampleStates } from "../item-docs/item-docs.ts"
+import { consumerSource, requireSource } from "../item-docs/item-docs.ts"
+import { selectionBarSources } from "../item-docs/selection-bar/selection-bar.docs.ts"
+import { SelectionBarHold } from "../item-docs/selection-bar/selection-bar.hold.example.tsx"
+import { spinnerSources } from "../item-docs/spinner/spinner.docs.ts"
+import { SpinnerStatus } from "../item-docs/spinner/spinner.status.example.tsx"
+import { switchSources } from "../item-docs/switch/switch.docs.ts"
+import { SwitchSetting } from "../item-docs/switch/switch.setting.example.tsx"
+import { tableSources } from "../item-docs/table/table.docs.ts"
+import { TableSortable } from "../item-docs/table/table.sortable.example.tsx"
+import { toastSources } from "../item-docs/toast/toast.docs.ts"
+import { ToastTypes } from "../item-docs/toast/toast-types.tsx"
+import { tooltipSources } from "../item-docs/tooltip/tooltip.docs.ts"
+import { TooltipShortcutExample } from "../item-docs/tooltip/tooltip.shortcut.example.tsx"
 import { ListPreview } from "./list-preview.tsx"
 
 export type ComponentSpecimen = {
@@ -337,27 +337,27 @@ export function PreviewCardExample() {
 export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
   avatar: {
     fileName: "avatar-example.tsx",
-    code: consumerSource(requireSource(avatarSources, "./avatar-picture.tsx")),
+    code: consumerSource(requireSource(avatarSources, "./avatar.picture.example.tsx")),
     Preview: AvatarPicture,
   },
   bullet: {
     fileName: "bullet-example.tsx",
-    code: consumerSource(requireSource(bulletSources, "./bullet-sizes.tsx")),
+    code: consumerSource(requireSource(bulletSources, "./bullet.sizes.example.tsx")),
     Preview: BulletSizes,
   },
   card: {
     fileName: "card-example.tsx",
-    code: consumerSource(requireSource(cardSources, "./card-record.tsx")),
+    code: consumerSource(requireSource(cardSources, "./card.record.example.tsx")),
     Preview: CardRecord,
   },
   checkbox: {
     fileName: "checkbox-example.tsx",
-    code: consumerSource(requireSource(checkboxSources, "./checkbox-field.tsx")),
+    code: consumerSource(requireSource(checkboxSources, "./checkbox.field.example.tsx")),
     Preview: CheckboxField,
   },
   chip: {
     fileName: "chip-example.tsx",
-    code: consumerSource(requireSource(chipSources, "./chip-labels.tsx")),
+    code: consumerSource(requireSource(chipSources, "./chip.labels.example.tsx")),
     Preview: ChipLabels,
   },
   button: {
@@ -370,12 +370,12 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
   },
   spinner: {
     fileName: "spinner-example.tsx",
-    code: consumerSource(requireSource(spinnerSources, "./spinner-status.tsx")),
+    code: consumerSource(requireSource(spinnerSources, "./spinner.status.example.tsx")),
     Preview: SpinnerStatus,
   },
   switch: {
     fileName: "switch-example.tsx",
-    code: consumerSource(requireSource(switchSources, "./switch-setting.tsx")),
+    code: consumerSource(requireSource(switchSources, "./switch.setting.example.tsx")),
     Preview: SwitchSetting,
   },
   toast: {
@@ -387,12 +387,12 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
   },
   "selection-bar": {
     fileName: "selection-bar-example.tsx",
-    code: consumerSource(requireSource(selectionBarSources, "./selection-bar-hold.tsx")),
+    code: consumerSource(requireSource(selectionBarSources, "./selection-bar.hold.example.tsx")),
     Preview: SelectionBarHold,
   },
   tooltip: {
     fileName: "tooltip-example.tsx",
-    code: consumerSource(requireSource(tooltipSources, "./tooltip-shortcut.tsx")),
+    code: consumerSource(requireSource(tooltipSources, "./tooltip.shortcut.example.tsx")),
     Preview: TooltipShortcutExample,
   },
   list: {
@@ -404,7 +404,7 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
   },
   table: {
     fileName: "table-example.tsx",
-    code: consumerSource(requireSource(tableSources, "./table-sortable.tsx")),
+    code: consumerSource(requireSource(tableSources, "./table.sortable.example.tsx")),
     Preview: TableSortable,
   },
   status: {

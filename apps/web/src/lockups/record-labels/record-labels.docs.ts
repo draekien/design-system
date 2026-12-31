@@ -1,9 +1,9 @@
-import { chipDocs } from "../../components/chip/chip.docs.ts"
-import { type LockupDocs, requireSource } from "../../components/item-docs.ts"
-import { ChipMissing } from "./record-labels-missing.tsx"
-import { ChipRecordRow } from "./record-labels-record-row.tsx"
+import { chipDocs } from "../../item-docs/chip/chip.docs.ts"
+import { type LockupDocs, requireSource } from "../../item-docs/item-docs.ts"
+import { ChipMissing } from "./record-labels.missing.example.tsx"
+import { ChipRecordRow } from "./record-labels.record-row.example.tsx"
 
-const sources = import.meta.glob<string>("./record-labels-{record-row,missing}.tsx", {
+const sources = import.meta.glob<string>("./record-labels.{record-row,missing}.example.tsx", {
   query: "?raw",
   import: "default",
   eager: true,
@@ -35,7 +35,7 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
   </span>
 </ListRowFact>`,
     description:
-      "Put a record's labels in one ListRowFact: two chips, then a ChipMore for the rest. The row link opens the record, which lists every label. On a narrow list, draw the first chip and a ChipMore, as label-list.tsx does.",
+      "Put a record's labels in one ListRowFact: two chips, then a ChipMore for the rest. The row link opens the record, which lists every label. On a narrow list, draw the first chip and a ChipMore, as record-labels.tsx does.",
   },
   composition: {
     name: "ListRow",
@@ -61,14 +61,14 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
       title: "Record row",
       description: "Use when a record has more labels than its row shows.",
       Preview: ChipRecordRow,
-      source: requireSource(sources, "./record-labels-record-row.tsx"),
+      source: requireSource(sources, "./record-labels.record-row.example.tsx"),
     },
     {
       name: "record-labels-missing",
       title: "Unavailable and hidden",
       description: "Use when the labels failed to load or the caller may not see them.",
       Preview: ChipMissing,
-      source: requireSource(sources, "./record-labels-missing.tsx"),
+      source: requireSource(sources, "./record-labels.missing.example.tsx"),
     },
   ],
 }

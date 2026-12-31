@@ -1,6 +1,6 @@
 import { createFileRoute, stripSearchParams, useHydrated } from "@tanstack/react-router"
+import { MetricCardCanvas } from "../../../lockups/metric-card/metric-card.canvas.tsx"
 import { CanvasDocument, type CanvasMessageSearch } from "../../../playground/canvas-frame.tsx"
-import { CardCanvas } from "../../../playground/card-canvas.tsx"
 import { canvasPointerSearch, canvasSearch } from "../../../playground/playground-search.ts"
 
 const search = canvasSearch.extend(canvasPointerSearch.shape)
@@ -26,7 +26,7 @@ function MetricCardCanvasRoute() {
 
   return (
     <CanvasDocument search={options} schema={search} onFrameNavigate={handleFrameNavigate}>
-      <CardCanvas card="metric" options={options} />
+      <MetricCardCanvas options={options} />
     </CanvasDocument>
   )
 }

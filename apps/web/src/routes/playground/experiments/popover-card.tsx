@@ -4,11 +4,11 @@ import {
   experimentSearch,
   experimentSearchDefaults,
 } from "../../../experiments/experiment-search.ts"
-import { popoverCardRules } from "../../../experiments/popover-card-rules.ts"
+import { popoverCardRules } from "../../../experiments/popover-card.rules.ts"
 import {
   popoverCardDescription,
   popoverCardStory,
-} from "../../../experiments/popover-card-story.ts"
+} from "../../../experiments/popover-card.story.ts"
 import { siteName } from "../../../site.ts"
 
 export const Route = createFileRoute("/playground/experiments/popover-card")({

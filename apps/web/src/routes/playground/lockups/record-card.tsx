@@ -1,5 +1,5 @@
 import { createFileRoute, stripSearchParams, useHydrated } from "@tanstack/react-router"
-import { CardPage } from "../../../playground/card-pages.tsx"
+import { RecordCardPage } from "../../../lockups/record-card/record-card.page.tsx"
 import {
   type PlaygroundSearch,
   playgroundSearch,
@@ -37,9 +37,8 @@ function RecordCardRoute() {
   }
 
   return (
-    <CardPage
+    <RecordCardPage
       key={String(hydrated)}
-      card="record"
       search={hydrated ? search : playgroundSearchDefaults}
       onSearchChange={handleSearchChange}
     />

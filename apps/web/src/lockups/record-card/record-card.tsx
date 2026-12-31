@@ -29,26 +29,19 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/component
 import { RelativeTime } from "@/components/relative-time.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
-import { Bar, ErrorMessage, RetryLink } from "../../experiments/wireframe-parts.tsx"
-import { type ActionResult, ActionResultLine } from "../action-result.tsx"
-import { menuDivider, menuItem, menuSurface } from "../comparison-table/table-styles.ts"
-import { ConsequenceDialog } from "../consequence-dialog.tsx"
-import { ownerEntity, recordStatus } from "../record-list/datasets.tsx"
-import { belowTrigger, retryClass } from "./card-styles.ts"
-import { worstRecords } from "./card-worst-cases.ts"
+import { type ActionResult, ActionResultLine } from "../shared/action-result.tsx"
+import { belowTrigger, retryClass } from "../shared/card.styles.ts"
+import { worstRecords } from "../shared/card.worst-cases.ts"
+import { ConsequenceDialog } from "../shared/consequence-dialog.tsx"
+import { ownerEntity, recordStatus } from "../shared/datasets.tsx"
+import { Note } from "../shared/note.tsx"
+import { menuDivider, menuItem, menuSurface } from "../shared/table.styles.ts"
+import { Bar, ErrorMessage, RetryLink } from "../shared/wireframe-parts.tsx"
 
 const loadingMedia =
   "-mx-2.75 -mt-2.75 aspect-video w-(--card-media-bleed) max-w-none shrink-0 rounded-t-(--card-media-radius) border-border border-b bg-muted [--card-media-radius:calc(var(--radius-lg)-1px)] [--card-media-bleed:calc(var(--card-media-width)+--spacing(5.5))]"
 
 /** A muted line above or inside the cards that states what is missing and why. */
-export function Note({ id, children }: { id?: string; children: React.ReactNode }) {
-  return (
-    <p id={id} className="text-muted-foreground text-xs">
-      {children}
-    </p>
-  )
-}
-
 /** The centre parts of a record card that a constellation connector ends on, by part number. */
 type CardAnchors = Readonly<{
   card: number

@@ -3,7 +3,7 @@ import {
   sampleRecordDetails,
 } from "@workspace/fixtures/record-details.ts"
 import { type SampleRecord, sampleRecords } from "@workspace/fixtures/records.ts"
-import { worstRecords } from "../record-card/card-worst-cases.ts"
+import { worstRecords } from "../shared/card.worst-cases.ts"
 
 const longest = worstRecordOf(0)
 

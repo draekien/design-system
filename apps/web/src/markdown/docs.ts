@@ -1,4 +1,4 @@
-import type { CompositionNode, DocExample, Usage } from "../components/item-docs.ts"
+import type { CompositionNode, DocExample, Usage } from "../item-docs/item-docs.ts"
 import {
   changelogByDate,
   installCommand,

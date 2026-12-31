@@ -7,9 +7,9 @@ import {
 import type { FixtureState } from "@workspace/fixtures/state.ts"
 import * as React from "react"
 import { cn } from "@/lib/cn.ts"
-import { linkHit, linkLine } from "../lockup-styles.ts"
-import { PeopleGroup, PeoplePopup, PersonEntity, PersonLink } from "./people.tsx"
-import { type RecordPeople, samplePeople } from "./people-data.ts"
+import { linkHit, linkLine } from "../shared/lockup.styles.ts"
+import { PeopleGroup, PeoplePopup, PersonEntity, PersonLink } from "../shared/people.tsx"
+import { type RecordPeople, samplePeople } from "./people-panel.data.ts"
 
 /** The centre parts of the panel that a constellation connector ends on, by part number. */
 export type PeopleAnchors = Readonly<{

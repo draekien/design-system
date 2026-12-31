@@ -1,6 +1,6 @@
 import { createFileRoute, stripSearchParams, useHydrated } from "@tanstack/react-router"
+import { NotificationSettingsCanvas } from "../../../lockups/notification-settings/notification-settings.canvas.tsx"
 import { CanvasDocument, type CanvasMessageSearch } from "../../../playground/canvas-frame.tsx"
-import { CardCanvas } from "../../../playground/card-canvas.tsx"
 import { canvasPointerSearch, canvasSearch } from "../../../playground/playground-search.ts"
 
 const search = canvasSearch.extend(canvasPointerSearch.shape)
@@ -28,7 +28,7 @@ function NotificationSettingsCanvasRoute() {
 
   return (
     <CanvasDocument search={options} schema={search} onFrameNavigate={handleFrameNavigate}>
-      <CardCanvas card="notification" options={options} />
+      <NotificationSettingsCanvas options={options} />
     </CanvasDocument>
   )
 }

@@ -1,7 +1,7 @@
 // biome-ignore lint/correctness/noUnresolvedImports: Vite resolves the ?raw suffix to the file as a string
 import tokenCss from "@workspace/registry/styles/tokens.gen.css?raw"
 import { contrastRatio, type Oklch, readThemes } from "@/tokens/contrast.ts"
-import type { ContrastPair } from "../components/accessibility.ts"
+import type { ContrastPair } from "../item-docs/accessibility.ts"
 
 const themes = readThemes(tokenCss)
 

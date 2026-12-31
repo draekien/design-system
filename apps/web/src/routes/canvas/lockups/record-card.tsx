@@ -1,6 +1,6 @@
 import { createFileRoute, stripSearchParams, useHydrated } from "@tanstack/react-router"
+import { RecordCardCanvas } from "../../../lockups/record-card/record-card.canvas.tsx"
 import { CanvasDocument, type CanvasMessageSearch } from "../../../playground/canvas-frame.tsx"
-import { CardCanvas } from "../../../playground/card-canvas.tsx"
 import { canvasPointerSearch, canvasSearch } from "../../../playground/playground-search.ts"
 
 const search = canvasSearch.extend(canvasPointerSearch.shape)
@@ -26,7 +26,7 @@ function RecordCardCanvasRoute() {
 
   return (
     <CanvasDocument search={options} schema={search} onFrameNavigate={handleFrameNavigate}>
-      <CardCanvas card="record" options={options} />
+      <RecordCardCanvas options={options} />
     </CanvasDocument>
   )
 }

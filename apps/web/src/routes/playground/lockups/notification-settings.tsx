@@ -1,5 +1,5 @@
 import { createFileRoute, stripSearchParams, useHydrated } from "@tanstack/react-router"
-import { CardPage } from "../../../playground/card-pages.tsx"
+import { NotificationSettingsPage } from "../../../lockups/notification-settings/notification-settings.page.tsx"
 import {
   type PlaygroundSearch,
   playgroundSearch,
@@ -37,9 +37,8 @@ function NotificationSettingsRoute() {
   }
 
   return (
-    <CardPage
+    <NotificationSettingsPage
       key={String(hydrated)}
-      card="notification"
       search={hydrated ? search : playgroundSearchDefaults}
       onSearchChange={handleSearchChange}
     />

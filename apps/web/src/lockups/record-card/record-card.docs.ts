@@ -1,10 +1,10 @@
-import { cardDocs } from "../../components/card/card.docs.ts"
-import { type LockupDocs, requireSource } from "../../components/item-docs.ts"
-import { RecordCardEmpty } from "./record-card-empty.tsx"
-import { RecordCardNarrow } from "./record-card-narrow.tsx"
-import { RecordCardPictures } from "./record-card-pictures.tsx"
+import { cardDocs } from "../../item-docs/card/card.docs.ts"
+import { type LockupDocs, requireSource } from "../../item-docs/item-docs.ts"
+import { RecordCardEmpty } from "./record-card.empty.example.tsx"
+import { RecordCardNarrow } from "./record-card.narrow.example.tsx"
+import { RecordCardPictures } from "./record-card.pictures.example.tsx"
 
-const sources = import.meta.glob<string>("./record-card-{pictures,narrow,empty}.tsx", {
+const sources = import.meta.glob<string>("./record-card.{pictures,narrow,empty}.example.tsx", {
   query: "?raw",
   import: "default",
   eager: true,
@@ -64,21 +64,21 @@ import { Status, StatusMedia, StatusName } from "@/components/status"`,
       title: "Pictures",
       description: "Use when people recognise records by their pictures.",
       Preview: RecordCardPictures,
-      source: requireSource(sources, "./record-card-pictures.tsx"),
+      source: requireSource(sources, "./record-card.pictures.example.tsx"),
     },
     {
       name: "record-card-narrow",
       title: "Narrow",
       description: "Use when the grid's cards are narrow.",
       Preview: RecordCardNarrow,
-      source: requireSource(sources, "./record-card-narrow.tsx"),
+      source: requireSource(sources, "./record-card.narrow.example.tsx"),
     },
     {
       name: "record-card-empty",
       title: "No records",
       description: "Use when no record matches, to say what makes one appear.",
       Preview: RecordCardEmpty,
-      source: requireSource(sources, "./record-card-empty.tsx"),
+      source: requireSource(sources, "./record-card.empty.example.tsx"),
     },
   ],
 }

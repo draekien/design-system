@@ -1,7 +1,7 @@
-import { type CompositionNode, type LockupDocs, requireSource } from "../../components/item-docs.ts"
-import { ListRecords } from "./record-list-records.tsx"
+import { type CompositionNode, type LockupDocs, requireSource } from "../../item-docs/item-docs.ts"
+import { ListRecords } from "./record-list.records.example.tsx"
 
-const sources = import.meta.glob<string>("./record-list-records.tsx", {
+const sources = import.meta.glob<string>("./record-list.records.example.tsx", {
   query: "?raw",
   import: "default",
   eager: true,
@@ -159,7 +159,7 @@ function RecordRow({ list }) {
       title: "Records",
       description: "Use when people scan records for one that needs action.",
       Preview: ListRecords,
-      source: requireSource(sources, "./record-list-records.tsx"),
+      source: requireSource(sources, "./record-list.records.example.tsx"),
     },
   ],
 }

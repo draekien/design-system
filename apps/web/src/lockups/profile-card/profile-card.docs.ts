@@ -1,6 +1,6 @@
-import { cardDocs } from "../../components/card/card.docs.ts"
-import { type LockupDocs, requireSource } from "../../components/item-docs.ts"
-import { ProfileCardNoCover } from "./profile-card-no-cover.tsx"
+import { cardDocs } from "../../item-docs/card/card.docs.ts"
+import { type LockupDocs, requireSource } from "../../item-docs/item-docs.ts"
+import { ProfileCardNoCover } from "./profile-card.no-cover.example.tsx"
 
 const avatarPart = {
   name: "Avatar",
@@ -11,7 +11,7 @@ const avatarPart = {
   ],
 }
 
-const sources = import.meta.glob<string>("./profile-card-no-cover.tsx", {
+const sources = import.meta.glob<string>("./profile-card.no-cover.example.tsx", {
   query: "?raw",
   import: "default",
   eager: true,
@@ -82,7 +82,7 @@ import {
       title: "No cover",
       description: "Use when a person has no cover picture, or it fails to load.",
       Preview: ProfileCardNoCover,
-      source: requireSource(sources, "./profile-card-no-cover.tsx"),
+      source: requireSource(sources, "./profile-card.no-cover.example.tsx"),
     },
   ],
 }

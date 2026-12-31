@@ -1,5 +1,5 @@
 import { createFileRoute, stripSearchParams, useHydrated } from "@tanstack/react-router"
-import { LabelPickerPage } from "../../../playground/label-picker-page.tsx"
+import { LabelPickerPage } from "../../../lockups/label-picker/label-picker.page.tsx"
 import {
   playgroundSearch,
   playgroundSearchDefaults,

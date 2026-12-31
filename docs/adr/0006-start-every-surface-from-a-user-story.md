@@ -17,7 +17,7 @@ superseded-by:
 
 ## Decision
 
-We will start every lockup, experiment and design rule from a user story about the end user of the built screen. The story is a typed `<name>-story.ts` beside `<name>-rules.ts`, naming who the user is, their situation, their goals ranked by how often visits bring each with the basis for each rank, the primary action, and what they never need. The developer defines each story: the agent interviews them one field at a time, or for an existing lockup infers each field from its rules and asks the developer to confirm it. Every lockup rule names the goal it serves in a type-checked `serves` field; every rule in `design-rules.md` lists the stories that need it; a registry component serves the stories of the lockups that import it.
+We will start every lockup, experiment and design rule from a user story about the end user of the built screen. The story is a typed `<name>.story.ts` beside `<name>.rules.ts`, naming who the user is, their situation, their goals ranked by how often visits bring each with the basis for each rank, the primary action, and what they never need. The developer defines each story: the agent interviews them one field at a time, or for an existing lockup infers each field from its rules and asks the developer to confirm it. Every lockup rule names the goal it serves in a type-checked `serves` field; every rule in `design-rules.md` lists the stories that need it; a registry component serves the stories of the lockups that import it.
 
 ## Consequences
 

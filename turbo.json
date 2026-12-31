@@ -13,7 +13,15 @@
     "check": {},
     "//#lint:biome": {},
     "//#lint:comments": {
-      "inputs": ["apps/**", "packages/**", "scripts/check-comments.ts"]
+      "inputs": [
+        "apps/**",
+        "packages/**",
+        "registry/**",
+        "scripts/check-comments.ts",
+        "!**/node_modules/**",
+        "!**/.turbo/**",
+        "!**/dist/**"
+      ]
     },
     "typecheck": {
       "dependsOn": ["^typecheck"]

@@ -7,7 +7,7 @@ import {
 } from "@workspace/fixtures/invoices.ts"
 import { fixtureNow } from "@workspace/fixtures/records.ts"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
-import { randomInvoiceLines } from "../record-list/random-records.ts"
+import { randomInvoiceLines } from "../shared/random-records.ts"
 import { type TablePart, tableParts } from "./table-parts.ts"
 
 export type RowState = Exclude<FixtureState, "error" | "loading">

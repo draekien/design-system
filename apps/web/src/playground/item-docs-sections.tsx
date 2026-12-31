@@ -22,7 +22,7 @@ import {
   type DocExample,
   type ExampleStates,
   type Usage,
-} from "../components/item-docs.ts"
+} from "../item-docs/item-docs.ts"
 import { CodeBlock } from "./code-block.tsx"
 import { Disclosure } from "./disclosure.tsx"
 import { ItemPageLink } from "./item-page-link.tsx"

@@ -1,13 +1,16 @@
-import { type CompositionNode, type LockupDocs, requireSource } from "../../components/item-docs.ts"
-import { tableDocs } from "../../components/table/table.docs.ts"
-import { TableInvoices } from "./comparison-table-invoices.tsx"
-import { TableLoading } from "./comparison-table-loading.tsx"
+import { type CompositionNode, type LockupDocs, requireSource } from "../../item-docs/item-docs.ts"
+import { tableDocs } from "../../item-docs/table/table.docs.ts"
+import { TableInvoices } from "./comparison-table.invoices.example.tsx"
+import { TableLoading } from "./comparison-table.loading.example.tsx"
 
-const tableLockupSources = import.meta.glob<string>("./comparison-table-{invoices,loading}.tsx", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+const tableLockupSources = import.meta.glob<string>(
+  "./comparison-table.{invoices,loading}.example.tsx",
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }
+)
 
 const previewCard: CompositionNode = {
   name: "PreviewCard",
@@ -115,14 +118,14 @@ function InvoiceRow({ grid }) {
       description:
         "Use when records fall into groups that people sort, select and act on together.",
       Preview: TableInvoices,
-      source: requireSource(tableLockupSources, "./comparison-table-invoices.tsx"),
+      source: requireSource(tableLockupSources, "./comparison-table.invoices.example.tsx"),
     },
     {
       name: "comparison-table-loading",
       title: "Loading",
       description: "Use while the rows load, so the columns keep their widths.",
       Preview: TableLoading,
-      source: requireSource(tableLockupSources, "./comparison-table-loading.tsx"),
+      source: requireSource(tableLockupSources, "./comparison-table.loading.example.tsx"),
     },
   ],
 }

@@ -18,9 +18,9 @@ import {
 } from "@/components/card.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
-import { Bar, ErrorMessage, RetryLink } from "../../experiments/wireframe-parts.tsx"
-import { retryClass } from "../record-card/card-styles.ts"
-import { Note } from "../record-card/record-card.tsx"
+import { retryClass } from "../shared/card.styles.ts"
+import { Note } from "../shared/note.tsx"
+import { Bar, ErrorMessage, RetryLink } from "../shared/wireframe-parts.tsx"
 import {
   assigneeProfile,
   ownerProfile,

@@ -1,5 +1,5 @@
-import { requireItemDocs } from "../components/docs-index.ts"
-import type { ApiFunction } from "../components/item-docs.ts"
+import { requireItemDocs } from "../item-docs/docs-index.ts"
+import type { ApiFunction } from "../item-docs/item-docs.ts"
 import type { RegistryItem } from "../playground/registry-items.ts"
 import { changes, examples, install, usage } from "./docs.ts"
 import { blocks, document, fence } from "./format.ts"

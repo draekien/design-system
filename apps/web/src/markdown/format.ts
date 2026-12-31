@@ -1,4 +1,4 @@
-import { consumerSource } from "../components/item-docs.ts"
+import { consumerSource } from "../item-docs/item-docs.ts"
 
 export function blocks(...parts: ReadonlyArray<string | null>): string {
   return parts.filter((part) => part !== null && part !== "").join("\n\n")

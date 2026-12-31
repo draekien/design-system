@@ -1,7 +1,7 @@
 import { createFileRoute, stripSearchParams, useHydrated } from "@tanstack/react-router"
+import { RecordLabelsCanvas } from "../../../lockups/record-labels/record-labels.canvas.tsx"
 import { CanvasDocument, type CanvasMessageSearch } from "../../../playground/canvas-frame.tsx"
 import { canvasPointerSearch, canvasSearch } from "../../../playground/playground-search.ts"
-import { RecordLabelsCanvas } from "../../../playground/record-labels-canvas.tsx"
 
 const search = canvasSearch.extend(canvasPointerSearch.shape)
 

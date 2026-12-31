@@ -1,7 +1,7 @@
 import type { FixtureState } from "@workspace/fixtures/state.ts"
+import type { Dataset, Hidden, RowState } from "../shared/datasets.tsx"
+import { capitalise, isPartShown } from "../shared/datasets.tsx"
 import { componentModule } from "./component-module.ts"
-import type { Dataset, Hidden, RowState } from "./datasets.tsx"
-import { capitalise, isPartShown } from "./datasets.tsx"
 
 function indent(lines: ReadonlyArray<string>, depth: number) {
   return lines.map((line) => `${"  ".repeat(depth)}${line}`)

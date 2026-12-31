@@ -6,8 +6,8 @@ import { ButtonLink } from "@/components/button.tsx"
 import { Status, StatusMedia, StatusName } from "@/components/status.tsx"
 import { cn } from "@/lib/cn.ts"
 import { DocsLink } from "./agent-actions.tsx"
-import { groupItems, recordsDataset } from "./lockups/record-list/datasets.tsx"
-import { ListLockup } from "./lockups/record-list/list-lockup.tsx"
+import { ListLockup } from "./lockups/record-list/record-list.tsx"
+import { groupItems, recordsDataset } from "./lockups/shared/datasets.tsx"
 import { installSectionId } from "./site.ts"
 
 const rules = [

@@ -1,9 +1,9 @@
 // biome-ignore lint/correctness/noUnresolvedImports: the registry-jsdoc Vite plugin serves this virtual module
 import registryJsdoc from "virtual:registry-jsdoc"
-import { accessibilityNav } from "../components/accessibility.ts"
-import { requireItemDocs } from "../components/docs-index.ts"
-import { verdictWord } from "../components/guideline.ts"
-import type { ApiPart } from "../components/item-docs.ts"
+import { accessibilityNav } from "../item-docs/accessibility.ts"
+import { requireItemDocs } from "../item-docs/docs-index.ts"
+import { verdictWord } from "../item-docs/guideline.ts"
+import type { ApiPart } from "../item-docs/item-docs.ts"
 import { usedIn } from "../lockups/lockups.ts"
 import { sectionContent } from "../playground/component-content.ts"
 import {

@@ -1,6 +1,6 @@
 # <name> detail ledger
 
-Story goal served: <goal from `<name>-story.ts`, or the lockup stories this component serves>
+Story goal served: <goal from `<name>.story.ts`, or the lockup stories this component serves>
 
 ## Parts
 

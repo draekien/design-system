@@ -12,7 +12,7 @@ import {
 } from "@workspace/registry/components/list.tsx"
 import * as React from "react"
 import { lockups } from "../lockups/lockups.ts"
-import { factProps, recordsDataset } from "../lockups/record-list/datasets.tsx"
+import { factProps, recordsDataset } from "../lockups/shared/datasets.tsx"
 import { generalRules, rankingRules, ranks, rulesIntro, sourceRules } from "./design-rules.ts"
 import { PageTitle } from "./page-title.tsx"
 import { textLink } from "./playground-styles.ts"

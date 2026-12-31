@@ -1,7 +1,7 @@
 import { render, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it } from "vitest"
-import type { Specification } from "../components/specification.ts"
+import type { Specification } from "../item-docs/specification.ts"
 import { AnatomyContainer, AnatomyPart } from "./anatomy.tsx"
 import { specificationNav, variantTableTitle } from "./specification-nav.ts"
 import { SpecificationSections } from "./specification-sections.tsx"
