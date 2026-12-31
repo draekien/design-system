@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-31",
+    "description": "The `Chip` JSDoc renders it as `PopoverTrigger` from the `popover` item; code is unchanged."
+  },
+  {
+    "date": "2026-12-31",
     "description": "The JSDoc renders a chip as `Popover.Trigger` without `nativeButton={false}`, which logged a Base UI console error; code is unchanged. The `ChipAction` JSDoc no longer mentions a chip that is a link."
   },
   {

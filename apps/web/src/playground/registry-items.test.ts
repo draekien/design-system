@@ -23,6 +23,7 @@ describe("componentItems", () => {
       "figure",
       "meter",
       "relative-time",
+      "popover",
       "preview-card",
       "tooltip",
       "card",

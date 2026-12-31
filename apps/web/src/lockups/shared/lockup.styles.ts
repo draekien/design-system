@@ -19,4 +19,4 @@ export const previewCardSpecimen =
   "w-60 bg-popover text-popover-foreground shadow-popover **:data-[slot=card-description]:whitespace-normal **:data-[slot=card-name]:line-clamp-none"
 
 export const cardSurface =
-  "w-60 rounded-lg border bg-popover p-3 text-popover-foreground text-xs shadow-popover outline-hidden"
+  "w-60 rounded-lg bg-popover p-3 text-popover-foreground text-xs shadow-popover outline-hidden ring-1 ring-border ring-inset"

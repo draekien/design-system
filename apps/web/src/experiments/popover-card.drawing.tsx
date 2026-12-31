@@ -8,7 +8,7 @@ import {
   type ConstellationGroup,
   type ConstellationPart,
 } from "../playground/constellation.tsx"
-import { people, popoverCardSurface } from "./popover-card.data.ts"
+import { people } from "./popover-card.data.ts"
 import {
   CardMenuItem,
   CardMenuSeparator,
@@ -16,6 +16,9 @@ import {
   PersonCardParts,
   PopoverCardLockup,
 } from "./popover-card.tsx"
+
+const popoverCardSurface =
+  "w-64 rounded-lg bg-popover text-popover-foreground shadow-popover outline-hidden"
 
 /** The popover card experiment drawn as its constellation: the details panel at rest with its cards drawn open around it. */
 export function PopoverCardConstellation({ state }: { state: FixtureState }): React.ReactElement {

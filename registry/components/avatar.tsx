@@ -91,7 +91,7 @@ export type AvatarGroupProps = useRender.ComponentProps<"span"> & {
 
 /**
  * Several `Avatar`s that spread apart while the group, or the button or link around it, is hovered,
- * focused or open. Render it as a trigger, such as `render={<Popover.Trigger />}`, so the names it
+ * focused or open. Render it as a trigger, such as `render={<PopoverTrigger />}`, so the names it
  * hides can be reached.
  */
 export function AvatarGroup({

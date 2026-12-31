@@ -1,4 +1,3 @@
-import { Popover } from "@base-ui/react/popover"
 import { Link } from "@tanstack/react-router"
 import {
   sampleRecordDetails as details,
@@ -6,6 +5,7 @@ import {
 } from "@workspace/fixtures/record-details.ts"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
 import * as React from "react"
+import { Popover, PopoverTrigger } from "@/components/popover.tsx"
 import { cn } from "@/lib/cn.ts"
 import { linkHit, linkLine } from "../shared/lockup.styles.ts"
 import { PeopleGroup, PeoplePopup, PersonEntity, PersonLink } from "../shared/people.tsx"
@@ -194,7 +194,7 @@ function Person({ person, anchor }: { person: SamplePerson; anchor: number | und
   return <PersonLink person={person} />
 }
 
-const hoverTrigger = <Popover.Trigger openOnHover delay={300} />
+const hoverTrigger = <PopoverTrigger openOnHover delay={300} />
 
 function Group({
   title,
@@ -210,7 +210,7 @@ function Group({
     return <Empty property={title} />
   }
   return (
-    <Popover.Root>
+    <Popover>
       <PeopleGroup
         size="lg"
         people={people}
@@ -219,6 +219,6 @@ function Group({
         render={anchors === null ? hoverTrigger : undefined}
       />
       <PeoplePopup title={title} people={people} />
-    </Popover.Root>
+    </Popover>
   )
 }

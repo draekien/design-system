@@ -931,6 +931,30 @@
       }
     },
     {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Holds content and controls about one value or control in a surface that opens when it is pressed.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "draekien/design-system/tokens",
+        "draekien/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/popover.tsx",
+          "type": "registry:ui",
+          "target": "@components/popover.tsx"
+        }
+      ],
+      "docs": "Install tokens first. Compose Popover, PopoverTrigger, then PopoverContent holding a PopoverTitle, a PopoverDescription and the content. Without a PopoverTitle, give PopoverContent an aria-label. Pass openOnHover on the trigger where hover opens it too. Playground: https://design-system.wpei.me/playground/components/popover",
+      "meta": {
+        "critiqued": "2026-12-31"
+      }
+    },
+    {
       "name": "preview-card",
       "type": "registry:ui",
       "title": "Preview card",

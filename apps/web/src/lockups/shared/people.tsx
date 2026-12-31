@@ -1,13 +1,12 @@
-import { Popover } from "@base-ui/react/popover"
 import type { SamplePerson } from "@workspace/fixtures/record-details.ts"
 import type * as React from "react"
 import { Avatar, AvatarFallback, AvatarGroup, type AvatarProps } from "@/components/avatar.tsx"
 import { CardDescription, CardName, CardSubject } from "@/components/card.tsx"
 import { Entity, EntityDescription, EntityMedia, EntityName } from "@/components/entity.tsx"
+import { PopoverContent, PopoverTitle } from "@/components/popover.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
 import { cn } from "@/lib/cn.ts"
-import { entityNameLine } from "./lockup.styles.ts"
-import { popupSurface } from "./popup.styles.ts"
+import { cardSurface, entityNameLine } from "./lockup.styles.ts"
 
 function shapeOf(person: SamplePerson): AvatarProps["shape"] {
   return person.kind === "team" ? "square" : "circle"
@@ -117,21 +116,21 @@ export function PeopleList({
   )
 }
 
+function peopleHeading(title: string, people: ReadonlyArray<SamplePerson>): string {
+  return `${title} · ${people.length}`
+}
+
 /** The popup's contents: `title` with the count, then everyone as links to their profiles. */
 export function PeoplePopupBody({
   title,
   people,
-  className,
-  ...props
-}: React.ComponentProps<"div"> & {
+}: {
   title: string
   people: ReadonlyArray<SamplePerson>
 }): React.ReactElement {
   return (
-    <div className={cn(popupSurface, "flex flex-col gap-related", className)} {...props}>
-      <p className="font-semibold text-sm">
-        {title} · {people.length}
-      </p>
+    <div className={cn(cardSurface, "flex flex-col gap-related")}>
+      <p className="font-medium text-sm">{peopleHeading(title, people)}</p>
       <PeopleList people={people} />
     </div>
   )
@@ -146,19 +145,9 @@ export function PeoplePopup({
   people: ReadonlyArray<SamplePerson>
 }): React.ReactElement {
   return (
-    <Popover.Portal>
-      <Popover.Positioner side="bottom" align="start" sideOffset={6} className="z-popover">
-        <Popover.Popup
-          aria-label={title}
-          render={
-            <PeoplePopupBody
-              title={title}
-              people={people}
-              className="max-h-(--available-height) overflow-y-auto"
-            />
-          }
-        />
-      </Popover.Positioner>
-    </Popover.Portal>
+    <PopoverContent>
+      <PopoverTitle>{peopleHeading(title, people)}</PopoverTitle>
+      <PeopleList people={people} />
+    </PopoverContent>
   )
 }

@@ -34,6 +34,8 @@ import { chipSources } from "../item-docs/chip/chip.docs.ts"
 import { ChipLabels } from "../item-docs/chip/chip.labels.example.tsx"
 import type { ExampleStates } from "../item-docs/item-docs.ts"
 import { consumerSource, requireSource } from "../item-docs/item-docs.ts"
+import { popoverSources } from "../item-docs/popover/popover.docs.ts"
+import { PopoverList } from "../item-docs/popover/popover.list.example.tsx"
 import { selectionBarSources } from "../item-docs/selection-bar/selection-bar.docs.ts"
 import { SelectionBarHold } from "../item-docs/selection-bar/selection-bar.hold.example.tsx"
 import { spinnerSources } from "../item-docs/spinner/spinner.docs.ts"
@@ -441,6 +443,11 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
     fileName: "relative-time-example.tsx",
     code: relativeTimeCode,
     Preview: RelativeTimePreview,
+  },
+  popover: {
+    fileName: "popover-example.tsx",
+    code: consumerSource(requireSource(popoverSources, "./popover.list.example.tsx")),
+    Preview: PopoverList,
   },
   "preview-card": {
     title: "Person card",
