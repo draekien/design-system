@@ -86,7 +86,7 @@ Before editing files for a substantial task:
 - Run `/impeccable document` to regenerate `DESIGN.md` and `.impeccable/design.json` in the same change that alters a token or a component's visual treatment.
 - Run `/simplify` and then `/code-review` on every change before committing it.
 - Show screenshots of every changed surface in a task's completion summary.
-- Attach screenshots of every changed surface to its PR with `gh pr create --attach` or `gh pr edit --attach`.
+- Attach screenshots of every surface whose rendering changed to its PR with `gh pr create --attach` or `gh pr edit --attach`.
 - Run tasks from the repo root: `pnpm build`, `pnpm check`, `pnpm typecheck`, `pnpm test`, `pnpm dev`.
 - Run `pnpm typecheck`, never a global `tsc`.
 - Use `pnpm exec` and `pnpm dlx`, never `npx`.
