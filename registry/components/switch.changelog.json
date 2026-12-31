@@ -1,22 +1,28 @@
 [
   {
     "date": "2026-12-31",
+    "types": ["changed:dependencies", "fixed:accessibility"],
     "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0. An `aria-label` now names the control when a `<label>` is also associated with it."
   },
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-13",
+    "types": ["changed:visual", "added:dependencies"],
     "description": "Changed: a pending switch draws a Spinner in its thumb, a turning ring over a full ring at 25% of the thumb colour. Install spinner with it; its props do not change."
   },
   {
     "date": "2026-12-12",
+    "breaking": true,
+    "types": ["changed:visual"],
     "description": "Changed: an invalid switch no longer draws a red edge. When a save fails, set checked back to the saved value and state the error in a toast."
   },
   {
     "date": "2026-12-12",
+    "types": ["added:api"],
     "description": "Added: a switch on Base UI Switch for a setting that saves at once, with its state as On or Off beside the track, a thumb that stretches as it moves and moves its leading edge 1px toward its next position on hover and focus, a pending prop that shows a spinner and ignores presses, a lock before the word while read-only, and a red edge while invalid, on or off."
   }
 ]

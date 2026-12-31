@@ -1,118 +1,152 @@
 [
   {
     "date": "2026-12-25",
+    "breaking": true,
+    "types": ["changed:api", "added:api"],
     "description": "Breaking: the shimmer duration (2000ms) is replaced by progress (1400ms). Replace duration-shimmer with duration-progress. Adds --ease-in-out."
   },
   {
     "date": "2026-12-25",
+    "types": ["changed:visual", "fixed:accessibility"],
     "description": "Changed: --destructive is a deeper red in light, oklch(0.49 0.208 27.5), so destructive text is 4.5:1 or higher on the page, a card, a muted highlight and a hovered row. Add tokens again to update an installed copy."
   },
   {
     "date": "2026-12-25",
+    "types": ["added:api"],
     "description": "Adds --press-shadow and the disk duration."
   },
   {
     "date": "2026-12-25",
+    "types": ["added:api"],
     "description": "Adds --lit-sheen, --lit-edge-top and --lit-edge-bottom, the gradient and the top and bottom edges of a lit surface, in light and dark."
   },
   {
     "date": "2026-12-25",
+    "breaking": true,
+    "types": ["changed:visual"],
     "description": "Changed: --secondary is a stronger grey, oklch(0.925 0.003 286) in light and oklch(0.37 0.013 285.805) in dark, and data-harmony=\"analogous-next\" or \"analogous-previous\" turns its hue 30° with the hovered and selected states, replacing a --secondary you set yourself."
   },
   {
     "date": "2026-12-25",
+    "types": ["added:api"],
     "description": "Adds the status colours --info, --success, --warning and --error, pastel fills, each with a --foreground for its text and edge (bg-success text-success-foreground), in light and dark. They do not follow --seed."
   },
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-24",
+    "types": ["added:api"],
     "description": "Adds --spacing-row-compact (h-row-compact, 36px) and --spacing-row-spacious (h-row-spacious, 52px), a table's compact and spacious row heights, and --container-stack (28rem), the width below which a content table draws its rows as cards (@max-stack:)."
   },
   {
     "date": "2026-12-23",
+    "types": ["fixed:accessibility", "changed:visual"],
     "description": "Fixed: the light --control-border goes from zinc 450 to the new zinc 460 (lightness 0.62), so the edge of an unchecked control is at least 3:1 on hovered and selected rows; it was 2.97:1 on a hovered row on the background. --meter-value-min goes from 4ch to 5ch, so a meter reading 100% starts its bar on the same edge as the others."
   },
   {
     "date": "2026-12-23",
+    "types": ["fixed:accessibility"],
     "description": "Fixed: the dark --control-border goes from zinc 500 to the new zinc 475 (lightness 0.552), so in dark the edge of an unchecked control is at least 3:1 against the background, cards, hovered rows and muted fills around it; it was 2.82:1 on a card."
   },
   {
     "date": "2026-12-23",
+    "types": ["added:api"],
     "description": "Adds --container-bar-abbreviate (24rem), the width below which a selection bar draws its count as a number."
   },
   {
     "date": "2026-12-20",
+    "types": ["added:api"],
     "description": "Adds --z-index-tooltip (z-tooltip), 70: the layer a tooltip sits on, above a toast and above an open hover card or menu, so the tooltip on a toast's close button or a menu item stays visible."
   },
   {
     "date": "2026-12-19",
+    "types": ["added:api"],
     "description": "Adds the art colours for a person's generated picture, each drawn on the hue its element marked data-art sets through --art-hue-1, --art-hue-2 or --art-hue-3 at chroma 0.11: --art-avatar-start, --art-avatar-mid and --art-avatar-end (bg-art-avatar-start and the rest), the avatar gradient's stops, light 0.86 to 0.68 and dark 0.5 to 0.34 so initials in black or white clear 4.5:1; --art-surface, the cover background at chroma 0.05, light 0.96 and dark 0.22; and --art-tone-1, --art-tone-2 and --art-tone-3, the cover's shapes from least to most emphasis, light 0.86 to 0.66 and dark 0.33 to 0.52. Outside data-art they fall back to zinc greys."
   },
   {
     "date": "2026-12-19",
+    "types": ["added:api", "added:visual"],
     "description": "Adds --state-hover (bg-state-hover), the foreground at 4%, for a hovered or selected row, and --state-active (bg-state-active), the foreground at 7%, for a hovered selected row or a hovered icon button; with no data-harmony they draw exactly as foreground/4 and foreground/7. Adds data-harmony: \"analogous-next\" or \"analogous-previous\" tints both with the seed's hue turned 30° forward or back, at the same lightness and chroma 0.02 or less; \"monochrome\" restores the foreground overlay."
   },
   {
     "date": "2026-12-19",
+    "breaking": true,
+    "types": ["added:api"],
     "description": "Adds --seed, the colour the primary, ring and text on primary derive from in browsers with relative colour; it defaults to today's primary, so the default theme is unchanged. If your app sets --primary, --ring or --primary-foreground itself, set --seed instead, or declare yours after the tokens CSS, because the derived values replace earlier declarations. The light primary keeps lightness between 0.4 and 0.72 and turns light yellows towards amber with more chroma; the dark primary keeps lightness between 0.65 and 0.8. The light ring is the primary 0.05 darker, at most 0.64 lightness. Text on primary is ink or paper, chosen by contrast-color() where supported and by the primary's lightness elsewhere. Adds data-mood: \"tinted\" or \"vivid\" tints every neutral with the seed's hue at chroma 0.012 or 0.03, keeping each lightness; \"neutral\" restores the zinc neutrals, including inside a tinted or vivid element."
   },
   {
     "date": "2026-12-13",
+    "types": ["added:api"],
     "description": "Adds --transition-duration-streak (duration-streak), 700ms: how long a hero button's streak takes to cross its face; --transition-duration-hold (duration-hold), 1200ms: how long a hold button must be held; and --transition-duration-shimmer (duration-shimmer), 2000ms: one cycle of a loading button's shimmer, 1500ms moving and 500ms still. Adds --streak (color-streak), white at 28% in both themes: the colour of a hero button's streak, drawn with soft-light blending."
   },
   {
     "date": "2026-12-12",
+    "types": ["added:api"],
     "description": "Adds --z-index-toast (z-toast), 60: the layer a toast stack sits on, above an open hover card or menu on the popover layer."
   },
   {
     "date": "2026-12-12",
+    "types": ["added:api"],
     "description": "Adds --transition-delay-trail (delay-trail), 60ms: how long a moving part's trailing edge waits after its leading edge, as the switch thumb does."
   },
   {
     "date": "2026-11-29",
+    "types": ["added:api"],
     "description": "Adds --control-border (border-control-border), the edge of an unchecked control such as a checkbox: zinc 450 in light and zinc 500 in dark, at least 3:1 against the background so the control reads before it is checked."
   },
   {
     "date": "2026-11-26",
+    "breaking": true,
+    "types": ["removed:api"],
     "description": "Removes --radius-floor and --radius-card, second names for --radius-sm and --radius-2xl: use rounded-sm for rounded-floor and rounded-2xl for rounded-card."
   },
   {
     "date": "2026-11-25",
+    "types": ["added:api"],
     "description": "Adds --spacing-list-id-min (4rem), --spacing-list-id-max (6rem), --spacing-list-name-min (6rem), --spacing-list-name-max (20rem), --spacing-list-fact-min (2rem) and --spacing-list-fact-max (12rem), the widths a list row part is held between, and --spacing-peek (22rem), the width of a list's peek card."
   },
   {
     "date": "2026-11-25",
+    "types": ["added:api"],
     "description": "Adds --spacing-page (3rem, gap-page), the gap between the sections of a docs page, such as Story and Lockup."
   },
   {
     "date": "2026-11-11",
+    "types": ["added:api"],
     "description": "Adds the display type (24px semibold) for a metric card's figure; --spacing-hit-outset and --spacing-hit-coarse-gap, which grow a 24px control's hit area to 44px on a coarse pointer without moving it; and --card-aside-max, --card-media-width and --card-media-height for the card's aside and 16:9 picture. Adds --container-card-abbreviate (16rem) and --container-card-hide (13rem), the card widths below which a fact abbreviates and hides. Adds --z-index-raised (1), which lifts a control above a link whose hit area covers its container."
   },
   {
     "date": "2026-10-30",
+    "types": ["added:api"],
     "description": "Adds --avatar-overlap, the fraction of an avatar's width that the next avatar in a group covers."
   },
   {
     "date": "2026-10-21",
+    "types": ["changed:docs"],
     "description": "The docs say to install this item once, before your first component, instead of naming it in every component's add command."
   },
   {
     "date": "2026-10-21",
+    "breaking": true,
+    "types": ["changed:api"],
     "description": "Renames component variables to match the renamed items: --field-card-enter-scale is --preview-card-enter-scale, --status-mark-ring is --status-media-ring and --track-value-min is --meter-value-min."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:docs"],
     "description": "The docs link to this item's playground page at /playground/tokens."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:docs"],
     "description": "Assessed against the lifecycle criteria: beta."
   },
   {
     "date": "2026-10-18",
+    "types": ["added:api"],
     "description": "Item introduced, generated from the DTCG token source."
   }
 ]

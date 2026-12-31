@@ -1,6 +1,7 @@
 [
   {
     "date": "2026-12-30",
+    "types": ["added:api"],
     "description": "Item introduced."
   }
 ]

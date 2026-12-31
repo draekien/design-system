@@ -60,6 +60,7 @@ function lockupFolder(): NavFolder {
 export const navTree: ReadonlyArray<NavNode> = [
   file("overview", linkOptions({ to: "/playground" }), true),
   file("getting-started", linkOptions({ to: "/playground/getting-started" })),
+  file("changelog", linkOptions({ to: "/playground/changelog" })),
   folder("foundations", [
     file("foundations/rules", linkOptions({ to: "/playground/rules" })),
     file("foundations/theme", linkOptions({ to: "/playground/theme" })),

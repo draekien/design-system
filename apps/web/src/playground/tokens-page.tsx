@@ -8,7 +8,13 @@ import { scales, seedCss, seedDescription, seedMarkup } from "./page-prose.ts"
 import { PageTitle } from "./page-title.tsx"
 import { InstallCommand, PageSection } from "./playground-controls.tsx"
 import { textLink } from "./playground-styles.ts"
-import { installCommand, requireRegistryItem, tokensItemName, usageText } from "./registry-items.ts"
+import {
+  installCommand,
+  requireRegistryItem,
+  tokensItemName,
+  tokensPageChangesId,
+  usageText,
+} from "./registry-items.ts"
 import { SeedPalette } from "./seed-controls.tsx"
 import { isColorValue, themeModes, themeValues } from "./theme-css.ts"
 import { presetNames, usePlaygroundTheme } from "./theme-store.ts"
@@ -101,7 +107,7 @@ export function TokensPage(): React.ReactElement {
             </li>
           ))}
         </ul>
-        <div className="mt-section flex flex-col gap-related">
+        <div id={tokensPageChangesId.presets} className="mt-section flex flex-col gap-related">
           <h3 className="font-medium text-sm">Changes</h3>
           <ItemChanges changelog={presetsItem.changelog} />
         </div>
@@ -137,7 +143,7 @@ export function TokensPage(): React.ReactElement {
         </table>
       </PageSection>
 
-      <PageSection title="Changes">
+      <PageSection id={tokensPageChangesId.tokens} title="Changes">
         <ItemChanges changelog={tokensItem.changelog} />
       </PageSection>
     </div>

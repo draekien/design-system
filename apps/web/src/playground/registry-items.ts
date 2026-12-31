@@ -7,8 +7,42 @@ const itemMetaSchema = z.strictObject({
 
 type ItemMeta = z.output<typeof itemMetaSchema>
 
+export const changeActions = ["added", "changed", "removed", "fixed"] as const
+
+export const changeAreas = [
+  "api",
+  "visual",
+  "behaviour",
+  "accessibility",
+  "dependencies",
+  "docs",
+] as const
+
+const changeTypes = changeActions.flatMap((action) =>
+  changeAreas.map((area) => `${action}:${area}` as const)
+)
+
+const changelogEntrySchema = z
+  .strictObject({
+    date: z.iso.date(),
+    breaking: z.literal(true).optional(),
+    types: z
+      .array(z.enum(changeTypes))
+      .nonempty()
+      .refine((types) => new Set(types).size === types.length, "repeats a type"),
+    description: z.string().min(1),
+  })
+  .refine(
+    (entry) => entry.breaking === true || !entry.description.includes("Breaking:"),
+    'says "Breaking:" without breaking: true'
+  )
+  .refine(
+    (entry) => entry.breaking !== true || entry.types.some((type) => !type.endsWith(":docs")),
+    "is breaking with only docs types"
+  )
+
 const changelogSchema = z
-  .array(z.object({ date: z.iso.date(), description: z.string().min(1) }))
+  .array(changelogEntrySchema)
   .min(1, "has no entry")
   .refine(
     (entries) =>
@@ -20,14 +54,20 @@ export type Changelog = z.output<typeof changelogSchema>
 
 export type ChangelogDay = { date: string; descriptions: Readonly<[string, ...Array<string>]> }
 
-export function changelogByDate(changelog: Changelog): ReadonlyArray<ChangelogDay> {
+export function changelogByDate(
+  changelog: ReadonlyArray<Pick<Changelog[number], "date" | "breaking" | "description">>
+): ReadonlyArray<ChangelogDay> {
   const days = new Map<string, [string, ...Array<string>]>()
-  for (const entry of changelog) {
-    const descriptions = days.get(entry.date)
+  for (const { date, breaking, description } of changelog) {
+    const marked =
+      breaking === true && !description.includes("Breaking:")
+        ? `Breaking: ${description}`
+        : description
+    const descriptions = days.get(date)
     if (descriptions === undefined) {
-      days.set(entry.date, [entry.description])
+      days.set(date, [marked])
     } else {
-      descriptions.push(entry.description)
+      descriptions.push(marked)
     }
   }
   return Array.from(days, ([date, descriptions]) => ({ date, descriptions }))
@@ -117,6 +157,8 @@ export const registryItems: ReadonlyArray<RegistryItem> = registry.items.map((it
 })
 
 export const tokensItemName = "tokens"
+
+export const tokensPageChangesId = { tokens: "changes", presets: "preset-changes" } as const
 
 export const componentItems: ReadonlyArray<RegistryItem> = registryItems.filter(
   (item) => item.type === "registry:ui"

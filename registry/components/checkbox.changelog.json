@@ -1,26 +1,32 @@
 [
   {
     "date": "2026-12-31",
+    "types": ["changed:dependencies", "fixed:accessibility"],
     "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0. An `aria-label` now names the control when a `<label>` is also associated with it."
   },
   {
     "date": "2026-12-25",
+    "types": ["changed:docs"],
     "description": "Documents that the invalid edge shows only on an unchecked box."
   },
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-24",
+    "types": ["fixed:accessibility"],
     "description": "Fixed: a focused checkbox draws its focus outline."
   },
   {
     "date": "2026-12-02",
+    "types": ["changed:docs"],
     "description": "JSDoc, the registry description and the install notes keep only what the props table and specimen cannot show: screen reader output, required wiring, misuse and behaviour with no visible result; code is unchanged."
   },
   {
     "date": "2026-11-29",
+    "types": ["added:api"],
     "description": "Added: a 16px checkbox on Base UI Checkbox with checked, mixed, invalid, disabled and read-only states, a tick that draws in, and a squircle corner where the browser supports corner-shape."
   }
 ]

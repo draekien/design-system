@@ -1,90 +1,114 @@
 [
   {
     "date": "2026-12-31",
+    "types": ["changed:dependencies"],
     "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0."
   },
   {
     "date": "2026-12-30",
+    "types": ["fixed:accessibility"],
     "description": "Fixed: TableRowExpand draws the 2px ring outline on keyboard focus. Its JSDoc uses American spelling."
   },
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-24",
+    "types": ["added:api"],
     "description": "Table takes layout (\"content\" draws each row as a card under 28rem, using each TableCell's label) and density (compact, default or spacious rows). TableHead and TableCell take pinned to stay at the start or end while the table scrolls sideways, and TableCell takes mono. Adds TableSelectAll and TableRowMessage. An unsorted TableSortButton draws up and down chevrons, not an up arrow, and its text no longer centres when it wraps. A footer row is as high as a record row, and a TableRowMessage stays in view while the table scrolls sideways."
   },
   {
     "date": "2026-12-23",
+    "types": ["fixed:visual"],
     "description": "Fixed: in a TableRowLoading, the row's name cell takes the free width as a loaded one does, so columns no longer move when rows load in a narrow container."
   },
   {
     "date": "2026-12-20",
+    "types": ["fixed:accessibility", "fixed:visual"],
     "description": "A focused body row in a table useTreegrid wires draws a 2px ring in the full ring colour; a peeked row keeps the 1px ring at 40%, so the two no longer look the same. TableSortButton and TableRowLink draw their focus outline, which a Tailwind outline-style reset had hidden."
   },
   {
     "date": "2026-12-20",
+    "breaking": true,
+    "types": ["removed:api", "changed:dependencies"],
     "description": "Table holds no state: sort with use-sort, and wire selection, peek, expanded rows and the keys with use-treegrid. Table drops sort, defaultSort, onSortChange, expandedValues, defaultExpandedValues, onExpandedValuesChange, selectedValues, defaultSelectedValues, onSelectedValuesChange, peekValue, defaultPeekValue and onPeekValueChange. TableRow drops value and TableGroupRow drops value and values; both take selected, expanded and peeked, and set aria-level only in a treegrid. TableHead drops column: put the new TableSortButton, which takes direction, in a sortable column's TableHead. TableRowSelect takes checked, indeterminate and onCheckedChange. TableRowExpand requires label and takes shortcut, and its chevron points down while its row is expanded. A body TableRow in a plain table now holds TableRowLink, TableRowSelect, TableRowExpand and TableRowAction; there each is a tab stop and the checkbox shows on focus, so a table whose state another library holds works by keyboard. The useTable state reader and the TableSort and TableValue types are removed. Body rows carry data-roving-value in place of data-value."
   },
   {
     "date": "2026-12-20",
+    "breaking": true,
+    "types": ["changed:api", "added:api"],
     "description": "TableRowSelect now requires label, the action its tooltip and screen readers name, such as \"Select\" or \"Select group\", and takes an optional shortcut in aria-keyshortcuts syntax, such as \"X\", which sets aria-keyshortcuts and shows the key in the tooltip. TableRowAction takes the same optional shortcut. TableRowExpand sets aria-keyshortcuts to ArrowRight or ArrowLeft. Their tooltips come from the tooltip item, sit on the tooltip layer above toasts, and draw the key in lighter text in place of \"·\". TableRowExpand keeps disabled on an element passed through render. Installing table now also installs tooltip."
   },
   {
     "date": "2026-12-20",
+    "types": ["added:api"],
     "description": "TableRowExpand accepts render, and keeps its expand action on the element it renders as."
   },
   {
     "date": "2026-12-19",
+    "types": ["changed:visual"],
     "description": "Hovered, selected and peeked rows and the hovered row menu button draw with bg-state-hover and bg-state-active instead of foreground/4 and foreground/7. They render the same; data-harmony on an ancestor now tints them. Install tokens again to get the two variables."
   },
   {
     "date": "2026-12-19",
+    "types": ["added:api"],
     "description": "Adds TableRowAction, the row's one action: a ghost icon button for the row's last cell, with a required label that its tooltip shows and screen readers hear before the row's name. It composes as the render of a menu, popover or dialog trigger, and renders a link through its own render. It appears on row hover or focus and always on a touch screen; a toggle or a trigger whose popup is open stays shown. In a table that sets a state prop it is not a tab stop: Tab on the focused row moves to it. A click inside a menu, popover or dialog that a row's control opens no longer follows the row's TableRowLink. Install button with table. No existing part or prop changes."
   },
   {
     "date": "2026-12-02",
+    "types": ["changed:docs"],
     "description": "JSDoc, the registry description and the install notes keep only what the props table and specimen cannot show: screen reader output, required wiring, misuse and behaviour with no visible result; code is unchanged."
   },
   {
     "date": "2026-11-29",
+    "types": ["changed:visual", "added:dependencies"],
     "description": "TableRowSelect draws the checkbox item: an unchecked edge at 3:1, no shadow, a tick that draws in, a dash that turns into the tick, and a squircle corner where the browser supports corner-shape. It shows the tooltip Select · X, or Select group · X, as ListRowSelect does. Install checkbox with table. className now lands on the 16px box, not the 24px slot around it."
   },
   {
     "date": "2026-11-26",
+    "types": ["added:api"],
     "description": "useTable takes an optional selector, such as useTable((table) => table.activeValue === value), and re-renders its component only when the selector's result changes. The TableValue type names what useTable returns."
   },
   {
     "date": "2026-11-26",
+    "types": ["changed:behaviour"],
     "description": "Moving between rows with the arrow keys re-renders only the row losing the tab stop and the row gaining it, and none of their cells; before, every row and cell re-rendered on each key press. Selection, expansion and peek held by the table (the default props) re-render only the rows whose state changes. Controlled props re-render the rows you render, as before. When the row holding the tab stop is removed, the first row takes it. useTable() returns the same values, and a component calling it re-renders on every change."
   },
   {
     "date": "2026-11-26",
+    "types": ["fixed:behaviour"],
     "description": "A click on a child row without its own TableRowLink follows its parent record's link, as Enter does, and the row shows the pointer cursor. Before, the click did nothing."
   },
   {
     "date": "2026-11-26",
+    "types": ["changed:visual"],
     "description": "Takes its radius from rounded-sm and rounded-2xl in place of rounded-floor and rounded-card, which the tokens item removes. Every radius renders at the same size."
   },
   {
     "date": "2026-11-25",
+    "types": ["added:behaviour"],
     "description": "TableRowExpand shows a tooltip naming its action and key: Expand · → on a collapsed row, Collapse · ← on an expanded one."
   },
   {
     "date": "2026-10-29",
+    "types": ["changed:visual"],
     "description": "A focused or peeked record row draws the same mark: the foreground at 4%, as on hover, and a 1px inset ring in the ring colour at 40%. The row link no longer underlines on focus, and a peeked row no longer draws a 2px foreground ring at 15% or a 7% tint. A focused group row draws the same 1px ring at 40% in place of a 2px ring at full strength."
   },
   {
     "date": "2026-10-22",
+    "types": ["changed:visual", "fixed:behaviour"],
     "description": "A TableHead in a body row takes the spare width and truncates only when it holds the row's TableRowLink. A row header holding a label fits its content; give its column header w-full when that column should take the spare width."
   },
   {
     "date": "2026-10-22",
+    "types": ["changed:visual"],
     "description": "Rows have no line between them, and the header has none under it. Body rows are square: a row's hover, focus, peek and group tints are drawn on its first cell's ::before across the row, so they draw in Chromium, Firefox and WebKit and when the last column hides. The peek ring now draws in WebKit. TableHeader rows draw a muted fill with the floor radius (6px) on its top corners, and TableFooter rows one on its bottom corners, and TableFooter drops its line above the totals. Each fill sits below the cell content, so text placed directly in a row's first cell, such as a header label or a footer's Total, is no longer covered. A focused group row draws a 2px inset ring. A Table draws no surface; a card with overflow-hidden and no padding clips the header and footer fills to its corners. A selected row is tinted with the foreground at 4%, 7% under the pointer. The keyboard focus underline now draws under a TableRowLink whose text sits in an inline-flex child, such as a PreviewCardTrigger."
   },
   {
     "date": "2026-10-22",
+    "types": ["added:api"],
     "description": "Adds table, which replaces shadcn/ui's Table: a part for each table element, sortable headers, child and group rows, selection, peek and one tab stop, built from the record table experiment."
   }
 ]

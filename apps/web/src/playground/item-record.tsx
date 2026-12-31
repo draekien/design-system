@@ -1,18 +1,17 @@
 import type * as React from "react"
 import { Disclosure } from "./disclosure.tsx"
-import { type Changelog, type ChangelogDay, changelogByDate } from "./registry-items.ts"
-
-const dateFormat = new Intl.DateTimeFormat("en-AU", { dateStyle: "medium", timeZone: "UTC" })
-
-function formatDate(date: string) {
-  return dateFormat.format(new Date(date))
-}
+import { formatDate } from "./format-date.ts"
+import { type ChangelogDay, changelogByDate } from "./registry-items.ts"
 
 const recentChangeDays = 3
 
 const breaking = "Breaking:"
 
-export function ItemChanges({ changelog }: { changelog: Changelog }): React.ReactElement {
+export function ItemChanges({
+  changelog,
+}: {
+  changelog: Parameters<typeof changelogByDate>[0]
+}): React.ReactElement {
   const days = changelogByDate(changelog)
   const older = days.slice(recentChangeDays)
   const olderDescriptions = older.flatMap((day) => day.descriptions)

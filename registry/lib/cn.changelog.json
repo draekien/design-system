@@ -1,54 +1,68 @@
 [
   {
     "date": "2026-12-25",
+    "types": ["changed:behaviour"],
     "description": "Knows the progress duration and the in-out easing in place of the shimmer duration."
   },
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-23",
+    "types": ["added:behaviour"],
     "description": "Knows the bar-abbreviate container width from the tokens."
   },
   {
     "date": "2026-12-20",
+    "types": ["added:behaviour"],
     "description": "Merges the class for the new tooltip layer token, z-tooltip."
   },
   {
     "date": "2026-12-13",
+    "types": ["added:behaviour"],
     "description": "Merges the classes for the new tokens: duration-streak, duration-hold, duration-shimmer and the streak colour (bg-streak, text-streak)."
   },
   {
     "date": "2026-12-12",
+    "types": ["added:behaviour"],
     "description": "Merges the class for the new toast layer token, z-toast."
   },
   {
     "date": "2026-12-12",
+    "types": ["added:behaviour"],
     "description": "Merges the class for the new trailing-edge delay token, delay-trail."
   },
   {
     "date": "2026-11-26",
+    "breaking": true,
+    "types": ["removed:behaviour"],
     "description": "No longer merges rounded-floor and rounded-card, which the tokens item removes; use rounded-sm and rounded-2xl."
   },
   {
     "date": "2026-11-25",
+    "types": ["added:behaviour"],
     "description": "Merges the class for the new page spacing token, gap-page."
   },
   {
     "date": "2026-11-11",
+    "types": ["added:behaviour"],
     "description": "Merges the classes for the new tokens: text-display, the hit-outset and hit-coarse-gap spacing, the card-abbreviate and card-hide container widths, and z-raised."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:docs"],
     "description": "The docs link to this item's playground page at /playground/lib/cn."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:docs"],
     "description": "Assessed against the lifecycle criteria: beta."
   },
   {
     "date": "2026-10-18",
+    "types": ["added:api"],
     "description": "Item introduced, generated from the DTCG token source."
   }
 ]

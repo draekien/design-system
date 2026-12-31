@@ -3,25 +3,26 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "1310083d3a1a4e9d4faf1a6617fd3ea446f332aae279117bdb2482347c128c28",
+      "fingerprint": "530da4890a066ffb256146e0aa216425fe6a273300aa0374a90cd46b049fa95d",
       "snapshot": {
         "DESIGN.md": "6c19241ec8af363d4eb6cbcb019d296364a7526ec6424a5ac07d8ba13cd769ad",
         "README.md": "2c0608ee852f2510d258083c757016a51ad67eb0f54d3a57825128f11912ee9f",
         "docs/contexts/design-rules.md": "7d5621df50c94205466151165647fac58ee3acf39afa25fec59accd0c36336de",
         "registry/registry.json": "bffd29eca4b0d1be8fbd00d0ce1d64cc5051fc0a10b86f6f5bf7f044736ef14e",
         "skills/using-design-system/SKILL.md": "f7c800cb10f598b220da7cbf932baa9a847b2c0a1b0dd5dab05559c69529fa70",
-        "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
+        "skills/using-design-system/references/docs-index.md": "24c303745abf25b823c945040294b22fba35c854d09bf4a63e393a5958f3764c"
       },
-      "head": "0ef46502383398b43459602ce3fd997c384f27a9",
+      "head": "0eaaad49f952d6a9b58759512d1ec36f0c5adacc",
       "outcome": "updated",
-      "reason": "Point the confirm-popover and sentence-chip rules at the new popover registry item",
+      "reason": "The docs index gained a row pointing to the new system changelog page so a consumer can find what changed.",
       "evidence": [
-        "skills/using-design-system/SKILL.md imports Popover and PopoverTrigger from @/components/popover",
-        "registry/registry.json adds the popover item"
+        "skills/using-design-system/references/docs-index.md: one row added for /playground/changelog/",
+        "pnpm build prerendered the site; pnpm test passed 1385 tests including the llms.txt link check; pnpm exec intent validate skills run",
+        "No fresh-consumer check; the page is not deployed yet"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "021bd4b30301b8bd8f8665f3e1daa6cc5e5140cf899ccbf67c5e953fb35a35a0",
+      "fingerprint": "043cdc2d064af34ca649677c443883834f6fe988a2f012569114537b66ed9724",
       "snapshot": {
         "DESIGN.md": "6c19241ec8af363d4eb6cbcb019d296364a7526ec6424a5ac07d8ba13cd769ad",
         "README.md": "2c0608ee852f2510d258083c757016a51ad67eb0f54d3a57825128f11912ee9f",
@@ -31,14 +32,15 @@
         "docs/contexts/design-rules.md": "7d5621df50c94205466151165647fac58ee3acf39afa25fec59accd0c36336de",
         "registry/registry.json": "bffd29eca4b0d1be8fbd00d0ce1d64cc5051fc0a10b86f6f5bf7f044736ef14e",
         "skills/using-design-system/SKILL.md": "f7c800cb10f598b220da7cbf932baa9a847b2c0a1b0dd5dab05559c69529fa70",
-        "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
+        "skills/using-design-system/references/docs-index.md": "24c303745abf25b823c945040294b22fba35c854d09bf4a63e393a5958f3764c"
       },
-      "head": "0ef46502383398b43459602ce3fd997c384f27a9",
+      "head": "0eaaad49f952d6a9b58759512d1ec36f0c5adacc",
       "outcome": "no-change",
-      "reason": "The planning records list no components, so adding the popover item changes no task or decision",
+      "reason": "One docs-index row adds a lookup target; the domain map, spec and tree describe the same tasks and skill boundary.",
       "evidence": [
-        "grep for popover in _artifacts finds no match",
-        "skills/using-design-system/references/docs-index.md links component pages by {item} pattern"
+        "skills/using-design-system/references/docs-index.md: one row added for /playground/changelog/",
+        "pnpm build prerendered the site; pnpm test passed 1385 tests including the llms.txt link check; pnpm exec intent validate skills run",
+        "No fresh-consumer check; the page is not deployed yet"
       ]
     },
     "source:.github/workflows/ci.yml": {

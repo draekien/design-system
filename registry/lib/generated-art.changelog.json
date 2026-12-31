@@ -1,10 +1,12 @@
 [
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-19",
+    "types": ["added:api"],
     "description": "Adds artPalette and artCover. A seed draws a palette of one, two or three hues and one of four cover patterns: hills, contours, dots or waves."
   }
 ]

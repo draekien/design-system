@@ -1,14 +1,17 @@
 [
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-20",
+    "types": ["changed:dependencies"],
     "description": "useControllableState is built on useControllableStore from use-store, which installing it now also installs. Its options and return value do not change."
   },
   {
     "date": "2026-12-20",
+    "types": ["added:api"],
     "description": "Item introduced."
   }
 ]

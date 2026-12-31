@@ -1,14 +1,17 @@
 [
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-20",
+    "types": ["added:api"],
     "description": "A KeyBinding takes an optional when; return false from it to decline a key press, so a later binding for the same key takes it. Adds createKeyDownHandler, the handler useKeyBindings returns, for use inside a prop getter."
   },
   {
     "date": "2026-12-20",
+    "types": ["added:api"],
     "description": "Item introduced."
   }
 ]

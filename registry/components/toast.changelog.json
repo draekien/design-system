@@ -1,26 +1,32 @@
 [
   {
     "date": "2026-12-31",
+    "types": ["changed:dependencies"],
     "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0."
   },
   {
     "date": "2026-12-30",
+    "types": ["changed:docs"],
     "description": "The JSDoc states that two toasts behind the newest is the default; code is unchanged. Its JSDoc uses American spelling."
   },
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-20",
+    "types": ["changed:behaviour", "added:dependencies"],
     "description": "The close button's tooltip comes from the tooltip item and sits on the tooltip layer; the close button sets aria-keyshortcuts to Escape. Installing toast now also installs tooltip."
   },
   {
     "date": "2026-12-19",
+    "types": ["changed:visual"],
     "description": "Draws the hover fill of the Close and action buttons with the state-active token, so data-harmony can tint it. Default themes look the same."
   },
   {
     "date": "2026-12-12",
+    "types": ["added:api"],
     "description": "Added: a toast stack on Base UI Toast, placed by the Toast position prop at a corner or the centre of an edge. The newest toast is in front with up to two behind it, and the stack spreads out while hovered or focused. Each toast draws a mark for info, success, warning or error, a title, a description, an action, then a Close button whose tooltip names its key, Esc."
   }
 ]

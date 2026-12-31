@@ -12,6 +12,7 @@ Object.defineProperty(document, "fonts", { value: { ready: Promise.resolve() } }
 const onePagePerHeader = [
   "/playground",
   "/playground/getting-started",
+  "/playground/changelog",
   "/playground/theme",
   "/playground/rules",
   "/playground/tokens",

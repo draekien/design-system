@@ -1,18 +1,23 @@
 [
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-23",
+    "types": ["added:api", "added:dependencies"],
     "description": "Adds useSelectionClear, which clears a selection on Esc from a SelectionBar. Adds the use-key-bindings registry dependency."
   },
   {
     "date": "2026-12-20",
+    "breaking": true,
+    "types": ["changed:api", "removed:api"],
     "description": "useSelection returns one stable object that does not re-render its owner. Read state with useSelectedValues, useIsSelected and useSelectionCheckbox, which re-render only the components whose value changed. Removed selectedValues and getCheckboxProps."
   },
   {
     "date": "2026-12-20",
+    "types": ["added:api"],
     "description": "Item introduced."
   }
 ]

@@ -1,14 +1,17 @@
 [
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-20",
+    "types": ["fixed:behaviour"],
     "description": "A controlled store drops a change its caller did not take once the event ends, so the next update starts from the controlled value; before, an open peek in a table could fail to close after focus passed a row the caller refused to peek."
   },
   {
     "date": "2026-12-20",
+    "types": ["added:api"],
     "description": "Item introduced."
   }
 ]

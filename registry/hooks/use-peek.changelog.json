@@ -1,18 +1,23 @@
 [
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-20",
+    "breaking": true,
+    "types": ["changed:api", "removed:api"],
     "description": "usePeek returns one stable object that does not re-render its owner. Read state with usePeekValue and useIsPeeked and spread usePeekTrigger on the trigger. Removed peekValue and getTriggerProps."
   },
   {
     "date": "2026-12-20",
+    "types": ["added:api"],
     "description": "Adds follow(value), which moves an open peek to value and does nothing while peek is closed."
   },
   {
     "date": "2026-12-20",
+    "types": ["added:api"],
     "description": "Item introduced."
   }
 ]

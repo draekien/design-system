@@ -1,22 +1,27 @@
 [
   {
     "date": "2026-12-31",
+    "types": ["changed:dependencies", "fixed:behaviour"],
     "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0. Under a disabled root, a trigger with `disabled={false}` no longer opens the tooltip."
   },
   {
     "date": "2026-12-30",
+    "types": ["changed:docs"],
     "description": "Docs: Tooltip's JSDoc says it opens at once on keyboard focus and only hover waits 300ms, which is what it already did. Its JSDoc uses American spelling."
   },
   {
     "date": "2026-12-30",
+    "types": ["added:api"],
     "description": "Added: RichTooltip, RichTooltipTrigger, RichTooltipContent, RichTooltipTitle and RichTooltipDescription, for a title, text and a link or action. Install use-rich-tooltip to open RichTooltip on keyboard focus."
   },
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-20",
+    "types": ["added:api"],
     "description": "Item introduced."
   }
 ]

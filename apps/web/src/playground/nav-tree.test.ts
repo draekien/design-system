@@ -19,10 +19,11 @@ function childNames(path: string): ReadonlyArray<string> {
 }
 
 describe("navTree", () => {
-  it("lists the two pages, then the foundations, lockups, registry and experiments folders", () => {
+  it("lists the three pages, then the foundations, lockups, registry and experiments folders", () => {
     expect(navTree.map((node) => node.name)).toEqual([
       "overview",
       "getting-started",
+      "changelog",
       "foundations",
       "lockups",
       "registry",

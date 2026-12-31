@@ -1,118 +1,152 @@
 [
   {
     "date": "2026-12-31",
+    "types": ["changed:dependencies"],
     "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0."
   },
   {
     "date": "2026-12-30",
+    "types": ["fixed:accessibility", "changed:docs"],
     "description": "Fixed: ListGroupAdd draws its 2px outline on keyboard focus. The ListRowName JSDoc says the name names the row's checkbox, peek button and action, and that ListRowLink is named by all its content; the JSDoc uses American spelling."
   },
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-20",
+    "types": ["changed:docs"],
     "description": "The JSDoc names useListRow, useListGroup and useListPeek as the source of each part's props. No props change."
   },
   {
     "date": "2026-12-20",
+    "breaking": true,
+    "types": ["removed:api", "changed:dependencies"],
     "description": "List holds no state and handles no keys: install use-list and spread its getters on the parts. List drops selectedValues, defaultSelectedValues, onSelectedValuesChange, peekValue, defaultPeekValue, onPeekValueChange, expandedValues, defaultExpandedValues and onExpandedValuesChange; pass them to useList. ListRow drops value and takes selected and peeked; ListGroup drops value and values and takes expanded. ListRowSelect takes checked, indeterminate and onCheckedChange; ListRowPeek, ListRowLink, ListGroupTrigger and ListPeek take their state and handlers as props. The useList context reader is removed; read peekValue and selectedValues from useList. X and Shift+Space now both toggle selection, as the design rules give. A ListRowLink no longer carries data-value, nor a ListGroupTrigger; useList marks them with data-roving-value."
   },
   {
     "date": "2026-12-20",
+    "breaking": true,
+    "types": ["changed:api", "added:api"],
     "description": "ListRowSelect, ListRowPeek and ListGroupAdd now require label, the action their tooltip and screen readers name, such as \"Select\", \"Select group\", \"Peek\" or \"Add\"; pass the words they used to supply. ListRowSelect, ListRowPeek, ListRowAction and ListGroupAdd take an optional shortcut in aria-keyshortcuts syntax, such as \"X\" or \"Space\", which sets aria-keyshortcuts and shows the key in the tooltip; they no longer show a key unless given one. ListGroupAdd's accessible name is its label and the group's name, \"Add Approved\" where it was \"Add to Approved\". Their tooltips come from the tooltip item, sit on the tooltip layer above toasts, and draw the key in lighter text in place of \"·\". ListRowPeek and ListGroupAdd keep disabled on an element passed through render, and a bare button passed through render gets type=\"button\". Installing list now also installs tooltip."
   },
   {
     "date": "2026-12-20",
+    "types": ["added:api"],
     "description": "ListRowPeek, ListGroupTrigger and ListGroupAdd accept render, and keep their peek, expand and add actions on the element they render as."
   },
   {
     "date": "2026-12-19",
+    "types": ["changed:visual"],
     "description": "Hovered, selected, peeked and focused rows, the hovered group header and the row and group menu buttons draw with bg-state-hover and bg-state-active instead of foreground/4 and foreground/7. They render the same; data-harmony on an ancestor now tints them. Install tokens again to get the two variables."
   },
   {
     "date": "2026-12-19",
+    "types": ["added:api"],
     "description": "Adds ListRowAction, the row's one action: a ghost icon button after ListRowPeek, with a required label that its tooltip shows and screen readers hear before the row's name. It composes as the render of a menu, popover or dialog trigger, and renders a link through its own render. It appears on row hover or focus and always on a touch screen; a toggle or a trigger whose popup is open stays shown. It is not a tab stop: Tab on the focused row moves to it, then into an open ListPeek. Install button with list. A row's parts that read only their own row no longer re-render when another row's state changes. No existing part or prop changes."
   },
   {
     "date": "2026-12-02",
+    "types": ["changed:docs"],
     "description": "JSDoc, the registry description and the install notes keep only what the props table and specimen cannot show: screen reader output, required wiring, misuse and behaviour with no visible result; code is unchanged."
   },
   {
     "date": "2026-11-29",
+    "types": ["changed:visual", "changed:docs"],
     "description": "The docs compose ListRowSubject with ListRowMedia before ListRowId, so a row reads its status before its ID. ListGroupTrigger's chevron takes a 24px slot, so it centres on the rows' media and the group name starts where the rows' ID does. ListRowLoading draws ListRowMedia's placeholder as a 10px dot, the size of a status dot, in place of a 24px circle. No part or prop changes."
   },
   {
     "date": "2026-11-29",
+    "types": ["changed:visual", "added:dependencies"],
     "description": "ListRowSelect draws the checkbox item: an unchecked edge at 3:1, no shadow, a tick that draws in, a dash that turns into the tick, and a squircle corner where the browser supports corner-shape. Install checkbox with list. className now lands on the 16px box, not the 24px slot around it."
   },
   {
     "date": "2026-11-26",
+    "types": ["changed:visual"],
     "description": "Takes its radius from rounded-sm and rounded-2xl in place of rounded-floor and rounded-card, which the tokens item removes. Every radius renders at the same size."
   },
   {
     "date": "2026-11-25",
+    "types": ["fixed:accessibility", "fixed:behaviour"],
     "description": "ListGroupAdd is hidden with opacity in place of visibility, so Tab on a header focuses it. A row scrolled into view by the keyboard stops below the pinned header. In a ListRowLoading, ListGroupTrigger draws a muted chevron and ListGroupName and ListGroupCount draw bars sized to their children, so the header keeps its layout when the loaded rows replace the loading ones. ListRowSelect shows a tooltip, Select · X, and ListGroupTrigger lists Tab in aria-keyshortcuts."
   },
   {
     "date": "2026-11-25",
+    "types": ["added:api"],
     "description": "Adds groups. ListGroup holds a ListGroupHeader and a ListGroupRows; the header holds a ListRowSelect, a ListGroupTrigger with a chevron, ListGroupName and ListGroupCount, and a ListGroupAdd as its last item. The header is pinned to the top of the scroll area while its rows scroll. List adds expandedValues, defaultExpandedValues and onExpandedValuesChange; ← collapses a group and moves from a row to its header, → expands a group then moves to its first row, X on a header selects every row in the group and the header checkbox shows mixed while only some are, and Tab on a header moves to its add button."
   },
   {
     "date": "2026-11-25",
+    "types": ["changed:visual", "added:api"],
     "description": "Rows no longer share columns. Only the checkbox, ID and media line up down the list: the ID is 4rem to 6rem wide, the name 6rem to 20rem, and the description fills what is left. The facts sit at the end of the row in the order given, each as wide as its value between 2rem and 12rem. Adds ListPeek, a floating card under the peeked row that previews the item read-only, keeps focus on the row, moves with peek, and closes on Space, Esc or a press outside the list. List's context gains onPeekValueChange and rootRef. The item now depends on card."
   },
   {
     "date": "2026-11-25",
+    "types": ["changed:visual", "added:behaviour"],
     "description": "Every column in a row is 8px apart, the related spacing token: the ID, the media, the description and each fact were 12px, 8px, 12px and 16px apart. ListRowPeek shows a tooltip, Peek · Space, that names it and its key. In a ListRowLoading, ListRowId, ListRowName and ListRowFact size their bar to the sample values you pass as children, so the columns keep their widths when the loaded rows replace the loading ones."
   },
   {
     "date": "2026-10-29",
+    "types": ["changed:visual"],
     "description": "A focused or peeked row draws the same mark: the foreground at 4%, as on hover, and a 1px inset ring in the ring colour at 40%. The name no longer underlines on focus, and a peeked row no longer draws a 2px foreground ring at 15% or a 7% tint."
   },
   {
     "date": "2026-10-22",
+    "types": ["changed:visual"],
     "description": "Rows have no line between them: the hover, focus and peek tints mark a row, and the tint takes the floor radius (6px). The selection checkbox and peek button take the floor radius in place of rounded-md. A List draws no surface; its rows sit on the page. A selected row is tinted with the foreground at 4%, 7% under the pointer, and a peeked row adds a 2px inset ring at 15%, as a peeked table row does."
   },
   {
     "date": "2026-10-21",
+    "breaking": true,
+    "types": ["changed:api"],
     "description": "Renames the item from record-list to list: RecordList is List, useRecordList is useList, and every RecordRow part is ListRow, such as ListRowLink and ListRowFact. Install it with the name list and import it from @/components/list."
   },
   {
     "date": "2026-10-21",
+    "types": ["changed:docs"],
     "description": "The docs say media drawn alone, such as a status dot, needs a PreviewCard that shows its word, and peek or the item's page to reach it by keyboard. The default media's child fills the 24×24px slot, so a card trigger in it takes the whole slot as its hover target."
   },
   {
     "date": "2026-10-21",
+    "breaking": true,
+    "types": ["changed:api", "added:api"],
     "description": "Renames the row parts to plain words: RecordRowIdentify is RecordRowSubject, RecordRowRead is RecordRowFact, RecordRowKey is RecordRowId and RecordRowGlyph is RecordRowMedia. RecordRowMedia adds variant icon, one 16px muted icon with no fill, named by its required label; a loading row draws it as a 16px block. RecordRowFact adds missing (unavailable or hidden), which replaces the removed field-state item."
   },
   {
     "date": "2026-10-18",
+    "breaking": true,
+    "types": ["changed:api"],
     "description": "Includes every RecordRow part, which the removed record-row item used to ship: import RecordRow, RecordRowLink and the other parts from @/components/record-list."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:docs"],
     "description": "The docs link to this item's playground page at /playground/components/record-list."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:docs"],
     "description": "Assessed against the lifecycle criteria: beta. Its design critique is not yet clean: the status shows as a dot with no visible word (issue #44)."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:docs"],
     "description": "Installs into your components folder, so import it from @/components."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:dependencies"],
     "description": "Merges class names with the cn item, so a className override replaces a token utility."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:dependencies"],
     "description": "Depends on the tokens item."
   },
   {
     "date": "2026-10-16",
+    "types": ["added:api"],
     "description": "Component introduced."
   }
 ]
