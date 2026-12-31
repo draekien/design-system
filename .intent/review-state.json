@@ -3,38 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "78fb92f83331c7331a1ac8ea8c86bf9396466ccd4093a45e70b4f691569a8a23",
+      "fingerprint": "e7dedfca1eb748ab616dd06b5ce8dcf56484b2f445558adbb61da6d533e93ea4",
       "snapshot": {
         "README.md": "441b3b6f22949ca8e2f2e3242535219291787d09939cff111abff81d1d6acc52",
-        "apps/web/src/markdown/index.ts": "3fde0cae7b0d556bb41d8a884a186438f8f258ea50a0bf023c11cac5ee268587",
-        "apps/web/src/markdown/links.ts": "17b342fcf9610b50f81e2e4171a89dd2ea1031e6704cf3cdaadfadc1661eaf44",
-        "skills/using-design-system/SKILL.md": "ac6272db009a45448b980112be6ada25c9eff66ea92e30ed464515a4f15dc947",
-        "skills/using-design-system/references/docs-index.md": null
+        "apps/web/src/markdown/index.ts": "54ba6d020c6cead87a3c4e182eafcd0cfd872e55fbefe623092b34ed92b134a8",
+        "apps/web/src/markdown/links.ts": "ea7cdcf4320f867df572f352f97ed9ff7fb231b592a95e0cb74c27195595e5cd",
+        "skills/using-design-system/SKILL.md": "0dbca6e0cbb21e467d7cf9b76b33131ce67f2287d90d10542fe827e236eab98c"
       },
-      "head": "b2bb7efce38b433e6c2a14ff5ff52fef04983463",
+      "head": "4afa31f3e10142a31d3292b9517624143ce9ba88",
       "outcome": "updated",
-      "reason": "The update step now says where hook and lib changes are listed.",
+      "reason": "Rebased onto the system changelog page: the deleted docs index row is replaced by a pointer to /playground/changelog in the update steps.",
       "evidence": [
-        "apps/web/src/markdown/item.ts renders changes as a section of the item page; intent validate passes."
+        "skills/using-design-system/SKILL.md: update step 2 names /playground/changelog/index.md",
+        "pnpm build prerendered /playground/changelog/index.md; pnpm test passed",
+        "No fresh-consumer check; the page is not deployed yet"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "923e17f340dc95c8fcbad975bd391bb9c9df59bf6e948a219dc698ff10b741a5",
+      "fingerprint": "75557593f4bf82c50c4a84f01cdbc1162f99ddce52523cb43d2efd4df6a4fea6",
       "snapshot": {
         "README.md": "441b3b6f22949ca8e2f2e3242535219291787d09939cff111abff81d1d6acc52",
         "_artifacts/domain_map.yaml": "c16daed6cfcd2be9b823eddc064d161ac5cc03595839175fcc983aeef4f1493d",
         "_artifacts/skill_spec.md": "534036cd078bd6cdf75cecb533adc4da91b094927faee087007e6f3c873af40e",
         "_artifacts/skill_tree.yaml": "ddebc502808442efe697e15a0e0480bb4f3342b4a4c13032277a27f393f14b72",
-        "apps/web/src/markdown/index.ts": "3fde0cae7b0d556bb41d8a884a186438f8f258ea50a0bf023c11cac5ee268587",
-        "apps/web/src/markdown/links.ts": "17b342fcf9610b50f81e2e4171a89dd2ea1031e6704cf3cdaadfadc1661eaf44",
-        "skills/using-design-system/SKILL.md": "ac6272db009a45448b980112be6ada25c9eff66ea92e30ed464515a4f15dc947",
-        "skills/using-design-system/references/docs-index.md": null
+        "apps/web/src/markdown/index.ts": "54ba6d020c6cead87a3c4e182eafcd0cfd872e55fbefe623092b34ed92b134a8",
+        "apps/web/src/markdown/links.ts": "ea7cdcf4320f867df572f352f97ed9ff7fb231b592a95e0cb74c27195595e5cd",
+        "skills/using-design-system/SKILL.md": "0dbca6e0cbb21e467d7cf9b76b33131ce67f2287d90d10542fe827e236eab98c"
       },
-      "head": "b2bb7efce38b433e6c2a14ff5ff52fef04983463",
-      "outcome": "updated",
-      "reason": "The update step now says where hook and lib changes are listed.",
+      "head": "4afa31f3e10142a31d3292b9517624143ce9ba88",
+      "outcome": "no-change",
+      "reason": "The added pointer is part of the existing update task; no task or skill boundary changes.",
       "evidence": [
-        "apps/web/src/markdown/item.ts renders changes as a section of the item page; intent validate passes."
+        "skills/using-design-system/SKILL.md: update step 2 names /playground/changelog/index.md",
+        "pnpm build prerendered /playground/changelog/index.md; pnpm test passed",
+        "No fresh-consumer check; the page is not deployed yet"
       ]
     },
     "source:.github/workflows/ci.yml": {
