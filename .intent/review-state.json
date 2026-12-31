@@ -3,40 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "4bf0a541bbf20914484679e3f9334d02f2795bfb532ee0b956a117e6acf0104c",
+      "fingerprint": "a7b19470bafee2bf1530bbeee357b93380047287e3ce86460636dda473eaa3e4",
       "snapshot": {
-        "DESIGN.md": "ace9b8fb7e6b4d857c4530452506ad48171a2c929a12785f63a2f1b0a9d89280",
+        "DESIGN.md": "7c21c8255389e15f9a9e7fd618517407d26d80f2a9a5021e2b1f40979a891034",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "docs/contexts/design-rules.md": "7d5621df50c94205466151165647fac58ee3acf39afa25fec59accd0c36336de",
         "registry/registry.json": "d97d5efa7846ace86170987f64b9e67a63b00c4baa12e157643392222420b33c",
-        "skills/using-design-system/SKILL.md": "c9f7ccc639fa90f89496528379287c35ca6d41516512c59222fe19de99f8e09b",
+        "skills/using-design-system/SKILL.md": "3aac988c6da6243317b70e3e361265e67eb6e3baaa26f324d2132c25346359fb",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "d855621c8970e5cb9901c614cda8248b59c9a30d",
+      "head": "55224a835bc9650c2da1bf0046bbe1463658f3e8",
       "outcome": "updated",
-      "reason": "DESIGN.md and design-rules.md changed how links draw their line and that a Chip is never a link; SKILL.md and skill_spec.md now state both. domain_map.yaml and skill_tree.yaml need no change: the domain and skill list are the same. intent validate passed; no fresh consumer session was run.",
+      "reason": "State that the caller adds the hover and popup-open tint, pointer cursor and hit area to a chip that triggers a popover",
       "evidence": [
-        "Changed: DESIGN.md, docs/contexts/design-rules.md, skills/using-design-system/SKILL.md at d855621c8970e5cb9901c614cda8248b59c9a30d"
+        "Changed: DESIGN.md, skills/using-design-system/SKILL.md at 55224a835bc9650c2da1bf0046bbe1463658f3e8"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e72c4aaa256f409fb3f8b022421eb118374c52ba0b15da65201e74d23bff4a48",
+      "fingerprint": "ba7a1e5706514612723cb0bfc96b63d7c97e85434c081cb477490dbc022dca2a",
       "snapshot": {
-        "DESIGN.md": "ace9b8fb7e6b4d857c4530452506ad48171a2c929a12785f63a2f1b0a9d89280",
+        "DESIGN.md": "7c21c8255389e15f9a9e7fd618517407d26d80f2a9a5021e2b1f40979a891034",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "28247f8f6e669d18ca149f48132ab51a943687385fb6b063d2a3da2c8d9b01e5",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "7d5621df50c94205466151165647fac58ee3acf39afa25fec59accd0c36336de",
         "registry/registry.json": "d97d5efa7846ace86170987f64b9e67a63b00c4baa12e157643392222420b33c",
-        "skills/using-design-system/SKILL.md": "c9f7ccc639fa90f89496528379287c35ca6d41516512c59222fe19de99f8e09b",
+        "skills/using-design-system/SKILL.md": "3aac988c6da6243317b70e3e361265e67eb6e3baaa26f324d2132c25346359fb",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "d855621c8970e5cb9901c614cda8248b59c9a30d",
+      "head": "55224a835bc9650c2da1bf0046bbe1463658f3e8",
       "outcome": "updated",
-      "reason": "DESIGN.md and design-rules.md changed how links draw their line and that a Chip is never a link; SKILL.md and skill_spec.md now state both. domain_map.yaml and skill_tree.yaml need no change: the domain and skill list are the same. intent validate passed; no fresh consumer session was run.",
+      "reason": "State that the caller adds the hover and popup-open tint, pointer cursor and hit area to a chip that triggers a popover",
       "evidence": [
-        "Changed: DESIGN.md, _artifacts/skill_spec.md, docs/contexts/design-rules.md, skills/using-design-system/SKILL.md at d855621c8970e5cb9901c614cda8248b59c9a30d"
+        "Changed: DESIGN.md, skills/using-design-system/SKILL.md at 55224a835bc9650c2da1bf0046bbe1463658f3e8"
       ]
     },
     "source:.github/workflows/ci.yml": {
