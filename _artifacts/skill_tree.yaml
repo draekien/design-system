@@ -12,22 +12,11 @@ skills:
         slug: using-design-system,
         domain: design-system,
         path: skills/using-design-system/SKILL.md,
-        description: "Compose surfaces from the draekien/design-system shadcn registry.
-          Use when installing one of its items, building or reviewing a surface
-          that shows records with its components, or deciding what such a
-          surface shows, hides and reveals. Not for other shadcn registries or
-          for shadcn/ui alone.",
-        sources:
-          [
-            DESIGN.md,
-            docs/contexts/design-rules.md,
-            registry/registry.json,
-            README.md
-          ],
+        description: "Install, update and find the docs for the draekien/design-system shadcn registry. Use when adding or re-pulling one of its items, building or reviewing a surface with its components, or deciding what such a surface shows, hides and reveals. Not for other shadcn registries or for shadcn/ui alone.",
+        sources: [ README.md, apps/web/src/markdown/index.ts, apps/web/src/markdown/links.ts ],
         requires: [],
-        references: [ references/docs-index.md ],
-        purpose: "Teaches the disclosure and composition decisions this registry's
-          components assume of the app that assembles them."
+        references: [],
+        purpose: "Directs an agent to this registry's published docs and states how to install and update its items."
       }
   ]
 distribution:

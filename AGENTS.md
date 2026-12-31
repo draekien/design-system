@@ -72,6 +72,7 @@ Before editing files for a substantial task:
 
 # Project
 
+- `skills/using-design-system` holds only install, update and docs-location guidance, which changes rarely: never add a component, hook, prop, token or design rule to it; document it on the item's docs page or in `docs/contexts/design-rules.md`.
 - Read `registry/AGENTS.md` before changing anything in `registry/`.
 - Read `apps/web/AGENTS.md` before changing anything in `apps/web/`.
 - Read `apps/web/src/lockups/AGENTS.md` before building or changing a lockup.
