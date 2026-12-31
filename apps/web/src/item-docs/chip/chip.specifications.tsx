@@ -329,7 +329,7 @@ export const chipSpecification: Specification = {
     {
       setting: "Action",
       values: "`ChipAction`",
-      unavailable: "A chip that is itself a button or link",
+      unavailable: "A chip that is itself a button",
     },
     { setting: "Segments", values: "`ChipSegment`", unavailable: null },
     { setting: "Pressed", values: "On, off", unavailable: "A chip not rendered as a `Toggle`" },

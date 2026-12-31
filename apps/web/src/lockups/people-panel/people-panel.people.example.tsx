@@ -4,6 +4,8 @@ import { Avatar, AvatarFallback, AvatarGroup } from "@/components/avatar.tsx"
 import { CardDescription, CardName, CardSubject } from "@/components/card.tsx"
 import { Entity, EntityDescription, EntityMedia, EntityName } from "@/components/entity.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
+import { cn } from "@/lib/cn.ts"
+import { entityNameLine } from "../shared/lockup.styles.ts"
 
 const assignee = { id: "usr_1015", initials: "JL", name: "Jonas Lindqvist", summary: "Compliance" }
 
@@ -31,7 +33,7 @@ export function AvatarPeople(): React.ReactElement {
           <PreviewCard>
             <PreviewCardTrigger
               render={<a href="#jonas-lindqvist" />}
-              className="focus-ring justify-start rounded-sm"
+              className={cn("focus-ring justify-start rounded-sm", entityNameLine)}
             >
               <Entity>
                 <EntityMedia seed={assignee.id}>{assignee.initials}</EntityMedia>

@@ -98,7 +98,7 @@ toasts.add({
           {
             name: "note",
             item: null,
-            children: [{ name: "EntityChip", item: "entity", children: [] }],
+            children: [{ name: "EntityChip", item: "chip", children: [] }],
           },
         ],
       },

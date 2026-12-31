@@ -30,9 +30,9 @@ import * as React from "react"
 import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet.tsx"
 import { cn } from "@/lib/cn.ts"
 import { retryClass } from "../shared/card.styles.ts"
-import { mira } from "../shared/entity.data.ts"
 import { EntityChip } from "../shared/entity-people.tsx"
 import { PeopleGroup, PeoplePopup } from "../shared/people.tsx"
+import { ownerProfile } from "../shared/profile-people.ts"
 import { menuItem, menuSurface } from "../shared/table.styles.ts"
 import { Bar, ErrorMessage, RetryLink } from "../shared/wireframe-parts.tsx"
 
@@ -179,8 +179,8 @@ export function DetailsPanel({
       </dl>
       {canEdit ? null : (
         <p className="text-muted-foreground text-xs leading-5">
-          Only <EntityChip entity={mira} anchor={anchors?.owner} />, the record's owner, can change
-          its priority.
+          Only <EntityChip profile={ownerProfile} anchor={anchors?.owner} />, the record's owner,
+          can change its priority.
         </p>
       )}
     </article>

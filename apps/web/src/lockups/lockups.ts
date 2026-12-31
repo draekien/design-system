@@ -75,7 +75,7 @@ export const detailsPanelLockup: Lockup = {
   description: "For a record's details, read together and changed one at a time in place.",
   page: "/playground/lockups/details-panel",
   story: detailsPanelStory,
-  components: ["bullet", "avatar", "card", "preview-card", "chip", "entity"].map(
+  components: ["bullet", "avatar", "card", "preview-card", "chip", "entity", "tooltip"].map(
     requireRegistryItem
   ),
 }
@@ -149,16 +149,9 @@ export const notificationSettingsLockup: Lockup = {
   description: "For settings about one record that save as soon as they are pressed.",
   page: "/playground/lockups/notification-settings",
   story: notificationSettingsStory,
-  components: [
-    "card",
-    "switch",
-    "spinner",
-    "toast",
-    "chip",
-    "avatar",
-    "entity",
-    "preview-card",
-  ].map(requireRegistryItem),
+  components: ["card", "switch", "spinner", "toast", "chip", "avatar", "tooltip"].map(
+    requireRegistryItem
+  ),
 }
 
 export const lockups: ReadonlyArray<Lockup> = [

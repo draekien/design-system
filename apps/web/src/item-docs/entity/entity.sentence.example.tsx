@@ -1,51 +1,80 @@
-import type * as React from "react"
-import { Avatar } from "@/components/avatar.tsx"
-import { CardFact, CardFacts, CardName, CardSubject } from "@/components/card.tsx"
+import { Popover } from "@base-ui/react/popover"
+import { Briefcase01Icon, UserMultipleIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
+import * as React from "react"
+import { Avatar, AvatarFallback } from "@/components/avatar.tsx"
+import {
+  Card,
+  CardFact,
+  CardFacts,
+  CardLink,
+  CardMedia,
+  CardName,
+  CardSubject,
+} from "@/components/card.tsx"
 import { Chip, ChipMedia, ChipName } from "@/components/chip.tsx"
-import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
-import { cn } from "@/lib/cn.ts"
 
 function NameChip({
   name,
   initials,
   shape,
+  seed,
   href,
   fact,
 }: {
   name: string
   initials: string
   shape: "circle" | "square"
+  seed: string
   href: string
-  fact: { label: string; value: string }
+  fact: { label: string; value: string; icon: IconSvgElement }
 }): React.ReactElement {
+  const popupRef = React.useRef<HTMLDivElement>(null)
   return (
-    <PreviewCard>
-      <PreviewCardTrigger
-        render={<a href={href} />}
-        className={cn(
-          "relative -my-0.5 inline-flex min-h-0 min-w-0 max-w-full align-baseline before:absolute before:inset-x-0 before:top-1/2 before:h-hit-min before:-translate-y-1/2 before:content-[''] focus-visible:outline-2 focus-visible:outline-ring",
-          shape === "square" ? "rounded-sm" : "rounded-full"
-        )}
+    <Popover.Root>
+      <Chip
+        shape={shape === "square" ? "badge" : "pill"}
+        render={<Popover.Trigger openOnHover delay={300} />}
+        className="relative -my-0.5 h-auto min-h-0 cursor-pointer items-baseline pe-1.5 pl-px align-baseline leading-4.5 before:absolute before:inset-x-0 before:top-1/2 before:h-hit-min before:-translate-y-1/2 before:content-[''] has-data-[slot=avatar]:pl-px pointer-coarse:before:h-hit-coarse"
       >
-        <Chip
-          shape={shape === "square" ? "badge" : "pill"}
-          className="h-auto items-baseline pe-1.5 pl-px leading-4.5 has-data-[slot=avatar]:pl-px [&_[data-slot=chip-name]]:-mb-px [&_[data-slot=chip-name]]:border-b [&_[data-slot=chip-name]]:border-transparent [&:hover_[data-slot=chip-name]]:border-current"
-        >
-          <ChipMedia className="self-center">
-            <Avatar shape={shape}>{initials}</Avatar>
-          </ChipMedia>
-          <ChipName>{name}</ChipName>
-        </Chip>
-      </PreviewCardTrigger>
-      <PreviewCardContent sideOffset={6}>
-        <CardSubject>
-          <CardName>{name}</CardName>
-        </CardSubject>
-        <CardFacts layout="labelled">
-          <CardFact label={fact.label}>{fact.value}</CardFact>
-        </CardFacts>
-      </PreviewCardContent>
-    </PreviewCard>
+        <ChipMedia className="self-center">
+          <Avatar shape={shape} seed={seed}>
+            {initials.slice(0, 1)}
+          </Avatar>
+        </ChipMedia>
+        <ChipName>{name}</ChipName>
+      </Chip>
+      <Popover.Portal>
+        <Popover.Positioner side="bottom" align="start" sideOffset={6} className="z-popover">
+          <Popover.Popup
+            ref={popupRef}
+            initialFocus={popupRef}
+            aria-label={name}
+            className="w-60 origin-(--transform-origin) rounded-lg bg-popover text-popover-foreground shadow-popover outline-hidden transition-[opacity,scale] duration-quick ease-out data-ending-style:opacity-0 data-ending-style:duration-0 data-starting-style:scale-(--preview-card-enter-scale) data-starting-style:opacity-0 motion-reduce:transition-none"
+          >
+            <Card>
+              <CardSubject>
+                <CardMedia kind="generated" seed={seed} />
+                <Avatar shape={shape} seed={seed}>
+                  <AvatarFallback>{initials}</AvatarFallback>
+                </Avatar>
+                <CardName>
+                  <CardLink href={href}>{name}</CardLink>
+                </CardName>
+              </CardSubject>
+              <CardFacts layout="bullets">
+                <CardFact
+                  label={fact.label}
+                  icon={<HugeiconsIcon icon={fact.icon} strokeWidth={1.75} />}
+                >
+                  {fact.value}
+                </CardFact>
+              </CardFacts>
+            </Card>
+          </Popover.Popup>
+        </Popover.Positioner>
+      </Popover.Portal>
+    </Popover.Root>
   )
 }
 
@@ -55,18 +84,20 @@ export function EntitySentence(): React.ReactElement {
       Only{" "}
       <NameChip
         name="Mira Okafor"
-        initials="M"
+        initials="MO"
+        seed="usr_1001"
         shape="circle"
         href="https://example.com/people/mo"
-        fact={{ label: "Role", value: "Security lead" }}
+        fact={{ label: "Role", value: "Security lead", icon: Briefcase01Icon }}
       />
       , the record's owner, can change its priority. Ask{" "}
       <NameChip
         name="Security team"
-        initials="S"
+        initials="ST"
+        seed="team_security"
         shape="square"
         href="https://example.com/teams/security"
-        fact={{ label: "Members", value: "6 members" }}
+        fact={{ label: "Members", value: "6 members", icon: UserMultipleIcon }}
       />{" "}
       for access.
     </p>

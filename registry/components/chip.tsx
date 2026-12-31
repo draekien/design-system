@@ -34,7 +34,7 @@ export type ChipProps = useRender.ComponentProps<"span"> & {
 /**
  * One value of a property that holds several, such as one of a record's labels. Put a chip inside a
  * `PreviewCardTrigger` to say more about its value, or render it as a trigger with `render`, such
- * as `render={<Popover.Trigger nativeButton={false} />}`.
+ * as `render={<Popover.Trigger />}`.
  *
  * Render a badge chip as a Base UI `Toggle`, `shape="badge" render={<Toggle value="owner" />}`, for a
  * choice that is on or off. Give it a `ChipMedia` icon that changes with the state, such as an eye
@@ -166,7 +166,7 @@ export type ChipActionProps = Omit<useRender.ComponentProps<"button">, "aria-lab
 /**
  * An icon button after the `ChipName`, drawing an × unless given another icon. A run of chips
  * holding it sets `pointer-coarse:gap-y-hit-coarse-gap` so stacked hit areas stay apart. Never put it
- * in a chip that is itself a button or link, and never on a row's chips at rest.
+ * in a chip that is itself a button, and never on a row's chips at rest.
  */
 export function ChipAction({
   label,

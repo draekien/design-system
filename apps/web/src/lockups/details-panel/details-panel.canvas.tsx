@@ -14,10 +14,10 @@ import {
 import type { CanvasOptions } from "../../playground/playground-search.ts"
 import { StatesSection } from "../../playground/states-section.tsx"
 import { clipSpecimen } from "../shared/clip-specimen.tsx"
-import { mira } from "../shared/entity.data.ts"
-import { EntityCard, EntityChip } from "../shared/entity-people.tsx"
+import { ChipProfileCard, EntityChip } from "../shared/entity-people.tsx"
 import { cardSurface, previewCardSpecimen } from "../shared/lockup.styles.ts"
 import { PeopleGroup, PeopleList } from "../shared/people.tsx"
+import { ownerProfile } from "../shared/profile-people.ts"
 import { menuItem, menuSurface } from "../shared/table.styles.ts"
 import {
   BulletLockup,
@@ -315,19 +315,15 @@ function panelDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
             n: 9,
             name: "EntityChip",
             depth: 1,
-            note: "The owner in the sentence saying who may change the priority: a 20px chip linking to their profile",
-            specimen: <EntityChip entity={mira} />,
+            note: "The owner in the sentence saying who may change the priority: a 20px chip that opens their profile card",
+            specimen: <EntityChip profile={ownerProfile} />,
           },
           {
             n: 10,
-            name: "PreviewCard",
+            name: "ProfileCard",
             depth: 2,
-            note: "The owner's role and team, on hover after 300ms or on focus",
-            specimen: (
-              <Card className={previewCardSpecimen}>
-                <EntityCard entity={mira} />
-              </Card>
-            ),
+            note: "The owner's profile card in a popover, on hover after 300ms or on press",
+            specimen: <ChipProfileCard profile={ownerProfile} />,
           },
         ]),
   ]
@@ -363,7 +359,11 @@ function panelDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       rank: 4,
       summary: "More about the one value the bullet names",
       reveal: "revealed",
-      gesture: hasReviewers ? "Hover; press for reviewers" : "Hover",
+      gesture: hasReviewers
+        ? "Hover; press for reviewers"
+        : canEdit
+          ? "Hover"
+          : "Hover; press for the owner",
       links: [
         ...(hasReviewers ? [{ part: 7, anchor: 7 }] : []),
         { part: 8, anchor: 8 },

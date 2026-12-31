@@ -5,6 +5,8 @@ import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet.tsx"
 import { CardFact, CardFacts, CardName, CardSubject } from "@/components/card.tsx"
 import { Entity, EntityMedia } from "@/components/entity.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
+import { cn } from "@/lib/cn.ts"
+import { entityNameLine } from "../../lockups/shared/lockup.styles.ts"
 import type { Guidelines } from "../guideline.ts"
 import { EntitySentence } from "./entity.sentence.example.tsx"
 import { Lines, MediaRow, Named } from "./entity-parts.specifications.tsx"
@@ -14,7 +16,7 @@ function Owner(): React.ReactElement {
     <PreviewCard>
       <PreviewCardTrigger
         render={<a href="#priya-shah" />}
-        className="focus-visible:outline-2 focus-visible:outline-ring"
+        className={cn("focus-visible:outline-2 focus-visible:outline-ring", entityNameLine)}
       >
         <Named name="Priya Shah" initials="PS" />
       </PreviewCardTrigger>
@@ -35,7 +37,7 @@ export const entityGuidelines: Guidelines = [
   {
     id: "when-to-use",
     title: "When to use",
-    body: "Use an entity to name a person, team or organization as a value, such as an owner. Open a preview card with their role or member count and team, linked to their profile unless a row or card link surrounds it.",
+    body: "Use an entity to name a person, team or organization as a value, such as an owner. Open a preview card with their role or member count and team, linked to their profile unless a row or card link surrounds it. In a sentence, a chip opens their profile card.",
     options: [],
     examples: [
       {
@@ -140,7 +142,7 @@ export const entityGuidelines: Guidelines = [
   {
     id: "sentence",
     title: "In a sentence",
-    body: "Inside running text, name a person or team with a chip holding a small avatar.",
+    body: "Inside running text, name a person or team with a chip holding a small avatar that opens their profile card. The chip is not a link.",
     options: [],
     examples: [
       {

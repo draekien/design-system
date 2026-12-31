@@ -1,3 +1,4 @@
+import { entityNameLine } from "../../lockups/shared/lockup.styles.ts"
 import type { Accessibility } from "../accessibility.ts"
 import { MediaRow, Named } from "./entity-parts.specifications.tsx"
 
@@ -55,7 +56,7 @@ export const entityAccessibility: Accessibility = {
         role: "link",
         name: "Security team 6 members",
         Specimen: () => (
-          <a href="#security">
+          <a href="#security" className={entityNameLine}>
             <Named name="Security team" initials="ST" shape="square" description="6 members" />
           </a>
         ),

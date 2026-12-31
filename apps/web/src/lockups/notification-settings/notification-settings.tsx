@@ -7,8 +7,8 @@ import { Switch } from "@/components/switch.tsx"
 import { Toast, ToastProvider, useToastManager } from "@/components/toast.tsx"
 import { cn } from "@/lib/cn.ts"
 import { retryClass } from "../shared/card.styles.ts"
-import { mira } from "../shared/entity.data.ts"
 import { EntityChip } from "../shared/entity-people.tsx"
+import { ownerProfile } from "../shared/profile-people.ts"
 import { Bar, RetryLink } from "../shared/wireframe-parts.tsx"
 import { failedReason, failedTitle, lockedReason } from "./notification-settings.data.ts"
 
@@ -230,7 +230,7 @@ function Note({
 function OwnerNote({ anchor }: { anchor?: number }): React.ReactElement {
   return (
     <Note anchor={anchor}>
-      Only <EntityChip entity={mira} />, the record's owner, can change these.
+      Only <EntityChip profile={ownerProfile} />, the record's owner, can change these.
     </Note>
   )
 }

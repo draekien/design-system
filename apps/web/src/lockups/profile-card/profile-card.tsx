@@ -20,7 +20,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.ts
 import { cn } from "@/lib/cn.ts"
 import { retryClass } from "../shared/card.styles.ts"
 import { Note } from "../shared/note.tsx"
-import { Bar, ErrorMessage, RetryLink } from "../shared/wireframe-parts.tsx"
 import {
   assigneeProfile,
   ownerProfile,
@@ -28,7 +27,8 @@ import {
   shinyProfile,
   unreachableProfile,
   worstProfile,
-} from "./profile-people.ts"
+} from "../shared/profile-people.ts"
+import { Bar, ErrorMessage, RetryLink } from "../shared/wireframe-parts.tsx"
 
 /** The centre parts of a profile card that a constellation connector ends on, by part number. */
 type ProfileCardAnchors = Readonly<{

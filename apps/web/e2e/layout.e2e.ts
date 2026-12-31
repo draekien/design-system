@@ -1793,3 +1793,70 @@ for (const name of Object.keys(sectionPresence)) {
     })
   }
 }
+
+const unlinedAtRest = [
+  {
+    path: "/playground/components/avatar/accessibility",
+    link: "Priya Shah",
+    text: "Priya Shah",
+    within: "main",
+  },
+  {
+    path: "/playground/components/entity/guidelines",
+    link: "Priya Shah",
+    text: "Priya Shah",
+    within: "main",
+  },
+  {
+    path: "/playground/components/entity/accessibility",
+    link: "Security team 6 members",
+    text: "Security team",
+    within: "main",
+  },
+  {
+    path: "/playground/lockups/people-panel",
+    link: "Jonas Lindqvist",
+    text: "Jonas Lindqvist",
+    within: "#examples",
+  },
+  {
+    path: "/playground/components/preview-card/specifications",
+    link: "Open",
+    text: "Open",
+    within: "main",
+  },
+] as const
+
+for (const { path, link, text, within } of unlinedAtRest) {
+  it(`draws the line under the ${link} link only on hover, on ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await page.goto(path, { waitUntil: "networkidle" })
+    const anchor = page.locator(within).getByRole("link", { name: link, exact: true }).first()
+    const lined = anchor.getByText(text, { exact: true })
+    const line = () =>
+      lined.evaluate((element) => {
+        const style = getComputedStyle(element)
+        return {
+          decoration: style.textDecorationLine,
+          width: style.borderBottomWidth,
+          drawn: style.borderBottomColor === style.color,
+        }
+      })
+
+    await expect.poll(line).toEqual({ decoration: "none", width: "1px", drawn: false })
+    await anchor.hover()
+    await expect.poll(line).toEqual({ decoration: "none", width: "1px", drawn: true })
+  })
+}
+
+it("opens a profile card with generated art from a name in a sentence", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto("/canvas/lockups/details-panel?state=no-permission", { waitUntil: "networkidle" })
+
+  await page.getByRole("button", { name: "Mira Okafor" }).hover()
+
+  const popup = page.getByRole("dialog", { name: "Mira Okafor" })
+  await expect(popup.getByRole("link", { name: "Mira Okafor" })).toBeVisible()
+  await expect(popup.locator("img")).toHaveCount(0)
+})

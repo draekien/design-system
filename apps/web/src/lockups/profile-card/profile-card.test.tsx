@@ -2,8 +2,8 @@ import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 import { artCover } from "@/lib/generated-art.ts"
+import { assigneeProfile, worstProfile } from "../shared/profile-people.ts"
 import { ProfileCard } from "./profile-card.tsx"
-import { assigneeProfile, worstProfile } from "./profile-people.ts"
 
 function parts(container: HTMLElement) {
   return {
