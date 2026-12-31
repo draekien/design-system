@@ -1,6 +1,7 @@
 [
   {
     "date": "2027-01-01",
+    "types": ["changed:visual", "changed:dependencies"],
     "description": "Changed: `TooltipShortcut` draws its keys as `Kbd` caps in place of text, with keys pressed together in one `KbdGroup` and no plus sign. It installs the `kbd` item."
   },
   {

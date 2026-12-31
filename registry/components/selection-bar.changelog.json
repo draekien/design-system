@@ -1,6 +1,7 @@
 [
   {
     "date": "2027-01-01",
+    "types": ["changed:visual"],
     "description": "Changed: Clear's key is drawn as a `Kbd` cap, from `TooltipShortcut`, in place of a bordered box."
   },
   {

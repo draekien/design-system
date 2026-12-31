@@ -1,6 +1,7 @@
 [
   {
     "date": "2027-01-01",
+    "types": ["added:api"],
     "description": "Added: useKeyPress, which presses a shortcut's keycaps while its keys are held and matches it."
   }
 ]
