@@ -104,6 +104,7 @@ Before editing files for a substantial task:
 | A component, hook or lib item | `registry/<tier>/<name>.ts(x)`, `<name>.test.ts(x)`, `<name>.changelog.json`, `registry/registry.json` |
 | A token | `registry/tokens/`, then `pnpm build` |
 | An item's docs page | `apps/web/src/item-docs/<name>/`, `apps/web/src/item-docs/docs-index.ts` |
+| A component's Specifications, Guidelines and Accessibility tabs, required for every component | `apps/web/src/item-docs/<name>/<name>.{specifications,guidelines,accessibility}.tsx`, `apps/web/src/playground/component-content.ts`, `apps/web/src/playground/component-sections.ts` |
 | A lockup | `apps/web/src/lockups/<name>/`; registration steps are in `apps/web/src/lockups/AGENTS.md` |
 | An experiment | `apps/web/src/experiments/`, `apps/web/src/routes/{playground,canvas}/experiments/` |
 | Sample records and states | `packages/fixtures/` |
