@@ -35,7 +35,7 @@ function NameChip({
       <Chip
         shape={shape === "square" ? "badge" : "pill"}
         render={<Popover.Trigger openOnHover delay={300} />}
-        className="relative -my-0.5 h-auto min-h-0 cursor-pointer items-baseline pe-1.5 pl-px align-baseline leading-4.5 before:absolute before:inset-x-0 before:top-1/2 before:h-hit-min before:-translate-y-1/2 before:content-[''] has-data-[slot=avatar]:pl-px pointer-coarse:before:h-hit-coarse"
+        className="relative -my-0.5 h-auto min-h-0 cursor-pointer items-baseline text-foreground hover:bg-state-active data-popup-open:bg-state-active pe-1.5 pl-px align-baseline leading-4.5 before:absolute before:inset-x-0 before:top-1/2 before:h-hit-min before:-translate-y-1/2 before:content-[''] has-data-[slot=avatar]:pl-px pointer-coarse:before:h-hit-coarse"
       >
         <ChipMedia className="self-center">
           <Avatar shape={shape} seed={seed}>
@@ -80,7 +80,7 @@ function NameChip({
 
 export function EntitySentence(): React.ReactElement {
   return (
-    <p className="max-w-sm text-sm">
+    <p className="max-w-sm text-sm pointer-coarse:leading-6">
       Only{" "}
       <NameChip
         name="Mira Okafor"

@@ -6,7 +6,7 @@ import { ProfileCard } from "../profile-card/profile-card.tsx"
 import type { ProfilePerson } from "./profile-people.ts"
 
 const sentenceChip =
-  "relative -my-0.5 h-auto min-h-0 cursor-pointer items-baseline align-baseline pl-px pe-1.5 leading-4.5 has-data-[slot=avatar]:pl-px before:absolute before:inset-x-0 before:top-1/2 before:h-hit-min before:-translate-y-1/2 before:content-[''] pointer-coarse:before:h-hit-coarse"
+  "relative -my-0.5 h-auto min-h-0 cursor-pointer items-baseline text-foreground hover:bg-state-active data-popup-open:bg-state-active align-baseline pl-px pe-1.5 leading-4.5 has-data-[slot=avatar]:pl-px before:absolute before:inset-x-0 before:top-1/2 before:h-hit-min before:-translate-y-1/2 before:content-[''] pointer-coarse:before:h-hit-coarse"
 
 const chipPopup =
   "w-60 origin-(--transform-origin) rounded-lg bg-popover text-popover-foreground shadow-popover outline-hidden transition-[opacity,scale] duration-quick ease-out data-ending-style:opacity-0 data-ending-style:duration-0 data-starting-style:scale-(--preview-card-enter-scale) data-starting-style:opacity-0 motion-reduce:transition-none"
