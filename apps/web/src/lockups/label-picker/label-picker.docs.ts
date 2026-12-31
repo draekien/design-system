@@ -1,8 +1,8 @@
-import { type LockupDocs, requireSource } from "../../components/item-docs.ts"
-import { LabelPickerEmpty } from "./label-picker-empty.tsx"
-import { LabelPickerReadOnly } from "./label-picker-read-only.tsx"
+import { type LockupDocs, requireSource } from "../../item-docs/item-docs.ts"
+import { LabelPickerEmpty } from "./label-picker.empty.example.tsx"
+import { LabelPickerReadOnly } from "./label-picker.read-only.example.tsx"
 
-const sources = import.meta.glob<string>("./label-picker-{empty,read-only}.tsx", {
+const sources = import.meta.glob<string>("./label-picker.{empty,read-only}.example.tsx", {
   query: "?raw",
   import: "default",
   eager: true,
@@ -94,14 +94,14 @@ import { Chip, ChipAction, ChipName } from "@/components/chip"`,
       title: "No labels",
       description: "Use when the record has no labels yet.",
       Preview: LabelPickerEmpty,
-      source: requireSource(sources, "./label-picker-empty.tsx"),
+      source: requireSource(sources, "./label-picker.empty.example.tsx"),
     },
     {
       name: "label-picker-read-only",
       title: "Read only",
       description: "Use when the caller may read the labels but not edit them.",
       Preview: LabelPickerReadOnly,
-      source: requireSource(sources, "./label-picker-read-only.tsx"),
+      source: requireSource(sources, "./label-picker.read-only.example.tsx"),
     },
   ],
 }

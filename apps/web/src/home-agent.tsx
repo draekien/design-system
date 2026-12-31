@@ -6,8 +6,8 @@ import { Button } from "@/components/button.tsx"
 import { cn } from "@/lib/cn.ts"
 import { AgentActions } from "./agent-actions.tsx"
 import { useDarkScope } from "./dark-scope.ts"
-import { recordsDataset } from "./lockups/record-list/datasets.tsx"
-import { ListLockup } from "./lockups/record-list/list-lockup.tsx"
+import { ListLockup } from "./lockups/record-list/record-list.tsx"
+import { recordsDataset } from "./lockups/shared/datasets.tsx"
 
 type ListState = React.ComponentProps<typeof ListLockup>["state"]
 

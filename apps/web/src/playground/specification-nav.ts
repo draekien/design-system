@@ -1,5 +1,5 @@
 import tokenFile from "@/tokens/component.tokens.json" with { type: "json" }
-import type { Specification } from "../components/specification.ts"
+import type { Specification } from "../item-docs/specification.ts"
 
 export type ComponentToken = {
   $value: number | { value: number; unit: string }

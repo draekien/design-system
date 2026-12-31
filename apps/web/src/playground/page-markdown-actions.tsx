@@ -11,7 +11,7 @@ import * as React from "react"
 import { Button } from "@/components/button.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
-import { menuItem, menuSurface } from "../lockups/comparison-table/table-styles.ts"
+import { menuItem, menuSurface } from "../lockups/shared/table.styles.ts"
 import { markdownHref } from "../markdown/links.ts"
 import { type CopyStatus, useCopyStatus } from "./use-copy-status.ts"
 

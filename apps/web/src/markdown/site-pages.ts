@@ -1,5 +1,5 @@
-import { popoverCardRules } from "../experiments/popover-card-rules.ts"
-import { popoverCardDescription, popoverCardStory } from "../experiments/popover-card-story.ts"
+import { popoverCardRules } from "../experiments/popover-card.rules.ts"
+import { popoverCardDescription, popoverCardStory } from "../experiments/popover-card.story.ts"
 import { lockups, recordListLockup } from "../lockups/lockups.ts"
 import {
   featuredData,

@@ -14,9 +14,9 @@ import {
 import { Figure } from "@/components/figure.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
 import { cn } from "@/lib/cn.ts"
-import { Bar, ErrorMessage, RetryLink } from "../../experiments/wireframe-parts.tsx"
-import { belowTrigger, retryClass } from "../record-card/card-styles.ts"
-import { Note } from "../record-card/record-card.tsx"
+import { belowTrigger, retryClass } from "../shared/card.styles.ts"
+import { Note } from "../shared/note.tsx"
+import { Bar, ErrorMessage, RetryLink } from "../shared/wireframe-parts.tsx"
 import { type Metric, metrics, outstandingMetric, worstMetrics } from "./metrics.ts"
 
 /** The centre parts of a metric card that a constellation connector ends on, by part number. */

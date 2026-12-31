@@ -29,12 +29,12 @@ import * as React from "react"
 import { flushSync } from "react-dom"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
-import { type ActionResult, ActionResultLine } from "../lockups/action-result.tsx"
-import { menuDivider, menuItem, menuSurface } from "../lockups/comparison-table/table-styles.ts"
-import { keepUndoable } from "../lockups/keep-undoable.ts"
-import { PersonAvatar } from "../lockups/people-panel/people.tsx"
-import { people, popoverCardSurface } from "./popover-card-data.ts"
-import { Bar, ErrorMessage } from "./wireframe-parts.tsx"
+import { type ActionResult, ActionResultLine } from "../lockups/shared/action-result.tsx"
+import { keepUndoable } from "../lockups/shared/keep-undoable.ts"
+import { PersonAvatar } from "../lockups/shared/people.tsx"
+import { menuDivider, menuItem, menuSurface } from "../lockups/shared/table.styles.ts"
+import { Bar, ErrorMessage } from "../lockups/shared/wireframe-parts.tsx"
+import { people, popoverCardSurface } from "./popover-card.data.ts"
 
 type MenuView = { label: string; items: React.ReactNode; trigger: HTMLElement | null }
 

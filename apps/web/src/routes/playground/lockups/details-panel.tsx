@@ -1,5 +1,5 @@
 import { createFileRoute, stripSearchParams, useHydrated } from "@tanstack/react-router"
-import { DetailsPanelPage } from "../../../playground/details-panel-page.tsx"
+import { DetailsPanelPage } from "../../../lockups/details-panel/details-panel.page.tsx"
 import {
   playgroundSearch,
   playgroundSearchDefaults,

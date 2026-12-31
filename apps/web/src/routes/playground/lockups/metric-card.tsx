@@ -1,5 +1,5 @@
 import { createFileRoute, stripSearchParams, useHydrated } from "@tanstack/react-router"
-import { CardPage } from "../../../playground/card-pages.tsx"
+import { MetricCardPage } from "../../../lockups/metric-card/metric-card.page.tsx"
 import {
   type PlaygroundSearch,
   playgroundSearch,
@@ -37,9 +37,8 @@ function MetricCardRoute() {
   }
 
   return (
-    <CardPage
+    <MetricCardPage
       key={String(hydrated)}
-      card="metric"
       search={hydrated ? search : playgroundSearchDefaults}
       onSearchChange={handleSearchChange}
     />

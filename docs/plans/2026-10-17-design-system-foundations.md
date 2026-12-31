@@ -1,7 +1,7 @@
 ---
 title: Foundations for a general-purpose design system
 date: 2026-10-17
-status: active
+status: done
 supersedes:
 ---
 

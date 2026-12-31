@@ -9,7 +9,7 @@ import {
 } from "@workspace/registry/components/table.tsx"
 import type * as React from "react"
 import { cn } from "@/lib/cn.ts"
-import type { Specification } from "../components/specification.ts"
+import type { Specification } from "../item-docs/specification.ts"
 import { Anatomy } from "./anatomy.tsx"
 import { ColorSwatch } from "./color-token.tsx"
 import { NoteText } from "./note-text.tsx"

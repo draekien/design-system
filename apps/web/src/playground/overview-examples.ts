@@ -1,4 +1,4 @@
-import type { ComponentDocs, DocExample } from "../components/item-docs.ts"
+import type { ComponentDocs, DocExample } from "../item-docs/item-docs.ts"
 import type { ComponentSpecimen } from "./component-specimens.tsx"
 
 /** Overview's examples: the specimen first, listed once when it is already one of the examples. */

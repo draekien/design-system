@@ -1,8 +1,8 @@
-import { type LockupDocs, requireSource } from "../../components/item-docs.ts"
-import { NotificationSettingsFailed } from "./notification-settings-failed.tsx"
-import { NotificationSettingsLocked } from "./notification-settings-locked.tsx"
+import { type LockupDocs, requireSource } from "../../item-docs/item-docs.ts"
+import { NotificationSettingsFailed } from "./notification-settings.failed.example.tsx"
+import { NotificationSettingsLocked } from "./notification-settings.locked.example.tsx"
 
-const sources = import.meta.glob<string>("./notification-settings-{failed,locked}.tsx", {
+const sources = import.meta.glob<string>("./notification-settings.{failed,locked}.example.tsx", {
   query: "?raw",
   import: "default",
   eager: true,
@@ -112,14 +112,14 @@ toasts.add({
       description:
         "Use when a save fails: set the switch back and add an error toast with Try again.",
       Preview: NotificationSettingsFailed,
-      source: requireSource(sources, "./notification-settings-failed.tsx"),
+      source: requireSource(sources, "./notification-settings.failed.example.tsx"),
     },
     {
       name: "notification-settings-locked",
       title: "Locked setting",
       description: "Use when someone else turned a setting off: say who, under its label.",
       Preview: NotificationSettingsLocked,
-      source: requireSource(sources, "./notification-settings-locked.tsx"),
+      source: requireSource(sources, "./notification-settings.locked.example.tsx"),
     },
   ],
 }

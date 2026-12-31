@@ -1,5 +1,5 @@
 import { createFileRoute, stripSearchParams, useHydrated } from "@tanstack/react-router"
-import { ComparisonTablePage } from "../../../playground/comparison-table-page.tsx"
+import { ComparisonTablePage } from "../../../lockups/comparison-table/comparison-table.page.tsx"
 import {
   playgroundSearch,
   playgroundSearchDefaults,

@@ -1,9 +1,9 @@
-import { cardDocs } from "../../components/card/card.docs.ts"
-import { type LockupDocs, requireSource } from "../../components/item-docs.ts"
-import { MetricCardCompact } from "./metric-card-compact.tsx"
-import { MetricCardZeroBase } from "./metric-card-zero-base.tsx"
+import { cardDocs } from "../../item-docs/card/card.docs.ts"
+import { type LockupDocs, requireSource } from "../../item-docs/item-docs.ts"
+import { MetricCardCompact } from "./metric-card.compact.example.tsx"
+import { MetricCardZeroBase } from "./metric-card.zero-base.example.tsx"
 
-const sources = import.meta.glob<string>("./metric-card-{compact,zero-base}.tsx", {
+const sources = import.meta.glob<string>("./metric-card.{compact,zero-base}.example.tsx", {
   query: "?raw",
   import: "default",
   eager: true,
@@ -54,14 +54,14 @@ import { Figure } from "@/components/figure"`,
       title: "Compact figure",
       description: "Use when a figure is too long to read at a glance.",
       Preview: MetricCardCompact,
-      source: requireSource(sources, "./metric-card-compact.tsx"),
+      source: requireSource(sources, "./metric-card.compact.example.tsx"),
     },
     {
       name: "metric-card-zero-base",
       title: "Zero base",
       description: "Use when last month's figure was zero, so no change can be computed.",
       Preview: MetricCardZeroBase,
-      source: requireSource(sources, "./metric-card-zero-base.tsx"),
+      source: requireSource(sources, "./metric-card.zero-base.example.tsx"),
     },
   ],
 }

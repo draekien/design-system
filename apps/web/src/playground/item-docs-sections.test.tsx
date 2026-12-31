@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import type { DocExample } from "../components/item-docs.ts"
+import type { DocExample } from "../item-docs/item-docs.ts"
 import { ExampleList } from "./item-docs-sections.tsx"
 
 const labels: DocExample = {

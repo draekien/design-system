@@ -29,12 +29,12 @@ import {
 import * as React from "react"
 import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet.tsx"
 import { cn } from "@/lib/cn.ts"
-import { Bar, ErrorMessage, RetryLink } from "../../experiments/wireframe-parts.tsx"
-import { menuItem, menuSurface } from "../comparison-table/table-styles.ts"
-import { mira } from "../entity-data.ts"
-import { EntityChip } from "../entity-people.tsx"
-import { PeopleGroup, PeoplePopup } from "../people-panel/people.tsx"
-import { retryClass } from "../record-card/card-styles.ts"
+import { retryClass } from "../shared/card.styles.ts"
+import { mira } from "../shared/entity.data.ts"
+import { EntityChip } from "../shared/entity-people.tsx"
+import { PeopleGroup, PeoplePopup } from "../shared/people.tsx"
+import { menuItem, menuSurface } from "../shared/table.styles.ts"
+import { Bar, ErrorMessage, RetryLink } from "../shared/wireframe-parts.tsx"
 
 const record = detailsRecord()
 

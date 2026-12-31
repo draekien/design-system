@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
-import { type Accessibility, accessibilityNav } from "../components/accessibility.ts"
+import { type Accessibility, accessibilityNav } from "../item-docs/accessibility.ts"
 import { AccessibilitySections } from "./accessibility-sections.tsx"
 
 const still: Accessibility = {

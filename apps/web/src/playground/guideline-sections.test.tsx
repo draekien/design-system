@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
-import type { Guidelines } from "../components/guideline.ts"
+import type { Guidelines } from "../item-docs/guideline.ts"
 import { GuidelineSections } from "./guideline-sections.tsx"
 
 const guidelines: Guidelines = [

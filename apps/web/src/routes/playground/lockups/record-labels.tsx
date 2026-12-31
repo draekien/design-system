@@ -1,9 +1,9 @@
 import { createFileRoute, stripSearchParams, useHydrated } from "@tanstack/react-router"
+import { RecordLabelsPage } from "../../../lockups/record-labels/record-labels.page.tsx"
 import {
   playgroundSearch,
   playgroundSearchDefaults,
 } from "../../../playground/playground-search.ts"
-import { RecordLabelsPage } from "../../../playground/record-labels-page.tsx"
 import { siteName } from "../../../site.ts"
 
 export const Route = createFileRoute("/playground/lockups/record-labels")({

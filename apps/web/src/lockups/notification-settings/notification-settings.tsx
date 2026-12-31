@@ -6,11 +6,11 @@ import { Card, CardId, CardMissing, CardName, CardSubject } from "@/components/c
 import { Switch } from "@/components/switch.tsx"
 import { Toast, ToastProvider, useToastManager } from "@/components/toast.tsx"
 import { cn } from "@/lib/cn.ts"
-import { Bar, RetryLink } from "../../experiments/wireframe-parts.tsx"
-import { mira } from "../entity-data.ts"
-import { EntityChip } from "../entity-people.tsx"
-import { retryClass } from "../record-card/card-styles.ts"
-import { failedReason, failedTitle, lockedReason } from "./notification-settings-data.ts"
+import { retryClass } from "../shared/card.styles.ts"
+import { mira } from "../shared/entity.data.ts"
+import { EntityChip } from "../shared/entity-people.tsx"
+import { Bar, RetryLink } from "../shared/wireframe-parts.tsx"
+import { failedReason, failedTitle, lockedReason } from "./notification-settings.data.ts"
 
 const record = sampleRecords[0]
 

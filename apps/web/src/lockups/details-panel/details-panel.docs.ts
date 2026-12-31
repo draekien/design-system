@@ -1,9 +1,9 @@
-import { bulletDocs } from "../../components/bullet/bullet.docs.ts"
-import { type LockupDocs, requireSource } from "../../components/item-docs.ts"
-import { BulletDetails } from "./details-panel-details.tsx"
-import { BulletReadonly } from "./details-panel-readonly.tsx"
+import { bulletDocs } from "../../item-docs/bullet/bullet.docs.ts"
+import { type LockupDocs, requireSource } from "../../item-docs/item-docs.ts"
+import { BulletDetails } from "./details-panel.details.example.tsx"
+import { BulletReadonly } from "./details-panel.readonly.example.tsx"
 
-const sources = import.meta.glob<string>("./details-panel-{details,readonly}.tsx", {
+const sources = import.meta.glob<string>("./details-panel.{details,readonly}.example.tsx", {
   query: "?raw",
   import: "default",
   eager: true,
@@ -46,14 +46,14 @@ import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet"`,
       description:
         "Use when a fact opens more about itself, links elsewhere or only states a value.",
       Preview: BulletDetails,
-      source: requireSource(sources, "./details-panel-details.tsx"),
+      source: requireSource(sources, "./details-panel.details.example.tsx"),
     },
     {
       name: "details-panel-readonly",
       title: "Read only",
       description: "Use when the caller may read a fact but not change it.",
       Preview: BulletReadonly,
-      source: requireSource(sources, "./details-panel-readonly.tsx"),
+      source: requireSource(sources, "./details-panel.readonly.example.tsx"),
     },
   ],
 }

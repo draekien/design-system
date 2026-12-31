@@ -7,7 +7,7 @@ import * as React from "react"
 import { Button } from "@/components/button.tsx"
 import { Chip, ChipMedia, ChipName } from "@/components/chip.tsx"
 import { cn } from "@/lib/cn.ts"
-import { cardSurface } from "../lockup-styles.ts"
+import { cardSurface } from "../shared/lockup.styles.ts"
 import { type RowProperty, rowProperties } from "./row-properties.ts"
 
 /** One property's toggle chip: an eye while rows show it, a struck-through eye while they do not. */

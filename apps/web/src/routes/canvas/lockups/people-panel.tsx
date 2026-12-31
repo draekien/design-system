@@ -1,6 +1,6 @@
 import { createFileRoute, stripSearchParams, useHydrated } from "@tanstack/react-router"
+import { PeoplePanelCanvas } from "../../../lockups/people-panel/people-panel.canvas.tsx"
 import { CanvasDocument, type CanvasMessageSearch } from "../../../playground/canvas-frame.tsx"
-import { PeoplePanelCanvas } from "../../../playground/people-panel-canvas.tsx"
 import { canvasPointerSearch, canvasSearch } from "../../../playground/playground-search.ts"
 
 const search = canvasSearch.extend(canvasPointerSearch.shape)

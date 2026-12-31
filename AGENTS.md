@@ -72,50 +72,41 @@ Before editing files for a substantial task:
 
 # Project
 
+- Read `registry/AGENTS.md` before changing anything in `registry/`.
+- Read `apps/web/AGENTS.md` before changing anything in `apps/web/`.
+- Read `apps/web/src/lockups/AGENTS.md` before building or changing a lockup.
 - Turborepo monorepo managed with pnpm. Apps in `apps/`, published registry source in `registry/`, unpublished shared packages in `packages/`.
-- `apps/web`: TanStack Start on Vite, React, TypeScript, Vitest. The docs site and the `/playground/<tier>/<name>` routes, prerendered to GitHub Pages.
-- A lockup lives in `apps/web/src/lockups/<name>`, combines two or more different published components into one UI or UX pattern, is named for that pattern, and is never a registry item (ADR 0005).
-- `apps/web/src/experiments`: greyscale coded wireframes, one `/playground/experiments/<name>` page each, listed in the playground sidebar under Experiments and deployed with the site.
 - Every rule in `docs/contexts/design-rules.md` and `DESIGN.md` applies at every scale: a component's own parts follow it as a lockup's components do, and every page, specimen and example in `apps/web` follows it.
 - `registry` is the registry source, organised by tier (`tokens`, `lib`, `hooks`, `components`): every item in it is installable through `registry/registry.json`, and `apps/web` imports it as `@workspace/registry`.
-- Name a registry item in flat kebab-case for its role; reuse an `@shadcn` item name only for an item meant to replace that shadcn/ui component (`pnpm dlx shadcn@4.21.4 view @shadcn/<name>` fails when the name is free); item name, file name and main export match.
-- Inside `registry`, import another registry file as `@/components/…`, `@/hooks/…` or `@/lib/…`, never `@workspace/registry/…` or a relative path; `shadcn add` rewrites only `@/` imports. Import `cn` from `@/lib/cn`, which `registry/tokens` generates from the token groups.
 - Each app's tsconfig maps `@/*` to `registry/*`; app code imports its own files with relative paths.
 - `packages/fixtures` holds the sample records and states that experiment and playground routes render; select a state with the `state` search param, validated by `fixtureStateSearch`.
-- A registry item is deprecated by starting its `description` with "Deprecated:" and naming its replacement in `docs`.
-- An experiment is published by moving its components to `registry` and adding its lockup to `apps/web/src/lockups` with a `/playground/lockups/<name>` route; the same change deletes the experiment, its routes and its sidebar entry.
-- Every change to a registry item adds a dated entry, newest first, to the `<name>.changelog.json` beside its source in `registry` in the same commit.
-- This is a design system first and a component library second: a component encodes the rank, fit, placement, adjacency, spacing and radius rules in `docs/contexts/design-rules.md` and `DESIGN.md`, and takes every colour, radius, spacing, type, shadow, motion, layer and breakpoint value from a token; tokens are authored in `registry/tokens` and generated into `registry/styles`, never edited in the generated files.
-- Every lockup, experiment and design rule starts from a story about the end user of the built screen (ADR 0006): before `/impeccable shape`, define `<name>-story.ts` beside `<name>-rules.ts` with the developer using the `user-story` skill, and build nothing until the developer has answered every field.
-- Every rule in `<name>-rules.ts` names the story goal it serves in `serves`, or `"all"`.
-- A registry component serves the stories of the lockups built from it; a component no lockup lists fails `apps/web/src/lockups/lockups.test.ts`.
+- Every lockup, experiment and design rule starts from a story about the end user of the built screen (ADR 0006): before `/impeccable shape`, define `<name>.story.ts` beside `<name>.rules.ts` with the developer using the `user-story` skill, and build nothing until the developer has answered every field.
+- Every rule in `<name>.rules.ts` names the story goal it serves in `serves`, or `"all"`.
 - Run `/impeccable shape` before every design system change: a token, a rule in `docs/contexts/design-rules.md`, `DESIGN.md`, a new component or a new lockup.
 - Run `/impeccable document` to regenerate `DESIGN.md` and `.impeccable/design.json` in the same change that alters a token or a component's visual treatment.
-- Run the impeccable critique, including every row of the Laws of UX tests in `docs/contexts/design-rules.md`, on every lockup after it is built, and fix every issue it reports before the lockup moves to `registry`.
-- Run the impeccable critique, including every row of the Laws of UX tests in `docs/contexts/design-rules.md`, on every component after it is built or changed, and fix every issue it reports before its `meta.critiqued` is set.
 - Run `/simplify` and then `/code-review` on every change before committing it.
 - Show screenshots of every changed surface in a task's completion summary.
-- Every wireframe and lockup page shows its rules grouped by goal, the interactive lockup and a constellation, following the `state` search param. On a playground page each part is the real `registry` export.
-- A constellation draws the component at rest in the centre, one satellite per information rank around it holding that rank's parts with hover cards and panels drawn open, a connector from each part to the centre part that shows or reveals it, and a numbered parts list nesting each part under the part that contains it.
-- A constellation draws always-shown ranks with solid satellites and connectors above the centre, and revealed ranks with dashed satellites below it whose dashed connectors, labelled with the revealing gesture, appear on hover or focus.
-- A lockup page shows a States view: the component's interaction states and narrow widths, one specimen each.
-- A playground page stacks the story, the lockup, the States view, the constellation, Usage, Composition, Examples and Rules in that order; the lockup and the States view each render in their own canvas iframe with its own width and pointer controls, the constellation in the page.
-- The lockup and the States view each have a Preview/Code toggle in their toolbar.
-- A component page has Overview, Specifications, Guidelines, Accessibility, Code and Changelog tabs, each with its own path, and hides a tab with no content; it shows its install command under its title, above the tabs; Overview holds the description, summary where written, Examples with the specimen as the first and a Code toggle on each, and dependents; Code holds Usage (an imports block, a usage block and at most 50 words of description), Composition and API Reference; Changelog holds the changes.
-- A hook or lib page shows its install command, description, a specimen with a Code toggle where it has one, Usage, Examples, API Reference and its changes on one page.
-- Usage, Composition and Examples come from `<name>.docs.ts` in `apps/web/src/components/<name>` or the lockup's folder; a component's API Reference takes its props from `<name>.docs.ts` and its notes from the part's JSDoc in `registry`; each example is one `<name>-<variant>.tsx` file that is both the preview and the code view.
-- Type every API table with `ApiTable`, so `pnpm typecheck` fails when a part's props change.
-- An experiment page shows its story and its rules grouped by goal and loads its canvas through `canvas-frame.tsx`; `view` selects lockup or constellation.
 - Run tasks from the repo root: `pnpm build`, `pnpm check`, `pnpm typecheck`, `pnpm test`, `pnpm dev`.
 - Run `pnpm typecheck`, never a global `tsc`.
 - Use `pnpm exec` and `pnpm dlx`, never `npx`.
 - Dependency versions are exact. Never use `^`, `~` or `latest`.
-- Routes live in `apps/web/src/routes`. `routeTree.gen.ts` is generated; never edit it.
-- Test files sit beside their source. Never put one under `src/routes/` except inside a `-`-prefixed folder.
 - Never suppress `useExhaustiveDependencies`; fix the dependency list.
 - Write comments only to document a public API surface.
-- `pnpm check` and the pre-commit hook delete every `//` comment except `///`, `biome-ignore` and `@ts-` directives.
+- `pnpm check` and the pre-commit hook fail on every `//` comment except `///`, `biome-ignore` and `@ts-` directives; `pnpm lint:comments --fix` deletes them.
 - Path-scoped TypeScript and React rules live in `.claude/rules/` and load for matching files; do not restate them here.
+
+## Where files go
+
+| To add or change | Files |
+| --- | --- |
+| A component, hook or lib item | `registry/<tier>/<name>.ts(x)`, `<name>.test.ts(x)`, `<name>.changelog.json`, `registry/registry.json` |
+| A token | `registry/tokens/`, then `pnpm build` |
+| An item's docs page | `apps/web/src/item-docs/<name>/`, `apps/web/src/item-docs/docs-index.ts` |
+| A lockup | `apps/web/src/lockups/<name>/`; registration steps are in `apps/web/src/lockups/AGENTS.md` |
+| An experiment | `apps/web/src/experiments/`, `apps/web/src/routes/{playground,canvas}/experiments/` |
+| Sample records and states | `packages/fixtures/` |
+| A design rule | `docs/contexts/design-rules.md`, `apps/web/src/playground/design-rules.ts` |
+| A decision, plan or exploration | `docs/adr/`, `docs/plans/`, `docs/explorations/` |
 
 <!-- BEGIN:turborepo-agent-rules -->
 

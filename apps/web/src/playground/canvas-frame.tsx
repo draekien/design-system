@@ -2,6 +2,7 @@ import { useHydrated, useRouter } from "@tanstack/react-router"
 import * as React from "react"
 import { z } from "zod"
 import { cn } from "@/lib/cn.ts"
+import type { FileRoutesByTo } from "../routeTree.gen.ts"
 import {
   type CanvasPointer,
   type CanvasView,
@@ -16,18 +17,7 @@ const canvasMessageSearch = canvasSearch.extend(canvasPointerSearch.shape)
 export type CanvasMessageSearch = z.output<typeof canvasMessageSearch>
 
 /** A lockup canvas route that a `CanvasFrame` loads. */
-export type CanvasRoute =
-  | "/canvas/lockups/people-panel"
-  | "/canvas/lockups/details-panel"
-  | "/canvas/lockups/record-labels"
-  | "/canvas/lockups/label-picker"
-  | "/canvas/lockups/record-card"
-  | "/canvas/lockups/summary-card"
-  | "/canvas/lockups/metric-card"
-  | "/canvas/lockups/profile-card"
-  | "/canvas/lockups/notification-settings"
-  | "/canvas/lockups/record-list"
-  | "/canvas/lockups/comparison-table"
+export type CanvasRoute = Extract<keyof FileRoutesByTo, `/canvas/lockups/${string}`>
 
 const messageType = z.enum(["playground:navigate", "playground:canvas"])
 

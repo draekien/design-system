@@ -7,7 +7,7 @@ import {
   type Guidelines,
   type Verdict,
   verdictWord,
-} from "../components/guideline.ts"
+} from "../item-docs/guideline.ts"
 import { PageSection } from "./playground-controls.tsx"
 
 const verdicts: Readonly<Record<Verdict, { icon: IconSvgElement; frame: string; chip: string }>> = {

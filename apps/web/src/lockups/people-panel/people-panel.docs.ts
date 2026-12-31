@@ -1,10 +1,10 @@
-import { avatarDocs } from "../../components/avatar/avatar.docs.ts"
-import { entityDocs } from "../../components/entity/entity.docs.ts"
-import { type LockupDocs, requireSource } from "../../components/item-docs.ts"
-import { AvatarEmpty } from "./people-panel-empty.tsx"
-import { AvatarPeople } from "./people-panel-people.tsx"
+import { avatarDocs } from "../../item-docs/avatar/avatar.docs.ts"
+import { entityDocs } from "../../item-docs/entity/entity.docs.ts"
+import { type LockupDocs, requireSource } from "../../item-docs/item-docs.ts"
+import { AvatarEmpty } from "./people-panel.empty.example.tsx"
+import { AvatarPeople } from "./people-panel.people.example.tsx"
 
-const sources = import.meta.glob<string>("./people-panel-{people,empty}.tsx", {
+const sources = import.meta.glob<string>("./people-panel.{people,empty}.example.tsx", {
   query: "?raw",
   import: "default",
   eager: true,
@@ -75,14 +75,14 @@ import { CardDescription, CardName, CardSubject } from "@/components/card"`,
       title: "People panel",
       description: "Use when a record names one person per role and groups the rest.",
       Preview: AvatarPeople,
-      source: requireSource(sources, "./people-panel-people.tsx"),
+      source: requireSource(sources, "./people-panel.people.example.tsx"),
     },
     {
       name: "people-panel-empty",
       title: "Empty values",
       description: "Use when a role on the record has no one in it.",
       Preview: AvatarEmpty,
-      source: requireSource(sources, "./people-panel-empty.tsx"),
+      source: requireSource(sources, "./people-panel.empty.example.tsx"),
     },
   ],
 }

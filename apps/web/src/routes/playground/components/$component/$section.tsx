@@ -1,5 +1,5 @@
 import { createFileRoute, getRouteApi, Link, notFound } from "@tanstack/react-router"
-import { accessibilityNav } from "../../../../components/accessibility.ts"
+import { accessibilityNav } from "../../../../item-docs/accessibility.ts"
 import { AccessibilitySections } from "../../../../playground/accessibility-sections.tsx"
 import { sectionContent } from "../../../../playground/component-content.ts"
 import { ComponentChangelog, ComponentCode } from "../../../../playground/component-page.tsx"

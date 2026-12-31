@@ -1,7 +1,7 @@
 import { useHydrated } from "@tanstack/react-router"
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import * as React from "react"
-import { TableLockup } from "./lockups/comparison-table/table-lockup.tsx"
+import { TableLockup } from "./lockups/comparison-table/comparison-table.tsx"
 import { Segmented } from "./playground/playground-controls.tsx"
 import { segmentItem } from "./playground/playground-styles.ts"
 import { RadiusControl } from "./playground/radius-control.tsx"

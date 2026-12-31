@@ -7,8 +7,8 @@ import type { FixtureState } from "@workspace/fixtures/state.ts"
 import * as React from "react"
 import { Chip, ChipAction, ChipMore, ChipName } from "@/components/chip.tsx"
 import { cn } from "@/lib/cn.ts"
-import { RetryLink } from "../../experiments/wireframe-parts.tsx"
-import { textLink } from "../lockup-styles.ts"
+import { textLink } from "../shared/lockup.styles.ts"
+import { RetryLink } from "../shared/wireframe-parts.tsx"
 import {
   fieldEdge,
   fieldRow,
@@ -16,7 +16,7 @@ import {
   hintText,
   recordId,
   recordLabels,
-} from "./label-picker-data.ts"
+} from "./label-picker.data.ts"
 
 /** The centre parts a constellation connector ends on, by part number. */
 export type LabelPickerAnchors = Readonly<{

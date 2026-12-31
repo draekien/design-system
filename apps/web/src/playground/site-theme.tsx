@@ -1,7 +1,7 @@
 import { Link, useHydrated } from "@tanstack/react-router"
 import * as React from "react"
 import { cn } from "@/lib/cn.ts"
-import { linkHit, linkLine } from "../lockups/lockup-styles.ts"
+import { linkHit, linkLine } from "../lockups/shared/lockup.styles.ts"
 import { focusRing } from "./playground-styles.ts"
 import { themeOverrideCss } from "./theme-css.ts"
 import {

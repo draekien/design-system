@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { CardName, CardSubject } from "@workspace/registry/components/card.tsx"
 import { describe, expect, it, vi } from "vitest"
+import { people } from "./popover-card.data.ts"
 import {
   CardMenu,
   CardMenuItem,
@@ -10,7 +11,6 @@ import {
   PopoverCardLockup,
   PopoverCardTrigger,
 } from "./popover-card.tsx"
-import { people } from "./popover-card-data.ts"
 
 function renderCard(onReassign = vi.fn()) {
   render(

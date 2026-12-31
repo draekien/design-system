@@ -6,7 +6,7 @@ import {
   type AccessibilityTopic,
   accessibilityNav,
   type LabelledExample,
-} from "../components/accessibility.ts"
+} from "../item-docs/accessibility.ts"
 import { measure } from "./contrast-measure.ts"
 import { PageSection } from "./playground-controls.tsx"
 import { DocTable } from "./specification-sections.tsx"

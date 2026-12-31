@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { requireItemDocs } from "../components/docs-index.ts"
+import { requireItemDocs } from "../item-docs/docs-index.ts"
 import { componentSpecimens } from "./component-specimens.tsx"
 import { overviewExamples } from "./overview-examples.ts"
 import { componentItems } from "./registry-items.ts"

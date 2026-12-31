@@ -1,8 +1,8 @@
-import { cardDocs } from "../../components/card/card.docs.ts"
-import { type LockupDocs, requireSource } from "../../components/item-docs.ts"
-import { SummaryCardMissing } from "./summary-card-missing.tsx"
+import { cardDocs } from "../../item-docs/card/card.docs.ts"
+import { type LockupDocs, requireSource } from "../../item-docs/item-docs.ts"
+import { SummaryCardMissing } from "./summary-card.missing.example.tsx"
 
-const sources = import.meta.glob<string>("./summary-card-missing.tsx", {
+const sources = import.meta.glob<string>("./summary-card.missing.example.tsx", {
   query: "?raw",
   import: "default",
   eager: true,
@@ -56,7 +56,7 @@ import { Status, StatusMedia, StatusName } from "@/components/status"`,
       title: "Missing values",
       description: "Use when a property failed to load or the caller may not see it.",
       Preview: SummaryCardMissing,
-      source: requireSource(sources, "./summary-card-missing.tsx"),
+      source: requireSource(sources, "./summary-card.missing.example.tsx"),
     },
   ],
 }

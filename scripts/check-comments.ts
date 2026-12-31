@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { parse } from "@babel/parser"
 
 const directive = /^(\/|\s*biome-ignore|\s*@ts-)/
-const scopeRoots = ["apps/", "packages/"]
+const scopeRoots = ["apps/", "packages/", "registry/"]
 const ignoredDirs = new Set(["node_modules", "dist", ".output", ".nitro", ".tanstack", ".turbo"])
 const generated = /(^|\/)[^/]*\.gen\.tsx?$/
 

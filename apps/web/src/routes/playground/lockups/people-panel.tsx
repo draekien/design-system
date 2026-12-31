@@ -1,5 +1,5 @@
 import { createFileRoute, stripSearchParams, useHydrated } from "@tanstack/react-router"
-import { PeoplePanelPage } from "../../../playground/people-panel-page.tsx"
+import { PeoplePanelPage } from "../../../lockups/people-panel/people-panel.page.tsx"
 import {
   playgroundSearch,
   playgroundSearchDefaults,

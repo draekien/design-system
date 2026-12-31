@@ -6,6 +6,7 @@ export type Rank = {
   drawnAs: string
 }
 
+/** The information ranks as the site shows them; restates `docs/contexts/design-rules.md`, so change both together. */
 export const ranks: ReadonlyArray<Rank> = [
   {
     rank: 1,

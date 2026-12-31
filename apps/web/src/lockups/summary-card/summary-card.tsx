@@ -19,10 +19,10 @@ import {
 import { Entity, EntityMedia, EntityName } from "@/components/entity.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
 import { cn } from "@/lib/cn.ts"
-import { Bar, ErrorMessage, RetryLink } from "../../experiments/wireframe-parts.tsx"
-import { belowTrigger, retryClass } from "../record-card/card-styles.ts"
-import { Note } from "../record-card/record-card.tsx"
-import { recordStatus } from "../record-list/datasets.tsx"
+import { belowTrigger, retryClass } from "../shared/card.styles.ts"
+import { recordStatus } from "../shared/datasets.tsx"
+import { Note } from "../shared/note.tsx"
+import { Bar, ErrorMessage, RetryLink } from "../shared/wireframe-parts.tsx"
 import { summaryRecord, worstRecordDetails, worstSummaryRecord } from "./summary-record.ts"
 
 /** The centre parts of a summary card that a constellation connector ends on, by part number. */
