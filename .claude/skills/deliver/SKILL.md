@@ -133,13 +133,16 @@ Take the **after captures** of the same surfaces, the same way as the before cap
 
 A change meant to look the same proves it with before and after captures that are byte-identical.
 
-Commit with a conventional-commit message, push the branch, and open the PR. Its title is the same conventional-commit line. The body uses this template; leave out the `Closes` line for a task with no issue, and the trade-offs section when there are none:
+Commit with a conventional-commit message, push the branch, and open the PR. Its title is the same conventional-commit line. The body uses this template; leave out the `Closes` line for a task with no issue, the `Screenshots` section for a change that alters nothing a surface renders, and the trade-offs section when there are none:
 
 ```markdown
 Closes #<number>.
 
 ## Result
 <before/after table or example>
+
+## Screenshots
+![<surface and state>](./.shots/<capture>.png)
 
 ## Change
 <one bullet per mechanism, naming the file and any docs it follows>
@@ -151,7 +154,15 @@ Closes #<number>.
 <each verification command with its counts; what the captures compared; each trace's Paint, Layout and UpdateLayoutTree counts before and after>
 ```
 
-Done when the PR is open, and your reply to the user gives the PR link and shows the after captures for every changed surface.
+Write the body to `.shots/body.md`. Attach one after capture for each surface and state whose rendering changed, referenced in the body by the same repository-root path passed to `--attach`, and run `gh` from the repository root:
+
+```sh
+gh pr create --title "<title>" --body-file .shots/body.md --attach './.shots/<capture>.png#<surface and state>'
+```
+
+Read `.claude/skills/playwright-cli/references/pr-attachments.md` before using `--attach`. Recapture a surface only if its rendering source changed after its capture was taken.
+
+Done when the PR is open, `gh pr view <number> --json body` shows a `https://github.com/user-attachments/assets/` URL for every attached capture and no local path, and your reply to the user gives the PR link and shows the after captures for every changed surface.
 
 ## Babysit
 
@@ -160,6 +171,8 @@ Handle each event on the open PR as it arrives:
 - **CI fails**: read the job log, fix the cause on the branch, run the verification commands, and push.
 - **A review comment arrives**: fix it and reply with the commit, or reply with the reason for not changing it.
 - **The user asks for more work on this PR**: run Implement, Critique, Performance, Simplify, Review and Prove again on the same branch. Then update the PR title and body to cover all of the work.
+
+After a push that changes what a surface renders, retake only that surface's captures. Save the current body with `gh pr view <number> --json body --jq .body > .shots/body.md`, replace the outdated image URLs with the new paths, and run `gh pr edit <number> --body-file .shots/body.md` with one `--attach` for each new capture.
 
 Never merge; merging is the user's call.
 
