@@ -3,10 +3,6 @@ import {
   type SamplePerson,
 } from "@workspace/fixtures/record-details.ts"
 
-/** The popup's outer surface: the card's radius and the popover shadow. */
-export const popoverCardSurface =
-  "w-64 rounded-lg bg-popover text-popover-foreground shadow-popover outline-hidden"
-
 /** The people the lockup's details panel names. */
 export const people: ReadonlyArray<{
   role: string

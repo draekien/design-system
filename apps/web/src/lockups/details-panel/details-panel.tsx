@@ -1,5 +1,4 @@
 import { Menu } from "@base-ui/react/menu"
-import { Popover } from "@base-ui/react/popover"
 import {
   Alert02Icon,
   ArrowUpRight01Icon,
@@ -28,6 +27,7 @@ import {
 } from "@workspace/registry/components/preview-card.tsx"
 import * as React from "react"
 import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet.tsx"
+import { Popover, PopoverTrigger } from "@/components/popover.tsx"
 import { cn } from "@/lib/cn.ts"
 import { retryClass } from "../shared/card.styles.ts"
 import { EntityChip } from "../shared/entity-people.tsx"
@@ -337,18 +337,18 @@ export function ReviewersContent(): React.ReactElement {
 function ReviewersBullet() {
   const anchors = React.use(AnchorsContext)
   return (
-    <Popover.Root>
+    <Popover>
       <Bullet
         size="lg"
         data-anchor={anchors?.reviewers}
         render={
-          anchors === null ? <Popover.Trigger openOnHover delay={300} closeDelay={0} /> : undefined
+          anchors === null ? <PopoverTrigger openOnHover delay={300} closeDelay={0} /> : undefined
         }
       >
         <ReviewersContent />
       </Bullet>
       <PeoplePopup title="Reviewers" people={details.reviewers} />
-    </Popover.Root>
+    </Popover>
   )
 }
 

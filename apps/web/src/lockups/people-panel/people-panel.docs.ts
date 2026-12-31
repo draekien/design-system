@@ -1,6 +1,7 @@
 import { avatarDocs } from "../../item-docs/avatar/avatar.docs.ts"
 import { entityDocs } from "../../item-docs/entity/entity.docs.ts"
 import { type LockupDocs, requireSource } from "../../item-docs/item-docs.ts"
+import { popoverDocs } from "../../item-docs/popover/popover.docs.ts"
 import { AvatarEmpty } from "./people-panel.empty.example.tsx"
 import { AvatarPeople } from "./people-panel.people.example.tsx"
 
@@ -13,7 +14,7 @@ const sources = import.meta.glob<string>("./people-panel.{people,empty}.example.
 export const peoplePanelLockupDocs: LockupDocs = {
   kind: "lockup",
   usage: {
-    imports: `import { Popover } from "@base-ui/react/popover"
+    imports: `import { Popover, PopoverContent, PopoverTrigger } from "@/components/popover"
 import { Avatar, AvatarFallback, AvatarGroup } from "@/components/avatar"
 import { Entity, EntityMedia, EntityName } from "@/components/entity"
 import {
@@ -42,16 +43,16 @@ import { CardDescription, CardName, CardSubject } from "@/components/card"`,
   </dd>
   <dt>Watchers</dt>
   <dd>
-    <Popover.Root>
-      <AvatarGroup size="lg" label="6 watchers" render={<Popover.Trigger openOnHover delay={300} />}>
+    <Popover>
+      <AvatarGroup size="lg" label="6 watchers" render={<PopoverTrigger openOnHover delay={300} />}>
         {watchers.map((watcher) => (
           <Avatar key={watcher.name} seed={watcher.id}>
             <AvatarFallback>{watcher.initials}</AvatarFallback>
           </Avatar>
         ))}
       </AvatarGroup>
-      <Popover.Portal>…the watchers as links…</Popover.Portal>
-    </Popover.Root>
+      <PopoverContent aria-label="Watchers">…the watchers as links…</PopoverContent>
+    </Popover>
   </dd>
 </dl>`,
     description:
@@ -67,6 +68,7 @@ import { CardDescription, CardName, CardSubject } from "@/components/card"`,
         children: [{ ...entityDocs.composition, item: "entity" }],
       },
       { ...avatarDocs.composition, item: "avatar" },
+      { ...popoverDocs.composition, item: "popover" },
     ],
   },
   examples: [

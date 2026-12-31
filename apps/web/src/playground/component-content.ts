@@ -30,6 +30,9 @@ import { listSpecification } from "../item-docs/list/list.specifications.tsx"
 import { meterAccessibility } from "../item-docs/meter/meter.accessibility.tsx"
 import { meterGuidelines } from "../item-docs/meter/meter.guidelines.tsx"
 import { meterSpecification } from "../item-docs/meter/meter.specifications.tsx"
+import { popoverAccessibility } from "../item-docs/popover/popover.accessibility.tsx"
+import { popoverGuidelines } from "../item-docs/popover/popover.guidelines.tsx"
+import { popoverSpecification } from "../item-docs/popover/popover.specifications.tsx"
 import { previewCardAccessibility } from "../item-docs/preview-card/preview-card.accessibility.tsx"
 import { previewCardGuidelines } from "../item-docs/preview-card/preview-card.guidelines.tsx"
 import { previewCardSpecification } from "../item-docs/preview-card/preview-card.specifications.tsx"
@@ -121,6 +124,11 @@ export const sectionContent: Readonly<
     specifications: relativeTimeSpecification,
     guidelines: relativeTimeGuidelines,
     accessibility: relativeTimeAccessibility,
+  },
+  popover: {
+    specifications: popoverSpecification,
+    guidelines: popoverGuidelines,
+    accessibility: popoverAccessibility,
   },
   "preview-card": {
     specifications: previewCardSpecification,

@@ -3,40 +3,42 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "a7b19470bafee2bf1530bbeee357b93380047287e3ce86460636dda473eaa3e4",
+      "fingerprint": "1310083d3a1a4e9d4faf1a6617fd3ea446f332aae279117bdb2482347c128c28",
       "snapshot": {
-        "DESIGN.md": "7c21c8255389e15f9a9e7fd618517407d26d80f2a9a5021e2b1f40979a891034",
-        "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
+        "DESIGN.md": "6c19241ec8af363d4eb6cbcb019d296364a7526ec6424a5ac07d8ba13cd769ad",
+        "README.md": "2c0608ee852f2510d258083c757016a51ad67eb0f54d3a57825128f11912ee9f",
         "docs/contexts/design-rules.md": "7d5621df50c94205466151165647fac58ee3acf39afa25fec59accd0c36336de",
-        "registry/registry.json": "d97d5efa7846ace86170987f64b9e67a63b00c4baa12e157643392222420b33c",
-        "skills/using-design-system/SKILL.md": "3aac988c6da6243317b70e3e361265e67eb6e3baaa26f324d2132c25346359fb",
+        "registry/registry.json": "bffd29eca4b0d1be8fbd00d0ce1d64cc5051fc0a10b86f6f5bf7f044736ef14e",
+        "skills/using-design-system/SKILL.md": "f7c800cb10f598b220da7cbf932baa9a847b2c0a1b0dd5dab05559c69529fa70",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "55224a835bc9650c2da1bf0046bbe1463658f3e8",
+      "head": "0ef46502383398b43459602ce3fd997c384f27a9",
       "outcome": "updated",
-      "reason": "State that the caller adds the hover and popup-open tint, pointer cursor and hit area to a chip that triggers a popover",
+      "reason": "Point the confirm-popover and sentence-chip rules at the new popover registry item",
       "evidence": [
-        "Changed: DESIGN.md, skills/using-design-system/SKILL.md at 55224a835bc9650c2da1bf0046bbe1463658f3e8"
+        "skills/using-design-system/SKILL.md imports Popover and PopoverTrigger from @/components/popover",
+        "registry/registry.json adds the popover item"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "ba7a1e5706514612723cb0bfc96b63d7c97e85434c081cb477490dbc022dca2a",
+      "fingerprint": "021bd4b30301b8bd8f8665f3e1daa6cc5e5140cf899ccbf67c5e953fb35a35a0",
       "snapshot": {
-        "DESIGN.md": "7c21c8255389e15f9a9e7fd618517407d26d80f2a9a5021e2b1f40979a891034",
-        "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
+        "DESIGN.md": "6c19241ec8af363d4eb6cbcb019d296364a7526ec6424a5ac07d8ba13cd769ad",
+        "README.md": "2c0608ee852f2510d258083c757016a51ad67eb0f54d3a57825128f11912ee9f",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
         "_artifacts/skill_spec.md": "28247f8f6e669d18ca149f48132ab51a943687385fb6b063d2a3da2c8d9b01e5",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
         "docs/contexts/design-rules.md": "7d5621df50c94205466151165647fac58ee3acf39afa25fec59accd0c36336de",
-        "registry/registry.json": "d97d5efa7846ace86170987f64b9e67a63b00c4baa12e157643392222420b33c",
-        "skills/using-design-system/SKILL.md": "3aac988c6da6243317b70e3e361265e67eb6e3baaa26f324d2132c25346359fb",
+        "registry/registry.json": "bffd29eca4b0d1be8fbd00d0ce1d64cc5051fc0a10b86f6f5bf7f044736ef14e",
+        "skills/using-design-system/SKILL.md": "f7c800cb10f598b220da7cbf932baa9a847b2c0a1b0dd5dab05559c69529fa70",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "55224a835bc9650c2da1bf0046bbe1463658f3e8",
-      "outcome": "updated",
-      "reason": "State that the caller adds the hover and popup-open tint, pointer cursor and hit area to a chip that triggers a popover",
+      "head": "0ef46502383398b43459602ce3fd997c384f27a9",
+      "outcome": "no-change",
+      "reason": "The planning records list no components, so adding the popover item changes no task or decision",
       "evidence": [
-        "Changed: DESIGN.md, skills/using-design-system/SKILL.md at 55224a835bc9650c2da1bf0046bbe1463658f3e8"
+        "grep for popover in _artifacts finds no match",
+        "skills/using-design-system/references/docs-index.md links component pages by {item} pattern"
       ]
     },
     "source:.github/workflows/ci.yml": {

@@ -1,6 +1,12 @@
-import { Popover } from "@base-ui/react/popover"
 import { Slider } from "@base-ui/react/slider"
 import * as React from "react"
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/popover.tsx"
 import { cn } from "@/lib/cn.ts"
 import { focusRing } from "./playground-styles.ts"
 import { formatOklch, type Oklch, parseOklch } from "./theme-css.ts"
@@ -137,8 +143,8 @@ export function ColorToken({
   }
 
   return (
-    <Popover.Root onOpenChange={handleOpenChange}>
-      <Popover.Trigger
+    <Popover onOpenChange={handleOpenChange}>
+      <PopoverTrigger
         aria-label={`${name}, ${label}: ${value}`}
         className={cn(
           "group/token flex min-h-8 w-full min-w-0 items-center gap-2 rounded-md px-1.5 text-left transition-colors hover:bg-muted data-popup-open:bg-muted",
@@ -149,62 +155,54 @@ export function ColorToken({
         <span className="truncate font-mono text-[0.6875rem] text-muted-foreground tabular-nums group-hover/token:text-foreground">
           {value}
         </span>
-      </Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Positioner side="bottom" align="start" sideOffset={6} className="z-50">
-          <Popover.Popup className="flex w-72 origin-(--transform-origin) flex-col gap-4 rounded-xl border bg-popover p-4 text-popover-foreground shadow-[0_1px_2px_rgb(0_0_0/0.05),0_16px_40px_-12px_rgb(0_0_0/0.25)] outline-none transition-[opacity,scale] duration-150 ease-out data-ending-style:opacity-0 data-starting-style:scale-[0.97] data-starting-style:opacity-0 motion-reduce:transition-none">
-            <div className="flex items-center gap-3">
-              <ColorSwatch value={value} className="size-10 rounded-lg" />
-              <div className="min-w-0">
-                <Popover.Title className="truncate font-mono font-medium text-sm">
-                  {name}
-                </Popover.Title>
-                <Popover.Description className="text-muted-foreground text-xs">
-                  {label} mode
-                </Popover.Description>
-              </div>
-            </div>
+      </PopoverTrigger>
+      <PopoverContent className="w-72 gap-4">
+        <div className="flex items-center gap-3">
+          <ColorSwatch value={value} className="size-10 rounded-lg" />
+          <div className="min-w-0">
+            <PopoverTitle className="truncate font-mono">{name}</PopoverTitle>
+            <PopoverDescription>{label} mode</PopoverDescription>
+          </div>
+        </div>
 
-            {color === null ? (
-              <p className="text-pretty text-muted-foreground text-xs">
-                This value is not a colour the browser can read. Type a colour below.
-              </p>
-            ) : (
-              channels.map((channel) => (
-                <ChannelSlider
-                  key={channel.key}
-                  channel={channel}
-                  color={color}
-                  onValueChange={(next) => changeChannel(channel.key, next)}
-                />
-              ))
+        {color === null ? (
+          <p className="text-pretty text-muted-foreground">
+            This value is not a colour the browser can read. Type a colour below.
+          </p>
+        ) : (
+          channels.map((channel) => (
+            <ChannelSlider
+              key={channel.key}
+              channel={channel}
+              color={color}
+              onValueChange={(next) => changeChannel(channel.key, next)}
+            />
+          ))
+        )}
+
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor={textId} className="font-medium text-muted-foreground">
+            CSS value
+          </label>
+          <input
+            id={textId}
+            value={text}
+            spellCheck={false}
+            onChange={(event) => setText(event.target.value)}
+            onBlur={handleTextCommit}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                handleTextCommit()
+              }
+            }}
+            className={cn(
+              "min-h-8 w-full rounded-md border bg-background px-2 font-mono tabular-nums",
+              focusRing
             )}
-
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor={textId} className="font-medium text-muted-foreground text-xs">
-                CSS value
-              </label>
-              <input
-                id={textId}
-                value={text}
-                spellCheck={false}
-                onChange={(event) => setText(event.target.value)}
-                onBlur={handleTextCommit}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter") {
-                    handleTextCommit()
-                  }
-                }}
-                className={cn(
-                  "min-h-8 w-full rounded-md border bg-background px-2 font-mono text-xs tabular-nums",
-                  focusRing
-                )}
-              />
-            </div>
-          </Popover.Popup>
-        </Popover.Positioner>
-      </Popover.Portal>
-    </Popover.Root>
+          />
+        </div>
+      </PopoverContent>
+    </Popover>
   )
 }
 

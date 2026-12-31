@@ -1,5 +1,4 @@
 import { Menu } from "@base-ui/react/menu"
-import { Popover } from "@base-ui/react/popover"
 import {
   ArrowLeft01Icon,
   File02Icon,
@@ -27,6 +26,12 @@ import {
 } from "@workspace/registry/components/card.tsx"
 import * as React from "react"
 import { flushSync } from "react-dom"
+import {
+  Popover,
+  PopoverContent,
+  type PopoverContentProps,
+  PopoverTrigger,
+} from "@/components/popover.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
 import { type ActionResult, ActionResultLine } from "../lockups/shared/action-result.tsx"
@@ -34,7 +39,7 @@ import { keepUndoable } from "../lockups/shared/keep-undoable.ts"
 import { PersonAvatar } from "../lockups/shared/people.tsx"
 import { menuDivider, menuItem, menuSurface } from "../lockups/shared/table.styles.ts"
 import { Bar, ErrorMessage } from "../lockups/shared/wireframe-parts.tsx"
-import { people, popoverCardSurface } from "./popover-card.data.ts"
+import { people } from "./popover-card.data.ts"
 
 type MenuView = { label: string; items: React.ReactNode; trigger: HTMLElement | null }
 
@@ -50,7 +55,10 @@ const PopoverCardContext = React.createContext<PopoverCardValue | null>(null)
 const InCardMenuContext = React.createContext(false)
 
 /** Props for {@link PopoverCard}. */
-export type PopoverCardProps = Omit<Popover.Root.Props, "openOnHover" | "onOpenChange"> & {
+export type PopoverCardProps = Omit<
+  React.ComponentProps<typeof Popover>,
+  "openOnHover" | "onOpenChange"
+> & {
   onOpenChange?: (open: boolean) => void
 }
 
@@ -86,7 +94,7 @@ export function PopoverCard({
 
   return (
     <PopoverCardContext value={{ menu, openMenu: setMenu, closeMenu, close: () => setOpen(false) }}>
-      <Popover.Root
+      <Popover
         open={open}
         onOpenChange={(next, eventDetails) => {
           if (!next && eventDetails.reason === "escape-key" && menu !== null) {
@@ -99,34 +107,30 @@ export function PopoverCard({
         {...props}
       >
         {children}
-      </Popover.Root>
+      </Popover>
     </PopoverCardContext>
   )
 }
 
 /** The value that opens its `PopoverCard` on press, Enter or Space. Render a `Bullet` or an entity through it. */
-export function PopoverCardTrigger(props: Popover.Trigger.Props): React.ReactElement {
-  return <Popover.Trigger data-slot="popover-card-trigger" {...props} />
+export function PopoverCardTrigger(
+  props: React.ComponentProps<typeof PopoverTrigger>
+): React.ReactElement {
+  return <PopoverTrigger data-slot="popover-card-trigger" {...props} />
 }
 
 /** Props for {@link PopoverCardContent}. */
-export type PopoverCardContentProps = Omit<Popover.Popup.Props, "children"> &
-  Pick<Popover.Positioner.Props, "align" | "side" | "sideOffset" | "collisionAvoidance"> &
-  Pick<Popover.Portal.Props, "container"> & {
-    /** The card's parts, as in a `Card`, including `CardAside` actions and a `CardMenu`. */
-    children: React.ReactNode
-  }
+export type PopoverCardContentProps = Omit<PopoverContentProps, "children" | "className"> & {
+  className?: string
+  /** The card's parts, as in a `Card`, including `CardAside` actions and a `CardMenu`. */
+  children: React.ReactNode
+}
 
 /**
  * The card drawn 4px below its trigger, start-aligned. While a `CardMenu` in it is open, the menu
  * replaces the card's parts, under a back button naming the menu.
  */
 export function PopoverCardContent({
-  align = "start",
-  side = "bottom",
-  sideOffset = 4,
-  collisionAvoidance,
-  container,
   className,
   children,
   ...props
@@ -138,34 +142,20 @@ export function PopoverCardContent({
     )
   }
   return (
-    <Popover.Portal container={container}>
-      <Popover.Positioner
-        align={align}
-        side={side}
-        sideOffset={sideOffset}
-        collisionAvoidance={collisionAvoidance}
-        className="z-popover"
-      >
-        <Popover.Popup
-          data-slot="popover-card-content"
-          className={cn(
-            popoverCardSurface,
-            "origin-(--transform-origin) transition-[opacity,scale] duration-quick ease-out data-ending-style:opacity-0 data-starting-style:scale-(--preview-card-enter-scale) data-starting-style:opacity-0 motion-reduce:transition-none",
-            className
-          )}
-          {...props}
-        >
-          <Card hidden={card.menu !== null} className="bg-transparent">
-            {children}
-          </Card>
-          {card.menu === null ? null : (
-            <CardMenuView label={card.menu.label} onBack={card.closeMenu}>
-              {card.menu.items}
-            </CardMenuView>
-          )}
-        </Popover.Popup>
-      </Popover.Positioner>
-    </Popover.Portal>
+    <PopoverContent
+      data-slot="popover-card-content"
+      className={cn("w-64 p-0 ring-0", className)}
+      {...props}
+    >
+      <Card hidden={card.menu !== null} className="bg-transparent">
+        {children}
+      </Card>
+      {card.menu === null ? null : (
+        <CardMenuView label={card.menu.label} onBack={card.closeMenu}>
+          {card.menu.items}
+        </CardMenuView>
+      )}
+    </PopoverContent>
   )
 }
 

@@ -65,7 +65,7 @@ export const peoplePanelLockup: Lockup = {
   description: "For the people on a record: who is responsible, and how to reach them.",
   page: "/playground/lockups/people-panel",
   story: peoplePanelStory,
-  components: ["avatar", "entity", "card", "preview-card"].map(requireRegistryItem),
+  components: ["popover", "avatar", "entity", "card", "preview-card"].map(requireRegistryItem),
 }
 
 export const detailsPanelLockup: Lockup = {
@@ -75,9 +75,16 @@ export const detailsPanelLockup: Lockup = {
   description: "For a record's details, read together and changed one at a time in place.",
   page: "/playground/lockups/details-panel",
   story: detailsPanelStory,
-  components: ["bullet", "avatar", "card", "preview-card", "chip", "entity", "tooltip"].map(
-    requireRegistryItem
-  ),
+  components: [
+    "popover",
+    "bullet",
+    "avatar",
+    "card",
+    "preview-card",
+    "chip",
+    "entity",
+    "tooltip",
+  ].map(requireRegistryItem),
 }
 
 export const recordLabelsLockup: Lockup = {
@@ -87,7 +94,9 @@ export const recordLabelsLockup: Lockup = {
   description: "For each record's labels in a list the user narrows by label or person.",
   page: "/playground/lockups/record-labels",
   story: recordLabelsStory,
-  components: ["chip", "list", "entity", "card", "preview-card", "button"].map(requireRegistryItem),
+  components: ["popover", "chip", "list", "entity", "card", "preview-card", "button"].map(
+    requireRegistryItem
+  ),
 }
 
 export const labelPickerLockup: Lockup = {
@@ -149,7 +158,7 @@ export const notificationSettingsLockup: Lockup = {
   description: "For settings about one record that save as soon as they are pressed.",
   page: "/playground/lockups/notification-settings",
   story: notificationSettingsStory,
-  components: ["card", "switch", "spinner", "toast", "chip", "avatar", "tooltip"].map(
+  components: ["popover", "card", "switch", "spinner", "toast", "chip", "avatar", "tooltip"].map(
     requireRegistryItem
   ),
 }

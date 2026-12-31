@@ -26,6 +26,7 @@ export const sectionPresence: SectionPresence = {
   figure: ["specifications", "guidelines", "accessibility"],
   meter: ["specifications", "guidelines", "accessibility"],
   "relative-time": ["specifications", "guidelines", "accessibility"],
+  popover: ["specifications", "guidelines", "accessibility"],
   "preview-card": ["specifications", "guidelines", "accessibility"],
   tooltip: ["specifications", "guidelines", "accessibility"],
   card: ["specifications", "guidelines", "accessibility"],

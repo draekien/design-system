@@ -1,8 +1,8 @@
-import { Popover } from "@base-ui/react/popover"
 import * as React from "react"
 import { Avatar, AvatarFallback, AvatarGroup } from "@/components/avatar.tsx"
 import { CardDescription, CardName, CardSubject } from "@/components/card.tsx"
 import { Entity, EntityDescription, EntityMedia, EntityName } from "@/components/entity.tsx"
+import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@/components/popover.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
 import { cn } from "@/lib/cn.ts"
 import { entityNameLine } from "../shared/lockup.styles.ts"
@@ -50,11 +50,11 @@ export function AvatarPeople(): React.ReactElement {
         </dd>
         <dt>Watchers</dt>
         <dd>
-          <Popover.Root>
+          <Popover>
             <AvatarGroup
               size="lg"
               label={`${watchers.length} watchers`}
-              render={<Popover.Trigger openOnHover delay={300} />}
+              render={<PopoverTrigger openOnHover delay={300} />}
             >
               {watchers.map((watcher) => (
                 <Avatar key={watcher.initials} seed={watcher.id}>
@@ -62,27 +62,21 @@ export function AvatarPeople(): React.ReactElement {
                 </Avatar>
               ))}
             </AvatarGroup>
-            <Popover.Portal>
-              <Popover.Positioner side="bottom" align="start" sideOffset={6} className="z-popover">
-                <Popover.Popup className="flex max-h-(--available-height) w-60 flex-col gap-related overflow-y-auto rounded-lg border bg-popover p-3 text-popover-foreground text-xs shadow-popover outline-hidden">
-                  <Popover.Title className="font-semibold text-sm">
-                    Watchers · {watchers.length}
-                  </Popover.Title>
-                  <ul className="flex flex-col">
-                    {watchers.map((watcher) => (
-                      <li key={watcher.initials} className="flex min-h-7 items-center">
-                        <Entity>
-                          <EntityMedia seed={watcher.id}>{watcher.initials}</EntityMedia>
-                          <EntityName>{watcher.name}</EntityName>
-                          <EntityDescription>{watcher.summary}</EntityDescription>
-                        </Entity>
-                      </li>
-                    ))}
-                  </ul>
-                </Popover.Popup>
-              </Popover.Positioner>
-            </Popover.Portal>
-          </Popover.Root>
+            <PopoverContent>
+              <PopoverTitle>Watchers · {watchers.length}</PopoverTitle>
+              <ul className="flex flex-col">
+                {watchers.map((watcher) => (
+                  <li key={watcher.initials} className="flex min-h-7 items-center">
+                    <Entity>
+                      <EntityMedia seed={watcher.id}>{watcher.initials}</EntityMedia>
+                      <EntityName>{watcher.name}</EntityName>
+                      <EntityDescription>{watcher.summary}</EntityDescription>
+                    </Entity>
+                  </li>
+                ))}
+              </ul>
+            </PopoverContent>
+          </Popover>
         </dd>
       </dl>
     </section>

@@ -11,6 +11,7 @@ import { generatedArtDocs } from "./generated-art/generated-art.docs.ts"
 import type { ItemDocs } from "./item-docs.ts"
 import { listDocs } from "./list/list.docs.ts"
 import { meterDocs } from "./meter/meter.docs.ts"
+import { popoverDocs } from "./popover/popover.docs.ts"
 import { previewCardDocs } from "./preview-card/preview-card.docs.ts"
 import { relativeTimeDocs } from "./relative-time/relative-time.docs.ts"
 import { selectionBarDocs } from "./selection-bar/selection-bar.docs.ts"
@@ -46,6 +47,7 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   figure: figureDocs,
   "generated-art": generatedArtDocs,
   meter: meterDocs,
+  popover: popoverDocs,
   "preview-card": previewCardDocs,
   list: listDocs,
   "relative-time": relativeTimeDocs,

@@ -1,4 +1,3 @@
-import { Popover } from "@base-ui/react/popover"
 import { Toggle } from "@base-ui/react/toggle"
 import { ToggleGroup } from "@base-ui/react/toggle-group"
 import { SlidersHorizontalIcon, ViewIcon, ViewOffSlashIcon } from "@hugeicons/core-free-icons"
@@ -6,6 +5,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
 import { Button } from "@/components/button.tsx"
 import { Chip, ChipMedia, ChipName } from "@/components/chip.tsx"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/popover.tsx"
 import { cn } from "@/lib/cn.ts"
 import { cardSurface } from "../shared/lockup.styles.ts"
 import { type RowProperty, rowProperties } from "./row-properties.ts"
@@ -68,10 +68,7 @@ function DisplayChips({
   )
 }
 
-const displayPopup = cn(
-  cardSurface,
-  "flex w-auto flex-col gap-related bg-background text-foreground"
-)
+const displaySpecimen = cn(cardSurface, "flex w-auto flex-col gap-related")
 
 /** The Display button and the popover it opens, which chooses the properties each row shows. */
 export function DisplayOptions({
@@ -82,8 +79,8 @@ export function DisplayOptions({
   onShownChange: (shown: ReadonlyArray<RowProperty>) => void
 }): React.ReactElement {
   return (
-    <Popover.Root>
-      <Popover.Trigger render={<Button variant="ghost" size="sm" />}>
+    <Popover>
+      <PopoverTrigger render={<Button variant="ghost" size="sm" />}>
         <HugeiconsIcon
           icon={SlidersHorizontalIcon}
           strokeWidth={1.75}
@@ -91,15 +88,11 @@ export function DisplayOptions({
           data-icon="inline-start"
         />
         Display
-      </Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Positioner side="bottom" align="end" sideOffset={4} className="z-popover">
-          <Popover.Popup aria-label="Display" className={displayPopup}>
-            <DisplayChips shown={shown} onShownChange={onShownChange} />
-          </Popover.Popup>
-        </Popover.Positioner>
-      </Popover.Portal>
-    </Popover.Root>
+      </PopoverTrigger>
+      <PopoverContent align="end" aria-label="Display" className="w-auto">
+        <DisplayChips shown={shown} onShownChange={onShownChange} />
+      </PopoverContent>
+    </Popover>
   )
 }
 
@@ -112,7 +105,7 @@ export function DisplaySpecimen({
   chipClassName?: Partial<Record<RowProperty, string>>
 }): React.ReactElement {
   return (
-    <div className={displayPopup}>
+    <div className={displaySpecimen}>
       <DisplayChips shown={shown} onShownChange={() => undefined} chipClassName={chipClassName} />
     </div>
   )

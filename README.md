@@ -29,6 +29,7 @@ shadcn replaces the CSS variables you already have only when a theme item is nam
 | `figure` | A number the caller compares down a list, in tabular figures, with a compact short form. |
 | `meter` | A measurement within a known range, drawn as a bar and its value, on Base UI Meter. |
 | `relative-time` | A moment stated relative to now, with a narrow short form. |
+| `popover` | A surface for content and controls about one value or control, opened by pressing it. |
 | `preview-card` | Rank 4: a hover card on a rank 1 or 2 value with more about that entity or property. |
 
 ## Install the agent skill

@@ -1,5 +1,6 @@
-import { Popover } from "@base-ui/react/popover"
+import { Popover as BasePopover } from "@base-ui/react/popover"
 import * as React from "react"
+import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@/components/popover.tsx"
 import { cn } from "@/lib/cn.ts"
 import type { AnatomyPartDoc, Specification } from "../item-docs/specification.ts"
 import { focusRing } from "./playground-styles.ts"
@@ -7,7 +8,7 @@ import { focusRing } from "./playground-styles.ts"
 type Side = "up" | "down"
 
 type AnatomyState = {
-  handle: ReturnType<typeof Popover.createHandle>
+  handle: ReturnType<typeof BasePopover.createHandle>
   parts: ReadonlyArray<AnatomyPartDoc>
   selected: number | null
   idPrefix: string
@@ -54,7 +55,7 @@ function Callout({
           isSelected && "w-0.5 bg-foreground"
         )}
       />
-      <Popover.Trigger
+      <PopoverTrigger
         handle={handle}
         id={`${idPrefix}-balloon-${n}`}
         tabIndex={-1}
@@ -70,7 +71,7 @@ function Callout({
         )}
       >
         {n}
-      </Popover.Trigger>
+      </PopoverTrigger>
     </>
   )
 }
@@ -141,7 +142,7 @@ export function Anatomy({
   anatomy: NonNullable<Specification["anatomy"]>
 }): React.ReactElement {
   const { Drawing, parts } = anatomy
-  const [handle] = React.useState(() => Popover.createHandle())
+  const [handle] = React.useState(() => BasePopover.createHandle())
   const [selection, setSelection] = React.useState<Selection | null>(null)
   const idPrefix = React.useId()
   const selected = selection?.isOpen ? selection.n : null
@@ -155,7 +156,7 @@ export function Anatomy({
       <ol className="flex flex-wrap gap-x-5 gap-y-1">
         {parts.map((item, index) => (
           <li key={item.name}>
-            <Popover.Trigger
+            <PopoverTrigger
               handle={handle}
               id={`${idPrefix}-row-${index + 1}`}
               data-part={index + 1}
@@ -168,11 +169,11 @@ export function Anatomy({
             >
               <span className="text-muted-foreground tabular-nums">{index + 1}</span>
               {item.name}
-            </Popover.Trigger>
+            </PopoverTrigger>
           </li>
         ))}
       </ol>
-      <Popover.Root
+      <Popover
         handle={handle}
         open={selection?.isOpen ?? false}
         triggerId={selection?.id ?? null}
@@ -190,26 +191,23 @@ export function Anatomy({
           }
         }}
       >
-        <Popover.Portal>
-          <Popover.Positioner
-            side={selection?.side ?? "bottom"}
-            sideOffset={8}
-            className="z-popover"
-          >
-            <Popover.Popup className="min-w-56 rounded-lg border bg-popover p-3 text-popover-foreground text-sm shadow-popover">
-              <Popover.Title className="font-semibold">{part?.name}</Popover.Title>
-              <dl className="mt-1.5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5">
-                {part?.details.map((detail) => (
-                  <React.Fragment key={detail.label}>
-                    <dt className="text-muted-foreground">{detail.label}</dt>
-                    <dd className="font-mono text-[0.8125rem]">{detail.value}</dd>
-                  </React.Fragment>
-                ))}
-              </dl>
-            </Popover.Popup>
-          </Popover.Positioner>
-        </Popover.Portal>
-      </Popover.Root>
+        <PopoverContent
+          side={selection?.side ?? "bottom"}
+          align="center"
+          sideOffset={8}
+          className="w-auto min-w-56"
+        >
+          <PopoverTitle>{part?.name}</PopoverTitle>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5">
+            {part?.details.map((detail) => (
+              <React.Fragment key={detail.label}>
+                <dt className="text-muted-foreground">{detail.label}</dt>
+                <dd className="font-mono">{detail.value}</dd>
+              </React.Fragment>
+            ))}
+          </dl>
+        </PopoverContent>
+      </Popover>
     </AnatomyContext>
   )
 }

@@ -323,6 +323,14 @@
       "css": ".ds-table { width: 100%; border-collapse: collapse; font: 400 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-table th, .ds-table td { padding: 0 8px; text-align: left; white-space: nowrap; vertical-align: middle; } .ds-table thead th { height: 36px; color: var(--muted-foreground); font-size: 0.75rem; font-weight: 500; } .ds-table tr { position: relative; isolation: isolate; } .ds-table tr > :first-child::before { content: \"\"; position: absolute; inset: 0; z-index: -1; pointer-events: none; } .ds-table thead tr > :first-child::before { border-radius: calc(var(--radius) * 0.6) calc(var(--radius) * 0.6) 0 0; background: var(--muted); } .ds-table-row { height: 44px; } .ds-table-row:hover > :first-child::before { background: color-mix(in oklch, var(--foreground) 4%, transparent); } .ds-table-row:focus-visible { outline: none; } .ds-table-row:focus-visible > :first-child::before { background: color-mix(in oklch, var(--foreground) 7%, transparent); box-shadow: inset 0 0 0 2px var(--ring); } .ds-table-row[data-peeked]:not(:focus-visible) > :first-child::before { box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ring) 40%, transparent); } .ds-table-group { height: 36px; } .ds-table-group > :first-child::before { background: color-mix(in oklch, var(--muted) 40%, transparent); } .ds-table-group:focus-visible > :first-child::before { box-shadow: inset 0 0 0 2px var(--ring); } .ds-table-end { text-align: right; font-variant-numeric: tabular-nums; } @media (pointer: coarse) { .ds-table-group { height: 44px; } }"
     },
     {
+      "name": "Popover",
+      "kind": "custom",
+      "refersTo": "popover",
+      "description": "Content and controls about one value or control, opened by press: Sheet surface with a 1px inset Hairline ring, the popover shadow, 10px radius, 12px padding, 15rem wide, 4px below the start of its trigger.",
+      "html": "<div class=\"ds-popover\" role=\"dialog\" aria-label=\"Watchers · 2\"><h2>Watchers · 2</h2><p>Told when the record changes.</p></div>",
+      "css": ".ds-popover { display: flex; flex-direction: column; gap: 8px; width: 15rem; padding: 12px; border-radius: 10px; background: var(--popover); color: var(--popover-foreground); box-shadow: inset 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / 0.05), 0 10px 28px -8px rgb(0 0 0 / 0.18); font: 400 0.75rem/1rem \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-popover h2 { margin: 0; font-size: 0.875rem; font-weight: 500; line-height: 1.25rem; } .ds-popover p { margin: 0; color: var(--muted-foreground); }"
+    },
+    {
       "name": "Preview Card",
       "kind": "card",
       "refersTo": "preview-card",
@@ -523,6 +531,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "7c21c8255389e15f9a9e7fd618517407d26d80f2a9a5021e2b1f40979a891034"
+    "digest": "6c19241ec8af363d4eb6cbcb019d296364a7526ec6424a5ac07d8ba13cd769ad"
   }
 }

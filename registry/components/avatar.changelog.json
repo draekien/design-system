@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-31",
+    "description": "The `AvatarGroup` JSDoc renders it as `PopoverTrigger` from the `popover` item; code is unchanged."
+  },
+  {
+    "date": "2026-12-31",
     "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0."
   },
   {
