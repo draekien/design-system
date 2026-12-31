@@ -1,6 +1,5 @@
 import type { FixtureState } from "@workspace/fixtures/state.ts"
 import * as React from "react"
-import { Card } from "@/components/card.tsx"
 import { Switch } from "@/components/switch.tsx"
 import {
   Constellation,
@@ -8,9 +7,8 @@ import {
   type ConstellationPart,
 } from "../../playground/constellation.tsx"
 import { clipSpecimen } from "../shared/clip-specimen.tsx"
-import { mira } from "../shared/entity.data.ts"
-import { EntityCard } from "../shared/entity-people.tsx"
-import { previewCardSpecimen } from "../shared/lockup.styles.ts"
+import { ChipProfileCard } from "../shared/entity-people.tsx"
+import { ownerProfile } from "../shared/profile-people.ts"
 import { NotificationSettingsLockup } from "./notification-settings.tsx"
 
 type Anchors = React.ComponentProps<typeof NotificationSettingsLockup>["anchors"]
@@ -224,18 +222,14 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       note:
         state === "partial"
           ? "Says which setting failed to load, then Retry; it describes the group"
-          : "Names the owner, Mira Okafor, as a chip that opens her hover card; it describes the group",
+          : "Names the owner, Mira Okafor, as a chip that opens their profile card; it describes the group",
     },
     state === "no-permission" && {
       key: "ownerCard",
-      name: "PreviewCard",
+      name: "ProfileCard",
       depth: 2,
-      note: "The owner's role and team, on hover after 300ms or on focus",
-      specimen: (
-        <Card className={previewCardSpecimen}>
-          <EntityCard entity={mira} />
-        </Card>
-      ),
+      note: "The owner's profile card in a popover, on hover after 300ms or on press",
+      specimen: <ChipProfileCard profile={ownerProfile} />,
     },
     canChange && {
       key: "toast",
@@ -291,7 +285,7 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
             rank: 3,
             summary: "Who the owner is, from the chip in the note",
             reveal: "revealed" as const,
-            gesture: "Hover",
+            gesture: "Hover or press",
             links: [{ part: n("ownerCard"), anchor: n("note") }],
           },
         ]),

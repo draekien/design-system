@@ -3,40 +3,40 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "bf8c6a2752d259b5bca4d7ba7b77820ea7b445fd497a1b086e87462ba7d99160",
+      "fingerprint": "a7b19470bafee2bf1530bbeee357b93380047287e3ce86460636dda473eaa3e4",
       "snapshot": {
-        "DESIGN.md": "811dfcf646720ee7804a40e185ea280f9ef22ade5885ce102ffc3ab12cf4a0b8",
+        "DESIGN.md": "7c21c8255389e15f9a9e7fd618517407d26d80f2a9a5021e2b1f40979a891034",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
-        "docs/contexts/design-rules.md": "5a8c3053c93512eb41fc452d60e31d0326631163a0d20739b7ba452145f4780a",
+        "docs/contexts/design-rules.md": "7d5621df50c94205466151165647fac58ee3acf39afa25fec59accd0c36336de",
         "registry/registry.json": "d97d5efa7846ace86170987f64b9e67a63b00c4baa12e157643392222420b33c",
-        "skills/using-design-system/SKILL.md": "7365dc5fa9bfa4ff2d8379762f1e3eb2d0de04c14b7d6a50bf37599ee33080af",
+        "skills/using-design-system/SKILL.md": "3aac988c6da6243317b70e3e361265e67eb6e3baaa26f324d2132c25346359fb",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "82b8ba88e7f3088cab26e9b8f4e8d77922edc6a2",
-      "outcome": "no-change",
-      "reason": "registry/registry.json changes only the @base-ui/react pin from 1.8.0 to 1.10.0 in 19 items; SKILL.md, its docs index and the three planning documents name no Base UI version, and no component source, part name, prop or token changes. pnpm typecheck, pnpm test and pnpm build pass.",
+      "head": "55224a835bc9650c2da1bf0046bbe1463658f3e8",
+      "outcome": "updated",
+      "reason": "State that the caller adds the hover and popup-open tint, pointer cursor and hit area to a chip that triggers a popover",
       "evidence": [
-        "Changed: registry/registry.json at 82b8ba88e7f3088cab26e9b8f4e8d77922edc6a2"
+        "Changed: DESIGN.md, skills/using-design-system/SKILL.md at 55224a835bc9650c2da1bf0046bbe1463658f3e8"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "881e3114e8a9fb57b61387c54a21bd818dbe75da2b81847cd53976826eee0662",
+      "fingerprint": "ba7a1e5706514612723cb0bfc96b63d7c97e85434c081cb477490dbc022dca2a",
       "snapshot": {
-        "DESIGN.md": "811dfcf646720ee7804a40e185ea280f9ef22ade5885ce102ffc3ab12cf4a0b8",
+        "DESIGN.md": "7c21c8255389e15f9a9e7fd618517407d26d80f2a9a5021e2b1f40979a891034",
         "README.md": "b10083cd9477500e43afb39b06ee078095d0764e9807d454cbe46514c7d5c1ed",
         "_artifacts/domain_map.yaml": "18cea79a5bfae7a4e59f297d2c67f9867bd9bcf02f3171ba499abbe627abbb48",
-        "_artifacts/skill_spec.md": "d8f7b1faaf8ac4e9d80a07e41b5af633bb7eeeb2d7298e30bdcf543a33aa9f0e",
+        "_artifacts/skill_spec.md": "28247f8f6e669d18ca149f48132ab51a943687385fb6b063d2a3da2c8d9b01e5",
         "_artifacts/skill_tree.yaml": "305f6ca12eb2ccd5720d36973990a0341fbdf90d3fe5aae7d71e71429a67a674",
-        "docs/contexts/design-rules.md": "5a8c3053c93512eb41fc452d60e31d0326631163a0d20739b7ba452145f4780a",
+        "docs/contexts/design-rules.md": "7d5621df50c94205466151165647fac58ee3acf39afa25fec59accd0c36336de",
         "registry/registry.json": "d97d5efa7846ace86170987f64b9e67a63b00c4baa12e157643392222420b33c",
-        "skills/using-design-system/SKILL.md": "7365dc5fa9bfa4ff2d8379762f1e3eb2d0de04c14b7d6a50bf37599ee33080af",
+        "skills/using-design-system/SKILL.md": "3aac988c6da6243317b70e3e361265e67eb6e3baaa26f324d2132c25346359fb",
         "skills/using-design-system/references/docs-index.md": "1fdc2e850ccdaac1757197ca84b88cedf11f8071546e1e8c29c8bfc7d7fbf484"
       },
-      "head": "82b8ba88e7f3088cab26e9b8f4e8d77922edc6a2",
-      "outcome": "no-change",
-      "reason": "registry/registry.json changes only the @base-ui/react pin from 1.8.0 to 1.10.0 in 19 items; SKILL.md, its docs index and the three planning documents name no Base UI version, and no component source, part name, prop or token changes. pnpm typecheck, pnpm test and pnpm build pass.",
+      "head": "55224a835bc9650c2da1bf0046bbe1463658f3e8",
+      "outcome": "updated",
+      "reason": "State that the caller adds the hover and popup-open tint, pointer cursor and hit area to a chip that triggers a popover",
       "evidence": [
-        "Changed: registry/registry.json at 82b8ba88e7f3088cab26e9b8f4e8d77922edc6a2"
+        "Changed: DESIGN.md, skills/using-design-system/SKILL.md at 55224a835bc9650c2da1bf0046bbe1463658f3e8"
       ]
     },
     "source:.github/workflows/ci.yml": {

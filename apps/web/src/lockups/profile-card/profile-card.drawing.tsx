@@ -6,8 +6,8 @@ import {
   type ConstellationPart,
 } from "../../playground/constellation.tsx"
 import { clipSpecimen } from "../shared/clip-specimen.tsx"
+import { ownerProfile } from "../shared/profile-people.ts"
 import { ProfileCard } from "./profile-card.tsx"
-import { ownerProfile } from "./profile-people.ts"
 
 type Drawing = {
   parts: ReadonlyArray<ConstellationPart>

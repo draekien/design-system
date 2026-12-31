@@ -14,7 +14,7 @@ import {
   CardSubject,
 } from "@/components/card.tsx"
 import { cn } from "@/lib/cn.ts"
-import { pictureBase } from "../../lockups/profile-card/profile-people.ts"
+import { pictureBase } from "../../lockups/shared/profile-people.ts"
 import { AnatomyContainer, AnatomyPart } from "../../playground/anatomy.tsx"
 import { forcedInsetFocus } from "../forced-focus.ts"
 import type { SourcedState, SourcedValue, Specification } from "../specification.ts"

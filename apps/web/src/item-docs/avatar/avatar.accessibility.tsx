@@ -70,9 +70,11 @@ export const avatarAccessibility: Accessibility = {
         role: "link",
         name: "Priya Shah",
         Specimen: () => (
-          <a href="#priya-shah" className="inline-flex min-h-6 items-center gap-related">
+          <a href="#priya-shah" className="group inline-flex min-h-6 items-center gap-related">
             <Person initials="PS" />
-            <span className="underline">Priya Shah</span>
+            <span className="border-transparent border-b group-hover:border-current">
+              Priya Shah
+            </span>
           </a>
         ),
       },

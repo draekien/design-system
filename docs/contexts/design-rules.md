@@ -89,7 +89,7 @@ A value may draw its media alone, such as a status dot or an entity's initials, 
 
 A control may draw a symbol alone, such as a filter's operator ∪, only when its word is its accessible name, a tooltip on it shows the word, and the menu it opens lists each symbol beside its word. This is this design system's own decision; Linear draws the word. Stories: chip.
 
-A person, team or organisation named as a value, such as an owner fact, is drawn as an `Entity`: their picture or initials, then their name. Inside a sentence it is drawn as a 20px `Chip` holding a 16px `Avatar`, on the text's baseline. Each opens a hover card with their role or member count and their team, and links to their profile unless a row or card link surrounds it. A person card's own `CardName` and a hover card's heading stay text, because they already draw the avatar. This follows Geist Entity; the sentence chip is this design system's own decision. Stories: entity.
+A person, team or organisation named as a value, such as an owner fact, is drawn as an `Entity`: their picture or initials, then their name. Each opens a hover card with their role or member count and their team, and links to their profile unless a row or card link surrounds it. Inside a sentence it is instead drawn as a 20px `Chip` holding a 16px `Avatar`, on the text's baseline. That chip is never a link: hovering or pressing it opens a popover holding their profile card, whose name links to their profile. A person card's own `CardName` and a hover card's heading stay text, because they already draw the avatar. This follows Geist Entity; the sentence chip is this design system's own decision. Stories: entity.
 
 A narrow list or card truncates rank 1 and 2 values first, then abbreviates them, then hides the ones the caller marks hideable; a hidden value stays reachable at rank 3 or 5. A narrow table follows the rules under Tables. Stories: list, record-card.
 
@@ -273,7 +273,7 @@ The press effect ends when the pointer leaves the button, and starts again if th
 
 Stories: every story.
 
-A link's line is a 1px bottom border, never `text-decoration`: in the text colour at 30% at rest and full on hover, as an inline button draws it. A link with no line at rest, such as a card's name or a person's name, draws the line in full on hover. This is this design system's own decision.
+A link's line is a 1px bottom border, never `text-decoration`: in the text colour at 30% at rest and full on hover, as an inline button draws it. A link with no line at rest, such as a card's name or a person's name, draws the line in full on hover. A navigation item, a row link and a bullet show hover with their tint or text colour, and draw no line. This is this design system's own decision.
 
 A link with a line is as high as its text, so the line sits under the words; its hit area is 24px, and 44px on a coarse pointer. This is this design system's own decision.
 

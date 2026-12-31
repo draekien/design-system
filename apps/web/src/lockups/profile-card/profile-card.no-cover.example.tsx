@@ -1,6 +1,6 @@
 import type * as React from "react"
+import { ownerProfile, unreachableProfile } from "../shared/profile-people.ts"
 import { ProfileCard } from "./profile-card.tsx"
-import { ownerProfile, unreachableProfile } from "./profile-people.ts"
 
 export function ProfileCardNoCover(): React.ReactElement {
   return (

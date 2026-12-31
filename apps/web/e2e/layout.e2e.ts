@@ -1793,3 +1793,124 @@ for (const name of Object.keys(sectionPresence)) {
     })
   }
 }
+
+const unlinedAtRest = [
+  {
+    path: "/playground/components/avatar/accessibility",
+    link: "Priya Shah",
+    text: "Priya Shah",
+    within: "main",
+  },
+  {
+    path: "/playground/components/entity/guidelines",
+    link: "Priya Shah",
+    text: "Priya Shah",
+    within: "main",
+  },
+  {
+    path: "/playground/components/entity/accessibility",
+    link: "Security team 6 members",
+    text: "Security team",
+    within: "main",
+  },
+  {
+    path: "/playground/lockups/people-panel",
+    link: "Jonas Lindqvist",
+    text: "Jonas Lindqvist",
+    within: "#examples",
+  },
+  {
+    path: "/playground/components/preview-card/specifications",
+    link: "Open",
+    text: "Open",
+    within: "main",
+  },
+] as const
+
+for (const { path, link, text, within } of unlinedAtRest) {
+  it(`draws the line under the ${link} link only on hover, on ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await page.goto(path, { waitUntil: "networkidle" })
+    const anchor = page.locator(within).getByRole("link", { name: link, exact: true }).first()
+    const lined = anchor.getByText(text, { exact: true })
+    const line = () =>
+      lined.evaluate((element) => {
+        const style = getComputedStyle(element)
+        return {
+          decoration: style.textDecorationLine,
+          width: style.borderBottomWidth,
+          drawn: style.borderBottomColor === style.color,
+        }
+      })
+
+    await expect.poll(line).toEqual({ decoration: "none", width: "1px", drawn: false })
+    await anchor.hover()
+    await expect.poll(line).toEqual({ decoration: "none", width: "1px", drawn: true })
+  })
+}
+
+it("opens a profile card with generated art from a name in a sentence", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto("/canvas/lockups/details-panel?state=no-permission", { waitUntil: "networkidle" })
+
+  await page.getByRole("button", { name: "Mira Okafor" }).hover()
+
+  const popup = page.getByRole("dialog", { name: "Mira Okafor" })
+  await expect(popup.getByRole("link", { name: "Mira Okafor" })).toBeVisible()
+  await expect(popup.locator("img")).toHaveCount(0)
+})
+
+it("tints a chip in a sentence on hover and while its popover is open", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto("/canvas/lockups/details-panel?state=no-permission", { waitUntil: "networkidle" })
+  const chip = page.getByRole("button", { name: "Mira Okafor", exact: true })
+  const fill = () => chip.evaluate((element) => getComputedStyle(element).backgroundColor)
+  const rest = await fill()
+
+  await chip.hover()
+  await expect.poll(fill).not.toBe(rest)
+
+  const popup = page.getByRole("dialog", { name: "Mira Okafor" })
+  await popup.getByRole("link", { name: "Mira Okafor" }).hover()
+  await expect(popup).toBeVisible()
+  await expect.poll(fill).not.toBe(rest)
+
+  await page.keyboard.press("Escape")
+  await expect(popup).toBeHidden()
+  await page.mouse.move(0, 0)
+  await expect.poll(fill).toBe(rest)
+})
+
+it("draws a chip's name in Ink inside a muted sentence", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto("/canvas/lockups/details-panel?state=no-permission", { waitUntil: "networkidle" })
+  const chip = page.getByRole("button", { name: "Mira Okafor", exact: true })
+
+  const colors = await chip.evaluate((element) => ({
+    name: getComputedStyle(element).color,
+    ink: getComputedStyle(document.body).color,
+  }))
+
+  expect(colors.name).toBe(colors.ink)
+})
+
+it.describe("on a 320px touch screen's Entity guidelines", () => {
+  it.use({ viewport: { width: 320, height: 700 }, hasTouch: true, isMobile: true })
+
+  it("keeps the 44px hit areas of two chips in a sentence apart", async ({ page }) => {
+    await page.goto("/playground/components/entity/guidelines", { waitUntil: "networkidle" })
+    const boxes = await Promise.all(
+      ["Mira Okafor", "Security team"].map((name) =>
+        page.getByRole("button", { name, exact: true }).boundingBox()
+      )
+    )
+    const [first, second] = boxes
+    if (!first || !second) {
+      throw new Error("A chip is not visible.")
+    }
+
+    expect(second.y - first.y).toBeGreaterThanOrEqual(44)
+  })
+})

@@ -1,6 +1,8 @@
 import type * as React from "react"
 import { Card, CardAside, CardDescription, CardName, CardSubject } from "@/components/card.tsx"
 import { PreviewCard, PreviewCardTrigger } from "@/components/preview-card.tsx"
+import { cn } from "@/lib/cn.ts"
+import { linkHit } from "../../lockups/shared/lockup.styles.ts"
 import { AnatomyContainer, AnatomyPart } from "../../playground/anatomy.tsx"
 import { InPlaceCard } from "./preview-card-open.specifications.tsx"
 
@@ -22,7 +24,13 @@ export function PreviewCardAnatomy(): React.ReactElement {
         >
           <CardAside>
             <AnatomyPart n={5} side="up" className="h-6 sm:h-6">
-              <a href="#invoices" className="font-medium text-xs">
+              <a
+                href="#invoices"
+                className={cn(
+                  linkHit,
+                  "border-transparent border-b font-medium text-xs hover:border-current"
+                )}
+              >
                 Open
               </a>
             </AnatomyPart>
