@@ -2,6 +2,7 @@ import { PinIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 // biome-ignore lint/correctness/noUnresolvedImports: Vite resolves the ?raw suffix to the file as a string
 import tokenCss from "@workspace/registry/styles/tokens.gen.css?raw"
+import { ButtonMedia } from "@/components/button.tsx"
 import { Toggle } from "@/components/toggle.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { readThemes, tintedContrastRatio } from "@/tokens/contrast.ts"
@@ -41,8 +42,10 @@ const labelOnTint = measureLabelOnTint()
 function PinToggle(): React.ReactElement {
   return (
     <Tooltip>
-      <TooltipTrigger render={<Toggle variant="ghost" size="icon" aria-label="Pin note" />}>
-        <HugeiconsIcon icon={PinIcon} />
+      <TooltipTrigger render={<Toggle variant="ghost" aria-label="Pin note" />}>
+        <ButtonMedia>
+          <HugeiconsIcon icon={PinIcon} />
+        </ButtonMedia>
       </TooltipTrigger>
       <TooltipContent>Pin note</TooltipContent>
     </Tooltip>

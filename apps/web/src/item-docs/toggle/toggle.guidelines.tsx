@@ -1,6 +1,6 @@
 import { PinIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Button } from "@/components/button.tsx"
+import { Button, ButtonMedia } from "@/components/button.tsx"
 import { Switch } from "@/components/switch.tsx"
 import { Toggle } from "@/components/toggle.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
@@ -11,7 +11,7 @@ export const toggleGuidelines: Guidelines = [
   {
     id: "when-to-use",
     title: "When to use",
-    body: "Use a toggle for a toolbar action, a view choice or a row's single icon-sm action that stays on or off. A setting that saves as soon as it is pressed takes a switch.",
+    body: "Use a toggle for a toolbar action, a view choice or a row's single small icon action that stays on or off. A setting that saves as soon as it is pressed takes a switch.",
     options: [],
     examples: [
       {
@@ -72,7 +72,7 @@ export const toggleGuidelines: Guidelines = [
       },
       {
         name: "Ghost",
-        use: "A toggle in a toolbar beside other ghost buttons, or a row's single icon-sm action.",
+        use: "A toggle in a toolbar beside other ghost buttons, or a row's single small icon action.",
         Specimen: () => (
           <div className="flex items-center gap-related pointer-coarse:gap-hit-coarse-gap">
             <Toggle variant="ghost" size="sm">
@@ -99,8 +99,10 @@ export const toggleGuidelines: Guidelines = [
         Specimen: () => (
           <div className="flex justify-center px-10 py-7">
             <Tooltip open>
-              <TooltipTrigger render={<Toggle variant="ghost" size="icon" aria-label="Pin note" />}>
-                <HugeiconsIcon icon={PinIcon} />
+              <TooltipTrigger render={<Toggle variant="ghost" aria-label="Pin note" />}>
+                <ButtonMedia>
+                  <HugeiconsIcon icon={PinIcon} />
+                </ButtonMedia>
               </TooltipTrigger>
               <InPlace>
                 <TooltipContent>Pin note</TooltipContent>
@@ -113,8 +115,10 @@ export const toggleGuidelines: Guidelines = [
         verdict: "dont",
         caption: "Without a tooltip, a sighted reader has to guess what the icon does.",
         Specimen: () => (
-          <Toggle variant="ghost" size="icon" aria-label="Pin note">
-            <HugeiconsIcon icon={PinIcon} />
+          <Toggle variant="ghost" aria-label="Pin note">
+            <ButtonMedia>
+              <HugeiconsIcon icon={PinIcon} />
+            </ButtonMedia>
           </Toggle>
         ),
       },

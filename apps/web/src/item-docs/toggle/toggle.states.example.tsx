@@ -1,14 +1,13 @@
 import { PinIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type * as React from "react"
+import { ButtonMedia } from "@/components/button.tsx"
 import { Toggle, type ToggleProps } from "@/components/toggle.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 
 const variants = ["outline", "ghost"] as const
 
-const textSizes = ["md", "sm"] as const
-
-const iconSizes = ["icon", "icon-sm"] as const
+const sizes = ["md", "sm"] as const
 
 const states: ReadonlyArray<
   Readonly<{ state: string; props: Pick<ToggleProps, "defaultPressed" | "disabled"> }>
@@ -31,17 +30,19 @@ export function ToggleStates(): React.ReactElement {
               className="flex flex-wrap items-center gap-related pointer-coarse:gap-hit-coarse-gap"
             >
               <span className="w-24 text-label text-muted-foreground">{state}</span>
-              {textSizes.map((size) => (
+              {sizes.map((size) => (
                 <Toggle key={size} variant={variant} size={size} {...props}>
                   Pin
                 </Toggle>
               ))}
-              {iconSizes.map((size) => (
-                <Tooltip key={size}>
+              {sizes.map((size) => (
+                <Tooltip key={`icon-${size}`}>
                   <TooltipTrigger
                     render={<Toggle variant={variant} size={size} aria-label="Pin" {...props} />}
                   >
-                    <HugeiconsIcon icon={PinIcon} />
+                    <ButtonMedia>
+                      <HugeiconsIcon icon={PinIcon} />
+                    </ButtonMedia>
                   </TooltipTrigger>
                   <TooltipContent>Pin</TooltipContent>
                 </Tooltip>

@@ -427,9 +427,9 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Confirm:** a button given `useConfirmAction` asks on its first press: its label reads Confirm and the verb, with any `ButtonAddon` beside it, and it keeps its variant and color: a filled destructive button mixes its fill 30% towards the foreground, and a ghost or outline button takes the `bg-state-active` tint; a second press acts, but a double-click or a held Enter does not. Esc or moving focus stops the asking, and so do 4 seconds when a pointer armed it; screen readers hear the question. A hold or confirm button is as wide as its longest label, so it never changes width. An icon-only button takes neither.
 
 ### Toggle
-- **Style:** `Button`'s `outline` (default) or `ghost` look at `Button`'s four sizes, with its hover layer, press and focus ring. Use a `Switch` for a setting that saves as soon as it is pressed.
+- **Style:** `Button`'s `outline` (default) or `ghost` look at `Button`'s `sm` and `md` sizes, with its parts, hover layer, press and focus ring. Use a `Switch` for a setting that saves as soon as it is pressed.
 - **On:** a layer of the text colour at `--state-pressed-opacity` (7%, 12% in the dark theme) and an inset shadow in `--color-press-shadow`. `outline` turns its edge Ink; `ghost` draws no edge. With forced colours on, the fill is `Highlight`.
-- **Name:** the same on and off; the icon may change. An icon-only toggle takes an `aria-label` and a tooltip.
+- **Name:** the same on and off; the icon may change. A toggle holding only `ButtonMedia` is square and takes an `aria-label` and a tooltip.
 
 ### Links
 - **Line:** a 1px bottom border, never `text-decoration`, in the text colour at 30% and full on hover, as the `inline` button draws it; `ButtonLink variant="inline"` draws it. A link with no line at rest (a card name, a person name, a header link) keeps a transparent border and draws it in full on hover. A navigation item, a row link and an inline item show hover with their tint or text colour, and draw no line. A `Chip` is never a link.

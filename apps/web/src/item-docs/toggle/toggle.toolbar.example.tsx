@@ -1,6 +1,7 @@
 import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 import type * as React from "react"
+import { ButtonMedia } from "@/components/button.tsx"
 import { Toggle } from "@/components/toggle.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 
@@ -16,9 +17,11 @@ export function ToggleToolbar(): React.ReactElement {
       {actions.map(({ label, icon, on }) => (
         <Tooltip key={label}>
           <TooltipTrigger
-            render={<Toggle variant="ghost" size="icon" aria-label={label} defaultPressed={on} />}
+            render={<Toggle variant="ghost" aria-label={label} defaultPressed={on} />}
           >
-            <HugeiconsIcon icon={icon} />
+            <ButtonMedia>
+              <HugeiconsIcon icon={icon} />
+            </ButtonMedia>
           </TooltipTrigger>
           <TooltipContent>{label}</TooltipContent>
         </Tooltip>

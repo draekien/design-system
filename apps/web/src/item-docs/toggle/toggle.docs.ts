@@ -16,17 +16,18 @@ export const toggleDocs: ComponentDocs = {
   summary: [
     { term: "Stays on or off", detail: "for a toolbar action or a view choice" },
     { term: "Two variants", detail: "outline (the default) and ghost" },
-    { term: "Four sizes", detail: "sm, md (the default), icon-sm and icon" },
+    { term: "Two sizes", detail: "sm and md (the default); an icon alone is square" },
     { term: "On", detail: "a tint and an inner shadow; outline also darkens its edge" },
     { term: "Name", detail: "the same on and off; an icon alone takes an aria-label" },
   ],
   usage: {
-    imports: `import { Toggle } from "@/components/toggle"`,
+    imports: `import { Toggle } from "@/components/toggle"
+import { ButtonLabel, ButtonMedia } from "@/components/button"`,
     code: `<Toggle pressed={showArchived} onPressedChange={setShowArchived}>
   Show archived
 </Toggle>`,
     description:
-      "Use for an action or view choice that stays on or off, such as Bold or Show archived. Keep the name the same in both states. Wrap an icon-only toggle in a Tooltip with the same words. Use a Switch for a setting that saves when pressed.",
+      "Use for a view choice or action that stays on or off. Keep its name the same in both states. Put an icon in ButtonMedia, its text in ButtonLabel, and give an icon alone a Tooltip. Use a Switch for a setting that saves when pressed.",
   },
   composition: {
     name: "Toggle",
@@ -71,7 +72,7 @@ export const toggleDocs: ComponentDocs = {
           default: '"outline"',
         },
         size: {
-          type: '"sm" | "md" | "icon-sm" | "icon"',
+          type: '"sm" | "md"',
           required: false,
           default: '"md"',
         },

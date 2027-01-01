@@ -21,6 +21,6 @@ describe("toggle specifications", () => {
   })
 
   it("measures every size a toggle takes", () => {
-    expect(toggleMeasurements.map((row) => row.name)).toEqual(["sm", "md", "icon-sm", "icon"])
+    expect(toggleMeasurements.map((row) => row.name)).toEqual(["sm", "md"])
   })
 })

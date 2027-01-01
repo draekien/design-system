@@ -5,20 +5,12 @@ import { buttonClass } from "@/components/button"
 import { cn } from "@/lib/cn"
 import { pressFeedback } from "@/lib/press-feedback"
 
-type ToggleNaming =
-  | {
-      size: "icon-sm" | "icon"
-      /** Names an icon-only toggle, the same in both states; wrap it in a tooltip with the same words. */
-      "aria-label": string
-    }
-  | { size?: "sm" | "md" | undefined }
-
 /** Props for {@link Toggle}. */
-export type ToggleProps = Omit<TogglePrimitive.Props, "className" | "color"> &
-  ToggleNaming & {
-    variant?: "outline" | "ghost" | undefined
-    className?: string | undefined
-  }
+export type ToggleProps = Omit<TogglePrimitive.Props, "className" | "color"> & {
+  variant?: "outline" | "ghost" | undefined
+  size?: "sm" | "md" | undefined
+  className?: string | undefined
+}
 
 const pressLayer = <span data-slot="press-layer" aria-hidden="true" />
 
@@ -30,8 +22,9 @@ function slotOf(props: object): unknown {
 /**
  * A button that stays on or off, such as Bold in a toolbar or a list's Show archived filter. Its
  * name does not change with its state; an icon may. Use `Switch` for a setting that saves as soon
- * as it is pressed. Mark an icon beside a label `data-icon="inline-start"` or `"inline-end"`, as
- * in `Button`, to trim the padding on that side.
+ * as it is pressed. It takes `Button`'s parts: a string, or `ButtonMedia` for an icon and
+ * `ButtonLabel` for the text beside it. A toggle holding only `ButtonMedia` is square: give it an
+ * `aria-label`, the same in both states, and a tooltip with the same words.
  */
 export function Toggle({
   variant = "outline",

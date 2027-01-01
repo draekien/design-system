@@ -1,7 +1,7 @@
 import { PinIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type * as React from "react"
-import { buttonClass } from "@/components/button.tsx"
+import { ButtonLabel, ButtonMedia, buttonClass } from "@/components/button.tsx"
 import type { ToggleProps } from "@/components/toggle.tsx"
 import { cn } from "@/lib/cn.ts"
 import { AnatomyContainer, AnatomyPart } from "../../playground/anatomy.tsx"
@@ -80,8 +80,12 @@ const containerDetails = [
 const iconDetails = [
   { label: "Size", value: "16px", from: "[&_svg]:size-4" },
   { label: "Gap to label", value: "8px", from: "gap-related" },
-  { label: "Side padding", value: "10px", from: "has-data-[icon=inline-start]:ps-2.5" },
-  { label: "Mark", value: "data-icon", from: null },
+  {
+    label: "Side padding",
+    value: "10px",
+    from: "[&:has([data-slot=button-media]~:is([data-slot=button-label],[data-slot=button-addon]))]:ps-2.5",
+  },
+  { label: "Part", value: "ButtonMedia", from: null },
 ] as const
 
 const labelDetails = [
@@ -98,21 +102,23 @@ function ToggleAnatomy(): React.ReactElement {
         className={cn(
           buttonClass({ variant: "outline" }),
           "cursor-default border-foreground bg-[color-mix(in_oklab,currentColor_calc(var(--state-pressed-opacity,0.07)*100%),transparent)] shadow-[inset_0_2px_3px_var(--color-press-shadow)]",
-          "sm:h-16 sm:gap-4 sm:px-6 sm:text-3xl sm:has-data-[icon=inline-start]:ps-5 sm:pointer-coarse:h-16 sm:[&_svg]:size-8"
+          "sm:h-16 sm:gap-4 sm:px-6 sm:text-3xl ps-2.5 sm:ps-5 sm:pointer-coarse:h-16 sm:[&_svg]:size-8"
         )}
       >
         <AnatomyPart n={2} side="up">
-          <HugeiconsIcon icon={PinIcon} data-icon="inline-start" aria-hidden="true" />
+          <ButtonMedia>
+            <HugeiconsIcon icon={PinIcon} aria-hidden="true" />
+          </ButtonMedia>
         </AnatomyPart>
         <AnatomyPart n={3} side="down">
-          Pin
+          <ButtonLabel>Pin</ButtonLabel>
         </AnatomyPart>
       </div>
     </AnatomyContainer>
   )
 }
 
-const sizes: ReadonlyArray<NonNullable<ToggleProps["size"]>> = ["sm", "md", "icon-sm", "icon"]
+const sizes: ReadonlyArray<NonNullable<ToggleProps["size"]>> = ["sm", "md"]
 
 export const toggleMeasurements = buttonMeasurements.filter((row) =>
   sizes.some((size) => size === row.name)
@@ -123,7 +129,7 @@ const [firstSize, ...otherSizes] = toggleMeasurements
 export const toggleSpecification: Specification = {
   configurations: [
     { setting: "Variant", values: "`outline` (default), `ghost`", unavailable: null },
-    { setting: "Size", values: "`sm`, `md` (default), `icon-sm`, `icon`", unavailable: null },
+    { setting: "Size", values: "`sm`, `md` (default)", unavailable: null },
     { setting: "Pressed", values: "On, off", unavailable: null },
     { setting: "Disabled", values: "On, off", unavailable: null },
   ],
