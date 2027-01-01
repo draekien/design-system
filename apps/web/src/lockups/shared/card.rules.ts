@@ -157,11 +157,11 @@ export const cardRules = {
       "Design rules: Cards (a person card leads with a 40px avatar), this design system's own decision; avatar lockup (the name beside it names it)",
   },
   personFacts: {
-    rule: "A person card shows the person's team and open records as bullets, each value naming itself.",
+    rule: "A person card shows the person's team and open records as inline items, each value naming itself.",
     detail:
-      "A person card draws the person's team and open records as bullets: an icon, then a value that names itself, such as 4 open records, with the property's name read by screen readers.",
+      "A person card draws the person's team and open records as inline items: an icon, then a value that names itself, such as 4 open records, with the property's name read by screen readers.",
     source:
-      "Design rules: Cards (facts about one entity are bullets), this design system's own decision",
+      "Design rules: Cards (facts about one entity are inline items), this design system's own decision",
   },
   personCover: {
     rule: "A person card's cover sits behind the avatar, and a missing cover draws one generated from the person's seed.",
