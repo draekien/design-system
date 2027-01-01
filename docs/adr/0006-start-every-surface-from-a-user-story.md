@@ -1,12 +1,12 @@
 ---
 id: 0006
 title: Start every surface from a user story
-status: accepted
+status: superseded
 date: 2026-11-22
 deciders: [william-pei]
 tags: [composition, process]
 supersedes:
-superseded-by:
+superseded-by: 0009-define-a-lockup-as-a-common-layout
 ---
 
 # 0006 — Start every surface from a user story

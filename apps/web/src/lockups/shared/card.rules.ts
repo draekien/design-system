@@ -1,6 +1,6 @@
 import type { Rule } from "../../playground/rule-notes.tsx"
 
-/** The rules the card lockups share, each still to be given the goal it serves. */
+/** The rules the card lockups share. */
 export const cardRules = {
   ranks: {
     rule: "A card holds one record's information in five ranks, and its parts are named for the rank they hold.",
@@ -19,7 +19,7 @@ export const cardRules = {
     detail:
       "a record card's picture is CardMedia, first in CardSubject, passed only on a surface whose callers recognise a record by its picture; summary and metric cards take none, since their figure is the subject.",
     source:
-      "Design rules: the rank 1 Subject holds media; Goals. Passing it only for that goal is this design system's own decision",
+      "Design rules: the rank 1 Subject holds media; Purpose. Passing it only for that purpose is this design system's own decision",
   },
   mediaCrop: {
     rule: "A card's picture fills the top of the card at one fixed shape, so every card in a row starts its ID level.",
@@ -43,10 +43,10 @@ export const cardRules = {
       "Linear Display options (properties on the board); the fixed order is this design system's own decision",
   },
   factLimit: {
-    rule: "A record card holds few facts; a goal fewer visits bring goes to more, a hover card or the record's page.",
+    rule: "A record card holds few facts; further facts go behind more, in a hover card or on the record's page.",
     detail:
-      "A record card holds at most four facts; a goal fewer visits bring goes to CardDescription's more, a hover card or the record's page, never to a fifth fact.",
-    source: "Design rules: Goals (a goal fewer visits bring is served at rank 3, 4 or 5)",
+      "A record card holds at most four facts; further facts go behind CardDescription's more, in a hover card or on the record's page, never in a fifth slot.",
+    source: "Design rules: Purpose (what the purpose does not need is served at rank 3, 4 or 5)",
   },
   labelledFacts: {
     rule: "A summary card names each fact's property beside its value and shows a truncated value in full in a hover card.",
@@ -100,7 +100,7 @@ export const cardRules = {
     detail:
       "CardDescription's more is the word more at the end of the description, on screen at rest; it opens the summary in place under the description, shows the description in full and reads less while open.",
     source:
-      "Design rules: Goals (every lower goal shows its trigger on screen at rest); rank 3 is one click away",
+      "Design rules: Purpose (every other action shows its trigger on screen at rest); rank 3 is one click away",
   },
   ownerHover: {
     rule: "The owner opens a hover card with their role and team, and the record's page is the keyboard and touch route to it.",
@@ -175,4 +175,4 @@ export const cardRules = {
     detail: "Every control's hit area is at least 24×24px, and 44px high on a coarse pointer.",
     source: "Primer designer checklist; Fitts's Law; 44px is this design system's own decision",
   },
-} satisfies Record<string, Omit<Rule<string>, "serves">>
+} satisfies Record<string, Rule>

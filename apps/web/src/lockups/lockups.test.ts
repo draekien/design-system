@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { componentItems, requireRegistryItem } from "../playground/registry-items.ts"
+import { requireRegistryItem } from "../playground/registry-items.ts"
 import { lockups, recordListLockup, usedIn } from "./lockups.ts"
 
 describe("recordListLockup", () => {
@@ -25,12 +25,6 @@ describe("usedIn", () => {
       for (const component of lockup.components) {
         expect(usedIn(component).map(({ name }) => name)).toContain(lockup.name)
       }
-    }
-  })
-
-  it("names a lockup for every component item", () => {
-    for (const component of componentItems) {
-      expect(usedIn(component)).not.toEqual([])
     }
   })
 

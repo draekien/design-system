@@ -41,7 +41,7 @@ Done when you can write the defect or goal as a worked example (input, current r
 
 ## Design
 
-Every change `AGENTS.md` sends through `/impeccable shape` runs it on the issue. A lockup, experiment, component or design rule first needs its user story: run the `user-story` repository skill (no install needed) before shape. The story file it writes is the one edit allowed before approval.
+Every change `AGENTS.md` sends through `/impeccable shape` runs it on the issue.
 
 `/impeccable shape` comes from the `impeccable` plugin. If it is missing, ask the user to install it (`/plugin marketplace add pbakaus/impeccable`, then `/plugin install impeccable@impeccable`), and wait. Do not write the brief in its place. For a change that skips shape, write the same brief directly.
 

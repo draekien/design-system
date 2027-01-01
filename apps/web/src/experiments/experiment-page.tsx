@@ -7,7 +7,7 @@ import { PageTitle } from "../playground/page-title.tsx"
 import { Segmented } from "../playground/playground-controls.tsx"
 import { canvasPointers, canvasWidths } from "../playground/playground-search.ts"
 import { segmentItem } from "../playground/playground-styles.ts"
-import { type Rule, RuleNotes, type Story, StoryNotes } from "../playground/rule-notes.tsx"
+import { type Rule, RuleNotes } from "../playground/rule-notes.tsx"
 import type { FileRoutesByTo } from "../routeTree.gen.ts"
 import {
   type ExperimentSearch,
@@ -55,21 +55,19 @@ const controls: ReadonlyArray<{
 
 type CanvasPath = Extract<keyof FileRoutesByTo, `/canvas/experiments${string}`>
 
-/** An experiment's page: its story, its canvas in an iframe under state, view, width and pointer controls, then its rules grouped by goal. */
+/** An experiment's page: its canvas in an iframe under state, view, width and pointer controls, then its rules. */
 export function ExperimentPage({
   title,
   description,
   canvas,
   search,
-  story,
   rules,
 }: {
   title: string
   description: string
   canvas: CanvasPath
   search: ExperimentSearch
-  story: Story
-  rules: ReadonlyArray<Rule<string>>
+  rules: ReadonlyArray<Rule>
 }): React.ReactElement {
   const router = useRouter()
   const navigate = useNavigate()
@@ -98,10 +96,6 @@ export function ExperimentPage({
           {description}
         </p>
       </header>
-      <section className="flex flex-col gap-2">
-        <h2 className="font-semibold text-sm">Story</h2>
-        <StoryNotes story={story} />
-      </section>
       <div className="flex flex-col gap-related">
         <div className="flex flex-wrap items-center gap-2">
           {controls.map((control) => (
@@ -139,7 +133,7 @@ export function ExperimentPage({
       </div>
       <section className="flex flex-col gap-2">
         <h2 className="font-semibold text-sm">Rules</h2>
-        <RuleNotes rules={rules} story={story} />
+        <RuleNotes rules={rules} />
       </section>
     </div>
   )

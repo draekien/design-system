@@ -1,4 +1,4 @@
-import { popoverCardDescription } from "../experiments/popover-card.story.ts"
+import { popoverCardDescription } from "../experiments/popover-card.description.ts"
 import { lockups } from "../lockups/lockups.ts"
 import { componentSections, sectionLabel } from "../playground/component-sections.ts"
 import {

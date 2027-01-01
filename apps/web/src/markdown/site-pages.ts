@@ -1,5 +1,5 @@
+import { popoverCardDescription } from "../experiments/popover-card.description.ts"
 import { popoverCardRules } from "../experiments/popover-card.rules.ts"
-import { popoverCardDescription, popoverCardStory } from "../experiments/popover-card.story.ts"
 import { lockups, recordListLockup } from "../lockups/lockups.ts"
 import {
   featuredData,
@@ -11,8 +11,8 @@ import { installCommand, registryItems } from "../playground/registry-items.ts"
 import { siteThemeCss } from "../playground/theme-css.ts"
 import { document, fence, list } from "./format.ts"
 import { itemHref, markdownHref } from "./links.ts"
+import { rulesSection } from "./rules.ts"
 import { sentence } from "./segments.ts"
-import { rulesSection, storySection } from "./story.ts"
 
 export function overviewPage(): string {
   return document(
@@ -54,10 +54,5 @@ export function themePage(): string {
 }
 
 export function popoverCardPage(): string {
-  return document(
-    "# Popover card",
-    popoverCardDescription,
-    storySection(popoverCardStory),
-    rulesSection(popoverCardRules, popoverCardStory)
-  )
+  return document("# Popover card", popoverCardDescription, rulesSection(popoverCardRules))
 }
