@@ -259,6 +259,10 @@ While pressed, a button also draws a disk of one flat colour, which grows from t
 
 The press effect ends when the pointer leaves the button, and starts again if the pointer comes back while still held, except on a hold button, whose hold has ended. Under reduced motion a button grows no disk; it keeps the inset shadow and the pressed tint. This is this design system's own decision.
 
+## Toggles
+
+A toggle that is on draws a tint, 7% in the light theme and 12% in the dark, and an inset shadow. An outline toggle also draws an Ink edge; a ghost toggle draws no edge. This is this design system's own decision.
+
 ## Keycaps
 
 A key the caller can press is drawn as a `Kbd`, whose neutral fill and 2px bottom edge show at rest, the second exception to Quiet after a button's lit surface. Its squircle corner takes 8px, above a leaf control's `--radius-sm`, because a squircle at 6px reads as square. It casts no shadow. This is this design system's own decision.

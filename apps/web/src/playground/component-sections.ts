@@ -37,6 +37,7 @@ export const sectionPresence: SectionPresence = {
   separator: ["specifications", "guidelines", "accessibility"],
   tabs: ["specifications", "guidelines", "accessibility"],
   switch: ["specifications", "guidelines", "accessibility"],
+  toggle: ["specifications", "guidelines", "accessibility"],
   toast: ["specifications", "guidelines", "accessibility"],
   "selection-bar": ["specifications", "guidelines", "accessibility"],
 }
