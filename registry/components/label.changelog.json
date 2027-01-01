@@ -1,5 +1,10 @@
 [
   {
+    "date": "2027-01-02",
+    "types": ["fixed:visual"],
+    "description": "Fixed: a native checkbox or radio inside the label sits as far from the top as a Checkbox does."
+  },
+  {
     "date": "2027-01-01",
     "types": ["added:api"],
     "description": "Added: a label for one form control, drawn with its children in a row, that renders as a `<label>` or from a Base UI `Field.Label`."

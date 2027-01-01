@@ -1,5 +1,11 @@
 [
   {
+    "date": "2027-01-02",
+    "breaking": true,
+    "types": ["fixed:visual"],
+    "description": "Fixed: the menu's separator is drawn as a border with `Separator`, so it shows in forced-colors mode. Recolor it with a `border-*` class in place of `bg-*`."
+  },
+  {
     "date": "2027-01-01",
     "types": ["changed:dependencies"],
     "description": "Changed: its dividers are drawn with `Separator`, so installing it also installs the `separator` item."

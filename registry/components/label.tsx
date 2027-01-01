@@ -21,6 +21,7 @@ export function Label({ render, className, ...props }: LabelProps): React.ReactE
         className: cn(
           "flex min-h-hit-min w-fit items-start gap-related py-0.5 font-medium text-sm pointer-coarse:min-h-hit-coarse pointer-coarse:py-3",
           "*:data-[slot=checkbox]:mt-0.5 *:data-[slot=switch]:mt-0.5",
+          "[&>input:is([type=checkbox],[type=radio])]:mt-0.5",
           "data-disabled:cursor-not-allowed has-data-disabled:cursor-not-allowed has-[:disabled:not(option)]:cursor-not-allowed",
           className
         ),

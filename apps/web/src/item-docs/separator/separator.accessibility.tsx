@@ -1,4 +1,3 @@
-import { Button } from "@/components/button.tsx"
 import { Separator } from "@/components/separator.tsx"
 import type { Accessibility } from "../accessibility.ts"
 import { SeparatorGroups } from "./separator.groups.example.tsx"
@@ -26,17 +25,19 @@ export const separatorAccessibility: Accessibility = {
     body: "A separator needs no name. An aria-label names the line, not the group, so name each group with a visible heading.",
     examples: [
       {
-        role: "separator",
-        name: "End of record actions",
+        role: "heading",
+        name: "Billing address",
         Specimen: () => (
-          <div className="flex items-center gap-1">
-            <Button variant="ghost" size="sm">
-              Assign
-            </Button>
-            <Separator orientation="vertical" aria-label="End of record actions" />
-            <Button variant="ghost" color="destructive" size="sm">
-              Archive
-            </Button>
+          <div className="flex w-48 flex-col gap-related text-sm">
+            <div className="flex flex-col gap-run">
+              <h3 className="font-medium">Billing address</h3>
+              <p>12 Harbour Street</p>
+            </div>
+            <Separator aria-hidden />
+            <div className="flex flex-col gap-run">
+              <h3 className="font-medium">Shipping address</h3>
+              <p>4 Depot Road</p>
+            </div>
           </div>
         ),
       },

@@ -1,5 +1,10 @@
 [
   {
+    "date": "2027-01-02",
+    "types": ["fixed:visual"],
+    "description": "Fixed: a horizontal margin on a horizontal separator insets or widens it, where the line shifted and overflowed before."
+  },
+  {
     "date": "2027-01-01",
     "types": ["added:api"],
     "description": "Added: a 1px horizontal or vertical line on Base UI Separator, with no margin."

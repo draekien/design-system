@@ -3,7 +3,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import * as React from "react"
 import { Button, type ButtonProps } from "@/components/button"
-import { Separator } from "@/components/separator"
+import { Separator, type SeparatorProps } from "@/components/separator"
 import { Tooltip, TooltipContent, TooltipShortcut, TooltipTrigger } from "@/components/tooltip"
 import { cn } from "@/lib/cn"
 
@@ -326,13 +326,12 @@ export function SelectionBarMenuItem({
 }
 
 /** Props for {@link SelectionBarMenuSeparator}. */
-export type SelectionBarMenuSeparatorProps = Omit<Menu.Separator.Props, "className"> &
-  Readonly<{ className?: string | undefined }>
+export type SelectionBarMenuSeparatorProps = SeparatorProps
 
 /** The line before the menu's destructive items. */
 export function SelectionBarMenuSeparator({
   className,
   ...props
 }: SelectionBarMenuSeparatorProps): React.ReactElement {
-  return <Menu.Separator className={cn("-mx-1 my-1 h-px bg-border", className)} {...props} />
+  return <Separator className={cn("-mx-1 my-1", className)} {...props} />
 }

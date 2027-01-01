@@ -18,6 +18,11 @@ function SeparatorAnatomy(): React.ReactElement {
   )
 }
 
+const across = {
+  value: "the container's width, less the line's side margins",
+  from: "w-(--separator-across)",
+}
+
 export const separatorSpecification: Specification = {
   configurations: [
     { setting: "Orientation", values: "`horizontal` by default, or `vertical`", unavailable: null },
@@ -30,7 +35,7 @@ export const separatorSpecification: Specification = {
         name: "Horizontal",
         details: [
           { label: "Thickness", ...px(1, "border-t") },
-          { label: "Length", value: "the container's width", from: "w-full" },
+          { label: "Length", ...across },
           { label: "Color", value: "border", from: "border-border" },
         ],
       },
@@ -50,7 +55,7 @@ export const separatorSpecification: Specification = {
     rows: [
       {
         name: "Horizontal",
-        cells: [px(1, "border-t"), { value: "the container's width", from: "w-full" }],
+        cells: [px(1, "border-t"), across],
       },
       { name: "Vertical", cells: [px(1, "border-l"), px(16, "h-4")] },
     ],
