@@ -1,5 +1,6 @@
 import { CardName, CardSubject } from "@workspace/registry/components/card.tsx"
 import { Entity, EntityMedia, EntityName } from "@workspace/registry/components/entity.tsx"
+import { InlineItem, InlineItemLabel } from "@workspace/registry/components/inline-item.tsx"
 import {
   List,
   ListRow,
@@ -16,7 +17,6 @@ import {
   PreviewCardContent,
   PreviewCardTrigger,
 } from "@workspace/registry/components/preview-card.tsx"
-import { Status, StatusMedia, StatusName } from "@workspace/registry/components/status.tsx"
 import { type ListInstance, useList, useListRow } from "@workspace/registry/hooks/use-list.ts"
 import {
   type Selection,
@@ -24,6 +24,7 @@ import {
   useSelectionCheckbox,
 } from "@workspace/registry/hooks/use-selection.ts"
 import * as React from "react"
+import { StatusDot } from "../lockups/shared/status-dot.tsx"
 
 const listRecords = [
   {
@@ -71,10 +72,10 @@ export function ListPreviewRow({
           <ListRowMedia>
             <PreviewCard>
               <PreviewCardTrigger>
-                <Status>
-                  <StatusMedia fill={record.fill} />
-                  <StatusName>{record.status}</StatusName>
-                </Status>
+                <InlineItem>
+                  <StatusDot fill={record.fill} />
+                  <InlineItemLabel>{record.status}</InlineItemLabel>
+                </InlineItem>
               </PreviewCardTrigger>
               <PreviewCardContent>
                 <CardSubject>

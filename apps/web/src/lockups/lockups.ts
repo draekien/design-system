@@ -32,7 +32,7 @@ export const comparisonTableLockup: Lockup = {
   components: [
     "table",
     "checkbox",
-    "status",
+    "inline-item",
     "meter",
     "card",
     "preview-card",
@@ -61,7 +61,7 @@ export const detailsPanelLockup: Lockup = {
   page: "/playground/lockups/details-panel",
   components: [
     "popover",
-    "bullet",
+    "inline-item",
     "avatar",
     "card",
     "preview-card",
@@ -106,7 +106,7 @@ export const recordCardLockup: Lockup = {
   group: "Cards",
   description: "For records the user compares side by side to pick one.",
   page: "/playground/lockups/record-card",
-  components: ["card", "status", "entity", "relative-time", "preview-card", "tooltip"].map(
+  components: ["card", "inline-item", "entity", "relative-time", "preview-card", "tooltip"].map(
     requireRegistryItem
   ),
 }
@@ -117,7 +117,7 @@ export const summaryCardLockup: Lockup = {
   group: "Cards",
   description: "For one record's key facts, read down one edge.",
   page: "/playground/lockups/summary-card",
-  components: ["card", "status", "entity", "preview-card"].map(requireRegistryItem),
+  components: ["card", "inline-item", "entity", "preview-card"].map(requireRegistryItem),
 }
 
 export const metricCardLockup: Lockup = {

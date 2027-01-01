@@ -16,9 +16,8 @@ describe("componentItems", () => {
     expect(componentItems.map((item) => item.name)).toEqual([
       "list",
       "table",
-      "status",
       "avatar",
-      "bullet",
+      "inline-item",
       "entity",
       "figure",
       "meter",
@@ -199,7 +198,7 @@ describe("registryItems", () => {
 })
 
 describe("installCommand", () => {
-  it.each(["tokens", "cn", "status"])(
+  it.each(["tokens", "cn", "inline-item"])(
     "installs %s alone, with tokens installed once beforehand",
     (name) => {
       expect(installCommand(name)).toBe(`pnpm dlx shadcn@latest add draekien/design-system/${name}`)

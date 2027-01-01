@@ -427,7 +427,7 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Confirm:** a button given `useConfirmAction` asks on its first press: its label reads Confirm and the verb, with any `ButtonAddon` beside it, and it keeps its variant and color: a filled destructive button mixes its fill 30% towards the foreground, and a ghost or outline button takes the `bg-state-active` tint; a second press acts, but a double-click or a held Enter does not. Esc or moving focus stops the asking, and so do 4 seconds when a pointer armed it; screen readers hear the question. A hold or confirm button is as wide as its longest label, so it never changes width. An icon-only button takes neither.
 
 ### Links
-- **Line:** a 1px bottom border, never `text-decoration`, in the text colour at 30% and full on hover, as the `inline` button draws it; `ButtonLink variant="inline"` draws it. A link with no line at rest (a card name, a person name, a header link) keeps a transparent border and draws it in full on hover. A navigation item, a row link and a bullet show hover with their tint or text colour, and draw no line. A `Chip` is never a link.
+- **Line:** a 1px bottom border, never `text-decoration`, in the text colour at 30% and full on hover, as the `inline` button draws it; `ButtonLink variant="inline"` draws it. A link with no line at rest (a card name, a person name, a header link) keeps a transparent border and draws it in full on hover. A navigation item, a row link and an inline item show hover with their tint or text colour, and draw no line. A `Chip` is never a link.
 - **Size:** as high as its text, with a 24px hit area, 44px on a coarse pointer.
 
 ### List row
@@ -486,9 +486,6 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Default:** a 24×24px slot that draws only the dot of a status or the circle of an entity; the name and description beside it are read by screen readers only.
 - **Icon:** one 16px Muted Ink icon centred in the 24×24px slot, with no fill behind it; its required `label` names it for screen readers.
 
-### Status
-- **Style:** a 10px dot with a `--status-media-ring` (1.5px) border, filled, half-filled or hollow by state, then the state's name, then an optional one-line description in Muted Ink that truncates before the name.
-
 ### Avatar
 - **Size:** 20px by default; 24px at size `lg`.
 - **Shape:** a circle for a person; a square with `{rounded.sm}` for a team.
@@ -500,13 +497,14 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Spread:** on hover, focus or open, the group's avatars after the first move 4px apart, animating `margin-inline-start` over `--transition-duration-quick` (150ms) with `--ease-out`; no animation under reduced motion.
 - **Trigger:** a group is the trigger of a popover that reaches the names it hides; as a button or link it takes `{rounded.sm}` and a focus ring, and is 44px high on a coarse pointer.
 
-### Bullet
-- **Size:** default draws a 12px label, 14px icons and 20px avatars, for metadata under a title; `lg` draws a 14px label, 16px icons and 24px avatars, for a details list.
-- **Order:** icons, an avatar group and the label are drawn in the order they are written; every icon is Muted Ink, the label inherits its colour and truncates before any icon.
-- **Height:** at least 24px (`--spacing-hit-min`); 44px (`--spacing-hit-coarse`) on a coarse pointer when it is a button or link.
-- **Tint:** a button or link tints Ink at 4% on hover and 7% while its popup is open, on a `{rounded.sm}` layer that extends 4px past each side, so its first icon lines up with a bullet that opens nothing; a hover card trigger draws no tint.
+### Inline item
+- **Size:** `sm` draws a 12px label, 14px icons and 20px avatars, for metadata under a title; `md` draws a 14px label, 16px icons and 24px avatars, for a details list; with no size it takes the surrounding text's size.
+- **Order:** media, the label and the addon are drawn in the order they are written; icons are Muted Ink, the label inherits its colour, and the addon is Muted Ink and truncates before the label.
+- **State:** a state is a 10px dot with a `--status-media-ring` (1.5px) border in the media, filled, half-filled or hollow by state, then the state's name, then an optional addon.
+- **Height:** a sized item, button or link is at least 24px (`--spacing-hit-min`); 44px (`--spacing-hit-coarse`) on a coarse pointer when it is a button or link.
+- **Tint:** a button or link tints Ink at 4% on hover and 7% while its popup is open, on a `{rounded.sm}` layer that extends 4px past each side, so its first icon lines up with an item that opens nothing; a hover card trigger draws no tint.
 - **Focus:** a 2px Ink outline on the same extended layer.
-- **Screen readers:** an icon that adds meaning, such as restricted or opens in a new tab, carries that word through `BulletMedia`'s `label`; every other icon is hidden from them.
+- **Screen readers:** media that adds meaning, such as restricted or opens in a new tab, carries that word through `InlineItemMedia`'s `label`; all other media is hidden from them.
 
 ### Chip
 - **Style:** one value of a property that holds several, such as a record's label: its word in 12px regular Ink in a 24px (`{spacing.hit-min}`) pill with one 1px Hairline border, `{rounded.full}` and 8px side padding (4px on the left when it starts with an Avatar), or `{rounded.sm}` (6px) corners with `shape="badge"`; no fill and no colour. The word truncates when the chip is narrower than it.

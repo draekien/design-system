@@ -2,7 +2,7 @@ import { Collapsible } from "@base-ui/react/collapsible"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import * as React from "react"
-import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet"
+import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item"
 import { cn } from "@/lib/cn"
 import { type ArtCover, type ArtTone, artCover } from "@/lib/generated-art"
 
@@ -712,12 +712,12 @@ export type CardFactProps = Omit<useRender.ComponentProps<"div">, "children"> & 
   /**
    * In a row, a narrow card abbreviates a fact marked `"abbreviate"` or `"hide"`, and a narrower one
    * drops a fact marked `"hide"`; the record's page still shows it. Plain text abbreviates only with
-   * `data-abbreviation` on its long and short forms; status, entity, figure and relative time have it.
+   * `data-abbreviation` on its long and short forms; inline item, entity, figure and relative time have it.
    */
   narrow?: keyof typeof narrowClass
   /** In `bullets`, the icon before the value. */
   icon?: React.ReactNode
-  /** One status, entity, figure or relative time, or text. */
+  /** One inline item, entity, figure or relative time, or text. */
   children: React.ReactNode
 }
 
@@ -734,10 +734,10 @@ export function CardFact({
   const layout = React.use(FactsLayoutContext)
   const value =
     layout === "bullets" ? (
-      <Bullet size="lg">
-        {icon === undefined ? null : <BulletMedia>{icon}</BulletMedia>}
-        <BulletLabel>{children}</BulletLabel>
-      </Bullet>
+      <InlineItem size="md">
+        {icon === undefined ? null : <InlineItemMedia>{icon}</InlineItemMedia>}
+        <InlineItemLabel>{children}</InlineItemLabel>
+      </InlineItem>
     ) : typeof children === "string" ? (
       <span className="truncate">{children}</span>
     ) : (

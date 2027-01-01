@@ -12,9 +12,9 @@ describe("recordListLockup", () => {
       "kbd",
       "card",
       "entity",
+      "inline-item",
       "preview-card",
       "relative-time",
-      "status",
     ])
   })
 })

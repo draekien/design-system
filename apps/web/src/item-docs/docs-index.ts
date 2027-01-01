@@ -1,5 +1,4 @@
 import { avatarDocs } from "./avatar/avatar.docs.ts"
-import { bulletDocs } from "./bullet/bullet.docs.ts"
 import { buttonDocs } from "./button/button.docs.ts"
 import { cardDocs } from "./card/card.docs.ts"
 import { checkboxDocs } from "./checkbox/checkbox.docs.ts"
@@ -8,6 +7,7 @@ import { cnDocs } from "./cn/cn.docs.ts"
 import { entityDocs } from "./entity/entity.docs.ts"
 import { figureDocs } from "./figure/figure.docs.ts"
 import { generatedArtDocs } from "./generated-art/generated-art.docs.ts"
+import { inlineItemDocs } from "./inline-item/inline-item.docs.ts"
 import type { ItemDocs } from "./item-docs.ts"
 import { kbdDocs } from "./kbd/kbd.docs.ts"
 import { labelDocs } from "./label/label.docs.ts"
@@ -20,7 +20,6 @@ import { relativeTimeDocs } from "./relative-time/relative-time.docs.ts"
 import { selectionBarDocs } from "./selection-bar/selection-bar.docs.ts"
 import { separatorDocs } from "./separator/separator.docs.ts"
 import { spinnerDocs } from "./spinner/spinner.docs.ts"
-import { statusDocs } from "./status/status.docs.ts"
 import { switchDocs } from "./switch/switch.docs.ts"
 import { tableDocs } from "./table/table.docs.ts"
 import { tabsDocs } from "./tabs/tabs.docs.ts"
@@ -43,7 +42,7 @@ import { useTreegridDocs } from "./use-treegrid/use-treegrid.docs.ts"
 
 export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   avatar: avatarDocs,
-  bullet: bulletDocs,
+  "inline-item": inlineItemDocs,
   button: buttonDocs,
   card: cardDocs,
   checkbox: checkboxDocs,
@@ -64,7 +63,6 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   "relative-time": relativeTimeDocs,
   "selection-bar": selectionBarDocs,
   spinner: spinnerDocs,
-  status: statusDocs,
   switch: switchDocs,
   table: tableDocs,
   toast: toastDocs,

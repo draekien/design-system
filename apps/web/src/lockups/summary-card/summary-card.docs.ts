@@ -20,7 +20,7 @@ export const summaryCardDocs: LockupDocs = {
   CardSubject,
 } from "@/components/card"
 import { Entity, EntityMedia, EntityName } from "@/components/entity"
-import { Status, StatusMedia, StatusName } from "@/components/status"`,
+import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item"`,
     code: `<Card render={<section aria-label="Quarterly access review properties" />}>
   <CardSubject>
     <CardId>REC-104</CardId>
@@ -28,10 +28,12 @@ import { Status, StatusMedia, StatusName } from "@/components/status"`,
   </CardSubject>
   <CardFacts layout="labelled">
     <CardFact label="Status">
-      <Status>
-        <StatusMedia fill="half" />
-        <StatusName>In review</StatusName>
-      </Status>
+      <InlineItem>
+        <InlineItemMedia className="size-2.5 text-current">
+          <span className="size-2.5 rounded-full border-(length:--status-media-ring) border-current bg-[linear-gradient(90deg,currentColor_50%,transparent_50%)]" />
+        </InlineItemMedia>
+        <InlineItemLabel>In review</InlineItemLabel>
+      </InlineItem>
     </CardFact>
     <CardFact label="Assignee">
       <Entity>

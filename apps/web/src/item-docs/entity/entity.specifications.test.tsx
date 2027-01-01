@@ -20,13 +20,21 @@ function drawn() {
 
 describe("entity specifications", () => {
   it("lists only classes the registry source holds", () => {
-    const source = registrySource("components/entity.tsx", "components/avatar.tsx")
+    const source = registrySource(
+      "components/entity.tsx",
+      "components/inline-item.tsx",
+      "components/avatar.tsx"
+    )
 
     expect(missingClasses(sourcedClasses(entitySpecification), source)).toEqual([])
   })
 
   it("lists each state's source strings", () => {
-    const source = registrySource("components/entity.tsx", "components/list.tsx")
+    const source = registrySource(
+      "components/entity.tsx",
+      "components/inline-item.tsx",
+      "components/list.tsx"
+    )
     for (const { from } of entityStates) {
       for (const text of from) {
         expect(source).toContain(text)

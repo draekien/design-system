@@ -12,8 +12,8 @@ import {
   CardSubject,
 } from "@/components/card.tsx"
 import { Entity, EntityMedia, EntityName } from "@/components/entity.tsx"
+import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
-import { Status, StatusMedia, StatusName } from "@/components/status.tsx"
 
 export function CardLabelled(): React.ReactElement {
   return (
@@ -26,10 +26,12 @@ export function CardLabelled(): React.ReactElement {
           </CardName>
         </CardSubject>
         <CardAside>
-          <Status>
-            <StatusMedia fill="full" />
-            <StatusName>Done</StatusName>
-          </Status>
+          <InlineItem>
+            <InlineItemMedia className="size-2.5 text-current">
+              <span className="size-2.5 rounded-full border-(length:--status-media-ring) border-current bg-current" />
+            </InlineItemMedia>
+            <InlineItemLabel>Done</InlineItemLabel>
+          </InlineItem>
         </CardAside>
         <CardFacts layout="labelled">
           <CardFact label="Owner">

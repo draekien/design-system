@@ -1,5 +1,6 @@
 import * as React from "react"
 import { CardName, CardSubject } from "@/components/card.tsx"
+import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item.tsx"
 import {
   List,
   ListGroup,
@@ -18,10 +19,16 @@ import {
   ListRowSubject,
 } from "@/components/list.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
-import { Status, StatusMedia, StatusName } from "@/components/status.tsx"
 import { useExpansion } from "@/hooks/use-expansion.ts"
 import { type ListInstance, useList, useListGroup, useListRow } from "@/hooks/use-list.ts"
 import { type Selection, useSelection, useSelectionCheckbox } from "@/hooks/use-selection.ts"
+import { cn } from "@/lib/cn.ts"
+
+const dotFill = {
+  none: "border-dashed text-muted-foreground",
+  half: "bg-[linear-gradient(90deg,currentColor_50%,transparent_50%)]",
+  full: "bg-current",
+} as const
 
 type Group = {
   value: string
@@ -121,10 +128,17 @@ function RecordGroup({
         />
         <ListGroupTrigger {...triggerProps}>
           <ListGroupName>
-            <Status>
-              <StatusMedia fill={group.fill} />
-              <StatusName>{group.name}</StatusName>
-            </Status>
+            <InlineItem>
+              <InlineItemMedia className="size-2.5 text-current">
+                <span
+                  className={cn(
+                    "size-2.5 rounded-full border-(length:--status-media-ring) border-current",
+                    dotFill[group.fill]
+                  )}
+                />
+              </InlineItemMedia>
+              <InlineItemLabel>{group.name}</InlineItemLabel>
+            </InlineItem>
           </ListGroupName>
           <ListGroupCount>{group.records.length}</ListGroupCount>
         </ListGroupTrigger>
@@ -169,10 +183,17 @@ function RecordRow({
           <ListRowMedia>
             <PreviewCard>
               <PreviewCardTrigger>
-                <Status>
-                  <StatusMedia fill={group.fill} />
-                  <StatusName>{group.name}</StatusName>
-                </Status>
+                <InlineItem>
+                  <InlineItemMedia className="size-2.5 text-current">
+                    <span
+                      className={cn(
+                        "size-2.5 rounded-full border-(length:--status-media-ring) border-current",
+                        dotFill[group.fill]
+                      )}
+                    />
+                  </InlineItemMedia>
+                  <InlineItemLabel>{group.name}</InlineItemLabel>
+                </InlineItem>
               </PreviewCardTrigger>
               <PreviewCardContent>
                 <CardSubject>

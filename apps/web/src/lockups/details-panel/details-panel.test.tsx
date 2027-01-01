@@ -1,11 +1,11 @@
 import { render, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
-import { BulletReadonly } from "./details-panel.readonly.example.tsx"
+import { DetailsReadonly } from "./details-panel.readonly.example.tsx"
 import { DetailsPanel } from "./details-panel.tsx"
 
 const cases = [
-  ["read-only example", () => <BulletReadonly />],
+  ["read-only example", () => <DetailsReadonly />],
   ["details panel", () => <DetailsPanel state="no-permission" />],
 ] as const
 
@@ -34,7 +34,7 @@ describe("the sentence saying who can change the priority", () => {
   it("renders the owner's chip without a console error", () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => undefined)
 
-    render(<BulletReadonly />)
+    render(<DetailsReadonly />)
 
     expect(error).not.toHaveBeenCalled()
     error.mockRestore()
@@ -42,7 +42,7 @@ describe("the sentence saying who can change the priority", () => {
 
   it("moves keyboard focus to the card, so no tooltip opens over it", async () => {
     const user = userEvent.setup()
-    render(<BulletReadonly />)
+    render(<DetailsReadonly />)
 
     screen.getByRole("button", { name: "Mira Okafor" }).focus()
     await user.keyboard("{Enter}")

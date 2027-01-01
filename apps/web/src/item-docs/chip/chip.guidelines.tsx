@@ -1,6 +1,7 @@
 import { Button } from "@/components/button.tsx"
 import { ChipMore } from "@/components/chip.tsx"
-import { Status, StatusMedia, StatusName } from "@/components/status.tsx"
+import { InlineItem, InlineItemLabel } from "@/components/inline-item.tsx"
+import { StatusDot } from "../../lockups/shared/status-dot.tsx"
 import { Row } from "../button/button-parts.guidelines.tsx"
 import type { Guidelines } from "../guideline.ts"
 import { ChipRemovable } from "./chip.removable.example.tsx"
@@ -19,7 +20,7 @@ export const chipGuidelines: Guidelines = [
   {
     id: "when-to-use",
     title: "When to use",
-    body: "Use a chip for one value of a property that holds several, such as a record's labels. For the state a record is in, use a status.",
+    body: "Use a chip for one value of a property that holds several, such as a record's labels. For the state a record is in, use an inline item.",
     options: [],
     examples: [
       {
@@ -34,12 +35,12 @@ export const chipGuidelines: Guidelines = [
       },
       {
         verdict: "do",
-        caption: "Show a record's one state as a status.",
+        caption: "Show a record's one state as an inline item.",
         Specimen: () => (
-          <Status>
-            <StatusMedia fill="half" />
-            <StatusName>In review</StatusName>
-          </Status>
+          <InlineItem>
+            <StatusDot fill="half" />
+            <InlineItemLabel>In review</InlineItemLabel>
+          </InlineItem>
         ),
       },
       {

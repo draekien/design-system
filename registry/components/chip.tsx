@@ -3,6 +3,7 @@ import { useRender } from "@base-ui/react/use-render"
 import { cva } from "class-variance-authority"
 import type * as React from "react"
 import { CardName, CardSubject } from "@/components/card"
+import { InlineItemMedia, inlineItemLabelClass } from "@/components/inline-item"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"
 import { cn } from "@/lib/cn"
@@ -68,7 +69,7 @@ export function ChipName({
     defaultTagName: "span",
     render,
     state: { slot: "chip-name" },
-    props: mergeProps<"span">({ className: cn("min-w-0 truncate", className) }, props),
+    props: mergeProps<"span">({ className: cn(inlineItemLabelClass, className) }, props),
   })
 }
 
@@ -77,25 +78,19 @@ export function ChipName({
  * the name says what the value is. Never a color dot alone.
  */
 export function ChipMedia({
-  render,
   className,
   ...props
 }: useRender.ComponentProps<"span">): React.ReactElement {
-  return useRender({
-    defaultTagName: "span",
-    render,
-    state: { slot: "chip-media" },
-    props: mergeProps<"span">(
-      {
-        "aria-hidden": true,
-        className: cn(
-          "flex size-3.5 shrink-0 items-center justify-center text-muted-foreground has-data-[slot=avatar]:size-4 *:data-[slot=avatar]:[--avatar-size:--spacing(4)] [&_svg]:size-full",
-          className
-        ),
-      },
-      props
-    ),
-  })
+  return (
+    <InlineItemMedia
+      data-slot="chip-media"
+      className={cn(
+        "has-data-[slot=avatar]:size-4 *:data-[slot=avatar]:[--avatar-size:--spacing(4)]",
+        className
+      )}
+      {...props}
+    />
+  )
 }
 
 /** Props for {@link ChipSegment}. */

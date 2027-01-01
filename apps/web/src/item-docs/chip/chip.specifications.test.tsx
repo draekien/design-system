@@ -16,7 +16,7 @@ import {
   ValueChip,
 } from "./chip-parts.specifications.tsx"
 
-const source = registrySource("components/chip.tsx")
+const source = registrySource("components/chip.tsx", "components/inline-item.tsx")
 
 const unprefixed = source.replace(/[^\s"'`]*:(?=[a-z-])/g, "")
 

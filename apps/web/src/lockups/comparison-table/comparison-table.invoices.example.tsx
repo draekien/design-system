@@ -1,8 +1,8 @@
 import * as React from "react"
 import { CardDescription, CardName, CardSubject } from "@/components/card.tsx"
+import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item.tsx"
 import { Kbd, KbdArrowDown, KbdArrowLeft, KbdArrowRight, KbdArrowUp } from "@/components/kbd.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
-import { Status, StatusMedia, StatusName } from "@/components/status.tsx"
 import {
   Table,
   TableBody,
@@ -34,6 +34,13 @@ import {
   useTreegridRow,
   useTreegridSortButton,
 } from "@/hooks/use-treegrid.ts"
+import { cn } from "@/lib/cn.ts"
+
+const dotFill = {
+  none: "border-dashed text-muted-foreground",
+  half: "bg-[linear-gradient(90deg,currentColor_50%,transparent_50%)]",
+  full: "bg-current",
+} as const
 
 const groups = [
   {
@@ -165,12 +172,19 @@ function GroupRows({
           <TableRowExpand {...row.expandProps} />
         </TableCell>
         <TableHead className="font-medium">
-          <Status>
-            <StatusMedia fill={group.fill} />
-            <StatusName>
+          <InlineItem>
+            <InlineItemMedia className="size-2.5 text-current">
+              <span
+                className={cn(
+                  "size-2.5 rounded-full border-(length:--status-media-ring) border-current",
+                  dotFill[group.fill]
+                )}
+              />
+            </InlineItemMedia>
+            <InlineItemLabel>
               {group.status} · {invoices.length}
-            </StatusName>
-          </Status>
+            </InlineItemLabel>
+          </InlineItem>
         </TableHead>
         <TableCell align="end">
           {aud.format(invoices.reduce((sum, invoice) => sum + invoice.amount, 0))}

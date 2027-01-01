@@ -33,7 +33,7 @@ describe("listCode", () => {
     expect(code).toContain("<ListGroupCount>{group.records.length}</ListGroupCount>")
     expect(code).toContain('<ListGroupAdd label="Add" onClick={() => onAdd(group.value)} />')
     expect(code).toContain("{group.records.map((record) => (")
-    expect(code).toContain('from "@/components/status"')
+    expect(code).toContain('from "@/components/inline-item"')
   })
 
   it("puts the row's status before its ID", () => {

@@ -12,8 +12,8 @@ import {
   CardSubject,
 } from "@/components/card.tsx"
 import { Entity, EntityMedia, EntityName } from "@/components/entity.tsx"
+import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
-import { Status, StatusMedia, StatusName } from "@/components/status.tsx"
 
 export function CardTray(): React.ReactElement {
   return (
@@ -30,10 +30,12 @@ export function CardTray(): React.ReactElement {
         </CardSubject>
         <CardFacts layout="labelled" className="px-3 py-2">
           <CardFact label="Status">
-            <Status>
-              <StatusMedia fill="half" />
-              <StatusName>In review</StatusName>
-            </Status>
+            <InlineItem>
+              <InlineItemMedia className="size-2.5 text-current">
+                <span className="size-2.5 rounded-full border-(length:--status-media-ring) border-current bg-[linear-gradient(90deg,currentColor_50%,transparent_50%)]" />
+              </InlineItemMedia>
+              <InlineItemLabel>In review</InlineItemLabel>
+            </InlineItem>
           </CardFact>
           <CardFact label="Owner">
             <PreviewCard>

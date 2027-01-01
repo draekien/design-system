@@ -3,11 +3,12 @@ import { sampleRecords } from "@workspace/fixtures/records.ts"
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react"
 import * as React from "react"
 import { ButtonLink } from "@/components/button.tsx"
-import { Status, StatusMedia, StatusName } from "@/components/status.tsx"
+import { InlineItem, InlineItemLabel } from "@/components/inline-item.tsx"
 import { cn } from "@/lib/cn.ts"
 import { DocsLink } from "./agent-actions.tsx"
 import { ListLockup } from "./lockups/record-list/record-list.tsx"
 import { groupItems, recordsDataset } from "./lockups/shared/datasets.tsx"
+import { StatusDot } from "./lockups/shared/status-dot.tsx"
 import { installSectionId } from "./site.ts"
 
 const rules = [
@@ -193,10 +194,10 @@ function Unruled({ step, isReduced }: { step: number; isReduced: boolean }): Rea
                 transition={transition}
                 className="flex h-10 items-center gap-related px-3 text-sm"
               >
-                <Status>
-                  <StatusMedia fill={group.fill} />
-                  <StatusName>{group.name}</StatusName>
-                </Status>
+                <InlineItem>
+                  <StatusDot fill={group.fill} />
+                  <InlineItemLabel>{group.name}</InlineItemLabel>
+                </InlineItem>
                 <span className="text-muted-foreground text-xs">{count}</span>
               </motion.li>
             ) : null}
@@ -212,9 +213,9 @@ function Unruled({ step, isReduced }: { step: number; isReduced: boolean }): Rea
               )}
             >
               {isGrouped ? (
-                <Status>
-                  <StatusMedia fill={group.fill} />
-                </Status>
+                <InlineItem>
+                  <StatusDot fill={group.fill} />
+                </InlineItem>
               ) : null}
               <motion.span
                 layout="position"

@@ -1,7 +1,6 @@
-import { bulletDocs } from "../../item-docs/bullet/bullet.docs.ts"
 import { type LockupDocs, requireSource } from "../../item-docs/item-docs.ts"
-import { BulletDetails } from "./details-panel.details.example.tsx"
-import { BulletReadonly } from "./details-panel.readonly.example.tsx"
+import { DetailsExample } from "./details-panel.details.example.tsx"
+import { DetailsReadonly } from "./details-panel.readonly.example.tsx"
 
 const sources = import.meta.glob<string>("./details-panel.{details,readonly}.example.tsx", {
   query: "?raw",
@@ -13,29 +12,37 @@ export const detailsPanelLockupDocs: LockupDocs = {
   kind: "lockup",
   usage: {
     imports: `import { Menu } from "@base-ui/react/menu"
-import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet"`,
+import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item"`,
     code: `<dl>
   <dt>Priority</dt>
   <dd>
     <Menu.Root>
-      <Bullet size="lg" render={<Menu.Trigger aria-label={\`Change priority, now \${priority}\`} />}>
-        <BulletMedia>
+      <InlineItem size="md" render={<Menu.Trigger aria-label={\`Change priority, now \${priority}\`} />}>
+        <InlineItemMedia>
           <FlagIcon />
-        </BulletMedia>
-        <BulletLabel>{priority}</BulletLabel>
-      </Bullet>
+        </InlineItemMedia>
+        <InlineItemLabel>{priority}</InlineItemLabel>
+      </InlineItem>
       <Menu.Portal>…the priorities, the current one ticked…</Menu.Portal>
     </Menu.Root>
   </dd>
 </dl>`,
     description:
-      "Name each fact's property beside its bullet; render the bullet as the trigger of what it opens. A caller who cannot change a value sees a bullet that opens nothing and a note naming who can.",
+      "Name each fact's property beside its inline item; render the item as the trigger of what it opens. A caller who cannot change a value sees an item that opens nothing and a note naming who can.",
   },
   composition: {
     name: "DetailsPanel",
     item: null,
     children: [
-      { ...bulletDocs.composition, item: "bullet" },
+      {
+        name: "InlineItem",
+        item: "inline-item",
+        children: [
+          { name: "InlineItemMedia", item: null, children: [] },
+          { name: "AvatarGroup", item: "avatar", children: [] },
+          { name: "InlineItemLabel", item: null, children: [] },
+        ],
+      },
       { name: "PreviewCard", item: "preview-card", children: [] },
     ],
   },
@@ -45,14 +52,14 @@ import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet"`,
       title: "Details panel",
       description:
         "Use when a fact opens more about itself, links elsewhere or only states a value.",
-      Preview: BulletDetails,
+      Preview: DetailsExample,
       source: requireSource(sources, "./details-panel.details.example.tsx"),
     },
     {
       name: "details-panel-readonly",
       title: "Read only",
       description: "Use when the caller may read a fact but not change it.",
-      Preview: BulletReadonly,
+      Preview: DetailsReadonly,
       source: requireSource(sources, "./details-panel.readonly.example.tsx"),
     },
   ],

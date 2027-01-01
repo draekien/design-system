@@ -850,30 +850,6 @@
       }
     },
     {
-      "name": "status",
-      "type": "registry:ui",
-      "title": "Status",
-      "description": "A state shown as a shape-coded dot and its name, with an optional line of detail.",
-      "dependencies": [
-        "@base-ui/react@1.10.0"
-      ],
-      "registryDependencies": [
-        "draekien/design-system/tokens",
-        "draekien/design-system/cn"
-      ],
-      "files": [
-        {
-          "path": "components/status.tsx",
-          "type": "registry:ui",
-          "target": "@components/status.tsx"
-        }
-      ],
-      "docs": "Install tokens first. Compose StatusMedia, StatusName, then an optional StatusDescription. StatusMedia is hidden from screen readers, so StatusName must state the state. Playground: https://design-system.wpei.me/playground/components/status",
-      "meta": {
-        "critiqued": null
-      }
-    },
-    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
@@ -899,12 +875,13 @@
       }
     },
     {
-      "name": "bullet",
+      "name": "inline-item",
       "type": "registry:ui",
-      "title": "Bullet",
-      "description": "One fact on one line, an icon or avatar beside a label, that can render as the trigger or link that opens more.",
+      "title": "Inline item",
+      "description": "One line of media, label and muted addon, on its own or as the trigger or link that opens more.",
       "dependencies": [
-        "@base-ui/react@1.10.0"
+        "@base-ui/react@1.10.0",
+        "class-variance-authority@0.7.1"
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
@@ -912,14 +889,14 @@
       ],
       "files": [
         {
-          "path": "components/bullet.tsx",
+          "path": "components/inline-item.tsx",
           "type": "registry:ui",
-          "target": "@components/bullet.tsx"
+          "target": "@components/inline-item.tsx"
         }
       ],
-      "docs": "Install tokens first. Compose Bullet holding BulletMedia, an Avatar or AvatarGroup, and a BulletLabel, in drawing order. Pass BulletMedia a label when the icon adds meaning, such as \", restricted\". Render Bullet as a trigger or link to open something. Playground: https://design-system.wpei.me/playground/components/bullet",
+      "docs": "Install tokens first. Compose InlineItem holding InlineItemMedia, InlineItemLabel and an optional InlineItemAddon, in drawing order. Media is hidden from screen readers unless it has a label, such as \", restricted\", so the item's label must state its value. Render InlineItem as a trigger or link to open something. Playground: https://design-system.wpei.me/playground/components/inline-item",
       "meta": {
-        "critiqued": "2026-12-31"
+        "critiqued": "2027-01-02"
       }
     },
     {
@@ -933,6 +910,7 @@
       "registryDependencies": [
         "draekien/design-system/tokens",
         "draekien/design-system/cn",
+        "draekien/design-system/inline-item",
         "draekien/design-system/avatar"
       ],
       "files": [
@@ -1104,7 +1082,7 @@
       "registryDependencies": [
         "draekien/design-system/tokens",
         "draekien/design-system/cn",
-        "draekien/design-system/bullet",
+        "draekien/design-system/inline-item",
         "draekien/design-system/generated-art"
       ],
       "files": [
@@ -1232,6 +1210,7 @@
       "registryDependencies": [
         "draekien/design-system/tokens",
         "draekien/design-system/cn",
+        "draekien/design-system/inline-item",
         "draekien/design-system/card",
         "draekien/design-system/preview-card",
         "draekien/design-system/tooltip"

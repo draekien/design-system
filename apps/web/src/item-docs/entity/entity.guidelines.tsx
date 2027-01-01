@@ -1,9 +1,9 @@
 import { File02Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type * as React from "react"
-import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet.tsx"
 import { CardFact, CardFacts, CardName, CardSubject } from "@/components/card.tsx"
 import { Entity, EntityMedia } from "@/components/entity.tsx"
+import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
 import { cn } from "@/lib/cn.ts"
 import { entityNameLine } from "../../lockups/shared/lockup.styles.ts"
@@ -52,14 +52,14 @@ export const entityGuidelines: Guidelines = [
       },
       {
         verdict: "do",
-        caption: "Name a document or other thing with a bullet.",
+        caption: "Name a document or other thing with an inline item.",
         Specimen: () => (
-          <Bullet size="lg">
-            <BulletMedia>
+          <InlineItem size="md">
+            <InlineItemMedia>
               <HugeiconsIcon icon={File02Icon} />
-            </BulletMedia>
-            <BulletLabel>Retention policy</BulletLabel>
-          </Bullet>
+            </InlineItemMedia>
+            <InlineItemLabel>Retention policy</InlineItemLabel>
+          </InlineItem>
         ),
       },
     ],

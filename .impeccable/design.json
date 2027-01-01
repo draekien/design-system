@@ -369,14 +369,6 @@
       "css": ".ds-preview-card { width: 240px; padding: 12px; display: grid; gap: 8px; border-radius: var(--radius-lg, var(--radius)); box-shadow: inset 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / 0.05), 0 10px 28px -8px rgb(0 0 0 / 0.18); background: var(--popover); color: var(--popover-foreground); font: 400 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-preview-card strong { font-weight: 500; } .ds-preview-card p { margin: 0; font-size: 0.75rem; color: var(--muted-foreground); } .ds-preview-card footer { display: flex; min-height: 24px; align-items: center; font-size: 0.75rem; color: var(--muted-foreground); }"
     },
     {
-      "name": "Status",
-      "kind": "chip",
-      "refersTo": "status",
-      "description": "A state as a shape and a name, readable in greyscale.",
-      "html": "<span class=\"ds-status\"><span class=\"ds-status-dot\"></span>Paid</span>",
-      "css": ".ds-status { display: inline-flex; align-items: center; gap: 8px; color: var(--foreground); font: 400 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-status-dot { width: 10px; height: 10px; border-radius: 9999px; border: 1.5px solid currentColor; background: currentColor; }"
-    },
-    {
       "name": "Avatar",
       "kind": "custom",
       "refersTo": "avatar",
@@ -385,12 +377,12 @@
       "css": ".ds-avatar-group { display: inline-flex; align-items: center; } .ds-avatar { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; overflow: hidden; border-radius: 9999px; background: var(--muted); color: var(--muted-foreground); box-shadow: 0 0 0 2px var(--background); font: 500 0.625rem/1.4 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; text-transform: uppercase; transition: margin-inline-start 150ms cubic-bezier(0, 0, 0.2, 1); } .ds-avatar:not(:first-child) { margin-inline-start: -10px; } .ds-avatar-group:hover .ds-avatar:not(:first-child) { margin-inline-start: 4px; } @media (prefers-reduced-motion: reduce) { .ds-avatar { transition: none; } }"
     },
     {
-      "name": "Bullet",
+      "name": "Inline item",
       "kind": "custom",
-      "refersTo": "bullet",
-      "description": "One fact on one line, at least 24px high: muted 14px icons, 20px avatars and a 12px label by default, 16px, 24px and 14px at size lg, drawn in the order they are written; the label truncates first. As a button or link it tints Ink at 4% on hover and 7% while open on a --radius-sm layer 4px wider on each side, and is 44px high on a coarse pointer.",
-      "html": "<span class=\"ds-bullet\"><svg class=\"ds-bullet-media\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 2v12M3 3h8l-2 3 2 3H3\" fill=\"none\" stroke=\"currentColor\"/></svg><span class=\"ds-bullet-label\">High</span></span>",
-      "css": ".ds-bullet { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 24px; font: 400 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-bullet-media { width: 16px; height: 16px; flex-shrink: 0; color: var(--muted-foreground); } .ds-bullet-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }"
+      "refersTo": "inline-item",
+      "description": "One line of media, label and muted addon: a 10px state dot or a 16px icon beside a value. As a button or link it tints Ink at 4% on hover and 7% while open on a --radius-sm layer 4px wider on each side, and is 44px high on a coarse pointer.",
+      "html": "<span class=\"ds-inline-item\"><svg class=\"ds-inline-item-media\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 2v12M3 3h8l-2 3 2 3H3\" fill=\"none\" stroke=\"currentColor\"/></svg><span class=\"ds-inline-item-label\">High</span></span>",
+      "css": ".ds-inline-item { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 24px; font: 400 0.875rem/1.43 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-inline-item-media { width: 16px; height: 16px; flex-shrink: 0; color: var(--muted-foreground); } .ds-inline-item-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }"
     },
     {
       "name": "Chip",
@@ -593,6 +585,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "2e5731e4ffb63ac8e08a2a23726db628e53c7aea93dca298e77cd0cb72bd21eb"
+    "digest": "5a261881358b94d82875557b55389d83791ddae58ac86bd5e4667de51798bcac"
   }
 }

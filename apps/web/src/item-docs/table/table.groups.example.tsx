@@ -1,5 +1,5 @@
 import type * as React from "react"
-import { Status, StatusMedia, StatusName } from "@/components/status.tsx"
+import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item.tsx"
 import {
   Table,
   TableBody,
@@ -27,6 +27,13 @@ import {
   useTreegridGroupRow,
   useTreegridRow,
 } from "@/hooks/use-treegrid.ts"
+import { cn } from "@/lib/cn.ts"
+
+const dotFill = {
+  none: "border-dashed text-muted-foreground",
+  half: "bg-[linear-gradient(90deg,currentColor_50%,transparent_50%)]",
+  full: "bg-current",
+} as const
 
 const groups = [
   {
@@ -87,10 +94,17 @@ function GroupRows({ grid, group }: { grid: Treegrid; group: Group }): React.Rea
           <TableRowExpand {...row.expandProps} />
         </TableCell>
         <TableHead className="font-medium">
-          <Status>
-            <StatusMedia fill={group.fill} />
-            <StatusName>{group.status}</StatusName>
-          </Status>
+          <InlineItem>
+            <InlineItemMedia className="size-2.5 text-current">
+              <span
+                className={cn(
+                  "size-2.5 rounded-full border-(length:--status-media-ring) border-current",
+                  dotFill[group.fill]
+                )}
+              />
+            </InlineItemMedia>
+            <InlineItemLabel>{group.status}</InlineItemLabel>
+          </InlineItem>
         </TableHead>
         <TableCell align="end" className="pr-3">
           {group.total}
