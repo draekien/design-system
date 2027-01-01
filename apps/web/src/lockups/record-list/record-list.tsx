@@ -85,12 +85,17 @@ export function ListLockup<TItem>({
   const expansion = useExpansion({
     defaultExpandedValues: dataset.groups.map((group) => group.value),
   })
-  const list = useList({ selection, peek, expansion })
-  const [openValue, setOpenValue] = React.useState<string | null>(null)
   const [added, setAdded] = React.useState<ReadonlyArray<TItem>>([])
+  const allItems = [...added, ...items]
+  const list = useList({
+    selection,
+    peek,
+    expansion,
+    selectableValues: hidden.has("select") ? undefined : allItems.map(dataset.value),
+  })
+  const [openValue, setOpenValue] = React.useState<string | null>(null)
   const hintId = React.useId()
   const peekId = React.useId()
-  const allItems = [...added, ...items]
   const groups = groupItems(dataset, allItems)
   const opened = allItems.find((item) => dataset.value(item) === openValue) ?? null
 
@@ -499,6 +504,8 @@ export function ListFooter<TItem>({
   anchor?: number
   onClearSelection: () => void
 }) {
+  const hasSelection = selectedCount > 0
+
   return (
     <div
       data-anchor={anchor}
@@ -508,14 +515,14 @@ export function ListFooter<TItem>({
       )}
     >
       <FooterMessage dataset={dataset} state={state} count={count} />
-      {selectedCount > 0 && (
-        <span className="flex items-center gap-2 text-foreground">
-          {selectedCount} selected
+      <span className={hasSelection ? "flex items-center gap-2 text-foreground" : "sr-only"}>
+        <span role="status">{hasSelection ? `${selectedCount} selected` : null}</span>
+        {hasSelection && (
           <Button variant="inline" onClick={onClearSelection}>
             Clear selection
           </Button>
-        </span>
-      )}
+        )}
+      </span>
       <span
         id={hintId}
         className={cn("ml-auto pointer-coarse:hidden", state === "loading" && "invisible")}

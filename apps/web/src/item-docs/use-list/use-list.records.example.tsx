@@ -28,7 +28,7 @@ const records = [
 export function UseListRecords(): React.ReactElement {
   const selection = useSelection()
   const peek = usePeek()
-  const list = useList({ selection, peek })
+  const list = useList({ selection, peek, selectableValues: records.map((record) => record.id) })
   const hintId = React.useId()
   const peekId = React.useId()
   return (

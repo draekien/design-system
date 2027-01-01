@@ -185,7 +185,16 @@ export function listCode<TItem>(dataset: Dataset<TItem>, hidden: Hidden): string
     ...(isSelectable ? ["  const selection = useSelection()"] : []),
     "  const peek = usePeek()",
     "  const expansion = useExpansion({ defaultExpandedValues: groups.map((group) => group.value) })",
-    `  const list = useList({${isSelectable ? " selection," : ""} peek, expansion })`,
+    ...(isSelectable
+      ? [
+          "  const list = useList({",
+          "    selection,",
+          "    peek,",
+          "    expansion,",
+          `    selectableValues: groups.flatMap((group) => group.${dataset.noun}.map((${item}) => ${item}.id)),`,
+          "  })",
+        ]
+      : ["  const list = useList({ peek, expansion })"]),
     "",
     "  return (",
     `    <List aria-label="${list}" {...list.getListProps()}>`,

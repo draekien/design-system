@@ -17,8 +17,8 @@ import { silentSource, useIsoLayoutEffect, useStoreValue } from "@/hooks/use-sto
  * The keys `useList` binds by default, from the design rules: ↑ ↓ Home End move focus; ← moves from
  * a row to its group's header; Tab moves from a row to its `ListRowAction`, or into an open peek,
  * and from a group header to its `ListGroupAdd`; Space toggles peek; X or Shift+Space toggles
- * selection; Esc closes peek, then clears the selection; on a group header → expands the group,
- * then moves to its first row, and ← collapses it.
+ * selection; Ctrl+A or ⌘+A selects every selectable record; Esc closes peek, then clears the
+ * selection; on a group header → expands the group, then moves to its first row, and ← collapses it.
  */
 export const listKeys = {
   next: rovingFocusKeys.next,
@@ -29,6 +29,7 @@ export const listKeys = {
   action: rovingFocusKeys.action,
   peek: peekKeys.toggle,
   select: selectionKeys.toggle,
+  selectAll: selectionKeys.selectAll,
   close: peekKeys.close,
   expand: expansionKeys.expand,
   collapse: expansionKeys.collapse,
@@ -47,6 +48,11 @@ export type UseListOptions = {
   peek?: Peek | undefined
   /** Without it every group is expanded and its header only moves focus and selects. */
   expansion?: Expansion | undefined
+  /**
+   * Every value the list can select, including those in collapsed groups, which Control+A or Meta+A
+   * selects. Without it those keys keep the browser's behaviour.
+   */
+  selectableValues?: ReadonlyArray<string> | undefined
   /** Replaces the keys of any action in {@link listKeys}; pass `[]` to turn an action off. */
   keys?: Partial<ListKeys> | undefined
 }
@@ -197,6 +203,7 @@ export function useList({
   selection,
   peek,
   expansion,
+  selectableValues,
   keys: keysOption,
 }: UseListOptions = {}): ListInstance {
   const rovingFocus = useRovingFocus()
@@ -205,6 +212,12 @@ export function useList({
   const [elements] = React.useState<{ root: HTMLElement | null; peek: HTMLDivElement | null }>(
     () => ({ root: null, peek: null })
   )
+  const [selectable] = React.useState<{ values: ReadonlyArray<string> }>(() => ({ values: [] }))
+  const selectsAll = selection !== undefined && selectableValues !== undefined
+
+  useIsoLayoutEffect(() => {
+    selectable.values = selectableValues ?? []
+  })
 
   return React.useMemo(() => {
     const containerRef = rovingFocus.getContainerProps().ref
@@ -250,6 +263,18 @@ export function useList({
         when: isOwn,
         run: () => followFocus(rovingFocus.move(to, from)),
       }))
+    }
+
+    function selectAll() {
+      if (selection !== undefined && !selectable.values.every(selection.isSelected)) {
+        selection.toggle(selectable.values)
+      }
+    }
+
+    const selectAllBinding: KeyBinding = {
+      keys: keys.selectAll,
+      when: (event) => isOwn(event) && selectsAll,
+      run: selectAll,
     }
 
     const closeBindings: ReadonlyArray<KeyBinding> = [
@@ -325,12 +350,14 @@ export function useList({
       rowShortcuts: shortcuts(
         peek !== undefined && keys.peek,
         selection !== undefined && keys.select,
+        selectsAll && keys.selectAll,
         navKeys,
         closeKeys
       ),
       groupShortcuts: shortcuts(
         expansion !== undefined && ["Enter", "Space"],
         selection !== undefined && keys.select,
+        selectsAll && keys.selectAll,
         expansion !== undefined && keys.collapse,
         expansion !== undefined && keys.expand,
         navKeys,
@@ -349,6 +376,7 @@ export function useList({
             when: (event) => selection !== undefined && hasSelect(event),
             run: () => selection?.toggle([value]),
           },
+          selectAllBinding,
           {
             keys: keys.parent,
             when: (event) => isOwn(event) && groupOf(event.currentTarget) !== null,
@@ -370,6 +398,7 @@ export function useList({
             when: (event) => selection !== undefined && hasSelect(event),
             run: () => selection?.toggle(values),
           },
+          selectAllBinding,
           {
             keys: keys.expand,
             when: (event) => isOwn(event) && expansion !== undefined,
@@ -397,7 +426,7 @@ export function useList({
       peekHasFocus: () => elements.peek?.contains(document.activeElement) === true,
     })
     return list
-  }, [rovingFocus, elements, keys, selection, peek, expansion])
+  }, [rovingFocus, elements, selectable, keys, selection, selectsAll, peek, expansion])
 }
 
 /**

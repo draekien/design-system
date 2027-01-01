@@ -1,5 +1,11 @@
 [
   {
+    "date": "2027-01-01",
+    "breaking": true,
+    "types": ["added:api", "added:behaviour"],
+    "description": "Added selectableValues, with which Control+A or Meta+A on a row or group header selects every selectable record. Added selectAll to listKeys, which reads selectionKeys.selectAll, so update use-selection with this item."
+  },
+  {
     "date": "2026-12-31",
     "types": ["fixed:behaviour"],
     "description": "useListPeek opens the peek on first render when usePeek has a defaultPeekValue or peekValue and ListPeek is inside List."

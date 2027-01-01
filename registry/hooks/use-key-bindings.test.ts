@@ -19,6 +19,11 @@ describe("matchesKey", () => {
     ["Control+Enter", { key: "Enter", ctrlKey: true }, true],
     ["?", { key: "?", shiftKey: true }, true],
     ["Shift+?", { key: "?" }, false],
+    ["Control+A", { key: "a", ctrlKey: true }, true],
+    ["Control+A", { key: "A", ctrlKey: true, shiftKey: true }, false],
+    ["Meta+A", { key: "a", metaKey: true, shiftKey: true }, false],
+    ["Control+Shift+A", { key: "A", ctrlKey: true, shiftKey: true }, true],
+    ["Control+?", { key: "?", ctrlKey: true, shiftKey: true }, true],
   ])("%s matches %o: %s", (shortcut, press, expected) => {
     expect(matchesKey({ ...none, ...press }, shortcut)).toBe(expected)
   })

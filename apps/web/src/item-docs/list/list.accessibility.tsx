@@ -101,6 +101,10 @@ export const listAccessibility: Accessibility = {
       { keys: "Enter", action: "Open the focused record's page" },
       { keys: "Space", action: "Open or close peek on the focused row" },
       { keys: "X or Shift+Space", action: "Select or deselect the focused row or group" },
+      {
+        keys: "Ctrl+A or ⌘+A",
+        action: "Select every selectable row, including in collapsed groups",
+      },
       { keys: "Esc", action: "Close peek; press again to clear the selection" },
       { keys: "←", action: "Move from a row to its group header, or collapse a group" },
       { keys: "→", action: "Expand a group, then move to its first row" },
@@ -111,6 +115,7 @@ export const listAccessibility: Accessibility = {
     notes: [
       "List binds no keys. Spread the props from useList, useListRow and useListGroup on the parts.",
       "Space needs usePeek, selection keys need useSelection and a checkbox, and collapsing and expanding need useExpansion.",
+      "Ctrl+A also needs selectableValues.",
       "Without useList each row link is its own tab stop, and no key reaches the peek button or action.",
       "An open peek follows ↑ and ↓ to other rows, and stays on the last row while a header has focus.",
     ],

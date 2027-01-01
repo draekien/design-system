@@ -1,5 +1,11 @@
 [
   {
+    "date": "2027-01-01",
+    "breaking": true,
+    "types": ["changed:dependencies"],
+    "description": "treegridKeys.selectAll reads selectionKeys.selectAll, so update use-selection with this item."
+  },
+  {
     "date": "2026-12-24",
     "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."

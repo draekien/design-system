@@ -107,7 +107,7 @@ const records = [
 
 export function ListExample() {
   const selection = useSelection()
-  const list = useList({ selection })
+  const list = useList({ selection, selectableValues: records.map((record) => record.id) })
   const hintId = React.useId()
   return (
     <>

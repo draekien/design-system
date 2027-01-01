@@ -99,7 +99,7 @@ export function ListPreviewRow({
 
 export function ListPreview(): React.ReactElement {
   const selection = useSelection()
-  const list = useList({ selection })
+  const list = useList({ selection, selectableValues: listRecords.map((record) => record.id) })
   const hintId = React.useId()
   return (
     <div className="w-full">

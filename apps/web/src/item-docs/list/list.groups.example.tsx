@@ -55,7 +55,11 @@ export function ListGroups(): React.ReactElement {
   const expansion = useExpansion({
     defaultExpandedValues: initialGroups.map((group) => group.value),
   })
-  const list = useList({ selection, expansion })
+  const list = useList({
+    selection,
+    expansion,
+    selectableValues: groups.flatMap((group) => group.records.map((record) => record.id)),
+  })
   const hintId = React.useId()
 
   function handleAdd(added: Group) {

@@ -1,5 +1,10 @@
 [
   {
+    "date": "2027-01-01",
+    "types": ["added:api"],
+    "description": "Added selectAll, Control+A and Meta+A, to selectionKeys."
+  },
+  {
     "date": "2026-12-24",
     "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
