@@ -3,24 +3,25 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "a7716af55d9be6e7adb56ad72163c8534585fd8d79ea6b5be013ecee4932aa5b",
+      "fingerprint": "53d8c758a7d6bc1885fe97d56a31054152fe3c328975c51accca070c5fb78c53",
       "snapshot": {
-        "README.md": "03789969ebc4c47527f7885b32e3bec70f00ef5ef5075c967b924d1a76b312b7",
+        "README.md": "0255d796ed2d8f25161cb27643b2150232666fc2cfd8a271589167e471b9e87f",
         "apps/web/src/markdown/index.ts": "bf7f191d3bd79037b0e16452964edf27aad496eb4cf10d1d8a07bb12882eef27",
         "apps/web/src/markdown/links.ts": "ea7cdcf4320f867df572f352f97ed9ff7fb231b592a95e0cb74c27195595e5cd",
         "skills/using-design-system/SKILL.md": "0dbca6e0cbb21e467d7cf9b76b33131ce67f2287d90d10542fe827e236eab98c"
       },
-      "head": "f6dd63afdf9baaabfbbac4c78f677c2ec0f7a674",
+      "head": "2f035b83d77965f214fd0fe6e3aad0689d92d9ba",
       "outcome": "no-change",
-      "reason": "README.md only adds the label and separator rows to the component list; using-design-system covers install, update and where the docs are, and none of that changed.",
+      "reason": "README's registry item table swaps status for inline-item. The skill names no component, and its install, update and docs-location guidance is unaffected.",
       "evidence": [
-        "Changed: README.md at f6dd63afdf9baaabfbbac4c78f677c2ec0f7a674"
+        "git diff origin/main -- README.md changes one table row",
+        "grep for status and bullet finds no item name in skills/using-design-system or _artifacts"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "9da469c41da229e8c79ef9e375860d57572c6b71b5d4dff8320ade25d3c8571e",
+      "fingerprint": "09a46d85f46a9f172fe4f7467d7010934cb262b64a798820c4689bbd07ba2a59",
       "snapshot": {
-        "README.md": "03789969ebc4c47527f7885b32e3bec70f00ef5ef5075c967b924d1a76b312b7",
+        "README.md": "0255d796ed2d8f25161cb27643b2150232666fc2cfd8a271589167e471b9e87f",
         "_artifacts/domain_map.yaml": "c16daed6cfcd2be9b823eddc064d161ac5cc03595839175fcc983aeef4f1493d",
         "_artifacts/skill_spec.md": "534036cd078bd6cdf75cecb533adc4da91b094927faee087007e6f3c873af40e",
         "_artifacts/skill_tree.yaml": "ddebc502808442efe697e15a0e0480bb4f3342b4a4c13032277a27f393f14b72",
@@ -28,11 +29,12 @@
         "apps/web/src/markdown/links.ts": "ea7cdcf4320f867df572f352f97ed9ff7fb231b592a95e0cb74c27195595e5cd",
         "skills/using-design-system/SKILL.md": "0dbca6e0cbb21e467d7cf9b76b33131ce67f2287d90d10542fe827e236eab98c"
       },
-      "head": "f6dd63afdf9baaabfbbac4c78f677c2ec0f7a674",
+      "head": "2f035b83d77965f214fd0fe6e3aad0689d92d9ba",
       "outcome": "no-change",
-      "reason": "README.md only adds the label and separator rows to the component list; using-design-system covers install, update and where the docs are, and none of that changed.",
+      "reason": "README's registry item table swaps status for inline-item. The skill names no component, and its install, update and docs-location guidance is unaffected.",
       "evidence": [
-        "Changed: README.md at f6dd63afdf9baaabfbbac4c78f677c2ec0f7a674"
+        "git diff origin/main -- README.md changes one table row",
+        "grep for status and bullet finds no item name in skills/using-design-system or _artifacts"
       ]
     },
     "source:.github/workflows/ci.yml": {
