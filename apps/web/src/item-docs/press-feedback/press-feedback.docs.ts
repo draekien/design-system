@@ -37,7 +37,7 @@ export const pressFeedbackDocs: LibDocs = {
       name: "pressFeedback",
       signature: `pressFeedback: { "data-press", onPointerDown, onPointerEnter, onPointerUp, onPointerLeave, onPointerCancel, onKeyDown, onBlur }`,
       description:
-        "Sets data-pressed on the control while it is pressed, and runs no action. A control with data-disabled draws no press. Leave the press layer out for the shadow alone.",
+        "Sets data-pressing on the control while it is pressed, and runs no action. A control with data-disabled draws no press. Leave the press layer out for the shadow alone.",
     },
     {
       kind: "function",

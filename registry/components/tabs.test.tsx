@@ -185,10 +185,10 @@ describe("Tabs", () => {
     render(<Record />)
 
     fireEvent.pointerDown(tab("Files 12"), { button: 0, clientX: 4, clientY: 4 })
-    expect(tab("Files 12").hasAttribute("data-pressed")).toBe(true)
+    expect(tab("Files 12").hasAttribute("data-pressing")).toBe(true)
 
     fireEvent.pointerUp(tab("Files 12"))
-    expect(tab("Files 12").hasAttribute("data-pressed")).toBe(false)
+    expect(tab("Files 12").hasAttribute("data-pressing")).toBe(false)
   })
 
   it("presses no disabled tab", () => {
@@ -196,7 +196,7 @@ describe("Tabs", () => {
 
     fireEvent.pointerDown(tab("Audit"), { button: 0, clientX: 4, clientY: 4 })
 
-    expect(tab("Audit").hasAttribute("data-pressed")).toBe(false)
+    expect(tab("Audit").hasAttribute("data-pressing")).toBe(false)
   })
 })
 

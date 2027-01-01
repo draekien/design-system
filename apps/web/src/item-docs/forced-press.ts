@@ -1,6 +1,6 @@
 import type * as React from "react"
 
-/** Deepens a control's press shadow at its end edge, for a specimen with `data-pressed`. */
+/** Deepens a control's press shadow at its end edge, for a specimen with `data-pressing`. */
 export const pressedNearEnd: React.CSSProperties & Record<"--press-x" | "--press-y", number> = {
   "--press-x": 0.8,
   "--press-y": 0,

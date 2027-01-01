@@ -13,7 +13,7 @@ export function Looks({
   loading?: boolean
   confirmation?: ButtonConfirmation
   ref?: React.Ref<HTMLButtonElement>
-  "data-pressed"?: ""
+  "data-pressing"?: ""
   style?: React.CSSProperties
 }): React.ReactElement {
   const { confirmation } = props

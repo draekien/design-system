@@ -486,7 +486,7 @@ describe("press feedback", () => {
     fireEvent.pointerUp(button)
 
     fireEvent.keyDown(button, { key: "Enter" })
-    expect(button.hasAttribute("data-pressed")).toBe(true)
+    expect(button.hasAttribute("data-pressing")).toBe(true)
     expect(depth(button)).toEqual([0, 0])
   })
 
@@ -497,7 +497,7 @@ describe("press feedback", () => {
 
     expect(disk(button)?.style.left).toBe("10px")
     fireEvent.pointerUp(button)
-    expect(button.hasAttribute("data-pressed")).toBe(false)
+    expect(button.hasAttribute("data-pressing")).toBe(false)
   })
 
   it("ends the press when the pointer leaves", () => {
@@ -506,7 +506,7 @@ describe("press feedback", () => {
     pressAt(button, 10, 20)
     fireEvent.pointerLeave(button)
 
-    expect(button.hasAttribute("data-pressed")).toBe(false)
+    expect(button.hasAttribute("data-pressing")).toBe(false)
   })
 
   it("draws no disk on a hold button", () => {
@@ -514,7 +514,7 @@ describe("press feedback", () => {
 
     pressAt(button, 10, 20)
 
-    expect(button.hasAttribute("data-pressed")).toBe(true)
+    expect(button.hasAttribute("data-pressing")).toBe(true)
     expect(disk(button)).toBeNull()
   })
 
@@ -527,7 +527,7 @@ describe("press feedback", () => {
 
     pressAt(button, 10, 20)
 
-    expect(button.hasAttribute("data-pressed")).toBe(false)
+    expect(button.hasAttribute("data-pressing")).toBe(false)
     expect(disk(button)).toBeNull()
   })
 
@@ -538,7 +538,7 @@ describe("press feedback", () => {
     pressAt(button, 10, 20)
 
     expect(onPointerDown).toHaveBeenCalledOnce()
-    expect(button.hasAttribute("data-pressed")).toBe(true)
+    expect(button.hasAttribute("data-pressing")).toBe(true)
   })
 
   it("gives a link that looks like a button the same press", () => {
@@ -548,7 +548,7 @@ describe("press feedback", () => {
 
     pressAt(link, 10, 20)
 
-    expect(link.hasAttribute("data-pressed")).toBe(true)
+    expect(link.hasAttribute("data-pressing")).toBe(true)
     expect(disk(link)).not.toBeNull()
   })
 
@@ -561,7 +561,7 @@ describe("press feedback", () => {
     rerender(<Button loading>Save</Button>)
     fireEvent.keyUp(button, { key: "Enter" })
 
-    expect(button.hasAttribute("data-pressed")).toBe(false)
+    expect(button.hasAttribute("data-pressing")).toBe(false)
   })
 
   it("presses again when a held pointer comes back", () => {
@@ -571,20 +571,20 @@ describe("press feedback", () => {
     fireEvent.pointerLeave(button)
     fireEvent.pointerEnter(button, { buttons: 1, clientX: 90, clientY: 20 })
 
-    expect(button.hasAttribute("data-pressed")).toBe(true)
+    expect(button.hasAttribute("data-pressing")).toBe(true)
   })
 
   it("does not press for a pointer held from somewhere else or already released", () => {
     const button = renderButton()
 
     fireEvent.pointerEnter(button, { buttons: 1, clientX: 90, clientY: 20 })
-    expect(button.hasAttribute("data-pressed")).toBe(false)
+    expect(button.hasAttribute("data-pressing")).toBe(false)
 
     pressAt(button, 10, 20)
     fireEvent.pointerLeave(button)
     fireEvent.pointerUp(document.body)
     fireEvent.pointerEnter(button, { buttons: 1, clientX: 90, clientY: 20 })
-    expect(button.hasAttribute("data-pressed")).toBe(false)
+    expect(button.hasAttribute("data-pressing")).toBe(false)
   })
 
   it.each(["animationcancel", "transitioncancel"])("removes the disk on %s", (type) => {
@@ -603,7 +603,7 @@ describe("press feedback", () => {
     fireEvent.pointerLeave(button)
     fireEvent.pointerEnter(button, { buttons: 1, clientX: 90, clientY: 20 })
 
-    expect(button.hasAttribute("data-pressed")).toBe(false)
+    expect(button.hasAttribute("data-pressing")).toBe(false)
   })
 
   it("does not press again for a pointer that was cancelled", () => {
@@ -613,7 +613,7 @@ describe("press feedback", () => {
     fireEvent.pointerCancel(button)
     fireEvent.pointerEnter(button, { buttons: 1, clientX: 90, clientY: 20 })
 
-    expect(button.hasAttribute("data-pressed")).toBe(false)
+    expect(button.hasAttribute("data-pressing")).toBe(false)
   })
 
   it("removes both release listeners once the pointer is up", () => {
@@ -642,7 +642,7 @@ describe("press feedback", () => {
     rerender(<Button disabled>Save</Button>)
     fireEvent.pointerUp(document.body)
 
-    expect(button.hasAttribute("data-pressed")).toBe(false)
+    expect(button.hasAttribute("data-pressing")).toBe(false)
   })
 
   it("keeps a key press while another key is released", () => {
@@ -650,10 +650,10 @@ describe("press feedback", () => {
 
     fireEvent.keyDown(button, { key: " " })
     fireEvent.keyUp(button, { key: "Shift" })
-    expect(button.hasAttribute("data-pressed")).toBe(true)
+    expect(button.hasAttribute("data-pressing")).toBe(true)
 
     fireEvent.keyUp(button, { key: " " })
-    expect(button.hasAttribute("data-pressed")).toBe(false)
+    expect(button.hasAttribute("data-pressing")).toBe(false)
   })
 
   it("lets go of a touch so that sliding off ends the press", () => {

@@ -19,7 +19,7 @@ function renderControl(tag: "button" | "a", props: Record<string, unknown> = {})
   return control
 }
 
-const isPressed = (control: HTMLElement) => control.hasAttribute("data-pressed")
+const isPressed = (control: HTMLElement) => control.hasAttribute("data-pressing")
 
 const disk = (control: HTMLElement) => control.querySelector<HTMLElement>("[data-slot=press-disk]")
 

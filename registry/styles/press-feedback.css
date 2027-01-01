@@ -5,7 +5,7 @@
 }
 
 @layer components {
-  [data-press][data-pressed] {
+  [data-press][data-pressing] {
     box-shadow:
       inset 0 1px 2px var(--color-press-shadow),
       inset calc(var(--press-x) * -2px) calc(var(--press-y) * -1.5px) 3px var(--color-press-shadow);
@@ -27,7 +27,7 @@
     transition: opacity var(--transition-duration-disk) var(--ease-out);
     animation: press-disk var(--transition-duration-disk) var(--ease-out) both;
   }
-  [data-press]:not([data-pressed])
+  [data-press]:not([data-pressing])
     > [data-slot="press-layer"]
     > [data-slot="press-disk"][data-grown] {
     opacity: 0;

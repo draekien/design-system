@@ -18,7 +18,7 @@ const trackClass = "relative isolate flex gap-run"
 
 const tabClass = cn(
   "relative isolate inline-flex min-h-8 shrink-0 cursor-pointer select-none items-center gap-related rounded-sm border border-transparent font-medium text-body text-muted-foreground",
-  "hover:text-foreground data-active:text-foreground data-pressed:text-foreground",
+  "hover:text-foreground data-active:text-foreground data-pressing:text-foreground",
   "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
   "data-disabled:cursor-not-allowed data-disabled:text-muted-foreground/50",
   "pointer-coarse:min-h-hit-coarse pointer-coarse:min-w-hit-coarse [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0"

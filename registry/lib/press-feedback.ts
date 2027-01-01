@@ -37,7 +37,7 @@ function startPress(control: HTMLElement, point: { x: number; y: number } | null
   const { x, y } = point ?? { x: width / 2, y: height / 2 }
   control.style.setProperty("--press-x", String(pressOffset(x, width)))
   control.style.setProperty("--press-y", String(pressOffset(y, height)))
-  control.dataset.pressed = ""
+  control.dataset.pressing = ""
   const layer = pressLayerOf(control)
   if (layer !== null && getComputedStyle(layer).display !== "none") {
     growDisk(layer, x, y, width, height)
@@ -45,7 +45,7 @@ function startPress(control: HTMLElement, point: { x: number; y: number } | null
 }
 
 function endPress({ currentTarget }: { currentTarget: HTMLElement }): void {
-  delete currentTarget.dataset.pressed
+  delete currentTarget.dataset.pressing
 }
 
 function onNextRelease(
@@ -90,7 +90,7 @@ export function releasePointer(event: React.PointerEvent<HTMLElement>): void {
  * the pointer, and a disk that grows from it in a `<span data-slot="press-layer" aria-hidden="true">`
  * that is a direct child of the control. Enter and Space press it from the middle. They run no
  * action and hold no React state. `data-held` stays on the control from a pointer press until its
- * release, wherever that is, and `data-pressed` while the press is over it. A control marked `data-disabled` draws no press. Give the control
+ * release, wherever that is, and `data-pressing` while the press is over it. A control marked `data-disabled` draws no press. Give the control
  * `position: relative` and `isolation: isolate`, and set `--press-disk` and `--press-disk-opacity`
  * on it to change the disk. Merge them with your own handlers through Base UI's `mergeProps`.
  */
