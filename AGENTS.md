@@ -42,7 +42,7 @@ Read docs/contexts/design-rules.md before designing, building or changing a comp
 
 Read DESIGN.md before building or styling any UI in `registry` or `apps/web`.
 
-Read docs/contexts/writing.md before writing copy in a component or lockup, any text on the docs site, a rule or story, a JSDoc comment, or a registry `description`, `docs` field or changelog entry.
+Read docs/contexts/writing.md before writing copy in a component or lockup, any text on the docs site, a rule, a JSDoc comment, or a registry `description`, `docs` field or changelog entry.
 
 Read docs/references/shadcn-registry-index.md before changing `registry.json`, a registry item, or how the registry is published.
 
@@ -81,8 +81,6 @@ Before editing files for a substantial task:
 - `registry` is the registry source, organised by tier (`tokens`, `lib`, `hooks`, `components`): every item in it is installable through `registry/registry.json`, and `apps/web` imports it as `@workspace/registry`.
 - Each app's tsconfig maps `@/*` to `registry/*`; app code imports its own files with relative paths.
 - `packages/fixtures` holds the sample records and states that experiment and playground routes render; select a state with the `state` search param, validated by `fixtureStateSearch`.
-- Every lockup, experiment and design rule starts from a story about the end user of the built screen (ADR 0006): before `/impeccable shape`, define `<name>.story.ts` beside `<name>.rules.ts` with the developer using the `user-story` skill, and build nothing until the developer has answered every field.
-- Every rule in `<name>.rules.ts` names the story goal it serves in `serves`, or `"all"`.
 - Run `/impeccable shape` before every design system change: a token, a rule in `docs/contexts/design-rules.md`, `DESIGN.md`, a new component or a new lockup.
 - Run `/impeccable document` to regenerate `DESIGN.md` and `.impeccable/design.json` in the same change that alters a token or a component's visual treatment.
 - Run `/simplify` and then `/code-review` on every change before committing it.

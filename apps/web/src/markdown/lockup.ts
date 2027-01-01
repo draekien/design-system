@@ -29,14 +29,14 @@ import { composition, examples, usage } from "./docs.ts"
 import { document } from "./format.ts"
 import { lockupMain } from "./lockup-mains.ts"
 import { type MainSource, sourceFile, sourceSection } from "./lockup-source.ts"
-import { rulesSection, storySection } from "./story.ts"
+import { rulesSection } from "./rules.ts"
 
 const content: Readonly<
   Record<
     string,
     | {
         docs: LockupDocs
-        rules: ReadonlyArray<Rule<string>>
+        rules: ReadonlyArray<Rule>
       }
     | undefined
   >
@@ -92,7 +92,7 @@ function mainSource(name: string): MainSource {
   return path === null ? { path, code: listCode(recordsDataset, new Set()) } : sourceFile(path)
 }
 
-export function lockupPage({ name, title, description, story }: Lockup): string {
+export function lockupPage({ name, title, description }: Lockup): string {
   const written = content[name]
   if (written === undefined) {
     throw new Error(`No docs and rules for the ${name} lockup in markdown/lockup.ts.`)
@@ -101,7 +101,6 @@ export function lockupPage({ name, title, description, story }: Lockup): string 
   return document(
     `# ${title}`,
     description,
-    storySection(story),
     usage(docs.usage),
     "## Composition",
     composition(docs.composition),
@@ -113,6 +112,6 @@ export function lockupPage({ name, title, description, story }: Lockup): string 
         code: example.source,
       }))
     ),
-    rulesSection(rules, story)
+    rulesSection(rules)
   )
 }

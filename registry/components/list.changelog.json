@@ -1,5 +1,10 @@
 [
   {
+    "date": "2027-01-01",
+    "types": ["changed:docs"],
+    "description": "Changed: the ListGroup JSDoc orders groups by the list's purpose."
+  },
+  {
     "date": "2026-12-31",
     "types": ["changed:dependencies"],
     "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0."

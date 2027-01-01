@@ -1,13 +1,13 @@
 # Writing for each reader
 
-Read before writing copy in a component or lockup, any text on the docs site, a rule or story, a JSDoc comment, a registry `description` or `docs` field, or a changelog entry.
+Read before writing copy in a component or lockup, any text on the docs site, a rule, a JSDoc comment, a registry `description` or `docs` field, or a changelog entry.
 
 ## Readers
 
 | Reader | Reads | Needs |
 | --- | --- | --- |
 | End user of a built screen | copy inside components and lockups: labels, messages, tooltips, `sr-only` text | the word to act on |
-| Design system user | the home page, the Rules page, lockup and experiment pages | the decision each rule makes and the goal it serves |
+| Design system user | the home page, the Rules page, lockup and experiment pages | the decision each rule makes |
 | Component consumer | component and lib pages, registry `description` and `docs`, changelogs, JSDoc in the editor | how to install, wire and not misuse a part |
 | Maintainer and agents | `source`, `basis` and `detail` fields, `DESIGN.md`, tokens, `.impeccable/review/` ledgers | why each decision was made, and the full spec |
 
@@ -27,8 +27,6 @@ Read before writing copy in a component or lockup, any text on the docs site, a 
 
 - A rule's `rule` field is one sentence stating the decision, with no measurement; the measurement is drawn in the constellation or the States view.
 - A rule's full spec goes in its `detail` field, which the site never prints.
-- A story prints Who, Situation, Primary action, Never needs and the goals with their visits; never the `basis`.
-- A lockup page groups its rules under the goal each serves.
 - A lockup combines two or more different components into one UI or UX pattern and is named for the pattern, such as People panel; one component placed in several contexts is a set of examples on its component page.
 
 ## Component consumer
@@ -42,5 +40,4 @@ Read before writing copy in a component or lockup, any text on the docs site, a 
 ## Maintainer and agents
 
 - A rule's `source` names the reference or design rule it follows, or says it is this design system's own decision.
-- A story goal's `basis` names the developer's answer, a reference or a rule (ADR 0006).
 - Measurements live in `DESIGN.md` and the tokens, never in site prose.

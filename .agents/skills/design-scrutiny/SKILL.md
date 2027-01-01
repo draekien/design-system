@@ -30,7 +30,7 @@ Split along dependencies, so each smaller design ships and is critiqued on its o
 | 4 | behaviour across components |
 | 5 | the lockup |
 
-Show the split to the user as a numbered list, one line per smaller design with what it decides. The first smaller design continues in the current branch. When the first smaller design is a new leaf component, its first lockup also continues in the current branch as a second pass with its own ledger and decision summary, because a component no lockup lists fails `lockups.test.ts`, as `AGENTS.md` states. Open each remaining smaller design as a GitHub issue, in that order, naming the smaller design it depends on; each runs through this skill when its issue is taken up. Defer any design in row 4 until a story goal names the need: cross-component behaviour costs state in every consumer and is the first thing cut for maintenance.
+Show the split to the user as a numbered list, one line per smaller design with what it decides. The first smaller design continues in the current branch. Open each remaining smaller design as a GitHub issue, in that order, naming the smaller design it depends on; each runs through this skill when its issue is taken up. Defer any design in row 4 until a lockup's or component's purpose needs it: cross-component behaviour costs state in every consumer and is the first thing cut for maintenance.
 
 Done when no design in scope meets any of the five conditions above.
 

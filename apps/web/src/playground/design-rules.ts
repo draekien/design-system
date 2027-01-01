@@ -26,7 +26,8 @@ export const ranks: ReadonlyArray<Rank> = [
   {
     rank: 3,
     name: "Explain",
-    holds: "What the caller reads on some visits: purpose, breakdown, history, older entries.",
+    holds:
+      "What the purpose does not need at a glance: purpose, breakdown, history, older entries.",
     shows: "In place, one click or key press away.",
     drawnAs: "An expanded row, a collapsible section, “Show N more”",
   },
@@ -51,7 +52,7 @@ export const rankingRules: ReadonlyArray<string> = [
   "Rank by what the caller came to the surface to decide, not by what the server returns.",
   "A surface shows ranks 1 and 2 for every item before it shows rank 3 for any.",
   "A collapsed group, section or row keeps its rank 1 and 2 on screen, as a collapsed catalogue group keeps its counts.",
-  "Rank 3 never holds content the caller reads on most visits: collapsing that costs a click on every visit.",
+  "Rank 3 never holds content the purpose needs: collapsing that costs a click on every visit.",
   "A component's parts are named for the rank they hold, never for a data field, so a part takes any data ranked for it.",
   "A narrow surface truncates rank 1 and 2 values first, then abbreviates them, then hides the ones marked hideable; a hidden value stays reachable at rank 3 or 5.",
   "Peek previews a read-only part of rank 5 without leaving the surface, and holds nothing rank 5 lacks: in a list, a floating card under the peeked row that leaves focus on the row; in a table, beside the table, under the row or in a drawer.",

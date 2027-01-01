@@ -31,7 +31,7 @@ import {
   type SectionTab,
 } from "./playground-search.ts"
 import { focusRing, frameSurface, segmentItem } from "./playground-styles.ts"
-import { type Rule, RuleNotes, StoryNotes } from "./rule-notes.tsx"
+import { type Rule, RuleNotes } from "./rule-notes.tsx"
 import { savePlaygroundTheme, usePlaygroundTheme, usesDefaultTheme } from "./theme-store.ts"
 
 const stateLabel = {
@@ -54,8 +54,8 @@ const widthLabel: Readonly<Record<CanvasWidth, string>> = {
 type CodeView = { code: string; fileName: string }
 
 /**
- * A lockup's playground page: the story, the lockup and its States view, each in a canvas frame, the
- * constellation, the lockup's docs and its rules grouped by goal, with the page nav, the state
+ * A lockup's playground page: the lockup and its States view, each in a canvas frame, the
+ * constellation, the lockup's docs and its rules, with the page nav, the state
  * picker and `controls` beside them.
  */
 export function LockupPage({
@@ -77,7 +77,7 @@ export function LockupPage({
   statesCode: CodeView
   constellation: React.ReactNode
   docs: LockupDocs
-  rules: ReadonlyArray<Rule<string>>
+  rules: ReadonlyArray<Rule>
   controls: React.ReactNode
   onSearchChange: (patch: Partial<PlaygroundSearch>) => void
 }): React.ReactElement {
@@ -101,16 +101,14 @@ export function LockupPage({
       }
       rail={
         <aside aria-label="Canvas controls" className="flex flex-col gap-7">
-          <PageNav sections={pageSections} />
+          <PageNav
+            sections={pageSections.filter(({ id }) => id !== sectionId.rules || rules.length > 0)}
+          />
           <StateControls search={search} onSearchChange={onSearchChange} />
           {controls}
         </aside>
       }
     >
-      <PageSection id={sectionId.story} title="Story">
-        <StoryNotes story={lockup.story} />
-      </PageSection>
-
       <PageSection id={sectionId.lockup} title="Lockup">
         <div className={frameSurface}>
           <CanvasToolbar
@@ -196,9 +194,11 @@ export function LockupPage({
         <ExampleList examples={docs.examples} />
       </PageSection>
 
-      <PageSection id={sectionId.rules} title="Rules">
-        <RuleNotes rules={rules} story={lockup.story} />
-      </PageSection>
+      {rules.length > 0 && (
+        <PageSection id={sectionId.rules} title="Rules">
+          <RuleNotes rules={rules} />
+        </PageSection>
+      )}
     </PageWithNav>
   )
 }
@@ -252,7 +252,6 @@ function frameClass(width: CanvasWidth): string {
 }
 
 const sectionId = {
-  story: "story",
   lockup: "lockup",
   states: "states",
   constellation: "constellation",
@@ -263,7 +262,6 @@ const sectionId = {
 } as const
 
 const pageSections = [
-  { id: sectionId.story, label: "Story" },
   { id: sectionId.lockup, label: "Lockup" },
   { id: sectionId.states, label: "States" },
   { id: sectionId.constellation, label: "Constellation" },

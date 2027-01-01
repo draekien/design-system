@@ -256,7 +256,7 @@ The system is defined by the relationships between components, not by the compon
 
 | Relationship | Example rule | Where it is encoded today |
 | --- | --- | --- |
-| Goal | A surface ranks its callers' goals by how many visits bring each; every part takes the rank of the highest goal it serves | `docs/contexts/design-rules.md` |
+| Purpose | A surface has one purpose; every part takes its rank from how much that purpose needs it | `docs/contexts/design-rules.md` |
 | Rank | Ranks 1 and 2 show for every record before rank 3 shows for any | `docs/contexts/design-rules.md` |
 | Fit | A row holds one `ListRowSubject` and at most eight `ListRowFact`s, each holding one status, entity, figure, meter or relative time | `ListRow` parts |
 | Placement | A table where the caller compares down a column, a list where they scan for one record | `docs/contexts/design-rules.md` |
@@ -265,9 +265,9 @@ The system is defined by the relationships between components, not by the compon
 | Spacing between types | Row after row 0, a dot and its word 8px, two stacked lists 24px, the sections of a docs page 48px | `docs/contexts/design-rules.md`; the `--spacing-run`, `--spacing-related`, `--spacing-section` and `--spacing-page` tokens |
 | Nested radius | A container of controls takes its controls' 6px plus its padding; a container of content takes 10px and its media runs to its edges | `docs/contexts/design-rules.md`; the `--radius-sm` and `--radius-lg` tokens; list rows, table header and footer fills, and the card around a table use `--radius-sm` and `--radius-lg` |
 
-Every surface is fast to scan: a caller finds the value its top goal needs by reading down the rank 1 edge and across to one rank 2 slot, and opens nothing.
+Every surface is fast to scan: a caller finds the value its purpose needs by reading down the rank 1 edge and across to one rank 2 slot, and opens nothing.
 
-Four principles decide any case no rule covers, in this order, and the reading that is faster to scan for the top goal settles a conflict between them:
+Four principles decide any case no rule covers, in this order, and the reading that is faster to scan for the purpose settles a conflict between them:
 
 | Principle | Rule | Test |
 | --- | --- | --- |
@@ -363,7 +363,7 @@ A person with no picture gets one generated from a seed string, such as their id
 
 ## Layout
 
-A list row is a flex row 44px high with an 8px inset; rows do not share columns. The checkbox (24px), the media (24px) and the ID (at least `{spacing.list-id-min}`, at most `{spacing.list-id-max}`) start each row in that order and line up down the list. The name (`{spacing.list-name-min}` to `{spacing.list-name-max}`) and the description follow; the description takes the rest of the row and truncates first. The facts sit at the end of the row, right-aligned, each between `{spacing.list-fact-min}` and `{spacing.list-fact-max}` and `{spacing.related}` apart, so they do not line up down the list; the fact the top goal looks for is last, on the right edge. Tables are CSS grids whose columns align with the header. Columns respond to the list's width, not the viewport's: below the `abbreviate` container width (48rem) a column shows its short form, and below the `hide` container width (40rem) a column marked to hide disappears. Columns that hold rank 3 values hide first; the record's name truncates before it wraps. Interactive targets are at least 24×24px, and 44×44px on a coarse pointer. A 24px control in a dense slot keeps its size on a coarse pointer and grows its hit area 10px past each edge (`{spacing.hit-outset}`) instead; controls in a run then sit 20px apart (`{spacing.hit-coarse-gap}`), so their hit areas do not overlap.
+A list row is a flex row 44px high with an 8px inset; rows do not share columns. The checkbox (24px), the media (24px) and the ID (at least `{spacing.list-id-min}`, at most `{spacing.list-id-max}`) start each row in that order and line up down the list. The name (`{spacing.list-name-min}` to `{spacing.list-name-max}`) and the description follow; the description takes the rest of the row and truncates first. The facts sit at the end of the row, right-aligned, each between `{spacing.list-fact-min}` and `{spacing.list-fact-max}` and `{spacing.related}` apart, so they do not line up down the list; the fact the purpose looks for is last, on the right edge. Tables are CSS grids whose columns align with the header. Columns respond to the list's width, not the viewport's: below the `abbreviate` container width (48rem) a column shows its short form, and below the `hide` container width (40rem) a column marked to hide disappears. Columns that hold rank 3 values hide first; the record's name truncates before it wraps. Interactive targets are at least 24×24px, and 44×44px on a coarse pointer. A 24px control in a dense slot keeps its size on a coarse pointer and grows its hit area 10px past each edge (`{spacing.hit-outset}`) instead; controls in a run then sit 20px apart (`{spacing.hit-coarse-gap}`), so their hit areas do not overlap.
 
 Cards respond to their own width, not the viewport's: below the `card-abbreviate` container width (16rem) a fact marked to abbreviate shows its short form, and below `card-hide` (13rem) a fact marked to hide disappears. Cards in a grid are `{spacing.related}` (8px) apart.
 
@@ -425,7 +425,7 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **States:** hover and selection tint the row with Ink at 4%, a selected row under the pointer at 7%; a row with keyboard focus or open peek takes Ink at 4% and a 1px inset Signal Ring at 40%.
 - **Revealed controls:** the selection checkbox and peek button are invisible at rest and appear on row hover, focus or selection; on a coarse pointer they are always visible and 44×44px.
 - **Action:** the row's one action is a 24px ghost icon button in Muted Ink that ends the row, `{spacing.related}` after the peek button, and 44×44px on a coarse pointer like the revealed controls. It appears with the revealed controls and keeps the row's tint while it has keyboard focus; a toggle, or a trigger whose menu, popover or dialog is open, stays shown in Ink. Its tooltip names the action. A loading row keeps an empty 24px slot for it.
-- **Layout:** the checkbox (24px), media (24px) and ID (`{spacing.list-id-min}` to `{spacing.list-id-max}`) start each row in that order and line up down the list; the name (`{spacing.list-name-min}` to `{spacing.list-name-max}`) and description follow, the description filling the rest and truncating first; the facts sit at the end, right-aligned, each `{spacing.list-fact-min}` to `{spacing.list-fact-max}` wide and `{spacing.related}` apart, the fact the top goal looks for last on the right edge.
+- **Layout:** the checkbox (24px), media (24px) and ID (`{spacing.list-id-min}` to `{spacing.list-id-max}`) start each row in that order and line up down the list; the name (`{spacing.list-name-min}` to `{spacing.list-name-max}`) and description follow, the description filling the rest and truncating first; the facts sit at the end, right-aligned, each `{spacing.list-fact-min}` to `{spacing.list-fact-max}` wide and `{spacing.related}` apart, the fact the purpose looks for last on the right edge.
 
 ### List group header
 - **Shape:** 44px high (`min-h-11`), `px-2`, tint at `{rounded.sm}`, pinned with `sticky top-0` on the raised layer (`z-raised`) and drawn on the page background; rows under it are not indented. A list header carries no sums; a table header keeps them.

@@ -612,7 +612,7 @@ export type ListGroupProps = useRender.ComponentProps<"li"> & {
 
 /**
  * The rows that share one value, such as every record with one status: a `ListGroupHeader`, then
- * a `ListGroupRows` holding the rows. Render groups inside `List` in the order the list's story
+ * a `ListGroupRows` holding the rows. Render groups inside `List` in the order the list's purpose
  * needs, and hide a group with no rows. Groups do not nest.
  */
 export function ListGroup({

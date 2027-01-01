@@ -134,8 +134,8 @@ The Sources section of `docs/contexts/design-rules.md` states how a law may be c
 | [Law of Proximity](https://lawsofux.com/law-of-proximity/) | Parts placed close together read as one group | Spacing between components |
 | [Chunking](https://lawsofux.com/chunking/) | Information split into named groups is easier to take in | Grouping and nesting: the group header |
 | [Von Restorff Effect](https://lawsofux.com/von-restorff-effect/) | The one part that differs from the rest is the one noticed | Rules adopted without a component yet: one accent colour |
-| [Pareto Principle](https://lawsofux.com/pareto-principle/) | A small share of causes produces most of the effects | Goals |
-| [Cognitive Load](https://lawsofux.com/cognitive-load/), [Selective Attention](https://lawsofux.com/selective-attention/) | Every part on screen costs the caller effort, and callers attend only to what serves their goal | Principles: Quiet |
+| [Pareto Principle](https://lawsofux.com/pareto-principle/) | A small share of causes produces most of the effects | Purpose |
+| [Cognitive Load](https://lawsofux.com/cognitive-load/), [Selective Attention](https://lawsofux.com/selective-attention/) | Every part on screen costs the caller effort, and callers attend only to what serves their purpose | Principles: Quiet |
 | [Doherty Threshold](https://lawsofux.com/doherty-threshold/) | A caller stays engaged when the system responds faster than they can lose focus | Loading, results and help: loading |
 | [Peak-End Rule](https://lawsofux.com/peak-end-rule/) | Callers judge an experience mostly by its most intense moment and its end | Loading, results and help: results |
 | [Paradox of the Active User](https://lawsofux.com/paradox-of-the-active-user/) | Callers start using a product at once and do not read its guides | Loading, results and help: help |
