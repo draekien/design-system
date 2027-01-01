@@ -3,6 +3,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import * as React from "react"
 import { Button, type ButtonProps } from "@/components/button"
+import { Separator } from "@/components/separator"
 import { Tooltip, TooltipContent, TooltipShortcut, TooltipTrigger } from "@/components/tooltip"
 import { cn } from "@/lib/cn"
 
@@ -36,7 +37,7 @@ export type SelectionBarProps = Omit<useRender.ComponentProps<"section">, "child
   }>
 
 function Divider({ className }: { className?: string }): React.ReactElement {
-  return <span aria-hidden="true" className={cn("mx-1 h-4 w-px shrink-0 bg-border", className)} />
+  return <Separator aria-hidden="true" orientation="vertical" className={cn("mx-1", className)} />
 }
 
 function CloseIcon(): React.ReactElement {

@@ -200,7 +200,7 @@ export const selectionBarSpecification: Specification = {
         name: "Container",
         details: [
           { label: "Height", value: "42px", from: null },
-          { label: "Dividers", value: "1px by 16px", from: "w-px h-4" },
+          { label: "Dividers", value: "1px by 16px", from: "border-l h-4" },
           { label: "Padding", value: "4px", from: "p-1" },
           { label: "Gap between controls", value: "0px", from: "gap-run" },
           { label: "Radius", value: "10px", from: "rounded-lg" },
@@ -246,7 +246,7 @@ export const selectionBarSpecification: Specification = {
   },
   color: [
     { name: "Bar", container: "bg-background", label: "inherits", border: "border" },
-    { name: "Divider", container: "bg-border", label: null, border: null },
+    { name: "Divider", container: null, label: null, border: "border-border" },
     { name: "Clear", container: null, label: "text-muted-foreground", border: null },
     { name: "Menu", container: "bg-background", label: "inherits", border: "border" },
     { name: 'color="destructive"', container: null, label: "text-destructive", border: null },

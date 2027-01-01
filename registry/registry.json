@@ -1721,7 +1721,8 @@
         "draekien/design-system/tokens",
         "draekien/design-system/cn",
         "draekien/design-system/button",
-        "draekien/design-system/tooltip"
+        "draekien/design-system/tooltip",
+        "draekien/design-system/separator"
       ],
       "files": [
         {
