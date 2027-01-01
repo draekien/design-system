@@ -173,9 +173,11 @@ it("moves between the tree's rows with the up and down arrows, Home and End", as
   await page.keyboard.press("ArrowDown")
   await expect(nav.getByRole("link", { name: "getting-started" })).toBeFocused()
   await page.keyboard.press("ArrowDown")
+  await expect(nav.getByRole("link", { name: "changelog" })).toBeFocused()
+  await page.keyboard.press("ArrowDown")
   await expect(nav.getByRole("button", { name: "foundations/" })).toBeFocused()
   await page.keyboard.press("ArrowUp")
-  await expect(nav.getByRole("link", { name: "getting-started" })).toBeFocused()
+  await expect(nav.getByRole("link", { name: "changelog" })).toBeFocused()
 
   await page.keyboard.press("End")
   await expect(nav.getByRole("button", { name: "experiments/" })).toBeFocused()

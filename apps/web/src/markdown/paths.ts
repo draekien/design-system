@@ -27,6 +27,7 @@ export function markdownPages(): ReadonlyArray<string> {
   return [
     "/playground",
     "/playground/getting-started",
+    "/playground/changelog",
     "/playground/theme",
     "/playground/rules",
     "/playground/tokens",

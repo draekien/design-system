@@ -1,66 +1,83 @@
 [
   {
     "date": "2026-12-31",
+    "types": ["changed:dependencies"],
     "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0."
   },
   {
     "date": "2026-12-30",
+    "types": ["changed:docs"],
     "description": "The registry description and the JSDoc use American spelling; code is unchanged."
   },
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-20",
+    "types": ["added:api"],
     "description": "Entity, EntityName and EntityDescription accept render."
   },
   {
     "date": "2026-12-20",
+    "types": ["added:api"],
     "description": "EntityMedia takes Avatar's new seed prop, so an entity with no picture draws a gradient from it behind the initials."
   },
   {
     "date": "2026-12-02",
+    "types": ["changed:docs"],
     "description": "JSDoc, the registry description and the install notes keep only what the props table and specimen cannot show: screen reader output, required wiring, misuse and behaviour with no visible result; code is unchanged."
   },
   {
     "date": "2026-11-25",
+    "types": ["changed:visual"],
     "description": "The media and name are spaced with the gap-related token, 8px as before, so the gap follows the spacing tokens."
   },
   {
     "date": "2026-10-30",
+    "types": ["changed:api", "changed:dependencies"],
     "description": "EntityMedia is now a 24px Avatar from the avatar item: it takes Avatar's props, draws a square for a team with shape=\"square\", and shows its AvatarFallback until an AvatarImage loads. Initials passed as children still work."
   },
   {
     "date": "2026-10-21",
+    "breaking": true,
+    "types": ["changed:api", "removed:api"],
     "description": "Renamed from person-mark and made composable: install entity and compose Entity, EntityMedia holding the initials or an img, EntityName and an optional EntityDescription. PersonMark's name prop and automatic initials are removed."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:docs"],
     "description": "The docs link to this item's playground page at /playground/components/person-mark."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:docs"],
     "description": "Assessed against the lifecycle criteria: beta, with a clean design critique."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:dependencies"],
     "description": "Installs into your components folder, so import it from @/components."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:dependencies"],
     "description": "Merges class names with the cn item, so a className override replaces a token utility."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:visual"],
     "description": "Takes its initials type size from the tokens item."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:dependencies"],
     "description": "Depends on the tokens item."
   },
   {
     "date": "2026-10-16",
+    "types": ["added:api"],
     "description": "Component introduced."
   }
 ]

@@ -1,62 +1,78 @@
 [
   {
     "date": "2026-12-31",
+    "types": ["changed:dependencies"],
     "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0."
   },
   {
     "date": "2026-12-31",
+    "types": ["fixed:accessibility"],
     "description": "CardLink has 1px of bottom padding, so it is at least 24px high with its bottom border."
   },
   {
     "date": "2026-12-31",
+    "types": ["changed:visual", "fixed:accessibility"],
     "description": "CardLink, a link in CardAside and the more/less control in CardDescription draw their line as a 1px bottom border instead of an underline. A link in CardAside is as high as its text, with a 24px hit area, 44px on a coarse pointer."
   },
   {
     "date": "2026-12-30",
+    "types": ["changed:docs"],
     "description": "Docs: CardFooter's JSDoc says it throws only on a link, button, CardAction or CardLink that is its direct child, which is what it already did. Its JSDoc uses American spelling."
   },
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-20",
+    "types": ["added:api"],
     "description": "CardSubject, CardAside, CardAction, CardId, CardName, CardDescription, CardLink, CardFacts, CardFact, CardFooter and CardMissing accept render, such as render={<h2 />} on CardName for another heading level or a router link on CardLink. CardMissing also accepts className and the other <span> props."
   },
   {
     "date": "2026-12-20",
+    "types": ["added:api", "added:visual", "added:behaviour"],
     "description": "CardMedia takes kind=\"generated\" with a seed and draws Hills, Contours, Dots or Waves in that seed's colours. The pattern moves while a mouse or pen is over the card, and stays still for touch, on a device whose primary pointer is coarse, and under reduced motion. On a hovered or focused person card, the avatar's ring takes the card's tint, and in forced colours the avatar draws as a circle with an outline over the cover's edge. Card now depends on generated-art, and installing it adds the cover's keyframes and rules to your CSS; and its root carries data-slot=\"card\"."
   },
   {
     "date": "2026-12-19",
+    "types": ["changed:visual"],
     "description": "A hovered or focused card link and the hovered header action draw with bg-state-hover and bg-state-active instead of foreground/4 and foreground/7. They render the same; data-harmony on an ancestor now tints them. Install tokens again to get the two variables."
   },
   {
     "date": "2026-12-02",
+    "types": ["changed:docs"],
     "description": "JSDoc, the registry description and the install notes keep only what the props table and specimen cannot show: screen reader output, required wiring, misuse and behaviour with no visible result; code is unchanged."
   },
   {
     "date": "2026-11-29",
+    "types": ["added:visual", "changed:visual"],
     "description": "A card becomes a person card when an Avatar sits in CardSubject: the Avatar draws at 40px with xs initials and a 2px ring in the card's colour, 8px above the name; after CardMedia it moves up 20px to sit half over the picture's bottom edge, the picture crops to 3:1 in place of 16:9, CardAside lines up below the 3:1 picture, and an empty picture draws no icon or words. No prop changes."
   },
   {
     "date": "2026-11-29",
+    "breaking": true,
+    "types": ["changed:visual", "removed:api", "added:api"],
     "description": "Card takes a 10px radius (--radius-lg) in place of 18px (--radius-2xl), and so do its hover tint and CardLink's hit area. CardMedia runs to the card's top and side edges inside its border, with 9px top corners and a 1px line under it, in place of sitting 12px in with a 6px corner. Under a picture, CardAside lines up with CardId; on a card with neither a picture nor an ID, it sits on the first part's baseline. CardName is 16px semibold on a 24px line in place of 14px medium, so its link is a 24px target, and CardId is medium weight. Removes CardExplain: pass its content to CardDescription's new more prop, which draws the word more after the line, opens the content in place under it and reads less while open, in a 24px-high target; the card's name describes that button, so each card's more is told apart. A CardDescription with more throws inside a hover card, as CardExplain did."
   },
   {
     "date": "2026-11-26",
+    "types": ["changed:visual"],
     "description": "Takes its radius from rounded-sm and rounded-2xl in place of rounded-floor and rounded-card, which the tokens item removes. Every radius renders at the same size."
   },
   {
     "date": "2026-11-25",
+    "types": ["changed:visual"],
     "description": "Spacing between a card's parts comes from the spacing tokens: facts in a row and the labelled facts' columns are gap-related (8px, from 12px and 16px), labelled facts stack with no gap (from 4px), and the empty picture's icon and word and CardExplain's icon and trigger text are gap-related (8px, from 4px)."
   },
   {
     "date": "2026-11-13",
+    "types": ["added:api", "changed:behaviour"],
     "description": "Adds CardFooter: one muted line after the card's other parts; it throws on a link or a button, which go in CardAside. CardAside styles a link among its always-shown items. CardAction and CardExplain throw inside a hover card, which marks its content with CardHoverOnly. CardFacts takes layout \"bullets\", one bullet per fact with CardFact's new icon prop; install the bullet item with card."
   },
   {
     "date": "2026-11-11",
+    "types": ["added:api"],
     "description": "Component introduced: Card, CardSubject, CardMedia, CardId, CardName, CardDescription, CardLink, CardAside, CardAction, CardFacts, CardFact, CardExplain and CardMissing, moved from the card experiment."
   }
 ]

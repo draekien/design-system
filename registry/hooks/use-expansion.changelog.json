@@ -1,14 +1,18 @@
 [
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-20",
+    "breaking": true,
+    "types": ["changed:api", "removed:api"],
     "description": "useExpansion returns one stable object that does not re-render its owner. Read state with useIsExpanded and spread useExpansionTrigger on the trigger. Removed expandedValues and getTriggerProps."
   },
   {
     "date": "2026-12-20",
+    "types": ["added:api"],
     "description": "Item introduced."
   }
 ]

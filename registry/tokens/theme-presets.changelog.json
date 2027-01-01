@@ -1,10 +1,12 @@
 [
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-19",
+    "types": ["added:api"],
     "description": "Adds a [data-theme] rule for each of 13 presets, each setting --seed: ember, ocean, forest, iris, rose, slate, stone, sage, heather, catppuccin, nord, tokyo-night and rose-pine."
   }
 ]

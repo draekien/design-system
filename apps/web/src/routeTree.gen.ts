@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PlaygroundRouteRouteImport } from './routes/playground/route'
 import { Route as CanvasExperimentsRouteRouteImport } from './routes/canvas/experiments/route'
 import { Route as PlaygroundIndexRouteImport } from './routes/playground/index'
+import { Route as PlaygroundChangelogRouteImport } from './routes/playground/changelog'
 import { Route as PlaygroundGettingStartedRouteImport } from './routes/playground/getting-started'
 import { Route as PlaygroundRulesRouteImport } from './routes/playground/rules'
 import { Route as PlaygroundThemeRouteImport } from './routes/playground/theme'
@@ -65,6 +66,11 @@ const CanvasExperimentsRouteRoute = CanvasExperimentsRouteRouteImport.update({
 const PlaygroundIndexRoute = PlaygroundIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => PlaygroundRouteRoute,
+} as any)
+const PlaygroundChangelogRoute = PlaygroundChangelogRouteImport.update({
+  id: '/changelog',
+  path: '/changelog',
   getParentRoute: () => PlaygroundRouteRoute,
 } as any)
 const PlaygroundGettingStartedRoute =
@@ -262,6 +268,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/playground': typeof PlaygroundRouteRouteWithChildren
   '/canvas/experiments': typeof CanvasExperimentsRouteRouteWithChildren
+  '/playground/changelog': typeof PlaygroundChangelogRoute
   '/playground/getting-started': typeof PlaygroundGettingStartedRoute
   '/playground/rules': typeof PlaygroundRulesRoute
   '/playground/theme': typeof PlaygroundThemeRoute
@@ -300,6 +307,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/canvas/experiments': typeof CanvasExperimentsRouteRouteWithChildren
+  '/playground/changelog': typeof PlaygroundChangelogRoute
   '/playground/getting-started': typeof PlaygroundGettingStartedRoute
   '/playground/rules': typeof PlaygroundRulesRoute
   '/playground/theme': typeof PlaygroundThemeRoute
@@ -339,6 +347,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/playground': typeof PlaygroundRouteRouteWithChildren
   '/canvas/experiments': typeof CanvasExperimentsRouteRouteWithChildren
+  '/playground/changelog': typeof PlaygroundChangelogRoute
   '/playground/getting-started': typeof PlaygroundGettingStartedRoute
   '/playground/rules': typeof PlaygroundRulesRoute
   '/playground/theme': typeof PlaygroundThemeRoute
@@ -380,6 +389,7 @@ export interface FileRouteTypes {
     | '/'
     | '/playground'
     | '/canvas/experiments'
+    | '/playground/changelog'
     | '/playground/getting-started'
     | '/playground/rules'
     | '/playground/theme'
@@ -418,6 +428,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/canvas/experiments'
+    | '/playground/changelog'
     | '/playground/getting-started'
     | '/playground/rules'
     | '/playground/theme'
@@ -456,6 +467,7 @@ export interface FileRouteTypes {
     | '/'
     | '/playground'
     | '/canvas/experiments'
+    | '/playground/changelog'
     | '/playground/getting-started'
     | '/playground/rules'
     | '/playground/theme'
@@ -537,6 +549,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/playground/'
       preLoaderRoute: typeof PlaygroundIndexRouteImport
+      parentRoute: typeof PlaygroundRouteRoute
+    }
+    '/playground/changelog': {
+      id: '/playground/changelog'
+      path: '/changelog'
+      fullPath: '/playground/changelog'
+      preLoaderRoute: typeof PlaygroundChangelogRouteImport
       parentRoute: typeof PlaygroundRouteRoute
     }
     '/playground/getting-started': {
@@ -792,6 +811,7 @@ const PlaygroundComponentsComponentRouteRouteWithChildren =
   )
 
 interface PlaygroundRouteRouteChildren {
+  PlaygroundChangelogRoute: typeof PlaygroundChangelogRoute
   PlaygroundGettingStartedRoute: typeof PlaygroundGettingStartedRoute
   PlaygroundRulesRoute: typeof PlaygroundRulesRoute
   PlaygroundThemeRoute: typeof PlaygroundThemeRoute
@@ -815,6 +835,7 @@ interface PlaygroundRouteRouteChildren {
 }
 
 const PlaygroundRouteRouteChildren: PlaygroundRouteRouteChildren = {
+  PlaygroundChangelogRoute: PlaygroundChangelogRoute,
   PlaygroundGettingStartedRoute: PlaygroundGettingStartedRoute,
   PlaygroundRulesRoute: PlaygroundRulesRoute,
   PlaygroundThemeRoute: PlaygroundThemeRoute,

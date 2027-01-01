@@ -10,7 +10,7 @@ export function Disclosure({
   children,
 }: {
   label: string
-  count: number
+  count?: number
   children: React.ReactNode
 }): React.ReactElement {
   return (
@@ -23,7 +23,13 @@ export function Disclosure({
           data-icon="inline-start"
           className="text-muted-foreground group-data-panel-open/button:rotate-90 motion-safe:transition-transform"
         />
-        {label} <span className="font-normal text-muted-foreground tabular-nums">{count}</span>
+        {label}
+        {count === undefined ? null : (
+          <>
+            {" "}
+            <span className="font-normal text-muted-foreground tabular-nums">{count}</span>
+          </>
+        )}
       </Collapsible.Trigger>
       <Collapsible.Panel hiddenUntilFound className="w-full">
         {children}

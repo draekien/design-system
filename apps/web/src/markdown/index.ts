@@ -8,6 +8,7 @@ import {
   type RegistryItem,
 } from "../playground/registry-items.ts"
 import { siteName } from "../site.ts"
+import { changelogPage } from "./changelog.ts"
 import { overview, section } from "./component.ts"
 import { document, list } from "./format.ts"
 import { gettingStarted, rules, tokens } from "./foundations.ts"
@@ -53,6 +54,13 @@ export const markdownGroups: ReadonlyArray<{ title: string; pages: ReadonlyArray
         description: null,
         listed: true,
         render: gettingStarted,
+      },
+      {
+        path: "/playground/changelog",
+        title: "Changelog",
+        description: "Which items changed on each day, and how.",
+        listed: true,
+        render: changelogPage,
       },
       { path: "/playground/rules", title: "Rules", description: null, listed: true, render: rules },
       {

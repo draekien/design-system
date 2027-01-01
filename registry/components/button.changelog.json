@@ -1,134 +1,172 @@
 [
   {
     "date": "2026-12-31",
+    "types": ["changed:dependencies"],
     "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0."
   },
   {
     "date": "2026-12-25",
+    "types": ["fixed:accessibility"],
     "description": "Fixed: a short inline button, such as Undo, has a touch area at least 44px wide on a coarse pointer."
   },
   {
     "date": "2026-12-25",
+    "types": ["changed:visual"],
     "description": "Changed: an inline button draws a square-ended 1px bottom border in place of a text underline, so one line runs under its label, icon and addon."
   },
   {
     "date": "2026-12-25",
+    "types": ["changed:visual"],
     "description": "Changed: a secondary, outline or inline button keeps its own look while it asks Confirm, instead of taking the primary look; an outline button takes a tint."
   },
   {
     "date": "2026-12-25",
+    "types": ["fixed:visual"],
     "description": "Fixed: a button or ButtonLink wrapped in a tooltip, and a hold button, draws its hover and press styles again."
   },
   {
     "date": "2026-12-25",
+    "types": ["changed:visual", "changed:behaviour"],
     "description": "Changed: a loading button draws a bar along its bottom edge instead of shimmering its label, and holds its label in the DOM once. Add tokens and button again to update an installed copy."
   },
   {
     "date": "2026-12-25",
+    "breaking": true,
+    "types": ["changed:api"],
     "description": "Breaking: variant and color are separate props. Replace variant=\"primary\" with no prop, variant=\"secondary\" with color=\"secondary\" and variant=\"destructive\" with color=\"destructive\". CSS that selects those data-variant values selects data-variant=\"filled\" with data-color."
   },
   {
     "date": "2026-12-25",
+    "types": ["changed:visual"],
     "description": "Changed: a destructive button is filled red."
   },
   {
     "date": "2026-12-25",
+    "types": ["added:api", "added:dependencies"],
     "description": "Added: variant=\"ghost\" color=\"destructive\", a ghost button with a red label. Adds class-variance-authority@0.7.1."
   },
   {
     "date": "2026-12-25",
+    "types": ["changed:visual", "fixed:accessibility"],
     "description": "Changed: a filled destructive button mixes its fill 30% towards the foreground while it asks, and draws its hold fill at 25%. Fixed: a destructive label stays at 4.5:1 or higher while loading."
   },
   {
     "date": "2026-12-25",
+    "types": ["fixed:accessibility"],
     "description": "Fixed: a destructive label stays at 4.5:1 or higher on the page, a card and a hovered row at rest, on hover, while its menu is open, while asking and while held."
   },
   {
     "date": "2026-12-25",
+    "types": ["added:visual", "added:behaviour"],
     "description": "Added: a press draws an inset shadow, deepened on the edges nearest the pointer, and grows a disk from the point pressed. A hold button draws no disk, an inline button has no press effect, and under reduced motion only the inset shadow and the pressed tint show. ButtonLink presses the same way."
   },
   {
     "date": "2026-12-25",
+    "types": ["changed:visual"],
     "description": "Changed: a primary, secondary, outline, destructive or hero button has a light top edge and a dark bottom edge inside its border, and a filled one a faint gradient. In light mode the top edge shows only on a filled button."
   },
   {
     "date": "2026-12-25",
+    "types": ["changed:visual", "fixed:visual"],
     "description": "Changed: a secondary button is a filled button with no visible edge, so it differs from outline at rest. Fixed: the fill that grows while a button is held reaches its outer edge."
   },
   {
     "date": "2026-12-25",
+    "types": ["fixed:accessibility"],
     "description": "Fixed: sm and icon-sm buttons have a 44px hit area on a coarse pointer, not 42px."
   },
   {
     "date": "2026-12-25",
+    "types": ["changed:docs"],
     "description": "Changed: the item docs say how to space a row of sm or icon-sm buttons on a touch screen."
   },
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-23",
+    "types": ["fixed:visual"],
     "description": "Fixed: the hero streak no longer disappears when hover ends; it moves back out of the right edge over the same time it took to enter."
   },
   {
     "date": "2026-12-23",
+    "types": ["changed:visual"],
     "description": "Changed: a ghost button holds a tint while it loads, so it does not look like a button at rest between shimmer passes."
   },
   {
     "date": "2026-12-23",
+    "types": ["fixed:accessibility"],
     "description": "Fixed: under reduced motion a loading button no longer draws its visually hidden text, such as the unit of a count in ButtonAddon, over the label."
   },
   {
     "date": "2026-12-23",
+    "types": ["added:api", "changed:visual"],
     "description": "Added: ButtonLink, a link that looks like a button, with the hero streak and a render prop for router links. Use it in place of buttonClass on an <a>. Changed: buttonClass now spaces an icon from its label, as Button does."
   },
   {
     "date": "2026-12-23",
+    "types": ["changed:visual", "fixed:visual"],
     "description": "Changed: a ghost button stays ghost under a tint while it asks Confirm, instead of taking the primary look. A ButtonAddon that is a direct child of the button now stays beside Confirm and Hold to and the verb, so its count stays readable."
   },
   {
     "date": "2026-12-23",
+    "breaking": true,
+    "types": ["removed:api", "changed:behaviour", "added:dependencies", "fixed:accessibility"],
     "description": "Breaking: an icon-only button no longer accepts confirmation; open a popover or a dialog instead. Changed: an asking button reads Confirm and the verb instead of the question. A hold button renders its own Press and hold tooltip and reads Hold to and the verb while held; remove any tooltip you wrapped it in. Adds the tooltip registry dependency. A hold button announces the held label after an early release, and shows it while a pointer presses an asking button."
   },
   {
     "date": "2026-12-23",
+    "types": ["changed:docs"],
     "description": "Docs: the Hold and Confirm examples are chosen by what a person has to read before acting, not by how often the action is done. An action that needs a consequence stated or offers a choice takes an AlertDialog."
   },
   {
     "date": "2026-12-21",
+    "breaking": true,
+    "types": ["removed:api", "added:api", "changed:behaviour"],
     "description": "Breaking: removed behaviour, onHold, onConfirm, confirmLabel and timeout. Spread useHoldAction({ question, onHold }) or useConfirmAction({ question, onConfirm, timeout }) on Button instead; it draws the question and the hold fill from their confirmation prop. Breaking: replaced ButtonCount with ButtonAddon, which holds any content before or after the label: put the icon, a Figure and the unit in an sr-only span inside it. A count now always shows its short form, such as 10K for 9,999. Changed: the press layer follows :hover:active instead of pointer handlers, and a finished hold drains its fill instead of clearing it at once."
   },
   {
     "date": "2026-12-20",
+    "types": ["added:api"],
     "description": "ButtonCount accepts render, className and the other <span> props."
   },
   {
     "date": "2026-12-19",
+    "types": ["changed:behaviour", "changed:accessibility"],
     "description": "Changed: the loading shimmer and the hero streak move with translate instead of background-position and left, so neither repaints the button on each frame. They look the same. While loading, the label's text appears twice more in the DOM, in copies hidden from screen readers, so query a loading button by its role and name, not by its text."
   },
   {
     "date": "2026-12-13",
+    "types": ["changed:docs"],
     "description": "Docs: ButtonCount's unit is singular when the value is 1, such as 1 reminder, instead of always plural."
   },
   {
     "date": "2026-12-13",
+    "breaking": true,
+    "types": ["removed:behaviour"],
     "description": "Removed: right-to-left support. The streak enters from the right, the shimmer moves left to right and the hold fill grows left to right whatever the text direction."
   },
   {
     "date": "2026-12-13",
+    "breaking": true,
+    "types": ["removed:api", "added:api"],
     "description": "Breaking: removed HoldButton and ConfirmButton. Set behaviour on Button instead: behaviour=\"hold\" takes onHold and confirmLabel, behaviour=\"confirm\" takes onConfirm, confirmLabel and timeout, and behaviour=\"default\", the default, takes onClick and loading."
   },
   {
     "date": "2026-12-13",
+    "types": ["changed:visual"],
     "description": "Changed: a hero button's streak enters from the right edge and stops where the label starts, instead of crossing the whole button and leaving a stripe beside the trailing icon."
   },
   {
     "date": "2026-12-13",
+    "types": ["fixed:behaviour"],
     "description": "Fixed: HoldButton acted after 1.2 milliseconds instead of 1.2 seconds, and its fill did not grow, when minified CSS wrote the hold duration in seconds."
   },
   {
     "date": "2026-12-13",
+    "types": ["added:api"],
     "description": "Added: a button on Base UI Button in primary, secondary, outline, ghost, destructive, inline and hero variants and sm, md, icon-sm and icon sizes. While loading, the label shimmers in reading direction and the button stays focusable. Releasing the pointer off the button runs nothing. Adds ButtonCount for a count after the label, HoldButton, which acts after a 1.2 second hold, ConfirmButton, which asks before it acts, and buttonClass for links."
   }
 ]

@@ -1,66 +1,83 @@
 [
   {
     "date": "2026-12-31",
+    "types": ["changed:dependencies"],
     "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0."
   },
   {
     "date": "2026-12-30",
+    "types": ["changed:docs"],
     "description": "The JSDoc and the registry docs scope the peek and item's page requirement to rows and state when to pass tabIndex={0}; code is unchanged."
   },
   {
     "date": "2026-12-30",
+    "types": ["fixed:accessibility"],
     "description": "Fixed: a PreviewCardTrigger with tabIndex={0} draws a 2px focus ring, 2px outside it, in place of the browser's own outline. Its corners are 6px unless className sets others."
   },
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-02",
+    "types": ["changed:docs"],
     "description": "JSDoc, the registry description and the install notes keep only what the props table and specimen cannot show: screen reader output, required wiring, misuse and behaviour with no visible result; code is unchanged."
   },
   {
     "date": "2026-11-29",
+    "types": ["changed:docs"],
     "description": "The docs name a CardDescription with more, in place of the removed CardExplain, as a part that throws inside the card. A card in it takes the card's new 10px radius, and its CardName stays 14px medium where a card's is now 16px semibold. No part or prop changes."
   },
   {
     "date": "2026-11-25",
+    "types": ["changed:visual", "changed:behaviour"],
     "description": "The card opens 4px below its trigger, from 6px, matching the card rules. PreviewCardTrigger opens the card on keyboard focus when you pass tabIndex={0}; pass it where no peek or link reaches the card's fields. A focusable trigger's hit area grows to 44px on a coarse pointer."
   },
   {
     "date": "2026-11-13",
+    "types": ["changed:visual", "changed:api", "added:dependencies"],
     "description": "Draws as a card and installs the card item: compose PreviewCardContent from CardSubject, CardFacts and CardFooter in place of your own paragraphs. It takes the card radius and its inset hairline in place of the 10px radius and border. Its name and description are not truncated. CardAction and CardExplain throw inside it."
   },
   {
     "date": "2026-10-21",
+    "breaking": true,
+    "types": ["changed:api"],
     "description": "Renamed from field-card: install preview-card and import PreviewCard, PreviewCardTrigger and PreviewCardContent from @/components/preview-card. The enter scale token is now --preview-card-enter-scale."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:docs"],
     "description": "The docs link to this item's playground page at /playground/components/field-card."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:docs"],
     "description": "Assessed against the lifecycle criteria: beta. Its design critique is not yet clean: the card has no keyboard or touch route of its own (issue #42)."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:dependencies"],
     "description": "Installs into your components folder, so import it from @/components."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:dependencies"],
     "description": "Merges class names with the cn item, so a className override replaces a token utility."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:dependencies"],
     "description": "Takes its shadow, layer, duration and opening scale from the tokens item."
   },
   {
     "date": "2026-10-18",
+    "types": ["changed:dependencies"],
     "description": "Depends on the tokens item."
   },
   {
     "date": "2026-10-16",
+    "types": ["added:api"],
     "description": "Component introduced."
   }
 ]

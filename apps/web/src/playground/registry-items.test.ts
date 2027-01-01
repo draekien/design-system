@@ -61,11 +61,31 @@ describe("parseChangelog", () => {
 
   it("reads the entries newest first", () => {
     const entries = [
-      { date: "2026-10-17", description: "Compact form rounds to two figures." },
-      { date: "2026-10-16", description: "Component introduced." },
+      {
+        date: "2026-10-17",
+        types: ["changed:visual"],
+        description: "Compact form rounds to two figures.",
+      },
+      { date: "2026-10-16", types: ["added:api"], description: "Component introduced." },
     ]
 
     expect(parseChangelog("figure", { [path]: entries })).toEqual(entries)
+  })
+
+  it.each([
+    ["no types", { types: undefined }],
+    ["an empty list of types", { types: [] }],
+    ["an unknown type", { types: ["changed:colour"] }],
+    ["a repeated type", { types: ["added:api", "added:api"] }],
+    ["a misspelt key", { braking: true }],
+    ["a Breaking: description with no flag", { description: "Breaking: removes a prop." }],
+    ["a breaking change to docs alone", { breaking: true, types: ["removed:docs"] }],
+  ])("rejects an entry with %s", (_, change) => {
+    const entry = { date: "2026-10-16", types: ["added:api"], description: "Adds a part." }
+
+    expect(() => parseChangelog("figure", { [path]: [{ ...entry, ...change }] })).toThrow(
+      "figure.changelog.json is invalid"
+    )
   })
 
   it("rejects an item with no changelog file", () => {
@@ -78,8 +98,8 @@ describe("parseChangelog", () => {
 
   it("rejects a changelog that is oldest first", () => {
     const entries = [
-      { date: "2026-10-16", description: "Component introduced." },
-      { date: "2026-10-17", description: "Compact form rounds to two figures." },
+      { date: "2026-10-16", types: ["added:api"], description: "Component introduced." },
+      { date: "2026-10-17", types: ["changed:visual"], description: "Rounds to two figures." },
     ]
 
     expect(() => parseChangelog("figure", { [path]: entries })).toThrow("is not newest first")
@@ -87,6 +107,18 @@ describe("parseChangelog", () => {
 })
 
 describe("changelogByDate", () => {
+  it("marks a breaking entry whose description does not say so", () => {
+    const days = changelogByDate([
+      { date: "2026-10-18", breaking: true, description: "Renames the item." },
+      { date: "2026-10-18", breaking: true, description: "Breaking: removes a prop." },
+    ])
+
+    expect(days[0]?.descriptions).toEqual([
+      "Breaking: Renames the item.",
+      "Breaking: removes a prop.",
+    ])
+  })
+
   it("puts entries that share a date under one day, keeping their order", () => {
     const changelog = [
       { date: "2026-10-18", description: "Installs into your components folder." },

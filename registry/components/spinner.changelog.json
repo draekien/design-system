@@ -1,22 +1,27 @@
 [
   {
     "date": "2026-12-31",
+    "types": ["changed:dependencies"],
     "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0."
   },
   {
     "date": "2026-12-30",
+    "types": ["changed:docs"],
     "description": "The JSDoc uses American spelling; code is unchanged."
   },
   {
     "date": "2026-12-24",
+    "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."
   },
   {
     "date": "2026-12-20",
+    "types": ["added:api", "added:dependencies"],
     "description": "Spinner accepts render, and stays hidden from screen readers when it renders as another element. Installing it now also installs @base-ui/react."
   },
   {
     "date": "2026-12-13",
+    "types": ["added:api"],
     "description": "Added: a spinner that draws a turning ring with a quarter gap over a full ring at 25%, both in the current text colour, hidden from screen readers. Under reduced motion the ring stays still."
   }
 ]
