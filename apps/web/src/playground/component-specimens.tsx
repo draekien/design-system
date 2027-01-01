@@ -36,10 +36,14 @@ import type { ExampleStates } from "../item-docs/item-docs.ts"
 import { consumerSource, requireSource } from "../item-docs/item-docs.ts"
 import { kbdSources } from "../item-docs/kbd/kbd.docs.ts"
 import { KbdKeys } from "../item-docs/kbd/kbd.keys.example.tsx"
+import { labelSources } from "../item-docs/label/label.docs.ts"
+import { LabelField } from "../item-docs/label/label.field.example.tsx"
 import { popoverSources } from "../item-docs/popover/popover.docs.ts"
 import { PopoverList } from "../item-docs/popover/popover.list.example.tsx"
 import { selectionBarSources } from "../item-docs/selection-bar/selection-bar.docs.ts"
 import { SelectionBarHold } from "../item-docs/selection-bar/selection-bar.hold.example.tsx"
+import { separatorSources } from "../item-docs/separator/separator.docs.ts"
+import { SeparatorGroups } from "../item-docs/separator/separator.groups.example.tsx"
 import { spinnerSources } from "../item-docs/spinner/spinner.docs.ts"
 import { SpinnerStatus } from "../item-docs/spinner/spinner.status.example.tsx"
 import { switchSources } from "../item-docs/switch/switch.docs.ts"
@@ -373,6 +377,16 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
     code: consumerSource(requireSource(buttonSources, "./button-variants.tsx")),
     Preview: ButtonVariants,
     states: ["loading", "disabled"],
+  },
+  label: {
+    fileName: "label-example.tsx",
+    code: consumerSource(requireSource(labelSources, "./label.field.example.tsx")),
+    Preview: LabelField,
+  },
+  separator: {
+    fileName: "separator-example.tsx",
+    code: consumerSource(requireSource(separatorSources, "./separator.groups.example.tsx")),
+    Preview: SeparatorGroups,
   },
   spinner: {
     fileName: "spinner-example.tsx",

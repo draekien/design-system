@@ -557,6 +557,15 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Opening:** on press, without taking over the page; also 300ms after hover where its trigger does nothing else when pressed.
 - **Motion:** opens over `--transition-duration-quick` (150ms) with `--ease-out`, from `--preview-card-enter-scale` (97%), and closes instantly; no motion under reduced motion.
 
+### Separator
+- **Line:** a 1px Hairline, across its container or 16px tall and centred in its row.
+- **Spacing:** no margin; the container's gap sets it. A menu's divider stays `SelectionBarMenuSeparator`.
+
+### Label
+- **Text:** 14px medium, in the colour of the text around it.
+- **Layout:** a row as wide as its contents, at least 24px high and 44px on a coarse pointer, with `{spacing.related}` between a control and its words; a control sits on the first line of words that wrap.
+- **Disabled:** a not-allowed cursor when it is disabled or holds a disabled control; the control dims itself.
+
 ### Keycap
 - **Surface:** a `<kbd>` 20px high and at least 20px wide, Quiet Grey fill, no border, 5px side padding and an 8px squircle corner (`calc(var(--radius) * 0.8)`, round where `corner-shape` is unsupported). A 2px inset bottom edge in `--color-keycap-edge` (14% black, 18% white in dark) and a 3px inset in `--color-keycap-shade` give it depth; it casts no shadow. Text is the 12px label in Ink.
 - **Combination:** `KbdGroup` draws one cap split into segments by a 1px gap the page shows through, with no plus sign. A group of groups draws no cap and spaces them `{spacing.related}`.
