@@ -132,7 +132,7 @@ function RecordRow({ list }) {
                     name: "ListRowMedia",
                     item: null,
                     children: [
-                      { name: "Status", item: "status", children: [] },
+                      { name: "InlineItem", item: "inline-item", children: [] },
                       { name: "Entity", item: "entity", children: [] },
                     ],
                   },
@@ -145,7 +145,7 @@ function RecordRow({ list }) {
                 name: "ListRowFact",
                 item: null,
                 children: [
-                  { name: "Status", item: "status", children: [] },
+                  { name: "InlineItem", item: "inline-item", children: [] },
                   { name: "Entity", item: "entity", children: [] },
                   { name: "Figure", item: "figure", children: [] },
                   { name: "Meter", item: "meter", children: [] },
@@ -178,7 +178,7 @@ function RecordRow({ list }) {
                   {
                     name: "ListGroupName",
                     item: null,
-                    children: [{ name: "Status", item: "status", children: [] }],
+                    children: [{ name: "InlineItem", item: "inline-item", children: [] }],
                   },
                   { name: "ListGroupCount", item: null, children: [] },
                 ],

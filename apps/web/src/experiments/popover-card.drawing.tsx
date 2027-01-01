@@ -108,7 +108,7 @@ function cardDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       n: 2,
       name: "PopoverCardTrigger",
       depth: 1,
-      note: "A Bullet rendered as the trigger: the avatar and the name; it opens on press, Enter or Space",
+      note: "An InlineItem rendered as the trigger: the avatar and the name; it opens on press, Enter or Space",
     },
     {
       n: 3,

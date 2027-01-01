@@ -205,7 +205,7 @@ function InvoiceRow({ grid, invoice }) {
               {
                 name: "TableHead",
                 item: null,
-                children: [{ name: "Status", item: "status", children: [] }],
+                children: [{ name: "InlineItem", item: "inline-item", children: [] }],
               },
             ],
           },
@@ -227,7 +227,7 @@ function InvoiceRow({ grid, invoice }) {
                 children: [
                   { name: "TableRowSelect", item: null, children: [] },
                   { name: "TableRowExpand", item: null, children: [] },
-                  { name: "Status", item: "status", children: [] },
+                  { name: "InlineItem", item: "inline-item", children: [] },
                   { name: "Entity", item: "entity", children: [] },
                   { name: "Figure", item: "figure", children: [] },
                   { name: "RelativeTime", item: "relative-time", children: [] },

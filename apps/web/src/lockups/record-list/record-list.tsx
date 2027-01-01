@@ -3,6 +3,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { Link } from "@tanstack/react-router"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
 import { Button, ButtonLink } from "@workspace/registry/components/button.tsx"
+import { InlineItem, InlineItemLabel } from "@workspace/registry/components/inline-item.tsx"
 import {
   List,
   ListGroup,
@@ -24,7 +25,6 @@ import {
   ListRowSelect,
   ListRowSubject,
 } from "@workspace/registry/components/list.tsx"
-import { Status, StatusMedia, StatusName } from "@workspace/registry/components/status.tsx"
 import * as React from "react"
 import { flushSync } from "react-dom"
 import { Kbd, KbdArrowDown, KbdArrowLeft, KbdArrowRight, KbdArrowUp } from "@/components/kbd.tsx"
@@ -60,6 +60,7 @@ import {
   shownFacts,
 } from "../shared/datasets.tsx"
 import { textLink } from "../shared/lockup.styles.ts"
+import { StatusDot } from "../shared/status-dot.tsx"
 
 export type ListState = Exclude<FixtureState, "error">
 
@@ -391,10 +392,10 @@ export function LoadingGroupHeader({
 function GroupName({ group, anchor }: { group: ItemGroup<unknown>; anchor?: number }) {
   return (
     <ListGroupName data-anchor={anchor}>
-      <Status>
-        <StatusMedia fill={group.fill} />
-        <StatusName>{group.name}</StatusName>
-      </Status>
+      <InlineItem>
+        <StatusDot fill={group.fill} />
+        <InlineItemLabel>{group.name}</InlineItemLabel>
+      </InlineItem>
     </ListGroupName>
   )
 }

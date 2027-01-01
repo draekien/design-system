@@ -241,7 +241,7 @@ export const listSpecification: Specification = {
       rows: [
         {
           name: 'variant="default"',
-          use: "A status or entity drawn as its picture, with its name read by screen readers.",
+          use: "An inline item or entity drawn as its picture, with its name read by screen readers.",
           Specimen: DefaultMedia,
         },
         {
@@ -291,7 +291,7 @@ export const listSpecification: Specification = {
     { setting: "Selection", values: "`ListRowSelect` on each row", unavailable: null },
     { setting: "Peek", values: "`ListRowPeek` and one `ListPeek`", unavailable: "Group headers" },
     { setting: "Action", values: "One `ListRowAction`", unavailable: "Group headers" },
-    { setting: "Media", values: "Status, entity or icon", unavailable: null },
+    { setting: "Media", values: "State dot, entity or icon", unavailable: null },
     { setting: "Facts", values: "None to eight `ListRowFact`s", unavailable: "Group headers" },
     { setting: "Groups", values: "Expanded, collapsed", unavailable: "Inside another group" },
     {

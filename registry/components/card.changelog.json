@@ -1,5 +1,10 @@
 [
   {
+    "date": "2027-01-02",
+    "types": ["changed:dependencies"],
+    "description": "Changed: installs inline-item in place of bullet and draws its bullets layout with it. It looks the same. The JSDoc names inline-item in place of status."
+  },
+  {
     "date": "2026-12-31",
     "types": ["changed:dependencies"],
     "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0."

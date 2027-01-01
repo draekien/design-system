@@ -2,6 +2,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import type * as React from "react"
 import { Avatar, type AvatarProps } from "@/components/avatar"
+import { InlineItemAddon, InlineItemLabel, inlineItemLayoutClass } from "@/components/inline-item"
 import { cn } from "@/lib/cn"
 
 /**
@@ -17,12 +18,7 @@ export function Entity({
     defaultTagName: "span",
     render,
     state: { slot: "entity" },
-    props: mergeProps<"span">(
-      {
-        className: cn("inline-flex min-w-0 items-center gap-related", className),
-      },
-      props
-    ),
+    props: mergeProps<"span">({ className: cn(inlineItemLayoutClass, className) }, props),
   })
 }
 
@@ -42,39 +38,11 @@ export function EntityMedia({ size = "lg", className, ...props }: AvatarProps): 
 }
 
 /** Always render it: the media is hidden from screen readers, so they read the entity from it. */
-export function EntityName({
-  render,
-  className,
-  ...props
-}: useRender.ComponentProps<"span">): React.ReactElement {
-  return useRender({
-    defaultTagName: "span",
-    render,
-    state: { slot: "entity-name", abbreviation: "long" },
-    props: mergeProps<"span">(
-      {
-        className: cn("truncate", className),
-      },
-      props
-    ),
-  })
+export function EntityName(props: useRender.ComponentProps<"span">): React.ReactElement {
+  return <InlineItemLabel data-slot="entity-name" {...props} />
 }
 
 /** One line after the name saying more about the entity; it truncates before the name does. */
-export function EntityDescription({
-  render,
-  className,
-  ...props
-}: useRender.ComponentProps<"span">): React.ReactElement {
-  return useRender({
-    defaultTagName: "span",
-    render,
-    state: { slot: "entity-description", abbreviation: "long" },
-    props: mergeProps<"span">(
-      {
-        className: cn("min-w-0 grow basis-0 truncate text-muted-foreground", className),
-      },
-      props
-    ),
-  })
+export function EntityDescription(props: useRender.ComponentProps<"span">): React.ReactElement {
+  return <InlineItemAddon data-slot="entity-description" {...props} />
 }

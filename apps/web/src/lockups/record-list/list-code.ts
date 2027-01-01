@@ -7,6 +7,17 @@ function indent(lines: ReadonlyArray<string>, depth: number) {
   return lines.map((line) => `${"  ".repeat(depth)}${line}`)
 }
 
+const dotFillLines = [
+  "const dotFill = {",
+  '  none: "border-dashed text-muted-foreground",',
+  '  half: "bg-[linear-gradient(90deg,currentColor_50%,transparent_50%)]",',
+  '  full: "bg-current",',
+  "} as const",
+  "",
+]
+
+const cnImport = 'import { cn } from "@/lib/cn"'
+
 function importLines(module: string, names: ReadonlyArray<string>) {
   const sorted = [...new Set(names)].sort()
   const single = `import { ${sorted.join(", ")} } from "@/components/${module}"`
@@ -149,7 +160,12 @@ export function listCode<TItem>(dataset: Dataset<TItem>, hidden: Hidden): string
   const { parts, contentModules, row } = rowCode(dataset, hidden, "useList", "loaded")
   const list = capitalise(dataset.noun)
   const modules = new Map(contentModules)
-  modules.set("status", [...(modules.get("status") ?? []), "Status", "StatusMedia", "StatusName"])
+  modules.set("inline-item", [
+    ...(modules.get("inline-item") ?? []),
+    "InlineItem",
+    "InlineItemLabel",
+    "InlineItemMedia",
+  ])
   const groupParts = [
     "ListGroup",
     "ListGroupAdd",
@@ -180,7 +196,9 @@ export function listCode<TItem>(dataset: Dataset<TItem>, hidden: Hidden): string
           'import { type Selection, useSelection, useSelectionCheckbox } from "@/hooks/use-selection"',
         ]
       : []),
+    cnImport,
     "",
+    ...dotFillLines,
     `export function ${list}({ groups, now, onAdd }: ${props}) {`,
     ...(isSelectable ? ["  const selection = useSelection()"] : []),
     "  const peek = usePeek()",
@@ -225,10 +243,14 @@ export function listCode<TItem>(dataset: Dataset<TItem>, hidden: Hidden): string
       : []),
     "        <ListGroupTrigger {...triggerProps}>",
     "          <ListGroupName>",
-    "            <Status>",
-    "              <StatusMedia fill={group.fill} />",
-    "              <StatusName>{group.name}</StatusName>",
-    "            </Status>",
+    "            <InlineItem>",
+    '              <InlineItemMedia className="size-2.5 text-current">',
+    "                <span",
+    '                  className={cn("size-2.5 rounded-full border-(length:--status-media-ring) border-current", dotFill[group.fill])}',
+    "                />",
+    "              </InlineItemMedia>",
+    "              <InlineItemLabel>{group.name}</InlineItemLabel>",
+    "            </InlineItem>",
     "          </ListGroupName>",
     `          <ListGroupCount>{group.${dataset.noun}.length}</ListGroupCount>`,
     "        </ListGroupTrigger>",
@@ -316,7 +338,7 @@ export function listStatesCode<TItem>(
     'import { Link } from "@tanstack/react-router"',
     ...contentImports(contentModules),
     ...importLines("list", ["List", ...parts]),
-    "",
+    ...(contentModules.has("inline-item") ? [cnImport, "", ...dotFillLines] : [""]),
     `export function ${capitalise(item)}RowStates({ ${item}, now }: ${capitalise(item)}RowStatesProps) {`,
     "  const row = (state: { selected?: boolean; peeked?: boolean } = {}) => (",
     ...indent(row, 2),

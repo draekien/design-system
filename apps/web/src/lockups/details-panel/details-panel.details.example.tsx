@@ -7,11 +7,11 @@ import {
 } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
-import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet.tsx"
 import { CardDescription, CardName, CardSubject } from "@/components/card.tsx"
+import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
 
-export function BulletDetails(): React.ReactElement {
+export function DetailsExample(): React.ReactElement {
   const titleId = React.useId()
   return (
     <section
@@ -25,18 +25,18 @@ export function BulletDetails(): React.ReactElement {
         <dt>Workspace</dt>
         <dd>
           <PreviewCard>
-            <Bullet
-              size="lg"
+            <InlineItem
+              size="md"
               render={<PreviewCardTrigger render={<a href="#workspace-legal" />} />}
             >
-              <BulletMedia>
+              <InlineItemMedia>
                 <HugeiconsIcon icon={Folder01Icon} />
-              </BulletMedia>
-              <BulletLabel>Legal</BulletLabel>
-              <BulletMedia label=", restricted">
+              </InlineItemMedia>
+              <InlineItemLabel>Legal</InlineItemLabel>
+              <InlineItemMedia label=", restricted">
                 <HugeiconsIcon icon={SquareLock02Icon} />
-              </BulletMedia>
-            </Bullet>
+              </InlineItemMedia>
+            </InlineItem>
             <PreviewCardContent>
               <CardSubject>
                 <CardName>Legal workspace</CardName>
@@ -47,8 +47,8 @@ export function BulletDetails(): React.ReactElement {
         </dd>
         <dt>Policy</dt>
         <dd>
-          <Bullet
-            size="lg"
+          <InlineItem
+            size="md"
             render={
               <a
                 href="https://example.com/policies/key-rotation"
@@ -57,23 +57,23 @@ export function BulletDetails(): React.ReactElement {
               />
             }
           >
-            <BulletMedia>
+            <InlineItemMedia>
               <HugeiconsIcon icon={File02Icon} />
-            </BulletMedia>
-            <BulletLabel>Key rotation policy</BulletLabel>
-            <BulletMedia label=", opens in a new tab">
+            </InlineItemMedia>
+            <InlineItemLabel>Key rotation policy</InlineItemLabel>
+            <InlineItemMedia label=", opens in a new tab">
               <HugeiconsIcon icon={ArrowUpRight01Icon} />
-            </BulletMedia>
-          </Bullet>
+            </InlineItemMedia>
+          </InlineItem>
         </dd>
         <dt>Due</dt>
         <dd>
-          <Bullet size="lg">
-            <BulletMedia>
+          <InlineItem size="md">
+            <InlineItemMedia>
               <HugeiconsIcon icon={Calendar03Icon} />
-            </BulletMedia>
-            <BulletLabel>15 Nov 2026</BulletLabel>
-          </Bullet>
+            </InlineItemMedia>
+            <InlineItemLabel>15 Nov 2026</InlineItemLabel>
+          </InlineItem>
         </dd>
       </dl>
     </section>

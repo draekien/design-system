@@ -15,7 +15,7 @@ export const Route = createFileRoute("/playground/lockups/details-panel")({
       {
         name: "description",
         content:
-          "Try the record details panel lockup, built from the bullet, avatar and preview card components, in every state, with your shadcn theme, then copy the code.",
+          "Try the record details panel lockup, built from the inline item, avatar and preview card components, in every state, with your shadcn theme, then copy the code.",
       },
     ],
   }),

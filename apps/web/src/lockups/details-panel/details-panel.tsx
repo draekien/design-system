@@ -26,7 +26,7 @@ import {
   PreviewCardTrigger,
 } from "@workspace/registry/components/preview-card.tsx"
 import * as React from "react"
-import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet.tsx"
+import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item.tsx"
 import { Popover, PopoverTrigger } from "@/components/popover.tsx"
 import { cn } from "@/lib/cn.ts"
 import { retryClass } from "../shared/card.styles.ts"
@@ -69,7 +69,7 @@ export type Anchors = Readonly<{
 const AnchorsContext = React.createContext<Anchors | null>(null)
 
 /**
- * Draws the details panel inside it at rest for a constellation: each bullet opens nothing, and
+ * Draws the details panel inside it at rest for a constellation: each item opens nothing, and
  * the parts named in `anchors` carry `data-anchor` for the connectors.
  */
 export function DrawingAnchors({
@@ -82,8 +82,8 @@ export function DrawingAnchors({
   return <AnchorsContext.Provider value={anchors}>{children}</AnchorsContext.Provider>
 }
 
-/** The bullet lockup for `state`: a record's details panel built from bullets. */
-export function BulletLockup({ state }: { state: FixtureState }): React.ReactElement {
+/** The details panel lockup for `state`: a record's details panel built from inline items. */
+export function DetailsLockup({ state }: { state: FixtureState }): React.ReactElement {
   switch (state) {
     case "error":
       return <DetailsError />
@@ -105,7 +105,7 @@ export function DetailsError(): React.ReactElement {
   )
 }
 
-/** The details panel while its facts load: each property's name, then a placeholder bullet. */
+/** The details panel while its facts load: each property's name, then a placeholder item. */
 export function DetailsLoading(): React.ReactElement {
   return (
     <article aria-label="Record details, loading" aria-busy="true" className={panelClass}>
@@ -138,7 +138,7 @@ export function DetailsLoading(): React.ReactElement {
   )
 }
 
-/** A record's details panel: one bullet per fact, each a trigger, a link or a plain fact. */
+/** A record's details panel: one inline item per fact, each a trigger, a link or a plain fact. */
 export function DetailsPanel({
   state,
 }: {
@@ -148,14 +148,14 @@ export function DetailsPanel({
   const anchors = React.use(AnchorsContext)
   const canEdit = state !== "no-permission"
   const values: Readonly<Record<(typeof properties)[number], React.ReactNode>> = {
-    Priority: <PriorityBullet canEdit={canEdit} />,
-    Reviewers: state === "partial" ? <ReviewersFailed /> : <ReviewersBullet />,
-    Workspace: <WorkspaceBullet />,
-    Policy: <PolicyBullet />,
+    Priority: <PriorityItem canEdit={canEdit} />,
+    Reviewers: state === "partial" ? <ReviewersFailed /> : <ReviewersItem />,
+    Workspace: <WorkspaceItem />,
+    Policy: <PolicyItem />,
     Due: (
-      <Bullet size="lg">
+      <InlineItem size="md">
         <DueContent />
-      </Bullet>
+      </InlineItem>
     ),
   }
   return (
@@ -190,18 +190,18 @@ export function DetailsPanel({
 function RecordMeta() {
   return (
     <p className="flex flex-wrap gap-x-related text-muted-foreground">
-      <Bullet>
-        <BulletMedia>
+      <InlineItem size="sm">
+        <InlineItemMedia>
           <HugeiconsIcon icon={UserGroupIcon} />
-        </BulletMedia>
-        <BulletLabel>{record.team}</BulletLabel>
-      </Bullet>
-      <Bullet>
-        <BulletMedia>
+        </InlineItemMedia>
+        <InlineItemLabel>{record.team}</InlineItemLabel>
+      </InlineItem>
+      <InlineItem size="sm">
+        <InlineItemMedia>
           <HugeiconsIcon icon={Clock01Icon} />
-        </BulletMedia>
-        <BulletLabel>Updated {record.updated}</BulletLabel>
-      </Bullet>
+        </InlineItemMedia>
+        <InlineItemLabel>Updated {record.updated}</InlineItemLabel>
+      </InlineItem>
     </p>
   )
 }
@@ -211,10 +211,10 @@ export function DueContent(): React.ReactElement {
   const anchors = React.use(AnchorsContext)
   return (
     <>
-      <BulletMedia>
+      <InlineItemMedia>
         <HugeiconsIcon icon={Calendar03Icon} />
-      </BulletMedia>
-      <BulletLabel data-anchor={anchors?.label}>{details.dueAt}</BulletLabel>
+      </InlineItemMedia>
+      <InlineItemLabel data-anchor={anchors?.label}>{details.dueAt}</InlineItemLabel>
     </>
   )
 }
@@ -223,27 +223,27 @@ export function DueContent(): React.ReactElement {
 export function PolicyContent(): React.ReactElement {
   return (
     <>
-      <BulletMedia>
+      <InlineItemMedia>
         <HugeiconsIcon icon={File02Icon} />
-      </BulletMedia>
-      <BulletLabel>{details.policyTitle}</BulletLabel>
-      <BulletMedia label=", opens in a new tab">
+      </InlineItemMedia>
+      <InlineItemLabel>{details.policyTitle}</InlineItemLabel>
+      <InlineItemMedia label=", opens in a new tab">
         <HugeiconsIcon icon={ArrowUpRight01Icon} />
-      </BulletMedia>
+      </InlineItemMedia>
     </>
   )
 }
 
-function PolicyBullet() {
+function PolicyItem() {
   const anchors = React.use(AnchorsContext)
   return (
-    <Bullet
-      size="lg"
+    <InlineItem
+      size="md"
       data-anchor={anchors?.policy}
       render={<a href={details.policyUrl} target="_blank" rel="noreferrer" />}
     >
       <PolicyContent />
-    </Bullet>
+    </InlineItem>
   )
 }
 
@@ -252,33 +252,36 @@ export function PriorityContent({ priority }: { priority: RecordPriority }): Rea
   const anchors = React.use(AnchorsContext)
   return (
     <>
-      <BulletMedia data-anchor={anchors?.media}>
+      <InlineItemMedia data-anchor={anchors?.media}>
         <HugeiconsIcon icon={Flag03Icon} />
-      </BulletMedia>
-      <BulletLabel>{priority}</BulletLabel>
+      </InlineItemMedia>
+      <InlineItemLabel>{priority}</InlineItemLabel>
     </>
   )
 }
 
-function PriorityBullet({ canEdit }: { canEdit: boolean }) {
+function PriorityItem({ canEdit }: { canEdit: boolean }) {
   const anchors = React.use(AnchorsContext)
   const [priority, setPriority] = React.useState<RecordPriority>(details.priority)
   const [changed, setChanged] = React.useState(false)
 
   if (!canEdit || anchors !== null) {
     return (
-      <Bullet size="lg" data-anchor={anchors?.priority}>
+      <InlineItem size="md" data-anchor={anchors?.priority}>
         <PriorityContent priority={priority} />
-      </Bullet>
+      </InlineItem>
     )
   }
 
   return (
     <span className="flex min-w-0 items-center gap-related">
       <Menu.Root>
-        <Bullet size="lg" render={<Menu.Trigger aria-label={`Change priority, now ${priority}`} />}>
+        <InlineItem
+          size="md"
+          render={<Menu.Trigger aria-label={`Change priority, now ${priority}`} />}
+        >
           <PriorityContent priority={priority} />
-        </Bullet>
+        </InlineItem>
         <Menu.Portal>
           <Menu.Positioner side="bottom" align="start" sideOffset={4} className="z-popover">
             <Menu.Popup className={menuSurface}>
@@ -329,24 +332,24 @@ export function ReviewersContent(): React.ReactElement {
         people={details.reviewers}
         className="*:data-[slot=avatar]:ring-card"
       />
-      <BulletLabel>{details.reviewers.length} reviewers</BulletLabel>
+      <InlineItemLabel>{details.reviewers.length} reviewers</InlineItemLabel>
     </>
   )
 }
 
-function ReviewersBullet() {
+function ReviewersItem() {
   const anchors = React.use(AnchorsContext)
   return (
     <Popover>
-      <Bullet
-        size="lg"
+      <InlineItem
+        size="md"
         data-anchor={anchors?.reviewers}
         render={
           anchors === null ? <PopoverTrigger openOnHover delay={300} closeDelay={0} /> : undefined
         }
       >
         <ReviewersContent />
-      </Bullet>
+      </InlineItem>
       <PeoplePopup title="Reviewers" people={details.reviewers} />
     </Popover>
   )
@@ -355,12 +358,12 @@ function ReviewersBullet() {
 function ReviewersFailed() {
   return (
     <span className="flex min-w-0 flex-wrap items-center gap-x-related">
-      <Bullet size="lg" className="shrink-0">
-        <BulletMedia>
+      <InlineItem size="md" className="shrink-0">
+        <InlineItemMedia>
           <HugeiconsIcon icon={Alert02Icon} />
-        </BulletMedia>
-        <BulletLabel>Could not load</BulletLabel>
-      </Bullet>
+        </InlineItemMedia>
+        <InlineItemLabel>Could not load</InlineItemLabel>
+      </InlineItem>
       <RetryLink className={cn(retryClass, "min-h-hit-min text-sm")} />
     </span>
   )
@@ -370,14 +373,14 @@ function ReviewersFailed() {
 export function WorkspaceContent(): React.ReactElement {
   return (
     <>
-      <BulletMedia>
+      <InlineItemMedia>
         <HugeiconsIcon icon={Folder01Icon} />
-      </BulletMedia>
-      <BulletLabel>{details.workspace}</BulletLabel>
+      </InlineItemMedia>
+      <InlineItemLabel>{details.workspace}</InlineItemLabel>
       {details.workspaceRestrictedTo === null ? null : (
-        <BulletMedia label=", restricted">
+        <InlineItemMedia label=", restricted">
           <HugeiconsIcon icon={SquareLock02Icon} />
-        </BulletMedia>
+        </InlineItemMedia>
       )}
     </>
   )
@@ -397,20 +400,23 @@ export function WorkspaceCard(): React.ReactElement {
   )
 }
 
-function WorkspaceBullet() {
+function WorkspaceItem() {
   const anchors = React.use(AnchorsContext)
   if (anchors !== null) {
     return (
-      <Bullet size="lg" data-anchor={anchors.workspace}>
+      <InlineItem size="md" data-anchor={anchors.workspace}>
         <WorkspaceContent />
-      </Bullet>
+      </InlineItem>
     )
   }
   return (
     <PreviewCard>
-      <Bullet size="lg" render={<PreviewCardTrigger render={<a href={details.workspaceUrl} />} />}>
+      <InlineItem
+        size="md"
+        render={<PreviewCardTrigger render={<a href={details.workspaceUrl} />} />}
+      >
         <WorkspaceContent />
-      </Bullet>
+      </InlineItem>
       <PreviewCardContent>
         <WorkspaceCard />
       </PreviewCardContent>

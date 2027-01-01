@@ -1,0 +1,7 @@
+[
+  {
+    "date": "2027-01-02",
+    "types": ["added:api"],
+    "description": "Component introduced: InlineItem, InlineItemMedia, InlineItemLabel and InlineItemAddon. It replaces the bullet and status items, which are removed: Bullet becomes InlineItem size=\"sm\", Bullet size=\"lg\" becomes InlineItem size=\"md\", BulletMedia, BulletLabel, StatusName and StatusDescription become InlineItemMedia, InlineItemLabel and InlineItemAddon, and StatusMedia's dot is drawn inside InlineItemMedia, as the docs page shows. Installed copies of bullet and status keep working."
+  }
+]

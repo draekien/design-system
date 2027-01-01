@@ -457,7 +457,7 @@ export type ListRowMediaProps = ListRowNarrowPartProps &
   (
     | {
         /**
-         * `"default"` holds a `status` or `entity` and draws only its media, with its name and
+         * `"default"` holds an `InlineItem` or `Entity` and draws only its media, with its name and
          * description read by screen readers only. `"icon"` holds one icon.
          */
         variant?: "default"
@@ -483,7 +483,7 @@ function mediaPartProps(props: ListRowMediaProps): ListRowPartProps {
   }
 }
 
-/** A picture of the item before the ID and the name, such as its status or kind. */
+/** A picture of the item before the ID and the name, such as its state or kind. */
 export function ListRowMedia(props: ListRowMediaProps): React.ReactElement {
   return usePart(
     "ListRowMedia",
@@ -560,7 +560,7 @@ function missingFactProps({
  * Rank 2: one fact about the subject that the list exists to compare, such as a state or a figure.
  * Facts sit at the end of the row in the order given and do not line up down the list; put the
  * fact the caller looks for first last, where it shares the row's right edge. The row holds at
- * most eight. Hold one `status`,
+ * most eight. Hold one `InlineItem`,
  * `entity`, `figure`, `meter` or `relative-time` in it, or set `missing` when the value cannot be
  * shown.
  */

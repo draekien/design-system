@@ -29,7 +29,7 @@ The rules live in how the components compose, built on Base UI's composition API
 - Each registry item carries its usage guidance in its `docs` field, and the docs site carries the full guidelines.
 - Rule precedence: Linear first; Primer, Carbon, Geist, Stripe Apps and Saga only where Linear has no answer. Hover cards may hold links, following Linear over Primer.
 - Registry items are named with the common UI word for what they render, and reuse a shadcn/ui item name only when the item is meant to replace that shadcn/ui component (docs/adr/0003-name-registry-items-for-their-role.md).
-- Registry items: `list`, `table`, `status`, `entity`, `figure`, `meter`, `relative-time`, `preview-card`.
+- Registry items: `list`, `table`, `inline-item`, `entity`, `figure`, `meter`, `relative-time`, `preview-card`.
 - A component starts as a greyscale experiment on the docs site, and is published when it moves to `registry` and gets a playground page.
 
 ## Brand Commitments

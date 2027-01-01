@@ -16,7 +16,7 @@ const previewCard = (trigger: ReadonlyArray<CompositionNode>): CompositionNode =
   ],
 })
 
-const status: CompositionNode = { name: "Status", item: "status", children: [] }
+const status: CompositionNode = { name: "InlineItem", item: "inline-item", children: [] }
 const entity: CompositionNode = { name: "Entity", item: "entity", children: [] }
 
 export const recordListLockupDocs: LockupDocs = {
@@ -38,7 +38,7 @@ import {
   ListRowName,
   ListRowSubject,
 } from "@/components/list"
-import { Status, StatusMedia, StatusName } from "@/components/status"
+import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item"
 import { useList, useListRow } from "@/hooks/use-list"`,
     code: `const list = useList()
 
@@ -55,10 +55,12 @@ function RecordRow({ list }) {
           <ListRowMedia>
             <PreviewCard>
               <PreviewCardTrigger>
-                <Status>
-                  <StatusMedia fill="half" />
-                  <StatusName>In review</StatusName>
-                </Status>
+                <InlineItem>
+                  <InlineItemMedia className="size-2.5 text-current">
+                    <span className="size-2.5 rounded-full border-(length:--status-media-ring) border-current bg-[linear-gradient(90deg,currentColor_50%,transparent_50%)]" />
+                  </InlineItemMedia>
+                  <InlineItemLabel>In review</InlineItemLabel>
+                </InlineItem>
               </PreviewCardTrigger>
               <PreviewCardContent>
                 <CardSubject>

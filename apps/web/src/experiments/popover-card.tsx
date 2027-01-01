@@ -9,7 +9,6 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react"
 import type { SamplePerson } from "@workspace/fixtures/record-details.ts"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
-import { Bullet, BulletLabel } from "@workspace/registry/components/bullet.tsx"
 import { Button } from "@workspace/registry/components/button.tsx"
 import {
   Card,
@@ -24,6 +23,7 @@ import {
   CardName,
   CardSubject,
 } from "@workspace/registry/components/card.tsx"
+import { InlineItem, InlineItemLabel } from "@workspace/registry/components/inline-item.tsx"
 import * as React from "react"
 import { flushSync } from "react-dom"
 import {
@@ -112,7 +112,7 @@ export function PopoverCard({
   )
 }
 
-/** The value that opens its `PopoverCard` on press, Enter or Space. Render a `Bullet` or an entity through it. */
+/** The value that opens its `PopoverCard` on press, Enter or Space. Render an `InlineItem` or an entity through it. */
 export function PopoverCardTrigger(
   props: React.ComponentProps<typeof PopoverTrigger>
 ): React.ReactElement {
@@ -424,11 +424,11 @@ export function PersonCardParts({
   )
 }
 
-function PersonBullet({ person }: { person: SamplePerson }) {
+function PersonItem({ person }: { person: SamplePerson }) {
   return (
     <>
       <PersonAvatar person={person} />
-      <BulletLabel>{person.name}</BulletLabel>
+      <InlineItemLabel>{person.name}</InlineItemLabel>
     </>
   )
 }
@@ -459,9 +459,9 @@ export function PopoverCardLockup({ state }: { state: FixtureState }): React.Rea
                     }
                   }}
                 >
-                  <Bullet size="lg" render={<PopoverCardTrigger />}>
-                    <PersonBullet person={person} />
-                  </Bullet>
+                  <InlineItem size="md" render={<PopoverCardTrigger />}>
+                    <PersonItem person={person} />
+                  </InlineItem>
                   <PopoverCardContent>
                     <PersonCardParts
                       person={person}

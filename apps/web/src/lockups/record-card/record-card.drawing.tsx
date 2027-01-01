@@ -134,7 +134,7 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       n: 9,
       name: "CardFact",
       depth: 2,
-      note: "One status, entity, figure or relative time; its property's name is read by screen readers only",
+      note: "One inline item, entity, figure or relative time; its property's name is read by screen readers only",
       specimen: <span className="text-xs">{recordStatus(record)}</span>,
     },
     ...(hasOwner

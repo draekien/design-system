@@ -4,7 +4,7 @@ import { recordPriorities, sampleRecordDetails } from "@workspace/fixtures/recor
 import type { FixtureState } from "@workspace/fixtures/state.ts"
 import { Card } from "@workspace/registry/components/card.tsx"
 import * as React from "react"
-import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet.tsx"
+import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item.tsx"
 import { cn } from "@/lib/cn.ts"
 import {
   Constellation,
@@ -20,9 +20,9 @@ import { PeopleGroup, PeopleList } from "../shared/people.tsx"
 import { ownerProfile } from "../shared/profile-people.ts"
 import { menuItem, menuSurface } from "../shared/table.styles.ts"
 import {
-  BulletLockup,
   DetailsError,
   DetailsLoading,
+  DetailsLockup,
   DetailsPanel,
   DrawingAnchors,
   DueContent,
@@ -33,7 +33,7 @@ import {
   WorkspaceContent,
 } from "./details-panel.tsx"
 
-/** The bullet lockup canvas: a record's details panel, or its States view. */
+/** The details panel lockup canvas: a record's details panel, or its States view. */
 export function DetailsPanelCanvas({ options }: { options: CanvasOptions }): React.ReactElement {
   return (
     <main className="p-4 sm:p-6">
@@ -41,7 +41,7 @@ export function DetailsPanelCanvas({ options }: { options: CanvasOptions }): Rea
       {options.view === "states" ? (
         <StatesView state={options.state} />
       ) : (
-        <BulletLockup state={options.state} />
+        <DetailsLockup state={options.state} />
       )}
     </main>
   )
@@ -68,7 +68,7 @@ function StatesView({ state }: { state: FixtureState }) {
     case "loading":
       return (
         <StatesSection title={state === "error" ? "Error" : "Loading"}>
-          <BulletLockup state={state} />
+          <DetailsLockup state={state} />
         </StatesSection>
       )
     case "loaded":
@@ -80,12 +80,12 @@ function StatesView({ state }: { state: FixtureState }) {
             <div className="flex flex-wrap items-start gap-8">
               {interactionSpecimens.map((specimen) => (
                 <Specimen key={specimen.label} label={specimen.label}>
-                  <Bullet size="lg" render={<button type="button" />} {...specimen.props}>
+                  <InlineItem size="md" render={<button type="button" />} {...specimen.props}>
                     <PriorityContent priority={sampleRecordDetails.priority} />
-                  </Bullet>
+                  </InlineItem>
                 </Specimen>
               ))}
-              <Specimen label="Sizes: default, then lg">{sizes}</Specimen>
+              <Specimen label="Sizes: sm, then md">{sizes}</Specimen>
             </div>
           </StatesSection>
           <StatesSection title="Narrow widths">
@@ -129,14 +129,14 @@ type Drawing = {
   centre: React.ReactNode
 }
 
-/** The bullet lockup drawn as its constellation: the details panel at rest with its parts around it. */
+/** The details panel lockup drawn as its constellation: the details panel at rest with its parts around it. */
 export function DetailsPanelConstellation({ state }: { state: FixtureState }): React.ReactElement {
   const [stage, setStage] = React.useState<HTMLDivElement | null>(null)
-  const drawing = bulletDrawing(state)
+  const drawing = detailsDrawing(state)
   return (
     <Constellation
       key={state}
-      label="Bullet constellation"
+      label="Details panel constellation"
       stage={stage}
       onStageChange={setStage}
       parts={drawing.parts.map(clipSpecimen)}
@@ -146,7 +146,7 @@ export function DetailsPanelConstellation({ state }: { state: FixtureState }): R
   )
 }
 
-function bulletDrawing(state: FixtureState): Drawing {
+function detailsDrawing(state: FixtureState): Drawing {
   switch (state) {
     case "error":
       return {
@@ -173,7 +173,7 @@ function bulletDrawing(state: FixtureState): Drawing {
             n: 1,
             name: "DetailsPanel",
             depth: 0,
-            note: "Each property's name, then a placeholder bullet: a circle and a bar",
+            note: "Each property's name, then a placeholder item: a circle and a bar",
           },
         ],
         groups: [],
@@ -199,12 +199,12 @@ const layoutContents = [
 
 const sizes = (
   <span className="flex flex-col items-start gap-3">
-    {(["default", "lg"] as const).map((size) => (
+    {(["sm", "md"] as const).map((size) => (
       <span key={size} className="flex flex-col items-start gap-1">
         {layoutContents.map((content) => (
-          <Bullet key={content.key} size={size}>
+          <InlineItem key={content.key} size={size}>
             {content}
-          </Bullet>
+          </InlineItem>
         ))}
       </span>
     ))}
@@ -219,24 +219,24 @@ function panelDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       n: 1,
       name: "DetailsPanel",
       depth: 0,
-      note: "One property name and one bullet per fact",
+      note: "One property name and one inline item per fact",
     },
     {
       n: 2,
-      name: "Bullet",
+      name: "InlineItem",
       depth: 1,
-      note: "One fact on one line, at least 24px high, 44px on a coarse pointer, label 12px or 14px at lg: [icon] [label], [icon] [label] [icon], [label] [icon], [icon stack] [label]; default size, then lg",
+      note: "One fact on one line, at least 24px high, 44px on a coarse pointer, label 12px at sm or 14px at md: [icon] [label], [icon] [label] [icon], [label] [icon], [icon stack] [label]; sm, then md",
       specimen: sizes,
     },
     {
       n: 3,
-      name: "BulletMedia",
+      name: "InlineItemMedia",
       depth: 2,
-      note: "A muted icon, 14px, or 16px at lg, before or after the label by the order of the parts",
+      note: "A muted icon, 14px, or 16px at md, before or after the label by the order of the parts",
       specimen: (
-        <BulletMedia>
+        <InlineItemMedia>
           <HugeiconsIcon icon={Flag03Icon} />
-        </BulletMedia>
+        </InlineItemMedia>
       ),
     },
     ...(hasReviewers
@@ -245,17 +245,17 @@ function panelDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
             n: 4,
             name: "AvatarGroup",
             depth: 2,
-            note: "Avatars overlapping by half, 20px, or 24px at lg; they spread on hover or focus, and the label states the count",
+            note: "Avatars overlapping by half, 20px, or 24px at md; they spread on hover or focus, and the label states the count",
             specimen: <PeopleGroup people={sampleRecordDetails.reviewers} />,
           },
         ]
       : []),
     {
       n: 5,
-      name: "BulletLabel",
+      name: "InlineItemLabel",
       depth: 2,
       note: "The fact in words; truncates before the media",
-      specimen: <BulletLabel>{sampleRecordDetails.dueAt}</BulletLabel>,
+      specimen: <InlineItemLabel>{sampleRecordDetails.dueAt}</InlineItemLabel>,
     },
     ...(canEdit
       ? [
@@ -347,7 +347,7 @@ function panelDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
           {
             title: "Change",
             rank: null,
-            summary: "A bullet rendered as a menu trigger opens a picker",
+            summary: "An inline item rendered as a menu trigger opens a picker",
             reveal: "revealed" as const,
             gesture: "Press, Enter or Space",
             links: [{ part: 6, anchor: 6 }],
@@ -357,7 +357,7 @@ function panelDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
     {
       title: "Enrich",
       rank: 4,
-      summary: "More about the one value the bullet names",
+      summary: "More about the one value the item names",
       reveal: "revealed",
       gesture: hasReviewers
         ? "Hover; press for reviewers"

@@ -1,5 +1,6 @@
 import type * as React from "react"
 import { CardName, CardSubject } from "@/components/card.tsx"
+import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item.tsx"
 import {
   List,
   ListRow,
@@ -9,9 +10,8 @@ import {
   ListRowSubject,
 } from "@/components/list.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
-import { Status, StatusMedia, StatusName } from "@/components/status.tsx"
 
-export function StatusInRow(): React.ReactElement {
+export function InlineItemInRow(): React.ReactElement {
   return (
     <div className="w-full max-w-md">
       <List aria-label="Records">
@@ -21,10 +21,12 @@ export function StatusInRow(): React.ReactElement {
               <ListRowMedia>
                 <PreviewCard>
                   <PreviewCardTrigger>
-                    <Status>
-                      <StatusMedia fill="half" />
-                      <StatusName>In review</StatusName>
-                    </Status>
+                    <InlineItem>
+                      <InlineItemMedia className="size-2.5 text-current">
+                        <span className="size-2.5 rounded-full border-(length:--status-media-ring) border-current bg-[linear-gradient(90deg,currentColor_50%,transparent_50%)]" />
+                      </InlineItemMedia>
+                      <InlineItemLabel>In review</InlineItemLabel>
+                    </InlineItem>
                   </PreviewCardTrigger>
                   <PreviewCardContent>
                     <CardSubject>

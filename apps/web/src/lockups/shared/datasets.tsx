@@ -13,6 +13,7 @@ import {
   CardSubject,
 } from "@workspace/registry/components/card.tsx"
 import { Entity, EntityMedia, EntityName } from "@workspace/registry/components/entity.tsx"
+import { InlineItem, InlineItemLabel } from "@workspace/registry/components/inline-item.tsx"
 import type { ListRowFactProps, ListRowNarrow } from "@workspace/registry/components/list.tsx"
 import {
   PreviewCard,
@@ -20,15 +21,10 @@ import {
   PreviewCardTrigger,
 } from "@workspace/registry/components/preview-card.tsx"
 import { RelativeTime } from "@workspace/registry/components/relative-time.tsx"
-import {
-  Status,
-  StatusMedia,
-  type StatusMediaProps,
-  StatusName,
-} from "@workspace/registry/components/status.tsx"
 import type * as React from "react"
 import type { CanvasOptions, ListPart } from "../../playground/playground-search.ts"
 import { absoluteTime, randomRecords } from "./random-records.ts"
+import { type DotFill, StatusDot } from "./status-dot.tsx"
 
 export type RowState = Exclude<FixtureState, "error" | "loading">
 
@@ -63,7 +59,7 @@ export type Field = { label: string; value: React.ReactNode }
 export type DatasetGroup = {
   value: string
   name: string
-  fill: StatusMediaProps["fill"]
+  fill: DotFill
 }
 
 export type Dataset<TItem> = {
@@ -221,7 +217,7 @@ const recordStatusLabel: Readonly<Record<RecordStatus, string>> = {
   approved: "Approved",
 }
 
-const recordStatusFill: Readonly<Record<RecordStatus, StatusMediaProps["fill"]>> = {
+const recordStatusFill: Readonly<Record<RecordStatus, DotFill>> = {
   draft: "none",
   "in-review": "half",
   approved: "full",
@@ -229,10 +225,10 @@ const recordStatusFill: Readonly<Record<RecordStatus, StatusMediaProps["fill"]>>
 
 export function recordStatus(record: SampleRecord): React.ReactElement {
   return (
-    <Status>
-      <StatusMedia fill={recordStatusFill[record.status]} />
-      <StatusName>{recordStatusLabel[record.status]}</StatusName>
-    </Status>
+    <InlineItem>
+      <StatusDot fill={recordStatusFill[record.status]} />
+      <InlineItemLabel>{recordStatusLabel[record.status]}</InlineItemLabel>
+    </InlineItem>
   )
 }
 
@@ -294,7 +290,7 @@ export const recordsDataset: Dataset<SampleRecord> = {
     card: "status-card",
     label: "Status",
     narrow: "keep",
-    content: "Status",
+    content: "InlineItem",
     render: (record, context) =>
       withCard(
         context,
@@ -309,10 +305,14 @@ export const recordsDataset: Dataset<SampleRecord> = {
       withCardLines(
         card,
         [
-          "<Status>",
-          "  <StatusMedia fill={statusFill[record.status]} />",
-          "  <StatusName>{statusLabel[record.status]}</StatusName>",
-          "</Status>",
+          "<InlineItem>",
+          '  <InlineItemMedia className="size-2.5 text-current">',
+          "    <span",
+          '      className={cn("size-2.5 rounded-full border-(length:--status-media-ring) border-current", dotFill[statusFill[record.status]])}',
+          "    />",
+          "  </InlineItemMedia>",
+          "  <InlineItemLabel>{statusLabel[record.status]}</InlineItemLabel>",
+          "</InlineItem>",
         ],
         [
           '<CardFacts layout="labelled">',
@@ -323,9 +323,9 @@ export const recordsDataset: Dataset<SampleRecord> = {
         ]
       ),
     components: (card) => [
-      "Status",
-      "StatusMedia",
-      "StatusName",
+      "InlineItem",
+      "InlineItemLabel",
+      "InlineItemMedia",
       ...(card ? factCardComponents : []),
     ],
   },

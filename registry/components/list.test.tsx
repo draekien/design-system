@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import type * as React from "react"
 import { describe, expect, it, vi } from "vitest"
+import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item.tsx"
 import {
   List,
   ListGroup,
@@ -24,7 +25,6 @@ import {
   ListRowSelect,
   ListRowSubject,
 } from "@/components/list.tsx"
-import { Status, StatusMedia, StatusName } from "@/components/status.tsx"
 
 const bell = (
   <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -135,10 +135,12 @@ describe("ListRow", () => {
       <ListRowLink href="/records/REC-104">
         <ListRowSubject>
           <ListRowMedia>
-            <Status>
-              <StatusMedia fill="half" />
-              <StatusName>In review</StatusName>
-            </Status>
+            <InlineItem>
+              <InlineItemMedia>
+                <span />
+              </InlineItemMedia>
+              <InlineItemLabel>In review</InlineItemLabel>
+            </InlineItem>
           </ListRowMedia>
           <ListRowId>REC-104</ListRowId>
           <ListRowName>Quarterly access review</ListRowName>

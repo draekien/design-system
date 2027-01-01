@@ -1,10 +1,15 @@
 import { Flag03Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type * as React from "react"
-import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet.tsx"
+import {
+  InlineItem,
+  InlineItemAddon,
+  InlineItemLabel,
+  InlineItemMedia,
+} from "@/components/inline-item.tsx"
 import { AnatomyContainer, AnatomyPart } from "../../playground/anatomy.tsx"
 import { px, type SourcedState, type SourcedValue, type Specification } from "../specification.ts"
-import { BulletAsTrigger } from "./bullet.as-trigger.example.tsx"
+import { InlineItemAsTrigger } from "./inline-item.as-trigger.example.tsx"
 import {
   CardOnHover,
   Due,
@@ -12,16 +17,29 @@ import {
   Priority,
   RestrictedLink,
   Reviewers,
-} from "./bullet-parts.specifications.tsx"
+  State,
+} from "./inline-item-parts.specifications.tsx"
+
+export const stateFills = [
+  { fill: "none", use: "Not started, such as a draft", name: "Draft" },
+  { fill: "half", use: "Under way, such as a review", name: "In review" },
+  { fill: "full", use: "Finished, such as an approval", name: "Approved" },
+] as const
+
+function fillRow({ fill, use, name }: (typeof stateFills)[number]) {
+  return { name: fill, use, Specimen: () => <State fill={fill} name={name} /> }
+}
+
+const [firstFill, ...otherFills] = stateFills
 
 const hovered = "before:bg-state-hover"
 const open = "before:bg-state-active"
 const focused = "before:outline-2 before:outline-foreground before:outline-solid"
 
-export const bulletStates = [
+export const inlineItemStates = [
   {
     name: "Rest",
-    change: "A link or trigger looks the same as a plain bullet",
+    change: "A link or trigger looks the same as plain text",
     from: ["inline-flex"],
     Specimen: () => <Priority />,
   },
@@ -44,20 +62,35 @@ export const bulletStates = [
     Specimen: () => <Priority className={focused} />,
   },
   {
+    name: "Long addon",
+    change: "The addon truncates first",
+    from: ["grow", "basis-0", "truncate"],
+    Specimen: () => (
+      <State fill="half" name="In review" addon="waiting on legal sign-off" className="w-48" />
+    ),
+  },
+  {
+    name: "Long label",
+    change: "The label truncates when it cannot fit",
+    from: ["truncate", "min-w-0"],
+    Specimen: () => <State fill="half" name="Waiting on the finance team" className="w-40" />,
+  },
+  {
     name: "Label hidden",
-    change: "In an abbreviated list, table or card part, only the media is drawn",
+    change:
+      "In `ListRowMedia` and in an abbreviated list, table or card part, only the media is drawn",
     from: ['abbreviation: "long"', "**:data-[abbreviation=long]:sr-only"],
     Specimen: () => <Priority className="**:data-[abbreviation=long]:sr-only" />,
   },
 ] as const satisfies ReadonlyArray<SourcedState>
 
-const height = px(24, "min-h-hit-min")
+const height = px(24, "[:where(&:is([data-size],button,a,[tabindex]))]:min-h-hit-min")
 const touchHeight = px(44, "[&:is(button,a)]:pointer-coarse:min-h-hit-coarse")
 const gap = px(8, "gap-related")
 
-export const bulletMeasurements = [
+const inlineItemMeasurements = [
   {
-    name: "default",
+    name: "sm",
     cells: [
       height,
       touchHeight,
@@ -68,52 +101,60 @@ export const bulletMeasurements = [
     ],
   },
   {
-    name: "lg",
+    name: "md",
     cells: [
       height,
       touchHeight,
-      px(14, "data-[size=lg]:text-sm"),
-      px(16, "data-[size=lg]:**:data-[slot=bullet-media]:size-4"),
-      px(24, "data-[size=lg]:**:data-[slot=avatar]:[--avatar-size:--spacing(6)]"),
+      px(14, "text-sm"),
+      px(16, "*:data-[slot=inline-item-media]:size-4"),
+      px(24, "**:data-[slot=avatar]:[--avatar-size:--spacing(6)]"),
       gap,
     ],
   },
 ] as const satisfies ReadonlyArray<{ name: string; cells: ReadonlyArray<SourcedValue> }>
 
-function BulletAnatomy(): React.ReactElement {
+function InlineItemAnatomy(): React.ReactElement {
   return (
     <AnatomyContainer n={1}>
-      <Bullet
+      <InlineItem
         data-anatomy-box
         className="rounded-md border px-4 py-2 sm:gap-5 sm:px-6 sm:py-4 sm:text-2xl"
       >
         <AnatomyPart n={2} side="up">
-          <BulletMedia className="sm:size-6">
+          <InlineItemMedia className="sm:size-6">
             <HugeiconsIcon icon={Flag03Icon} />
-          </BulletMedia>
+          </InlineItemMedia>
         </AnatomyPart>
         <AnatomyPart n={3} side="down">
-          <BulletLabel>High</BulletLabel>
+          <InlineItemLabel>High</InlineItemLabel>
         </AnatomyPart>
-      </Bullet>
+        <AnatomyPart n={4} side="up">
+          <InlineItemAddon className="basis-auto">since 3 Oct</InlineItemAddon>
+        </AnatomyPart>
+      </InlineItem>
     </AnatomyContainer>
   )
 }
 
-export const bulletSpecification: Specification = {
+export const inlineItemSpecification: Specification = {
   variants: [
     {
       by: "Size",
       rows: [
         {
-          name: 'size="default"',
+          name: 'size="sm"',
           use: "Metadata under a title",
-          Specimen: () => <Due />,
+          Specimen: () => <Due size="sm" />,
         },
         {
-          name: 'size="lg"',
+          name: 'size="md"',
           use: "A value in a details list or a card",
-          Specimen: () => <Due size="lg" />,
+          Specimen: () => <Due size="md" />,
+        },
+        {
+          name: "No size",
+          use: "A value that takes the surrounding text's size",
+          Specimen: () => <State fill="half" name="In review" />,
         },
       ],
     },
@@ -123,30 +164,34 @@ export const bulletSpecification: Specification = {
         {
           name: "Icon before",
           use: "An icon that names the property",
-          Specimen: () => <Due size="lg" />,
+          Specimen: () => <Due size="md" />,
         },
         { name: "Icon after", use: "An icon that adds meaning", Specimen: () => <NewTabLink /> },
         {
           name: "Both",
           use: "A property icon and an added meaning",
-          Specimen: () => <RestrictedLink size="lg" />,
+          Specimen: () => <RestrictedLink size="md" />,
         },
         {
           name: "Avatar group",
           use: "A count of the people shown",
-          Specimen: () => <Reviewers size="lg" />,
+          Specimen: () => <Reviewers size="md" />,
         },
       ],
     },
     {
+      by: "Fill",
+      rows: [fillRow(firstFill), ...otherFills.map(fillRow)],
+    },
+    {
       by: "Element",
       rows: [
-        { name: "Text", use: "A fact that opens nothing", Specimen: () => <Due size="lg" /> },
+        { name: "Text", use: "A fact that opens nothing", Specimen: () => <Due size="md" /> },
         { name: "Link", use: "A fact with its own page", Specimen: () => <NewTabLink /> },
         {
           name: "Menu trigger",
           use: "A value the reader can change",
-          Specimen: BulletAsTrigger,
+          Specimen: InlineItemAsTrigger,
         },
         {
           name: "Hover card trigger",
@@ -157,10 +202,10 @@ export const bulletSpecification: Specification = {
     },
   ],
   configurations: [
-    { setting: "Size", values: "`default`, `lg`", unavailable: null },
+    { setting: "Size", values: "`sm`, `md`, or none", unavailable: null },
     {
-      setting: "Icon",
-      values: "Before the label, after it, both or none",
+      setting: "Media",
+      values: "An icon or a state dot before the label, after it, both or none",
       unavailable: null,
     },
     {
@@ -169,10 +214,11 @@ export const bulletSpecification: Specification = {
       unavailable: null,
     },
     {
-      setting: "Icon label",
-      values: "`label` on `BulletMedia`, or none",
+      setting: "Media label",
+      values: "`label` on `InlineItemMedia`, or none",
       unavailable: null,
     },
+    { setting: "Addon", values: "`InlineItemAddon`, or none", unavailable: null },
     {
       setting: "Element",
       values: "Text (default), or a link or trigger through `render`",
@@ -180,16 +226,28 @@ export const bulletSpecification: Specification = {
     },
   ],
   anatomy: {
-    Drawing: BulletAnatomy,
+    Drawing: InlineItemAnatomy,
     parts: [
       {
         name: "Container",
         details: [
-          { label: "Height", value: "at least 24px", from: "min-h-hit-min" },
+          {
+            label: "Height, with a size, link or trigger",
+            value: "at least 24px",
+            from: "[:where(&:is([data-size],button,a,[tabindex]))]:min-h-hit-min",
+          },
           { label: "Gap", ...gap },
-          { label: "Text", value: "12px", from: "text-xs" },
-          { label: "Tint radius", value: "6px", from: "before:rounded-sm" },
-          { label: "Tint past each side", value: "4px", from: "before:-inset-x-1" },
+          { label: "Text", value: "inherits without a size", from: null },
+          {
+            label: "Tint radius",
+            value: "6px",
+            from: "[:where(&:is([data-size],button,a,[tabindex]))]:before:rounded-sm",
+          },
+          {
+            label: "Tint past each side",
+            value: "4px",
+            from: "[:where(&:is([data-size],button,a,[tabindex]))]:before:-inset-x-1",
+          },
           {
             label: "Focus ring",
             value: "2px foreground",
@@ -210,6 +268,13 @@ export const bulletSpecification: Specification = {
         details: [
           { label: "Color", value: "inherits", from: null },
           { label: "Overflow", value: "one line, truncated", from: "truncate" },
+        ],
+      },
+      {
+        name: "Addon",
+        details: [
+          { label: "Color", value: "muted-foreground", from: "text-muted-foreground" },
+          { label: "Width", value: "rest of the line", from: "grow basis-0" },
         ],
       },
     ],
@@ -233,9 +298,10 @@ export const bulletSpecification: Specification = {
       border: "text-muted-foreground",
     },
   ],
-  states: bulletStates,
+  states: inlineItemStates,
+  wideStates: true,
   measurements: {
     columns: ["Height", "Touch height, link or trigger", "Text size", "Icon", "Avatar", "Gap"],
-    rows: bulletMeasurements,
+    rows: inlineItemMeasurements,
   },
 }

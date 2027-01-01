@@ -13,17 +13,9 @@ import {
   PreviewCardTrigger,
 } from "@workspace/registry/components/preview-card.tsx"
 import { RelativeTime } from "@workspace/registry/components/relative-time.tsx"
-import {
-  Status,
-  StatusDescription,
-  StatusMedia,
-  StatusName,
-} from "@workspace/registry/components/status.tsx"
 import type * as React from "react"
 import { avatarSources } from "../item-docs/avatar/avatar.docs.ts"
 import { AvatarPicture } from "../item-docs/avatar/avatar.picture.example.tsx"
-import { bulletSources } from "../item-docs/bullet/bullet.docs.ts"
-import { BulletSizes } from "../item-docs/bullet/bullet.sizes.example.tsx"
 import { buttonSources } from "../item-docs/button/button.docs.ts"
 import { ButtonVariants } from "../item-docs/button/button-variants.tsx"
 import { cardSources } from "../item-docs/card/card.docs.ts"
@@ -32,6 +24,8 @@ import { checkboxSources } from "../item-docs/checkbox/checkbox.docs.ts"
 import { CheckboxField } from "../item-docs/checkbox/checkbox.field.example.tsx"
 import { chipSources } from "../item-docs/chip/chip.docs.ts"
 import { ChipLabels } from "../item-docs/chip/chip.labels.example.tsx"
+import { inlineItemSources } from "../item-docs/inline-item/inline-item.docs.ts"
+import { InlineItemSizes } from "../item-docs/inline-item/inline-item.sizes.example.tsx"
 import type { ExampleStates } from "../item-docs/item-docs.ts"
 import { consumerSource, requireSource } from "../item-docs/item-docs.ts"
 import { kbdSources } from "../item-docs/kbd/kbd.docs.ts"
@@ -71,6 +65,7 @@ export type ComponentSpecimen = {
 const listCode = `import { CardName, CardSubject } from "@/components/card"
 import { Entity, EntityMedia, EntityName } from "@/components/entity"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card"
+import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item"
 import {
   List,
   ListRow,
@@ -82,10 +77,16 @@ import {
   ListRowSelect,
   ListRowSubject,
 } from "@/components/list"
-import { Status, StatusMedia, StatusName } from "@/components/status"
 import { type ListInstance, useList, useListRow } from "@/hooks/use-list"
 import { type Selection, useSelection, useSelectionCheckbox } from "@/hooks/use-selection"
+import { cn } from "@/lib/cn"
 import * as React from "react"
+
+const dots = {
+  none: "border-dashed text-muted-foreground",
+  half: "bg-[linear-gradient(90deg,currentColor_50%,transparent_50%)]",
+  full: "bg-current",
+}
 
 const records = [
   {
@@ -149,10 +150,17 @@ function RecordRow({
           <ListRowMedia>
             <PreviewCard>
               <PreviewCardTrigger>
-                <Status>
-                  <StatusMedia fill={record.fill} />
-                  <StatusName>{record.status}</StatusName>
-                </Status>
+                <InlineItem>
+                  <InlineItemMedia className="size-2.5 text-current">
+                    <span
+                      className={cn(
+                        "size-2.5 rounded-full border-(length:--status-media-ring) border-current",
+                        dots[record.fill]
+                      )}
+                    />
+                  </InlineItemMedia>
+                  <InlineItemLabel>{record.status}</InlineItemLabel>
+                </InlineItem>
               </PreviewCardTrigger>
               <PreviewCardContent>
                 <CardSubject>
@@ -172,49 +180,6 @@ function RecordRow({
         </ListRowFact>
       </ListRowLink>
     </ListRow>
-  )
-}
-`
-
-function StatusPreview() {
-  return (
-    <div className="flex flex-wrap items-center gap-6 text-sm">
-      <Status>
-        <StatusMedia fill="none" />
-        <StatusName>Draft</StatusName>
-      </Status>
-      <Status>
-        <StatusMedia fill="half" />
-        <StatusName>In review</StatusName>
-        <StatusDescription>since 3 Oct</StatusDescription>
-      </Status>
-      <Status>
-        <StatusMedia fill="full" />
-        <StatusName>Approved</StatusName>
-      </Status>
-    </div>
-  )
-}
-
-const statusCode = `import { Status, StatusDescription, StatusMedia, StatusName } from "@/components/status"
-
-export function StatusExample() {
-  return (
-    <>
-      <Status>
-        <StatusMedia fill="none" />
-        <StatusName>Draft</StatusName>
-      </Status>
-      <Status>
-        <StatusMedia fill="half" />
-        <StatusName>In review</StatusName>
-        <StatusDescription>since 3 Oct</StatusDescription>
-      </Status>
-      <Status>
-        <StatusMedia fill="full" />
-        <StatusName>Approved</StatusName>
-      </Status>
-    </>
   )
 }
 `
@@ -350,10 +315,10 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
     code: consumerSource(requireSource(avatarSources, "./avatar.picture.example.tsx")),
     Preview: AvatarPicture,
   },
-  bullet: {
-    fileName: "bullet-example.tsx",
-    code: consumerSource(requireSource(bulletSources, "./bullet.sizes.example.tsx")),
-    Preview: BulletSizes,
+  "inline-item": {
+    fileName: "inline-item-example.tsx",
+    code: consumerSource(requireSource(inlineItemSources, "./inline-item.sizes.example.tsx")),
+    Preview: InlineItemSizes,
   },
   card: {
     fileName: "card-example.tsx",
@@ -426,13 +391,6 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
     fileName: "table-example.tsx",
     code: consumerSource(requireSource(tableSources, "./table.sortable.example.tsx")),
     Preview: TableSortable,
-  },
-  status: {
-    title: "Fills",
-    description: "Use the fill that matches how far the record has got.",
-    fileName: "status-example.tsx",
-    code: statusCode,
-    Preview: StatusPreview,
   },
   entity: {
     title: "Person",

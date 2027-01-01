@@ -2,7 +2,6 @@ import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import type * as React from "react"
 import { describe, expect, it, vi } from "vitest"
-import { BulletLabel, BulletMedia } from "@/components/bullet.tsx"
 import { ButtonAddon } from "@/components/button.tsx"
 import {
   Card,
@@ -22,6 +21,12 @@ import { ChipAction, ChipMedia, ChipName, ChipSegment } from "@/components/chip.
 import { Entity, EntityDescription, EntityName } from "@/components/entity.tsx"
 import { Figure } from "@/components/figure.tsx"
 import {
+  InlineItem,
+  InlineItemAddon,
+  InlineItemLabel,
+  InlineItemMedia,
+} from "@/components/inline-item.tsx"
+import {
   List,
   ListGroup,
   ListGroupAdd,
@@ -37,7 +42,6 @@ import {
 } from "@/components/list.tsx"
 import { RelativeTime } from "@/components/relative-time.tsx"
 import { Spinner } from "@/components/spinner.tsx"
-import { Status, StatusDescription, StatusMedia, StatusName } from "@/components/status.tsx"
 import {
   Table,
   TableBody,
@@ -82,17 +86,17 @@ function link(props: React.ComponentProps<"a">): React.ReactElement {
 describe("render", () => {
   it.each<[string, React.ReactElement, string]>([
     [
-      "BulletLabel",
-      <BulletLabel key="BulletLabel" render={link}>
+      "InlineItemLabel",
+      <InlineItemLabel key="InlineItemLabel" render={link}>
         High
-      </BulletLabel>,
+      </InlineItemLabel>,
       "High",
     ],
     [
-      "BulletMedia",
-      <BulletMedia key="BulletMedia" render={link} label=", restricted">
+      "InlineItemMedia",
+      <InlineItemMedia key="InlineItemMedia" render={link} label=", restricted">
         <svg />
-      </BulletMedia>,
+      </InlineItemMedia>,
       ", restricted",
     ],
     [
@@ -117,24 +121,17 @@ describe("render", () => {
       "Finance",
     ],
     [
-      "Status",
-      <Status key="Status" render={link}>
+      "InlineItem",
+      <InlineItem key="InlineItem" render={link}>
         In review
-      </Status>,
+      </InlineItem>,
       "In review",
     ],
     [
-      "StatusName",
-      <StatusName key="StatusName" render={link}>
-        In review
-      </StatusName>,
-      "In review",
-    ],
-    [
-      "StatusDescription",
-      <StatusDescription key="StatusDescription" render={link}>
+      "InlineItemAddon",
+      <InlineItemAddon key="InlineItemAddon" render={link}>
         since 3 Oct
-      </StatusDescription>,
+      </InlineItemAddon>,
       "since 3 Oct",
     ],
     [
@@ -249,7 +246,7 @@ describe("render", () => {
 
   it.each<[string, React.ReactElement]>([
     ["Spinner", <Spinner key="spinner" render={<span role="img" />} />],
-    ["StatusMedia", <StatusMedia key="status" render={<span role="img" />} fill="full" />],
+    ["InlineItemMedia", <InlineItemMedia key="media" render={<span role="img" />} />],
     ["ChipMedia", <ChipMedia key="chip" render={<span role="img" />} />],
   ])("keeps %s hidden from screen readers when rendered as another element", (_part, element) => {
     render(element)

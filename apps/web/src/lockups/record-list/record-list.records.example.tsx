@@ -2,6 +2,12 @@ import * as React from "react"
 import { CardDescription, CardName, CardSubject } from "@/components/card.tsx"
 import { Entity, EntityDescription, EntityMedia, EntityName } from "@/components/entity.tsx"
 import {
+  InlineItem,
+  InlineItemAddon,
+  InlineItemLabel,
+  InlineItemMedia,
+} from "@/components/inline-item.tsx"
+import {
   List,
   ListRow,
   ListRowDescription,
@@ -15,9 +21,15 @@ import {
 } from "@/components/list.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
 import { RelativeTime } from "@/components/relative-time.tsx"
-import { Status, StatusDescription, StatusMedia, StatusName } from "@/components/status.tsx"
 import { type ListInstance, useList, useListRow } from "@/hooks/use-list.ts"
 import { type Selection, useSelection, useSelectionCheckbox } from "@/hooks/use-selection.ts"
+import { cn } from "@/lib/cn.ts"
+
+const dotFill = {
+  none: "border-dashed text-muted-foreground",
+  half: "bg-[linear-gradient(90deg,currentColor_50%,transparent_50%)]",
+  full: "bg-current",
+} as const
 
 const records = [
   {
@@ -92,11 +104,18 @@ function RecordRow({
           <ListRowMedia>
             <PreviewCard>
               <PreviewCardTrigger>
-                <Status>
-                  <StatusMedia fill={record.fill} />
-                  <StatusName>{record.status}</StatusName>
-                  <StatusDescription>{record.since}</StatusDescription>
-                </Status>
+                <InlineItem>
+                  <InlineItemMedia className="size-2.5 text-current">
+                    <span
+                      className={cn(
+                        "size-2.5 rounded-full border-(length:--status-media-ring) border-current",
+                        dotFill[record.fill]
+                      )}
+                    />
+                  </InlineItemMedia>
+                  <InlineItemLabel>{record.status}</InlineItemLabel>
+                  <InlineItemAddon>{record.since}</InlineItemAddon>
+                </InlineItem>
               </PreviewCardTrigger>
               <PreviewCardContent>
                 <CardSubject>

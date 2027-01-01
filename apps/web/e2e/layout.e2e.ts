@@ -2288,3 +2288,52 @@ for (const [path, open] of [
     expect(await cutOff(tab)).toBeLessThanOrEqual(1)
   })
 }
+
+it.describe("an inline item on a coarse pointer", () => {
+  it.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
+
+  it("keeps a link or button at least 44px high", async ({ page }) => {
+    await page.goto("/playground/components/inline-item", { waitUntil: "networkidle" })
+    const link = page.getByRole("link", { name: /Data retention policy/ }).first()
+
+    expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(44)
+  })
+})
+
+it("lets a class replace a sized inline item's alignment", async ({ page }) => {
+  await page.goto("/playground/components/inline-item", { waitUntil: "networkidle" })
+  const link = page.getByRole("link", { name: /Data retention policy/ }).first()
+  await link.evaluate((element) => element.classList.add("justify-center"))
+
+  await expect(link).toHaveCSS("justify-content", "center")
+})
+
+it("sizes only a sized inline item's own media", async ({ page }) => {
+  await page.goto("/playground/components/inline-item", { waitUntil: "networkidle" })
+  const link = page.getByRole("link", { name: /Data retention policy/ }).first()
+  const width = await link.evaluate((element) => {
+    const nested = document.createElement("span")
+    const media = document.createElement("span")
+    media.dataset.slot = "inline-item-media"
+    media.className = "flex size-2.5"
+    nested.append(media)
+    element.append(nested)
+    return media.getBoundingClientRect().width
+  })
+
+  expect(width).toBe(10)
+})
+
+it("positions the focus ring of a focusable inline item that is not sized", async ({ page }) => {
+  await page.goto("/playground/components/inline-item", { waitUntil: "networkidle" })
+  const link = page.getByRole("link", { name: /Data retention policy/ }).first()
+  const position = await link.evaluate((element) => {
+    const item = document.createElement("span")
+    item.className = element.className
+    item.tabIndex = 0
+    element.after(item)
+    return getComputedStyle(item).position
+  })
+
+  expect(position).toBe("relative")
+})

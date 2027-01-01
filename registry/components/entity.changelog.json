@@ -1,5 +1,10 @@
 [
   {
+    "date": "2027-01-02",
+    "types": ["changed:dependencies"],
+    "description": "Changed: takes its layout, name and description from inline-item, which installs with it. It looks and behaves the same; a render function on EntityName or EntityDescription receives the state of the inline-item part."
+  },
+  {
     "date": "2026-12-31",
     "types": ["changed:dependencies"],
     "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0."

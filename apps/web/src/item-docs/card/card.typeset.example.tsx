@@ -12,8 +12,8 @@ import {
   CardSubject,
 } from "@/components/card.tsx"
 import { Entity, EntityMedia, EntityName } from "@/components/entity.tsx"
+import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
-import { Status, StatusMedia, StatusName } from "@/components/status.tsx"
 
 const cell = "col-span-1 flex h-auto flex-col items-start"
 
@@ -30,10 +30,12 @@ export function CardTypeset(): React.ReactElement {
         </CardSubject>
         <CardFacts layout="labelled" className="-mx-3 grid-cols-2 gap-y-related border-t px-3 pt-2">
           <CardFact label="Status" className={cell}>
-            <Status>
-              <StatusMedia fill="half" />
-              <StatusName>In review</StatusName>
-            </Status>
+            <InlineItem>
+              <InlineItemMedia className="size-2.5 text-current">
+                <span className="size-2.5 rounded-full border-(length:--status-media-ring) border-current bg-[linear-gradient(90deg,currentColor_50%,transparent_50%)]" />
+              </InlineItemMedia>
+              <InlineItemLabel>In review</InlineItemLabel>
+            </InlineItem>
           </CardFact>
           <CardFact label="Owner" className={cell}>
             <PreviewCard>

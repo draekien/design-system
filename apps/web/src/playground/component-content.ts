@@ -2,9 +2,6 @@ import type { Accessibility } from "../item-docs/accessibility.ts"
 import { avatarAccessibility } from "../item-docs/avatar/avatar.accessibility.tsx"
 import { avatarGuidelines } from "../item-docs/avatar/avatar.guidelines.tsx"
 import { avatarSpecification } from "../item-docs/avatar/avatar.specifications.tsx"
-import { bulletAccessibility } from "../item-docs/bullet/bullet.accessibility.tsx"
-import { bulletGuidelines } from "../item-docs/bullet/bullet.guidelines.tsx"
-import { bulletSpecification } from "../item-docs/bullet/bullet.specifications.tsx"
 import { buttonAccessibility } from "../item-docs/button/button.accessibility.tsx"
 import { buttonGuidelines } from "../item-docs/button/button.guidelines.tsx"
 import { buttonSpecification } from "../item-docs/button/button.specifications.tsx"
@@ -24,6 +21,9 @@ import { figureAccessibility } from "../item-docs/figure/figure.accessibility.ts
 import { figureGuidelines } from "../item-docs/figure/figure.guidelines.tsx"
 import { figureSpecification } from "../item-docs/figure/figure.specifications.tsx"
 import type { Guidelines } from "../item-docs/guideline.ts"
+import { inlineItemAccessibility } from "../item-docs/inline-item/inline-item.accessibility.tsx"
+import { inlineItemGuidelines } from "../item-docs/inline-item/inline-item.guidelines.tsx"
+import { inlineItemSpecification } from "../item-docs/inline-item/inline-item.specifications.tsx"
 import { kbdAccessibility } from "../item-docs/kbd/kbd.accessibility.tsx"
 import { kbdGuidelines } from "../item-docs/kbd/kbd.guidelines.tsx"
 import { kbdSpecification } from "../item-docs/kbd/kbd.specifications.tsx"
@@ -55,9 +55,6 @@ import type { Specification } from "../item-docs/specification.ts"
 import { spinnerAccessibility } from "../item-docs/spinner/spinner.accessibility.tsx"
 import { spinnerGuidelines } from "../item-docs/spinner/spinner.guidelines.tsx"
 import { spinnerSpecification } from "../item-docs/spinner/spinner.specifications.tsx"
-import { statusAccessibility } from "../item-docs/status/status.accessibility.tsx"
-import { statusGuidelines } from "../item-docs/status/status.guidelines.tsx"
-import { statusSpecification } from "../item-docs/status/status.specifications.tsx"
 import { switchAccessibility } from "../item-docs/switch/switch.accessibility.tsx"
 import { switchGuidelines } from "../item-docs/switch/switch.guidelines.tsx"
 import { switchSpecification } from "../item-docs/switch/switch.specifications.tsx"
@@ -102,20 +99,15 @@ export const sectionContent: Readonly<
     guidelines: tableGuidelines,
     accessibility: tableAccessibility,
   },
-  status: {
-    specifications: statusSpecification,
-    guidelines: statusGuidelines,
-    accessibility: statusAccessibility,
-  },
   avatar: {
     specifications: avatarSpecification,
     guidelines: avatarGuidelines,
     accessibility: avatarAccessibility,
   },
-  bullet: {
-    specifications: bulletSpecification,
-    guidelines: bulletGuidelines,
-    accessibility: bulletAccessibility,
+  "inline-item": {
+    specifications: inlineItemSpecification,
+    guidelines: inlineItemGuidelines,
+    accessibility: inlineItemAccessibility,
   },
   entity: {
     specifications: entitySpecification,

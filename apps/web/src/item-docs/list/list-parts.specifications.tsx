@@ -3,6 +3,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import type * as React from "react"
 import { CardName, CardSubject } from "@/components/card.tsx"
 import { Figure } from "@/components/figure.tsx"
+import { InlineItem, InlineItemLabel } from "@/components/inline-item.tsx"
 import {
   List,
   ListRowAction,
@@ -16,8 +17,8 @@ import {
   ListRowSubject,
 } from "@/components/list.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
-import { Status, StatusMedia, StatusName } from "@/components/status.tsx"
 import { cn } from "@/lib/cn.ts"
+import { StatusDot } from "../../lockups/shared/status-dot.tsx"
 
 export function Frame({
   label = "Invoices",
@@ -51,10 +52,10 @@ export function State({
   fill: "none" | "half" | "full"
 }): React.ReactElement {
   return (
-    <Status>
-      <StatusMedia fill={fill} />
-      <StatusName>{name}</StatusName>
-    </Status>
+    <InlineItem>
+      <StatusDot fill={fill} />
+      <InlineItemLabel>{name}</InlineItemLabel>
+    </InlineItem>
   )
 }
 

@@ -1,7 +1,6 @@
 import { Briefcase01Icon, Folder01Icon, UserGroupIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type * as React from "react"
-import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet.tsx"
 import {
   Card,
   CardAside,
@@ -15,8 +14,8 @@ import {
   CardSubject,
 } from "@/components/card.tsx"
 import { Entity, EntityMedia, EntityName } from "@/components/entity.tsx"
+import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
-import { Status, StatusMedia, StatusName } from "@/components/status.tsx"
 
 export function CardRecord(): React.ReactElement {
   return (
@@ -33,10 +32,12 @@ export function CardRecord(): React.ReactElement {
           </CardDescription>
         </CardSubject>
         <CardAside>
-          <Status>
-            <StatusMedia fill="half" />
-            <StatusName>In review</StatusName>
-          </Status>
+          <InlineItem>
+            <InlineItemMedia className="size-2.5 text-current">
+              <span className="size-2.5 rounded-full border-(length:--status-media-ring) border-current bg-[linear-gradient(90deg,currentColor_50%,transparent_50%)]" />
+            </InlineItemMedia>
+            <InlineItemLabel>In review</InlineItemLabel>
+          </InlineItem>
         </CardAside>
         <CardFacts>
           <CardFact label="Owner">
@@ -72,12 +73,12 @@ export function CardRecord(): React.ReactElement {
             </PreviewCard>
           </CardFact>
           <CardFact label="Workspace" narrow="hide">
-            <Bullet>
-              <BulletMedia>
+            <InlineItem size="sm">
+              <InlineItemMedia>
                 <HugeiconsIcon icon={Folder01Icon} />
-              </BulletMedia>
-              <BulletLabel>Security</BulletLabel>
-            </Bullet>
+              </InlineItemMedia>
+              <InlineItemLabel>Security</InlineItemLabel>
+            </InlineItem>
           </CardFact>
         </CardFacts>
       </Card>

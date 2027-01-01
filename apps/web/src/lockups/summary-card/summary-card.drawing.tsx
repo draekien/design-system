@@ -101,7 +101,7 @@ function restDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       n: 6,
       name: "CardFact",
       depth: 2,
-      note: "One status, entity, figure or text; a value that does not fit truncates to one line",
+      note: "One inline item, entity, figure or text; a value that does not fit truncates to one line",
       specimen: <span className="text-sm">{recordStatus(summaryRecord)}</span>,
     },
     ...(hasWorkspace

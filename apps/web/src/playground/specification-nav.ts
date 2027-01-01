@@ -9,7 +9,7 @@ export type ComponentToken = {
 const componentTokens: Readonly<Record<string, Readonly<Record<string, ComponentToken>>>> =
   tokenFile.component
 
-const tokenGroups: Readonly<Record<string, string>> = { status: "status-media" }
+const tokenGroups: Readonly<Record<string, string>> = { "inline-item": "status-media" }
 
 export function tokensOf(item: string): Readonly<Record<string, ComponentToken>> | undefined {
   return componentTokens[tokenGroups[item] ?? item]

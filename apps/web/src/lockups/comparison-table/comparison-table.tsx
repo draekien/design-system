@@ -11,6 +11,7 @@ import {
 import type { FixtureState } from "@workspace/fixtures/state.ts"
 import { Button, ButtonLink } from "@workspace/registry/components/button.tsx"
 import { CardDescription, CardName, CardSubject } from "@workspace/registry/components/card.tsx"
+import { InlineItem, InlineItemLabel } from "@workspace/registry/components/inline-item.tsx"
 import { Meter } from "@workspace/registry/components/meter.tsx"
 import {
   PreviewCard,
@@ -23,12 +24,6 @@ import {
   SelectionBarActions,
   SelectionBarMenu,
 } from "@workspace/registry/components/selection-bar.tsx"
-import {
-  Status,
-  StatusMedia,
-  type StatusMediaProps,
-  StatusName,
-} from "@workspace/registry/components/status.tsx"
 import {
   Table,
   TableBody,
@@ -69,6 +64,7 @@ import {
 import { ConsequenceDialog } from "../shared/consequence-dialog.tsx"
 import { keepUndoable } from "../shared/keep-undoable.ts"
 import { linkHit, linkLine, textLink } from "../shared/lockup.styles.ts"
+import { type DotFill, StatusDot } from "../shared/status-dot.tsx"
 import {
   controlCell,
   expandPin,
@@ -575,7 +571,7 @@ export type GroupAnchors = {
   sum?: number
 }
 
-const statusFill: Readonly<Record<InvoiceStatus, StatusMediaProps["fill"]>> = {
+const statusFill: Readonly<Record<InvoiceStatus, DotFill>> = {
   draft: "none",
   sent: "half",
   paid: "full",
@@ -631,10 +627,10 @@ function GroupRowView({
       </TableCell>
       <TableHead pinned={invoicePin} data-anchor={anchors?.name} className="relative w-0">
         <span className="absolute inset-y-0 left-2 flex items-center gap-related whitespace-nowrap">
-          <Status className="font-medium">
-            <StatusMedia fill={statusFill[group.status]} />
-            <StatusName>{statusLabel[group.status]}</StatusName>
-          </Status>
+          <InlineItem className="font-medium">
+            <StatusDot fill={statusFill[group.status]} />
+            <InlineItemLabel>{statusLabel[group.status]}</InlineItemLabel>
+          </InlineItem>
           <span className="text-muted-foreground text-xs tabular-nums">
             <span aria-hidden="true">{group.invoices.length}</span>
             <span className="sr-only">{invoiceCount(group.invoices.length)}</span>

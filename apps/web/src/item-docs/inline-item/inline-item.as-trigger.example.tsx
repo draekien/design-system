@@ -2,20 +2,23 @@ import { Menu } from "@base-ui/react/menu"
 import { Flag03Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
-import { Bullet, BulletLabel, BulletMedia } from "@/components/bullet.tsx"
+import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item.tsx"
 
 const priorities = ["Urgent", "High", "Medium", "Low"] as const
 
-export function BulletAsTrigger(): React.ReactElement {
+export function InlineItemAsTrigger(): React.ReactElement {
   const [priority, setPriority] = React.useState<(typeof priorities)[number]>("High")
   return (
     <Menu.Root>
-      <Bullet size="lg" render={<Menu.Trigger aria-label={`Change priority, now ${priority}`} />}>
-        <BulletMedia>
+      <InlineItem
+        size="md"
+        render={<Menu.Trigger aria-label={`Change priority, now ${priority}`} />}
+      >
+        <InlineItemMedia>
           <HugeiconsIcon icon={Flag03Icon} />
-        </BulletMedia>
-        <BulletLabel>{priority}</BulletLabel>
-      </Bullet>
+        </InlineItemMedia>
+        <InlineItemLabel>{priority}</InlineItemLabel>
+      </InlineItem>
       <Menu.Portal>
         <Menu.Positioner side="bottom" align="start" sideOffset={4} className="z-popover">
           <Menu.Popup className="flex w-48 flex-col gap-run rounded-lg border bg-background p-1 shadow-popover outline-hidden">

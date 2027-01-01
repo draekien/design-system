@@ -13,7 +13,7 @@ export const ranks: ReadonlyArray<Rank> = [
     name: "Subject",
     holds: "What the row is about: its media, ID, name and a one-line description.",
     shows: "Always, at the start of the row or head.",
-    drawnAs: "Text, an icon, a status or entity, a muted description",
+    drawnAs: "Text, an icon, an inline item or entity, a muted description",
   },
   {
     rank: 2,
@@ -58,7 +58,7 @@ export const rankingRules: ReadonlyArray<string> = [
   "Peek previews a read-only part of rank 5 without leaving the surface, and holds nothing rank 5 lacks: in a list, a floating card under the peeked row that leaves focus on the row; in a table, beside the table, under the row or in a drawer.",
   "Peek opens with Space on the focused row, so a click on the row opens rank 5.",
   "A drawer that shows peek returns focus to the row that opened it.",
-  "A description is one line after the name, in rank 1 and in a status or entity; it truncates and hides before the name does.",
+  "A description is one line after the name, in rank 1 and in an inline item or entity; it truncates and hides before the name does.",
   "A row is selectable only when it draws a selection checkbox.",
 ]
 
