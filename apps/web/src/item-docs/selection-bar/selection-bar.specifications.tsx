@@ -229,7 +229,7 @@ export const selectionBarSpecification: Specification = {
       {
         name: "Menu button",
         details: [
-          { label: "Size", value: "32px", from: "size-8" },
+          { label: "Size", value: "32px", from: "h-8" },
           { label: "Icon", value: "16px", from: "[&_svg]:size-4" },
           { label: "Name", value: "Show actions", from: null },
         ],
@@ -280,10 +280,10 @@ export const selectionBarSpecification: Specification = {
       {
         name: "Menu button",
         cells: [
-          { value: "32px", from: "size-8" },
-          { value: "44px", from: "pointer-coarse:size-hit-coarse" },
+          { value: "32px", from: "h-8" },
+          { value: "44px", from: "pointer-coarse:h-hit-coarse" },
           null,
-          { value: "32px", from: "size-8" },
+          { value: "32px", from: "h-8" },
           { value: "6px", from: "rounded-sm" },
         ],
       },

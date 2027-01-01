@@ -1,5 +1,6 @@
 import { render } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
+import { buttonClass } from "@/components/button.tsx"
 import { missingClasses, registrySource, sourcedClasses } from "../section-testing.ts"
 import {
   tableDensityRows,
@@ -22,7 +23,8 @@ function classesDrawn(container: HTMLElement): ReadonlySet<string> {
 
 describe("table specifications", () => {
   it("lists only classes the source has", () => {
-    expect(missingClasses(sourcedClasses(tableSpecification), source)).toEqual([])
+    const action = buttonClass({ variant: "ghost", size: "sm" })
+    expect(missingClasses(sourcedClasses(tableSpecification), `${source} ${action}`)).toEqual([])
   })
 
   it("lists only state classes the source has", () => {

@@ -8,7 +8,7 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react"
 import { useLocation } from "@tanstack/react-router"
 import * as React from "react"
-import { Button } from "@/components/button.tsx"
+import { Button, ButtonLabel, ButtonMedia } from "@/components/button.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
 import { menuItem, menuSurface } from "../lockups/shared/table.styles.ts"
@@ -91,13 +91,10 @@ function Actions({ href }: { href: string }): React.ReactElement {
   return (
     <div className="-ms-2.5 -me-2 flex flex-wrap justify-end py-0.5 pointer-coarse:-me-3.5 pointer-coarse:-mt-1 pointer-coarse:pt-0">
       <Button variant="ghost" loading={status === "pending"} onClick={handleCopy}>
-        <HugeiconsIcon
-          icon={copyIcon[shown]}
-          strokeWidth={1.75}
-          aria-hidden="true"
-          data-icon="inline-start"
-        />
-        <span className="grid justify-items-start">
+        <ButtonMedia>
+          <HugeiconsIcon icon={copyIcon[shown]} strokeWidth={1.75} aria-hidden="true" />
+        </ButtonMedia>
+        <ButtonLabel className="grid justify-items-start">
           {Object.entries(copyLabel).map(([key, label]) => (
             <span
               key={key}
@@ -107,18 +104,20 @@ function Actions({ href }: { href: string }): React.ReactElement {
               {label}
             </span>
           ))}
-        </span>
+        </ButtonLabel>
       </Button>
       <Menu.Root open={open} onOpenChange={setOpen}>
         <Tooltip disabled={open}>
           <TooltipTrigger
             render={
               <Menu.Trigger
-                render={<Button variant="ghost" size="icon" aria-label="More Markdown actions" />}
+                render={<Button variant="ghost" aria-label="More Markdown actions" />}
               />
             }
           >
-            <HugeiconsIcon icon={ArrowDown01Icon} strokeWidth={1.75} aria-hidden="true" />
+            <ButtonMedia>
+              <HugeiconsIcon icon={ArrowDown01Icon} strokeWidth={1.75} aria-hidden="true" />
+            </ButtonMedia>
           </TooltipTrigger>
           <TooltipContent>More Markdown actions</TooltipContent>
         </Tooltip>

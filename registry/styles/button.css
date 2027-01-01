@@ -85,7 +85,7 @@
       transition: translate var(--transition-duration-streak) var(--ease-out);
     }
     [data-slot="button"]:not([data-disabled]):hover > [data-slot="button-streak"]::before {
-      translate: calc(var(--spacing) * 5 - 100cqi - 1em) 0;
+      translate: calc(var(--button-streak-stop) - 100cqi - 1em) 0;
       animation: none;
     }
   }

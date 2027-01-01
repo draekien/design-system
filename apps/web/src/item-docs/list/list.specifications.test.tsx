@@ -2,6 +2,7 @@ import { File01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { render } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
+import { buttonClass } from "@/components/button.tsx"
 import {
   ListRow,
   ListRowAction,
@@ -43,7 +44,8 @@ function renderEveryPart(): HTMLElement {
 
 describe("list specifications", () => {
   it("lists only classes the registry source has", () => {
-    expect(missingClasses(sourcedClasses(listSpecification), source)).toEqual([])
+    const action = buttonClass({ variant: "ghost", size: "sm" })
+    expect(missingClasses(sourcedClasses(listSpecification), `${source} ${action}`)).toEqual([])
   })
 
   it("lists only row fills a row has", () => {

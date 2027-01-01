@@ -7,7 +7,14 @@ import {
 } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Link } from "@tanstack/react-router"
-import { Button, ButtonAddon, ButtonLink, type ButtonProps } from "@/components/button.tsx"
+import {
+  Button,
+  ButtonAddon,
+  ButtonLabel,
+  ButtonLink,
+  ButtonMedia,
+  type ButtonProps,
+} from "@/components/button.tsx"
 import { Figure } from "@/components/figure.tsx"
 import { Spinner } from "@/components/spinner.tsx"
 import { Switch } from "@/components/switch.tsx"
@@ -67,7 +74,11 @@ const variants: Readonly<Record<ButtonRank, Omit<GuidelineOption, "name">>> = {
   },
   hero: {
     use: "For the one button on a page that asks the reader to start something.",
-    Specimen: () => <Button variant="hero">Create workspace</Button>,
+    Specimen: () => (
+      <Button variant="hero" size="lg">
+        Create workspace
+      </Button>
+    ),
   },
 }
 
@@ -80,13 +91,13 @@ const sizes: Readonly<Record<ButtonSize, Omit<GuidelineOption, "name">>> = {
     use: "For the header of a panel or card.",
     Specimen: () => <ExportButton size="sm" />,
   },
-  icon: {
-    use: "For an action drawn as an icon alone, beside md buttons.",
-    Specimen: ExportIconButton,
-  },
-  "icon-sm": {
-    use: "For a row's one action.",
-    Specimen: () => <IconButton size="icon-sm" label="Show actions" icon={MoreHorizontalIcon} />,
+  lg: {
+    use: "For the main action of a landing page.",
+    Specimen: () => (
+      <Button variant="outline" size="lg">
+        Export
+      </Button>
+    ),
   },
 }
 
@@ -269,12 +280,16 @@ export const buttonGuidelines: Guidelines = [
         Specimen: () => (
           <Row>
             <Button variant="outline">
-              <HugeiconsIcon icon={Download04Icon} data-icon="inline-start" />
-              Export
+              <ButtonMedia>
+                <HugeiconsIcon icon={Download04Icon} />
+              </ButtonMedia>
+              <ButtonLabel>Export</ButtonLabel>
             </Button>
             <ButtonLink render={<Link to="/playground/lockups/record-list" />}>
-              View records
-              <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" />
+              <ButtonLabel>View records</ButtonLabel>
+              <ButtonMedia>
+                <HugeiconsIcon icon={ArrowRight02Icon} />
+              </ButtonMedia>
             </ButtonLink>
           </Row>
         ),
@@ -284,9 +299,13 @@ export const buttonGuidelines: Guidelines = [
         caption: "Two icons compete with the label and widen the button.",
         Specimen: () => (
           <Button variant="outline">
-            <HugeiconsIcon icon={Download04Icon} data-icon="inline-start" />
-            Export
-            <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" />
+            <ButtonMedia>
+              <HugeiconsIcon icon={Download04Icon} />
+            </ButtonMedia>
+            <ButtonLabel>Export</ButtonLabel>
+            <ButtonMedia>
+              <HugeiconsIcon icon={ArrowRight02Icon} />
+            </ButtonMedia>
           </Button>
         ),
       },
@@ -313,6 +332,11 @@ export const buttonGuidelines: Guidelines = [
         verdict: "do",
         caption: "Name an icon-only button with aria-label and a tooltip in the same words.",
         Specimen: ExportIconButton,
+      },
+      {
+        verdict: "do",
+        caption: "Give a row's one action a small icon-only button.",
+        Specimen: () => <IconButton size="sm" label="Show actions" icon={MoreHorizontalIcon} />,
       },
     ],
   },
@@ -514,8 +538,10 @@ export const buttonGuidelines: Guidelines = [
         caption: "A new label renames the button while it runs, and disabled drops its focus.",
         Specimen: () => (
           <Button disabled>
-            <Spinner />
-            Saving
+            <ButtonMedia>
+              <Spinner />
+            </ButtonMedia>
+            <ButtonLabel>Saving</ButtonLabel>
           </Button>
         ),
       },
@@ -596,13 +622,13 @@ export const buttonGuidelines: Guidelines = [
       },
       {
         verdict: "do",
-        caption: "Use md or icon where a finger is the main pointer.",
+        caption: "Use md or lg where a finger is the main pointer.",
         Specimen: ExportButton,
       },
       {
         verdict: "caution",
         caption:
-          "The touch areas of sm and icon-sm reach past their edges, so a touch screen needs a wider gap.",
+          "The touch area of sm reaches past its edges, so a touch screen needs a wider gap.",
         Specimen: () => (
           <Row touchTargets>
             <ExportButton size="sm" />

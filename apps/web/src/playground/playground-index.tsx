@@ -1,7 +1,7 @@
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Link } from "@tanstack/react-router"
-import { ButtonLink } from "@workspace/registry/components/button.tsx"
+import { ButtonLabel, ButtonLink, ButtonMedia } from "@workspace/registry/components/button.tsx"
 import * as React from "react"
 import { cn } from "@/lib/cn.ts"
 import { recordListLockup } from "../lockups/lockups.ts"
@@ -73,8 +73,10 @@ export function PlaygroundIndex(): React.ReactElement {
               render={<Link to="/playground/lockups/record-list" />}
               className="mt-auto self-start"
             >
-              Open the list
-              <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" aria-hidden="true" />
+              <ButtonLabel>Open the list</ButtonLabel>
+              <ButtonMedia>
+                <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden="true" />
+              </ButtonMedia>
             </ButtonLink>
           </div>
           <div className="flex h-80 border-t bg-muted/50 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[16px_16px] p-3 lg:h-auto lg:min-h-80 lg:border-t-0 lg:border-l">

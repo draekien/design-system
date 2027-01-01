@@ -1,7 +1,7 @@
 import { Copy01Icon, InformationCircleIcon, Link01Icon, ViewIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type * as React from "react"
-import { Button, ButtonLink } from "@/components/button.tsx"
+import { Button, ButtonLink, ButtonMedia } from "@/components/button.tsx"
 import {
   RichTooltip,
   RichTooltipContent,
@@ -24,8 +24,10 @@ export const tooltipStates = [
     from: ["delay = 300"],
     Specimen: () => (
       <Tooltip>
-        <TooltipTrigger render={<Button variant="ghost" size="icon" aria-label="Copy number" />}>
-          <HugeiconsIcon icon={Copy01Icon} />
+        <TooltipTrigger render={<Button variant="ghost" aria-label="Copy number" />}>
+          <ButtonMedia>
+            <HugeiconsIcon icon={Copy01Icon} />
+          </ButtonMedia>
         </TooltipTrigger>
         <TooltipContent>Copy number</TooltipContent>
       </Tooltip>
@@ -43,11 +45,10 @@ export const tooltipStates = [
     from: ["disabled={disabled}"],
     Specimen: () => (
       <Tooltip>
-        <TooltipTrigger
-          disabled
-          render={<Button variant="ghost" size="icon" aria-label="Preview invoice" />}
-        >
-          <HugeiconsIcon icon={ViewIcon} />
+        <TooltipTrigger disabled render={<Button variant="ghost" aria-label="Preview invoice" />}>
+          <ButtonMedia>
+            <HugeiconsIcon icon={ViewIcon} />
+          </ButtonMedia>
         </TooltipTrigger>
         <TooltipContent>Preview invoice</TooltipContent>
       </Tooltip>
@@ -151,8 +152,10 @@ function TooltipAnatomy(): React.ReactElement {
     <div className="flex flex-col items-center gap-24">
       <div className="flex h-14 w-60 items-end justify-center">
         <Tooltip open>
-          <TooltipTrigger render={<Button variant="ghost" size="icon" aria-label="Peek" />}>
-            <HugeiconsIcon icon={ViewIcon} />
+          <TooltipTrigger render={<Button variant="ghost" aria-label="Peek" />}>
+            <ButtonMedia>
+              <HugeiconsIcon icon={ViewIcon} />
+            </ButtonMedia>
           </TooltipTrigger>
           <InPlace>
             <TooltipContent
@@ -174,10 +177,10 @@ function TooltipAnatomy(): React.ReactElement {
       </div>
       <div className="flex h-44 w-60 items-end justify-center">
         <RichTooltip open>
-          <RichTooltipTrigger
-            render={<Button variant="ghost" size="icon" aria-label="Payment terms" />}
-          >
-            <HugeiconsIcon icon={InformationCircleIcon} />
+          <RichTooltipTrigger render={<Button variant="ghost" aria-label="Payment terms" />}>
+            <ButtonMedia>
+              <HugeiconsIcon icon={InformationCircleIcon} />
+            </ButtonMedia>
           </RichTooltipTrigger>
           <InPlace>
             <RichTooltipContent

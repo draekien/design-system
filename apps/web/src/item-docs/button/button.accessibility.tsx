@@ -1,6 +1,6 @@
 import { Download04Icon, MoreHorizontalIcon, StarIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Button, ButtonAddon } from "@/components/button.tsx"
+import { Button, ButtonAddon, ButtonLabel, ButtonMedia } from "@/components/button.tsx"
 import { Figure } from "@/components/figure.tsx"
 import type { Accessibility } from "../accessibility.ts"
 import { IconButton } from "./button-parts.guidelines.tsx"
@@ -126,8 +126,10 @@ export const buttonAccessibility: Accessibility = {
         name: "Export",
         Specimen: () => (
           <Button variant="outline">
-            <HugeiconsIcon icon={Download04Icon} data-icon="inline-start" />
-            Export
+            <ButtonMedia>
+              <HugeiconsIcon icon={Download04Icon} />
+            </ButtonMedia>
+            <ButtonLabel>Export</ButtonLabel>
           </Button>
         ),
       },

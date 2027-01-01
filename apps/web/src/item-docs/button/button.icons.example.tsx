@@ -8,7 +8,7 @@ import {
 } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 import type * as React from "react"
-import { Button, type ButtonProps } from "@/components/button.tsx"
+import { Button, ButtonLabel, ButtonMedia, type ButtonProps } from "@/components/button.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 
 type States = Pick<ButtonProps, "loading" | "disabled">
@@ -54,34 +54,42 @@ export function ButtonIcons({ loading, disabled }: States): React.ReactElement {
           {actions.map(({ look, label, icon }) => (
             <Row key={label}>
               <Button loading={loading} disabled={disabled} {...look}>
-                <HugeiconsIcon icon={icon} data-icon="inline-start" />
-                {label}
+                <ButtonMedia>
+                  <HugeiconsIcon icon={icon} />
+                </ButtonMedia>
+                <ButtonLabel>{label}</ButtonLabel>
               </Button>
               <Button loading={loading} disabled={disabled} {...look}>
-                {label}
-                <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" />
+                <ButtonLabel>{label}</ButtonLabel>
+                <ButtonMedia>
+                  <HugeiconsIcon icon={ArrowRight02Icon} />
+                </ButtonMedia>
               </Button>
               <IconOnly
                 loading={loading}
                 disabled={disabled}
                 look={look}
-                size="icon"
+                size="md"
                 label={label}
                 icon={icon}
               />
               <Button loading={loading} disabled={disabled} {...look} size="sm">
-                <HugeiconsIcon icon={icon} data-icon="inline-start" />
-                {label}
+                <ButtonMedia>
+                  <HugeiconsIcon icon={icon} />
+                </ButtonMedia>
+                <ButtonLabel>{label}</ButtonLabel>
               </Button>
               <Button loading={loading} disabled={disabled} {...look} size="sm">
-                {label}
-                <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" />
+                <ButtonLabel>{label}</ButtonLabel>
+                <ButtonMedia>
+                  <HugeiconsIcon icon={ArrowRight02Icon} />
+                </ButtonMedia>
               </Button>
               <IconOnly
                 loading={loading}
                 disabled={disabled}
                 look={look}
-                size="icon-sm"
+                size="sm"
                 label={label}
                 icon={icon}
               />
@@ -91,25 +99,41 @@ export function ButtonIcons({ loading, disabled }: States): React.ReactElement {
       ))}
       <Group title="Hero">
         <Row>
-          <Button loading={loading} disabled={disabled} variant="hero">
-            <HugeiconsIcon icon={Download04Icon} data-icon="inline-start" />
-            Export
+          <Button loading={loading} disabled={disabled} variant="hero" size="lg">
+            <ButtonMedia>
+              <HugeiconsIcon icon={Download04Icon} />
+            </ButtonMedia>
+            <ButtonLabel>Export</ButtonLabel>
           </Button>
-          <Button loading={loading} disabled={disabled} variant="hero">
-            Get started
-            <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" />
+          <Button loading={loading} disabled={disabled} variant="hero" size="lg">
+            <ButtonLabel>Get started</ButtonLabel>
+            <ButtonMedia>
+              <HugeiconsIcon icon={ArrowRight02Icon} />
+            </ButtonMedia>
           </Button>
+          <IconOnly
+            loading={loading}
+            disabled={disabled}
+            look={{ variant: "hero" }}
+            size="lg"
+            label="Export"
+            icon={Download04Icon}
+          />
         </Row>
       </Group>
       <Group title="Inline">
         <div className="flex flex-wrap items-center justify-center gap-section">
           <Button loading={loading} disabled={disabled} variant="inline">
-            <HugeiconsIcon icon={Download04Icon} data-icon="inline-start" />
-            Export
+            <ButtonMedia>
+              <HugeiconsIcon icon={Download04Icon} />
+            </ButtonMedia>
+            <ButtonLabel>Export</ButtonLabel>
           </Button>
           <Button loading={loading} disabled={disabled} variant="inline">
-            View all
-            <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" />
+            <ButtonLabel>View all</ButtonLabel>
+            <ButtonMedia>
+              <HugeiconsIcon icon={ArrowRight02Icon} />
+            </ButtonMedia>
           </Button>
         </div>
       </Group>
@@ -126,8 +150,8 @@ function IconOnly({
   icon,
 }: States &
   Readonly<{
-    look: Action["look"]
-    size: "icon" | "icon-sm"
+    look: Action["look"] | { variant: "hero" }
+    size: "sm" | "md" | "lg"
     label: string
     icon: IconSvgElement
   }>): React.ReactElement {
@@ -138,7 +162,9 @@ function IconOnly({
           <Button loading={loading} disabled={disabled} {...look} size={size} aria-label={label} />
         }
       >
-        <HugeiconsIcon icon={icon} />
+        <ButtonMedia>
+          <HugeiconsIcon icon={icon} />
+        </ButtonMedia>
       </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>
@@ -159,7 +185,7 @@ function Group({
 
 function Row({ children }: Readonly<{ children: React.ReactNode }>): React.ReactElement {
   return (
-    <div className="grid w-full grid-cols-1 sm:grid-cols-3 items-center justify-items-center gap-related pointer-coarse:gap-hit-coarse-gap">
+    <div className="flex w-full flex-wrap items-center justify-center gap-related pointer-coarse:gap-hit-coarse-gap">
       {children}
     </div>
   )

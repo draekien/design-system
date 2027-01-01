@@ -2,7 +2,7 @@ import { AlertCircleIcon, Copy01Icon, Tick02Icon } from "@hugeicons/core-free-ic
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Link } from "@tanstack/react-router"
 import * as React from "react"
-import { Button, ButtonLink } from "@/components/button.tsx"
+import { Button, ButtonLabel, ButtonLink, ButtonMedia } from "@/components/button.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
 import { siteBase } from "./markdown/links.ts"
@@ -83,14 +83,11 @@ export function AgentActions(): React.ReactElement {
         .
       </p>
       <div className="flex flex-wrap gap-related">
-        <Button variant="hero" onClick={handleCopy}>
-          <HugeiconsIcon
-            icon={copyIcon[shown]}
-            strokeWidth={1.75}
-            data-icon="inline-start"
-            aria-hidden="true"
-          />
-          <span className="grid justify-items-start">
+        <Button variant="hero" size="lg" onClick={handleCopy}>
+          <ButtonMedia>
+            <HugeiconsIcon icon={copyIcon[shown]} strokeWidth={1.75} aria-hidden="true" />
+          </ButtonMedia>
+          <ButtonLabel className="grid justify-items-start">
             {Object.entries(copyLabel).map(([key, label]) => (
               <span
                 key={key}
@@ -100,7 +97,7 @@ export function AgentActions(): React.ReactElement {
                 {label}
               </span>
             ))}
-          </span>
+          </ButtonLabel>
         </Button>
         <DocsLink />
       </div>

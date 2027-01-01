@@ -78,7 +78,7 @@ export const listMeasurements = [
     slot: "list-row-peek",
     cells: [px(24, "size-6"), null, null, touch, null, null],
   },
-  { name: "Action", slot: "button", cells: [px(24, "size-6"), null, null, touch, null, null] },
+  { name: "Action", slot: "button", cells: [px(24, "h-6"), null, null, touch, null, null] },
   {
     name: "Group header",
     slot: "list-group-header",
@@ -226,7 +226,7 @@ const peekDetails = [
 ] as const
 
 const actionDetails = [
-  { label: "Size", value: "24px", from: "size-6" },
+  { label: "Size", value: "24px", from: "h-6" },
   { label: "Gap before", value: "8px", from: "ms-related" },
   { label: "Touch size", value: "44px", from: "pointer-coarse:size-11" },
   { label: "Part", value: "ListRowAction", from: null },

@@ -1,7 +1,7 @@
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type * as React from "react"
-import { ButtonLink as Link } from "@/components/button.tsx"
+import { ButtonMedia, ButtonLink as Link } from "@/components/button.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 
 type SizedLook =
@@ -46,14 +46,14 @@ export function ButtonLink(): React.ReactElement {
               <Link {...look} size="sm" href="#records">
                 {label}
               </Link>
-              <IconOnly look={look} size="icon" label={label} />
-              <IconOnly look={look} size="icon-sm" label={label} />
+              <IconOnly look={look} size="md" label={label} />
+              <IconOnly look={look} size="sm" label={label} />
             </Row>
           ))}
         </Group>
       ))}
       <Group title="Hero">
-        <Link variant="hero" href="#workspaces">
+        <Link variant="hero" size="lg" href="#workspaces">
           Create a workspace
         </Link>
       </Group>
@@ -72,13 +72,13 @@ function IconOnly({
   label,
 }: Readonly<{
   look: Destination["look"]
-  size: "icon" | "icon-sm"
+  size: "sm" | "md"
   label: string
 }>): React.ReactElement {
   return (
     <Tooltip>
       <TooltipTrigger render={<Link {...look} size={size} aria-label={label} href="#records" />}>
-        {arrow}
+        <ButtonMedia>{arrow}</ButtonMedia>
       </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>

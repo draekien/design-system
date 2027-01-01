@@ -198,7 +198,7 @@ const cellDetails = [
 ] as const
 
 const actionDetails = [
-  { label: "Slot", value: "24px", from: "size-6" },
+  { label: "Slot", value: "24px", from: "h-6" },
   { label: "Color", value: "muted-foreground", from: "text-muted-foreground" },
   { label: "Part", value: "TableRowAction", from: null },
 ] as const

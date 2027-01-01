@@ -2,7 +2,7 @@ import { Menu } from "@base-ui/react/menu"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import * as React from "react"
-import { Button, type ButtonProps } from "@/components/button"
+import { Button, ButtonMedia, type ButtonProps } from "@/components/button"
 import { Separator, type SeparatorProps } from "@/components/separator"
 import { Tooltip, TooltipContent, TooltipShortcut, TooltipTrigger } from "@/components/tooltip"
 import { cn } from "@/lib/cn"
@@ -125,7 +125,6 @@ export function SelectionBar({
                 render={
                   <Button
                     variant="ghost"
-                    size="icon"
                     aria-label="Clear"
                     aria-keyshortcuts={clearShortcut}
                     onClick={onClear}
@@ -133,7 +132,9 @@ export function SelectionBar({
                   />
                 }
               >
-                <CloseIcon />
+                <ButtonMedia>
+                  <CloseIcon />
+                </ButtonMedia>
               </TooltipTrigger>
               <TooltipContent shortcut={clearShortcut}>Clear</TooltipContent>
             </Tooltip>
@@ -266,14 +267,15 @@ export function SelectionBarMenu({
               render={
                 <Button
                   variant="ghost"
-                  size="icon"
                   aria-label={label}
                   disabled={pending}
                   focusableWhenDisabled
                 />
               }
             >
-              <MoreIcon />
+              <ButtonMedia>
+                <MoreIcon />
+              </ButtonMedia>
             </TooltipTrigger>
             <TooltipContent>{label}</TooltipContent>
           </Tooltip>

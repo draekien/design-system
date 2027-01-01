@@ -7,12 +7,13 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"
 import { cn } from "@/lib/cn"
 import { pressFeedback, releasePointer } from "@/lib/press-feedback"
 
-type ButtonSize = "sm" | "md" | "icon-sm" | "icon"
+type ButtonSize = "sm" | "md" | "lg"
 
 /**
  * A button's look: a `variant`, the shape it is drawn in; a `color` that variant allows; and a
- * `size`, which `inline` and `hero` do not take. `filled`, the default variant, and `hero` default
- * to `primary`; the others default to `neutral`.
+ * `size`, which `inline` does not take. `filled`, the default variant, and `hero` default to
+ * `primary`; the others default to `neutral`. `hero` is a filled primary button with a streak that
+ * crosses it on hover.
  */
 export type ButtonLook =
   | {
@@ -32,22 +33,12 @@ export type ButtonLook =
       color?: "neutral" | "destructive" | undefined
       size?: ButtonSize | undefined
     }
-  | { variant: "hero"; color?: "primary" | undefined; size?: undefined }
+  | { variant: "hero"; color?: "primary" | undefined; size?: ButtonSize | undefined }
   | { variant: "inline"; color?: "neutral" | undefined; size?: undefined }
 
 type ButtonVariant = NonNullable<ButtonLook["variant"]>
 
 type ButtonColor = NonNullable<ButtonLook["color"]>
-
-type ButtonNaming =
-  | {
-      size: "icon-sm" | "icon"
-      /** Names an icon-only button; wrap it in a tooltip that shows the same words and its key. */
-      "aria-label": string
-      /** An icon-only button takes neither hook; check intent with a popover or a dialog. */
-      confirmation?: never
-    }
-  | { size?: "sm" | "md" | undefined }
 
 const baseClass = cn(
   "group/button relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center gap-related whitespace-nowrap rounded-sm border border-transparent font-medium select-none",
@@ -65,16 +56,27 @@ const coarseOutsetClass =
 
 const smallProgressClass = "[--button-progress-bottom:1px] [--button-progress-inset:--spacing(1)]"
 
+const squareClass =
+  "[&:has([data-slot=button-media]):not(:has([data-slot=button-label],[data-slot=button-addon]))]:aspect-square [&:has([data-slot=button-media]):not(:has([data-slot=button-label],[data-slot=button-addon]))]:w-fit [&:has([data-slot=button-media]):not(:has([data-slot=button-label],[data-slot=button-addon]))]:px-0"
+
 const sizeClass = {
   sm: cn(
-    "h-6 px-2 text-label has-data-[icon=inline-start]:ps-1.5 has-data-[icon=inline-end]:pe-1.5 has-data-[align=inline-start]:ps-1.5 has-data-[align=inline-end]:pe-1.5 [&_svg]:size-3.5",
+    "h-6 px-2 text-label [--button-streak-stop:--spacing(2)] [&:has([data-slot=button-media]~:is([data-slot=button-label],[data-slot=button-addon]))]:ps-1.5 [&:has([data-slot=button-media]~:is([data-slot=button-label],[data-slot=button-addon]))]:[--button-streak-stop:--spacing(1.5)] [&:has([data-slot=button-label]~[data-slot=button-media])]:pe-1.5 has-data-[align=inline-start]:ps-1.5 has-data-[align=inline-end]:pe-1.5 [&_svg]:size-3.5",
+    squareClass,
+    "[&:has([data-slot=button-media]):not(:has([data-slot=button-label],[data-slot=button-addon]))]:[--button-streak-stop:--spacing(1)]",
     coarseOutsetClass,
     smallProgressClass
   ),
-  md: "h-8 px-3 text-body has-data-[icon=inline-start]:ps-2.5 has-data-[icon=inline-end]:pe-2.5 has-data-[align=inline-start]:ps-2.5 has-data-[align=inline-end]:pe-2.5 pointer-coarse:h-hit-coarse [&_[data-align=inline-end]]:ms-1 [&_[data-align=inline-start]]:me-1 [&_svg]:size-4",
-  "icon-sm": cn("size-6 [&_svg]:size-3.5", coarseOutsetClass, smallProgressClass),
-  icon: "size-8 pointer-coarse:size-hit-coarse [&_svg]:size-4",
-  hero: "h-10 px-5 font-semibold font-stretch-semi-expanded text-body has-data-[icon=inline-start]:ps-4 has-data-[icon=inline-end]:pe-4 has-data-[align=inline-start]:ps-4 has-data-[align=inline-end]:pe-4 pointer-coarse:h-hit-coarse [&_[data-align=inline-end]]:ms-1 [&_[data-align=inline-start]]:me-1 [&_svg]:size-4",
+  md: cn(
+    "h-8 px-3 text-body [--button-streak-stop:--spacing(3)] [&:has([data-slot=button-media]~:is([data-slot=button-label],[data-slot=button-addon]))]:ps-2.5 [&:has([data-slot=button-media]~:is([data-slot=button-label],[data-slot=button-addon]))]:[--button-streak-stop:--spacing(2.5)] [&:has([data-slot=button-label]~[data-slot=button-media])]:pe-2.5 has-data-[align=inline-start]:ps-2.5 has-data-[align=inline-end]:pe-2.5 pointer-coarse:h-hit-coarse [&_[data-align=inline-end]]:ms-1 [&_[data-align=inline-start]]:me-1 [&_svg]:size-4",
+    squareClass,
+    "[&:has([data-slot=button-media]):not(:has([data-slot=button-label],[data-slot=button-addon]))]:[--button-streak-stop:--spacing(2)]"
+  ),
+  lg: cn(
+    "h-10 px-5 font-semibold font-stretch-semi-expanded text-body [--button-streak-stop:--spacing(5)] [&:has([data-slot=button-media]~:is([data-slot=button-label],[data-slot=button-addon]))]:ps-4 [&:has([data-slot=button-media]~:is([data-slot=button-label],[data-slot=button-addon]))]:[--button-streak-stop:--spacing(4)] [&:has([data-slot=button-label]~[data-slot=button-media])]:pe-4 has-data-[align=inline-start]:ps-4 has-data-[align=inline-end]:pe-4 pointer-coarse:h-hit-coarse [&_[data-align=inline-end]]:ms-1 [&_[data-align=inline-start]]:me-1 [&_svg]:size-4",
+    squareClass,
+    "[&:has([data-slot=button-media]):not(:has([data-slot=button-label],[data-slot=button-addon]))]:[--button-streak-stop:--spacing(3)]"
+  ),
   inline:
     "h-auto rounded-none border-0 border-current/30 border-b p-0 hover:border-current data-loading:border-transparent after:absolute after:top-1/2 after:left-1/2 after:h-hit-min after:w-full after:-translate-x-1/2 after:-translate-y-1/2 pointer-coarse:after:h-hit-coarse pointer-coarse:after:min-w-hit-coarse [&_svg]:size-4",
 } as const
@@ -141,7 +143,7 @@ function lookClass(
   color: ButtonColor,
   size: ButtonSize | undefined
 ): string {
-  const sized = variant === "inline" || variant === "hero" ? variant : (size ?? "md")
+  const sized = variant === "inline" ? variant : (size ?? "md")
   return cn(buttonVariants({ size: sized, variant, color }))
 }
 
@@ -157,8 +159,7 @@ export type ButtonConfirmation = { verb: string; question: string; isAsking: boo
 
 /** Props for {@link Button}. */
 export type ButtonProps = Omit<ButtonPrimitive.Props, "className" | "color"> &
-  ButtonLook &
-  ButtonNaming & {
+  ButtonLook & {
     className?: string | undefined
     /**
      * Set while the action runs: a bar slides along the bottom edge, a ghost button also holds a
@@ -254,9 +255,10 @@ function confirmationLabel(
 }
 
 /**
- * A button on Base UI Button. Mark a leading icon `data-icon="inline-start"` and a trailing one
- * `data-icon="inline-end"` so the padding on that side trims to the icon. Releasing the pointer
- * off the button runs nothing. Before an action that cannot be undone, check intent: spread
+ * A button on Base UI Button. Its children are a string, or `ButtonMedia` for an icon,
+ * `ButtonLabel` for the text and `ButtonAddon` for a count or key. A button holding `ButtonMedia`
+ * with neither of the other two is square: give it an `aria-label` and wrap it in a tooltip that
+ * shows the same words and its key. Releasing the pointer off the button runs nothing. Before an action that cannot be undone, check intent: spread
  * `useHoldAction` or `useConfirmAction` when the label and the surface say everything a person
  * needs, and open an `AlertDialog` when the person needs a consequence stated or has a choice to
  * make. An icon-only button takes neither hook: open a popover or a dialog from it. A hold button
@@ -328,22 +330,14 @@ export function Button({
   )
 }
 
-type ButtonLinkNaming =
-  | {
-      size: "icon-sm" | "icon"
-      /** Names an icon-only link; wrap it in a tooltip that shows the same words. */
-      "aria-label": string
-    }
-  | { size?: "sm" | "md" | undefined }
-
 /** Props for {@link ButtonLink}. */
 export type ButtonLinkProps = Omit<useRender.ComponentProps<"a">, "className" | "color"> &
-  ButtonLook &
-  ButtonLinkNaming & { className?: string | undefined }
+  ButtonLook & { className?: string | undefined }
 
 /**
  * A link that looks like a button, for going to another page. It is an `<a>`, so screen readers
- * announce a link. Pass a router's link as `render`. A `hero` link draws the hero streak.
+ * announce a link. Pass a router's link as `render`. A `hero` link draws the hero streak. It takes
+ * the same parts as `Button`.
  */
 export function ButtonLink({
   variant = "filled",
@@ -377,6 +371,36 @@ export function ButtonLink({
     render,
     state: { slot: "button", variant, color: drawn },
     props: linkProps,
+  })
+}
+
+/** Props for {@link ButtonMedia}. */
+export type ButtonMediaProps = useRender.ComponentProps<"span">
+
+/**
+ * A button's icon. Place it before or after `ButtonLabel`; the padding on that side trims to it.
+ * Alone, it makes the button square. Text beside it goes in `ButtonLabel`, or the button is drawn
+ * square around both.
+ */
+export function ButtonMedia({ render, className, ...props }: ButtonMediaProps): React.ReactElement {
+  return useRender({
+    defaultTagName: "span",
+    render,
+    state: { slot: "button-media" },
+    props: mergeProps<"span">({ className: cn("inline-flex shrink-0", className) }, props),
+  })
+}
+
+/** Props for {@link ButtonLabel}. */
+export type ButtonLabelProps = useRender.ComponentProps<"span">
+
+/** A button's text, needed when the button also holds `ButtonMedia`. */
+export function ButtonLabel({ render, ...props }: ButtonLabelProps): React.ReactElement {
+  return useRender({
+    defaultTagName: "span",
+    render,
+    state: { slot: "button-label" },
+    props,
   })
 }
 

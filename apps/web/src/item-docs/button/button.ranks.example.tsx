@@ -37,7 +37,7 @@ export function ButtonRanks({ loading, disabled }: States): React.ReactElement {
         <Button loading={loading} disabled={disabled} variant="outline">
           View pricing
         </Button>
-        <Button loading={loading} disabled={disabled} variant="hero">
+        <Button loading={loading} disabled={disabled} variant="hero" size="lg">
           Start a trial
         </Button>
       </div>

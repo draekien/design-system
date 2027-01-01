@@ -102,7 +102,7 @@ export function HomeRules(): React.ReactElement {
             both. Built on Base UI, installed with shadcn.
           </p>
           <div className="mt-section flex flex-wrap gap-related">
-            <ButtonLink variant="hero" href={`#${installSectionId}`}>
+            <ButtonLink variant="hero" size="lg" href={`#${installSectionId}`}>
               Install with shadcn
             </ButtonLink>
             <DocsLink />

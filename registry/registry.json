@@ -1815,7 +1815,7 @@
               "transition": "translate var(--transition-duration-streak) var(--ease-out)"
             },
             "[data-slot=\"button\"]:not([data-disabled]):hover > [data-slot=\"button-streak\"]::before": {
-              "translate": "calc(var(--spacing) * 5 - 100cqi - 1em) 0",
+              "translate": "calc(var(--button-streak-stop) - 100cqi - 1em) 0",
               "animation": "none"
             }
           },
@@ -1914,7 +1914,7 @@
           }
         }
       },
-      "docs": "Install tokens first. Replaces shadcn/ui's Button. Give each surface one primary, hero or filled destructive button. Name an icon-only button with aria-label and wrap it in a tooltip that shows the same words; it takes neither useHoldAction nor useConfirmAction. Set pointer-coarse:gap-hit-coarse-gap on a row holding sm or icon-sm buttons so their touch areas stay apart. Announce the work of a loading button in a polite live region beside it. For an action that cannot be undone, spread useHoldAction or useConfirmAction on it, or open an AlertDialog when a consequence must be stated or there is a choice to make. Put a count or key beside the label in ButtonAddon, as a direct child so it stays while the button asks or is held; pass a Figure the page's locale when the page renders on the server. Render a link that looks like a button with ButtonLink. Button and ButtonLink deepen their inset shadow towards a press and spread a disk from it; an element styled with buttonClass gets neither. Playground: https://design-system.wpei.me/playground/components/button",
+      "docs": "Install tokens first. Replaces shadcn/ui's Button. Give each surface one primary, hero or filled destructive button. Put an icon in ButtonMedia and the text beside it in ButtonLabel. A button holding only ButtonMedia is square: name it with aria-label and wrap it in a tooltip that shows the same words, and give it neither useHoldAction nor useConfirmAction. Set pointer-coarse:gap-hit-coarse-gap on a row holding sm buttons so their touch areas stay apart. Announce the work of a loading button in a polite live region beside it. For an action that cannot be undone, spread useHoldAction or useConfirmAction on it, or open an AlertDialog when a consequence must be stated or there is a choice to make. Put a count or key beside the label in ButtonAddon, as a direct child so it stays while the button asks or is held; pass a Figure the page's locale when the page renders on the server. Render a link that looks like a button with ButtonLink. Button and ButtonLink deepen their inset shadow towards a press and spread a disk from it; an element styled with buttonClass gets neither. Playground: https://design-system.wpei.me/playground/components/button",
       "meta": {
         "critiqued": "2026-12-25"
       }

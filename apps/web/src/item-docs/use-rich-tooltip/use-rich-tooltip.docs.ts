@@ -12,7 +12,7 @@ export const useRichTooltipDocs: LibDocs = {
   usage: {
     imports: `import { InformationCircleIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Button } from "@/components/button"
+import { Button, ButtonMedia } from "@/components/button"
 import {
   RichTooltip,
   RichTooltipContent,
@@ -25,9 +25,11 @@ import { useRichTooltip } from "@/hooks/use-rich-tooltip"`,
 <RichTooltip {...help.root}>
   <RichTooltipTrigger
     {...help.trigger}
-    render={<Button variant="ghost" size="icon" aria-label="Reference format" />}
+    render={<Button variant="ghost" aria-label="Reference format" />}
   >
-    <HugeiconsIcon icon={InformationCircleIcon} strokeWidth={1.75} aria-hidden="true" />
+    <ButtonMedia>
+      <HugeiconsIcon icon={InformationCircleIcon} strokeWidth={1.75} aria-hidden="true" />
+    </ButtonMedia>
   </RichTooltipTrigger>
   <RichTooltipContent {...help.content}>
     <RichTooltipTitle>Reference format</RichTooltipTitle>

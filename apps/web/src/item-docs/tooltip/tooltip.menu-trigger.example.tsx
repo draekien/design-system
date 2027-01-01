@@ -2,7 +2,7 @@ import { Menu } from "@base-ui/react/menu"
 import { MoreVerticalIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
-import { Button } from "@/components/button.tsx"
+import { Button, ButtonMedia } from "@/components/button.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 
 const menuItem =
@@ -14,13 +14,11 @@ export function TooltipMenuTrigger(): React.ReactElement {
     <Menu.Root open={open} onOpenChange={setOpen}>
       <Tooltip disabled={open}>
         <TooltipTrigger
-          render={
-            <Menu.Trigger
-              render={<Button variant="ghost" size="icon" aria-label="Show actions" />}
-            />
-          }
+          render={<Menu.Trigger render={<Button variant="ghost" aria-label="Show actions" />} />}
         >
-          <HugeiconsIcon icon={MoreVerticalIcon} strokeWidth={1.75} aria-hidden="true" />
+          <ButtonMedia>
+            <HugeiconsIcon icon={MoreVerticalIcon} strokeWidth={1.75} aria-hidden="true" />
+          </ButtonMedia>
         </TooltipTrigger>
         <TooltipContent>Show actions</TooltipContent>
       </Tooltip>

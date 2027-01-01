@@ -1,7 +1,7 @@
 import { InformationCircleIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
-import { Button } from "@/components/button.tsx"
+import { Button, ButtonMedia } from "@/components/button.tsx"
 import {
   RichTooltip,
   RichTooltipContent,
@@ -22,9 +22,11 @@ export function UseRichTooltipUnavailable(): React.ReactElement {
       <RichTooltip {...help.root}>
         <RichTooltipTrigger
           {...help.trigger}
-          render={<Button variant="ghost" size="icon" aria-label="Voiding is unavailable" />}
+          render={<Button variant="ghost" aria-label="Voiding is unavailable" />}
         >
-          <HugeiconsIcon icon={InformationCircleIcon} strokeWidth={1.75} aria-hidden="true" />
+          <ButtonMedia>
+            <HugeiconsIcon icon={InformationCircleIcon} strokeWidth={1.75} aria-hidden="true" />
+          </ButtonMedia>
         </RichTooltipTrigger>
         <RichTooltipContent side="bottom" {...help.content}>
           <RichTooltipTitle>Voiding is unavailable</RichTooltipTitle>

@@ -57,7 +57,7 @@ export function ButtonAddonExample({ loading, disabled }: States): React.ReactEl
       ))}
       <Group title="Hero">
         <Row>
-          <Button loading={loading} disabled={disabled} variant="hero">
+          <Button loading={loading} disabled={disabled} variant="hero" size="lg">
             Star repository
             <Count icon={StarIcon} value={128_400} unit="stars" />
           </Button>

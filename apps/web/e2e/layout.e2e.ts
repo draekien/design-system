@@ -1307,7 +1307,7 @@ function touchAreas(page: Page) {
 it.describe("with small buttons on a touch screen", () => {
   it.use({ hasTouch: true, isMobile: true, viewport: { width: 320, height: 844 } })
 
-  it("gives every sm and icon-sm button a hit area of at least 44 by 44px", async ({ page }) => {
+  it("gives every sm button a hit area of at least 44 by 44px", async ({ page }) => {
     await page.goto("/playground/components/button/guidelines", { waitUntil: "networkidle" })
 
     const areas = await touchAreas(page)

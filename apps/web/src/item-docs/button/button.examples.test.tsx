@@ -23,7 +23,7 @@ function sized(...sizes: ReadonlyArray<string>): ReadonlyArray<string> {
   return colored.flatMap((look) => sizes.map((size) => `${look} ${size}`))
 }
 
-const every = sized("h-8", "h-6", "size-8", "size-6")
+const every = sized("h-8", "h-6", "h-8 square", "h-6 square")
 
 const coverage: Readonly<Record<string, ReadonlyArray<string>>> = {
   "button-ranks": [...sized("h-8"), hero, inline],
@@ -31,13 +31,17 @@ const coverage: Readonly<Record<string, ReadonlyArray<string>>> = {
   "button-addon": [...sized("h-8", "h-6"), hero, inline],
   "button-hold": [...sized("h-8", "h-6"), inline],
   "button-confirm": [...sized("h-8", "h-6"), inline],
-  "button-hero": [hero],
+  "button-hero": [hero, "hero primary h-8", "hero primary h-6"],
   "button-link": [...every, hero, inline],
 }
 
 function sizeOf(button: Element): string {
-  const sizes = ["h-10", "h-8", "h-6", "size-8", "size-6"]
-  return sizes.find((name) => button.classList.contains(name)) ?? "auto"
+  const heights = ["h-10", "h-8", "h-6"]
+  const height = heights.find((name) => button.classList.contains(name)) ?? "auto"
+  const isSquare =
+    button.querySelector("[data-slot=button-media]") !== null &&
+    button.querySelector("[data-slot=button-label], [data-slot=button-addon]") === null
+  return isSquare ? `${height} square` : height
 }
 
 function drawnBy(Preview: React.ComponentType): ReadonlyArray<HTMLElement> {

@@ -1,7 +1,7 @@
 import { Link01Icon, MoreHorizontalIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 import type * as React from "react"
-import { Button, type ButtonProps } from "@/components/button.tsx"
+import { Button, ButtonMedia, type ButtonProps } from "@/components/button.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 
 type States = Pick<ButtonProps, "loading" | "disabled">
@@ -28,7 +28,7 @@ export function ButtonVariants({ loading, disabled }: States): React.ReactElemen
         </Button>
       </Variant>
       <Variant name="hero">
-        <Button loading={loading} disabled={disabled} variant="hero">
+        <Button loading={loading} disabled={disabled} variant="hero" size="lg">
           Get started
         </Button>
       </Variant>
@@ -52,20 +52,20 @@ export function ButtonVariants({ loading, disabled }: States): React.ReactElemen
           Undo
         </Button>
       </Variant>
-      <Variant name="icon">
+      <Variant name="icon only">
         <IconButton
           loading={loading}
           disabled={disabled}
-          size="icon"
+          size="md"
           label="Show actions"
           icon={MoreHorizontalIcon}
         />
       </Variant>
-      <Variant name="icon-sm">
+      <Variant name="icon only sm">
         <IconButton
           loading={loading}
           disabled={disabled}
-          size="icon-sm"
+          size="sm"
           label="Copy link"
           icon={Link01Icon}
         />
@@ -81,7 +81,7 @@ function IconButton({
   label,
   icon,
 }: States & {
-  size: "icon" | "icon-sm"
+  size: "sm" | "md"
   label: string
   icon: IconSvgElement
 }): React.ReactElement {
@@ -98,7 +98,9 @@ function IconButton({
           />
         }
       >
-        <HugeiconsIcon icon={icon} />
+        <ButtonMedia>
+          <HugeiconsIcon icon={icon} />
+        </ButtonMedia>
       </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>

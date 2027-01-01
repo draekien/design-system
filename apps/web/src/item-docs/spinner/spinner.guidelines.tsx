@@ -1,4 +1,4 @@
-import { Button } from "@/components/button.tsx"
+import { Button, ButtonLabel, ButtonMedia } from "@/components/button.tsx"
 import { Spinner } from "@/components/spinner.tsx"
 import type { Guidelines } from "../guideline.ts"
 import { Reminders, Working } from "./spinner-parts.guidelines.tsx"
@@ -30,8 +30,10 @@ export const spinnerGuidelines: Guidelines = [
         caption: "A spinner inside a button widens it and moves its label.",
         Specimen: () => (
           <Button>
-            <Spinner />
-            Send invoice
+            <ButtonMedia>
+              <Spinner />
+            </ButtonMedia>
+            <ButtonLabel>Send invoice</ButtonLabel>
           </Button>
         ),
       },

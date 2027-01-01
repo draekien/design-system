@@ -9,7 +9,7 @@ import {
   ViewIcon,
 } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Button } from "@/components/button.tsx"
+import { Button, ButtonMedia } from "@/components/button.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { Row, Stack } from "../button/button-parts.guidelines.tsx"
 import type { Guidelines } from "../guideline.ts"
@@ -207,11 +207,10 @@ export const tooltipGuidelines: Guidelines = [
         caption: "A disabled icon button cannot show its tooltip, so its reason is lost.",
         Specimen: () => (
           <Tooltip>
-            <TooltipTrigger
-              disabled
-              render={<Button variant="ghost" size="icon" aria-label="Download PDF" />}
-            >
-              <HugeiconsIcon icon={Download04Icon} />
+            <TooltipTrigger disabled render={<Button variant="ghost" aria-label="Download PDF" />}>
+              <ButtonMedia>
+                <HugeiconsIcon icon={Download04Icon} />
+              </ButtonMedia>
             </TooltipTrigger>
             <TooltipContent>Add a recipient to download</TooltipContent>
           </Tooltip>

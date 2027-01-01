@@ -2,7 +2,7 @@ import { Dialog } from "@base-ui/react/dialog"
 import { InformationCircleIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 import * as React from "react"
-import { Button, ButtonLink } from "@/components/button.tsx"
+import { Button, ButtonLink, ButtonMedia } from "@/components/button.tsx"
 import {
   RichTooltip,
   RichTooltipContent,
@@ -46,11 +46,11 @@ export function OpenTooltip({
     <div className="flex justify-center px-10 py-7">
       <Tooltip open>
         <TooltipTrigger
-          render={
-            <Button variant="ghost" size="icon" aria-label={label} aria-keyshortcuts={shortcut} />
-          }
+          render={<Button variant="ghost" aria-label={label} aria-keyshortcuts={shortcut} />}
         >
-          <HugeiconsIcon icon={icon} />
+          <ButtonMedia>
+            <HugeiconsIcon icon={icon} />
+          </ButtonMedia>
         </TooltipTrigger>
         <InPlace>
           <TooltipContent shortcut={shortcut}>{text}</TooltipContent>
@@ -64,11 +64,10 @@ export function InfoTrigger({ label }: { label: string }): React.ReactElement {
   const help = useRichTooltip()
   return (
     <RichTooltip {...help.root}>
-      <RichTooltipTrigger
-        {...help.trigger}
-        render={<Button variant="ghost" size="icon" aria-label={label} />}
-      >
-        <HugeiconsIcon icon={InformationCircleIcon} />
+      <RichTooltipTrigger {...help.trigger} render={<Button variant="ghost" aria-label={label} />}>
+        <ButtonMedia>
+          <HugeiconsIcon icon={InformationCircleIcon} />
+        </ButtonMedia>
       </RichTooltipTrigger>
       <RichTooltipContent {...help.content}>
         <RichTooltipTitle>{label}</RichTooltipTitle>
@@ -97,8 +96,10 @@ export function OpenRichTooltip({
     <div className="flex w-60 max-w-full justify-center pt-32 pb-2">
       <RichTooltip open>
         {trigger === undefined ? (
-          <RichTooltipTrigger render={<Button variant="ghost" size="icon" aria-label={title} />}>
-            <HugeiconsIcon icon={InformationCircleIcon} />
+          <RichTooltipTrigger render={<Button variant="ghost" aria-label={title} />}>
+            <ButtonMedia>
+              <HugeiconsIcon icon={InformationCircleIcon} />
+            </ButtonMedia>
           </RichTooltipTrigger>
         ) : (
           <RichTooltipTrigger render={<Button variant="outline" />}>{trigger}</RichTooltipTrigger>
