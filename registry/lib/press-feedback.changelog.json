@@ -1,0 +1,7 @@
+[
+  {
+    "date": "2027-01-01",
+    "types": ["added:api"],
+    "description": "Added: pressFeedback, the press shadow and disk that Button draws, for any control."
+  }
+]

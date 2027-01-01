@@ -1,6 +1,7 @@
-import { Link, useLocation } from "@tanstack/react-router"
+import { Link } from "@tanstack/react-router"
 import * as React from "react"
-import { cn } from "@/lib/cn.ts"
+import { TabsLink, TabsNav } from "@/components/tabs.tsx"
+import { useTabIndicator } from "@/hooks/use-tab-indicator.ts"
 import { requireItemDocs } from "../item-docs/docs-index.ts"
 import { apiEntryId, type ItemDocs } from "../item-docs/item-docs.ts"
 import { usedIn } from "../lockups/lockups.ts"
@@ -13,7 +14,7 @@ import { PageBody, PageNav, type PageNavSection, PageWithNav } from "./page-nav.
 import { PageTitle } from "./page-title.tsx"
 import { InstallCommand, PageSection } from "./playground-controls.tsx"
 import type { SectionTab } from "./playground-search.ts"
-import { focusRing, textLink } from "./playground-styles.ts"
+import { textLink } from "./playground-styles.ts"
 import { PreviewFrame } from "./preview-frame.tsx"
 import { installCommand, type RegistryItem, tokensItemName } from "./registry-items.ts"
 
@@ -27,12 +28,6 @@ const sectionId = {
   changes: "changes",
 } as const
 
-const tabLink = cn(
-  "flex min-h-9 items-center justify-center rounded-t-md border-transparent border-b-2 px-1 font-medium first:-ml-1 text-muted-foreground text-sm transition-colors hover:text-foreground data-[status=active]:border-foreground data-[status=active]:text-foreground pointer-coarse:min-h-hit-coarse pointer-coarse:min-w-hit-coarse",
-  focusRing,
-  "shrink-0 focus-visible:-outline-offset-2"
-)
-
 function Description({ item }: { item: RegistryItem }): React.ReactElement {
   return (
     <p className="max-w-lg text-pretty text-muted-foreground leading-relaxed">{item.description}</p>
@@ -40,19 +35,7 @@ function Description({ item }: { item: RegistryItem }): React.ReactElement {
 }
 
 export function ComponentHeader({ item }: { item: RegistryItem }): React.ReactElement {
-  const pathname = useLocation({ select: (location) => location.pathname })
-  const tabs = React.useRef<HTMLElement>(null)
-
-  React.useEffect(() => {
-    const nav = tabs.current
-    const tab = nav?.querySelector(`a[href$="${pathname.replace(/\/$/, "")}"]`)
-    if (nav == null || tab == null) {
-      return
-    }
-    const frame = nav.getBoundingClientRect()
-    const box = tab.getBoundingClientRect()
-    nav.scrollLeft += Math.max(box.right - frame.right, 0) + Math.min(box.left - frame.left, 0)
-  }, [pathname])
+  const indicator = useTabIndicator()
 
   return (
     <>
@@ -60,30 +43,32 @@ export function ComponentHeader({ item }: { item: RegistryItem }): React.ReactEl
       <div className="mt-5">
         <Install item={item} />
       </div>
-      <nav
-        ref={tabs}
-        aria-label={`${item.title} sections`}
-        className="section-tabs mt-4 flex gap-x-related overflow-x-auto"
-      >
-        <Link
-          to="/playground/components/$component"
-          params={{ component: item.name }}
-          activeOptions={{ exact: true, includeSearch: false }}
-          className={tabLink}
+      <TabsNav aria-label={`${item.title} sections`} className="mt-4" {...indicator}>
+        <TabsLink
+          render={
+            <Link
+              to="/playground/components/$component"
+              params={{ component: item.name }}
+              activeOptions={{ exact: true, includeSearch: false }}
+            />
+          }
         >
           Overview
-        </Link>
+        </TabsLink>
         {componentSections(item.name).map((section) => (
-          <Link
+          <TabsLink
             key={section}
-            to="/playground/components/$component/$section"
-            params={{ component: item.name, section }}
-            className={tabLink}
+            render={
+              <Link
+                to="/playground/components/$component/$section"
+                params={{ component: item.name, section }}
+              />
+            }
           >
             {sectionLabel[section]}
-          </Link>
+          </TabsLink>
         ))}
-      </nav>
+      </TabsNav>
     </>
   )
 }

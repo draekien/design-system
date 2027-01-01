@@ -6,9 +6,11 @@
 @import "./tokens.gen.css";
 @import "./seed.gen.css";
 @import "./theme-presets.gen.css";
+@import "./press-feedback.css";
 @import "./button.css";
 @import "./card.css";
 @import "./kbd.css";
+@import "./tabs.css";
 
 @custom-variant dark (&:is(.dark *));
 @source "../../apps/**/*.{ts,tsx}";

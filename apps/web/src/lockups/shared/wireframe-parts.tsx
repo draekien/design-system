@@ -19,10 +19,18 @@ export function ErrorMessage({ subject }: { subject: string }): React.ReactEleme
 }
 
 /** Reloads the wireframe in its loaded state. */
-export function RetryLink({ className }: { className: string }): React.ReactElement {
+export function RetryLink({
+  className,
+  onClick,
+}: {
+  className: string
+  onClick?: () => void
+}): React.ReactElement {
   return (
     <Link
       to="."
+      onClick={onClick}
+      resetScroll={false}
       search={(previous) => ({ ...previous, state: "loaded" })}
       className={cn("focus-ring inline-flex items-center", className)}
     >

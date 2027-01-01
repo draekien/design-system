@@ -1,5 +1,10 @@
 [
   {
+    "date": "2027-01-01",
+    "types": ["changed:dependencies"],
+    "description": "Changed: the press shadow and disk come from press-feedback, which installs with button, and look the same. In CSS you wrote against them, button-press is press-layer, button-disk is press-disk, --button-press-x and --button-press-y are --press-x and --press-y, and --button-disk is --press-disk."
+  },
+  {
     "date": "2026-12-31",
     "types": ["changed:dependencies"],
     "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0."

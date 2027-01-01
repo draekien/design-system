@@ -425,13 +425,11 @@ describe("press feedback", () => {
   }
 
   function depth(element: HTMLElement): ReadonlyArray<number> {
-    return ["x", "y"].map((axis) =>
-      Number(element.style.getPropertyValue(`--button-press-${axis}`))
-    )
+    return ["x", "y"].map((axis) => Number(element.style.getPropertyValue(`--press-${axis}`)))
   }
 
   function disk(element: HTMLElement): HTMLElement | null {
-    return element.querySelector("[data-slot=button-disk]")
+    return element.querySelector("[data-slot=press-disk]")
   }
 
   function renderButton(props: React.ComponentProps<typeof Button> = {}): HTMLElement {

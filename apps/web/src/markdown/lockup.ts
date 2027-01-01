@@ -24,6 +24,8 @@ import { recordListRules } from "../lockups/record-list/record-list.rules.ts"
 import { recordsDataset } from "../lockups/shared/datasets.tsx"
 import { summaryCardDocs } from "../lockups/summary-card/summary-card.docs.ts"
 import { summaryCardRules } from "../lockups/summary-card/summary-card.rules.ts"
+import { tabbedPageDocs } from "../lockups/tabbed-page/tabbed-page.docs.ts"
+import { tabbedPageRules } from "../lockups/tabbed-page/tabbed-page.rules.ts"
 import type { Rule } from "../playground/rule-notes.tsx"
 import { composition, examples, usage } from "./docs.ts"
 import { document } from "./format.ts"
@@ -84,6 +86,10 @@ const content: Readonly<
   "summary-card": {
     docs: summaryCardDocs,
     rules: summaryCardRules,
+  },
+  "tabbed-page": {
+    docs: tabbedPageDocs,
+    rules: tabbedPageRules,
   },
 }
 

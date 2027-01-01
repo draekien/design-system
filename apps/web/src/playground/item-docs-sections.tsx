@@ -1,6 +1,5 @@
 // biome-ignore lint/correctness/noUnresolvedImports: the registry-jsdoc Vite plugin serves this virtual module
 import registryJsdoc from "virtual:registry-jsdoc"
-import { Tabs } from "@base-ui/react/tabs"
 import { Switch } from "@workspace/registry/components/switch.tsx"
 import {
   Table,
@@ -12,6 +11,7 @@ import {
   TableRow,
 } from "@workspace/registry/components/table.tsx"
 import * as React from "react"
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/tabs.tsx"
 import { cn } from "@/lib/cn.ts"
 import {
   type ApiFunction,
@@ -28,10 +28,11 @@ import { Disclosure } from "./disclosure.tsx"
 import { ItemPageLink } from "./item-page-link.tsx"
 import { NoteText } from "./note-text.tsx"
 import type { SectionTab } from "./playground-search.ts"
-import { focusRing, inlineCode, textLink } from "./playground-styles.ts"
+import { inlineCode, textLink } from "./playground-styles.ts"
 import { PreviewFrame } from "./preview-frame.tsx"
 import { requireRegistryItem } from "./registry-items.ts"
 import { TableFrame } from "./table-frame.tsx"
+import { useIsNarrow } from "./use-is-narrow.ts"
 
 export function UsageContent({ usage }: { usage: Usage }): React.ReactElement {
   return (
@@ -82,22 +83,6 @@ export function CompositionTree({ root }: { root: CompositionNode }): React.Reac
     >
       <CompositionItem node={root} />
     </ul>
-  )
-}
-
-const narrowQuery = "(width < 64rem)"
-
-function subscribeNarrow(onChange: () => void): () => void {
-  const query = window.matchMedia(narrowQuery)
-  query.addEventListener("change", onChange)
-  return () => query.removeEventListener("change", onChange)
-}
-
-function useIsPickerRow(): boolean {
-  return React.useSyncExternalStore(
-    subscribeNarrow,
-    () => window.matchMedia(narrowQuery).matches,
-    () => false
   )
 }
 
@@ -171,7 +156,7 @@ export function ExampleList({
 }): React.ReactElement {
   const [chosen, setChosen] = React.useState<string | null>(null)
   const [opened, setOpened] = React.useState<ReadonlySet<string>>(new Set())
-  const isRow = useIsPickerRow()
+  const isRow = useIsNarrow("(width < 64rem)")
   const descriptionId = React.useId()
   const [first] = examples
   if (first === undefined || examples.length === 1) {
@@ -190,7 +175,7 @@ export function ExampleList({
     setOpened(new Set(opened).add(shown.name))
   }
   return (
-    <Tabs.Root
+    <Tabs
       value={shown.name}
       onValueChange={(name: string) => {
         setChosen(name)
@@ -202,24 +187,17 @@ export function ExampleList({
       {heading === undefined ? null : (
         <div className="self-end lg:col-start-1 lg:row-start-1">{heading}</div>
       )}
-      <Tabs.List
-        activateOnFocus
+      <TabsList
+        key={isRow ? "row" : "column"}
         aria-label="Examples"
-        className="relative flex flex-wrap content-start gap-0.5 lg:col-start-1 lg:row-start-2 lg:max-h-[75dvh] lg:flex-col lg:self-start lg:flex-nowrap lg:overflow-y-auto"
+        className="max-lg:data-[orientation=vertical]:invisible max-lg:data-[orientation=vertical]:h-9.75 max-lg:data-[orientation=vertical]:pointer-coarse:h-12.75 lg:col-start-1 lg:row-start-2 lg:max-h-[75dvh] lg:self-start lg:overflow-y-auto"
       >
         {examples.map((example) => (
-          <Tabs.Tab
-            key={example.name}
-            value={example.name}
-            className={cn(
-              "shrink-0 cursor-pointer rounded-lg px-3 py-2 text-left font-medium text-sm transition-colors hover:bg-muted data-active:bg-state-active pointer-coarse:min-h-hit-coarse",
-              focusRing
-            )}
-          >
+          <TabsTab key={example.name} value={example.name}>
             {example.title}
-          </Tabs.Tab>
+          </TabsTab>
         ))}
-      </Tabs.List>
+      </TabsList>
       <p
         id={descriptionId}
         className="max-w-lg self-end text-pretty text-muted-foreground text-sm lg:col-start-2 lg:row-start-1"
@@ -228,18 +206,18 @@ export function ExampleList({
       </p>
       <div className="min-w-0 lg:col-start-2 lg:row-start-2">
         {examples.map((example) => (
-          <Tabs.Panel
+          <TabsPanel
             key={example.name}
             value={example.name}
             keepMounted
             aria-describedby={descriptionId}
-            className={cn("rounded-xl", focusRing)}
+            className="rounded-xl"
           >
             {opened.has(example.name) ? <ExampleFrame example={example} /> : null}
-          </Tabs.Panel>
+          </TabsPanel>
         ))}
       </div>
-    </Tabs.Root>
+    </Tabs>
   )
 }
 

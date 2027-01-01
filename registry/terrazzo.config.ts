@@ -13,6 +13,8 @@ const dimension = ({ value, unit }: { value: number; unit: string }) => `${value
 
 const unitExtension = "me.wpei.unit"
 
+const easingExtension = "me.wpei.easing"
+
 const withoutThemeTokens = (contents: string) =>
   contents
     .split("\n")
@@ -62,6 +64,10 @@ export const tokensConfig = {
         }
         if (token.$type === "number" && typeof token.$extensions?.[unitExtension] === "string") {
           return `${token.$value}${token.$extensions[unitExtension]}`
+        }
+        const easing = token.$extensions?.[easingExtension]
+        if (token.$type === "cubicBezier" && typeof easing === "string") {
+          return easing
         }
       },
       permutations: [

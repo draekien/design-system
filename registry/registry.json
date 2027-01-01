@@ -252,10 +252,12 @@
           "transition-duration-hold": "1200ms",
           "transition-duration-progress": "1400ms",
           "transition-duration-quick": "150ms",
+          "transition-duration-slide": "300ms",
           "transition-duration-streak": "700ms",
           "transition-delay-trail": "60ms",
           "ease-in-out": "cubic-bezier(0.4, 0, 0.2, 1)",
           "ease-out": "cubic-bezier(0, 0, 0.2, 1)",
+          "ease-spring": "linear(0, 0.2348, 0.6075, 0.8763, 1.0076, 1.0451, 1.0389, 1.0217, 1.0079, 1.0006, 0.9981, 0.9981, 0.9988, 0.9995, 1)",
           "z-index-popover": "50",
           "z-index-raised": "1",
           "z-index-toast": "60",
@@ -468,6 +470,62 @@
       }
     },
     {
+      "name": "press-feedback",
+      "type": "registry:lib",
+      "title": "Press feedback",
+      "description": "Draws a press on a control: an inset shadow that deepens towards the pointer and a disk that grows from it.",
+      "registryDependencies": [
+        "draekien/design-system/tokens"
+      ],
+      "files": [
+        {
+          "path": "lib/press-feedback.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "css": {
+        "@keyframes press-disk": {
+          "from": {
+            "scale": "0.1"
+          }
+        },
+        "@layer components": {
+          "[data-press][data-pressed]": {
+            "box-shadow": "inset 0 1px 2px var(--color-press-shadow), inset calc(var(--press-x) * -2px) calc(var(--press-y) * -1.5px) 3px var(--color-press-shadow)"
+          },
+          "[data-slot=\"press-layer\"]": {
+            "position": "absolute",
+            "inset": "-1px",
+            "z-index": "-1",
+            "overflow": "hidden",
+            "pointer-events": "none",
+            "border-radius": "inherit"
+          },
+          "[data-slot=\"press-disk\"]": {
+            "position": "absolute",
+            "background": "var(--press-disk, currentColor)",
+            "border-radius": "50%",
+            "opacity": "var(--press-disk-opacity, 0.08)",
+            "translate": "-50% -50%",
+            "transition": "opacity var(--transition-duration-disk) var(--ease-out)",
+            "animation": "press-disk var(--transition-duration-disk) var(--ease-out) both"
+          },
+          "[data-press]:not([data-pressed]) > [data-slot=\"press-layer\"] > [data-slot=\"press-disk\"][data-grown]": {
+            "opacity": "0"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "[data-slot=\"press-disk\"]": {
+              "display": "none"
+            }
+          }
+        }
+      },
+      "docs": "Import pressFeedback from @/lib/press-feedback and spread it on a control, merged with your own handlers through Base UI's mergeProps. Put a span with data-slot press-layer and aria-hidden first inside the control, and give the control the relative and isolate classes. Button and Tabs already include it. Playground: https://design-system.wpei.me/playground/lib/press-feedback",
+      "meta": {
+        "critiqued": null
+      }
+    },
+    {
       "name": "use-controllable-state",
       "type": "registry:hook",
       "title": "useControllableState",
@@ -629,6 +687,22 @@
         }
       ],
       "docs": "Import useKeyPress from @/hooks/use-key-press and pass the shortcut's keys, and hold for modifiers. Spread groupProps on the KbdGroup and keyProps on each Kbd, and call celebrate after the action succeeds. Playground: https://design-system.wpei.me/playground/hooks/use-key-press",
+      "meta": {
+        "critiqued": null
+      }
+    },
+    {
+      "name": "use-tab-indicator",
+      "type": "registry:hook",
+      "title": "useTabIndicator",
+      "description": "Slides the fill and bar of a TabsNav to the link of the page that is open.",
+      "files": [
+        {
+          "path": "hooks/use-tab-indicator.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Import useTabIndicator from @/hooks/use-tab-indicator and spread what it returns on TabsNav. It follows the link with aria-current=\"page\" and never renders your component again. Tabs needs no hook. Playground: https://design-system.wpei.me/playground/hooks/use-tab-indicator",
       "meta": {
         "critiqued": null
       }
@@ -1338,6 +1412,237 @@
       }
     },
     {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Views of one subject in one place, one open at a time, in a row or a column, as tabs or as links.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "draekien/design-system/tokens",
+        "draekien/design-system/cn",
+        "draekien/design-system/tooltip",
+        "draekien/design-system/press-feedback"
+      ],
+      "files": [
+        {
+          "path": "components/tabs.tsx",
+          "type": "registry:ui",
+          "target": "@components/tabs.tsx"
+        }
+      ],
+      "css": {
+        "@keyframes tabs-fade": {
+          "from": {
+            "opacity": "0"
+          },
+          "to": {
+            "opacity": "1"
+          }
+        },
+        "@layer components": {
+          "[data-slot=\"tabs-list\"][data-track], [data-slot=\"tabs-nav\"][data-track]": {
+            "box-shadow": "inset 0 -1px 0 var(--color-border)"
+          },
+          "[data-slot=\"tabs-list\"][data-track][data-orientation=\"vertical\"], [data-slot=\"tabs-nav\"][data-track][data-orientation=\"vertical\"]": {
+            "box-shadow": "inset 1px 0 0 var(--color-border)"
+          },
+          "[data-slot=\"tabs-track\"]": {
+            "flex": "none",
+            "min-width": "100%",
+            "padding-bottom": "var(--tabs-bar-space)"
+          },
+          "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"]": {
+            "flex": "1",
+            "flex-direction": "column",
+            "align-self": "flex-start",
+            "min-width": "0",
+            "padding-bottom": "0",
+            "padding-left": "var(--tabs-bar-space)"
+          },
+          "[data-slot=\"tabs-tab\"]": {
+            "justify-content": "center",
+            "white-space": "nowrap"
+          },
+          "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tabs-tab\"]": {
+            "justify-content": "start",
+            "padding-block": "var(--spacing)",
+            "text-align": "start",
+            "white-space": "normal"
+          },
+          "[data-orientation=\"horizontal\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tabs-tab\"]:is([data-active], [aria-current=\"page\"])": {
+            "scroll-initial-target": "nearest"
+          },
+          "[data-slot=\"tabs-count\"]": {
+            "margin-inline-start": "var(--spacing)"
+          },
+          "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tabs-tab\"] > [data-slot=\"tabs-count\"]": {
+            "padding-inline-start": "var(--spacing)",
+            "margin-inline-start": "auto"
+          },
+          "[data-slot=\"tabs-tab\"]::before": {
+            "position": "absolute",
+            "inset": "-1px",
+            "z-index": "-1",
+            "pointer-events": "none",
+            "content": "\"\"",
+            "background": "var(--color-state-hover)",
+            "border-radius": "inherit",
+            "opacity": "0",
+            "transition": "opacity var(--transition-duration-quick) var(--ease-out)"
+          },
+          "@media (hover: hover)": {
+            "[data-slot=\"tabs-tab\"]:not( [data-disabled], [data-active], [aria-current=\"page\"] ):hover::before": {
+              "opacity": "1"
+            }
+          },
+          "[data-slot=\"tabs-tab\"][data-pressed]:not([data-active], [aria-current=\"page\"])::before": {
+            "opacity": "1"
+          },
+          "[data-slot=\"tabs-tab\"][data-pressed]:is([data-active], [aria-current=\"page\"])": {
+            "box-shadow": "none"
+          },
+          "[data-slot=\"tabs-tab\"][data-pressed]:is([data-active], [aria-current=\"page\"]) > [data-slot=\"press-layer\"]": {
+            "display": "none"
+          },
+          "[data-slot=\"tabs-indicator\"]": {
+            "position": "absolute",
+            "inset": "0",
+            "z-index": "-1",
+            "pointer-events": "none"
+          },
+          "[data-slot=\"tabs-fill\"], [data-slot=\"tabs-bar\"]": {
+            "position": "absolute",
+            "inset": "0",
+            "overflow": "hidden"
+          },
+          "[data-slot=\"tabs-fill\"]": {
+            "bottom": "var(--tabs-bar-space)",
+            "border-radius": "var(--radius-sm)"
+          },
+          "[data-slot=\"tabs-bar\"]": {
+            "top": "auto",
+            "height": "var(--tabs-bar-size)",
+            "border-radius": "var(--radius-sm) var(--radius-sm) 0 0"
+          },
+          "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tabs-indicator\"] > [data-slot=\"tabs-fill\"]": {
+            "bottom": "0",
+            "left": "var(--tabs-bar-space)"
+          },
+          "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tabs-indicator\"] > [data-slot=\"tabs-bar\"]": {
+            "top": "0",
+            "right": "auto",
+            "width": "var(--tabs-bar-size)",
+            "height": "auto",
+            "border-radius": "0 var(--radius-sm) var(--radius-sm) 0"
+          },
+          "[data-slot=\"tabs-clip\"], [data-slot=\"tabs-clip\"]::before": {
+            "position": "absolute",
+            "inset": "0",
+            "border-radius": "inherit",
+            "transition-timing-function": "var(--ease-spring)",
+            "transition-duration": "var(--tabs-slide, var(--transition-duration-slide))",
+            "transition-property": "translate"
+          },
+          "[data-slot=\"tabs-clip\"]": {
+            "overflow": "hidden",
+            "translate": "calc(var(--active-tab-left) + var(--active-tab-width) - 100%) 0"
+          },
+          "[data-slot=\"tabs-clip\"]::before": {
+            "content": "\"\"",
+            "translate": "calc(100% - var(--active-tab-width)) 0"
+          },
+          "[data-slot=\"tabs-fill\"] > [data-slot=\"tabs-clip\"]::before, [data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tabs-tab\"]:is([data-active], [aria-current=\"page\"])": {
+            "background": "linear-gradient(to bottom, var(--color-lit-sheen), transparent 55%) border-box var(--color-secondary)",
+            "box-shadow": "inset 0 1px 0 var(--color-lit-edge-top), inset 0 -1px 0 var(--color-lit-edge-bottom)"
+          },
+          "[data-slot=\"tabs-bar\"] > [data-slot=\"tabs-clip\"]::before, [data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tabs-tab\"]:is([data-active], [aria-current=\"page\"])::after": {
+            "background": "var(--color-ring)"
+          },
+          "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tabs-indicator\"] [data-slot=\"tabs-clip\"]": {
+            "translate": "0 calc(var(--active-tab-top) + var(--active-tab-height) - 100%)"
+          },
+          "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tabs-indicator\"] [data-slot=\"tabs-clip\"]::before": {
+            "translate": "0 calc(100% - var(--active-tab-height))"
+          },
+          "[data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tabs-tab\"]:is([data-active], [aria-current=\"page\"])::after": {
+            "position": "absolute",
+            "right": "-1px",
+            "bottom": "calc(-1px - var(--tabs-bar-space))",
+            "left": "-1px",
+            "height": "var(--tabs-bar-size)",
+            "content": "\"\"",
+            "border-radius": "var(--radius-sm) var(--radius-sm) 0 0"
+          },
+          "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tabs-tab\"]:is([data-active], [aria-current=\"page\"])::after": {
+            "top": "-1px",
+            "right": "auto",
+            "bottom": "-1px",
+            "left": "calc(-1px - var(--tabs-bar-space))",
+            "width": "var(--tabs-bar-size)",
+            "height": "auto",
+            "border-radius": "0 var(--radius-sm) var(--radius-sm) 0"
+          },
+          "[data-slot=\"tabs-indicator\"][data-activation-direction=\"none\"], [data-orientation=\"horizontal\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tabs-indicator\"]:is( [data-activation-direction=\"up\"], [data-activation-direction=\"down\"] ), [data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tabs-indicator\"]:is( [data-activation-direction=\"left\"], [data-activation-direction=\"right\"] )": {
+            "--tabs-slide": "0s"
+          },
+          "@supports not (transition-timing-function: linear(0, 1))": {
+            "[data-slot=\"tabs-clip\"], [data-slot=\"tabs-clip\"]::before": {
+              "transition-timing-function": "var(--ease-out)"
+            }
+          },
+          "@supports (animation-timeline: scroll())": {
+            "[data-orientation=\"horizontal\"]:is([data-slot=\"tabs-list\"], [data-slot=\"tabs-nav\"])::before, [data-orientation=\"horizontal\"]:is([data-slot=\"tabs-list\"], [data-slot=\"tabs-nav\"])::after": {
+              "position": "sticky",
+              "z-index": "1",
+              "flex": "none",
+              "width": "calc(var(--spacing) * 8)",
+              "margin-bottom": "1px",
+              "pointer-events": "none",
+              "content": "\"\"",
+              "opacity": "0",
+              "animation": "tabs-fade linear both",
+              "animation-timeline": "scroll(nearest inline)"
+            },
+            "[data-orientation=\"horizontal\"]:is([data-slot=\"tabs-list\"], [data-slot=\"tabs-nav\"])::before": {
+              "left": "0",
+              "margin-right": "calc(var(--spacing) * -8)",
+              "background": "linear-gradient( to right, var(--tabs-surface, var(--color-background)), transparent )",
+              "animation-range": "0 calc(var(--spacing) * 8)"
+            },
+            "[data-orientation=\"horizontal\"]:is([data-slot=\"tabs-list\"], [data-slot=\"tabs-nav\"])::after": {
+              "right": "0",
+              "margin-left": "calc(var(--spacing) * -8)",
+              "background": "linear-gradient( to left, var(--tabs-surface, var(--color-background)), transparent )",
+              "animation-range": "calc(100% - var(--spacing) * 8) 100%",
+              "animation-direction": "reverse"
+            }
+          },
+          "@media (forced-colors: active)": {
+            "[data-slot=\"tabs-tab\"][data-disabled]": {
+              "color": "GrayText"
+            },
+            "[data-slot=\"tabs-bar\"] > [data-slot=\"tabs-clip\"]::before, [data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tabs-tab\"]:is([data-active], [aria-current=\"page\"])::after": {
+              "background": "Highlight"
+            }
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "[data-slot=\"tabs-tab\"][data-pressed]:not([data-active], [aria-current=\"page\"])::before": {
+              "background": "var(--color-state-active)"
+            },
+            "[data-slot=\"tabs-tab\"]::before, [data-slot=\"tabs-clip\"], [data-slot=\"tabs-clip\"]::before": {
+              "transition-duration": "0s"
+            }
+          }
+        }
+      },
+      "docs": "Install tokens first. Replaces shadcn/ui's Tabs: TabsTrigger is TabsTab, and TabsContent is TabsPanel. Name TabsList and TabsNav with aria-label or aria-labelledby. Give each tab content no other tab repeats; filter or redraw part of one view with a segmented control instead. Put data-icon=\"inline-start\" on an icon before text, a count in TabsCount after it, and pass label to a tab that holds only an icon, which names it and draws its tooltip. Arrow keys open each tab they reach; set activateOnFocus={false} on TabsList when a view takes time to load. For views with their own addresses, compose TabsNav and TabsLink, and install use-tab-indicator to slide the fill and bar between them. Playground: https://design-system.wpei.me/playground/components/tabs",
+      "meta": {
+        "critiqued": "2027-01-01"
+      }
+    },
+    {
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
@@ -1400,7 +1705,8 @@
       "registryDependencies": [
         "draekien/design-system/tokens",
         "draekien/design-system/cn",
-        "draekien/design-system/tooltip"
+        "draekien/design-system/tooltip",
+        "draekien/design-system/press-feedback"
       ],
       "files": [
         {
@@ -1416,11 +1722,6 @@
           },
           "to": {
             "translate": "250% 0"
-          }
-        },
-        "@keyframes button-disk": {
-          "from": {
-            "scale": "0.1"
           }
         },
         "@layer components": {
@@ -1543,9 +1844,6 @@
             }
           },
           "@media (prefers-reduced-motion: reduce)": {
-            "[data-slot=\"button-disk\"]": {
-              "display": "none"
-            },
             "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"][data-pressed]:not( [data-disabled] )::before": {
               "opacity": "0.3"
             },
@@ -1557,34 +1855,11 @@
               "animation": "none"
             }
           },
-          "[data-slot=\"button\"][data-pressed]": {
-            "box-shadow": "inset 0 1px 2px var(--color-press-shadow), inset calc(var(--button-press-x) * -2px) calc(var(--button-press-y) * -1.5px) 3px var(--color-press-shadow)"
-          },
-          "[data-slot=\"button-press\"]": {
-            "position": "absolute",
-            "inset": "-1px",
-            "z-index": "-1",
-            "overflow": "hidden",
-            "pointer-events": "none",
-            "border-radius": "inherit"
-          },
-          "[data-slot=\"button-disk\"]": {
-            "position": "absolute",
-            "background": "var(--button-disk, currentColor)",
-            "border-radius": "50%",
-            "opacity": "var(--button-disk-opacity, 0.08)",
-            "translate": "-50% -50%",
-            "transition": "opacity var(--transition-duration-disk) var(--ease-out)",
-            "animation": "button-disk var(--transition-duration-disk) var(--ease-out) both"
-          },
-          "[data-slot=\"button\"]:not([data-pressed]) [data-slot=\"button-disk\"][data-grown]": {
-            "opacity": "0"
-          },
           "[data-slot=\"button\"][data-variant=\"ghost\"][data-color=\"destructive\"]": {
-            "--button-disk-opacity": "0.12"
+            "--press-disk-opacity": "0.12"
           },
           "@media (prefers-reduced-motion: no-preference)": {
-            "[data-slot=\"button\"][data-pressed]:has(> [data-slot=\"button-press\"]):not( [data-popup-open] )::before": {
+            "[data-slot=\"button\"][data-pressed]:has(> [data-slot=\"press-layer\"]):not( [data-popup-open] )::before": {
               "opacity": "0.04"
             }
           },
@@ -1597,7 +1872,7 @@
           "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"]:not([data-disabled]):is( [aria-expanded=\"true\"], [data-holding], [data-asking] )::before": {
             "opacity": "0.3"
           },
-          "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"]:not( [data-disabled], :has(> [data-slot=\"button-press\"]) ):is(:hover:active, :focus-visible:active)::before": {
+          "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"]:not( [data-disabled], :has(> [data-slot=\"press-layer\"]) ):is(:hover:active, :focus-visible:active)::before": {
             "opacity": "0.3"
           },
           "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"][data-popup-open]:not( [data-disabled], [aria-expanded=\"true\"], [data-holding], [data-asking] )::before": {
@@ -1608,8 +1883,8 @@
           },
           "@supports (color: oklch(from currentColor l c h))": {
             "[data-slot=\"button\"][data-variant].button-disk-light": {
-              "--button-disk": "oklch(from currentColor clamp(0, (0.6 - l) * 1000, 1) 0 0)",
-              "--button-disk-opacity": "0.24"
+              "--press-disk": "oklch(from currentColor clamp(0, (0.6 - l) * 1000, 1) 0 0)",
+              "--press-disk-opacity": "0.24"
             }
           },
           "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"] > [data-slot=\"hold-button-fill\"]": {

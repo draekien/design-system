@@ -1,0 +1,267 @@
+@keyframes tabs-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@layer components {
+  [data-slot="tabs-list"][data-track],
+  [data-slot="tabs-nav"][data-track] {
+    box-shadow: inset 0 -1px 0 var(--color-border);
+  }
+  [data-slot="tabs-list"][data-track][data-orientation="vertical"],
+  [data-slot="tabs-nav"][data-track][data-orientation="vertical"] {
+    box-shadow: inset 1px 0 0 var(--color-border);
+  }
+  [data-slot="tabs-track"] {
+    flex: none;
+    min-width: 100%;
+    padding-bottom: var(--tabs-bar-space);
+  }
+  [data-orientation="vertical"] > [data-slot="tabs-track"] {
+    flex: 1;
+    flex-direction: column;
+    align-self: flex-start;
+    min-width: 0;
+    padding-bottom: 0;
+    padding-left: var(--tabs-bar-space);
+  }
+  [data-slot="tabs-tab"] {
+    justify-content: center;
+    white-space: nowrap;
+  }
+  [data-orientation="vertical"] > [data-slot="tabs-track"] > [data-slot="tabs-tab"] {
+    justify-content: start;
+    padding-block: var(--spacing);
+    text-align: start;
+    white-space: normal;
+  }
+  [data-orientation="horizontal"]
+    > [data-slot="tabs-track"]
+    > [data-slot="tabs-tab"]:is([data-active], [aria-current="page"]) {
+    /* biome-ignore lint/correctness/noUnknownProperty: CSS Scroll Snap 2 defines it */
+    scroll-initial-target: nearest;
+  }
+  [data-slot="tabs-count"] {
+    margin-inline-start: var(--spacing);
+  }
+  [data-orientation="vertical"]
+    > [data-slot="tabs-track"]
+    > [data-slot="tabs-tab"]
+    > [data-slot="tabs-count"] {
+    padding-inline-start: var(--spacing);
+    margin-inline-start: auto;
+  }
+  [data-slot="tabs-tab"]::before {
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    pointer-events: none;
+    content: "";
+    background: var(--color-state-hover);
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity var(--transition-duration-quick) var(--ease-out);
+  }
+  @media (hover: hover) {
+    [data-slot="tabs-tab"]:not(
+        [data-disabled],
+        [data-active],
+        [aria-current="page"]
+      ):hover::before {
+      opacity: 1;
+    }
+  }
+  [data-slot="tabs-tab"][data-pressed]:not([data-active], [aria-current="page"])::before {
+    opacity: 1;
+  }
+  [data-slot="tabs-tab"][data-pressed]:is([data-active], [aria-current="page"]) {
+    box-shadow: none;
+  }
+  [data-slot="tabs-tab"][data-pressed]:is([data-active], [aria-current="page"])
+    > [data-slot="press-layer"] {
+    display: none;
+  }
+  [data-slot="tabs-indicator"] {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  [data-slot="tabs-fill"],
+  [data-slot="tabs-bar"] {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  [data-slot="tabs-fill"] {
+    bottom: var(--tabs-bar-space);
+    border-radius: var(--radius-sm);
+  }
+  [data-slot="tabs-bar"] {
+    top: auto;
+    height: var(--tabs-bar-size);
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  }
+  [data-orientation="vertical"]
+    > [data-slot="tabs-track"]
+    > [data-slot="tabs-indicator"]
+    > [data-slot="tabs-fill"] {
+    bottom: 0;
+    left: var(--tabs-bar-space);
+  }
+  [data-orientation="vertical"]
+    > [data-slot="tabs-track"]
+    > [data-slot="tabs-indicator"]
+    > [data-slot="tabs-bar"] {
+    top: 0;
+    right: auto;
+    width: var(--tabs-bar-size);
+    height: auto;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+  [data-slot="tabs-clip"],
+  [data-slot="tabs-clip"]::before {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    transition-timing-function: var(--ease-spring);
+    transition-duration: var(--tabs-slide, var(--transition-duration-slide));
+    transition-property: translate;
+  }
+  [data-slot="tabs-clip"] {
+    overflow: hidden;
+    translate: calc(var(--active-tab-left) + var(--active-tab-width) - 100%) 0;
+  }
+  [data-slot="tabs-clip"]::before {
+    content: "";
+    translate: calc(100% - var(--active-tab-width)) 0;
+  }
+  [data-slot="tabs-fill"] > [data-slot="tabs-clip"]::before,
+  [data-slot="tabs-track"]:has(> [data-slot="tabs-indicator"][hidden])
+    [data-slot="tabs-tab"]:is([data-active], [aria-current="page"]) {
+    background: linear-gradient(to bottom, var(--color-lit-sheen), transparent 55%) border-box
+      var(--color-secondary);
+    box-shadow:
+      inset 0 1px 0 var(--color-lit-edge-top),
+      inset 0 -1px 0 var(--color-lit-edge-bottom);
+  }
+  [data-slot="tabs-bar"] > [data-slot="tabs-clip"]::before,
+  [data-slot="tabs-track"]:has(> [data-slot="tabs-indicator"][hidden])
+    [data-slot="tabs-tab"]:is([data-active], [aria-current="page"])::after {
+    background: var(--color-ring);
+  }
+  [data-orientation="vertical"]
+    > [data-slot="tabs-track"]
+    > [data-slot="tabs-indicator"]
+    [data-slot="tabs-clip"] {
+    translate: 0 calc(var(--active-tab-top) + var(--active-tab-height) - 100%);
+  }
+  [data-orientation="vertical"]
+    > [data-slot="tabs-track"]
+    > [data-slot="tabs-indicator"]
+    [data-slot="tabs-clip"]::before {
+    translate: 0 calc(100% - var(--active-tab-height));
+  }
+  [data-slot="tabs-track"]:has(> [data-slot="tabs-indicator"][hidden])
+    [data-slot="tabs-tab"]:is([data-active], [aria-current="page"])::after {
+    position: absolute;
+    right: -1px;
+    bottom: calc(-1px - var(--tabs-bar-space));
+    left: -1px;
+    height: var(--tabs-bar-size);
+    content: "";
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  }
+  [data-orientation="vertical"]
+    > [data-slot="tabs-track"]:has(> [data-slot="tabs-indicator"][hidden])
+    [data-slot="tabs-tab"]:is([data-active], [aria-current="page"])::after {
+    top: -1px;
+    right: auto;
+    bottom: -1px;
+    left: calc(-1px - var(--tabs-bar-space));
+    width: var(--tabs-bar-size);
+    height: auto;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+  [data-slot="tabs-indicator"][data-activation-direction="none"],
+  [data-orientation="horizontal"]
+    > [data-slot="tabs-track"]
+    > [data-slot="tabs-indicator"]:is(
+      [data-activation-direction="up"],
+      [data-activation-direction="down"]
+    ),
+  [data-orientation="vertical"]
+    > [data-slot="tabs-track"]
+    > [data-slot="tabs-indicator"]:is(
+      [data-activation-direction="left"],
+      [data-activation-direction="right"]
+    ) {
+    --tabs-slide: 0s;
+  }
+  @supports not (transition-timing-function: linear(0, 1)) {
+    [data-slot="tabs-clip"],
+    [data-slot="tabs-clip"]::before {
+      transition-timing-function: var(--ease-out);
+    }
+  }
+  @supports (animation-timeline: scroll()) {
+    [data-orientation="horizontal"]:is([data-slot="tabs-list"], [data-slot="tabs-nav"])::before,
+    [data-orientation="horizontal"]:is([data-slot="tabs-list"], [data-slot="tabs-nav"])::after {
+      position: sticky;
+      z-index: 1;
+      flex: none;
+      width: calc(var(--spacing) * 8);
+      margin-bottom: 1px;
+      pointer-events: none;
+      content: "";
+      opacity: 0;
+      animation: tabs-fade linear both;
+      animation-timeline: scroll(nearest inline);
+    }
+    [data-orientation="horizontal"]:is([data-slot="tabs-list"], [data-slot="tabs-nav"])::before {
+      left: 0;
+      margin-right: calc(var(--spacing) * -8);
+      background: linear-gradient(
+        to right,
+        var(--tabs-surface, var(--color-background)),
+        transparent
+      );
+      animation-range: 0 calc(var(--spacing) * 8);
+    }
+    [data-orientation="horizontal"]:is([data-slot="tabs-list"], [data-slot="tabs-nav"])::after {
+      right: 0;
+      margin-left: calc(var(--spacing) * -8);
+      background: linear-gradient(
+        to left,
+        var(--tabs-surface, var(--color-background)),
+        transparent
+      );
+      animation-range: calc(100% - var(--spacing) * 8) 100%;
+      animation-direction: reverse;
+    }
+  }
+  @media (forced-colors: active) {
+    [data-slot="tabs-tab"][data-disabled] {
+      color: GrayText;
+    }
+    [data-slot="tabs-bar"] > [data-slot="tabs-clip"]::before,
+    [data-slot="tabs-track"]:has(> [data-slot="tabs-indicator"][hidden])
+      [data-slot="tabs-tab"]:is([data-active], [aria-current="page"])::after {
+      background: Highlight;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="tabs-tab"][data-pressed]:not([data-active], [aria-current="page"])::before {
+      background: var(--color-state-active);
+    }
+    [data-slot="tabs-tab"]::before,
+    [data-slot="tabs-clip"],
+    [data-slot="tabs-clip"]::before {
+      transition-duration: 0s;
+    }
+  }
+}

@@ -58,6 +58,9 @@ import { switchSpecification } from "../item-docs/switch/switch.specifications.t
 import { tableAccessibility } from "../item-docs/table/table.accessibility.tsx"
 import { tableGuidelines } from "../item-docs/table/table.guidelines.tsx"
 import { tableSpecification } from "../item-docs/table/table.specifications.tsx"
+import { tabsAccessibility } from "../item-docs/tabs/tabs.accessibility.tsx"
+import { tabsGuidelines } from "../item-docs/tabs/tabs.guidelines.tsx"
+import { tabsSpecification } from "../item-docs/tabs/tabs.specifications.tsx"
 import { toastAccessibility } from "../item-docs/toast/toast.accessibility.tsx"
 import { toastGuidelines } from "../item-docs/toast/toast.guidelines.tsx"
 import { toastSpecification } from "../item-docs/toast/toast.specifications.tsx"
@@ -157,6 +160,11 @@ export const sectionContent: Readonly<
     specifications: chipSpecification,
     guidelines: chipGuidelines,
     accessibility: chipAccessibility,
+  },
+  tabs: {
+    specifications: tabsSpecification,
+    guidelines: tabsGuidelines,
+    accessibility: tabsAccessibility,
   },
   kbd: {
     specifications: kbdSpecification,

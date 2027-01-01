@@ -30,6 +30,7 @@ import { Route as CanvasLockupsRecordCardRouteImport } from './routes/canvas/loc
 import { Route as CanvasLockupsRecordLabelsRouteImport } from './routes/canvas/lockups/record-labels'
 import { Route as CanvasLockupsRecordListRouteImport } from './routes/canvas/lockups/record-list'
 import { Route as CanvasLockupsSummaryCardRouteImport } from './routes/canvas/lockups/summary-card'
+import { Route as CanvasLockupsTabbedPageRouteImport } from './routes/canvas/lockups/tabbed-page'
 import { Route as PlaygroundComponentsComponentRouteRouteImport } from './routes/playground/components/$component/route'
 import { Route as PlaygroundExperimentsPopoverCardRouteImport } from './routes/playground/experiments/popover-card'
 import { Route as PlaygroundHooksItemRouteImport } from './routes/playground/hooks/$item'
@@ -45,6 +46,7 @@ import { Route as PlaygroundLockupsRecordCardRouteImport } from './routes/playgr
 import { Route as PlaygroundLockupsRecordLabelsRouteImport } from './routes/playground/lockups/record-labels'
 import { Route as PlaygroundLockupsRecordListRouteImport } from './routes/playground/lockups/record-list'
 import { Route as PlaygroundLockupsSummaryCardRouteImport } from './routes/playground/lockups/summary-card'
+import { Route as PlaygroundLockupsTabbedPageRouteImport } from './routes/playground/lockups/tabbed-page'
 import { Route as PlaygroundComponentsComponentIndexRouteImport } from './routes/playground/components/$component/index'
 import { Route as PlaygroundComponentsComponentSectionRouteImport } from './routes/playground/components/$component/$section'
 
@@ -163,6 +165,11 @@ const CanvasLockupsSummaryCardRoute =
     path: '/canvas/lockups/summary-card',
     getParentRoute: () => rootRouteImport,
   } as any)
+const CanvasLockupsTabbedPageRoute = CanvasLockupsTabbedPageRouteImport.update({
+  id: '/canvas/lockups/tabbed-page',
+  path: '/canvas/lockups/tabbed-page',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlaygroundComponentsComponentRouteRoute =
   PlaygroundComponentsComponentRouteRouteImport.update({
     id: '/components/$component',
@@ -251,6 +258,12 @@ const PlaygroundLockupsSummaryCardRoute =
     path: '/lockups/summary-card',
     getParentRoute: () => PlaygroundRouteRoute,
   } as any)
+const PlaygroundLockupsTabbedPageRoute =
+  PlaygroundLockupsTabbedPageRouteImport.update({
+    id: '/lockups/tabbed-page',
+    path: '/lockups/tabbed-page',
+    getParentRoute: () => PlaygroundRouteRoute,
+  } as any)
 const PlaygroundComponentsComponentIndexRoute =
   PlaygroundComponentsComponentIndexRouteImport.update({
     id: '/',
@@ -287,6 +300,7 @@ export interface FileRoutesByFullPath {
   '/canvas/lockups/record-labels': typeof CanvasLockupsRecordLabelsRoute
   '/canvas/lockups/record-list': typeof CanvasLockupsRecordListRoute
   '/canvas/lockups/summary-card': typeof CanvasLockupsSummaryCardRoute
+  '/canvas/lockups/tabbed-page': typeof CanvasLockupsTabbedPageRoute
   '/playground/experiments/popover-card': typeof PlaygroundExperimentsPopoverCardRoute
   '/playground/hooks/$item': typeof PlaygroundHooksItemRoute
   '/playground/lib/$item': typeof PlaygroundLibItemRoute
@@ -301,6 +315,7 @@ export interface FileRoutesByFullPath {
   '/playground/lockups/record-labels': typeof PlaygroundLockupsRecordLabelsRoute
   '/playground/lockups/record-list': typeof PlaygroundLockupsRecordListRoute
   '/playground/lockups/summary-card': typeof PlaygroundLockupsSummaryCardRoute
+  '/playground/lockups/tabbed-page': typeof PlaygroundLockupsTabbedPageRoute
   '/playground/components/$component/$section': typeof PlaygroundComponentsComponentSectionRoute
   '/playground/components/$component/': typeof PlaygroundComponentsComponentIndexRoute
 }
@@ -325,6 +340,7 @@ export interface FileRoutesByTo {
   '/canvas/lockups/record-labels': typeof CanvasLockupsRecordLabelsRoute
   '/canvas/lockups/record-list': typeof CanvasLockupsRecordListRoute
   '/canvas/lockups/summary-card': typeof CanvasLockupsSummaryCardRoute
+  '/canvas/lockups/tabbed-page': typeof CanvasLockupsTabbedPageRoute
   '/playground/experiments/popover-card': typeof PlaygroundExperimentsPopoverCardRoute
   '/playground/hooks/$item': typeof PlaygroundHooksItemRoute
   '/playground/lib/$item': typeof PlaygroundLibItemRoute
@@ -339,6 +355,7 @@ export interface FileRoutesByTo {
   '/playground/lockups/record-labels': typeof PlaygroundLockupsRecordLabelsRoute
   '/playground/lockups/record-list': typeof PlaygroundLockupsRecordListRoute
   '/playground/lockups/summary-card': typeof PlaygroundLockupsSummaryCardRoute
+  '/playground/lockups/tabbed-page': typeof PlaygroundLockupsTabbedPageRoute
   '/playground/components/$component/$section': typeof PlaygroundComponentsComponentSectionRoute
   '/playground/components/$component': typeof PlaygroundComponentsComponentIndexRoute
 }
@@ -366,6 +383,7 @@ export interface FileRoutesById {
   '/canvas/lockups/record-labels': typeof CanvasLockupsRecordLabelsRoute
   '/canvas/lockups/record-list': typeof CanvasLockupsRecordListRoute
   '/canvas/lockups/summary-card': typeof CanvasLockupsSummaryCardRoute
+  '/canvas/lockups/tabbed-page': typeof CanvasLockupsTabbedPageRoute
   '/playground/experiments/popover-card': typeof PlaygroundExperimentsPopoverCardRoute
   '/playground/hooks/$item': typeof PlaygroundHooksItemRoute
   '/playground/lib/$item': typeof PlaygroundLibItemRoute
@@ -380,6 +398,7 @@ export interface FileRoutesById {
   '/playground/lockups/record-labels': typeof PlaygroundLockupsRecordLabelsRoute
   '/playground/lockups/record-list': typeof PlaygroundLockupsRecordListRoute
   '/playground/lockups/summary-card': typeof PlaygroundLockupsSummaryCardRoute
+  '/playground/lockups/tabbed-page': typeof PlaygroundLockupsTabbedPageRoute
   '/playground/components/$component/$section': typeof PlaygroundComponentsComponentSectionRoute
   '/playground/components/$component/': typeof PlaygroundComponentsComponentIndexRoute
 }
@@ -408,6 +427,7 @@ export interface FileRouteTypes {
     | '/canvas/lockups/record-labels'
     | '/canvas/lockups/record-list'
     | '/canvas/lockups/summary-card'
+    | '/canvas/lockups/tabbed-page'
     | '/playground/experiments/popover-card'
     | '/playground/hooks/$item'
     | '/playground/lib/$item'
@@ -422,6 +442,7 @@ export interface FileRouteTypes {
     | '/playground/lockups/record-labels'
     | '/playground/lockups/record-list'
     | '/playground/lockups/summary-card'
+    | '/playground/lockups/tabbed-page'
     | '/playground/components/$component/$section'
     | '/playground/components/$component/'
   fileRoutesByTo: FileRoutesByTo
@@ -446,6 +467,7 @@ export interface FileRouteTypes {
     | '/canvas/lockups/record-labels'
     | '/canvas/lockups/record-list'
     | '/canvas/lockups/summary-card'
+    | '/canvas/lockups/tabbed-page'
     | '/playground/experiments/popover-card'
     | '/playground/hooks/$item'
     | '/playground/lib/$item'
@@ -460,6 +482,7 @@ export interface FileRouteTypes {
     | '/playground/lockups/record-labels'
     | '/playground/lockups/record-list'
     | '/playground/lockups/summary-card'
+    | '/playground/lockups/tabbed-page'
     | '/playground/components/$component/$section'
     | '/playground/components/$component'
   id:
@@ -486,6 +509,7 @@ export interface FileRouteTypes {
     | '/canvas/lockups/record-labels'
     | '/canvas/lockups/record-list'
     | '/canvas/lockups/summary-card'
+    | '/canvas/lockups/tabbed-page'
     | '/playground/experiments/popover-card'
     | '/playground/hooks/$item'
     | '/playground/lib/$item'
@@ -500,6 +524,7 @@ export interface FileRouteTypes {
     | '/playground/lockups/record-labels'
     | '/playground/lockups/record-list'
     | '/playground/lockups/summary-card'
+    | '/playground/lockups/tabbed-page'
     | '/playground/components/$component/$section'
     | '/playground/components/$component/'
   fileRoutesById: FileRoutesById
@@ -519,6 +544,7 @@ export interface RootRouteChildren {
   CanvasLockupsRecordLabelsRoute: typeof CanvasLockupsRecordLabelsRoute
   CanvasLockupsRecordListRoute: typeof CanvasLockupsRecordListRoute
   CanvasLockupsSummaryCardRoute: typeof CanvasLockupsSummaryCardRoute
+  CanvasLockupsTabbedPageRoute: typeof CanvasLockupsTabbedPageRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -670,6 +696,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CanvasLockupsSummaryCardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/canvas/lockups/tabbed-page': {
+      id: '/canvas/lockups/tabbed-page'
+      path: '/canvas/lockups/tabbed-page'
+      fullPath: '/canvas/lockups/tabbed-page'
+      preLoaderRoute: typeof CanvasLockupsTabbedPageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/playground/components/$component': {
       id: '/playground/components/$component'
       path: '/components/$component'
@@ -775,6 +808,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlaygroundLockupsSummaryCardRouteImport
       parentRoute: typeof PlaygroundRouteRoute
     }
+    '/playground/lockups/tabbed-page': {
+      id: '/playground/lockups/tabbed-page'
+      path: '/lockups/tabbed-page'
+      fullPath: '/playground/lockups/tabbed-page'
+      preLoaderRoute: typeof PlaygroundLockupsTabbedPageRouteImport
+      parentRoute: typeof PlaygroundRouteRoute
+    }
     '/playground/components/$component/': {
       id: '/playground/components/$component/'
       path: '/'
@@ -832,6 +872,7 @@ interface PlaygroundRouteRouteChildren {
   PlaygroundLockupsRecordLabelsRoute: typeof PlaygroundLockupsRecordLabelsRoute
   PlaygroundLockupsRecordListRoute: typeof PlaygroundLockupsRecordListRoute
   PlaygroundLockupsSummaryCardRoute: typeof PlaygroundLockupsSummaryCardRoute
+  PlaygroundLockupsTabbedPageRoute: typeof PlaygroundLockupsTabbedPageRoute
 }
 
 const PlaygroundRouteRouteChildren: PlaygroundRouteRouteChildren = {
@@ -858,6 +899,7 @@ const PlaygroundRouteRouteChildren: PlaygroundRouteRouteChildren = {
   PlaygroundLockupsRecordLabelsRoute: PlaygroundLockupsRecordLabelsRoute,
   PlaygroundLockupsRecordListRoute: PlaygroundLockupsRecordListRoute,
   PlaygroundLockupsSummaryCardRoute: PlaygroundLockupsSummaryCardRoute,
+  PlaygroundLockupsTabbedPageRoute: PlaygroundLockupsTabbedPageRoute,
 }
 
 const PlaygroundRouteRouteWithChildren = PlaygroundRouteRoute._addFileChildren(
@@ -894,6 +936,7 @@ const rootRouteChildren: RootRouteChildren = {
   CanvasLockupsRecordLabelsRoute: CanvasLockupsRecordLabelsRoute,
   CanvasLockupsRecordListRoute: CanvasLockupsRecordListRoute,
   CanvasLockupsSummaryCardRoute: CanvasLockupsSummaryCardRoute,
+  CanvasLockupsTabbedPageRoute: CanvasLockupsTabbedPageRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

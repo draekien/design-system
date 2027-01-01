@@ -91,6 +91,15 @@ export const labelPickerLockup: Lockup = {
   components: ["chip"].map(requireRegistryItem),
 }
 
+export const tabbedPageLockup: Lockup = {
+  name: "tabbed-page",
+  title: "Tabbed page",
+  group: null,
+  description: "For a page about one subject, split into views the user opens one at a time.",
+  page: "/playground/lockups/tabbed-page",
+  components: ["tabs", "button", "relative-time"].map(requireRegistryItem),
+}
+
 export const recordCardLockup: Lockup = {
   name: "record-card",
   title: "Record card",
@@ -145,6 +154,7 @@ export const lockups: ReadonlyArray<Lockup> = [
   detailsPanelLockup,
   recordLabelsLockup,
   labelPickerLockup,
+  tabbedPageLockup,
   recordCardLockup,
   summaryCardLockup,
   metricCardLockup,

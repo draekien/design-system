@@ -224,7 +224,10 @@ function contentFor(
         )}
       >
         {states.map(({ name, change, Specimen }) => (
-          <li key={name} className="flex flex-col gap-1 rounded-lg border bg-card p-3">
+          <li
+            key={name}
+            className="flex flex-col gap-1 rounded-lg border bg-card p-3 [--tabs-surface:var(--card)]"
+          >
             <div inert className="flex min-h-14 items-center justify-center">
               <Specimen />
             </div>

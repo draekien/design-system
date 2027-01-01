@@ -243,6 +243,10 @@ An icon-only trigger takes neither a hold nor a confirm: where a text-labelled t
 
 Never stack one check on another: when a dialog or a popover checks intent, its buttons, and the control that opens it, take neither a hold nor a confirm. This is this design system's own decision.
 
+## Tabs
+
+Tabs open views whose content no other tab repeats; a segmented control filters or redraws part of one view. Sibling views taking tabs follows Geist Collapse; where tabs end and a segmented control begins is this design system's own decision.
+
 ## Surfaces
 
 A filled, outline or hero button has a lit surface at rest: a 1px light edge at the top and a 1px dark edge at the bottom inside its border, and on a hero button and a primary or secondary filled button a faint light gradient. It casts no shadow. A ghost or inline button has no lit surface, whatever its colour. This is this design system's own decision.
@@ -283,7 +287,7 @@ A control, group or field draws no supporting text. Add one line only when it st
 
 Every error or refusal states what went wrong, then how the caller fixes it; apologise only when the product itself failed.
 
-Draw surfaces in neutrals that may carry the accent's hue at chroma 0.04 or less, plus one full-chroma accent; the accent marks only what can be acted on, and a secondary button's fill, or a hovered or selected state, may carry a hue within 30° of the accent at chroma 0.04 or less. A person's picture, a photo or one generated from a seed, is exempt and may carry any hue at chroma 0.11 or less. This follows the Von Restorff Effect.
+Draw surfaces in neutrals that may carry the accent's hue at chroma 0.04 or less, plus one full-chroma accent; the accent marks only what can be acted on and the bar that marks the open tab, and a secondary button's fill, or a hovered or selected state, may carry a hue within 30° of the accent at chroma 0.04 or less. A person's picture, a photo or one generated from a seed, is exempt and may carry any hue at chroma 0.11 or less. This follows the Von Restorff Effect; the open tab's bar is this design system's own decision.
 
 Four status colours, info, success, warning and error, mark the state of a message or verdict, always beside its symbol and word. They never mark what can be acted on. This is this design system's own decision.
 
@@ -304,7 +308,7 @@ Each row checks one law from Laws of UX against the rule it backs: the micro tes
 | Chunking | Grouping and nesting: the group header | A group header holds the group's name and record count, and in a table its column sums. | Collapse every group: each still shows its name and count, and in a table its sums. |
 | Hick's Law | Selecting records: the selection bar | A bar or `CardAside` shows at most two actions, then a menu. | No bar, row or card on the page shows more than two actions outside a menu; a segmented group or select that picks one value counts as one control. |
 | Fitts's Law | Rules adopted without a component yet: hit areas | Every control's hit area is at least 24×24px. | At the narrowest width with a coarse pointer, no two hit areas overlap. |
-| Von Restorff Effect | Rules adopted without a component yet: one accent colour | The accent colour appears at full chroma only on a part that can be acted on, or on the focus ring; a status colour appears only beside its symbol and word. | Every element in a screenshot of the page with chroma above 0.04 can be acted on, is a person's picture, or is a status mark beside its symbol and word. |
+| Von Restorff Effect | Rules adopted without a component yet: one accent colour | The accent colour appears at full chroma only on a part that can be acted on, on the open tab's bar, or on the focus ring; a status colour appears only beside its symbol and word. | Every element in a screenshot of the page with chroma above 0.04 can be acted on, is the open tab's bar, is a person's picture, or is a status mark beside its symbol and word. |
 | Doherty Threshold | Loading, results and help: loading | Render the component in its `loading` fixture state: every rank 1 and 2 slot has a placeholder, and a pressed control shows its pending state. | Switch the lockup from `loading` to `loaded`: no part moves. |
 | Peak-End Rule | Loading, results and help: results | Run each action: success names what changed and how many; failure follows the error rule. | After each action its result shows on the surface it started from. |
 | Paradox of the Active User | Loading, results and help: help | Every icon-only control has a tooltip naming its action, and its key when it has one. | The purpose is met with no link to a separate guide. |

@@ -3,24 +3,24 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "fb274535d725da504530b1cf02d221010157de514cc24246ec0a123dcfa6e27a",
+      "fingerprint": "6c7455b4a8d4200d5a143c6e8cb33a0683472052b547007080eb69fc4561b063",
       "snapshot": {
-        "README.md": "441b3b6f22949ca8e2f2e3242535219291787d09939cff111abff81d1d6acc52",
+        "README.md": "cfdbe6a1f4e2ee63a1d79a91b69fa7f1c3120e7bdd1fc0741d10f89a0f0b44df",
         "apps/web/src/markdown/index.ts": "bf7f191d3bd79037b0e16452964edf27aad496eb4cf10d1d8a07bb12882eef27",
         "apps/web/src/markdown/links.ts": "ea7cdcf4320f867df572f352f97ed9ff7fb231b592a95e0cb74c27195595e5cd",
         "skills/using-design-system/SKILL.md": "0dbca6e0cbb21e467d7cf9b76b33131ce67f2287d90d10542fe827e236eab98c"
       },
-      "head": "ed5c46f1c257e37625c30ca39f5be032869c0a91",
+      "head": "235e9a9683458ac1b93d979ae12e80cb2c24c475",
       "outcome": "no-change",
-      "reason": "apps/web/src/markdown/index.ts changed only the import path of popoverCardDescription; page paths, install and update guidance and docs locations are unchanged.",
+      "reason": "README.md gained a table row for the tabs component; install and update guidance, page paths and docs locations are unchanged.",
       "evidence": [
-        "Changed: apps/web/src/markdown/index.ts at ed5c46f1c257e37625c30ca39f5be032869c0a91"
+        "Changed: README.md at 235e9a9683458ac1b93d979ae12e80cb2c24c475"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e779b5df64cf63a7d8749eb6c4766ef71fada9367a46d39e7d42a94825eabebc",
+      "fingerprint": "e5a3a8cf6a31ca4c637ec9e4c5d2cf841a5891a96ebc743d13246a66b31df900",
       "snapshot": {
-        "README.md": "441b3b6f22949ca8e2f2e3242535219291787d09939cff111abff81d1d6acc52",
+        "README.md": "cfdbe6a1f4e2ee63a1d79a91b69fa7f1c3120e7bdd1fc0741d10f89a0f0b44df",
         "_artifacts/domain_map.yaml": "c16daed6cfcd2be9b823eddc064d161ac5cc03595839175fcc983aeef4f1493d",
         "_artifacts/skill_spec.md": "534036cd078bd6cdf75cecb533adc4da91b094927faee087007e6f3c873af40e",
         "_artifacts/skill_tree.yaml": "ddebc502808442efe697e15a0e0480bb4f3342b4a4c13032277a27f393f14b72",
@@ -28,11 +28,11 @@
         "apps/web/src/markdown/links.ts": "ea7cdcf4320f867df572f352f97ed9ff7fb231b592a95e0cb74c27195595e5cd",
         "skills/using-design-system/SKILL.md": "0dbca6e0cbb21e467d7cf9b76b33131ce67f2287d90d10542fe827e236eab98c"
       },
-      "head": "ed5c46f1c257e37625c30ca39f5be032869c0a91",
+      "head": "235e9a9683458ac1b93d979ae12e80cb2c24c475",
       "outcome": "no-change",
-      "reason": "apps/web/src/markdown/index.ts changed only the import path of popoverCardDescription; page paths, install and update guidance and docs locations are unchanged.",
+      "reason": "README.md gained a table row for the tabs component; install and update guidance, page paths and docs locations are unchanged.",
       "evidence": [
-        "Changed: apps/web/src/markdown/index.ts at ed5c46f1c257e37625c30ca39f5be032869c0a91"
+        "Changed: README.md at 235e9a9683458ac1b93d979ae12e80cb2c24c475"
       ]
     },
     "source:.github/workflows/ci.yml": {

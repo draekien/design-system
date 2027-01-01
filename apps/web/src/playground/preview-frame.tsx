@@ -72,7 +72,7 @@ export function PreviewFrame({
           <div
             inert={tab === "code"}
             className={cn(
-              "flex w-full items-center-safe justify-center-safe overflow-auto bg-muted/50 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[16px_16px] p-6",
+              "flex w-full items-center-safe justify-center-safe overflow-auto bg-muted/50 [--tabs-surface:color-mix(in_oklab,var(--muted)_50%,var(--card))] bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[16px_16px] p-6",
               body,
               side && "max-sm:pb-28 sm:pr-46",
               tab === "code" && "invisible"

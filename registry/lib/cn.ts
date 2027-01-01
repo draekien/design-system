@@ -48,7 +48,8 @@ export const cn = createCn({
       ],
       "ease": [
         "in-out",
-        "out"
+        "out",
+        "spring"
       ],
       "container": [
         "abbreviate",
@@ -67,6 +68,7 @@ export const cn = createCn({
             "hold",
             "progress",
             "quick",
+            "slide",
             "streak"
           ]
         }

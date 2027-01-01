@@ -1,0 +1,7 @@
+[
+  {
+    "date": "2027-01-01",
+    "types": ["added:api"],
+    "description": "Added: useTabIndicator, which slides TabsNav's fill and bar to the link of the open page."
+  }
+]
