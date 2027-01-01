@@ -519,7 +519,7 @@ export function TableSortButton({
       {
         type: "button",
         className: cn(
-          "group/sort inline-flex min-h-6 cursor-pointer items-center gap-related rounded-sm text-left font-medium outline-hidden hover:text-foreground focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-ring [[data-align=end]_&]:flex-row-reverse [[data-align=end]_&]:text-right pointer-coarse:min-h-11",
+          "group/sort inline-flex min-h-6 items-center gap-related rounded-sm text-left font-medium outline-hidden hover:text-foreground focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-ring [[data-align=end]_&]:flex-row-reverse [[data-align=end]_&]:text-right pointer-coarse:min-h-11",
           direction !== null && "text-foreground",
           className
         ),
@@ -839,7 +839,7 @@ export function TableRowExpand({
             "aria-describedby": row.nameId,
             className: cn(
               controlClass,
-              "cursor-pointer rounded-sm text-muted-foreground outline-none outline-ring transition-colors hover:bg-state-active hover:text-foreground focus-visible:outline-solid focus-visible:outline-2",
+              "rounded-sm text-muted-foreground outline-none outline-ring transition-colors hover:bg-state-active hover:text-foreground focus-visible:outline-solid focus-visible:outline-2",
               className
             ),
           },

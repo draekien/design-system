@@ -20,12 +20,22 @@ export type Segment =
 export type Block =
   | { kind: "commands"; commands: ReadonlyArray<string> }
   | { kind: "note"; text: ReadonlyArray<Segment> }
+  | { kind: "code"; code: string; fileName: string }
 
 export type Step = {
   title: string
   blocks: ReadonlyArray<Block>
   substeps: ReadonlyArray<{ title: string; blocks: ReadonlyArray<Block> }>
 }
+
+const pointerCursorCss = `@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  [role="checkbox"]:not([data-disabled]),
+  [role="switch"]:not([data-disabled]) {
+    cursor: pointer;
+  }
+}`
 
 const exampleItemName = "list"
 
@@ -114,6 +124,16 @@ export const steps: ReadonlyArray<Step> = [
         `\`list\` and \`table\` come without selection, peek, sorting or keyboard control. Install the hooks that add them, such as \`${exampleHookName}\` for a list.`
       ),
       commands(installCommand(exampleHookName)),
+    ],
+  },
+  {
+    title: "Show a pointer on buttons (optional)",
+    substeps: [],
+    blocks: [
+      note(
+        "Buttons, tabs, checkboxes and switches keep the default cursor. To show a pointer, add this to your global CSS."
+      ),
+      { kind: "code", code: pointerCursorCss, fileName: "globals.css" },
     ],
   },
 ]

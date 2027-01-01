@@ -12,6 +12,8 @@
 @import "./kbd.css";
 @import "./tabs.css";
 @import "./toggle.css";
+@import "./checkbox.css";
+@import "./switch.css";
 
 @custom-variant dark (&:is(.dark *));
 @source "../../apps/**/*.{ts,tsx}";

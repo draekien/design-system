@@ -1,6 +1,11 @@
 [
   {
     "date": "2027-01-02",
+    "types": ["changed:visual"],
+    "description": "Controls that are not links no longer set the pointer cursor; the Getting started page gives the CSS that restores it."
+  },
+  {
+    "date": "2027-01-02",
     "types": ["changed:dependencies"],
     "description": "Changed: ChipName and ChipMedia take their classes from inline-item, which installs with chip. Their props and look are unchanged; a render function on ChipMedia receives the state of the inline-item part."
   },

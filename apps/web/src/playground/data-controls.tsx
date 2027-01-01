@@ -134,7 +134,7 @@ export function PartsControls<TPart extends string>({
           <label
             key={part}
             className={cn(
-              "flex min-h-8 cursor-pointer items-center gap-2.5 rounded-md px-2 text-sm hover:bg-muted has-disabled:cursor-not-allowed has-disabled:text-muted-foreground has-disabled:hover:bg-transparent",
+              "flex min-h-8 items-center gap-2.5 rounded-md px-2 text-sm hover:bg-muted has-disabled:cursor-not-allowed has-disabled:text-muted-foreground has-disabled:hover:bg-transparent",
               parent !== undefined && "ml-5"
             )}
           >

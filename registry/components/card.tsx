@@ -188,7 +188,7 @@ export function CardAction({
       {
         type,
         className: cn(
-          "relative inline-flex h-hit-min min-w-hit-min shrink-0 cursor-pointer items-center justify-center rounded-sm px-1.5 font-medium text-muted-foreground text-xs hover:bg-state-active hover:text-foreground has-[>svg:only-child]:px-0 [&>svg]:size-4",
+          "relative inline-flex h-hit-min min-w-hit-min shrink-0 items-center justify-center rounded-sm px-1.5 font-medium text-muted-foreground text-xs hover:bg-state-active hover:text-foreground has-[>svg:only-child]:px-0 [&>svg]:size-4",
           "focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
           "pointer-coarse:after:absolute pointer-coarse:after:-inset-hit-outset",
           className
@@ -607,7 +607,7 @@ function DescriptionWithMore({
             <span className="truncate group-data-open/more:whitespace-normal">{children}</span>
             <Collapsible.Trigger
               aria-describedby={nameId}
-              className="group/trigger relative z-raised -mb-2 inline-flex min-h-hit-min min-w-hit-min shrink-0 cursor-pointer items-start justify-center rounded-sm font-medium text-foreground focus-visible:outline-2 focus-visible:outline-ring group-data-open/more:ms-related pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:-top-3.5 pointer-coarse:after:bottom-0"
+              className="group/trigger relative z-raised -mb-2 inline-flex min-h-hit-min min-w-hit-min shrink-0 items-start justify-center rounded-sm font-medium text-foreground focus-visible:outline-2 focus-visible:outline-ring group-data-open/more:ms-related pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:-top-3.5 pointer-coarse:after:bottom-0"
             >
               <span className="border-current/30 border-b group-hover/trigger:border-current">
                 {open ? "less" : "more"}

@@ -277,6 +277,8 @@ A link's line is a 1px bottom border, never `text-decoration`: in the text colou
 
 A link with a line is as high as its text, so the line sits under the words; its hit area is 24px, and 44px on a coarse pointer. This is this design system's own decision.
 
+Components show the pointer cursor only on a link, or on a row that follows its link when clicked; an app may turn it on for its other controls in its own CSS. This is this design system's own decision.
+
 ## Loading, results and help
 
 While data loads, every rank 1 and 2 slot draws a placeholder at its loaded size, so no part moves when the data arrives; a control shows its pending state from the moment it is pressed. This follows the Doherty Threshold.

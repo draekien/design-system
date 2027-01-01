@@ -41,7 +41,7 @@ type ButtonVariant = NonNullable<ButtonLook["variant"]>
 type ButtonColor = NonNullable<ButtonLook["color"]>
 
 const baseClass = cn(
-  "group/button relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center gap-related whitespace-nowrap rounded-sm border border-transparent font-medium select-none",
+  "group/button relative isolate inline-flex shrink-0 items-center justify-center gap-related whitespace-nowrap rounded-sm border border-transparent font-medium select-none",
   "focus-visible:z-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
   "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-loading:cursor-progress data-loading:opacity-100",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0"

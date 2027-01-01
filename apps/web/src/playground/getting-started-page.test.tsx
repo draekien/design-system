@@ -53,6 +53,7 @@ describe("GettingStartedPage", () => {
       "Set up shadcn and tokens",
       "Install the agent skill",
       "Install components",
+      "Show a pointer on buttons (optional)",
     ])
   })
 
@@ -114,6 +115,16 @@ describe("GettingStartedPage", () => {
 
     const components = within(step("Install components"))
     expect(components.getByText(installCommand("use-list"))).toBeTruthy()
+  })
+
+  it("offers the css that shows a pointer on buttons, checkboxes and switches", async () => {
+    await renderPage()
+
+    const pointer = within(step("Show a pointer on buttons (optional)"))
+    expect(pointer.getByRole("button", { name: "Copy code" })).toBeTruthy()
+    expect(step("Show a pointer on buttons (optional)").textContent).toContain(
+      '[role="switch"]:not([data-disabled])'
+    )
   })
 
   it("ends with links to the rules and to the example component", async () => {

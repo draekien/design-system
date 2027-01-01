@@ -195,7 +195,7 @@ export function CardMenuView({
 
 const menuItemClass = cn(
   menuItem,
-  "cursor-pointer hover:bg-foreground/7 focus-visible:bg-foreground/7 data-highlighted:bg-foreground/7 data-[destructive]:text-destructive"
+  "hover:bg-foreground/7 focus-visible:bg-foreground/7 data-highlighted:bg-foreground/7 data-[destructive]:text-destructive"
 )
 
 /** Props for {@link CardMenu}. */

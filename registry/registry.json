@@ -1195,6 +1195,13 @@
           "target": "@components/checkbox.tsx"
         }
       ],
+      "css": {
+        "@layer base": {
+          "[role=\"checkbox\"]": {
+            "cursor": "default"
+          }
+        }
+      },
       "docs": "Install tokens first. Name every Checkbox with a wrapping <label>, an aria-label, or a Base UI Field.Label. Pair an invalid box with a Field.Error stating the problem in words. Pass indeterminate for a partly selected group. Set pointer-coarse:gap-y-hit-coarse-gap on a run of checkboxes. Playground: https://design-system.wpei.me/playground/components/checkbox",
       "meta": {
         "critiqued": "2026-12-25"
@@ -1486,6 +1493,13 @@
           "target": "@components/switch.tsx"
         }
       ],
+      "css": {
+        "@layer base": {
+          "[role=\"switch\"]": {
+            "cursor": "default"
+          }
+        }
+      },
       "docs": "Install tokens first. Name every Switch with a wrapping <label>, an aria-label, or a Base UI Field.Label whose text states what turning it on does. Hold checked, pass pending while the change saves, and on failure set checked back to the saved value and add an error toast with a Try again action from the toast item; close that toast when the setting saves again. Announce saving in a polite live region, because screen readers rarely read aria-busy. A disabled Switch needs one line saying why and who can change it. Never put one in a table. Playground: https://design-system.wpei.me/playground/components/switch",
       "meta": {
         "critiqued": "2026-12-12"

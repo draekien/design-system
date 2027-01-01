@@ -20,6 +20,8 @@ export type Guideline = {
   id: string
   title: string
   body: string | null
+  /** A page named after the body, closing its sentence. */
+  link?: { label: string; to: "/playground/getting-started" }
   options: ReadonlyArray<GuidelineOption>
   examples: ReadonlyArray<GuidelineExample>
 }

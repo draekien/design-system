@@ -75,6 +75,7 @@ export const generalRules: ReadonlyArray<string> = [
   "Tabs open views whose content no other tab repeats; a segmented control filters or redraws part of one view.",
   "Four status colours, info, success, warning and error, mark the state of a message or verdict, always beside its symbol and word; they never mark what can be acted on.",
   "Every mouse interaction has a keyboard route, and every control keeps the minimum hit area.",
+  "Components show the pointer cursor only on a link, or on a row that follows its link when clicked; an app may turn it on for its other controls in its own CSS.",
 ]
 
 export const rulesIntro =

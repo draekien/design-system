@@ -5,7 +5,7 @@ export function PressFeedbackTile(): React.ReactElement {
   return (
     <button
       type="button"
-      className="relative isolate flex h-20 w-32 cursor-pointer flex-col items-center justify-center rounded-lg border border-control-border outline-ring focus-visible:outline-2 focus-visible:outline-offset-2"
+      className="relative isolate flex h-20 w-32 flex-col items-center justify-center rounded-lg border border-control-border outline-ring focus-visible:outline-2 focus-visible:outline-offset-2"
       {...pressFeedback}
     >
       <span data-slot="press-layer" aria-hidden="true" />

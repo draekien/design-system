@@ -108,7 +108,7 @@ export function SeedPicker({
         aria-current={accent.kind === "custom"}
         className={cn(
           segmentItem,
-          "relative cursor-pointer has-focus-visible:outline-2 has-focus-visible:outline-ring has-focus-visible:outline-offset-2 has-focus-visible:outline-solid"
+          "relative has-focus-visible:outline-2 has-focus-visible:outline-ring has-focus-visible:outline-offset-2 has-focus-visible:outline-solid"
         )}
       >
         <SeedPalette theme="custom" seed={customSeed} />
@@ -119,7 +119,7 @@ export function SeedPicker({
           value={customSeed}
           onChange={(event) => onAccentChange({ kind: "custom", seed: event.target.value })}
           onClick={() => onAccentChange({ kind: "custom", seed: customSeed })}
-          className={cn("absolute inset-0 cursor-pointer opacity-0", focusRing)}
+          className={cn("absolute inset-0 opacity-0", focusRing)}
         />
       </label>
     </Segmented>

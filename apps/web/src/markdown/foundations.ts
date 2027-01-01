@@ -16,12 +16,19 @@ import { blocks, document, fence, list, table } from "./format.ts"
 import { markdownHref } from "./links.ts"
 import { sentence } from "./segments.ts"
 
+function markdown(block: Block): string {
+  switch (block.kind) {
+    case "note":
+      return sentence(block.text)
+    case "code":
+      return fence(block.fileName.endsWith(".css") ? "css" : "tsx", block.code)
+    case "commands":
+      return fence("sh", block.commands.join("\n"))
+  }
+}
+
 function body(content: ReadonlyArray<Block>): string {
-  return blocks(
-    ...content.map((block) =>
-      block.kind === "note" ? sentence(block.text) : fence("sh", block.commands.join("\n"))
-    )
-  )
+  return blocks(...content.map(markdown))
 }
 
 export function gettingStarted(): string {

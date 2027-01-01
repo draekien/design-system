@@ -13,7 +13,7 @@ export type SwitchProps = Omit<SwitchPrimitive.Root.Props, "children"> & {
 }
 
 const rootClass = cn(
-  "group/switch relative inline-flex shrink-0 cursor-pointer items-center gap-related outline-none [--switch-pull:0px]",
+  "group/switch relative inline-flex shrink-0 items-center gap-related outline-none [--switch-pull:0px]",
   "after:absolute after:inset-x-0 after:top-1/2 after:h-hit-min after:-translate-y-1/2 pointer-coarse:after:h-hit-coarse",
   "motion-safe:not-data-disabled:not-data-readonly:not-data-pending:hover:[--switch-pull:--spacing(0.25)] motion-safe:not-data-disabled:not-data-readonly:not-data-pending:focus-visible:[--switch-pull:--spacing(0.25)]",
   "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:cursor-default data-pending:cursor-progress"

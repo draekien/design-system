@@ -1,4 +1,5 @@
 import type * as React from "react"
+import { CodeBlock } from "./code-block.tsx"
 import { type Block, intro, outro, steps } from "./getting-started-content.ts"
 import { PageTitle } from "./page-title.tsx"
 import { InstallCommand, PageSection } from "./playground-controls.tsx"
@@ -56,6 +57,16 @@ function Blocks({ blocks }: { blocks: ReadonlyArray<Block> }): React.ReactElemen
             <p key={JSON.stringify(block.text)} className={note}>
               <Segments text={block.text} />
             </p>
+          )
+        }
+        if (block.kind === "code") {
+          return (
+            <CodeBlock
+              key={block.code}
+              code={block.code}
+              fileName={block.fileName}
+              className="overflow-hidden rounded-lg border"
+            />
           )
         }
         return (
