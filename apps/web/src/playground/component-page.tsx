@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router"
 import * as React from "react"
-import { TabLabel, TabsLink, TabsNav } from "@/components/tabs.tsx"
-import { useTabIndicator } from "@/hooks/use-tab-indicator.ts"
+import { TabGroup, TabItem, TabLabel, Tabs } from "@/components/tabs.tsx"
 import { requireItemDocs } from "../item-docs/docs-index.ts"
 import { apiEntryId, type ItemDocs } from "../item-docs/item-docs.ts"
 import { usedIn } from "../lockups/lockups.ts"
@@ -10,7 +9,7 @@ import { componentSpecimens } from "./component-specimens.tsx"
 import { ApiReference, CompositionTree, ExampleList, UsageContent } from "./item-docs-sections.tsx"
 import { ItemChanges } from "./item-record.tsx"
 import { overviewExamples } from "./overview-examples.ts"
-import { PageBody, PageNav, type PageNavSection, PageWithNav } from "./page-nav.tsx"
+import { PageBody, PageFrame, PageNav, type PageNavSection, PageWithNav } from "./page-nav.tsx"
 import { PageTitle } from "./page-title.tsx"
 import { InstallCommand, PageSection } from "./playground-controls.tsx"
 import type { SectionTab } from "./playground-search.ts"
@@ -34,17 +33,35 @@ function Description({ item }: { item: RegistryItem }): React.ReactElement {
   )
 }
 
-export function ComponentHeader({ item }: { item: RegistryItem }): React.ReactElement {
-  const indicator = useTabIndicator()
+const overviewTab = "overview"
 
+/** A component's page: its header and tabs, with the open `section`'s content as `children`. */
+export function ComponentFrame({
+  item,
+  section = overviewTab,
+  children,
+}: {
+  item: RegistryItem
+  section: string | undefined
+  children: React.ReactNode
+}): React.ReactElement {
+  return (
+    <Tabs value={section} className="block">
+      <PageFrame header={<ComponentHeader item={item} />}>{children}</PageFrame>
+    </Tabs>
+  )
+}
+
+function ComponentHeader({ item }: { item: RegistryItem }): React.ReactElement {
   return (
     <>
       <PageTitle>{item.title}</PageTitle>
       <div className="mt-5">
         <Install item={item} />
       </div>
-      <TabsNav aria-label={`${item.title} sections`} className="mt-4" {...indicator}>
-        <TabsLink
+      <TabGroup aria-label={`${item.title} sections`} activateOnFocus={false} className="mt-4">
+        <TabItem
+          value={overviewTab}
           render={
             <Link
               to="/playground/components/$component"
@@ -54,10 +71,11 @@ export function ComponentHeader({ item }: { item: RegistryItem }): React.ReactEl
           }
         >
           <TabLabel>Overview</TabLabel>
-        </TabsLink>
+        </TabItem>
         {componentSections(item.name).map((section) => (
-          <TabsLink
+          <TabItem
             key={section}
+            value={section}
             render={
               <Link
                 to="/playground/components/$component/$section"
@@ -66,9 +84,9 @@ export function ComponentHeader({ item }: { item: RegistryItem }): React.ReactEl
             }
           >
             <TabLabel>{sectionLabel[section]}</TabLabel>
-          </TabsLink>
+          </TabItem>
         ))}
-      </TabsNav>
+      </TabGroup>
     </>
   )
 }
@@ -217,6 +235,7 @@ export function ComponentOverview({
   const { summary } = docs
   return (
     <PageBody
+      tab={overviewTab}
       rail={<PageNav sections={[examplesLink, { id: sectionId.usedIn, label: "Used in" }]} />}
     >
       <div className="flex flex-col gap-section">
@@ -248,6 +267,7 @@ export function ComponentCode({ item }: { item: RegistryItem }): React.ReactElem
   }
   return (
     <PageBody
+      tab="code"
       rail={
         <PageNav
           sections={[usageLink, { id: sectionId.composition, label: "Composition" }, apiLink(docs)]}
@@ -268,7 +288,7 @@ export function ComponentCode({ item }: { item: RegistryItem }): React.ReactElem
 
 export function ComponentChangelog({ item }: { item: RegistryItem }): React.ReactElement {
   return (
-    <PageBody>
+    <PageBody tab="changelog">
       <Changes item={item} />
     </PageBody>
   )

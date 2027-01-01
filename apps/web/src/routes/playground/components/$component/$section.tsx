@@ -70,10 +70,13 @@ function SectionRoute() {
   if (section === "specifications") {
     const specification = sectionContent[item.name]?.specifications
     if (specification === undefined) {
-      return <PageBody>{null}</PageBody>
+      return <PageBody tab={section}>{null}</PageBody>
     }
     return (
-      <PageBody rail={<PageNav sections={specificationNav(item.name, specification)} />}>
+      <PageBody
+        tab={section}
+        rail={<PageNav sections={specificationNav(item.name, specification)} />}
+      >
         <SpecificationSections item={item.name} specification={specification} />
       </PageBody>
     )
@@ -81,10 +84,11 @@ function SectionRoute() {
   if (section === "guidelines") {
     const guidelines = sectionContent[item.name]?.guidelines
     if (guidelines === undefined) {
-      return <PageBody>{null}</PageBody>
+      return <PageBody tab={section}>{null}</PageBody>
     }
     return (
       <PageBody
+        tab={section}
         rail={<PageNav sections={guidelines.map(({ id, title }) => ({ id, label: title }))} />}
       >
         <GuidelineSections guidelines={guidelines} />
@@ -94,10 +98,10 @@ function SectionRoute() {
   if (section === "accessibility") {
     const accessibility = sectionContent[item.name]?.accessibility
     if (accessibility === undefined) {
-      return <PageBody>{null}</PageBody>
+      return <PageBody tab={section}>{null}</PageBody>
     }
     return (
-      <PageBody rail={<PageNav sections={accessibilityNav(accessibility)} />}>
+      <PageBody tab={section} rail={<PageNav sections={accessibilityNav(accessibility)} />}>
         <AccessibilitySections accessibility={accessibility} />
       </PageBody>
     )

@@ -528,7 +528,7 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Motion:** the fill and bar slide together to the tab that opens over `--transition-duration-slide` (300ms) with `--ease-spring` (a spring with 4.5% overshoot), by `translate` alone. They draw in place on first paint and move at once under reduced motion.
 - **States:** hover turns a closed tab's text Ink and lays Ink at 4% under it; a press draws as a secondary button's does. The open tab and a disabled tab draw neither. A tab opens when the pointer is released on it, and as arrow keys reach it unless `activateOnFocus={false}`. Focus draws a 2px Signal Ring inside the tab, so a scrolling row does not cut it. Disabled draws the text and icon at 50% opacity and keeps the focus ring at full strength.
 - **Overflow:** a row wider than its space scrolls sideways and fades over 32px at the edge that hides tabs; a column wraps long text. A row first draws scrolled to its open tab, in browsers with `scroll-initial-target`. On a surface other than the page, `--tabs-surface` names the fade's colour.
-- **Links:** `TabsNav` and `TabsLink` draw the same look for views that each have an address, as a `<nav>` of links; `useTabIndicator` slides the fill and bar between them.
+- **Links:** a tab can be a link, passed through `render`, so a path or a query string holds the open view. It looks the same and keeps the tab role.
 
 ### Spinner
 - **Style:** work in progress as two 2px rings in the current text colour: a still full ring at 25% and, over it, a ring with a quarter gap that turns once per second (`--animate-spin`, linear). 16px by default; the caller sets size and colour, never the ring width. It sets no margin and is a block, so it never sits on a text baseline.

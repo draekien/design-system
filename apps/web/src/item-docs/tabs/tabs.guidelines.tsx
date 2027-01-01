@@ -120,8 +120,8 @@ export const tabsGuidelines: Guidelines = [
   },
   {
     id: "links",
-    title: "Tabs or links",
-    body: "When a view has its own address, use TabsNav and TabsLink. People can then share it, go back to it and open it in a new browser tab. They look the same as tabs.",
+    title: "Views in the address",
+    body: "Make each tab a link when people may share a view, reload it or open it in a new browser tab. Use a path when the view is a page of its own, and a query string, such as ?view=payments, when it is part of one page. Use your router's link: a plain <a> loads the page again, so set activateOnFocus to false with it, or each arrow key reloads the page.",
     options: [],
     examples: [],
   },

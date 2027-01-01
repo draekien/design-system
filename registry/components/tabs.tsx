@@ -1,7 +1,7 @@
 import { mergeProps } from "@base-ui/react/merge-props"
 import { Tabs as BaseTabs } from "@base-ui/react/tabs"
 import { useRender } from "@base-ui/react/use-render"
-import type * as React from "react"
+import * as React from "react"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"
 import { cn } from "@/lib/cn"
 import { pressFeedback } from "@/lib/press-feedback"
@@ -11,8 +11,6 @@ type Naming =
   | { "aria-label": string; "aria-labelledby"?: undefined }
   | { "aria-labelledby": string; "aria-label"?: undefined }
 
-type Orientation = "horizontal" | "vertical"
-
 const listClass =
   "flex shrink-0 [--tabs-bar-size:--spacing(0.75)] [--tabs-bar-space:--spacing(1.75)] data-[orientation=horizontal]:scroll-px-8 data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:[scrollbar-width:none]"
 
@@ -20,7 +18,7 @@ const trackClass = "relative isolate flex gap-run"
 
 const tabClass = cn(
   "relative isolate inline-flex min-h-8 shrink-0 cursor-pointer select-none items-center gap-related rounded-sm border border-transparent font-medium text-body text-muted-foreground",
-  "hover:text-foreground aria-[current=page]:text-foreground data-active:text-foreground data-pressed:text-foreground",
+  "hover:text-foreground data-active:text-foreground data-pressed:text-foreground",
   "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
   "data-disabled:cursor-not-allowed data-disabled:text-muted-foreground/50",
   "pointer-coarse:min-h-hit-coarse pointer-coarse:min-w-hit-coarse [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0"
@@ -28,7 +26,7 @@ const tabClass = cn(
 
 const labelledClass = cn(tabClass, "px-3 has-data-[slot=tab-media]:ps-2.5")
 
-const iconOnlyClass = cn(tabClass, "w-8 pointer-coarse:w-hit-coarse")
+const iconOnlyClass = cn(tabClass, "w-8 justify-center pointer-coarse:w-hit-coarse")
 
 function tabLook(label: string | undefined): string {
   return label === undefined ? labelledClass : iconOnlyClass
@@ -59,22 +57,80 @@ const indicatorParts = (
 /** Props for {@link Tabs}. */
 export type TabsProps = BaseTabs.Root.Props
 
-function isFocusWithoutArrowKey(event: Event): boolean {
-  if (!(event instanceof FocusEvent && event.target instanceof HTMLElement)) {
-    return false
+const moveKeys = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"])
+
+const moveMark = {
+  onKeyDownCapture({ key, currentTarget }: React.KeyboardEvent<HTMLElement>): void {
+    if (moveKeys.has(key)) {
+      currentTarget.dataset.moving = ""
+    }
+  },
+  onKeyUpCapture({ currentTarget }: React.KeyboardEvent<HTMLElement>): void {
+    delete currentTarget.dataset.moving
+  },
+  onPointerDownCapture({ currentTarget }: React.PointerEvent<HTMLElement>): void {
+    delete currentTarget.dataset.moving
+  },
+}
+
+function isFocusWithoutMoveKey(event: Event): boolean {
+  return (
+    event instanceof FocusEvent &&
+    event.target instanceof Element &&
+    event.target.closest("[data-slot=tab-group][data-moving]") === null
+  )
+}
+
+function revealOpenTab(list: HTMLElement): void {
+  const tab = list.querySelector("[data-slot=tab-item][data-active]")?.getBoundingClientRect()
+  if (tab === undefined) {
+    return
   }
-  const tab = event.target.closest<HTMLElement>("[data-slot=tab-item]")
-  const isFromList =
-    event.relatedTarget instanceof Node &&
-    tab?.closest("[role=tablist]")?.contains(event.relatedTarget) === true
-  return tab?.dataset.held !== undefined || !isFromList
+  const view = list.getBoundingClientRect()
+  const fade = Number.parseFloat(getComputedStyle(list).scrollPaddingLeft) || 0
+  list.scrollLeft +=
+    Math.max(tab.right + fade - view.right, 0) + Math.min(tab.left - fade - view.left, 0)
+  list.scrollTop += Math.max(tab.bottom - view.bottom, 0) + Math.min(tab.top - view.top, 0)
+}
+
+function keepOpenTabInView(track: HTMLElement | null): (() => void) | undefined {
+  const list = track?.parentElement
+  if (track === null || list == null) {
+    return
+  }
+  let frame = 0
+  const revealBeforePaint = () => {
+    cancelAnimationFrame(frame)
+    frame = requestAnimationFrame(() => revealOpenTab(list))
+  }
+  const changes = new MutationObserver(revealBeforePaint)
+  changes.observe(track, { attributeFilter: ["data-active"], subtree: true })
+  revealBeforePaint()
+  return () => {
+    cancelAnimationFrame(frame)
+    changes.disconnect()
+  }
+}
+
+function linkOf(event: Event): HTMLAnchorElement | null {
+  return event.target instanceof Element
+    ? event.target.closest<HTMLAnchorElement>("a[href][data-slot=tab-item]")
+    : null
+}
+
+function opensElsewhere(event: Event): boolean {
+  return (
+    event instanceof MouseEvent &&
+    (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+  )
 }
 
 /**
  * Views of one subject in one place, with one open at a time. Each view holds content no other tab
  * repeats; to filter or redraw part of one view, use a segmented control. A tab opens when the
- * pointer is released on it, so releasing off it opens nothing. When each view has its own address,
- * use {@link TabsNav}.
+ * pointer is released on it, so releasing off it opens nothing.
+ * To keep the open view in the address, as a path or a query string, render each {@link TabItem} as
+ * a link and set `value` from the address.
  */
 export function Tabs({ className, onValueChange, ...props }: TabsProps): React.ReactElement {
   return (
@@ -85,8 +141,15 @@ export function Tabs({ className, onValueChange, ...props }: TabsProps): React.R
         className
       )}
       onValueChange={(value, details) => {
-        if (isFocusWithoutArrowKey(details.event)) {
+        const { event } = details
+        const link = linkOf(event)
+        if (isFocusWithoutMoveKey(event) || (link !== null && opensElsewhere(event))) {
           details.cancel()
+          return
+        }
+        if (link !== null && event instanceof FocusEvent) {
+          details.cancel()
+          link.click()
           return
         }
         onValueChange?.(value, details)
@@ -96,15 +159,12 @@ export function Tabs({ className, onValueChange, ...props }: TabsProps): React.R
   )
 }
 
-type Track = {
-  /** Draws a hairline along the list's outer edge, under the bar. Defaults to `true`. */
-  track?: boolean | undefined
-}
-
 /** Props for {@link TabGroup}. */
 export type TabGroupProps = Omit<BaseTabs.List.Props, "aria-label" | "aria-labelledby"> &
-  Naming &
-  Track
+  Naming & {
+    /** Draws a hairline along the list's outer edge, under the bar. Defaults to `true`. */
+    track?: boolean | undefined
+  }
 
 /**
  * The tabs, as one tab stop. Arrow keys move between them and open each one they reach; set
@@ -122,13 +182,13 @@ export function TabGroup({
 }: TabGroupProps): React.ReactElement {
   return (
     <BaseTabs.List
+      {...mergeProps<typeof BaseTabs.List>(moveMark, props)}
       data-slot="tab-group"
       data-track={track ? "" : undefined}
       activateOnFocus={activateOnFocus}
       className={classIn(listClass, className)}
-      {...props}
     >
-      <div data-slot="tabs-track" className={trackClass}>
+      <div ref={keepOpenTabInView} data-slot="tabs-track" className={trackClass}>
         {children}
         <BaseTabs.Indicator data-slot="tabs-indicator">{indicatorParts}</BaseTabs.Indicator>
       </div>
@@ -141,13 +201,21 @@ type IconOnly = {
   label?: string | undefined
 }
 
+function drawsButton(render: BaseTabs.Tab.Props["render"]): boolean {
+  return render === undefined || (React.isValidElement(render) && render.type === "button")
+}
+
 /** Props for {@link TabItem}. */
 export type TabItemProps = Omit<BaseTabs.Tab.Props, "aria-label"> & IconOnly
 
 /**
  * Opens the {@link TabContent} with the same `value`. Holds a {@link TabLabel}, with a
  * {@link TabMedia} before it and a {@link TabAddon} after it where they help; or only a
- * {@link TabMedia}, with `label`.
+ * {@link TabMedia}, with `label`. To make it a link, pass one through `render`, such as
+ * `<a href="?view=files" />` or a router's link: a click or an arrow key follows it, and a click
+ * with Ctrl, ⌘ or Shift opens it elsewhere and leaves this tab closed. A plain `<a>` loads the page
+ * again, so set `activateOnFocus={false}` on {@link TabGroup} with it. Set `nativeButton` when
+ * `render` is a component that draws a `<button>`.
  */
 export function TabItem({
   label,
@@ -159,6 +227,7 @@ export function TabItem({
     <BaseTabs.Tab
       {...mergeProps<typeof BaseTabs.Tab>({ ...pressFeedback, value: props.value }, props)}
       data-slot="tab-item"
+      nativeButton={props.nativeButton ?? drawsButton(props.render)}
       aria-label={label}
       className={classIn(tabLook(label), className)}
     >
@@ -166,19 +235,11 @@ export function TabItem({
       {children}
     </BaseTabs.Tab>
   )
-  return label === undefined ? tab : <Named label={label}>{tab}</Named>
-}
-
-function Named({
-  label,
-  children,
-}: {
-  label: string
-  children: React.ReactElement
-}): React.ReactElement {
-  return (
+  return label === undefined ? (
+    tab
+  ) : (
     <Tooltip>
-      <TooltipTrigger render={children} />
+      <TooltipTrigger render={tab} />
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>
   )
@@ -263,84 +324,4 @@ export function TabAddon({
     ),
   })
   return <> {addon}</>
-}
-
-/** Props for {@link TabsNav}. */
-export type TabsNavProps = Omit<useRender.ComponentProps<"nav">, "aria-label" | "aria-labelledby"> &
-  Naming &
-  Track & {
-    /** Defaults to `horizontal`. */
-    orientation?: Orientation | undefined
-  }
-
-/**
- * Tabs whose views each have their own address: a `<nav>` of links that looks like
- * {@link TabGroup}, with no tab roles and a tab stop on each link. Spread `useTabIndicator` on it
- * so the fill and bar slide to the page that opens; without it they move at once.
- */
-export function TabsNav({
-  orientation = "horizontal",
-  track = true,
-  render,
-  className,
-  children,
-  ...props
-}: TabsNavProps): React.ReactElement {
-  return useRender({
-    defaultTagName: "nav",
-    render,
-    state: { slot: "tabs-nav", orientation, track },
-    props: mergeProps<"nav">(
-      {
-        className: cn(listClass, className),
-        children: (
-          <div data-slot="tabs-track" className={trackClass}>
-            {children}
-            <span key={orientation} data-slot="tabs-indicator" aria-hidden="true" hidden>
-              {indicatorParts}
-            </span>
-          </div>
-        ),
-      },
-      props
-    ),
-  })
-}
-
-/** Props for {@link TabsLink}. */
-export type TabsLinkProps = Omit<useRender.ComponentProps<"a">, "aria-label"> & IconOnly
-
-/**
- * A link to one view, which holds what a {@link TabItem} holds. Set `aria-current="page"` on the
- * link to the page that is open; a router's link passed as `render` may set it for you.
- */
-export function TabsLink({
-  label,
-  render,
-  className,
-  children,
-  ...props
-}: TabsLinkProps): React.ReactElement {
-  const link = useRender({
-    defaultTagName: "a",
-    render,
-    state: { slot: "tab-item" },
-    props: {
-      ...mergeProps<"a">(
-        {
-          ...pressFeedback,
-          className: cn(tabLook(label), className),
-          children: (
-            <>
-              {pressLayer}
-              {children}
-            </>
-          ),
-        },
-        props
-      ),
-      "aria-label": label,
-    },
-  })
-  return label === undefined ? link : <Named label={label}>{link}</Named>
 }

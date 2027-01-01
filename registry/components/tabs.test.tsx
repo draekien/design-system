@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import type * as React from "react"
-import { describe, expect, it, vi } from "vitest"
+import { beforeEach, describe, expect, it, vi } from "vitest"
 import { Figure } from "@/components/figure.tsx"
 import {
   TabAddon,
@@ -11,8 +11,6 @@ import {
   TabLabel,
   TabMedia,
   Tabs,
-  TabsLink,
-  TabsNav,
 } from "@/components/tabs.tsx"
 
 function Record({
@@ -262,56 +260,126 @@ describe("TabMedia", () => {
   })
 })
 
-describe("TabsNav", () => {
-  it("is a navigation of links with no tab roles", () => {
-    render(
-      <TabsNav aria-label="Invoice sections">
-        <TabsLink href="/invoice" aria-current="page">
-          <TabLabel>Details</TabLabel>
-        </TabsLink>
-        <TabsLink href="/invoice/files" label="Files">
-          <TabMedia>
-            <svg />
-          </TabMedia>
-        </TabsLink>
-      </TabsNav>
-    )
+describe("a tab that is a link", () => {
+  const follow = vi.fn()
 
-    const nav = screen.getByRole("navigation", { name: "Invoice sections" })
-    expect(nav.querySelectorAll("[role]")).toHaveLength(0)
-    expect(screen.getByRole("link", { current: "page" }).textContent).toBe("Details")
-    expect(screen.getByRole("link", { name: "Files" }).getAttribute("href")).toBe("/invoice/files")
+  function Linked({ url = "?view=details" }: { url?: string }): React.ReactElement {
+    return (
+      <Tabs value={new URLSearchParams(url).get("view")}>
+        <TabGroup aria-label="Invoice">
+          {["details", "payments"].map((view) => (
+            <TabItem
+              key={view}
+              value={view}
+              render={
+                <a
+                  href={`?view=${view}`}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    follow(event.currentTarget.search)
+                  }}
+                />
+              }
+            >
+              <TabLabel>{view}</TabLabel>
+            </TabItem>
+          ))}
+        </TabGroup>
+        <TabContent value="details">Details view</TabContent>
+        <TabContent value="payments">Payments view</TabContent>
+      </Tabs>
+    )
+  }
+
+  beforeEach(() => {
+    follow.mockClear()
   })
 
-  it("takes one Tab press for each link", async () => {
-    render(
-      <TabsNav aria-label="Sections">
-        <TabsLink href="/a">
-          <TabLabel>A</TabLabel>
-        </TabsLink>
-        <TabsLink href="/b">
-          <TabLabel>B</TabLabel>
-        </TabsLink>
-      </TabsNav>
-    )
+  it("keeps the tab role and its address", () => {
+    render(<Linked />)
+
+    expect(tab("payments").tagName).toBe("A")
+    expect(tab("payments").getAttribute("href")).toBe("?view=payments")
+    expect(tab("payments").hasAttribute("type")).toBe(false)
+  })
+
+  it("opens the view that the address names", () => {
+    const { rerender } = render(<Linked />)
+    expect(panelText()).toBe("Details view")
+
+    rerender(<Linked url="?view=payments" />)
+
+    expect(panelText()).toBe("Payments view")
+  })
+
+  it("follows the link once for a click", async () => {
+    render(<Linked />)
+
+    await userEvent.click(tab("payments"))
+
+    expect(follow.mock.calls).toEqual([["?view=payments"]])
+  })
+
+  it("follows the link once when an arrow key reaches it", async () => {
+    render(<Linked />)
 
     await userEvent.tab()
-    await userEvent.tab()
+    await userEvent.keyboard("{ArrowRight}")
 
-    expect(document.activeElement).toBe(screen.getByRole("link", { name: "B" }))
+    expect(follow.mock.calls).toEqual([["?view=payments"]])
   })
 
-  it("presses a link, and renders a router's link through render", () => {
+  it("follows the link once for a tap, which focuses the tab after the finger lifts", () => {
+    render(<Linked />)
+    act(() => tab("details").focus())
+
+    fireEvent.pointerDown(tab("payments"), { button: 0, pointerType: "touch" })
+    fireEvent.pointerUp(tab("payments"), { pointerType: "touch" })
+    act(() => tab("payments").focus())
+    fireEvent.click(tab("payments"))
+
+    expect(follow.mock.calls).toEqual([["?view=payments"]])
+  })
+
+  it("stays a native button when render draws one", () => {
+    const report = vi.spyOn(console, "error").mockImplementation(() => undefined)
     render(
-      <TabsNav aria-label="Sections">
-        <TabsLink render={<a href="/routed" data-router="" />}>Routed</TabsLink>
-      </TabsNav>
+      <Tabs defaultValue="a">
+        <TabGroup aria-label="Views">
+          <TabItem value="a" render={<button type="button" />}>
+            <TabLabel>A</TabLabel>
+          </TabItem>
+        </TabGroup>
+      </Tabs>
     )
-    const link = screen.getByRole("link", { name: "Routed" })
 
-    fireEvent.pointerDown(link, { button: 0, clientX: 4, clientY: 4 })
-
-    expect(link.hasAttribute("data-router")).toBe(true)
-    expect(link.hasAttribute("data-pressed")).toBe(true)
+    expect(tab("A").getAttribute("type")).toBe("button")
+    expect(report).not.toHaveBeenCalled()
   })
+
+  it.each(["Control", "Meta", "Shift"])(
+    "keeps the open tab when %s opens the link elsewhere",
+    async (key) => {
+      const onValueChange = vi.fn()
+      render(
+        <Tabs defaultValue="details" onValueChange={onValueChange}>
+          <TabGroup aria-label="Invoice">
+            <TabItem value="details" render={<a href="?view=details" />}>
+              <TabLabel>details</TabLabel>
+            </TabItem>
+            <TabItem value="payments" render={<a href="?view=payments" />}>
+              <TabLabel>payments</TabLabel>
+            </TabItem>
+          </TabGroup>
+        </Tabs>
+      )
+
+      const user = userEvent.setup()
+      await user.keyboard(`{${key}>}`)
+      await user.click(tab("payments"))
+
+      expect(tab("details").getAttribute("aria-selected")).toBe("true")
+      expect(onValueChange).not.toHaveBeenCalled()
+    }
+  )
 })

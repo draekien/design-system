@@ -1,9 +1,8 @@
 import { type LockupDocs, requireSource } from "../../item-docs/item-docs.ts"
 import { tabsDocs } from "../../item-docs/tabs/tabs.docs.ts"
-import { TabbedPageLinks } from "./tabbed-page.links.example.tsx"
 import { TabbedPageNested } from "./tabbed-page.nested.example.tsx"
 
-const sources = import.meta.glob<string>("./tabbed-page.{links,nested}.example.tsx", {
+const sources = import.meta.glob<string>("./tabbed-page.nested.example.tsx", {
   query: "?raw",
   import: "default",
   eager: true,
@@ -26,7 +25,7 @@ export const tabbedPageDocs: LockupDocs = {
   <TabContent value="changelog">…</TabContent>
 </Tabs>`,
     description:
-      "Name the list by the page's title. Give each view content no other view repeats. When each view has its own address, use TabsNav and TabsLink instead.",
+      "Name the list by the page's title. Give each view content no other view repeats. To keep the open view in the address, render each TabItem as a link.",
   },
   composition: {
     name: "TabbedPage",
@@ -34,13 +33,6 @@ export const tabbedPageDocs: LockupDocs = {
     children: [{ ...tabsDocs.composition, item: "tabs" }],
   },
   examples: [
-    {
-      name: "tabbed-page-links",
-      title: "Views with addresses",
-      description: "Use links when a person may share a view or go back to it.",
-      Preview: TabbedPageLinks,
-      source: requireSource(sources, "./tabbed-page.links.example.tsx"),
-    },
     {
       name: "tabbed-page-nested",
       title: "Views inside a view",

@@ -11,7 +11,7 @@ import { Pair, Strip } from "./tabs-parts.specifications.tsx"
 function TabsAnatomy(): React.ReactElement {
   return (
     <Strip listClassName="data-[orientation=horizontal]:overflow-visible">
-      <TabItem value="invoices" nativeButton={false} render={<div />}>
+      <TabItem value="invoices" render={<div />}>
         <InvoiceIcon />
         <TabLabel>Invoices</TabLabel>
         <AnatomyPart n={1} side="up">
@@ -87,8 +87,9 @@ export const tabsSpecification: Specification = {
     {
       setting: "Arrow keys",
       values: "Open each tab (default), or only move with `activateOnFocus={false}`",
-      unavailable: "TabsNav",
+      unavailable: null,
     },
+    { setting: "Element", values: "`<button>` (default), a link with `render`", unavailable: null },
     { setting: "Surface behind the edge fade", values: "`--tabs-surface`", unavailable: null },
   ],
   variants: [

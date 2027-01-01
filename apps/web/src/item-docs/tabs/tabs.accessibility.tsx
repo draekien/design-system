@@ -1,4 +1,4 @@
-import { TabAddon, TabItem, TabLabel, TabsLink, TabsNav } from "@/components/tabs.tsx"
+import { TabAddon, TabItem, TabLabel } from "@/components/tabs.tsx"
 import type { Accessibility } from "../accessibility.ts"
 import { forcedInsetFocus } from "../forced-focus.ts"
 import { SettingsIcon } from "./tabs-icons.specifications.tsx"
@@ -33,7 +33,7 @@ export const tabsAccessibility: Accessibility = {
     },
     {
       title: "Focus",
-      body: "The list is one tab stop. Tab then moves to the open view, which takes focus so the keyboard can scroll it. In TabsNav, each link is a tab stop.",
+      body: "The list is one tab stop. Tab then moves to the open view, which takes focus so the keyboard can scroll it. A tab that is a link is still announced as a tab.",
       examples: [],
     },
     {
@@ -80,15 +80,15 @@ export const tabsAccessibility: Accessibility = {
         ),
       },
       {
-        role: "link",
+        role: "tab",
         name: "Payments 2",
         Specimen: () => (
-          <TabsNav aria-label="Invoice INV-204">
-            <TabsLink href="#payments" aria-current="page">
+          <Strip open="payments">
+            <TabItem value="payments" render={<a href="?view=payments" />}>
               <TabLabel>Payments</TabLabel>
               <TabAddon>2</TabAddon>
-            </TabsLink>
-          </TabsNav>
+            </TabItem>
+          </Strip>
         ),
       },
     ],

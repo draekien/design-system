@@ -1,7 +1,6 @@
 import { render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import { TabbedPageLinks } from "./tabbed-page.links.example.tsx"
 import { TabbedPage } from "./tabbed-page.tsx"
 
 vi.mock("@tanstack/react-router", () => ({
@@ -79,16 +78,5 @@ describe("TabbedPage", () => {
 
     expect(views().getByRole("tab", { name: "Usage", selected: true })).toBeDefined()
     expect(screen.getByText(/Ask a Design team admin/)).toBeDefined()
-  })
-})
-
-describe("TabbedPageLinks", () => {
-  it("marks the open page's link and shows its view", async () => {
-    render(<TabbedPageLinks />)
-
-    await userEvent.click(screen.getByRole("link", { name: "Payments 2" }))
-
-    expect(screen.getByRole("link", { current: "page" }).textContent).toContain("Payments")
-    expect(screen.getByText(/2 payments/)).toBeDefined()
   })
 })

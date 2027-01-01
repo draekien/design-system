@@ -692,22 +692,6 @@
       }
     },
     {
-      "name": "use-tab-indicator",
-      "type": "registry:hook",
-      "title": "useTabIndicator",
-      "description": "Slides the fill and bar of a TabsNav to the link of the page that is open.",
-      "files": [
-        {
-          "path": "hooks/use-tab-indicator.ts",
-          "type": "registry:hook"
-        }
-      ],
-      "docs": "Import useTabIndicator from @/hooks/use-tab-indicator and spread what it returns on TabsNav. It follows the link with aria-current=\"page\" and never renders your component again. Tabs needs no hook. Playground: https://design-system.wpei.me/playground/hooks/use-tab-indicator",
-      "meta": {
-        "critiqued": null
-      }
-    },
-    {
       "name": "use-confirm-action",
       "type": "registry:hook",
       "title": "useConfirmAction",
@@ -1415,7 +1399,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Views of one subject in one place, one open at a time, in a row or a column, as tabs or as links.",
+      "description": "Views of one subject in one place, one open at a time, in a row or a column, each tab a button or a link.",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -1442,10 +1426,10 @@
           }
         },
         "@layer components": {
-          "[data-slot=\"tab-group\"][data-track], [data-slot=\"tabs-nav\"][data-track]": {
+          "[data-slot=\"tab-group\"][data-track]": {
             "box-shadow": "inset 0 -1px 0 var(--color-border)"
           },
-          "[data-slot=\"tab-group\"][data-track][data-orientation=\"vertical\"], [data-slot=\"tabs-nav\"][data-track][data-orientation=\"vertical\"]": {
+          "[data-slot=\"tab-group\"][data-track][data-orientation=\"vertical\"]": {
             "box-shadow": "inset 1px 0 0 var(--color-border)"
           },
           "[data-slot=\"tabs-track\"]": {
@@ -1471,7 +1455,7 @@
             "text-align": "start",
             "white-space": "normal"
           },
-          "[data-orientation=\"horizontal\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tab-item\"]:is([data-active], [aria-current=\"page\"])": {
+          "[data-orientation=\"horizontal\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tab-item\"][data-active]": {
             "scroll-initial-target": "nearest"
           },
           "[data-slot=\"tab-addon\"]": {
@@ -1493,17 +1477,17 @@
             "transition": "opacity var(--transition-duration-quick) var(--ease-out)"
           },
           "@media (hover: hover)": {
-            "[data-slot=\"tab-item\"]:not( [data-disabled], [data-active], [aria-current=\"page\"] ):hover::before": {
+            "[data-slot=\"tab-item\"]:not([data-disabled], [data-active]):hover::before": {
               "opacity": "1"
             }
           },
-          "[data-slot=\"tab-item\"][data-pressed]:not([data-active], [aria-current=\"page\"])::before": {
+          "[data-slot=\"tab-item\"][data-pressed]:not([data-active])::before": {
             "opacity": "1"
           },
-          "[data-slot=\"tab-item\"][data-pressed]:is([data-active], [aria-current=\"page\"])": {
+          "[data-slot=\"tab-item\"][data-pressed][data-active]": {
             "box-shadow": "none"
           },
-          "[data-slot=\"tab-item\"][data-pressed]:is([data-active], [aria-current=\"page\"]) > [data-slot=\"press-layer\"]": {
+          "[data-slot=\"tab-item\"][data-pressed][data-active] > [data-slot=\"press-layer\"]": {
             "display": "none"
           },
           "[data-slot=\"tabs-indicator\"]": {
@@ -1553,11 +1537,11 @@
             "content": "\"\"",
             "translate": "calc(100% - var(--active-tab-width)) 0"
           },
-          "[data-slot=\"tabs-fill\"] > [data-slot=\"tabs-clip\"]::before, [data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tab-item\"]:is([data-active], [aria-current=\"page\"])": {
+          "[data-slot=\"tabs-fill\"] > [data-slot=\"tabs-clip\"]::before, [data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tab-item\"][data-active]": {
             "background": "linear-gradient(to bottom, var(--color-lit-sheen), transparent 55%) border-box var(--color-secondary)",
             "box-shadow": "inset 0 1px 0 var(--color-lit-edge-top), inset 0 -1px 0 var(--color-lit-edge-bottom)"
           },
-          "[data-slot=\"tabs-bar\"] > [data-slot=\"tabs-clip\"]::before, [data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tab-item\"]:is([data-active], [aria-current=\"page\"])::after": {
+          "[data-slot=\"tabs-bar\"] > [data-slot=\"tabs-clip\"]::before, [data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tab-item\"][data-active]::after": {
             "background": "var(--color-ring)"
           },
           "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tabs-indicator\"] [data-slot=\"tabs-clip\"]": {
@@ -1566,7 +1550,7 @@
           "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tabs-indicator\"] [data-slot=\"tabs-clip\"]::before": {
             "translate": "0 calc(100% - var(--active-tab-height))"
           },
-          "[data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tab-item\"]:is([data-active], [aria-current=\"page\"])::after": {
+          "[data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tab-item\"][data-active]::after": {
             "position": "absolute",
             "right": "-1px",
             "bottom": "calc(-1px - var(--tabs-bar-space))",
@@ -1575,7 +1559,7 @@
             "content": "\"\"",
             "border-radius": "var(--radius-sm) var(--radius-sm) 0 0"
           },
-          "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tab-item\"]:is([data-active], [aria-current=\"page\"])::after": {
+          "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tab-item\"][data-active]::after": {
             "top": "-1px",
             "right": "auto",
             "bottom": "-1px",
@@ -1593,7 +1577,7 @@
             }
           },
           "@supports (animation-timeline: scroll())": {
-            "[data-orientation=\"horizontal\"]:is([data-slot=\"tab-group\"], [data-slot=\"tabs-nav\"])::before, [data-orientation=\"horizontal\"]:is([data-slot=\"tab-group\"], [data-slot=\"tabs-nav\"])::after": {
+            "[data-orientation=\"horizontal\"][data-slot=\"tab-group\"]::before, [data-orientation=\"horizontal\"][data-slot=\"tab-group\"]::after": {
               "position": "sticky",
               "z-index": "1",
               "flex": "none",
@@ -1605,45 +1589,49 @@
               "animation": "tabs-fade linear both",
               "animation-timeline": "scroll(nearest inline)"
             },
-            "[data-orientation=\"horizontal\"]:is([data-slot=\"tab-group\"], [data-slot=\"tabs-nav\"])::before": {
+            "[data-orientation=\"horizontal\"][data-slot=\"tab-group\"]::before": {
               "inset-inline-start": "0",
               "margin-inline-end": "calc(var(--spacing) * -8)",
               "background": "linear-gradient( to right, var(--tabs-surface, var(--color-background)), transparent )",
               "animation-range": "0 calc(var(--spacing) * 8)"
             },
-            "[data-orientation=\"horizontal\"]:is([data-slot=\"tab-group\"], [data-slot=\"tabs-nav\"])::after": {
+            "[data-orientation=\"horizontal\"][data-slot=\"tab-group\"]::after": {
               "inset-inline-end": "0",
               "margin-inline-start": "calc(var(--spacing) * -8)",
               "background": "linear-gradient( to left, var(--tabs-surface, var(--color-background)), transparent )",
               "animation-range": "calc(100% - var(--spacing) * 8) 100%",
               "animation-direction": "reverse"
             },
-            "[dir=\"rtl\"] [data-orientation=\"horizontal\"]:is([data-slot=\"tab-group\"], [data-slot=\"tabs-nav\"])::before": {
+            "[dir=\"rtl\"] [data-orientation=\"horizontal\"][data-slot=\"tab-group\"]::before": {
               "background": "linear-gradient( to left, var(--tabs-surface, var(--color-background)), transparent )"
             },
-            "[dir=\"rtl\"] [data-orientation=\"horizontal\"]:is([data-slot=\"tab-group\"], [data-slot=\"tabs-nav\"])::after": {
+            "[dir=\"rtl\"] [data-orientation=\"horizontal\"][data-slot=\"tab-group\"]::after": {
               "background": "linear-gradient( to right, var(--tabs-surface, var(--color-background)), transparent )"
             }
           },
           "@media (forced-colors: active)": {
-            "[data-slot=\"tab-item\"][data-disabled]": {
-              "color": "GrayText"
-            },
-            "[data-slot=\"tabs-bar\"] > [data-slot=\"tabs-clip\"]::before, [data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tab-item\"]:is([data-active], [aria-current=\"page\"])::after": {
+            "[data-slot=\"tabs-bar\"] > [data-slot=\"tabs-clip\"]::before, [data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tab-item\"][data-active]::after": {
               "background": "Highlight"
             }
           },
           "@media (prefers-reduced-motion: reduce)": {
-            "[data-slot=\"tab-item\"][data-pressed]:not([data-active], [aria-current=\"page\"])::before": {
+            "[data-slot=\"tab-item\"][data-pressed]:not([data-active])::before": {
               "background": "var(--color-state-active)"
             },
             "[data-slot=\"tab-item\"]::before, [data-slot=\"tabs-clip\"], [data-slot=\"tabs-clip\"]::before": {
               "transition-duration": "0s"
             }
           }
+        },
+        "@layer utilities": {
+          "@media (forced-colors: active)": {
+            "[data-slot=\"tab-group\"] [data-slot=\"tab-item\"][data-disabled]": {
+              "color": "GrayText"
+            }
+          }
         }
       },
-      "docs": "Install tokens first. Replaces shadcn/ui's Tabs: TabsList is TabGroup, TabsTrigger is TabItem, and TabsContent is TabContent. Name TabGroup and TabsNav with aria-label or aria-labelledby. Give each tab content no other tab repeats; filter or redraw part of one view with a segmented control instead. Put text in TabLabel, an icon before it in TabMedia, and a count after it in TabAddon. Pass label to a TabItem or TabsLink that holds only a TabMedia, which names it and draws its tooltip. Arrow keys open each tab they reach; set activateOnFocus={false} on TabGroup when a view takes time to load. For views with their own addresses, compose TabsNav and TabsLink, and install use-tab-indicator to slide the fill and bar between them. Playground: https://design-system.wpei.me/playground/components/tabs",
+      "docs": "Install tokens first. Replaces shadcn/ui's Tabs: TabsList is TabGroup, TabsTrigger is TabItem, and TabsContent is TabContent. Name TabGroup with aria-label or aria-labelledby. Give each tab content no other tab repeats; filter or redraw part of one view with a segmented control instead. Put text in TabLabel, an icon before it in TabMedia, and a count after it in TabAddon. Pass label to a TabItem that holds only a TabMedia, which names it and draws its tooltip. Arrow keys open each tab they reach; set activateOnFocus={false} on TabGroup when a view takes time to load. To keep the open view in the address, as a path or a query string, pass a link to each TabItem through render, such as <a href=\"?view=files\" /> or a router's link, and set value on Tabs from the address. A plain <a> loads the page again, so set activateOnFocus={false} with it. Playground: https://design-system.wpei.me/playground/components/tabs",
       "meta": {
         "critiqued": "2027-01-01"
       }

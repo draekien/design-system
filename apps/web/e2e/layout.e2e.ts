@@ -351,7 +351,7 @@ it("draws every checkbox state label inside its own cell", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/playground/components/checkbox", { waitUntil: "networkidle" })
   await page.getByRole("tab", { name: /^States/ }).click()
-  const cells = page.getByRole("tabpanel").getByRole("listitem")
+  const cells = page.getByRole("tabpanel", { name: /^States/ }).getByRole("listitem")
 
   const overflows = await cells.evaluateAll((items) =>
     items.map((item) => item.scrollWidth - item.clientWidth)
@@ -441,13 +441,13 @@ for (const name of ["button", "list", "preview-card"]) {
 it("splits a component page into Overview and Code, each with its own path", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/playground/components/button", { waitUntil: "networkidle" })
-  const tabs = page.getByRole("navigation", { name: "Button sections" })
-  const overview = tabs.getByRole("link", { name: "Overview" })
-  const code = tabs.getByRole("link", { name: "Code" })
+  const tabs = page.getByRole("tablist", { name: "Button sections" })
+  const overview = tabs.getByRole("tab", { name: "Overview" })
+  const code = tabs.getByRole("tab", { name: "Code" })
   const api = page.getByRole("heading", { name: "API Reference" })
   const examples = page.getByRole("heading", { level: 2, name: "Examples" })
 
-  await expect(tabs.getByRole("link")).toHaveText([
+  await expect(tabs.getByRole("tab")).toHaveText([
     "Overview",
     "Specifications",
     "Guidelines",
@@ -455,7 +455,7 @@ it("splits a component page into Overview and Code, each with its own path", asy
     "Code",
     "Changelog",
   ])
-  await expect(overview).toHaveAttribute("aria-current", "page")
+  await expect(overview).toHaveAttribute("aria-selected", "true")
   await expect(examples).toBeVisible()
   await expect(api).toHaveCount(0)
 
@@ -464,7 +464,8 @@ it("splits a component page into Overview and Code, each with its own path", asy
   await expect(page).toHaveURL(/\/playground\/components\/button\/code$/)
   await expect(api).toBeVisible()
   await expect(examples).toHaveCount(0)
-  await expect(code).toHaveAttribute("aria-current", "page")
+  await expect(code).toHaveAttribute("aria-selected", "true")
+  await expect(overview).toHaveAttribute("aria-selected", "false")
   await expect(overview).not.toHaveAttribute("aria-current", "page")
   await expect(code).toBeFocused()
   await expect(
@@ -477,15 +478,15 @@ it("moves a component's changes from Overview to the Changelog tab", async ({ pa
   await page.goto("/playground/components/button", { waitUntil: "networkidle" })
   const changes = page.getByRole("heading", { level: 2, name: "Changes" })
   const changelog = page
-    .getByRole("navigation", { name: "Button sections" })
-    .getByRole("link", { name: "Changelog" })
+    .getByRole("tablist", { name: "Button sections" })
+    .getByRole("tab", { name: "Changelog" })
   await expect(changes).toHaveCount(0)
 
   await changelog.click()
 
   await expect(page).toHaveURL(/\/playground\/components\/button\/changelog$/)
   await expect(changes).toBeVisible()
-  await expect(changelog).toHaveAttribute("aria-current", "page")
+  await expect(changelog).toHaveAttribute("aria-selected", "true")
   await expect(page.getByRole("navigation", { name: "On this page" })).toHaveCount(0)
 })
 
@@ -707,7 +708,7 @@ it("shows a component's install command once, under the heading and above the ta
       [
         page.getByRole("heading", { level: 1 }),
         command,
-        page.getByRole("navigation", { name: "Button sections" }),
+        page.getByRole("tablist", { name: "Button sections" }),
       ].map((locator) => locator.boundingBox())
     )
     if (heading === null || install === null || tabs === null) {
@@ -746,8 +747,8 @@ it.describe("on a touch screen", () => {
   it("draws every component tab at least 44px wide and high", async ({ page }) => {
     await page.goto("/playground/components/button", { waitUntil: "networkidle" })
     for (const tab of await page
-      .getByRole("navigation", { name: "Button sections" })
-      .getByRole("link")
+      .getByRole("tablist", { name: "Button sections" })
+      .getByRole("tab")
       .all()) {
       const box = await tab.boundingBox()
       expect(box?.width).toBeGreaterThanOrEqual(44)
@@ -1722,7 +1723,7 @@ it("stays at a section anchor when a component tab loads", async ({ page }) => {
 it("keeps the section tabs on one row and the current one in view at 320px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 })
   await page.goto("/playground/components/button/code", { waitUntil: "networkidle" })
-  const tabs = page.getByRole("navigation", { name: "Button sections" }).getByRole("link")
+  const tabs = page.getByRole("tablist", { name: "Button sections" }).getByRole("tab")
 
   const tops = await tabs.evaluateAll((links) =>
     links.map((link) => Math.round(link.getBoundingClientRect().top))
@@ -1999,15 +2000,15 @@ for (const motion of ["no-preference", "reduce"] as const) {
 it("fades only the edge of a tab row that hides tabs", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 })
   await page.goto("/playground/components/button", { waitUntil: "networkidle" })
-  const nav = page.locator("[data-slot=tabs-nav]").first()
+  const row = page.locator("[data-slot=tab-group]").first()
   const fades = () =>
-    nav.evaluate((element) =>
+    row.evaluate((element) =>
       ["::before", "::after"].map((edge) => Number(getComputedStyle(element, edge).opacity))
     )
 
-  await nav.evaluate((element) => element.scrollTo({ left: 0 }))
+  await row.evaluate((element) => element.scrollTo({ left: 0 }))
   await expect.poll(fades).toEqual([0, 1])
-  await nav.evaluate((element) => element.scrollTo({ left: element.scrollWidth }))
+  await row.evaluate((element) => element.scrollTo({ left: element.scrollWidth }))
   await expect.poll(fades).toEqual([1, 0])
 })
 
@@ -2124,6 +2125,112 @@ it("fades the left edge, where tabs are hidden, in a right-to-left page", async 
   ])
 })
 
+it("brings the open tab into view when Back opens it at 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.goto("/playground/components/button/changelog", { waitUntil: "networkidle" })
+  const tabs = page.getByRole("tablist", { name: "Button sections" })
+  await tabs.evaluate((row) => row.scrollTo({ left: 0 }))
+  await tabs.getByRole("tab", { name: "Overview" }).click()
+  await expect(tabs.getByRole("tab", { name: "Overview", selected: true })).toBeVisible()
+
+  await page.goBack()
+
+  const open = tabs.getByRole("tab", { name: "Changelog", selected: true })
+  await expect(open).toBeVisible()
+  await expect.poll(() => cutOff(open)).toBeLessThanOrEqual(1)
+})
+
+it("centres the icon of an icon-only tab in a column", async ({ page }) => {
+  await page.goto("/playground/components/tabs", { waitUntil: "networkidle" })
+  const tab = page.getByRole("tab", { name: "Settings" })
+  const offset = () =>
+    tab.evaluate((element) => {
+      const box = element.getBoundingClientRect()
+      const icon = element.querySelector("svg")?.getBoundingClientRect() ?? new DOMRect()
+      return Math.abs(box.left + box.width / 2 - (icon.left + icon.width / 2))
+    })
+  await tab.evaluate((element) => {
+    element.closest("[data-slot=tab-group]")?.setAttribute("data-orientation", "vertical")
+  })
+
+  expect(await offset()).toBeLessThanOrEqual(0.5)
+})
+
+it("draws a disabled tab in the system's disabled color in forced colors", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" })
+  await page.goto("/canvas/lockups/tabbed-page?view=states", { waitUntil: "networkidle" })
+
+  const colors = await page
+    .locator("[data-slot=tab-item][data-disabled]")
+    .first()
+    .evaluate((tab) => {
+      const sample = document.createElement("span")
+      sample.style.color = "GrayText"
+      document.body.append(sample)
+      return [getComputedStyle(tab).color, getComputedStyle(sample).color]
+    })
+
+  expect(colors[0]).toBe(colors[1])
+})
+
+it("shows the top of a page's view below the sticky header when Tab reaches it", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 800 })
+  await page.goto("/playground/components/button/accessibility", { waitUntil: "networkidle" })
+  await page.getByRole("tab", { name: "Accessibility" }).focus()
+
+  await page.keyboard.press("Tab")
+
+  const view = page.getByRole("tabpanel", { name: "Accessibility" })
+  await expect(view).toBeFocused()
+  const isTopUncovered = await view.evaluate((element) => {
+    const box = element.getBoundingClientRect()
+    return element.contains(document.elementFromPoint(box.left + box.width / 2, box.top + 1))
+  })
+  expect(isTopUncovered).toBe(true)
+})
+
+it("keeps the open tab in the query string by click, arrow key and reload", async ({ page }) => {
+  const problems: string[] = []
+  page.on("console", (message) => {
+    if (message.type() === "error") {
+      problems.push(message.text())
+    }
+  })
+  await page.goto("/playground/components/tabs?example=tabs-links", { waitUntil: "networkidle" })
+  const tabs = page.getByRole("tablist", { name: "Invoice INV-204" })
+  const open = tabs.getByRole("tab", { selected: true })
+
+  await tabs.getByRole("tab", { name: "Payments" }).click()
+  await expect(page).toHaveURL(/example=tabs-links.*view=payments/)
+  await expect(open).toHaveText("Payments")
+
+  await page.keyboard.press("ArrowRight")
+  await expect(page).toHaveURL(/view=history/)
+  await expect(open).toHaveText("History")
+  await expect(open).toBeFocused()
+
+  await page.reload({ waitUntil: "networkidle" })
+  await expect(open).toHaveText("History")
+  await expect(page.getByText("Approved by Ada Osei")).toBeVisible()
+  expect(problems).toEqual([])
+})
+
+it("opens a linked tab in a new browser tab and keeps the open one", async ({ page, context }) => {
+  await page.goto("/playground/components/button", { waitUntil: "networkidle" })
+  const tabs = page.getByRole("tablist", { name: "Button sections" })
+
+  const [opened] = await Promise.all([
+    context.waitForEvent("page"),
+    tabs.getByRole("tab", { name: "Code" }).click({ modifiers: ["ControlOrMeta"] }),
+  ])
+
+  await expect(opened).toHaveURL(/\/button\/code$/)
+  await expect(page).toHaveURL(/\/button$/)
+  await expect(tabs.getByRole("tab", { selected: true })).toHaveText("Overview")
+})
+
 it("leaves no press disk on a tab pressed while it is open", async ({ page }) => {
   await page.goto("/canvas/lockups/tabbed-page", { waitUntil: "networkidle" })
   const overview = page.getByRole("tab", { name: "Overview" })
@@ -2158,9 +2265,9 @@ it("draws the open tabs' fill in place on load at 390px, without sliding", async
     )
   })
   await page.goto("/playground/components/button", { waitUntil: "networkidle" })
-  const nav = page.getByRole("navigation", { name: "Button sections" })
+  const row = page.getByRole("tablist", { name: "Button sections" })
 
-  await expect(nav.locator("[data-slot=tabs-indicator]")).toBeVisible()
+  await expect(row.locator("[data-slot=tabs-indicator]")).toBeVisible()
   await expect(page.getByRole("tablist").first()).toHaveAttribute("data-orientation", "horizontal")
   await twoFrames(page)
 

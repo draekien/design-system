@@ -37,7 +37,6 @@ import { useRovingFocusDocs } from "./use-roving-focus/use-roving-focus.docs.ts"
 import { useSelectionDocs } from "./use-selection/use-selection.docs.ts"
 import { useSortDocs } from "./use-sort/use-sort.docs.ts"
 import { useStoreDocs } from "./use-store/use-store.docs.ts"
-import { useTabIndicatorDocs } from "./use-tab-indicator/use-tab-indicator.docs.ts"
 import { useTreegridDocs } from "./use-treegrid/use-treegrid.docs.ts"
 
 export const itemDocs: Readonly<Record<string, ItemDocs>> = {
@@ -54,7 +53,6 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   kbd: kbdDocs,
   tabs: tabsDocs,
   "press-feedback": pressFeedbackDocs,
-  "use-tab-indicator": useTabIndicatorDocs,
   meter: meterDocs,
   popover: popoverDocs,
   "preview-card": previewCardDocs,

@@ -1,6 +1,5 @@
-import { createFileRoute, notFound, Outlet } from "@tanstack/react-router"
-import { ComponentHeader } from "../../../../playground/component-page.tsx"
-import { PageFrame } from "../../../../playground/page-nav.tsx"
+import { createFileRoute, notFound, Outlet, useParams } from "@tanstack/react-router"
+import { ComponentFrame } from "../../../../playground/component-page.tsx"
 import { componentItems } from "../../../../playground/registry-items.ts"
 import { siteName } from "../../../../site.ts"
 
@@ -26,9 +25,10 @@ export const Route = createFileRoute("/playground/components/$component")({
 
 function ComponentLayout() {
   const item = Route.useLoaderData()
+  const { section } = useParams({ strict: false })
   return (
-    <PageFrame key={item.name} header={<ComponentHeader item={item} />}>
+    <ComponentFrame key={item.name} item={item} section={section}>
       <Outlet />
-    </PageFrame>
+    </ComponentFrame>
   )
 }

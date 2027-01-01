@@ -8,8 +8,6 @@ import type {
   TabLabel,
   TabMedia,
   Tabs,
-  TabsLink,
-  TabsNav,
 } from "@/components/tabs.tsx"
 import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
 import { TabsContents } from "./tabs.contents.example.tsx"
@@ -42,7 +40,7 @@ export const tabsDocs: ComponentDocs = {
     { term: "Direction", detail: "a row, or a column beside the view" },
     { term: "Tab", detail: "text with an icon, a count or both; or an icon with a tooltip" },
     { term: "Keyboard", detail: "arrow keys move between tabs and open each one" },
-    { term: "Links", detail: "TabsNav and TabsLink, for views that have their own addresses" },
+    { term: "Links", detail: "a tab can be a link, so the address holds the open view" },
   ],
   usage: {
     imports: `import { TabAddon, TabContent, TabGroup, TabItem, TabLabel, Tabs } from "@/components/tabs"`,
@@ -58,7 +56,7 @@ export const tabsDocs: ComponentDocs = {
   <TabContent value="files">…</TabContent>
 </Tabs>`,
     description:
-      "Put the icon in TabMedia, the text in TabLabel and a count in TabAddon. Pass label to a TabItem that holds only an icon. Set orientation to vertical for a column, and back to horizontal where the page is too narrow for one.",
+      "Pass label to a TabItem that holds only an icon. To keep the open view in the address, pass a link to each TabItem through render, and set value on Tabs from the address. Set orientation to vertical only where the page has room for a column.",
   },
   composition: {
     name: "Tabs",
@@ -78,19 +76,6 @@ export const tabsDocs: ComponentDocs = {
       { name: "TabContent", item: null, children: [] },
     ],
   },
-  alsoComposes: [
-    {
-      name: "TabsNav",
-      item: null,
-      children: [
-        {
-          name: "TabsLink",
-          item: null,
-          children: tabParts,
-        },
-      ],
-    },
-  ],
   examples: [
     {
       name: "tabs-contents",
@@ -109,7 +94,7 @@ export const tabsDocs: ComponentDocs = {
     {
       name: "tabs-links",
       title: "Links",
-      description: "Use TabsNav when each view has its own address.",
+      description: "Render each tab as a link to keep the open view in the query string.",
       Preview: TabsLinks,
       source: requireSource(tabsSources, "./tabs.links.example.tsx"),
     },
@@ -167,26 +152,6 @@ export const tabsDocs: ComponentDocs = {
       name: "TabAddon",
       spreads: { label: "<span>", href: null },
       props: { render: renderProp } satisfies ApiTable<typeof TabAddon, "span">,
-    },
-    {
-      kind: "part",
-      name: "TabsNav",
-      spreads: { label: "<nav>", href: null },
-      props: {
-        orientation: {
-          type: '"horizontal" | "vertical"',
-          required: false,
-          default: '"horizontal"',
-        },
-        track: trackProp,
-        render: renderProp,
-      } satisfies ApiTable<typeof TabsNav, "nav">,
-    },
-    {
-      kind: "part",
-      name: "TabsLink",
-      spreads: { label: "<a>", href: null },
-      props: { label: iconOnlyLabel, render: renderProp } satisfies ApiTable<typeof TabsLink, "a">,
     },
   ],
 }

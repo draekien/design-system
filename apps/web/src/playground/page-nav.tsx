@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router"
 import type * as React from "react"
+import { TabContent } from "@/components/tabs.tsx"
 import { cn } from "@/lib/cn.ts"
 import { focusRing } from "./playground-styles.ts"
 
@@ -82,16 +83,27 @@ export function PageFrame({
   )
 }
 
+const bodyClass = "flex min-w-0 flex-col gap-page xl:col-start-1 xl:row-start-2"
+
 export function PageBody({
   rail,
+  tab,
   children,
 }: {
   rail?: React.ReactNode
+  /** The value of the page's tab that this body is the content of. */
+  tab?: string
   children: React.ReactNode
 }): React.ReactElement {
   return (
     <>
-      <div className="flex min-w-0 flex-col gap-page xl:col-start-1 xl:row-start-2">{children}</div>
+      {tab === undefined ? (
+        <div className={bodyClass}>{children}</div>
+      ) : (
+        <TabContent value={tab} className={cn(bodyClass, "scroll-mt-8 max-lg:scroll-mt-16")}>
+          {children}
+        </TabContent>
+      )}
       {rail === undefined ? null : (
         <div className="max-xl:has-[>nav:only-child]:hidden xl:sticky xl:top-8 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:-m-1 xl:max-h-[calc(100dvh-4rem)] xl:self-start xl:overflow-y-auto xl:p-1">
           {rail}
