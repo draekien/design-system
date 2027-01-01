@@ -11,6 +11,7 @@
 @import "./card.css";
 @import "./kbd.css";
 @import "./tabs.css";
+@import "./toggle.css";
 
 @custom-variant dark (&:is(.dark *));
 @source "../../apps/**/*.{ts,tsx}";

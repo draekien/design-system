@@ -67,6 +67,9 @@ import { tabsSpecification } from "../item-docs/tabs/tabs.specifications.tsx"
 import { toastAccessibility } from "../item-docs/toast/toast.accessibility.tsx"
 import { toastGuidelines } from "../item-docs/toast/toast.guidelines.tsx"
 import { toastSpecification } from "../item-docs/toast/toast.specifications.tsx"
+import { toggleAccessibility } from "../item-docs/toggle/toggle.accessibility.tsx"
+import { toggleGuidelines } from "../item-docs/toggle/toggle.guidelines.tsx"
+import { toggleSpecification } from "../item-docs/toggle/toggle.specifications.tsx"
 import { tooltipAccessibility } from "../item-docs/tooltip/tooltip.accessibility.tsx"
 import { tooltipGuidelines } from "../item-docs/tooltip/tooltip.guidelines.tsx"
 import { tooltipSpecification } from "../item-docs/tooltip/tooltip.specifications.tsx"
@@ -188,6 +191,11 @@ export const sectionContent: Readonly<
     specifications: switchSpecification,
     guidelines: switchGuidelines,
     accessibility: switchAccessibility,
+  },
+  toggle: {
+    specifications: toggleSpecification,
+    guidelines: toggleGuidelines,
+    accessibility: toggleAccessibility,
   },
   toast: {
     specifications: toastSpecification,

@@ -48,6 +48,8 @@ import { TabsContents } from "../item-docs/tabs/tabs.contents.example.tsx"
 import { tabsSources } from "../item-docs/tabs/tabs.docs.ts"
 import { toastSources } from "../item-docs/toast/toast.docs.ts"
 import { ToastTypes } from "../item-docs/toast/toast-types.tsx"
+import { toggleSources } from "../item-docs/toggle/toggle.docs.ts"
+import { ToggleToolbar } from "../item-docs/toggle/toggle.toolbar.example.tsx"
 import { tooltipSources } from "../item-docs/tooltip/tooltip.docs.ts"
 import { TooltipShortcutExample } from "../item-docs/tooltip/tooltip.shortcut.example.tsx"
 import { ListPreview } from "./list-preview.tsx"
@@ -362,6 +364,11 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
     fileName: "switch-example.tsx",
     code: consumerSource(requireSource(switchSources, "./switch.setting.example.tsx")),
     Preview: SwitchSetting,
+  },
+  toggle: {
+    fileName: "toggle-example.tsx",
+    code: consumerSource(requireSource(toggleSources, "./toggle.toolbar.example.tsx")),
+    Preview: ToggleToolbar,
   },
   toast: {
     title: "Types",

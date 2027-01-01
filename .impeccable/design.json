@@ -281,6 +281,14 @@
   },
   "components": [
     {
+      "name": "Toggle",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "A button that stays on or off. On, the text colour lays over it at 7% with an inset shadow, and the outline edge turns Ink; the ghost variant draws no edge.",
+      "html": "<button class=\"ds-toggle\" aria-pressed=\"true\">Show archived</button>",
+      "css": ".ds-toggle { height: 32px; padding: 0 12px; border: 1px solid var(--control-border); border-radius: calc(var(--radius) * 0.6); background: transparent; color: var(--foreground); font: 500 0.875rem/1 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-toggle[aria-pressed=\"true\"] { border-color: var(--foreground); background: color-mix(in oklab, currentColor 7%, transparent); box-shadow: inset 0 2px 3px var(--press-shadow); } .ds-toggle:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }"
+    },
+    {
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",

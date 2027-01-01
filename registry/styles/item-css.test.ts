@@ -54,7 +54,7 @@ function transitioned(block: CssObject): ReadonlyArray<string> {
   })
 }
 
-describe.each(["button", "card", "kbd", "press-feedback", "tabs"])("%s.css", (name) => {
+describe.each(["button", "card", "kbd", "press-feedback", "tabs", "toggle"])("%s.css", (name) => {
   const source = readFileSync(join(import.meta.dirname, `${name}.css`), "utf8")
   const [stylesheet] = parseBlock(source.replace(/\/\*.*?\*\//gs, ""), 0)
 
@@ -84,7 +84,7 @@ describe.each(["button", "card", "kbd", "press-feedback", "tabs"])("%s.css", (na
       .flatMap(([, frames]) => Object.values(frames))
       .flatMap((frame) => (typeof frame === "string" ? [] : Object.keys(frame)))
 
-    expect(animated.length).toBeGreaterThan(0)
+    expect(animated.length > 0).toBe(name !== "toggle")
     expect(
       [...animated, ...transitioned(stylesheet)].filter(
         (property) => !["translate", "transform", "scale", "opacity"].includes(property)
