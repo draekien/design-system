@@ -1,7 +1,7 @@
 import { Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
-import { Button } from "@/components/button.tsx"
+import { Button, ButtonLabel, ButtonMedia } from "@/components/button.tsx"
 import { cn } from "@/lib/cn.ts"
 import { useCopyStatus } from "./use-copy-status.ts"
 
@@ -61,15 +61,16 @@ export function CopyButton({
 
   return (
     <Button variant="ghost" size="sm" onClick={handleCopy} className={className}>
-      <HugeiconsIcon
-        icon={status === "copied" ? Tick02Icon : Copy01Icon}
-        strokeWidth={1.75}
-        aria-hidden="true"
-        data-icon="inline-start"
-      />
-      <span aria-live="polite">
+      <ButtonMedia>
+        <HugeiconsIcon
+          icon={status === "copied" ? Tick02Icon : Copy01Icon}
+          strokeWidth={1.75}
+          aria-hidden="true"
+        />
+      </ButtonMedia>
+      <ButtonLabel aria-live="polite">
         {status === "copied" ? "Copied" : status === "failed" ? "Select and copy" : label}
-      </span>
+      </ButtonLabel>
     </Button>
   )
 }

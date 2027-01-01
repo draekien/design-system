@@ -4,7 +4,9 @@ import type * as React from "react"
 import {
   ButtonAddon,
   type ButtonConfirmation,
+  ButtonLabel,
   type ButtonLook,
+  ButtonMedia,
   buttonClass,
 } from "@/components/button.tsx"
 import { cn } from "@/lib/cn.ts"
@@ -94,7 +96,10 @@ export const buttonMeasurements = [
       px(24, "h-6"),
       smallTouch,
       px(8, "px-2"),
-      px(6, "has-data-[icon=inline-start]:ps-1.5"),
+      px(
+        6,
+        "[&:has([data-slot=button-media]~:is([data-slot=button-label],[data-slot=button-addon]))]:ps-1.5"
+      ),
       px(12, "text-label"),
       medium,
       px(14, "[&_svg]:size-3.5"),
@@ -107,38 +112,26 @@ export const buttonMeasurements = [
       px(32, "h-8"),
       px(44, "pointer-coarse:h-hit-coarse"),
       px(12, "px-3"),
-      px(10, "has-data-[icon=inline-start]:ps-2.5"),
+      px(
+        10,
+        "[&:has([data-slot=button-media]~:is([data-slot=button-label],[data-slot=button-addon]))]:ps-2.5"
+      ),
       px(14, "text-body"),
       medium,
       px(16, "[&_svg]:size-4"),
     ],
   },
   {
-    name: "icon-sm",
-    look: { size: "icon-sm" },
-    cells: [px(24, "size-6"), smallTouch, null, null, null, null, px(14, "[&_svg]:size-3.5")],
-  },
-  {
-    name: "icon",
-    look: { size: "icon" },
-    cells: [
-      px(32, "size-8"),
-      px(44, "pointer-coarse:size-hit-coarse"),
-      null,
-      null,
-      null,
-      null,
-      px(16, "[&_svg]:size-4"),
-    ],
-  },
-  {
-    name: "hero",
-    look: { variant: "hero" },
+    name: "lg",
+    look: { size: "lg" },
     cells: [
       px(40, "h-10"),
       px(44, "pointer-coarse:h-hit-coarse"),
       px(20, "px-5"),
-      px(16, "has-data-[icon=inline-start]:ps-4"),
+      px(
+        16,
+        "[&:has([data-slot=button-media]~:is([data-slot=button-label],[data-slot=button-addon]))]:ps-4"
+      ),
       px(14, "text-body"),
       { value: "600", from: "font-semibold" },
       px(16, "[&_svg]:size-4"),
@@ -249,7 +242,7 @@ const containerDetails = [
   {
     label: "Beside an icon or addon",
     value: "10px",
-    from: "has-data-[icon=inline-start]:ps-2.5",
+    from: "[&:has([data-slot=button-media]~:is([data-slot=button-label],[data-slot=button-addon]))]:ps-2.5",
   },
   { label: "Radius", value: "6px", from: "rounded-sm" },
   { label: "Fill", value: "secondary", from: "bg-secondary" },
@@ -258,8 +251,12 @@ const containerDetails = [
 const iconDetails = [
   { label: "Size", value: "16px", from: "[&_svg]:size-4" },
   { label: "Gap to label", value: "8px", from: "gap-related" },
-  { label: "Side padding", value: "10px", from: "has-data-[icon=inline-start]:ps-2.5" },
-  { label: "Mark", value: "data-icon", from: "data-icon" },
+  {
+    label: "Side padding",
+    value: "10px",
+    from: "[&:has([data-slot=button-media]~:is([data-slot=button-label],[data-slot=button-addon]))]:ps-2.5",
+  },
+  { label: "Part", value: "ButtonMedia", from: 'slot: "button-media"' },
 ] as const
 
 const labelDetails = [
@@ -282,14 +279,16 @@ function ButtonAnatomy(): React.ReactElement {
         data-anatomy-box
         className={cn(
           buttonClass({ color: "secondary" }),
-          "cursor-default sm:h-16 sm:gap-4 sm:text-3xl sm:has-data-[align=inline-end]:pe-5 sm:has-data-[icon=inline-start]:ps-5 sm:pointer-coarse:h-16 sm:[&_svg]:size-8"
+          "cursor-default sm:h-16 sm:gap-4 sm:text-3xl sm:has-data-[align=inline-end]:pe-5 ps-2.5 sm:ps-5 sm:pointer-coarse:h-16 sm:[&_svg]:size-8"
         )}
       >
         <AnatomyPart n={2} side="up">
-          <HugeiconsIcon icon={StarIcon} data-icon="inline-start" aria-hidden="true" />
+          <ButtonMedia>
+            <HugeiconsIcon icon={StarIcon} aria-hidden="true" />
+          </ButtonMedia>
         </AnatomyPart>
         <AnatomyPart n={3} side="down">
-          Star
+          <ButtonLabel>Star</ButtonLabel>
         </AnatomyPart>
         <AnatomyPart n={4} side="up" className="ms-1 sm:ms-2">
           <ButtonAddon className="ms-0!">128K</ButtonAddon>
@@ -317,21 +316,21 @@ export const buttonSpecification: Specification = {
   configurations: [
     {
       setting: "Size",
-      values: "`sm`, `md` (default), `icon-sm`, `icon`",
-      unavailable: "`hero`, `inline`",
+      values: "`sm`, `md` (default), `lg`",
+      unavailable: "`inline`",
     },
     {
       setting: "Icon",
-      values: "Before or after the label",
-      unavailable: "Icon-only sizes",
+      values: "Before or after the label, or alone as a square button",
+      unavailable: "None",
     },
-    { setting: "Addon", values: "Before or after the label", unavailable: "Icon-only sizes" },
+    { setting: "Addon", values: "Before or after the label", unavailable: "Icon-only buttons" },
     { setting: "Loading", values: "On, off", unavailable: "`ButtonLink`" },
     { setting: "Disabled", values: "On, off", unavailable: "`ButtonLink`" },
     {
       setting: "Confirmation",
       values: "Press, hold",
-      unavailable: "Icon-only sizes, `ButtonLink`",
+      unavailable: "Icon-only buttons, `ButtonLink`",
     },
   ],
   anatomy: {

@@ -2,7 +2,12 @@ import { ArrowLeft01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Link } from "@tanstack/react-router"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
-import { Button, ButtonLink } from "@workspace/registry/components/button.tsx"
+import {
+  Button,
+  ButtonLabel,
+  ButtonLink,
+  ButtonMedia,
+} from "@workspace/registry/components/button.tsx"
 import { InlineItem, InlineItemLabel } from "@workspace/registry/components/inline-item.tsx"
 import {
   List,
@@ -651,13 +656,10 @@ function ItemPage<TItem>({
   return (
     <article className={cn(listSurface, "flex max-w-2xl flex-col items-start gap-section text-sm")}>
       <Button variant="ghost" size="sm" onClick={onBack} className="-ms-1.5">
-        <HugeiconsIcon
-          icon={ArrowLeft01Icon}
-          strokeWidth={1.75}
-          aria-hidden="true"
-          data-icon="inline-start"
-        />
-        Show {dataset.noun}
+        <ButtonMedia>
+          <HugeiconsIcon icon={ArrowLeft01Icon} strokeWidth={1.75} aria-hidden="true" />
+        </ButtonMedia>
+        <ButtonLabel>Show {dataset.noun}</ButtonLabel>
       </Button>
       <div className="flex flex-col gap-related">
         <p className="text-muted-foreground text-xs tabular-nums">{dataset.key(item)}</p>

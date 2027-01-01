@@ -19,8 +19,8 @@ describe("ButtonVariants", () => {
       "Duplicateghost",
       "Removeghost destructive",
       "Undoinline",
-      "icon",
-      "icon-sm",
+      "icon only",
+      "icon only sm",
     ])
     for (const name of ["Show actions", "Copy link"]) {
       expect(screen.getByRole("button", { name })).toBeDefined()

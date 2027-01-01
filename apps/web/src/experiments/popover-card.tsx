@@ -9,7 +9,7 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react"
 import type { SamplePerson } from "@workspace/fixtures/record-details.ts"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
-import { Button } from "@workspace/registry/components/button.tsx"
+import { Button, ButtonLabel, ButtonMedia } from "@workspace/registry/components/button.tsx"
 import {
   Card,
   CardAction,
@@ -179,13 +179,10 @@ export function CardMenuView({
   return (
     <Card className="bg-transparent">
       <Button variant="ghost" size="sm" onClick={onBack} className="-ms-1.5 justify-self-start">
-        <HugeiconsIcon
-          icon={ArrowLeft01Icon}
-          strokeWidth={1.75}
-          aria-hidden="true"
-          data-icon="inline-start"
-        />
-        {label}
+        <ButtonMedia>
+          <HugeiconsIcon icon={ArrowLeft01Icon} strokeWidth={1.75} aria-hidden="true" />
+        </ButtonMedia>
+        <ButtonLabel>{label}</ButtonLabel>
       </Button>
       <InCardMenuContext value={true}>
         <div ref={itemsRef} className="-mx-1 flex flex-col">

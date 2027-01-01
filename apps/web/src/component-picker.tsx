@@ -2,7 +2,7 @@ import { Menu } from "@base-ui/react/menu"
 import { ArrowDown01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type * as React from "react"
-import { Button } from "@/components/button.tsx"
+import { Button, ButtonLabel, ButtonMedia } from "@/components/button.tsx"
 import { cn } from "@/lib/cn.ts"
 import { menuItem, menuSurface } from "./lockups/shared/table.styles.ts"
 import { componentItems } from "./playground/registry-items.ts"
@@ -22,13 +22,10 @@ export function ComponentPicker({
         aria-label={`Choose a component, now ${value}`}
         render={<Button variant="inline" />}
       >
-        {value}
-        <HugeiconsIcon
-          icon={ArrowDown01Icon}
-          strokeWidth={1.75}
-          aria-hidden="true"
-          data-icon="inline-end"
-        />
+        <ButtonLabel>{value}</ButtonLabel>
+        <ButtonMedia>
+          <HugeiconsIcon icon={ArrowDown01Icon} strokeWidth={1.75} aria-hidden="true" />
+        </ButtonMedia>
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner side="bottom" align="start" sideOffset={4} className="z-popover">

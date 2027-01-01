@@ -9,7 +9,12 @@ import {
   sampleInvoices,
 } from "@workspace/fixtures/invoices.ts"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
-import { Button, ButtonLink } from "@workspace/registry/components/button.tsx"
+import {
+  Button,
+  ButtonLabel,
+  ButtonLink,
+  ButtonMedia,
+} from "@workspace/registry/components/button.tsx"
 import { CardDescription, CardName, CardSubject } from "@workspace/registry/components/card.tsx"
 import { InlineItem, InlineItemLabel } from "@workspace/registry/components/inline-item.tsx"
 import { Meter } from "@workspace/registry/components/meter.tsx"
@@ -1234,13 +1239,10 @@ function InvoicePage({
       className={cn(tableSurface, "flex max-w-2xl flex-col items-start gap-section p-3 text-sm")}
     >
       <Button variant="ghost" size="sm" onClick={onBack} className="-ms-1.5">
-        <HugeiconsIcon
-          icon={ArrowLeft01Icon}
-          strokeWidth={1.75}
-          aria-hidden="true"
-          data-icon="inline-start"
-        />
-        Show invoices
+        <ButtonMedia>
+          <HugeiconsIcon icon={ArrowLeft01Icon} strokeWidth={1.75} aria-hidden="true" />
+        </ButtonMedia>
+        <ButtonLabel>Show invoices</ButtonLabel>
       </Button>
       <div className="flex flex-col gap-related">
         <p className="text-muted-foreground text-xs tabular-nums">{invoice.id}</p>
@@ -1298,15 +1300,18 @@ function InvoiceLines({
   return (
     <Collapsible.Root className="flex w-full max-w-lg flex-col items-start gap-related">
       <Collapsible.Trigger ref={linesRef} render={<Button variant="ghost" className="-ms-2.5" />}>
-        <HugeiconsIcon
-          icon={ArrowRight01Icon}
-          strokeWidth={1.75}
-          aria-hidden="true"
-          data-icon="inline-start"
-          className="text-muted-foreground group-data-panel-open/button:rotate-90 motion-safe:transition-transform"
-        />
-        Lines
-        <span className="font-normal text-muted-foreground tabular-nums">{lines.length}</span>
+        <ButtonMedia>
+          <HugeiconsIcon
+            icon={ArrowRight01Icon}
+            strokeWidth={1.75}
+            aria-hidden="true"
+            className="text-muted-foreground group-data-panel-open/button:rotate-90 motion-safe:transition-transform"
+          />
+        </ButtonMedia>
+        <ButtonLabel className="inline-flex gap-related">
+          Lines
+          <span className="font-normal text-muted-foreground tabular-nums">{lines.length}</span>
+        </ButtonLabel>
       </Collapsible.Trigger>
       <Collapsible.Panel hiddenUntilFound className="w-full">
         <Table density="compact">

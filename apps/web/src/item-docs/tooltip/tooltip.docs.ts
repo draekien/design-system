@@ -58,13 +58,15 @@ export const tooltipDocs: ComponentDocs = {
     { term: "Position", detail: "4px from its trigger, above it unless there is no room" },
   ],
   usage: {
-    imports: `import { Button } from "@/components/button"
+    imports: `import { Button, ButtonMedia } from "@/components/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"`,
     code: `<Tooltip>
   <TooltipTrigger
-    render={<Button variant="ghost" size="icon" aria-label="Peek" aria-keyshortcuts="Space" />}
+    render={<Button variant="ghost" aria-label="Peek" aria-keyshortcuts="Space" />}
   >
-    <ViewIcon aria-hidden="true" />
+    <ButtonMedia>
+      <ViewIcon aria-hidden="true" />
+    </ButtonMedia>
   </TooltipTrigger>
   <TooltipContent shortcut="Space">Peek</TooltipContent>
 </Tooltip>`,

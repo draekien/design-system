@@ -1,7 +1,7 @@
 import { DiceIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
-import { Button } from "@/components/button.tsx"
+import { Button, ButtonLabel, ButtonMedia } from "@/components/button.tsx"
 import { cn } from "@/lib/cn.ts"
 import { Segmented } from "./playground-controls.tsx"
 import { canvasCounts, maxSeed, type PlaygroundSearch } from "./playground-search.ts"
@@ -87,13 +87,10 @@ function RandomDataControls({
           variant="outline"
           onClick={() => onSearchChange({ seed: Math.floor(Math.random() * (maxSeed + 1)) })}
         >
-          <HugeiconsIcon
-            icon={DiceIcon}
-            strokeWidth={1.75}
-            aria-hidden="true"
-            data-icon="inline-start"
-          />
-          Shuffle data
+          <ButtonMedia>
+            <HugeiconsIcon icon={DiceIcon} strokeWidth={1.75} aria-hidden="true" />
+          </ButtonMedia>
+          <ButtonLabel>Shuffle data</ButtonLabel>
         </Button>
       </div>
       <div className="flex items-center gap-2">

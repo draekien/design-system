@@ -1,5 +1,11 @@
 [
   {
+    "date": "2027-01-02",
+    "breaking": true,
+    "types": ["changed:dependencies"],
+    "description": "Changed: uses the new ButtonMedia part of button and looks the same. Add button again with this item."
+  },
+  {
     "date": "2026-12-31",
     "types": ["changed:dependencies"],
     "description": "Changed: installs `@base-ui/react` 1.10.0 in place of 1.8.0."

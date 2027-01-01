@@ -2,7 +2,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { Popover } from "@base-ui/react/popover"
 import { useRender } from "@base-ui/react/use-render"
 import * as React from "react"
-import { Button, buttonClass } from "@/components/button"
+import { Button, ButtonMedia, buttonClass } from "@/components/button"
 import { Card } from "@/components/card"
 import { Checkbox, type CheckboxProps } from "@/components/checkbox"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"
@@ -264,7 +264,7 @@ export function ListRowPeek({
 const actionMarker = { "data-list-row-action": "", "data-slot": "button", "data-variant": "ghost" }
 
 const actionClass = cn(
-  buttonClass({ variant: "ghost", size: "icon-sm" }),
+  buttonClass({ variant: "ghost", size: "sm" }),
   "ms-related text-muted-foreground opacity-0 hover:text-foreground focus-visible:opacity-100 aria-expanded:text-foreground aria-expanded:opacity-100 aria-pressed:text-foreground pointer-coarse:size-11 pointer-coarse:opacity-100 pointer-coarse:after:hidden group-hover/list-row:opacity-100 group-has-[[data-slot=list-row-link]:focus-visible]/list-row:opacity-100 [&[aria-pressed]]:opacity-100"
 )
 
@@ -309,7 +309,7 @@ export function ListRowAction({
   return (
     <Tooltip disabled={props["aria-expanded"] === true}>
       <TooltipTrigger
-        render={render ?? <Button variant="ghost" size="icon-sm" aria-label={label} />}
+        render={render ?? <Button variant="ghost" size="sm" aria-label={label} />}
         disabled={disabled}
         ref={ref}
         {...mergeProps<"button">(
@@ -326,7 +326,7 @@ export function ListRowAction({
         <span id={labelId} className="sr-only">
           {label}
         </span>
-        {children}
+        <ButtonMedia>{children}</ButtonMedia>
       </TooltipTrigger>
       <TooltipContent shortcut={shortcut}>{label}</TooltipContent>
     </Tooltip>

@@ -51,7 +51,7 @@ describe("button specifications", () => {
         ],
       ],
       ["Color", ['color="primary"', 'color="secondary"', 'color="destructive"', 'color="neutral"']],
-      ["Size", ['size="sm"', 'size="md"', 'size="icon-sm"', 'size="icon"']],
+      ["Size", ['size="sm"', 'size="md"', 'size="lg"']],
       ["Content", ["Label", "Icon before", "Icon after", "Addon", "Icon and addon", "Icon only"]],
     ])
   })
@@ -103,7 +103,7 @@ describe("button specifications", () => {
         if (from === null) {
           continue
         }
-        if (name === "Addon" || from === "data-icon") {
+        if (name === "Addon" || from === 'slot: "button-media"') {
           expect(source).toContain(from)
         } else {
           expect(classes).toContain(from)

@@ -4,7 +4,14 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import * as React from "react"
 import { describe, expect, it, vi } from "vitest"
-import { Button, ButtonAddon, ButtonLink, buttonClass } from "@/components/button.tsx"
+import {
+  Button,
+  ButtonAddon,
+  ButtonLabel,
+  ButtonLink,
+  ButtonMedia,
+  buttonClass,
+} from "@/components/button.tsx"
 import { Figure } from "@/components/figure.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 
@@ -14,9 +21,9 @@ function spacingPx(name: string): number {
   return Number(new RegExp(`--spacing-${name}: ([\\d.]+)rem`).exec(theme)?.[1]) * 16
 }
 
-function coarseHitHeight(size: "sm" | "icon-sm"): number {
-  const classes = buttonClass({ size }).split(" ")
-  const height = Number(/^(?:h|size)-(\d+)$/m.exec(classes.join("\n"))?.[1]) * 4
+function coarseHitHeight(): number {
+  const classes = buttonClass({ size: "sm" }).split(" ")
+  const height = Number(/^h-(\d+)$/m.exec(classes.join("\n"))?.[1]) * 4
   const border = classes.includes("border") ? 1 : 0
   const outset =
     classes.includes("pointer-coarse:after:absolute") &&
@@ -28,14 +35,21 @@ function coarseHitHeight(size: "sm" | "icon-sm"): number {
 }
 
 describe("Button", () => {
-  it.each(["sm", "icon-sm"] as const)("gives a %s button a full touch hit area", (size) => {
-    expect(coarseHitHeight(size)).toBeGreaterThanOrEqual(spacingPx("hit-coarse"))
+  it("gives a sm button a full touch hit area", () => {
+    expect(coarseHitHeight()).toBeGreaterThanOrEqual(spacingPx("hit-coarse"))
+  })
+
+  it.each([
+    [undefined, "h-8"],
+    ["lg", "h-10"],
+  ] as const)("draws a hero button of size %s at %s", (size, height) => {
+    expect(buttonClass({ variant: "hero", size }).split(" ")).toContain(height)
   })
 
   it("stays a button to its styles when a tooltip names it", () => {
     render(
       <Tooltip>
-        <TooltipTrigger render={<Button size="icon" aria-label="More actions" />} />
+        <TooltipTrigger render={<Button aria-label="More actions" />} />
         <TooltipContent>More actions</TooltipContent>
       </Tooltip>
     )
@@ -48,9 +62,7 @@ describe("Button", () => {
   it("keeps a link styled as a button when a tooltip names it", () => {
     render(
       <Tooltip>
-        <TooltipTrigger
-          render={<ButtonLink size="icon" aria-label="View records" href="#records" />}
-        />
+        <TooltipTrigger render={<ButtonLink aria-label="View records" href="#records" />} />
         <TooltipContent>View records</TooltipContent>
       </Tooltip>
     )
@@ -58,20 +70,6 @@ describe("Button", () => {
     const link = screen.getByRole("link", { name: "View records" })
 
     expect(link.matches('[data-slot="button"]')).toBe(true)
-  })
-
-  it("takes no confirmation at an icon size", () => {
-    const confirmation = {
-      kind: "press",
-      verb: "void",
-      question: "Void?",
-      isAsking: false,
-    } as const
-
-    // @ts-expect-error an icon-only button takes neither hook
-    render(<Button size="icon" aria-label="Void invoice" confirmation={confirmation} />)
-
-    expect(screen.getByRole("button", { name: "Void invoice" })).toBeTruthy()
   })
 
   it("runs its action when pressed", async () => {
@@ -196,11 +194,8 @@ describe("Button", () => {
     expect(screen.getByRole("button").className).toContain("data-loading:border-transparent")
   })
 
-  it.each([
-    <Button key="sm" size="sm" loading aria-label="Retry" />,
-    <Button key="icon-sm" size="icon-sm" loading aria-label="Retry" />,
-  ])("drops the loading bar to the bottom edge at a 24px size (%#)", (button) => {
-    render(button)
+  it("drops the loading bar to the bottom edge at a 24px size", () => {
+    render(<Button size="sm" loading aria-label="Retry" />)
 
     expect(screen.getByRole("button").className).toContain("[--button-progress-bottom:1px]")
   })
@@ -226,8 +221,10 @@ describe("Button", () => {
 
   it("names an icon-only button from its aria-label", () => {
     render(
-      <Button size="icon" aria-label="More actions">
-        <svg aria-hidden="true" />
+      <Button aria-label="More actions">
+        <ButtonMedia>
+          <svg aria-hidden="true" />
+        </ButtonMedia>
       </Button>
     )
 
@@ -379,6 +376,34 @@ describe("ButtonLink", () => {
 
     expect(onLink).toHaveBeenCalledOnce()
     expect(onRender).toHaveBeenCalledOnce()
+  })
+})
+
+describe("ButtonMedia and ButtonLabel", () => {
+  it("names a button from its label alone", () => {
+    render(
+      <Button>
+        <ButtonMedia>
+          <svg aria-hidden="true" />
+        </ButtonMedia>
+        <ButtonLabel>Export</ButtonLabel>
+      </Button>
+    )
+
+    expect(screen.getByRole("button", { name: "Export" })).toBeDefined()
+  })
+
+  it("reads Confirm and the verb in place of the parts while asking", () => {
+    render(
+      <Button confirmation={{ kind: "press", verb: "void", question: "Void?", isAsking: true }}>
+        <ButtonMedia>
+          <svg aria-hidden="true" />
+        </ButtonMedia>
+        <ButtonLabel>Void invoice</ButtonLabel>
+      </Button>
+    )
+
+    expect(screen.getByRole("button", { name: "Confirm void" })).toBeDefined()
   })
 })
 

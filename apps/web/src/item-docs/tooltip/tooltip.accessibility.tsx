@@ -1,7 +1,7 @@
 import { InformationCircleIcon, Link01Icon, ViewIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type * as React from "react"
-import { Button, ButtonLink } from "@/components/button.tsx"
+import { Button, ButtonLink, ButtonMedia } from "@/components/button.tsx"
 import {
   RichTooltip,
   RichTooltipContent,
@@ -19,8 +19,10 @@ import { OpenRichTooltip, OpenTooltip } from "./tooltip-open.specifications.tsx"
 function CopyLink(): React.ReactElement {
   return (
     <Tooltip>
-      <TooltipTrigger render={<Button variant="ghost" size="icon" aria-label="Copy link" />}>
-        <HugeiconsIcon icon={Link01Icon} />
+      <TooltipTrigger render={<Button variant="ghost" aria-label="Copy link" />}>
+        <ButtonMedia>
+          <HugeiconsIcon icon={Link01Icon} />
+        </ButtonMedia>
       </TooltipTrigger>
       <TooltipContent>Copy link</TooltipContent>
     </Tooltip>
@@ -31,9 +33,11 @@ function Peek(): React.ReactElement {
   return (
     <Tooltip>
       <TooltipTrigger
-        render={<Button variant="ghost" size="icon" aria-label="Peek" aria-keyshortcuts="Space" />}
+        render={<Button variant="ghost" aria-label="Peek" aria-keyshortcuts="Space" />}
       >
-        <HugeiconsIcon icon={ViewIcon} />
+        <ButtonMedia>
+          <HugeiconsIcon icon={ViewIcon} />
+        </ButtonMedia>
       </TooltipTrigger>
       <TooltipContent shortcut="Space">Peek</TooltipContent>
     </Tooltip>
@@ -46,9 +50,11 @@ function ReferenceHelp(): React.ReactElement {
     <RichTooltip {...help.root}>
       <RichTooltipTrigger
         {...help.trigger}
-        render={<Button variant="ghost" size="icon" aria-label="Reference format" />}
+        render={<Button variant="ghost" aria-label="Reference format" />}
       >
-        <HugeiconsIcon icon={InformationCircleIcon} />
+        <ButtonMedia>
+          <HugeiconsIcon icon={InformationCircleIcon} />
+        </ButtonMedia>
       </RichTooltipTrigger>
       <RichTooltipContent {...help.content}>
         <RichTooltipTitle>Reference format</RichTooltipTitle>

@@ -1,7 +1,7 @@
 import { InformationCircleIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type * as React from "react"
-import { Button, ButtonLink } from "@/components/button.tsx"
+import { Button, ButtonLink, ButtonMedia } from "@/components/button.tsx"
 import {
   RichTooltip,
   RichTooltipContent,
@@ -19,9 +19,11 @@ export function TooltipRich(): React.ReactElement {
       <RichTooltip {...help.root}>
         <RichTooltipTrigger
           {...help.trigger}
-          render={<Button variant="ghost" size="icon" aria-label="Reference format" />}
+          render={<Button variant="ghost" aria-label="Reference format" />}
         >
-          <HugeiconsIcon icon={InformationCircleIcon} strokeWidth={1.75} aria-hidden="true" />
+          <ButtonMedia>
+            <HugeiconsIcon icon={InformationCircleIcon} strokeWidth={1.75} aria-hidden="true" />
+          </ButtonMedia>
         </RichTooltipTrigger>
         <RichTooltipContent {...help.content}>
           <RichTooltipTitle>Reference format</RichTooltipTitle>

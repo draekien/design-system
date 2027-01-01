@@ -1,7 +1,7 @@
 import { Download04Icon, MoreVerticalIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 import * as React from "react"
-import { Button } from "@/components/button.tsx"
+import { Button, ButtonMedia } from "@/components/button.tsx"
 import { Chip } from "@/components/chip.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
@@ -58,13 +58,13 @@ export function Dialog({
 export function IconButton({
   label,
   icon,
-  size = "icon",
+  size = "md",
   variant = "ghost",
   color,
 }: {
   label: string
   icon: IconSvgElement
-  size?: "icon" | "icon-sm"
+  size?: "sm" | "md"
   variant?: "ghost" | "outline"
   color?: "destructive"
 }): React.ReactElement {
@@ -72,7 +72,9 @@ export function IconButton({
   return (
     <Tooltip>
       <TooltipTrigger render={<Button {...look} size={size} aria-label={label} />}>
-        <HugeiconsIcon icon={icon} />
+        <ButtonMedia>
+          <HugeiconsIcon icon={icon} />
+        </ButtonMedia>
       </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>
@@ -123,7 +125,7 @@ export function RecordHeader({
             {action}
           </Button>
         ))}
-        {more ? <IconButton size="icon-sm" label="Show actions" icon={MoreVerticalIcon} /> : null}
+        {more ? <IconButton size="sm" label="Show actions" icon={MoreVerticalIcon} /> : null}
       </div>
     </div>
   )

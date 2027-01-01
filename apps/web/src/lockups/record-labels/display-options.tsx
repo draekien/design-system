@@ -3,7 +3,7 @@ import { ToggleGroup } from "@base-ui/react/toggle-group"
 import { SlidersHorizontalIcon, ViewIcon, ViewOffSlashIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
-import { Button } from "@/components/button.tsx"
+import { Button, ButtonLabel, ButtonMedia } from "@/components/button.tsx"
 import { Chip, ChipMedia, ChipName } from "@/components/chip.tsx"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/popover.tsx"
 import { cn } from "@/lib/cn.ts"
@@ -81,13 +81,10 @@ export function DisplayOptions({
   return (
     <Popover>
       <PopoverTrigger render={<Button variant="ghost" size="sm" />}>
-        <HugeiconsIcon
-          icon={SlidersHorizontalIcon}
-          strokeWidth={1.75}
-          aria-hidden="true"
-          data-icon="inline-start"
-        />
-        Display
+        <ButtonMedia>
+          <HugeiconsIcon icon={SlidersHorizontalIcon} strokeWidth={1.75} aria-hidden="true" />
+        </ButtonMedia>
+        <ButtonLabel>Display</ButtonLabel>
       </PopoverTrigger>
       <PopoverContent align="end" aria-label="Display" className="w-auto">
         <DisplayChips shown={shown} onShownChange={onShownChange} />

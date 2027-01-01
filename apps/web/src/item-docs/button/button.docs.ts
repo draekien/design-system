@@ -1,5 +1,11 @@
 import type { Button as BaseButton } from "@base-ui/react/button"
-import type { Button, ButtonAddon, ButtonLink as ButtonLinkPart } from "@/components/button.tsx"
+import type {
+  Button,
+  ButtonAddon,
+  ButtonLabel,
+  ButtonLink as ButtonLinkPart,
+  ButtonMedia,
+} from "@/components/button.tsx"
 import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
 import { ButtonAddonExample } from "./button.addon.example.tsx"
 import { ButtonConfirm } from "./button.confirm.example.tsx"
@@ -31,7 +37,7 @@ const colorProp = {
 } as const
 
 const sizeProp = {
-  type: '"sm" | "md" | "icon-sm" | "icon"',
+  type: '"sm" | "md" | "lg"',
   required: false,
   default: '"md"',
 } as const
@@ -47,19 +53,20 @@ export const buttonDocs: ComponentDocs = {
   summary: [
     {
       term: "Five variants",
-      detail: "filled, hero, outline, ghost and inline",
+      detail: "filled, hero, outline, ghost and inline; hero adds a streak",
     },
     {
       term: "Color",
       detail: "filled takes primary, secondary or destructive; ghost takes neutral or destructive",
     },
     {
-      term: "Four sizes",
-      detail: "sm, md (the default), icon-sm and icon; inline and hero take no size",
+      term: "Three sizes",
+      detail: "sm, md (the default) and lg; inline takes no size",
     },
     {
       term: "Content",
-      detail: "a label with an optional icon and ButtonAddon, or an icon alone with an aria-label",
+      detail:
+        "a label, with an optional ButtonMedia and ButtonAddon, or ButtonMedia alone with an aria-label",
     },
     { term: "States", detail: "loading, disabled, hold to run, and press twice to confirm" },
     { term: "As a link", detail: "ButtonLink has the same look and is announced as a link" },
@@ -74,7 +81,11 @@ export const buttonDocs: ComponentDocs = {
   composition: {
     name: "Button",
     item: null,
-    children: [{ name: "ButtonAddon", item: null, children: [] }],
+    children: [
+      { name: "ButtonMedia", item: null, children: [] },
+      { name: "ButtonLabel", item: null, children: [] },
+      { name: "ButtonAddon", item: null, children: [] },
+    ],
   },
   examples: [
     {
@@ -88,7 +99,8 @@ export const buttonDocs: ComponentDocs = {
     {
       name: "button-icons",
       title: "Icons",
-      description: "Mark the icon's side; name an icon-only button with aria-label.",
+      description:
+        "Put an icon in ButtonMedia and the text in ButtonLabel; name icon-only buttons with aria-label.",
       states: ["loading", "disabled"],
       Preview: ButtonIcons,
       source: requireSource(buttonSources, "./button.icons.example.tsx"),
@@ -154,6 +166,22 @@ export const buttonDocs: ComponentDocs = {
         ref: { type: "Ref<HTMLButtonElement>", required: false, default: null },
         className: classNameProp,
       } satisfies ApiTable<typeof Button, typeof BaseButton>,
+    },
+    {
+      kind: "part",
+      name: "ButtonMedia",
+      spreads: { label: "<span>", href: null },
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof ButtonMedia, "span">,
+    },
+    {
+      kind: "part",
+      name: "ButtonLabel",
+      spreads: { label: "<span>", href: null },
+      props: {
+        render: renderProp,
+      } satisfies ApiTable<typeof ButtonLabel, "span">,
     },
     {
       kind: "part",

@@ -1,5 +1,11 @@
 [
   {
+    "date": "2027-01-02",
+    "breaking": true,
+    "types": ["added:api", "removed:api", "changed:visual"],
+    "description": "Breaking: size=\"icon\" and size=\"icon-sm\" are removed; use size=\"md\" or \"sm\" with the icon in ButtonMedia, and the button is square. data-icon is removed; put an icon in ButtonMedia and the text beside it in ButtonLabel. variant=\"hero\" is now 32px high by default and takes a size; pass size=\"lg\" for its previous 40px look. Added: size=\"lg\", ButtonMedia and ButtonLabel."
+  },
+  {
     "date": "2027-01-01",
     "types": ["changed:dependencies"],
     "description": "Changed: the press shadow and disk come from press-feedback, which installs with button, and look the same. In CSS you wrote against them, button-press is press-layer, button-disk is press-disk, --button-press-x and --button-press-y are --press-x and --press-y, and --button-disk is --press-disk."

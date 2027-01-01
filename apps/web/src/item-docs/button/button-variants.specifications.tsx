@@ -6,14 +6,23 @@ import {
 } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type * as React from "react"
-import { Button, ButtonAddon } from "@/components/button.tsx"
+import { Button, ButtonAddon, ButtonLabel, ButtonMedia } from "@/components/button.tsx"
 import { Figure } from "@/components/figure.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import type { Specification } from "../specification.ts"
+import { IconButton } from "./button-parts.guidelines.tsx"
 
-const downloadIcon = <HugeiconsIcon icon={Download04Icon} data-icon="inline-start" />
+const downloadIcon = (
+  <ButtonMedia>
+    <HugeiconsIcon icon={Download04Icon} />
+  </ButtonMedia>
+)
 
-const arrowIcon = <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" />
+const arrowIcon = (
+  <ButtonMedia>
+    <HugeiconsIcon icon={ArrowRight02Icon} />
+  </ButtonMedia>
+)
 
 const starCount = (
   <ButtonAddon>
@@ -23,14 +32,19 @@ const starCount = (
   </ButtonAddon>
 )
 
-function showActions(size: "icon" | "icon-sm"): React.ReactElement {
+function showSize(size: "sm" | "md" | "lg"): React.ReactElement {
   return (
-    <Tooltip>
-      <TooltipTrigger render={<Button variant="ghost" size={size} aria-label="Show actions" />}>
-        <HugeiconsIcon icon={MoreHorizontalIcon} />
-      </TooltipTrigger>
-      <TooltipContent>Show actions</TooltipContent>
-    </Tooltip>
+    <>
+      <Button color="secondary" size={size}>
+        Export
+      </Button>
+      <Tooltip>
+        <TooltipTrigger render={<Button color="secondary" size={size} aria-label="Export" />}>
+          {downloadIcon}
+        </TooltipTrigger>
+        <TooltipContent>Export</TooltipContent>
+      </Tooltip>
+    </>
   )
 }
 
@@ -58,7 +72,7 @@ export const buttonVariantTables = [
         use: "Once, on a page that asks the reader to start",
         Specimen: () => (
           <Button variant="hero">
-            Create a workspace
+            <ButtonLabel>Create a workspace</ButtonLabel>
             {arrowIcon}
           </Button>
         ),
@@ -118,27 +132,18 @@ export const buttonVariantTables = [
     rows: [
       {
         name: 'size="sm"',
-        use: "The header of a panel or card",
-        Specimen: () => (
-          <Button color="secondary" size="sm">
-            Export
-          </Button>
-        ),
+        use: "The header of a panel or card, or a row's one action",
+        Specimen: () => showSize("sm"),
       },
       {
         name: 'size="md"',
         use: "Pages, forms and dialogs; the default",
-        Specimen: () => <Button color="secondary">Export</Button>,
+        Specimen: () => showSize("md"),
       },
       {
-        name: 'size="icon-sm"',
-        use: "A row's one action",
-        Specimen: () => showActions("icon-sm"),
-      },
-      {
-        name: 'size="icon"',
-        use: "An action drawn as an icon alone, beside md buttons",
-        Specimen: () => showActions("icon"),
+        name: 'size="lg"',
+        use: "The main action of a landing page",
+        Specimen: () => showSize("lg"),
       },
     ],
   },
@@ -156,7 +161,7 @@ export const buttonVariantTables = [
         Specimen: () => (
           <Button variant="outline">
             {downloadIcon}
-            Export
+            <ButtonLabel>Export</ButtonLabel>
           </Button>
         ),
       },
@@ -165,7 +170,7 @@ export const buttonVariantTables = [
         use: "An arrow on an action that goes on",
         Specimen: () => (
           <Button variant="outline">
-            Continue
+            <ButtonLabel>Continue</ButtonLabel>
             {arrowIcon}
           </Button>
         ),
@@ -185,8 +190,10 @@ export const buttonVariantTables = [
         use: "A counted action whose kind the icon shows",
         Specimen: () => (
           <Button variant="outline">
-            <HugeiconsIcon icon={StarIcon} data-icon="inline-start" />
-            Star
+            <ButtonMedia>
+              <HugeiconsIcon icon={StarIcon} />
+            </ButtonMedia>
+            <ButtonLabel>Star</ButtonLabel>
             <ButtonAddon>
               <Figure value={12_000} />
               <span className="sr-only">stars</span>
@@ -197,7 +204,7 @@ export const buttonVariantTables = [
       {
         name: "Icon only",
         use: "Where the icon is enough; a tooltip names it",
-        Specimen: () => showActions("icon"),
+        Specimen: () => <IconButton label="Show actions" icon={MoreHorizontalIcon} />,
       },
     ],
   },

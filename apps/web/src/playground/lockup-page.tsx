@@ -12,7 +12,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { Link } from "@tanstack/react-router"
 import { fixtureStates } from "@workspace/fixtures/state.ts"
 import * as React from "react"
-import { Button } from "@/components/button.tsx"
+import { Button, ButtonMedia } from "@/components/button.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
 import type { LockupDocs } from "../item-docs/item-docs.ts"
@@ -405,15 +405,16 @@ function CanvasToolbar({
             render={
               <Button
                 variant="ghost"
-                size="icon"
                 onClick={() => savePlaygroundTheme({ ...theme, mode: nextMode })}
                 aria-label={`Use ${nextMode} mode`}
               >
-                <HugeiconsIcon
-                  icon={theme.mode === "dark" ? Moon02Icon : Sun03Icon}
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
+                <ButtonMedia>
+                  <HugeiconsIcon
+                    icon={theme.mode === "dark" ? Moon02Icon : Sun03Icon}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                </ButtonMedia>
               </Button>
             }
           />

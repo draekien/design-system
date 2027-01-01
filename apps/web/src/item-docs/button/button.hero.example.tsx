@@ -1,7 +1,13 @@
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type * as React from "react"
-import { Button, ButtonLink, type ButtonProps } from "@/components/button.tsx"
+import {
+  Button,
+  ButtonLabel,
+  ButtonLink,
+  ButtonMedia,
+  type ButtonProps,
+} from "@/components/button.tsx"
 
 type States = Pick<ButtonProps, "loading" | "disabled">
 
@@ -9,21 +15,33 @@ export function ButtonHero({ loading, disabled }: States): React.ReactElement {
   return (
     <div className="flex flex-col items-center gap-section">
       <Group title="Button">
-        <Button loading={loading} disabled={disabled} variant="hero">
-          Create a workspace
-          <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" />
+        <Button loading={loading} disabled={disabled} variant="hero" size="lg">
+          <ButtonLabel>Create a workspace</ButtonLabel>
+          <ButtonMedia>
+            <HugeiconsIcon icon={ArrowRight02Icon} />
+          </ButtonMedia>
         </Button>
-        <Button loading={loading} disabled={disabled} variant="hero">
+        <Button loading={loading} disabled={disabled} variant="hero" size="lg">
+          Start a trial
+        </Button>
+      </Group>
+      <Group title="Sizes">
+        <Button loading={loading} disabled={disabled} variant="hero" size="sm">
+          Start a trial
+        </Button>
+        <Button loading={loading} disabled={disabled} variant="hero" size="md">
           Start a trial
         </Button>
       </Group>
       <Group title="ButtonLink">
-        <ButtonLink variant="hero" href="#pricing">
+        <ButtonLink variant="hero" size="lg" href="#pricing">
           View pricing
         </ButtonLink>
-        <ButtonLink variant="hero" href="#docs">
-          Read the docs
-          <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" />
+        <ButtonLink variant="hero" size="lg" href="#docs">
+          <ButtonLabel>Read the docs</ButtonLabel>
+          <ButtonMedia>
+            <HugeiconsIcon icon={ArrowRight02Icon} />
+          </ButtonMedia>
         </ButtonLink>
       </Group>
     </div>
