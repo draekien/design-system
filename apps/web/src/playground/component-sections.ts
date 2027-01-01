@@ -34,6 +34,8 @@ export const sectionPresence: SectionPresence = {
   chip: ["specifications", "guidelines", "accessibility"],
   spinner: ["specifications", "guidelines", "accessibility"],
   kbd: ["specifications", "guidelines", "accessibility"],
+  label: ["specifications", "guidelines", "accessibility"],
+  separator: ["specifications", "guidelines", "accessibility"],
   tabs: ["specifications", "guidelines", "accessibility"],
   switch: ["specifications", "guidelines", "accessibility"],
   toast: ["specifications", "guidelines", "accessibility"],

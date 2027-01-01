@@ -27,6 +27,9 @@ import type { Guidelines } from "../item-docs/guideline.ts"
 import { kbdAccessibility } from "../item-docs/kbd/kbd.accessibility.tsx"
 import { kbdGuidelines } from "../item-docs/kbd/kbd.guidelines.tsx"
 import { kbdSpecification } from "../item-docs/kbd/kbd.specifications.tsx"
+import { labelAccessibility } from "../item-docs/label/label.accessibility.tsx"
+import { labelGuidelines } from "../item-docs/label/label.guidelines.tsx"
+import { labelSpecification } from "../item-docs/label/label.specifications.tsx"
 import { listAccessibility } from "../item-docs/list/list.accessibility.tsx"
 import { listGuidelines } from "../item-docs/list/list.guidelines.tsx"
 import { listSpecification } from "../item-docs/list/list.specifications.tsx"
@@ -45,6 +48,9 @@ import { relativeTimeSpecification } from "../item-docs/relative-time/relative-t
 import { selectionBarAccessibility } from "../item-docs/selection-bar/selection-bar.accessibility.tsx"
 import { selectionBarGuidelines } from "../item-docs/selection-bar/selection-bar.guidelines.tsx"
 import { selectionBarSpecification } from "../item-docs/selection-bar/selection-bar.specifications.tsx"
+import { separatorAccessibility } from "../item-docs/separator/separator.accessibility.tsx"
+import { separatorGuidelines } from "../item-docs/separator/separator.guidelines.tsx"
+import { separatorSpecification } from "../item-docs/separator/separator.specifications.tsx"
 import type { Specification } from "../item-docs/specification.ts"
 import { spinnerAccessibility } from "../item-docs/spinner/spinner.accessibility.tsx"
 import { spinnerGuidelines } from "../item-docs/spinner/spinner.guidelines.tsx"
@@ -170,6 +176,16 @@ export const sectionContent: Readonly<
     specifications: kbdSpecification,
     guidelines: kbdGuidelines,
     accessibility: kbdAccessibility,
+  },
+  label: {
+    specifications: labelSpecification,
+    guidelines: labelGuidelines,
+    accessibility: labelAccessibility,
+  },
+  separator: {
+    specifications: separatorSpecification,
+    guidelines: separatorGuidelines,
+    accessibility: separatorAccessibility,
   },
   spinner: {
     specifications: spinnerSpecification,

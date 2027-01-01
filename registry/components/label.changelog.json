@@ -1,0 +1,7 @@
+[
+  {
+    "date": "2027-01-01",
+    "types": ["added:api"],
+    "description": "Added: a label for one form control, drawn with its children in a row, that renders as a `<label>` or from a Base UI `Field.Label`."
+  }
+]

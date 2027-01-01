@@ -1371,6 +1371,54 @@
       }
     },
     {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "The name of one form control, written beside it or around it.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "draekien/design-system/tokens",
+        "draekien/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/label.tsx",
+          "type": "registry:ui",
+          "target": "@components/label.tsx"
+        }
+      ],
+      "docs": "Install tokens first. Replaces shadcn/ui's Label. Give it htmlFor, or put a checkbox or switch inside it, with words that hold a link or other markup wrapped in one span. Inside a Base UI Field.Root, write <Field.Label render={<Label />}> so the field wires the name. Playground: https://design-system.wpei.me/playground/components/label",
+      "meta": {
+        "critiqued": "2027-01-01"
+      }
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A 1px horizontal or vertical line between two groups that spacing alone does not tell apart.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "draekien/design-system/tokens",
+        "draekien/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/separator.tsx",
+          "type": "registry:ui",
+          "target": "@components/separator.tsx"
+        }
+      ],
+      "docs": "Install tokens first. Replaces shadcn/ui's Separator; unlike it, this one is announced to screen readers, so pass aria-hidden where the groups are already named. It has no margin: set the space with the container's gap. Playground: https://design-system.wpei.me/playground/components/separator",
+      "meta": {
+        "critiqued": "2027-01-01"
+      }
+    },
+    {
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
