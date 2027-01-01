@@ -1,5 +1,10 @@
 [
   {
+    "date": "2027-01-02",
+    "types": ["added:api"],
+    "description": "Added --state-pressed-opacity, 0.07 in the light theme and 0.12 in the dark, for the layer on a pressed or open control."
+  },
+  {
     "date": "2027-01-01",
     "types": ["added:api"],
     "description": "Added the slide duration (300ms) and the spring ease, which tabs moves its fill and bar with."

@@ -1,6 +1,9 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
   "semantic": {
+    "opacity": {
+      "state-pressed-opacity": { "$type": "number", "$value": 0.12 }
+    },
     "color": {
       "background": {
         "$type": "color",
