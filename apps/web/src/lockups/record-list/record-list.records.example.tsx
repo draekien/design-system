@@ -54,7 +54,7 @@ const records = [
 
 export function ListRecords(): React.ReactElement {
   const selection = useSelection()
-  const list = useList({ selection })
+  const list = useList({ selection, selectableValues: records.map((record) => record.id) })
   const hintId = React.useId()
   return (
     <div className="w-full">

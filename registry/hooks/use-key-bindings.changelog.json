@@ -1,5 +1,10 @@
 [
   {
+    "date": "2027-01-01",
+    "types": ["fixed:behaviour"],
+    "description": "A shortcut with Control or Meta and a letter, such as Control+A, no longer matches when Shift is held, so the browser keeps Control+Shift+A."
+  },
+  {
     "date": "2026-12-24",
     "types": ["removed:docs"],
     "description": "Removed: meta.status and meta.a11yReviewed from the item's registry.json entry."

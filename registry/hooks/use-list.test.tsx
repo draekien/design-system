@@ -1,5 +1,5 @@
 import { Menu } from "@base-ui/react/menu"
-import { render, screen, waitFor, within } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import type * as React from "react"
 import { describe, expect, it, vi } from "vitest"
@@ -55,9 +55,10 @@ type StateOptions = UseSelectionOptions &
   UseExpansionOptions & {
     keys?: Partial<ListKeys>
     without?: ReadonlyArray<"selection" | "peek" | "expansion">
+    selectableValues?: ReadonlyArray<string>
   }
 
-function useStates({ keys, without = [], ...options }: StateOptions) {
+function useStates({ keys, without = [], selectableValues, ...options }: StateOptions) {
   const selection = useSelection(options)
   const peek = usePeek(options)
   const expansion = useExpansion(options)
@@ -65,6 +66,7 @@ function useStates({ keys, without = [], ...options }: StateOptions) {
     selection: without.includes("selection") ? undefined : selection,
     peek: without.includes("peek") ? undefined : peek,
     expansion: without.includes("expansion") ? undefined : expansion,
+    selectableValues,
     keys,
   })
   return { list, selection, peek }
@@ -948,5 +950,85 @@ describe("useList states", () => {
 
     expect(groupButton("Approved").hasAttribute("aria-expanded")).toBe(false)
     expect(link("Vendor contract renewal")).toBeTruthy()
+  })
+})
+
+describe("useList select all", () => {
+  const recordIds = records.map((record) => record.id)
+
+  it("selects every selectable value with Control+A or Meta+A from a row and never deselects", async () => {
+    const user = userEvent.setup()
+    const { onSelectedValuesChange } = renderRecords({ selectableValues: recordIds })
+
+    await user.tab()
+    await user.keyboard("{Control>}a{/Control}")
+    expect(onSelectedValuesChange).toHaveBeenLastCalledWith(recordIds)
+    await user.keyboard("{Meta>}a{/Meta}")
+    expect(onSelectedValuesChange).toHaveBeenCalledTimes(1)
+    expect(link("Quarterly access review").getAttribute("aria-keyshortcuts")).toContain(
+      "Control+A Meta+A"
+    )
+  })
+
+  it("keeps the selected rows and adds the rest", async () => {
+    const user = userEvent.setup()
+    const { onSelectedValuesChange } = renderRecords({
+      selectableValues: recordIds,
+      defaultSelectedValues: ["REC-103"],
+    })
+
+    await user.tab()
+    await user.keyboard("{Meta>}a{/Meta}")
+
+    expect(onSelectedValuesChange).toHaveBeenLastCalledWith(["REC-103", "REC-104", "REC-102"])
+  })
+
+  it("selects records in collapsed groups from a group header", async () => {
+    const user = userEvent.setup()
+    const onSelectedValuesChange = vi.fn()
+    render(
+      <Groups
+        defaultExpandedValues={[]}
+        selectableValues={recordIds}
+        onSelectedValuesChange={onSelectedValuesChange}
+        onAdd={vi.fn()}
+      />
+    )
+
+    await user.tab()
+    expect(document.activeElement).toBe(groupButton("In review"))
+    await user.keyboard("{Control>}a{/Control}")
+
+    expect(onSelectedValuesChange).toHaveBeenLastCalledWith(recordIds)
+    expect(groupButton("In review").getAttribute("aria-keyshortcuts")).toContain("Control+A Meta+A")
+  })
+
+  it("leaves Control+A to the browser without selectableValues or selection", () => {
+    const { unmount } = render(<Records />)
+    expect(fireEvent.keyDown(link("Quarterly access review"), { key: "a", ctrlKey: true })).toBe(
+      true
+    )
+    unmount()
+
+    render(<Records without={["selection"]} selectableValues={recordIds} />)
+    expect(fireEvent.keyDown(link("Quarterly access review"), { key: "a", ctrlKey: true })).toBe(
+      true
+    )
+    expect(link("Quarterly access review").getAttribute("aria-keyshortcuts")).not.toContain(
+      "Control+A"
+    )
+  })
+
+  it("selects the values passed on the latest render", async () => {
+    const user = userEvent.setup()
+    const onSelectedValuesChange = vi.fn()
+    const props = { onSelectedValuesChange }
+    const { rerender } = render(<Records {...props} selectableValues={["REC-104"]} />)
+    rerender(<Records {...props} selectableValues={recordIds} />)
+
+    await user.tab()
+    await user.keyboard("{Control>}a{/Control}")
+
+    expect(onSelectedValuesChange).toHaveBeenLastCalledWith(recordIds)
   })
 })

@@ -6,7 +6,10 @@ describe("listCode", () => {
   it("wires the list through useList and each group, row and peek through its own hook", () => {
     const code = listCode(recordsDataset, new Set())
 
-    expect(code).toContain("const list = useList({ selection, peek, expansion })")
+    expect(code).toContain("const list = useList({\n    selection,\n    peek,\n    expansion,")
+    expect(code).toContain(
+      "selectableValues: groups.flatMap((group) => group.records.map((record) => record.id)),"
+    )
     expect(code).toContain("const row = useListRow(list, record.id)")
     expect(code).toContain("{...row.linkProps}")
     expect(code).toContain('<ListPeek aria-label="Peek" {...useListPeek(list)}>')
@@ -50,6 +53,7 @@ describe("listCode", () => {
 
     expect(code).not.toContain("ListRowSelect")
     expect(code).not.toContain("useSelection")
+    expect(code).not.toContain("selectableValues")
   })
 })
 

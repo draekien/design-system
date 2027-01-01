@@ -96,10 +96,10 @@ export const recordListRules: ReadonlyArray<Rule<StoryGoal<typeof recordListStor
     serves: "Act on several records at once",
   },
   {
-    rule: "X toggles selection on the focused row, Esc clears it, and the footer counts the selection and offers Clear selection.",
+    rule: "X toggles selection on the focused row, Control+A or ⌘+A selects every record, Esc clears the selection, and the footer counts it and offers Clear selection.",
     detail:
-      "X toggles selection on the focused row when it has a checkbox, and the footer lists X only then; Esc clears the selection when peek is closed; the footer counts the selection and offers Clear selection.",
-    source: "This design system's own decision",
+      "X toggles selection on the focused row when it has a checkbox, and the footer lists X only then; Control+A or ⌘+A on a row or group header selects every record, including those in collapsed groups, when rows have checkboxes; Esc clears the selection when peek is closed; the footer counts the selection and offers Clear selection.",
+    source: "Design rules: Selecting records; this design system's own decision",
     serves: "Act on several records at once",
   },
   {

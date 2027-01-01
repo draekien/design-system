@@ -15,7 +15,11 @@ import { usePeek } from "@/hooks/use-peek"
 import { useSelection, useSelectionCheckbox } from "@/hooks/use-selection"`,
     code: `const selection = useSelection()
 const peek = usePeek()
-const list = useList({ selection, peek })
+const list = useList({
+  selection,
+  peek,
+  selectableValues: records.map((record) => record.id),
+})
 
 <List aria-label="Records" {...list.getListProps()}>
   {records.map((record) => (
@@ -47,8 +51,8 @@ function RecordRow({ list, selection, record }) {
     {
       kind: "function",
       name: "useList",
-      signature: `useList({ selection?, peek?, expansion?, keys? }): ListInstance`,
-      description: `Makes a list one tab stop and binds the design rules' keys to the selection, peek and expansion you pass, coordinating them: Esc closes peek before it clears the selection, and collapsing a group closes peek on a row inside it. It never renders again when they change.`,
+      signature: `useList({ selection?, peek?, expansion?, selectableValues?, keys? }): ListInstance`,
+      description: `Makes a list one tab stop and binds the design rules' keys to the selection, peek and expansion you pass, coordinating them: Esc closes peek before it clears the selection, and collapsing a group closes peek on a row inside it. On a focused row or group header, Control+A or Meta+A selects every one of selectableValues and never deselects. It never renders again when they change.`,
     },
     {
       kind: "function",

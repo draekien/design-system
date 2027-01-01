@@ -16,7 +16,7 @@ export const useSelectionDocs: LibDocs = {
 function RecordRow({ selection, record }) {
   return <Checkbox {...useSelectionCheckbox(selection, [record.id])} />
 }`,
-    description: `Call the per-value hooks in each row, so a toggle renders only the rows it changes. selectionKeys holds the design rules' keys: X and Shift+Space toggle, Esc clears. Bind them with useKeyBindings; useSelectionClear binds Esc on a SelectionBar.`,
+    description: `Call the per-value hooks in each row, so a toggle renders only the rows it changes. selectionKeys holds the design rules' keys: X and Shift+Space toggle, Control+A or Meta+A selects all, Esc clears. Bind them with useKeyBindings; useSelectionClear binds Esc on a SelectionBar.`,
   },
   examples: [
     {

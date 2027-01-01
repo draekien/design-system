@@ -17,7 +17,7 @@ export const useKeyBindingsDocs: LibDocs = {
 ])
 
 <ul {...keys}>…</ul>`,
-    description: `Write keys as aria-keyshortcuts names, such as X, Shift+Space or ArrowDown. A letter matches with or without Shift. The first matching binding runs and prevents the key's default.`,
+    description: `Write keys as aria-keyshortcuts names, such as X, Shift+Space or ArrowDown. A letter matches with or without Shift, unless the shortcut has Control or Meta. The first matching binding runs and prevents the key's default.`,
   },
   examples: [
     {

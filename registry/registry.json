@@ -517,7 +517,7 @@
           "type": "registry:hook"
         }
       ],
-      "docs": "Import useSelection from @/hooks/use-selection and pass the selection it returns to useIsSelected(selection, value) in each row and to useSelectionCheckbox(selection, values) for a group Checkbox, so only the rows whose state changed render again. Bind selectionKeys.toggle and selectionKeys.clear with useKeyBindings to give the design rules' X, Shift+Space and Esc, and spread useSelectionClear on a SelectionBar to clear on Esc from inside it. Playground: https://design-system.wpei.me/playground/hooks/use-selection",
+      "docs": "Import useSelection from @/hooks/use-selection and pass the selection it returns to useIsSelected(selection, value) in each row and to useSelectionCheckbox(selection, values) for a group Checkbox, so only the rows whose state changed render again. Bind selectionKeys.toggle, selectionKeys.selectAll and selectionKeys.clear with useKeyBindings to give the design rules' X, Shift+Space, Control+A, Meta+A and Esc, and spread useSelectionClear on a SelectionBar to clear on Esc from inside it. Playground: https://design-system.wpei.me/playground/hooks/use-selection",
       "meta": {
         "critiqued": null
       }
@@ -707,7 +707,7 @@
           "type": "registry:hook"
         }
       ],
-      "docs": "Import useList, useListRow, useListGroup and useListPeek from @/hooks/use-list. Pass useList the selection, peek and expansion from useSelection, usePeek and useExpansion, and spread getListProps() on List. Render each row in its own component: spread useListRow(list, value)'s rowProps on ListRow, linkProps on ListRowLink and peekTriggerProps on ListRowPeek, and useSelectionCheckbox(selection, [value]) on ListRowSelect. Spread useListGroup(list, value, values)'s groupProps on ListGroup and triggerProps on ListGroupTrigger, and useListPeek(list) on ListPeek. Leave a state out to leave its keys out; replace any key through keys, such as keys: { select: [\"X\"] }. Playground: https://design-system.wpei.me/playground/hooks/use-list",
+      "docs": "Import useList, useListRow, useListGroup and useListPeek from @/hooks/use-list. Pass useList the selection, peek and expansion from useSelection, usePeek and useExpansion, and spread getListProps() on List. Render each row in its own component: spread useListRow(list, value)'s rowProps on ListRow, linkProps on ListRowLink and peekTriggerProps on ListRowPeek, and useSelectionCheckbox(selection, [value]) on ListRowSelect. Spread useListGroup(list, value, values)'s groupProps on ListGroup and triggerProps on ListGroupTrigger, and useListPeek(list) on ListPeek. Pass useList selectableValues, every value it can select, for Control+A or Meta+A to select them. Leave a state out to leave its keys out; replace any key through keys, such as keys: { select: [\"X\"] }. Playground: https://design-system.wpei.me/playground/hooks/use-list",
       "meta": {
         "critiqued": null
       }

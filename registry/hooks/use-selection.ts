@@ -2,9 +2,13 @@ import * as React from "react"
 import { matchesKey } from "@/hooks/use-key-bindings"
 import { type Subscribable, useControllableStore, useStoreValue } from "@/hooks/use-store"
 
-/** The keys the design rules give selection: X or Shift+Space toggles, Esc clears. */
+/**
+ * The keys the design rules give selection: X or Shift+Space toggles, Control+A or Meta+A selects
+ * all, Esc clears.
+ */
 export const selectionKeys = {
   toggle: ["X", "Shift+Space"],
+  selectAll: ["Control+A", "Meta+A"],
   clear: ["Escape"],
 } as const
 

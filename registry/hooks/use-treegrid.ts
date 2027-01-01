@@ -35,7 +35,7 @@ export const treegridKeys = {
   activate: ["Enter"],
   peek: peekKeys.toggle,
   select: selectionKeys.toggle,
-  selectAll: ["Control+A", "Meta+A"],
+  selectAll: selectionKeys.selectAll,
   scrollStart: ["Shift+ArrowLeft"],
   scrollEnd: ["Shift+ArrowRight"],
   close: peekKeys.close,

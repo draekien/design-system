@@ -5,7 +5,8 @@ export type KeyBinding = {
   /**
    * Shortcuts in `aria-keyshortcuts` syntax, such as `"X"`, `"Shift+Space"` or `"ArrowDown"`. A
    * single character, such as `"X"` or `"?"`, matches with or without Shift unless the shortcut
-   * names Shift.
+   * names Shift, except a letter with Control or Meta, such as `"Control+A"`, which matches only
+   * without Shift.
    */
   keys: ReadonlyArray<string>
   run: (event: React.KeyboardEvent<HTMLElement>) => void
@@ -34,7 +35,9 @@ export function matchesKey(event: KeyPress, shortcut: string): boolean {
   ) {
     return false
   }
-  return (isCharacter && !modifiers.has("Shift")) || event.shiftKey === modifiers.has("Shift")
+  const isCommand = /\p{L}/u.test(key) && (modifiers.has("Control") || modifiers.has("Meta"))
+  const isShiftOptional = isCharacter && !isCommand && !modifiers.has("Shift")
+  return isShiftOptional || event.shiftKey === modifiers.has("Shift")
 }
 
 /**
