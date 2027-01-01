@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react"
 import * as React from "react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { TabsLink, TabsNav } from "@/components/tabs.tsx"
+import { TabLabel, TabsLink, TabsNav } from "@/components/tabs.tsx"
 import { useTabIndicator } from "@/hooks/use-tab-indicator.ts"
 
 const pages = ["Overview", "Code", "Changelog"] as const
@@ -12,7 +12,7 @@ function Sections({ open }: { open: (typeof pages)[number] | null }) {
     <TabsNav aria-label="Sections" {...indicator}>
       {pages.map((page) => (
         <TabsLink key={page} href={`/${page}`} aria-current={page === open ? "page" : undefined}>
-          {page}
+          <TabLabel>{page}</TabLabel>
         </TabsLink>
       ))}
     </TabsNav>
@@ -73,6 +73,23 @@ describe("useTabIndicator", () => {
     expect(left()).toBe("100px")
     expect(indicator().style.getPropertyValue("--active-tab-width")).toBe("80px")
     expect(indicator().style.getPropertyValue("--active-tab-height")).toBe("32px")
+  })
+
+  it("places it in the link's own pixels while a parent is scaled", () => {
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(600)
+
+    render(<Sections open="Code" />)
+
+    expect(left()).toBe("200px")
+    expect(indicator().style.getPropertyValue("--active-tab-width")).toBe("160px")
+  })
+
+  it("places it exactly when the row's width is not a whole number of pixels", () => {
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(299.5)
+
+    render(<Sections open="Code" />)
+
+    expect(left()).toBe("100px")
   })
 
   it("moves it when another link opens, without rendering again", async () => {

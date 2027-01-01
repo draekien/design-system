@@ -224,14 +224,14 @@ components:
   switch-checked:
     backgroundColor: "{colors.signal-orange}"
     textColor: "{colors.sheet}"
-  tabs-tab:
+  tab-item:
     backgroundColor: "transparent"
     textColor: "{colors.muted-ink}"
     typography: "{typography.body}"
     rounded: "{rounded.sm}"
     padding: "0 12px"
     height: "32px"
-  tabs-tab-open:
+  tab-item-open:
     backgroundColor: "{colors.button-grey}"
     textColor: "{colors.ink}"
   toast:
@@ -523,7 +523,7 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Placement:** at the right end of a settings row, in `CardAside`, or after a record's title; never in a table.
 
 ### Tabs
-- **Style:** views of one subject, one open at a time, in a row or a column with no gap between tabs. A tab is 32px high with `{rounded.sm}` corners and 12px sides (10px beside a leading icon), 14px medium Muted Ink text and a 16px icon; a tab with only an icon is a 32px square with the icon centred, its name in a tooltip. A count follows the text by 12px in regular weight and sits at the right edge of a column. A tab is 44px high on a coarse pointer.
+- **Style:** views of one subject, one open at a time, in a row or a column with no gap between tabs. A tab is 32px high with `{rounded.sm}` corners and 12px sides (10px beside a leading icon), 14px medium Muted Ink text in `TabLabel` and a 16px icon in `TabMedia`; a tab with only an icon is a 32px square with the icon centred, its name in a tooltip. A count, in `TabAddon`, follows the text by 12px in regular weight and sits at the right edge of a column. A tab is 44px high on a coarse pointer.
 - **Open tab:** Ink text on a filled secondary button's lit surface in Button Grey, and a 3px Signal Ring bar 4px from the fill, its two corners nearest the fill rounded: below the fill in a row, left of it in a column. The fill carries the state too, so the bar is never the only mark. A Hairline track runs under the bar along the whole list; `track={false}` removes it.
 - **Motion:** the fill and bar slide together to the tab that opens over `--transition-duration-slide` (300ms) with `--ease-spring` (a spring with 4.5% overshoot), by `translate` alone. They draw in place on first paint and move at once under reduced motion.
 - **States:** hover turns a closed tab's text Ink and lays Ink at 4% under it; a press draws as a secondary button's does. The open tab and a disabled tab draw neither. A tab opens when the pointer is released on it, and as arrow keys reach it unless `activateOnFocus={false}`. Focus draws a 2px Signal Ring inside the tab, so a scrolling row does not cut it. Disabled draws the text and icon at 50% opacity and keeps the focus ring at full strength.

@@ -1,4 +1,4 @@
-import { TabsCount, TabsTab } from "@/components/tabs.tsx"
+import { TabAddon, TabItem, TabLabel } from "@/components/tabs.tsx"
 import type { Guidelines } from "../guideline.ts"
 import { FileIcon, InvoiceIcon, SettingsIcon } from "./tabs-icons.specifications.tsx"
 import { Strip, Views } from "./tabs-parts.specifications.tsx"
@@ -47,16 +47,16 @@ export const tabsGuidelines: Guidelines = [
         caption: "Every tab has an icon, so the labels line up as one set.",
         Specimen: () => (
           <Strip>
-            <TabsTab value="invoices">
+            <TabItem value="invoices">
               <InvoiceIcon />
-              Invoices
-              <TabsCount>12</TabsCount>
-            </TabsTab>
-            <TabsTab value="files">
+              <TabLabel>Invoices</TabLabel>
+              <TabAddon>12</TabAddon>
+            </TabItem>
+            <TabItem value="files">
               <FileIcon />
-              Files
-              <TabsCount>3</TabsCount>
-            </TabsTab>
+              <TabLabel>Files</TabLabel>
+              <TabAddon>3</TabAddon>
+            </TabItem>
           </Strip>
         ),
       },
@@ -65,8 +65,12 @@ export const tabsGuidelines: Guidelines = [
         caption: "A sentence is slow to compare with the tab beside it.",
         Specimen: () => (
           <Strip>
-            <TabsTab value="invoices">See all of your invoices</TabsTab>
-            <TabsTab value="files">Files</TabsTab>
+            <TabItem value="invoices">
+              <TabLabel>See all of your invoices</TabLabel>
+            </TabItem>
+            <TabItem value="files">
+              <TabLabel>Files</TabLabel>
+            </TabItem>
           </Strip>
         ),
       },
@@ -75,12 +79,12 @@ export const tabsGuidelines: Guidelines = [
         caption: "Use icons alone only for symbols people already know. Each one needs a label.",
         Specimen: () => (
           <Strip>
-            <TabsTab value="invoices" label="Invoices">
+            <TabItem value="invoices" label="Invoices">
               <InvoiceIcon />
-            </TabsTab>
-            <TabsTab value="settings" label="Settings">
+            </TabItem>
+            <TabItem value="settings" label="Settings">
               <SettingsIcon />
-            </TabsTab>
+            </TabItem>
           </Strip>
         ),
       },
@@ -97,18 +101,18 @@ export const tabsGuidelines: Guidelines = [
         caption: "A column lines up long labels and their counts.",
         Specimen: () => (
           <Strip orientation="vertical">
-            <TabsTab value="invoices">
-              Invoices and credits
-              <TabsCount>12</TabsCount>
-            </TabsTab>
-            <TabsTab value="files">
-              Contracts
-              <TabsCount>3</TabsCount>
-            </TabsTab>
-            <TabsTab value="contacts">
-              Contacts
-              <TabsCount>4</TabsCount>
-            </TabsTab>
+            <TabItem value="invoices">
+              <TabLabel>Invoices and credits</TabLabel>
+              <TabAddon>12</TabAddon>
+            </TabItem>
+            <TabItem value="files">
+              <TabLabel>Contracts</TabLabel>
+              <TabAddon>3</TabAddon>
+            </TabItem>
+            <TabItem value="contacts">
+              <TabLabel>Contacts</TabLabel>
+              <TabAddon>4</TabAddon>
+            </TabItem>
           </Strip>
         ),
       },

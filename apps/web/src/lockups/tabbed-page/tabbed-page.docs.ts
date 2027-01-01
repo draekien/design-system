@@ -12,18 +12,18 @@ const sources = import.meta.glob<string>("./tabbed-page.{links,nested}.example.t
 export const tabbedPageDocs: LockupDocs = {
   kind: "lockup",
   usage: {
-    imports: `import { Tabs, TabsCount, TabsList, TabsPanel, TabsTab } from "@/components/tabs"`,
+    imports: `import { TabAddon, TabContent, TabGroup, TabItem, TabLabel, Tabs } from "@/components/tabs"`,
     code: `<h1 id="title">Button</h1>
 <Tabs defaultValue="overview">
-  <TabsList aria-labelledby="title">
-    <TabsTab value="overview">Overview</TabsTab>
-    <TabsTab value="changelog">
-      Changelog
-      <TabsCount>4</TabsCount>
-    </TabsTab>
-  </TabsList>
-  <TabsPanel value="overview">…</TabsPanel>
-  <TabsPanel value="changelog">…</TabsPanel>
+  <TabGroup aria-labelledby="title">
+    <TabItem value="overview"><TabLabel>Overview</TabLabel></TabItem>
+    <TabItem value="changelog">
+      <TabLabel>Changelog</TabLabel>
+      <TabAddon>4</TabAddon>
+    </TabItem>
+  </TabGroup>
+  <TabContent value="overview">…</TabContent>
+  <TabContent value="changelog">…</TabContent>
 </Tabs>`,
     description:
       "Name the list by the page's title. Give each view content no other view repeats. When each view has its own address, use TabsNav and TabsLink instead.",

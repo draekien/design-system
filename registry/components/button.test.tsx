@@ -641,6 +641,17 @@ describe("press feedback", () => {
     expect(release).toHaveBeenCalledOnce()
   })
 
+  it("lets go of a touch on an inline button and draws no press on it", () => {
+    const button = renderButton({ variant: "inline" })
+    const release = vi.fn()
+    Object.assign(button, { hasPointerCapture: () => true, releasePointerCapture: release })
+
+    pressAt(button, 10, 20)
+
+    expect(release).toHaveBeenCalledOnce()
+    expect(button.hasAttribute("data-press")).toBe(false)
+  })
+
   it("draws no lit surface on an inline button that is asking", () => {
     render(
       <Button variant="inline" confirmation={{ ...hold, kind: "press", isAsking: true }}>

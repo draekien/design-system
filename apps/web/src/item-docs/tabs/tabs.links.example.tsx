@@ -1,5 +1,5 @@
 import * as React from "react"
-import { TabsLink, TabsNav } from "@/components/tabs.tsx"
+import { TabLabel, TabsLink, TabsNav } from "@/components/tabs.tsx"
 import { useTabIndicator } from "@/hooks/use-tab-indicator.ts"
 
 const pages = ["Details", "Payments", "History"] as const
@@ -19,7 +19,7 @@ export function TabsLinks(): React.ReactElement {
             setOpen(page)
           }}
         >
-          {page}
+          <TabLabel>{page}</TabLabel>
         </TabsLink>
       ))}
     </TabsNav>

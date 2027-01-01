@@ -1,7 +1,15 @@
 import { Notification03Icon, UserIcon, Wallet01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
-import { Tabs, TabsCount, TabsList, TabsPanel, TabsTab } from "@/components/tabs.tsx"
+import {
+  TabAddon,
+  TabContent,
+  TabGroup,
+  TabItem,
+  TabLabel,
+  TabMedia,
+  Tabs,
+} from "@/components/tabs.tsx"
 
 const narrow = "(width < 40rem)"
 
@@ -23,25 +31,31 @@ export function TabsVertical(): React.ReactElement {
       orientation={isNarrow ? "horizontal" : "vertical"}
       className="w-full max-w-lg"
     >
-      <TabsList aria-label="Account settings" className={isNarrow ? undefined : "w-44"}>
-        <TabsTab value="profile">
-          <HugeiconsIcon icon={UserIcon} data-icon="inline-start" aria-hidden="true" />
-          Profile
-        </TabsTab>
-        <TabsTab value="billing">
-          <HugeiconsIcon icon={Wallet01Icon} data-icon="inline-start" aria-hidden="true" />
-          Billing
-          <TabsCount>2</TabsCount>
-        </TabsTab>
-        <TabsTab value="alerts">
-          <HugeiconsIcon icon={Notification03Icon} data-icon="inline-start" aria-hidden="true" />
-          Alerts
-          <TabsCount>14</TabsCount>
-        </TabsTab>
-      </TabsList>
-      <TabsPanel value="profile">Your name, picture and time zone.</TabsPanel>
-      <TabsPanel value="billing">2 cards, and the address on each invoice.</TabsPanel>
-      <TabsPanel value="alerts">14 alerts, sent by email at 9 am.</TabsPanel>
+      <TabGroup aria-label="Account settings" className={isNarrow ? undefined : "w-44"}>
+        <TabItem value="profile">
+          <TabMedia>
+            <HugeiconsIcon icon={UserIcon} />
+          </TabMedia>
+          <TabLabel>Profile</TabLabel>
+        </TabItem>
+        <TabItem value="billing">
+          <TabMedia>
+            <HugeiconsIcon icon={Wallet01Icon} />
+          </TabMedia>
+          <TabLabel>Billing</TabLabel>
+          <TabAddon>2</TabAddon>
+        </TabItem>
+        <TabItem value="alerts">
+          <TabMedia>
+            <HugeiconsIcon icon={Notification03Icon} />
+          </TabMedia>
+          <TabLabel>Alerts</TabLabel>
+          <TabAddon>14</TabAddon>
+        </TabItem>
+      </TabGroup>
+      <TabContent value="profile">Your name, picture and time zone.</TabContent>
+      <TabContent value="billing">2 cards, and the address on each invoice.</TabContent>
+      <TabContent value="alerts">14 alerts, sent by email at 9 am.</TabContent>
     </Tabs>
   )
 }

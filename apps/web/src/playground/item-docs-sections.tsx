@@ -11,7 +11,7 @@ import {
   TableRow,
 } from "@workspace/registry/components/table.tsx"
 import * as React from "react"
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/tabs.tsx"
+import { TabContent, TabGroup, TabItem, TabLabel, Tabs } from "@/components/tabs.tsx"
 import { cn } from "@/lib/cn.ts"
 import {
   type ApiFunction,
@@ -187,17 +187,17 @@ export function ExampleList({
       {heading === undefined ? null : (
         <div className="self-end lg:col-start-1 lg:row-start-1">{heading}</div>
       )}
-      <TabsList
+      <TabGroup
         key={isRow ? "row" : "column"}
         aria-label="Examples"
         className="max-lg:data-[orientation=vertical]:invisible max-lg:data-[orientation=vertical]:h-9.75 max-lg:data-[orientation=vertical]:pointer-coarse:h-12.75 lg:col-start-1 lg:row-start-2 lg:max-h-[75dvh] lg:self-start lg:overflow-y-auto"
       >
         {examples.map((example) => (
-          <TabsTab key={example.name} value={example.name}>
-            {example.title}
-          </TabsTab>
+          <TabItem key={example.name} value={example.name}>
+            <TabLabel>{example.title}</TabLabel>
+          </TabItem>
         ))}
-      </TabsList>
+      </TabGroup>
       <p
         id={descriptionId}
         className="max-w-lg self-end text-pretty text-muted-foreground text-sm lg:col-start-2 lg:row-start-1"
@@ -206,7 +206,7 @@ export function ExampleList({
       </p>
       <div className="min-w-0 lg:col-start-2 lg:row-start-2">
         {examples.map((example) => (
-          <TabsPanel
+          <TabContent
             key={example.name}
             value={example.name}
             keepMounted
@@ -214,7 +214,7 @@ export function ExampleList({
             className="rounded-xl"
           >
             {opened.has(example.name) ? <ExampleFrame example={example} /> : null}
-          </TabsPanel>
+          </TabContent>
         ))}
       </div>
     </Tabs>

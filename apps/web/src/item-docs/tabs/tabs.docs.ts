@@ -1,13 +1,15 @@
 import type { Tabs as BaseTabs } from "@base-ui/react/tabs"
 import type * as React from "react"
 import type {
+  TabAddon,
+  TabContent,
+  TabGroup,
+  TabItem,
+  TabLabel,
+  TabMedia,
   Tabs,
-  TabsCount,
   TabsLink,
-  TabsList,
   TabsNav,
-  TabsPanel,
-  TabsTab,
 } from "@/components/tabs.tsx"
 import { type ApiTable, type ComponentDocs, renderProp, requireSource } from "../item-docs.ts"
 import { TabsContents } from "./tabs.contents.example.tsx"
@@ -27,6 +29,12 @@ const trackProp = { type: "boolean", required: false, default: "true" } as const
 
 const iconOnlyLabel = { type: "string", required: false, default: null } as const
 
+const tabParts: ComponentDocs["composition"]["children"] = [
+  { name: "TabMedia", item: null, children: [] },
+  { name: "TabLabel", item: null, children: [] },
+  { name: "TabAddon", item: null, children: [] },
+]
+
 export const tabsDocs: ComponentDocs = {
   kind: "component",
   summary: [
@@ -37,43 +45,37 @@ export const tabsDocs: ComponentDocs = {
     { term: "Links", detail: "TabsNav and TabsLink, for views that have their own addresses" },
   ],
   usage: {
-    imports: `import {
-  Tabs,
-  TabsCount,
-  TabsList,
-  TabsPanel,
-  TabsTab,
-} from "@/components/tabs"`,
+    imports: `import { TabAddon, TabContent, TabGroup, TabItem, TabLabel, Tabs } from "@/components/tabs"`,
     code: `<Tabs defaultValue="invoices">
-  <TabsList aria-label="Supplier">
-    <TabsTab value="invoices">
-      Invoices
-      <TabsCount>12</TabsCount>
-    </TabsTab>
-    <TabsTab value="files">Files</TabsTab>
-  </TabsList>
-  <TabsPanel value="invoices">…</TabsPanel>
-  <TabsPanel value="files">…</TabsPanel>
+  <TabGroup aria-label="Supplier">
+    <TabItem value="invoices">
+      <TabLabel>Invoices</TabLabel>
+      <TabAddon>12</TabAddon>
+    </TabItem>
+    <TabItem value="files"><TabLabel>Files</TabLabel></TabItem>
+  </TabGroup>
+  <TabContent value="invoices">…</TabContent>
+  <TabContent value="files">…</TabContent>
 </Tabs>`,
     description:
-      'Mark an icon before text data-icon="inline-start". Pass label to a tab that holds only an icon. Set orientation to vertical for a column, and back to horizontal where the page is too narrow for one.',
+      "Put the icon in TabMedia, the text in TabLabel and a count in TabAddon. Pass label to a TabItem that holds only an icon. Set orientation to vertical for a column, and back to horizontal where the page is too narrow for one.",
   },
   composition: {
     name: "Tabs",
     item: null,
     children: [
       {
-        name: "TabsList",
+        name: "TabGroup",
         item: null,
         children: [
           {
-            name: "TabsTab",
+            name: "TabItem",
             item: null,
-            children: [{ name: "TabsCount", item: null, children: [] }],
+            children: tabParts,
           },
         ],
       },
-      { name: "TabsPanel", item: null, children: [] },
+      { name: "TabContent", item: null, children: [] },
     ],
   },
   alsoComposes: [
@@ -84,7 +86,7 @@ export const tabsDocs: ComponentDocs = {
         {
           name: "TabsLink",
           item: null,
-          children: [{ name: "TabsCount", item: null, children: [] }],
+          children: tabParts,
         },
       ],
     },
@@ -128,31 +130,43 @@ export const tabsDocs: ComponentDocs = {
     },
     {
       kind: "part",
-      name: "TabsList",
+      name: "TabGroup",
       spreads: { label: "Base UI Tabs.List", href: reference },
       props: {
         track: trackProp,
-      } satisfies ApiTable<typeof TabsList, typeof BaseTabs.List>,
+      } satisfies ApiTable<typeof TabGroup, typeof BaseTabs.List>,
     },
     {
       kind: "part",
-      name: "TabsTab",
+      name: "TabItem",
       spreads: { label: "Base UI Tabs.Tab", href: reference },
       props: {
         label: iconOnlyLabel,
-      } satisfies ApiTable<typeof TabsTab, React.ComponentType<BaseTabs.Tab.Props>>,
+      } satisfies ApiTable<typeof TabItem, React.ComponentType<BaseTabs.Tab.Props>>,
     },
     {
       kind: "part",
-      name: "TabsPanel",
+      name: "TabContent",
       spreads: { label: "Base UI Tabs.Panel", href: reference },
-      props: {} satisfies ApiTable<typeof TabsPanel, typeof BaseTabs.Panel>,
+      props: {} satisfies ApiTable<typeof TabContent, typeof BaseTabs.Panel>,
     },
     {
       kind: "part",
-      name: "TabsCount",
+      name: "TabMedia",
       spreads: { label: "<span>", href: null },
-      props: { render: renderProp } satisfies ApiTable<typeof TabsCount, "span">,
+      props: { render: renderProp } satisfies ApiTable<typeof TabMedia, "span">,
+    },
+    {
+      kind: "part",
+      name: "TabLabel",
+      spreads: { label: "<span>", href: null },
+      props: { render: renderProp } satisfies ApiTable<typeof TabLabel, "span">,
+    },
+    {
+      kind: "part",
+      name: "TabAddon",
+      spreads: { label: "<span>", href: null },
+      props: { render: renderProp } satisfies ApiTable<typeof TabAddon, "span">,
     },
     {
       kind: "part",

@@ -26,12 +26,21 @@ const tabClass = cn(
   "pointer-coarse:min-h-hit-coarse pointer-coarse:min-w-hit-coarse [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0"
 )
 
-const labelledClass = cn(tabClass, "px-3 has-data-[icon=inline-start]:ps-2.5")
+const labelledClass = cn(tabClass, "px-3 has-data-[slot=tab-media]:ps-2.5")
 
 const iconOnlyClass = cn(tabClass, "w-8 pointer-coarse:w-hit-coarse")
 
 function tabLook(label: string | undefined): string {
   return label === undefined ? labelledClass : iconOnlyClass
+}
+
+function classIn<TState>(
+  base: string,
+  className: string | ((state: TState) => string | undefined) | undefined
+): string | ((state: TState) => string) {
+  return typeof className === "function"
+    ? (state) => cn(base, className(state))
+    : cn(base, className)
 }
 
 const pressLayer = <span data-slot="press-layer" aria-hidden="true" />
@@ -54,7 +63,7 @@ function isFocusWithoutArrowKey(event: Event): boolean {
   if (!(event instanceof FocusEvent && event.target instanceof HTMLElement)) {
     return false
   }
-  const tab = event.target.closest<HTMLElement>("[data-slot=tabs-tab]")
+  const tab = event.target.closest<HTMLElement>("[data-slot=tab-item]")
   const isFromList =
     event.relatedTarget instanceof Node &&
     tab?.closest("[role=tablist]")?.contains(event.relatedTarget) === true
@@ -71,7 +80,7 @@ export function Tabs({ className, onValueChange, ...props }: TabsProps): React.R
   return (
     <BaseTabs.Root
       data-slot="tabs"
-      className={cn(
+      className={classIn(
         "flex min-w-0 flex-col gap-section data-[orientation=vertical]:flex-row",
         className
       )}
@@ -92,8 +101,8 @@ type Track = {
   track?: boolean | undefined
 }
 
-/** Props for {@link TabsList}. */
-export type TabsListProps = Omit<BaseTabs.List.Props, "aria-label" | "aria-labelledby"> &
+/** Props for {@link TabGroup}. */
+export type TabGroupProps = Omit<BaseTabs.List.Props, "aria-label" | "aria-labelledby"> &
   Naming &
   Track
 
@@ -101,21 +110,22 @@ export type TabsListProps = Omit<BaseTabs.List.Props, "aria-label" | "aria-label
  * The tabs, as one tab stop. Arrow keys move between them and open each one they reach; set
  * `activateOnFocus={false}` when a view takes time to load, so Enter or Space opens it. A
  * horizontal list wider than its space scrolls sideways and fades at the edge that hides tabs; on a
- * surface other than the page, set `--tabs-surface` to its colour so the fade matches.
+ * surface other than the page, set `--tabs-surface` to its colour so the fade matches. Put space
+ * around it with a margin or on its parent: padding on it moves the fill and bar off the open tab.
  */
-export function TabsList({
+export function TabGroup({
   track = true,
   activateOnFocus = true,
   className,
   children,
   ...props
-}: TabsListProps): React.ReactElement {
+}: TabGroupProps): React.ReactElement {
   return (
     <BaseTabs.List
-      data-slot="tabs-list"
+      data-slot="tab-group"
       data-track={track ? "" : undefined}
       activateOnFocus={activateOnFocus}
-      className={cn(listClass, className)}
+      className={classIn(listClass, className)}
       {...props}
     >
       <div data-slot="tabs-track" className={trackClass}>
@@ -131,27 +141,26 @@ type IconOnly = {
   label?: string | undefined
 }
 
-/** Props for {@link TabsTab}. */
-export type TabsTabProps = Omit<BaseTabs.Tab.Props, "aria-label"> & IconOnly
+/** Props for {@link TabItem}. */
+export type TabItemProps = Omit<BaseTabs.Tab.Props, "aria-label"> & IconOnly
 
 /**
- * Opens the panel with the same `value`. Holds text, an icon before it marked
- * `data-icon="inline-start"`, and a {@link TabsCount} after it; or only an icon, with `label`.
+ * Opens the {@link TabContent} with the same `value`. Holds a {@link TabLabel}, with a
+ * {@link TabMedia} before it and a {@link TabAddon} after it where they help; or only a
+ * {@link TabMedia}, with `label`.
  */
-export function TabsTab({
+export function TabItem({
   label,
   className,
   children,
   ...props
-}: TabsTabProps): React.ReactElement {
+}: TabItemProps): React.ReactElement {
   const tab = (
     <BaseTabs.Tab
       {...mergeProps<typeof BaseTabs.Tab>({ ...pressFeedback, value: props.value }, props)}
-      data-slot="tabs-tab"
+      data-slot="tab-item"
       aria-label={label}
-      className={(state) =>
-        cn(tabLook(label), typeof className === "function" ? className(state) : className)
-      }
+      className={classIn(tabLook(label), className)}
     >
       {pressLayer}
       {children}
@@ -175,18 +184,18 @@ function Named({
   )
 }
 
-/** Props for {@link TabsPanel}. */
-export type TabsPanelProps = BaseTabs.Panel.Props
+/** Props for {@link TabContent}. */
+export type TabContentProps = BaseTabs.Panel.Props
 
 /**
  * The view that the tab with the same `value` opens. It unmounts while closed; set `keepMounted`
  * to keep its state, such as a part-filled form.
  */
-export function TabsPanel({ className, ...props }: TabsPanelProps): React.ReactElement {
+export function TabContent({ className, ...props }: TabContentProps): React.ReactElement {
   return (
     <BaseTabs.Panel
-      data-slot="tabs-panel"
-      className={cn(
+      data-slot="tab-content"
+      className={classIn(
         "min-w-0 flex-1 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         className
       )}
@@ -195,24 +204,57 @@ export function TabsPanel({ className, ...props }: TabsPanelProps): React.ReactE
   )
 }
 
-/**
- * How many things the tab's view holds, after the tab's text and at the far edge of a vertical tab.
- * It shows the short form of any part with `data-abbreviation`, such as `Figure`'s `128K`, while
- * screen readers read the long form. Add the count's unit for screen readers in an `sr-only` span.
- */
-export function TabsCount({
+/** One icon, before the {@link TabLabel} or alone. It is hidden from screen readers: the label names the tab. */
+export function TabMedia({
   render,
   className,
   ...props
 }: useRender.ComponentProps<"span">): React.ReactElement {
-  const count = useRender({
+  return useRender({
     defaultTagName: "span",
     render,
-    state: { slot: "tabs-count" },
+    state: { slot: "tab-media" },
+    props: mergeProps<"span">(
+      {
+        "aria-hidden": true,
+        className: cn("flex shrink-0 items-center justify-center", className),
+      },
+      props
+    ),
+  })
+}
+
+/** The view's name in words, such as "Invoices". */
+export function TabLabel({
+  render,
+  ...props
+}: useRender.ComponentProps<"span">): React.ReactElement {
+  return useRender({
+    defaultTagName: "span",
+    render,
+    state: { slot: "tab-label" },
+    props,
+  })
+}
+
+/**
+ * Content after a tab's {@link TabLabel}, such as how many things its view holds, at the far edge
+ * of a vertical tab. It shows the short form of any part with `data-abbreviation`, such as `Figure`'s `128K`, while
+ * screen readers read the long form. Add the count's unit for screen readers in an `sr-only` span.
+ */
+export function TabAddon({
+  render,
+  className,
+  ...props
+}: useRender.ComponentProps<"span">): React.ReactElement {
+  const addon = useRender({
+    defaultTagName: "span",
+    render,
+    state: { slot: "tab-addon" },
     props: mergeProps<"span">(
       {
         className: cn(
-          "inline-flex items-center font-normal tabular-nums",
+          "inline-flex items-center gap-1 font-normal tabular-nums",
           "**:data-[abbreviation=long]:sr-only **:data-[abbreviation=short]:inline",
           className
         ),
@@ -220,7 +262,7 @@ export function TabsCount({
       props
     ),
   })
-  return <> {count}</>
+  return <> {addon}</>
 }
 
 /** Props for {@link TabsNav}. */
@@ -233,7 +275,7 @@ export type TabsNavProps = Omit<useRender.ComponentProps<"nav">, "aria-label" | 
 
 /**
  * Tabs whose views each have their own address: a `<nav>` of links that looks like
- * {@link TabsList}, with no tab roles and a tab stop on each link. Spread `useTabIndicator` on it
+ * {@link TabGroup}, with no tab roles and a tab stop on each link. Spread `useTabIndicator` on it
  * so the fill and bar slide to the page that opens; without it they move at once.
  */
 export function TabsNav({
@@ -269,7 +311,7 @@ export function TabsNav({
 export type TabsLinkProps = Omit<useRender.ComponentProps<"a">, "aria-label"> & IconOnly
 
 /**
- * A link to one view, which holds what a {@link TabsTab} holds. Set `aria-current="page"` on the
+ * A link to one view, which holds what a {@link TabItem} holds. Set `aria-current="page"` on the
  * link to the page that is open; a router's link passed as `render` may set it for you.
  */
 export function TabsLink({
@@ -282,7 +324,7 @@ export function TabsLink({
   const link = useRender({
     defaultTagName: "a",
     render,
-    state: { slot: "tabs-tab" },
+    state: { slot: "tab-item" },
     props: {
       ...mergeProps<"a">(
         {

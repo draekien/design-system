@@ -36,9 +36,10 @@ function withControlProps<TState>(
   if (!React.isValidElement<{ type?: string; disabled?: boolean }>(element)) {
     return element
   }
+  const type = element.props.type ?? (element.type === "button" ? "button" : undefined)
   return React.cloneElement(element, {
     disabled: element.props.disabled ?? disabled,
-    type: element.props.type ?? (element.type === "button" ? "button" : undefined),
+    ...(type === undefined ? {} : { type }),
   })
 }
 

@@ -76,6 +76,16 @@ function pointIn(control: HTMLElement, event: React.PointerEvent): { x: number; 
 }
 
 /**
+ * Lets go of a touch or pen on `onPointerDown`, so that lifting it off the control does not press
+ * it. {@link pressFeedback} does this already; use it alone on a control that draws no press.
+ */
+export function releasePointer(event: React.PointerEvent<HTMLElement>): void {
+  if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+    event.currentTarget.releasePointerCapture(event.pointerId)
+  }
+}
+
+/**
  * Props that draw a press on the control they are spread on: an inset shadow that deepens towards
  * the pointer, and a disk that grows from it in a `<span data-slot="press-layer" aria-hidden="true">`
  * that is a direct child of the control. Enter and Space press it from the middle. They run no
@@ -91,9 +101,7 @@ export const pressFeedback = {
       return
     }
     const control = event.currentTarget
-    if (control.hasPointerCapture?.(event.pointerId)) {
-      control.releasePointerCapture(event.pointerId)
-    }
+    releasePointer(event)
     control.dataset.held = ""
     onNextRelease(control, ["pointerup", "pointercancel"], () => {
       delete control.dataset.held

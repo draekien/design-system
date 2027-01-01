@@ -1931,7 +1931,7 @@ it("draws tabs 32px high with a 3px bar 4px from the fill, in a row and in a col
         }
         return element.getBoundingClientRect()
       }
-      const tab = box("[data-slot=tabs-tab]")
+      const tab = box("[data-slot=tab-item]")
       const fill = box("[data-slot=tabs-fill]")
       const bar = box("[data-slot=tabs-bar]")
       return {
@@ -2045,12 +2045,14 @@ it("moves no part of a tabbed page when its content loads", async ({ page }) => 
   await page.setViewportSize({ width: 1280, height: 900 })
   const boxes = async (state: string) => {
     await page.goto(`/canvas/lockups/tabbed-page?state=${state}`, { waitUntil: "networkidle" })
-    return await page.locator("[data-slot=tabs-tab], [data-slot=tabs-panel]").evaluateAll((parts) =>
-      parts.map((part) => {
-        const { x, y, width, height } = part.getBoundingClientRect()
-        return [x, y, width, height].map(Math.round)
-      })
-    )
+    return await page
+      .locator("[data-slot=tab-item], [data-slot=tab-content]")
+      .evaluateAll((parts) =>
+        parts.map((part) => {
+          const { x, y, width, height } = part.getBoundingClientRect()
+          return [x, y, width, height].map(Math.round)
+        })
+      )
   }
 
   const loading = await boxes("loading")
@@ -2101,6 +2103,27 @@ it("draws the fill beside every tab of a vertical list taller than its space", a
   expect(below).toBeLessThanOrEqual(1)
 })
 
+it("fades the left edge, where tabs are hidden, in a right-to-left page", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto("/canvas/lockups/tabbed-page", { waitUntil: "networkidle" })
+  await page.evaluate(() => {
+    document.documentElement.dir = "rtl"
+  })
+  const list = page.getByRole("tablist").first()
+  const fades = () =>
+    list.evaluate((row) =>
+      ["::before", "::after"].map((edge) => {
+        const { opacity, left, backgroundImage } = getComputedStyle(row, edge)
+        return [Number(opacity), left, backgroundImage.includes("to left") ? "left" : "right"]
+      })
+    )
+
+  await expect.poll(fades).toEqual([
+    [0, "auto", "left"],
+    [1, "0px", "right"],
+  ])
+})
+
 it("leaves no press disk on a tab pressed while it is open", async ({ page }) => {
   await page.goto("/canvas/lockups/tabbed-page", { waitUntil: "networkidle" })
   const overview = page.getByRole("tab", { name: "Overview" })
@@ -2113,7 +2136,7 @@ it("leaves no press disk on a tab pressed while it is open", async ({ page }) =>
 
 it("keeps a disabled tab's focus ring at full strength", async ({ page }) => {
   await page.goto("/canvas/lockups/tabbed-page?view=states", { waitUntil: "networkidle" })
-  const disabled = page.locator("[data-slot=tabs-tab][data-disabled]").first()
+  const disabled = page.locator("[data-slot=tab-item][data-disabled]").first()
 
   await disabled.focus()
 

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router"
 import * as React from "react"
-import { TabsLink, TabsNav } from "@/components/tabs.tsx"
+import { TabLabel, TabsLink, TabsNav } from "@/components/tabs.tsx"
 import { useTabIndicator } from "@/hooks/use-tab-indicator.ts"
 import { requireItemDocs } from "../item-docs/docs-index.ts"
 import { apiEntryId, type ItemDocs } from "../item-docs/item-docs.ts"
@@ -53,7 +53,7 @@ export function ComponentHeader({ item }: { item: RegistryItem }): React.ReactEl
             />
           }
         >
-          Overview
+          <TabLabel>Overview</TabLabel>
         </TabsLink>
         {componentSections(item.name).map((section) => (
           <TabsLink
@@ -65,7 +65,7 @@ export function ComponentHeader({ item }: { item: RegistryItem }): React.ReactEl
               />
             }
           >
-            {sectionLabel[section]}
+            <TabLabel>{sectionLabel[section]}</TabLabel>
           </TabsLink>
         ))}
       </TabsNav>

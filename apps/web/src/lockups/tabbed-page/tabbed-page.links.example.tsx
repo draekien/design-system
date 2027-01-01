@@ -1,6 +1,6 @@
 import * as React from "react"
 import { RelativeTime } from "@/components/relative-time.tsx"
-import { TabsCount, TabsLink, TabsNav } from "@/components/tabs.tsx"
+import { TabAddon, TabLabel, TabsLink, TabsNav } from "@/components/tabs.tsx"
 import { useTabIndicator } from "@/hooks/use-tab-indicator.ts"
 
 const pages = ["Details", "Payments"] as const
@@ -26,8 +26,8 @@ export function TabbedPageLinks(): React.ReactElement {
                 setOpen(page)
               }}
             >
-              {page}
-              {page === "Payments" ? <TabsCount>2</TabsCount> : null}
+              <TabLabel>{page}</TabLabel>
+              {page === "Payments" ? <TabAddon>2</TabAddon> : null}
             </TabsLink>
           ))}
         </TabsNav>

@@ -1,4 +1,4 @@
-import { TabsCount, TabsLink, TabsNav, TabsTab } from "@/components/tabs.tsx"
+import { TabAddon, TabItem, TabLabel, TabsLink, TabsNav } from "@/components/tabs.tsx"
 import type { Accessibility } from "../accessibility.ts"
 import { forcedInsetFocus } from "../forced-focus.ts"
 import { SettingsIcon } from "./tabs-icons.specifications.tsx"
@@ -73,9 +73,9 @@ export const tabsAccessibility: Accessibility = {
         name: "Settings",
         Specimen: () => (
           <Strip open="settings">
-            <TabsTab value="settings" label="Settings">
+            <TabItem value="settings" label="Settings">
               <SettingsIcon />
-            </TabsTab>
+            </TabItem>
           </Strip>
         ),
       },
@@ -85,8 +85,8 @@ export const tabsAccessibility: Accessibility = {
         Specimen: () => (
           <TabsNav aria-label="Invoice INV-204">
             <TabsLink href="#payments" aria-current="page">
-              Payments
-              <TabsCount>2</TabsCount>
+              <TabLabel>Payments</TabLabel>
+              <TabAddon>2</TabAddon>
             </TabsLink>
           </TabsNav>
         ),

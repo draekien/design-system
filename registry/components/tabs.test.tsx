@@ -4,40 +4,46 @@ import type * as React from "react"
 import { describe, expect, it, vi } from "vitest"
 import { Figure } from "@/components/figure.tsx"
 import {
+  TabAddon,
+  TabContent,
+  TabGroup,
+  TabItem,
+  TabLabel,
+  TabMedia,
   Tabs,
-  TabsCount,
   TabsLink,
-  TabsList,
   TabsNav,
-  TabsPanel,
-  TabsTab,
 } from "@/components/tabs.tsx"
 
 function Record({
   list,
   ...props
 }: React.ComponentProps<typeof Tabs> & {
-  list?: Partial<React.ComponentProps<typeof TabsList>>
+  list?: Partial<React.ComponentProps<typeof TabGroup>>
 }): React.ReactElement {
   return (
     <Tabs defaultValue="overview" {...props}>
-      <TabsList aria-label="Record views" activateOnFocus={list?.activateOnFocus}>
-        <TabsTab value="overview">Overview</TabsTab>
-        <TabsTab value="files">
-          Files
-          <TabsCount>12</TabsCount>
-        </TabsTab>
-        <TabsTab value="audit" disabled>
-          Audit
-        </TabsTab>
-        <TabsTab value="settings" label="Settings">
-          <svg aria-hidden="true" />
-        </TabsTab>
-      </TabsList>
-      <TabsPanel value="overview">Overview view</TabsPanel>
-      <TabsPanel value="files">Files view</TabsPanel>
-      <TabsPanel value="audit">Audit view</TabsPanel>
-      <TabsPanel value="settings">Settings view</TabsPanel>
+      <TabGroup aria-label="Record views" activateOnFocus={list?.activateOnFocus}>
+        <TabItem value="overview">
+          <TabLabel>Overview</TabLabel>
+        </TabItem>
+        <TabItem value="files">
+          <TabLabel>Files</TabLabel>
+          <TabAddon>12</TabAddon>
+        </TabItem>
+        <TabItem value="audit" disabled>
+          <TabLabel>Audit</TabLabel>
+        </TabItem>
+        <TabItem value="settings" label="Settings">
+          <TabMedia>
+            <svg />
+          </TabMedia>
+        </TabItem>
+      </TabGroup>
+      <TabContent value="overview">Overview view</TabContent>
+      <TabContent value="files">Files view</TabContent>
+      <TabContent value="audit">Audit view</TabContent>
+      <TabContent value="settings">Settings view</TabContent>
     </Tabs>
   )
 }
@@ -147,18 +153,34 @@ describe("Tabs", () => {
     expect(await screen.findByText("Settings", { selector: "div" })).toBeDefined()
   })
 
-  it("centres an icon-only tab, whose leading-icon mark trims no padding", () => {
+  it("centres an icon-only tab, whose TabMedia trims no padding", () => {
     render(
       <Tabs defaultValue="home">
-        <TabsList aria-label="Views">
-          <TabsTab value="home" label="Home">
-            <svg data-icon="inline-start" aria-hidden="true" />
-          </TabsTab>
-        </TabsList>
+        <TabGroup aria-label="Views">
+          <TabItem value="home" label="Home">
+            <TabMedia>
+              <svg />
+            </TabMedia>
+          </TabItem>
+        </TabGroup>
       </Tabs>
     )
 
-    expect(tab("Home").className).not.toMatch(/inline-start\]:ps-/)
+    expect(tab("Home").className).not.toMatch(/tab-media\]:ps-/)
+  })
+
+  it("submits no form from an icon-only tab", async () => {
+    const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault())
+    render(
+      <form onSubmit={onSubmit}>
+        <Record />
+      </form>
+    )
+
+    await userEvent.click(tab("Settings"))
+
+    expect(panelText()).toBe("Settings view")
+    expect(onSubmit).not.toHaveBeenCalled()
   })
 
   it("presses a closed tab and ends the press on release", () => {
@@ -180,22 +202,63 @@ describe("Tabs", () => {
   })
 })
 
-describe("TabsCount", () => {
+describe("TabAddon", () => {
   it("is read after the label, in full when its figure is abbreviated", () => {
     render(
       <Tabs defaultValue="events">
-        <TabsList aria-label="Views">
-          <TabsTab value="events">
-            Events
-            <TabsCount>
+        <TabGroup aria-label="Views">
+          <TabItem value="events">
+            <TabLabel>Events</TabLabel>
+            <TabAddon>
               <Figure value={12_840} /> <span className="sr-only">events</span>
-            </TabsCount>
-          </TabsTab>
-        </TabsList>
+            </TabAddon>
+          </TabItem>
+        </TabGroup>
       </Tabs>
     )
 
     expect(screen.getByRole("tab", { name: /^Events 12,840 ?events$/ })).toBeDefined()
+  })
+})
+
+describe("class names", () => {
+  it("takes a function of the state on every part that Base UI draws", () => {
+    render(
+      <Tabs defaultValue="a" className={({ orientation }) => `root-${orientation}`}>
+        <TabGroup aria-label="Views" className={({ orientation }) => `group-${orientation}`}>
+          <TabItem value="a" className={({ active }) => `item-${active}`}>
+            <TabLabel>A</TabLabel>
+          </TabItem>
+        </TabGroup>
+        <TabContent value="a" className={({ hidden }) => `content-${hidden}`}>
+          View
+        </TabContent>
+      </Tabs>
+    )
+
+    expect(document.querySelector("[data-slot=tabs]")?.classList).toContain("root-horizontal")
+    expect(screen.getByRole("tablist").classList).toContain("group-horizontal")
+    expect(tab("A").classList).toContain("item-true")
+    expect(screen.getByRole("tabpanel").classList).toContain("content-false")
+  })
+})
+
+describe("TabMedia", () => {
+  it("is hidden from screen readers, so the label alone names the tab", () => {
+    render(
+      <Tabs defaultValue="files">
+        <TabGroup aria-label="Views">
+          <TabItem value="files">
+            <TabMedia>
+              <svg role="img" aria-label="Folder" />
+            </TabMedia>
+            <TabLabel>Files</TabLabel>
+          </TabItem>
+        </TabGroup>
+      </Tabs>
+    )
+
+    expect(tab("Files")).toBeDefined()
   })
 })
 
@@ -204,10 +267,12 @@ describe("TabsNav", () => {
     render(
       <TabsNav aria-label="Invoice sections">
         <TabsLink href="/invoice" aria-current="page">
-          Details
+          <TabLabel>Details</TabLabel>
         </TabsLink>
         <TabsLink href="/invoice/files" label="Files">
-          <svg aria-hidden="true" />
+          <TabMedia>
+            <svg />
+          </TabMedia>
         </TabsLink>
       </TabsNav>
     )
@@ -221,8 +286,12 @@ describe("TabsNav", () => {
   it("takes one Tab press for each link", async () => {
     render(
       <TabsNav aria-label="Sections">
-        <TabsLink href="/a">A</TabsLink>
-        <TabsLink href="/b">B</TabsLink>
+        <TabsLink href="/a">
+          <TabLabel>A</TabLabel>
+        </TabsLink>
+        <TabsLink href="/b">
+          <TabLabel>B</TabLabel>
+        </TabsLink>
       </TabsNav>
     )
 

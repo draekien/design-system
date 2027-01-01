@@ -8,11 +8,11 @@
 }
 
 @layer components {
-  [data-slot="tabs-list"][data-track],
+  [data-slot="tab-group"][data-track],
   [data-slot="tabs-nav"][data-track] {
     box-shadow: inset 0 -1px 0 var(--color-border);
   }
-  [data-slot="tabs-list"][data-track][data-orientation="vertical"],
+  [data-slot="tab-group"][data-track][data-orientation="vertical"],
   [data-slot="tabs-nav"][data-track][data-orientation="vertical"] {
     box-shadow: inset 1px 0 0 var(--color-border);
   }
@@ -29,11 +29,11 @@
     padding-bottom: 0;
     padding-left: var(--tabs-bar-space);
   }
-  [data-slot="tabs-tab"] {
+  [data-slot="tab-item"] {
     justify-content: center;
     white-space: nowrap;
   }
-  [data-orientation="vertical"] > [data-slot="tabs-track"] > [data-slot="tabs-tab"] {
+  [data-orientation="vertical"] > [data-slot="tabs-track"] > [data-slot="tab-item"] {
     justify-content: start;
     padding-block: var(--spacing);
     text-align: start;
@@ -41,21 +41,21 @@
   }
   [data-orientation="horizontal"]
     > [data-slot="tabs-track"]
-    > [data-slot="tabs-tab"]:is([data-active], [aria-current="page"]) {
+    > [data-slot="tab-item"]:is([data-active], [aria-current="page"]) {
     /* biome-ignore lint/correctness/noUnknownProperty: CSS Scroll Snap 2 defines it */
     scroll-initial-target: nearest;
   }
-  [data-slot="tabs-count"] {
+  [data-slot="tab-addon"] {
     margin-inline-start: var(--spacing);
   }
   [data-orientation="vertical"]
     > [data-slot="tabs-track"]
-    > [data-slot="tabs-tab"]
-    > [data-slot="tabs-count"] {
+    > [data-slot="tab-item"]
+    > [data-slot="tab-addon"] {
     padding-inline-start: var(--spacing);
     margin-inline-start: auto;
   }
-  [data-slot="tabs-tab"]::before {
+  [data-slot="tab-item"]::before {
     position: absolute;
     inset: -1px;
     z-index: -1;
@@ -67,7 +67,7 @@
     transition: opacity var(--transition-duration-quick) var(--ease-out);
   }
   @media (hover: hover) {
-    [data-slot="tabs-tab"]:not(
+    [data-slot="tab-item"]:not(
         [data-disabled],
         [data-active],
         [aria-current="page"]
@@ -75,13 +75,13 @@
       opacity: 1;
     }
   }
-  [data-slot="tabs-tab"][data-pressed]:not([data-active], [aria-current="page"])::before {
+  [data-slot="tab-item"][data-pressed]:not([data-active], [aria-current="page"])::before {
     opacity: 1;
   }
-  [data-slot="tabs-tab"][data-pressed]:is([data-active], [aria-current="page"]) {
+  [data-slot="tab-item"][data-pressed]:is([data-active], [aria-current="page"]) {
     box-shadow: none;
   }
-  [data-slot="tabs-tab"][data-pressed]:is([data-active], [aria-current="page"])
+  [data-slot="tab-item"][data-pressed]:is([data-active], [aria-current="page"])
     > [data-slot="press-layer"] {
     display: none;
   }
@@ -142,7 +142,7 @@
   }
   [data-slot="tabs-fill"] > [data-slot="tabs-clip"]::before,
   [data-slot="tabs-track"]:has(> [data-slot="tabs-indicator"][hidden])
-    [data-slot="tabs-tab"]:is([data-active], [aria-current="page"]) {
+    [data-slot="tab-item"]:is([data-active], [aria-current="page"]) {
     background: linear-gradient(to bottom, var(--color-lit-sheen), transparent 55%) border-box
       var(--color-secondary);
     box-shadow:
@@ -151,7 +151,7 @@
   }
   [data-slot="tabs-bar"] > [data-slot="tabs-clip"]::before,
   [data-slot="tabs-track"]:has(> [data-slot="tabs-indicator"][hidden])
-    [data-slot="tabs-tab"]:is([data-active], [aria-current="page"])::after {
+    [data-slot="tab-item"]:is([data-active], [aria-current="page"])::after {
     background: var(--color-ring);
   }
   [data-orientation="vertical"]
@@ -167,7 +167,7 @@
     translate: 0 calc(100% - var(--active-tab-height));
   }
   [data-slot="tabs-track"]:has(> [data-slot="tabs-indicator"][hidden])
-    [data-slot="tabs-tab"]:is([data-active], [aria-current="page"])::after {
+    [data-slot="tab-item"]:is([data-active], [aria-current="page"])::after {
     position: absolute;
     right: -1px;
     bottom: calc(-1px - var(--tabs-bar-space));
@@ -178,7 +178,7 @@
   }
   [data-orientation="vertical"]
     > [data-slot="tabs-track"]:has(> [data-slot="tabs-indicator"][hidden])
-    [data-slot="tabs-tab"]:is([data-active], [aria-current="page"])::after {
+    [data-slot="tab-item"]:is([data-active], [aria-current="page"])::after {
     top: -1px;
     right: auto;
     bottom: -1px;
@@ -209,8 +209,8 @@
     }
   }
   @supports (animation-timeline: scroll()) {
-    [data-orientation="horizontal"]:is([data-slot="tabs-list"], [data-slot="tabs-nav"])::before,
-    [data-orientation="horizontal"]:is([data-slot="tabs-list"], [data-slot="tabs-nav"])::after {
+    [data-orientation="horizontal"]:is([data-slot="tab-group"], [data-slot="tabs-nav"])::before,
+    [data-orientation="horizontal"]:is([data-slot="tab-group"], [data-slot="tabs-nav"])::after {
       position: sticky;
       z-index: 1;
       flex: none;
@@ -222,9 +222,9 @@
       animation: tabs-fade linear both;
       animation-timeline: scroll(nearest inline);
     }
-    [data-orientation="horizontal"]:is([data-slot="tabs-list"], [data-slot="tabs-nav"])::before {
-      left: 0;
-      margin-right: calc(var(--spacing) * -8);
+    [data-orientation="horizontal"]:is([data-slot="tab-group"], [data-slot="tabs-nav"])::before {
+      inset-inline-start: 0;
+      margin-inline-end: calc(var(--spacing) * -8);
       background: linear-gradient(
         to right,
         var(--tabs-surface, var(--color-background)),
@@ -232,9 +232,9 @@
       );
       animation-range: 0 calc(var(--spacing) * 8);
     }
-    [data-orientation="horizontal"]:is([data-slot="tabs-list"], [data-slot="tabs-nav"])::after {
-      right: 0;
-      margin-left: calc(var(--spacing) * -8);
+    [data-orientation="horizontal"]:is([data-slot="tab-group"], [data-slot="tabs-nav"])::after {
+      inset-inline-end: 0;
+      margin-inline-start: calc(var(--spacing) * -8);
       background: linear-gradient(
         to left,
         var(--tabs-surface, var(--color-background)),
@@ -243,22 +243,38 @@
       animation-range: calc(100% - var(--spacing) * 8) 100%;
       animation-direction: reverse;
     }
+    [dir="rtl"]
+      [data-orientation="horizontal"]:is([data-slot="tab-group"], [data-slot="tabs-nav"])::before {
+      background: linear-gradient(
+        to left,
+        var(--tabs-surface, var(--color-background)),
+        transparent
+      );
+    }
+    [dir="rtl"]
+      [data-orientation="horizontal"]:is([data-slot="tab-group"], [data-slot="tabs-nav"])::after {
+      background: linear-gradient(
+        to right,
+        var(--tabs-surface, var(--color-background)),
+        transparent
+      );
+    }
   }
   @media (forced-colors: active) {
-    [data-slot="tabs-tab"][data-disabled] {
+    [data-slot="tab-item"][data-disabled] {
       color: GrayText;
     }
     [data-slot="tabs-bar"] > [data-slot="tabs-clip"]::before,
     [data-slot="tabs-track"]:has(> [data-slot="tabs-indicator"][hidden])
-      [data-slot="tabs-tab"]:is([data-active], [aria-current="page"])::after {
+      [data-slot="tab-item"]:is([data-active], [aria-current="page"])::after {
       background: Highlight;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    [data-slot="tabs-tab"][data-pressed]:not([data-active], [aria-current="page"])::before {
+    [data-slot="tab-item"][data-pressed]:not([data-active], [aria-current="page"])::before {
       background: var(--color-state-active);
     }
-    [data-slot="tabs-tab"]::before,
+    [data-slot="tab-item"]::before,
     [data-slot="tabs-clip"],
     [data-slot="tabs-clip"]::before {
       transition-duration: 0s;

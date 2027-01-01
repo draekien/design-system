@@ -1,5 +1,5 @@
 import type * as React from "react"
-import { Tabs, TabsCount, TabsList, TabsPanel, TabsTab } from "@/components/tabs.tsx"
+import { TabAddon, TabContent, TabGroup, TabItem, TabLabel, Tabs } from "@/components/tabs.tsx"
 
 export function Strip({
   open = "invoices",
@@ -13,14 +13,14 @@ export function Strip({
 }): React.ReactElement {
   return (
     <Tabs defaultValue={open} {...props}>
-      <TabsList aria-label="Harbour Print" className={listClassName}>
+      <TabGroup aria-label="Harbour Print" className={listClassName}>
         {children}
-      </TabsList>
+      </TabGroup>
     </Tabs>
   )
 }
 
-type TabLook = Partial<React.ComponentProps<typeof TabsTab>> & { "data-pressed"?: "" }
+type TabLook = Partial<React.ComponentProps<typeof TabItem>> & { "data-pressed"?: "" }
 
 /** An open tab beside a closed one, which takes `closed`. */
 export function Pair({
@@ -34,13 +34,13 @@ export function Pair({
 }): React.ReactElement {
   return (
     <Strip orientation={orientation}>
-      <TabsTab value="invoices" {...open}>
-        Invoices
-        <TabsCount>12</TabsCount>
-      </TabsTab>
-      <TabsTab value="files" {...closed}>
-        Files
-      </TabsTab>
+      <TabItem value="invoices" {...open}>
+        <TabLabel>Invoices</TabLabel>
+        <TabAddon>12</TabAddon>
+      </TabItem>
+      <TabItem value="files" {...closed}>
+        <TabLabel>Files</TabLabel>
+      </TabItem>
     </Strip>
   )
 }
@@ -53,17 +53,17 @@ export function Views({
 }): React.ReactElement {
   return (
     <Tabs defaultValue={views[0]?.name}>
-      <TabsList aria-label="Harbour Print">
+      <TabGroup aria-label="Harbour Print">
         {views.map(({ name }) => (
-          <TabsTab key={name} value={name}>
-            {name}
-          </TabsTab>
+          <TabItem key={name} value={name}>
+            <TabLabel>{name}</TabLabel>
+          </TabItem>
         ))}
-      </TabsList>
+      </TabGroup>
       {views.map(({ name, content }) => (
-        <TabsPanel key={name} value={name}>
+        <TabContent key={name} value={name}>
           {content}
-        </TabsPanel>
+        </TabContent>
       ))}
     </Tabs>
   )

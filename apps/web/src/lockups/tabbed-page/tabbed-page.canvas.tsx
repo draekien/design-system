@@ -1,7 +1,7 @@
 import type { FixtureState } from "@workspace/fixtures/state.ts"
 import * as React from "react"
 import { Button } from "@/components/button.tsx"
-import { Tabs, TabsCount, TabsList, TabsTab } from "@/components/tabs.tsx"
+import { TabAddon, TabGroup, TabItem, TabLabel, Tabs } from "@/components/tabs.tsx"
 import { cn } from "@/lib/cn.ts"
 import { forcedInsetFocus } from "../../item-docs/forced-focus.ts"
 import {
@@ -27,7 +27,7 @@ export function TabbedPageCanvas({ options }: { options: CanvasOptions }): React
   )
 }
 
-type Look = Partial<React.ComponentProps<typeof TabsTab>>
+type Look = Partial<React.ComponentProps<typeof TabItem>>
 
 function TwoTabs({
   orientation,
@@ -40,15 +40,15 @@ function TwoTabs({
 }) {
   return (
     <Tabs defaultValue="overview" orientation={orientation}>
-      <TabsList aria-label="Views">
-        <TabsTab value="overview" {...open}>
-          Overview
-        </TabsTab>
-        <TabsTab value="changelog" {...closed}>
-          Changelog
-          <TabsCount>4</TabsCount>
-        </TabsTab>
-      </TabsList>
+      <TabGroup aria-label="Views">
+        <TabItem value="overview" {...open}>
+          <TabLabel>Overview</TabLabel>
+        </TabItem>
+        <TabItem value="changelog" {...closed}>
+          <TabLabel>Changelog</TabLabel>
+          <TabAddon>4</TabAddon>
+        </TabItem>
+      </TabGroup>
     </Tabs>
   )
 }
@@ -167,33 +167,33 @@ function tabbedPageDrawing(state: FixtureState): Drawing {
     { n: 1, name: "Page", depth: 0, note: "The subject's name and one line about it" },
     {
       n: 2,
-      name: "TabsList",
+      name: "TabGroup",
       depth: 1,
       note: "The page's views in a row, named by the page's title",
     },
     {
       n: 3,
-      name: "TabsTab",
+      name: "TabItem",
       depth: 2,
       note: "One view, named by a noun; the open one has a fill and an accent bar",
       specimen: <TwoTabs />,
     },
     {
       n: 4,
-      name: "TabsCount",
+      name: "TabAddon",
       depth: 2,
       note: "How many changes the view lists, 12px after its name",
     },
     {
       n: 5,
-      name: "TabsPanel",
+      name: "TabContent",
       depth: 1,
       note: "The open view, and the only one on the page",
       specimen: <Button>New invoice</Button>,
     },
     {
       n: 6,
-      name: "TabsList, vertical",
+      name: "TabGroup, vertical",
       depth: 2,
       note: "The view's examples in a column, where the page is at least 640px wide",
       specimen: <TwoTabs orientation="vertical" />,

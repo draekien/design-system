@@ -4,7 +4,15 @@ import type { FixtureState } from "@workspace/fixtures/state.ts"
 import * as React from "react"
 import { Button } from "@/components/button.tsx"
 import { RelativeTime } from "@/components/relative-time.tsx"
-import { Tabs, TabsCount, TabsList, TabsPanel, TabsTab } from "@/components/tabs.tsx"
+import {
+  TabAddon,
+  TabContent,
+  TabGroup,
+  TabItem,
+  TabLabel,
+  TabMedia,
+  Tabs,
+} from "@/components/tabs.tsx"
 import { cn } from "@/lib/cn.ts"
 import { useIsNarrow } from "../../playground/use-is-narrow.ts"
 import { Bar, ErrorMessage, RetryLink } from "../shared/wireframe-parts.tsx"
@@ -71,44 +79,44 @@ export function TabbedPage({
         onValueChange={(view: View) => setOpen({ state, view, isRetried: false })}
         className="mt-4"
       >
-        <TabsList aria-labelledby={titleId} data-anchor={anchor(2)}>
+        <TabGroup aria-labelledby={titleId} data-anchor={anchor(2)}>
           {(["overview", "guidelines", "usage", "changelog"] as const).map((view) => (
-            <TabsTab
+            <TabItem
               key={view}
               value={view}
               data-anchor={view === "overview" ? anchor(3) : undefined}
             >
-              {viewNames[view]}
+              <TabLabel>{viewNames[view]}</TabLabel>
               {isLoading && view in countUnits ? (
-                <TabsCount aria-hidden="true">
+                <TabAddon aria-hidden="true">
                   <span className="rounded-full bg-muted text-transparent">0</span>
-                </TabsCount>
+                </TabAddon>
               ) : null}
               {counts[view] === undefined ? null : (
-                <TabsCount data-anchor={view === "changelog" ? anchor(4) : undefined}>
+                <TabAddon data-anchor={view === "changelog" ? anchor(4) : undefined}>
                   {counts[view]}
                   <span className="sr-only"> {countUnits[view]}</span>
-                </TabsCount>
+                </TabAddon>
               )}
-            </TabsTab>
+            </TabItem>
           ))}
-        </TabsList>
-        <TabsPanel value="overview" aria-busy={isLoading}>
+        </TabGroup>
+        <TabContent value="overview" aria-busy={isLoading}>
           <Examples isRow={narrow ?? isPageNarrow} isLoading={isLoading} anchor={anchor} />
-        </TabsPanel>
-        <TabsPanel value="guidelines" aria-busy={isLoading}>
+        </TabContent>
+        <TabContent value="guidelines" aria-busy={isLoading}>
           {isLoading ? <ViewLoading lines={guidelines.length} /> : <Lines lines={guidelines} />}
-        </TabsPanel>
-        <TabsPanel value="usage" aria-busy={isLoading}>
+        </TabContent>
+        <TabContent value="usage" aria-busy={isLoading}>
           <UsageView state={state} />
-        </TabsPanel>
-        <TabsPanel
+        </TabContent>
+        <TabContent
           value="changelog"
           ref={open.isRetried && !isFailed ? focusOnMount : undefined}
           aria-busy={isLoading}
         >
           <ChangelogView state={state} onRetry={() => setOpen({ ...open, isRetried: true })} />
-        </TabsPanel>
+        </TabContent>
       </Tabs>
     </article>
   )
@@ -196,20 +204,22 @@ function Examples({
       orientation={isRow ? "horizontal" : "vertical"}
       className={isRow ? "gap-4" : undefined}
     >
-      <TabsList
+      <TabGroup
         aria-label="Examples"
         className={isRow ? undefined : "w-48"}
         data-anchor={anchor(6)}
       >
         {examples.map(({ value, icon, name }) => (
-          <TabsTab key={value} value={value}>
-            <HugeiconsIcon icon={icon} data-icon="inline-start" aria-hidden="true" />
-            {name}
-          </TabsTab>
+          <TabItem key={value} value={value}>
+            <TabMedia>
+              <HugeiconsIcon icon={icon} />
+            </TabMedia>
+            <TabLabel>{name}</TabLabel>
+          </TabItem>
         ))}
-      </TabsList>
+      </TabGroup>
       {examples.map(({ value, button }) => (
-        <TabsPanel
+        <TabContent
           key={value}
           value={value}
           data-anchor={value === "action" ? anchor(5) : undefined}
@@ -223,7 +233,7 @@ function Examples({
           ) : (
             button
           )}
-        </TabsPanel>
+        </TabContent>
       ))}
     </Tabs>
   )

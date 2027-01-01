@@ -5,7 +5,7 @@ import { cva } from "class-variance-authority"
 import * as React from "react"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"
 import { cn } from "@/lib/cn"
-import { pressFeedback } from "@/lib/press-feedback"
+import { pressFeedback, releasePointer } from "@/lib/press-feedback"
 
 type ButtonSize = "sm" | "md" | "icon-sm" | "icon"
 
@@ -179,6 +179,10 @@ export type ButtonProps = Omit<ButtonPrimitive.Props, "className" | "color"> &
     confirmation?: ButtonConfirmation | undefined
   }
 
+function pressOf(variant: ButtonVariant): Partial<typeof pressFeedback> {
+  return variant === "inline" ? { onPointerDown: releasePointer } : pressFeedback
+}
+
 function armedClass(variant: ButtonVariant): string {
   return variant === "ghost" || variant === "outline" ? "bg-state-active" : ""
 }
@@ -285,7 +289,7 @@ export function Button({
       disabled={disabled || loading}
       focusableWhenDisabled={loading ? true : focusableWhenDisabled}
       className={cn(lookClass(variant, drawn, size), className, isAsking && armedClass(variant))}
-      {...(variant === "inline" ? props : mergeProps<typeof ButtonPrimitive>(pressFeedback, props))}
+      {...mergeProps<typeof ButtonPrimitive>(pressOf(variant), props)}
       data-slot={slotOf(props)}
     >
       {variant === "inline" || confirmation?.kind === "hold" ? null : <PressLayer />}
@@ -354,7 +358,7 @@ export function ButtonLink({
   const linkProps = {
     ...mergeProps<"a">(
       {
-        ...(variant === "inline" ? {} : pressFeedback),
+        ...pressOf(variant),
         className: cn(lookClass(variant, drawn, size), className),
         children: (
           <>

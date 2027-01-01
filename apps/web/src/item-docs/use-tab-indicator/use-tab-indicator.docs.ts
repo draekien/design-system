@@ -5,13 +5,13 @@ import { TabsLinks } from "../tabs/tabs.links.example.tsx"
 export const useTabIndicatorDocs: LibDocs = {
   kind: "lib",
   usage: {
-    imports: `import { TabsLink, TabsNav } from "@/components/tabs"
+    imports: `import { TabLabel, TabsLink, TabsNav } from "@/components/tabs"
 import { useTabIndicator } from "@/hooks/use-tab-indicator"`,
     code: `const indicator = useTabIndicator()
 
 <TabsNav aria-label="Invoice" {...indicator}>
-  <TabsLink href="/invoice" aria-current="page">Details</TabsLink>
-  <TabsLink href="/invoice/payments">Payments</TabsLink>
+  <TabsLink href="/invoice" aria-current="page"><TabLabel>Details</TabLabel></TabsLink>
+  <TabsLink href="/invoice/payments"><TabLabel>Payments</TabLabel></TabsLink>
 </TabsNav>`,
     description:
       "Without the hook, TabsNav draws the fill and bar on the open link and they do not slide. Tabs needs no hook.",

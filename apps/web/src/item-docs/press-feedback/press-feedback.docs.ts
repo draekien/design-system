@@ -39,5 +39,12 @@ export const pressFeedbackDocs: LibDocs = {
       description:
         "Sets data-pressed on the control while it is pressed, and runs no action. A control with data-disabled draws no press. Leave the press layer out for the shadow alone.",
     },
+    {
+      kind: "function",
+      name: "releasePointer",
+      signature: "releasePointer(event: React.PointerEvent<HTMLElement>): void",
+      description:
+        "Lets go of a touch or pen on onPointerDown, so lifting it off the control does not press it. Use it alone on a control that draws no press.",
+    },
   ],
 }

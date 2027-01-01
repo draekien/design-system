@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Button } from "@/components/button.tsx"
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/tabs.tsx"
+import { TabContent, TabGroup, TabItem, TabLabel, Tabs } from "@/components/tabs.tsx"
 
 const narrow = "(width < 40rem)"
 
@@ -18,25 +18,33 @@ export function TabbedPageNested(): React.ReactElement {
   )
   return (
     <Tabs defaultValue="overview" className="w-full max-w-lg">
-      <TabsList aria-label="Button">
-        <TabsTab value="overview">Overview</TabsTab>
-        <TabsTab value="guidelines">Guidelines</TabsTab>
-      </TabsList>
-      <TabsPanel value="overview">
+      <TabGroup aria-label="Button">
+        <TabItem value="overview">
+          <TabLabel>Overview</TabLabel>
+        </TabItem>
+        <TabItem value="guidelines">
+          <TabLabel>Guidelines</TabLabel>
+        </TabItem>
+      </TabGroup>
+      <TabContent value="overview">
         <Tabs defaultValue="action" orientation={isNarrow ? "horizontal" : "vertical"}>
-          <TabsList aria-label="Examples">
-            <TabsTab value="action">Main action</TabsTab>
-            <TabsTab value="delete">Destructive action</TabsTab>
-          </TabsList>
-          <TabsPanel value="action">
+          <TabGroup aria-label="Examples">
+            <TabItem value="action">
+              <TabLabel>Main action</TabLabel>
+            </TabItem>
+            <TabItem value="delete">
+              <TabLabel>Destructive action</TabLabel>
+            </TabItem>
+          </TabGroup>
+          <TabContent value="action">
             <Button>New invoice</Button>
-          </TabsPanel>
-          <TabsPanel value="delete">
+          </TabContent>
+          <TabContent value="delete">
             <Button color="destructive">Delete invoice</Button>
-          </TabsPanel>
+          </TabContent>
         </Tabs>
-      </TabsPanel>
-      <TabsPanel value="guidelines">Give each surface one primary button.</TabsPanel>
+      </TabContent>
+      <TabContent value="guidelines">Give each surface one primary button.</TabContent>
     </Tabs>
   )
 }

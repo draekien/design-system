@@ -2,6 +2,6 @@
   {
     "date": "2027-01-01",
     "types": ["added:api"],
-    "description": "Added: Tabs, TabsList, TabsTab, TabsPanel, TabsCount, TabsNav and TabsLink."
+    "description": "Added: Tabs, TabGroup, TabItem, TabMedia, TabLabel, TabAddon, TabContent, TabsNav and TabsLink."
   }
 ]

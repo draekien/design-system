@@ -1,5 +1,5 @@
 import type * as React from "react"
-import { TabsCount, TabsTab } from "@/components/tabs.tsx"
+import { TabAddon, TabItem, TabLabel } from "@/components/tabs.tsx"
 
 import { AnatomyPart } from "../../playground/anatomy.tsx"
 import { forcedInsetFocus } from "../forced-focus.ts"
@@ -11,20 +11,22 @@ import { Pair, Strip } from "./tabs-parts.specifications.tsx"
 function TabsAnatomy(): React.ReactElement {
   return (
     <Strip listClassName="data-[orientation=horizontal]:overflow-visible">
-      <TabsTab value="invoices" nativeButton={false} render={<div />}>
+      <TabItem value="invoices" nativeButton={false} render={<div />}>
         <InvoiceIcon />
-        Invoices
+        <TabLabel>Invoices</TabLabel>
         <AnatomyPart n={1} side="up">
-          <TabsCount>12</TabsCount>
+          <TabAddon>12</TabAddon>
         </AnatomyPart>
-      </TabsTab>
+      </TabItem>
       <AnatomyPart n={2} side="down" className="ms-3 h-auto sm:h-auto">
-        <TabsTab value="files">Files</TabsTab>
+        <TabItem value="files">
+          <TabLabel>Files</TabLabel>
+        </TabItem>
       </AnatomyPart>
       <AnatomyPart n={3} side="up" className="ms-3 h-auto sm:h-auto">
-        <TabsTab value="settings" label="Settings">
+        <TabItem value="settings" label="Settings">
           <SettingsIcon />
-        </TabsTab>
+        </TabItem>
       </AnatomyPart>
     </Strip>
   )
@@ -98,8 +100,12 @@ export const tabsSpecification: Specification = {
           use: "Views a short word names",
           Specimen: () => (
             <Strip>
-              <TabsTab value="invoices">Invoices</TabsTab>
-              <TabsTab value="files">Files</TabsTab>
+              <TabItem value="invoices">
+                <TabLabel>Invoices</TabLabel>
+              </TabItem>
+              <TabItem value="files">
+                <TabLabel>Files</TabLabel>
+              </TabItem>
             </Strip>
           ),
         },
@@ -108,12 +114,12 @@ export const tabsSpecification: Specification = {
           use: "Views people look for by a symbol they already know",
           Specimen: () => (
             <Strip>
-              <TabsTab value="invoices">
-                <InvoiceIcon /> Invoices
-              </TabsTab>
-              <TabsTab value="files">
-                <FileIcon /> Files
-              </TabsTab>
+              <TabItem value="invoices">
+                <InvoiceIcon /> <TabLabel>Invoices</TabLabel>
+              </TabItem>
+              <TabItem value="files">
+                <FileIcon /> <TabLabel>Files</TabLabel>
+              </TabItem>
             </Strip>
           ),
         },
@@ -122,12 +128,12 @@ export const tabsSpecification: Specification = {
           use: "The same, where how many is worth knowing before opening",
           Specimen: () => (
             <Strip>
-              <TabsTab value="invoices">
-                <InvoiceIcon /> Invoices <TabsCount>12</TabsCount>
-              </TabsTab>
-              <TabsTab value="files">
-                <FileIcon /> Files <TabsCount>3</TabsCount>
-              </TabsTab>
+              <TabItem value="invoices">
+                <InvoiceIcon /> <TabLabel>Invoices</TabLabel> <TabAddon>12</TabAddon>
+              </TabItem>
+              <TabItem value="files">
+                <FileIcon /> <TabLabel>Files</TabLabel> <TabAddon>3</TabAddon>
+              </TabItem>
             </Strip>
           ),
         },
@@ -136,12 +142,12 @@ export const tabsSpecification: Specification = {
           use: "Lists, where how many is worth knowing before opening",
           Specimen: () => (
             <Strip>
-              <TabsTab value="invoices">
-                Invoices <TabsCount>12</TabsCount>
-              </TabsTab>
-              <TabsTab value="files">
-                Files <TabsCount>3</TabsCount>
-              </TabsTab>
+              <TabItem value="invoices">
+                <TabLabel>Invoices</TabLabel> <TabAddon>12</TabAddon>
+              </TabItem>
+              <TabItem value="files">
+                <TabLabel>Files</TabLabel> <TabAddon>3</TabAddon>
+              </TabItem>
             </Strip>
           ),
         },
@@ -150,12 +156,12 @@ export const tabsSpecification: Specification = {
           use: "Little width, and symbols people already know; a tooltip names each",
           Specimen: () => (
             <Strip>
-              <TabsTab value="invoices" label="Invoices">
+              <TabItem value="invoices" label="Invoices">
                 <InvoiceIcon />
-              </TabsTab>
-              <TabsTab value="settings" label="Settings">
+              </TabItem>
+              <TabItem value="settings" label="Settings">
                 <SettingsIcon />
-              </TabsTab>
+              </TabItem>
             </Strip>
           ),
         },
@@ -177,7 +183,7 @@ export const tabsSpecification: Specification = {
     Drawing: TabsAnatomy,
     parts: [
       {
-        name: "Count",
+        name: "Addon",
         details: [
           { label: "Weight", value: "400", from: "font-normal" },
           { label: "From the label", value: "12px", from: null },
@@ -192,7 +198,7 @@ export const tabsSpecification: Specification = {
           {
             label: "Padding before an icon",
             value: "10px",
-            from: "has-data-[icon=inline-start]:ps-2.5",
+            from: "has-data-[slot=tab-media]:ps-2.5",
           },
           { label: "Radius", value: "6px", from: "rounded-sm" },
           { label: "Text", value: "14px, 500", from: "text-body font-medium" },
