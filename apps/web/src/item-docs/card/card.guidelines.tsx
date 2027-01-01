@@ -108,7 +108,7 @@ export const cardGuidelines: Guidelines = [
       },
       {
         verdict: "do",
-        caption: "Write each bullet so it reads alone.",
+        caption: "Write each inline item so it reads alone.",
         Specimen: () => <Person values={["Finance team", "4 open records"]} />,
       },
       {

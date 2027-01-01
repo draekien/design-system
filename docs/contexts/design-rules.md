@@ -195,7 +195,7 @@ A button's addon is the one exception: it sits 12px before or after the label (`
 
 A card draws all its parts, `CardAside` included, inside one border, so the caller reads them as one record. This follows the Law of Common Region.
 
-A card draws facts about one entity, such as a person's team and open records, as bullets: an icon, then a value that names itself, such as 4 open records, with the property's name read by screen readers. It draws facts whose label is the information, such as two months' figures, labelled. This is this design system's own decision.
+A card draws facts about one entity, such as a person's team and open records, as inline items: an icon, then a value that names itself, such as 4 open records, with the property's name read by screen readers. It draws facts whose label is the information, such as two months' figures, labelled. This is this design system's own decision.
 
 A record card shows a picture only when its callers recognise records by their pictures. The picture goes in `CardMedia`, the first part of `CardSubject`. A summary card and a metric card have no picture. This is this design system's own decision.
 
@@ -269,7 +269,7 @@ A cap presses down while its key is held, and its group sweeps once when the cal
 
 ## Links
 
-A link's line is a 1px bottom border, never `text-decoration`: in the text colour at 30% at rest and full on hover, as an inline button draws it. A link with no line at rest, such as a card's name or a person's name, draws the line in full on hover. A navigation item, a row link and a bullet show hover with their tint or text colour, and draw no line. This is this design system's own decision.
+A link's line is a 1px bottom border, never `text-decoration`: in the text colour at 30% at rest and full on hover, as an inline button draws it. A link with no line at rest, such as a card's name or a person's name, draws the line in full on hover. A navigation item, a row link and an inline item show hover with their tint or text colour, and draw no line. This is this design system's own decision.
 
 A link with a line is as high as its text, so the line sits under the words; its hit area is 24px, and 44px on a coarse pointer. This is this design system's own decision.
 
