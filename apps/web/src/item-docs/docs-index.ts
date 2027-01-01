@@ -9,6 +9,7 @@ import { entityDocs } from "./entity/entity.docs.ts"
 import { figureDocs } from "./figure/figure.docs.ts"
 import { generatedArtDocs } from "./generated-art/generated-art.docs.ts"
 import type { ItemDocs } from "./item-docs.ts"
+import { kbdDocs } from "./kbd/kbd.docs.ts"
 import { listDocs } from "./list/list.docs.ts"
 import { meterDocs } from "./meter/meter.docs.ts"
 import { popoverDocs } from "./popover/popover.docs.ts"
@@ -26,6 +27,7 @@ import { useControllableStateDocs } from "./use-controllable-state/use-controlla
 import { useExpansionDocs } from "./use-expansion/use-expansion.docs.ts"
 import { useHoldActionDocs } from "./use-hold-action/use-hold-action.docs.ts"
 import { useKeyBindingsDocs } from "./use-key-bindings/use-key-bindings.docs.ts"
+import { useKeyPressDocs } from "./use-key-press/use-key-press.docs.ts"
 import { useListDocs } from "./use-list/use-list.docs.ts"
 import { usePeekDocs } from "./use-peek/use-peek.docs.ts"
 import { useRichTooltipDocs } from "./use-rich-tooltip/use-rich-tooltip.docs.ts"
@@ -46,6 +48,7 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   entity: entityDocs,
   figure: figureDocs,
   "generated-art": generatedArtDocs,
+  kbd: kbdDocs,
   meter: meterDocs,
   popover: popoverDocs,
   "preview-card": previewCardDocs,
@@ -62,6 +65,7 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   "use-hold-action": useHoldActionDocs,
   "use-rich-tooltip": useRichTooltipDocs,
   "use-key-bindings": useKeyBindingsDocs,
+  "use-key-press": useKeyPressDocs,
   "use-list": useListDocs,
   "use-treegrid": useTreegridDocs,
   "use-roving-focus": useRovingFocusDocs,

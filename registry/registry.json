@@ -175,6 +175,10 @@
           "color-info": "var(--info)",
           "color-info-foreground": "var(--info-foreground)",
           "color-input": "var(--input)",
+          "color-keycap-edge": "var(--keycap-edge)",
+          "color-keycap-pressed": "var(--keycap-pressed)",
+          "color-keycap-shade": "var(--keycap-shade)",
+          "color-keycap-sheen": "var(--keycap-sheen)",
           "color-lit-edge-bottom": "var(--lit-edge-bottom)",
           "color-lit-edge-top": "var(--lit-edge-top)",
           "color-lit-sheen": "var(--lit-sheen)",
@@ -293,6 +297,10 @@
           "info": "oklch(0.945 0.03 250)",
           "info-foreground": "oklch(0.48 0.11 255)",
           "input": "oklch(0.925 0.003 286)",
+          "keycap-edge": "oklch(0 0 0 / 14%)",
+          "keycap-pressed": "oklch(0 0 0 / 10%)",
+          "keycap-shade": "oklch(0 0 0 / 8%)",
+          "keycap-sheen": "oklch(1 0 0)",
           "lit-edge-bottom": "oklch(0 0 0 / 5%)",
           "lit-edge-top": "oklch(1 0 0 / 22%)",
           "lit-sheen": "oklch(1 0 0 / 9%)",
@@ -336,6 +344,10 @@
           "info": "oklch(0.29 0.045 255)",
           "info-foreground": "oklch(0.83 0.07 250)",
           "input": "oklch(1 0 0 / 15%)",
+          "keycap-edge": "oklch(1 0 0 / 18%)",
+          "keycap-pressed": "oklch(1 0 0 / 10%)",
+          "keycap-shade": "oklch(0 0 0 / 40%)",
+          "keycap-sheen": "oklch(1 0 0)",
           "lit-edge-bottom": "oklch(0 0 0 / 10%)",
           "lit-edge-top": "oklch(1 0 0 / 10%)",
           "lit-sheen": "oklch(1 0 0 / 5%)",
@@ -598,6 +610,25 @@
         }
       ],
       "docs": "Import useKeyBindings from @/hooks/use-key-bindings, pass bindings of keys and run, and spread the result on the element that takes the key presses. Use the key constants the other hooks export, or your own keys. Playground: https://design-system.wpei.me/playground/hooks/use-key-bindings",
+      "meta": {
+        "critiqued": null
+      }
+    },
+    {
+      "name": "use-key-press",
+      "type": "registry:hook",
+      "title": "useKeyPress",
+      "description": "Follows one shortcut's keys so its keycaps press down while held, and matches the shortcut.",
+      "registryDependencies": [
+        "draekien/design-system/use-key-bindings"
+      ],
+      "files": [
+        {
+          "path": "hooks/use-key-press.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Import useKeyPress from @/hooks/use-key-press and pass the shortcut's keys, and hold for modifiers. Spread groupProps on the KbdGroup and keyProps on each Kbd, and call celebrate after the action succeeds. Playground: https://design-system.wpei.me/playground/hooks/use-key-press",
       "meta": {
         "critiqued": null
       }
@@ -989,7 +1020,8 @@
       ],
       "registryDependencies": [
         "draekien/design-system/tokens",
-        "draekien/design-system/cn"
+        "draekien/design-system/cn",
+        "draekien/design-system/kbd"
       ],
       "files": [
         {
@@ -1180,6 +1212,104 @@
       "docs": "Install tokens first. Replaces shadcn/ui's Spinner; unlike it, this one is hidden from screen readers, so state the work beside it in a status region that stays mounted, or set aria-busy on the region the work changes. Set its size with className; it draws in the current text color. Playground: https://design-system.wpei.me/playground/components/spinner",
       "meta": {
         "critiqued": "2026-12-13"
+      }
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Keycaps for one key or keys pressed together, with key symbols and a pressed state.",
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "@hugeicons/core-free-icons@4.3.5",
+        "@hugeicons/react@1.1.10"
+      ],
+      "registryDependencies": [
+        "draekien/design-system/tokens",
+        "draekien/design-system/cn"
+      ],
+      "files": [
+        {
+          "path": "components/kbd.tsx",
+          "type": "registry:ui",
+          "target": "@components/kbd.tsx"
+        }
+      ],
+      "css": {
+        "@keyframes kbd-sweep": {
+          "from": {
+            "translate": "-100% 0"
+          },
+          "to": {
+            "translate": "100% 0"
+          }
+        },
+        "@layer components": {
+          "[data-slot=\"kbd\"], [data-slot=\"kbd-group\"]": {
+            "border-radius": "calc(var(--radius) * 0.8)"
+          },
+          "[data-slot=\"kbd\"]": {
+            "box-shadow": "inset 0 -2px 0 var(--color-keycap-edge), inset 0 0 3px var(--color-keycap-shade)"
+          },
+          "[data-slot=\"kbd-group\"]:not(:has(> [data-slot=\"kbd-group\"])) > [data-slot=\"kbd\"]:not(:first-child)": {
+            "border-start-start-radius": "0",
+            "border-end-start-radius": "0"
+          },
+          "[data-slot=\"kbd-group\"]:not(:has(> [data-slot=\"kbd-group\"])) > [data-slot=\"kbd\"]:not(:last-child)": {
+            "border-start-end-radius": "0",
+            "border-end-end-radius": "0"
+          },
+          "[data-slot=\"kbd-glyph\"]": {
+            "width": "1cap",
+            "height": "1cap",
+            "overflow": "visible"
+          },
+          "[data-slot=\"kbd-glyph\"] path": {
+            "vector-effect": "non-scaling-stroke",
+            "stroke-width": "1.25px"
+          },
+          "[data-slot=\"kbd\"][data-pressed], [data-slot=\"kbd-group\"][data-pressed] [data-slot=\"kbd\"]": {
+            "background-image": "linear-gradient(var(--color-keycap-pressed), var(--color-keycap-pressed))",
+            "box-shadow": "inset 0 1px 2px var(--color-press-shadow)"
+          },
+          "[data-slot=\"kbd-group\"][data-celebrate]:not(:has(> [data-slot=\"kbd-group\"]))": {
+            "background-color": "var(--color-background)"
+          },
+          "@media (prefers-reduced-motion: no-preference)": {
+            "[data-slot=\"kbd\"], [data-slot=\"kbd-group\"]": {
+              "transition": "translate var(--transition-duration-quick) var(--ease-out)"
+            },
+            "[data-slot=\"kbd\"][data-pressed], [data-slot=\"kbd-group\"][data-pressed]": {
+              "translate": "0 2px"
+            },
+            "[data-slot=\"kbd-group\"]:not(:has(> [data-slot=\"kbd-group\"])) > [data-slot=\"kbd\"][data-pressed]": {
+              "translate": "none"
+            },
+            "[data-slot=\"kbd\"][data-celebrate]::after, [data-slot=\"kbd-group\"][data-celebrate]::after": {
+              "position": "absolute",
+              "inset": "0",
+              "pointer-events": "none",
+              "content": "\"\"",
+              "background": "linear-gradient( 105deg, transparent 30%, var(--color-keycap-sheen) 50%, transparent 70% )",
+              "mix-blend-mode": "overlay",
+              "animation": "kbd-sweep var(--transition-duration-streak) var(--ease-out) both"
+            }
+          },
+          "@media (forced-colors: active)": {
+            "[data-slot=\"kbd\"]": {
+              "outline": "1px solid CanvasText",
+              "outline-offset": "-1px"
+            },
+            "[data-slot=\"kbd\"][data-pressed], [data-slot=\"kbd-group\"][data-pressed] [data-slot=\"kbd\"]": {
+              "outline-width": "2px",
+              "outline-offset": "-2px"
+            }
+          }
+        }
+      },
+      "docs": "Install tokens first. Replaces shadcn/ui's Kbd; unlike it, KbdGroup draws one cap split into a segment for each Kbd, and a KbdGroup of KbdGroups only spaces them. Give a Kbd holding a symbol a label naming the key. To press the caps while keys are held, install use-key-press. Playground: https://design-system.wpei.me/playground/components/kbd",
+      "meta": {
+        "critiqued": null
       }
     },
     {

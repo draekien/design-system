@@ -13,24 +13,21 @@ skills:
         name: using-design-system,
         slug: using-design-system,
         domain: design-system,
-        description: "Compose surfaces from the draekien/design-system shadcn registry. Use when installing one of its items, building or reviewing a surface that shows records with its components, or deciding what such a surface shows, hides and reveals. Not for other shadcn registries or for shadcn/ui alone.",
+        description: "Install, update and find the docs for the draekien/design-system shadcn registry. Use when adding or re-pulling one of its items, building or reviewing a surface with its components, or deciding what such a surface shows, hides and reveals. Not for other shadcn registries or for shadcn/ui alone.",
         type: core,
         tasks:
           [
-            Build or review UI with the design system's registry components,
-            Install tokens and a component into a shadcn project,
-            Decide which data a surface shows at rest and which it reveals,
-            Rank a surface's actions and state its loading and error results,
+            Install tokens and an item into a shadcn project,
+            Update or re-pull an installed item without losing local edits,
+            Find the docs page for a component, hook, rule or token,
           ],
         covers:
           [
-            install order of tokens and components,
-            the five information ranks,
-            the Quiet Clear Precise Sleek principles,
-            token-only styling and container-set spacing and radius,
-            two actions then a menu,
-            one revealed ghost icon action per row,
-            loading placeholders and result and error copy,
+            install order of tokens and items,
+            previewing and overwriting on update,
+            token values on update,
+            pinning a ref,
+            llms.txt and the markdown pages it lists,
           ],
         failure_modes:
           [
@@ -49,9 +46,9 @@ skills:
               status: active,
             },
             {
-              mistake: Adding a rank 2 slot for a rare goal,
-              mechanism: A less frequent goal pushes the top goal's value off the scan path.,
-              source: docs/contexts/design-rules.md,
+              mistake: Re-adding a component to take new token values,
+              mechanism: "Re-adding an item keeps every CSS variable the project already has.",
+              source: README.md,
               priority: MEDIUM,
               status: active,
             },

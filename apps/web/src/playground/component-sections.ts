@@ -33,6 +33,7 @@ export const sectionPresence: SectionPresence = {
   checkbox: ["specifications", "guidelines", "accessibility"],
   chip: ["specifications", "guidelines", "accessibility"],
   spinner: ["specifications", "guidelines", "accessibility"],
+  kbd: ["specifications", "guidelines", "accessibility"],
   switch: ["specifications", "guidelines", "accessibility"],
   toast: ["specifications", "guidelines", "accessibility"],
   "selection-bar": ["specifications", "guidelines", "accessibility"],

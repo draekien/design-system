@@ -54,7 +54,7 @@ function transitioned(block: CssObject): ReadonlyArray<string> {
   })
 }
 
-describe.each(["button", "card"])("%s.css", (name) => {
+describe.each(["button", "card", "kbd"])("%s.css", (name) => {
   const [stylesheet] = parseBlock(readFileSync(join(import.meta.dirname, `${name}.css`), "utf8"), 0)
 
   it("repeats no selector in a block, which the registry's JSON keys would drop", () => {

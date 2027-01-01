@@ -238,8 +238,7 @@ export const selectionBarSpecification: Specification = {
         name: "Clear",
         details: [
           { label: "Color", value: "muted-foreground", from: "text-muted-foreground" },
-          { label: "Key height", value: "20px", from: "h-5" },
-          { label: "Key text", value: "10px", from: "text-micro" },
+          { label: "Key", value: "a Kbd cap", from: null },
           { label: "Below 40rem", value: "cross", from: "@max-hide:inline-flex" },
         ],
       },
@@ -249,7 +248,6 @@ export const selectionBarSpecification: Specification = {
     { name: "Bar", container: "bg-background", label: "inherits", border: "border" },
     { name: "Divider", container: "bg-border", label: null, border: null },
     { name: "Clear", container: null, label: "text-muted-foreground", border: null },
-    { name: "Clear key", container: "bg-background", label: "text-foreground", border: "border" },
     { name: "Menu", container: "bg-background", label: "inherits", border: "border" },
     { name: 'color="destructive"', container: null, label: "text-destructive", border: null },
   ],

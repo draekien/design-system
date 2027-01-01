@@ -15,6 +15,7 @@ Each criterion is proved by the test or CI job beside it, or recorded as a date 
 | axe passes in every fixture state, canvas width and colour scheme | CI `test:a11y`, on a `/canvas` route that renders the item |
 | Registry `docs` state how to compose the item | `lifecycleFailures` |
 | A clean impeccable critique of the item's specimen | `meta.critiqued`: the date of the last critique that reported no P0 or P1 issue, or `null` |
+| A `registry:ui` item has Specifications, Guidelines and Accessibility tabs | `apps/web/src/playground/component-sections.test.ts` |
 | A changelog entry | `parseChangelog` in `apps/web/src/playground/registry-items.ts` |
 
 ## Deprecating

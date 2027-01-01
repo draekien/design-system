@@ -5,7 +5,7 @@ import { missingClasses, registrySource, sourcedClasses } from "../section-testi
 import { tooltipSpecification, tooltipStates } from "./tooltip.specifications.tsx"
 import { OpenRichTooltip, OpenTooltip } from "./tooltip-open.specifications.tsx"
 
-const source = registrySource("components/tooltip.tsx")
+const source = registrySource("components/tooltip.tsx") + registrySource("components/kbd.tsx")
 
 function partClasses(slot: string): ReadonlyArray<string> {
   return document.querySelector(`[data-slot=${slot}]`)?.getAttribute("class")?.split(" ") ?? []
@@ -48,7 +48,9 @@ describe("tooltip specifications", () => {
         "text-xs",
       ])
     )
-    expect(partClasses("tooltip-shortcut")).toContain("text-background/70")
+    expect(partClasses("tooltip-shortcut")).toContain(
+      "in-data-[slot=tooltip-content]:text-background/70"
+    )
   })
 
   it("draws the listed classes on a rich tooltip", async () => {

@@ -1,5 +1,10 @@
 [
   {
+    "date": "2027-01-01",
+    "types": ["added:api"],
+    "description": "Added the keycap-edge, keycap-shade, keycap-pressed and keycap-sheen colours, which kbd draws with."
+  },
+  {
     "date": "2026-12-25",
     "breaking": true,
     "types": ["changed:api", "added:api"],

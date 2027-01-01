@@ -1,5 +1,6 @@
 import * as React from "react"
 import { CardDescription, CardName, CardSubject } from "@/components/card.tsx"
+import { Kbd, KbdArrowDown, KbdArrowLeft, KbdArrowRight, KbdArrowUp } from "@/components/kbd.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
 import { Status, StatusMedia, StatusName } from "@/components/status.tsx"
 import {
@@ -229,7 +230,20 @@ export function TableInvoices(): React.ReactElement {
         </TableBody>
       </Table>
       <p id={hintId} className="px-3 py-2 text-muted-foreground text-xs">
-        ↑ ↓ move between rows · → ← expand and collapse · X selects the focused row
+        <Kbd label="Up arrow">
+          <KbdArrowUp />
+        </Kbd>{" "}
+        <Kbd label="Down arrow">
+          <KbdArrowDown />
+        </Kbd>{" "}
+        move between rows ·{" "}
+        <Kbd label="Right arrow">
+          <KbdArrowRight />
+        </Kbd>{" "}
+        <Kbd label="Left arrow">
+          <KbdArrowLeft />
+        </Kbd>{" "}
+        expand and collapse · <Kbd>X</Kbd> selects the focused row
       </p>
     </div>
   )

@@ -26,6 +26,10 @@
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
   --color-input: var(--input);
+  --color-keycap-edge: var(--keycap-edge);
+  --color-keycap-pressed: var(--keycap-pressed);
+  --color-keycap-shade: var(--keycap-shade);
+  --color-keycap-sheen: var(--keycap-sheen);
   --color-lit-edge-bottom: var(--lit-edge-bottom);
   --color-lit-edge-top: var(--lit-edge-top);
   --color-lit-sheen: var(--lit-sheen);

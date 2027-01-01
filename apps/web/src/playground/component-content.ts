@@ -24,6 +24,9 @@ import { figureAccessibility } from "../item-docs/figure/figure.accessibility.ts
 import { figureGuidelines } from "../item-docs/figure/figure.guidelines.tsx"
 import { figureSpecification } from "../item-docs/figure/figure.specifications.tsx"
 import type { Guidelines } from "../item-docs/guideline.ts"
+import { kbdAccessibility } from "../item-docs/kbd/kbd.accessibility.tsx"
+import { kbdGuidelines } from "../item-docs/kbd/kbd.guidelines.tsx"
+import { kbdSpecification } from "../item-docs/kbd/kbd.specifications.tsx"
 import { listAccessibility } from "../item-docs/list/list.accessibility.tsx"
 import { listGuidelines } from "../item-docs/list/list.guidelines.tsx"
 import { listSpecification } from "../item-docs/list/list.specifications.tsx"
@@ -154,6 +157,11 @@ export const sectionContent: Readonly<
     specifications: chipSpecification,
     guidelines: chipGuidelines,
     accessibility: chipAccessibility,
+  },
+  kbd: {
+    specifications: kbdSpecification,
+    guidelines: kbdGuidelines,
+    accessibility: kbdAccessibility,
   },
   spinner: {
     specifications: spinnerSpecification,

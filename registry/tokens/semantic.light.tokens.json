@@ -188,6 +188,10 @@
       "lit-edge-top": { "$type": "color", "$value": "{color.neutral.white-a22}" },
       "lit-edge-bottom": { "$type": "color", "$value": "{color.neutral.black-a5}" },
       "press-shadow": { "$type": "color", "$value": "{color.neutral.black-a20}" },
+      "keycap-edge": { "$type": "color", "$value": "{color.neutral.black-a14}" },
+      "keycap-shade": { "$type": "color", "$value": "{color.neutral.black-a8}" },
+      "keycap-pressed": { "$type": "color", "$value": "{color.neutral.black-a10}" },
+      "keycap-sheen": { "$type": "color", "$value": "{color.neutral.white}" },
       "streak": {
         "$type": "color",
         "$value": "{color.neutral.white-a28}"

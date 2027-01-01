@@ -34,6 +34,8 @@ import { chipSources } from "../item-docs/chip/chip.docs.ts"
 import { ChipLabels } from "../item-docs/chip/chip.labels.example.tsx"
 import type { ExampleStates } from "../item-docs/item-docs.ts"
 import { consumerSource, requireSource } from "../item-docs/item-docs.ts"
+import { kbdSources } from "../item-docs/kbd/kbd.docs.ts"
+import { KbdKeys } from "../item-docs/kbd/kbd.keys.example.tsx"
 import { popoverSources } from "../item-docs/popover/popover.docs.ts"
 import { PopoverList } from "../item-docs/popover/popover.list.example.tsx"
 import { selectionBarSources } from "../item-docs/selection-bar/selection-bar.docs.ts"
@@ -443,6 +445,11 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
     fileName: "relative-time-example.tsx",
     code: relativeTimeCode,
     Preview: RelativeTimePreview,
+  },
+  kbd: {
+    fileName: "kbd-example.tsx",
+    code: consumerSource(requireSource(kbdSources, "./kbd.keys.example.tsx")),
+    Preview: KbdKeys,
   },
   popover: {
     fileName: "popover-example.tsx",

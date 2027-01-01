@@ -105,7 +105,17 @@ const actionDetails = [
 
 const keyDetails = [
   { label: "Gap to words", value: "8px", from: "gap-related" },
-  { label: "Color", value: "background at 70%", from: "text-background/70" },
+  { label: "Keys", value: "Kbd caps in the tooltip\u0027s colors", from: null },
+  {
+    label: "Key fill",
+    value: "background at 15%",
+    from: "in-data-[slot=tooltip-content]:bg-background/15",
+  },
+  {
+    label: "Separator between alternatives",
+    value: "background at 70%",
+    from: "in-data-[slot=tooltip-content]:text-background/70",
+  },
   { label: "Part", value: "TooltipShortcut", from: null },
 ] as const
 
@@ -155,7 +165,7 @@ function TooltipAnatomy(): React.ReactElement {
               <AnatomyPart n={2} side="up" className="h-4 sm:h-4">
                 Peek
               </AnatomyPart>
-              <AnatomyPart n={3} side="up" className="h-4 sm:h-4">
+              <AnatomyPart n={3} side="up" className="h-5 sm:h-5">
                 <TooltipShortcut keys="Space" />
               </AnatomyPart>
             </TooltipContent>
@@ -252,7 +262,12 @@ export const tooltipSpecification: Specification = {
   colorParts: { border: "Ring" },
   color: [
     { name: "TooltipContent", container: "bg-foreground", label: "text-background", border: null },
-    { name: "TooltipShortcut", container: null, label: "text-background/70", border: null },
+    {
+      name: "TooltipShortcut",
+      container: "in-data-[slot=tooltip-content]:bg-background/15",
+      label: "in-data-[slot=tooltip-content]:text-background",
+      border: null,
+    },
     {
       name: "RichTooltipContent",
       container: "bg-popover",

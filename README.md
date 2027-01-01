@@ -34,7 +34,7 @@ shadcn replaces the CSS variables you already have only when a theme item is nam
 
 ## Install the agent skill
 
-The `using-design-system` skill teaches a coding agent the rules these components assume.
+The `using-design-system` skill tells a coding agent how to install and update items and where to read their docs.
 
 ```sh
 pnpm dlx skills add draekien/design-system --skill using-design-system

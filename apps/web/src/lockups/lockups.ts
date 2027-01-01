@@ -33,7 +33,7 @@ export const recordListLockup: Lockup = {
   page: "/playground/lockups/record-list",
   story: recordListStory,
   components: [
-    ...new Set(["list", "checkbox", "button", "tooltip", ...Object.values(componentModule)]),
+    ...new Set(["list", "checkbox", "button", "tooltip", "kbd", ...Object.values(componentModule)]),
   ].map(requireRegistryItem),
 }
 
@@ -55,6 +55,7 @@ export const comparisonTableLockup: Lockup = {
     "figure",
     "tooltip",
     "selection-bar",
+    "kbd",
   ].map(requireRegistryItem),
 }
 
