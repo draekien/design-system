@@ -7,7 +7,11 @@ import { selectionBarAccessibility } from "./selection-bar.accessibility.tsx"
 import { selectionBarGuidelines } from "./selection-bar.guidelines.tsx"
 import { selectionBarSpecification, selectionBarStates } from "./selection-bar.specifications.tsx"
 
-const source = registrySource("components/selection-bar.tsx", "components/button.tsx")
+const source = registrySource(
+  "components/selection-bar.tsx",
+  "components/button.tsx",
+  "components/separator.tsx"
+)
 
 const colors = {
   neutral: true,
