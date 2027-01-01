@@ -224,6 +224,16 @@ components:
   switch-checked:
     backgroundColor: "{colors.signal-orange}"
     textColor: "{colors.sheet}"
+  tab-item:
+    backgroundColor: "transparent"
+    textColor: "{colors.muted-ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.sm}"
+    padding: "0 12px"
+    height: "32px"
+  tab-item-open:
+    backgroundColor: "{colors.button-grey}"
+    textColor: "{colors.ink}"
   toast:
     backgroundColor: "{colors.sheet}"
     textColor: "{colors.ink}"
@@ -278,12 +288,12 @@ Four principles decide any case no rule covers, in this order, and the reading t
 
 Clear overrules Quiet: a unit, a state's word or an action's name is never hidden to draw less.
 
-The palette is monochrome with a single accent, Signal Orange by default, that marks only what can be acted on, and four status colours for messages and verdicts. Density is high: 44px rows, 10–14px type, no line between rows and no decorative fills but the button's lit surface, so a list of hundreds of records stays scannable. Depth is flat apart from that lit surface; only layers that float above the page (hover cards, menus, the list peek card, the table peek panel and toasts) cast a shadow.
+The palette is monochrome with a single accent, Signal Orange by default, that marks only what can be acted on and the bar of the open tab, and four status colours for messages and verdicts. Density is high: 44px rows, 10–14px type, no line between rows and no decorative fills but the lit surface of a button or the open tab, so a list of hundreds of records stays scannable. Depth is flat apart from that lit surface; only layers that float above the page (hover cards, menus, the list peek card, the table peek panel and toasts) cast a shadow.
 
 **Key Characteristics:**
 - Quiet, Clear, Precise and Sleek, in that order, decide what the rules do not.
 - Components declare which components they contain, sit beside and sit inside.
-- One accent, derived from a seed colour (Signal Orange by default), used only on actionable elements and the focus ring.
+- One accent, derived from a seed colour (Signal Orange by default), used only on actionable elements, the open tab's bar and the focus ring.
 - 44px rows with 24×24px hit areas that grow to 44×44px on a coarse pointer.
 - State shown by shape and word, never by colour alone; a shape drawn alone discloses its word.
 - Rows separated by nothing; a hover, focus or peek tint marks a row. A list and a table draw no surface of their own; shadows only on floating layers.
@@ -306,7 +316,7 @@ A consumer sets `--seed` to any CSS colour, and `--primary`, `--ring`, `--primar
 ### Primary
 The values below are the default seed's results.
 - **Signal Orange** (`{colors.signal-orange}`): the default seed. It fills the primary button, the checked selection checkbox and text selection (at 25%). It marks what can be acted on and nothing else.
-- **Signal Ring** (`{colors.signal-ring}`): the focus ring, the 2px ring inside a focused table row, and the 1px ring at 40% around a peeked row or a focused list row; dark mode uses Signal Orange.
+- **Signal Ring** (`{colors.signal-ring}`): the focus ring, the 2px ring inside a focused table row, and the 1px ring at 40% around a peeked row or a focused list row, and the bar of the open tab; dark mode uses Signal Orange.
 
 ### Neutral
 - **Ink** (`{colors.ink}`): primary text, rank 1 and 2 values, and the text on Signal Orange.
@@ -339,7 +349,7 @@ A person with no picture gets one generated from a seed string, such as their id
 - **Art Tone 1, 2, 3** (`{colors.art-tone-1}` to `{colors.art-tone-3}`; dark mode lightness 0.33, 0.42, 0.52): a cover's shapes from least to most emphasis; light mode gets darker with emphasis, dark mode lighter. A cover draws one of four patterns: hills, contours, dots or waves.
 
 ### Named Rules
-**The Act-Only Accent Rule.** Neutrals may carry the accent's hue at chroma 0.04 or less, and a secondary button's fill, or a hovered or selected state, may carry a hue within 30° of the accent at chroma 0.04 or less; full chroma appears only on something the caller can act on, on the focus ring, or on a status mark. A person's picture, a photo or one generated from a seed, is exempt and may carry any hue at chroma 0.11 or less. A status, a count or a heading is never drawn in the accent. With the default seed the accent is Signal Orange.
+**The Act-Only Accent Rule.** Neutrals may carry the accent's hue at chroma 0.04 or less, and a secondary button's fill, or a hovered or selected state, may carry a hue within 30° of the accent at chroma 0.04 or less; full chroma appears only on something the caller can act on, on the open tab's bar, on the focus ring, or on a status mark. A person's picture, a photo or one generated from a seed, is exempt and may carry any hue at chroma 0.11 or less. A status, a count or a heading is never drawn in the accent. With the default seed the accent is Signal Orange.
 
 **The Status Colour Rule.** Info, success, warning and error mark the state of a message or verdict, always beside its symbol and word. They never mark what can be acted on.
 
@@ -410,7 +420,7 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Lit surface:** at rest, filled, outline and hero draw a 1px Lit Edge Top and a 1px Lit Edge Bottom inside their border and cast no shadow; hero and filled primary and secondary also draw a gradient from Lit Sheen at the top to transparent at 55%. A filled destructive button draws the edges only, so its label keeps its contrast. Ghost and inline have no lit surface.
 - **Addon:** `ButtonAddon` sits 12px before or after the label (8px at sm) and trims the side padding as an icon does: its icons at 55% of the text colour, full on hover, 4px apart from a regular-weight value; a `Figure` in it shows its compact form, and screen readers hear the full value.
 - **Hover / Pressed / Focus:** a layer of the text colour at 4% on hover and 7% while its menu is open; a destructive button uses the foreground colour for that layer, at the strengths under Ranks. A press is drawn as below, and releasing off the button runs nothing. Focus draws a 2px Signal Ring 2px outside. Disabled draws at 50% opacity.
-- **Press:** `Button` and `ButtonLink` draw an inset shadow in `--color-press-shadow` from the top edge, deepened by up to 2px at the left or right edge and 1.5px at the top or bottom edge nearest the pointer; a press in the middle 35% of an axis, or by Space or Enter, deepens no edge on it. The button does not move. A flat disk grows from the point over `--transition-duration-disk` (250ms, `--ease-out`) and fades after release: 24% white under a dark label and 24% black under a light one on filled primary, filled destructive and hero, the text colour at 8% on filled secondary, outline and ghost, and at 12% on ghost destructive. The press returns if a held pointer comes back, except on a hold button. A hold button draws no disk; a disabled, loading or `inline` button draws nothing. Under reduced motion the shadow draws with the 7% layer (30% on filled destructive) and no disk. An element styled with `buttonClass` draws the 7% layer only (30% on filled destructive).
+- **Press:** `Button`, `ButtonLink` and a closed tab, through the shared `press-feedback` item, draw an inset shadow in `--color-press-shadow` from the top edge, deepened by up to 2px at the left or right edge and 1.5px at the top or bottom edge nearest the pointer; a press in the middle 35% of an axis, or by Space or Enter, deepens no edge on it. The button does not move. A flat disk grows from the point over `--transition-duration-disk` (250ms, `--ease-out`) and fades after release: 24% white under a dark label and 24% black under a light one on filled primary, filled destructive and hero, the text colour at 8% on filled secondary, outline and ghost, and at 12% on ghost destructive. The press returns if a held pointer comes back, except on a hold button. A hold button draws no disk; a disabled, loading or `inline` button draws nothing. Under reduced motion the shadow draws with the 7% layer (30% on filled destructive) and no disk. An element styled with `buttonClass` draws the 7% layer only (30% on filled destructive).
 - **Streak:** on a fine pointer, a hero button draws a 12° streak in `--color-streak` (white at 28%, soft-light) that enters from its right edge and stops where the label starts over `--transition-duration-streak` (700ms) when the pointer enters, stays there while the pointer rests on it, and moves back out to the right when the pointer leaves, over the same duration or less if it had not finished entering, turning round from where it is if the pointer returns; it does not enter while the button is disabled or loading, moves back out if the button becomes either while hovered, and is not drawn moving under reduced motion.
 - **Loading:** a 2px bar runs along the bottom edge, 6px in from each side, in the label's colour over a 25% track; a segment 40% of the track wide crosses it from left to right, starting and ending off the track, every `--transition-duration-progress` (1.4s, `--ease-in-out`). Under reduced motion the segment holds still in the middle of the track. On `inline` the bottom border turns into the bar: the bar is 1px, spans the button and takes the border's place, over a 15% track. On `sm` and `icon-sm` the bar is 4px in from each side and 1px above the bottom. A ghost button, which has no fill or edge, also holds the `bg-state-active` tint while it loads. The label is drawn as at rest. The button keeps its width and focus, sets `aria-busy` and ignores presses.
 - **Hold:** a button given `useHoldAction` shows the tooltip Press and hold on hover and keyboard focus. While held by pointer, Space or Enter it reads Hold to and the verb and fills at 14% (25% on a filled destructive button) of its text colour from left to right over `--transition-duration-hold` (1.2s), acts when full, and drains over 150ms if released early, dragged off or cancelled with Esc. A press released early keeps the held label for 2 seconds and announces it. A `ButtonAddon` stays beside the held label. Reduced motion keeps the fill, which shows the hold's progress. A screen-reader click asks to confirm instead.
@@ -512,6 +522,14 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **States:** `pending` draws a Spinner in the thumb's place, in the thumb colour, white or Slate Ink on the orange track as the thumb is, sets `aria-busy` and ignores presses; the track stays orange because the value already changed. A press while pending is ignored, not queued. A failed save sets the value back, on or off, and states the error in a toast; the switch draws no error edge, so the track keeps its On or Off colours. Disabled draws at 50% opacity with a Muted Ink fill when on and one line under the label saying why; read-only keeps full opacity with that fill and draws a 14px Muted Ink lock before the word, on or off. Neither takes hover or motion.
 - **Placement:** at the right end of a settings row, in `CardAside`, or after a record's title; never in a table.
 
+### Tabs
+- **Style:** views of one subject, one open at a time, in a row or a column with no gap between tabs. A tab is 32px high with `{rounded.sm}` corners and 12px sides (10px beside a leading icon), 14px medium Muted Ink text in `TabLabel` and a 16px icon in `TabMedia`; a tab with only an icon is a 32px square with the icon centred, its name in a tooltip. A count, in `TabAddon`, follows the text by 12px in regular weight and sits at the right edge of a column. A tab is 44px high on a coarse pointer.
+- **Open tab:** Ink text on a filled secondary button's lit surface in Button Grey, and a 3px Signal Ring bar 4px from the fill, its two corners nearest the fill rounded: below the fill in a row, left of it in a column. The fill carries the state too, so the bar is never the only mark. A Hairline track runs under the bar along the whole list; `track={false}` removes it.
+- **Motion:** the fill and bar slide together to the tab that opens over `--transition-duration-slide` (300ms) with `--ease-spring` (a spring with 4.5% overshoot), by `translate` alone. They draw in place on first paint and move at once under reduced motion.
+- **States:** hover turns a closed tab's text Ink and lays Ink at 4% under it; a press draws as a secondary button's does. The open tab and a disabled tab draw neither. A tab opens when the pointer is released on it, and as arrow keys reach it unless `activateOnFocus={false}`. Focus draws a 2px Signal Ring inside the tab, so a scrolling row does not cut it. Disabled draws the text and icon at 50% opacity and keeps the focus ring at full strength.
+- **Overflow:** a row wider than its space scrolls sideways and fades over 32px at the edge that hides tabs; a column wraps long text. A row first draws scrolled to its open tab, in browsers with `scroll-initial-target`. On a surface other than the page, `--tabs-surface` names the fade's colour.
+- **Links:** a tab can be a link, passed through `render`, so a path or a query string holds the open view. It looks the same and keeps the tab role.
+
 ### Spinner
 - **Style:** work in progress as two 2px rings in the current text colour: a still full ring at 25% and, over it, a ring with a quarter gap that turns once per second (`--animate-spin`, linear). 16px by default; the caller sets size and colour, never the ring width. It sets no margin and is a block, so it never sits on a text baseline.
 - **Meaning:** hidden from screen readers; the word for the work sits beside it in a status region that stays mounted, or the region the work changes sets `aria-busy`. Under reduced motion the ring stops turning and both rings stay drawn, so the word carries the state.
@@ -575,7 +593,7 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 
 ### Don't:
 - **Don't** draw a line, border, fill or hint at rest that the caller does not need at rest; the button's lit surface is the one exception.
-- **Don't** draw the accent (Signal Orange by default) at full chroma on anything the caller cannot act on.
+- **Don't** draw the accent (Signal Orange by default) at full chroma on anything the caller cannot act on, except the open tab's bar.
 - **Don't** show a state by colour alone, or draw a shape alone that does not disclose its word.
 - **Don't** put a shadow on a surface that sits in the page flow; a lit button's inset edges are not a cast shadow.
 - **Don't** add a second typeface; use Mona Sans weights and widths. The monospace font in a `mono` table cell is the one exception.

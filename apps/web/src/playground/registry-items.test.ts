@@ -32,6 +32,7 @@ describe("componentItems", () => {
       "spinner",
       "kbd",
       "switch",
+      "tabs",
       "toast",
       "selection-bar",
       "button",

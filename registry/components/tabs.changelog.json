@@ -1,0 +1,7 @@
+[
+  {
+    "date": "2027-01-01",
+    "types": ["added:api"],
+    "description": "Added: Tabs, TabGroup, TabItem, TabMedia, TabLabel, TabAddon and TabContent."
+  }
+]

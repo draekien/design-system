@@ -5,6 +5,7 @@ import { cva } from "class-variance-authority"
 import * as React from "react"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"
 import { cn } from "@/lib/cn"
+import { pressFeedback, releasePointer } from "@/lib/press-feedback"
 
 type ButtonSize = "sm" | "md" | "icon-sm" | "icon"
 
@@ -144,121 +145,8 @@ function lookClass(
   return cn(buttonVariants({ size: sized, variant, color }))
 }
 
-const pressDeadZone = 0.35
-
-function pressOffset(position: number, size: number): number {
-  const fromCentre = Math.max(-1, Math.min(1, (position / size) * 2 - 1))
-  const pastDeadZone = Math.max(0, Math.abs(fromCentre) - pressDeadZone) / (1 - pressDeadZone)
-  return Math.sign(fromCentre) * pastDeadZone
-}
-
-function growDisk(layer: Element, x: number, y: number, width: number, height: number): void {
-  const radius = Math.hypot(Math.max(x, width - x), Math.max(y, height - y))
-  const disk = document.createElement("span")
-  disk.dataset.slot = "button-disk"
-  disk.style.left = `${x}px`
-  disk.style.top = `${y}px`
-  disk.style.width = disk.style.height = `${radius * 2}px`
-  disk.addEventListener("animationend", () => {
-    disk.dataset.grown = ""
-  })
-  for (const type of ["transitionend", "transitioncancel", "animationcancel"]) {
-    disk.addEventListener(type, () => disk.remove())
-  }
-  layer.replaceChildren(disk)
-}
-
-function pressLayerOf(button: HTMLElement): Element | null {
-  return button.querySelector(":scope > [data-slot=button-press]")
-}
-
-function startPress(button: HTMLElement, point: { x: number; y: number } | null): void {
-  if (button.dataset.variant === "inline" || button.hasAttribute("data-disabled")) {
-    return
-  }
-  const width = button.offsetWidth || 1
-  const height = button.offsetHeight || 1
-  const { x, y } = point ?? { x: width / 2, y: height / 2 }
-  button.style.setProperty("--button-press-x", String(pressOffset(x, width)))
-  button.style.setProperty("--button-press-y", String(pressOffset(y, height)))
-  button.dataset.pressed = ""
-  const layer = pressLayerOf(button)
-  if (layer !== null) {
-    growDisk(layer, x, y, width, height)
-  }
-}
-
-function endPress({ currentTarget }: { currentTarget: HTMLElement }): void {
-  delete currentTarget.dataset.pressed
-}
-
-function onNextRelease(
-  button: HTMLElement,
-  types: ReadonlyArray<"keyup" | "pointerup" | "pointercancel">,
-  run: () => void,
-  key?: string
-): void {
-  const listeners = new AbortController()
-  const release = (event: Event): void => {
-    if (key !== undefined && event instanceof KeyboardEvent && event.key !== key) {
-      return
-    }
-    listeners.abort()
-    run()
-  }
-  for (const type of types) {
-    button.ownerDocument.addEventListener(type, release, {
-      capture: true,
-      signal: listeners.signal,
-    })
-  }
-}
-
-function pointIn(button: HTMLElement, event: React.PointerEvent): { x: number; y: number } {
-  const bounds = button.getBoundingClientRect()
-  return { x: event.clientX - bounds.left, y: event.clientY - bounds.top }
-}
-
-const pressHandlers = {
-  onPointerDown(event: React.PointerEvent<HTMLElement>): void {
-    if (event.button !== 0) {
-      return
-    }
-    const button = event.currentTarget
-    if (button.hasPointerCapture?.(event.pointerId)) {
-      button.releasePointerCapture(event.pointerId)
-    }
-    button.dataset.held = ""
-    onNextRelease(button, ["pointerup", "pointercancel"], () => {
-      delete button.dataset.held
-      endPress({ currentTarget: button })
-    })
-    startPress(button, pointIn(button, event))
-  },
-  onPointerEnter(event: React.PointerEvent<HTMLElement>): void {
-    const button = event.currentTarget
-    const held = button.dataset.held !== undefined && event.buttons % 2 === 1
-    if (held && pressLayerOf(button) !== null) {
-      startPress(button, pointIn(button, event))
-    }
-  },
-  onKeyDown(event: React.KeyboardEvent<HTMLElement>): void {
-    const activates =
-      event.key === "Enter" || (event.key === " " && event.currentTarget.tagName !== "A")
-    if (activates && !event.repeat) {
-      const button = event.currentTarget
-      startPress(button, null)
-      onNextRelease(button, ["keyup"], () => endPress({ currentTarget: button }), event.key)
-    }
-  },
-  onPointerUp: endPress,
-  onPointerLeave: endPress,
-  onPointerCancel: endPress,
-  onBlur: endPress,
-}
-
 function PressLayer(): React.ReactElement {
-  return <span data-slot="button-press" aria-hidden="true" />
+  return <span data-slot="press-layer" aria-hidden="true" />
 }
 
 /** What `useConfirmAction` or `useHoldAction` gives `Button` to draw while it asks or is held. */
@@ -290,6 +178,10 @@ export type ButtonProps = Omit<ButtonPrimitive.Props, "className" | "color"> &
      */
     confirmation?: ButtonConfirmation | undefined
   }
+
+function pressOf(variant: ButtonVariant): Partial<typeof pressFeedback> {
+  return variant === "inline" ? { onPointerDown: releasePointer } : pressFeedback
+}
 
 function armedClass(variant: ButtonVariant): string {
   return variant === "ghost" || variant === "outline" ? "bg-state-active" : ""
@@ -397,7 +289,7 @@ export function Button({
       disabled={disabled || loading}
       focusableWhenDisabled={loading ? true : focusableWhenDisabled}
       className={cn(lookClass(variant, drawn, size), className, isAsking && armedClass(variant))}
-      {...mergeProps<typeof ButtonPrimitive>(pressHandlers, props)}
+      {...mergeProps<typeof ButtonPrimitive>(pressOf(variant), props)}
       data-slot={slotOf(props)}
     >
       {variant === "inline" || confirmation?.kind === "hold" ? null : <PressLayer />}
@@ -466,7 +358,7 @@ export function ButtonLink({
   const linkProps = {
     ...mergeProps<"a">(
       {
-        ...pressHandlers,
+        ...pressOf(variant),
         className: cn(lookClass(variant, drawn, size), className),
         children: (
           <>

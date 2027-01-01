@@ -71,7 +71,8 @@ export const sourceRules: ReadonlyArray<string> = [
 
 export const generalRules: ReadonlyArray<string> = [
   "Every error or refusal states what went wrong, then how the caller fixes it; it apologises only when the product itself failed.",
-  "Surfaces are drawn monochrome plus one accent colour; the accent marks only what can be acted on.",
+  "Surfaces are drawn monochrome plus one accent colour; the accent marks only what can be acted on and the bar that marks the open tab.",
+  "Tabs open views whose content no other tab repeats; a segmented control filters or redraws part of one view.",
   "Four status colours, info, success, warning and error, mark the state of a message or verdict, always beside its symbol and word; they never mark what can be acted on.",
   "Every mouse interaction has a keyboard route, and every control keeps the minimum hit area.",
 ]

@@ -10,6 +10,7 @@ import {
 import { cn } from "@/lib/cn.ts"
 import { AnatomyContainer, AnatomyPart } from "../../playground/anatomy.tsx"
 import { forcedFocus } from "../forced-focus.ts"
+import { drawSettledDisk, pressedNearEnd } from "../forced-press.ts"
 import { px, type SourcedState, type SourcedValue, type Specification } from "../specification.ts"
 import { Looks } from "./button-looks.specifications.tsx"
 import { buttonVariantTables } from "./button-variants.specifications.tsx"
@@ -171,19 +172,6 @@ export const forcedLayers = [
   [destructiveHoverLayer, 15],
 ] as const
 
-const pressedNearEnd: React.CSSProperties &
-  Record<"--button-press-x" | "--button-press-y", number> = {
-  "--button-press-x": 0.8,
-  "--button-press-y": 0,
-}
-
-function drawSettledDisk(button: HTMLElement | null): void {
-  const disk = document.createElement("span")
-  disk.dataset.slot = "button-disk"
-  Object.assign(disk.style, { left: "90%", top: "50%", width: "220%", aspectRatio: "1" })
-  button?.querySelector("[data-slot=button-press]")?.replaceChildren(disk)
-}
-
 const asked = { verb: "close", question: "Close March?" }
 
 const confirming: ButtonConfirmation = { ...asked, kind: "press", isAsking: true }
@@ -212,7 +200,7 @@ export const buttonStates = [
   {
     name: "Pressed",
     change: "An inset shadow and a disk from the pointer; no disk under reduced motion",
-    from: ["data-pressed", "button-disk", "opacity: 0.07;"],
+    from: ["data-pressed", "press-disk", "opacity: 0.07;"],
     Specimen: () => <Looks ref={drawSettledDisk} data-pressed="" style={pressedNearEnd} />,
   },
   {

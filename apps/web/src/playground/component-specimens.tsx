@@ -46,6 +46,8 @@ import { switchSources } from "../item-docs/switch/switch.docs.ts"
 import { SwitchSetting } from "../item-docs/switch/switch.setting.example.tsx"
 import { tableSources } from "../item-docs/table/table.docs.ts"
 import { TableSortable } from "../item-docs/table/table.sortable.example.tsx"
+import { TabsContents } from "../item-docs/tabs/tabs.contents.example.tsx"
+import { tabsSources } from "../item-docs/tabs/tabs.docs.ts"
 import { toastSources } from "../item-docs/toast/toast.docs.ts"
 import { ToastTypes } from "../item-docs/toast/toast-types.tsx"
 import { tooltipSources } from "../item-docs/tooltip/tooltip.docs.ts"
@@ -445,6 +447,11 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
     fileName: "relative-time-example.tsx",
     code: relativeTimeCode,
     Preview: RelativeTimePreview,
+  },
+  tabs: {
+    fileName: "tabs-example.tsx",
+    code: consumerSource(requireSource(tabsSources, "./tabs.contents.example.tsx")),
+    Preview: TabsContents,
   },
   kbd: {
     fileName: "kbd-example.tsx",

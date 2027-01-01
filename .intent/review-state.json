@@ -3,24 +3,24 @@
   "baseline": "f04b25802040d94ab97b72f07a083ff27053bba9",
   "items": {
     "skill:skills/using-design-system/SKILL.md": {
-      "fingerprint": "fb274535d725da504530b1cf02d221010157de514cc24246ec0a123dcfa6e27a",
+      "fingerprint": "e2d684dbf4f412a9e946e2657f17198e251a6307bc732bd927e23b6df3f887ef",
       "snapshot": {
-        "README.md": "441b3b6f22949ca8e2f2e3242535219291787d09939cff111abff81d1d6acc52",
+        "README.md": "bc8650db5e289d4faf697df45a141b5e7dc1f466cb26ccaf60a44f1505364fdc",
         "apps/web/src/markdown/index.ts": "bf7f191d3bd79037b0e16452964edf27aad496eb4cf10d1d8a07bb12882eef27",
         "apps/web/src/markdown/links.ts": "ea7cdcf4320f867df572f352f97ed9ff7fb231b592a95e0cb74c27195595e5cd",
         "skills/using-design-system/SKILL.md": "0dbca6e0cbb21e467d7cf9b76b33131ce67f2287d90d10542fe827e236eab98c"
       },
-      "head": "ed5c46f1c257e37625c30ca39f5be032869c0a91",
+      "head": "327645f49bd63965dee74a265791703b45c80c62",
       "outcome": "no-change",
-      "reason": "apps/web/src/markdown/index.ts changed only the import path of popoverCardDescription; page paths, install and update guidance and docs locations are unchanged.",
+      "reason": "README.md only changes the tabs row of the component list; using-design-system covers install, update and where the docs are, and none of that changed.",
       "evidence": [
-        "Changed: apps/web/src/markdown/index.ts at ed5c46f1c257e37625c30ca39f5be032869c0a91"
+        "Changed: README.md at 327645f49bd63965dee74a265791703b45c80c62"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e779b5df64cf63a7d8749eb6c4766ef71fada9367a46d39e7d42a94825eabebc",
+      "fingerprint": "8aa3d62622d01f4e275d1c1d3121dd66efa1a28ce5ce48e2e3b4fcafa6c866c3",
       "snapshot": {
-        "README.md": "441b3b6f22949ca8e2f2e3242535219291787d09939cff111abff81d1d6acc52",
+        "README.md": "bc8650db5e289d4faf697df45a141b5e7dc1f466cb26ccaf60a44f1505364fdc",
         "_artifacts/domain_map.yaml": "c16daed6cfcd2be9b823eddc064d161ac5cc03595839175fcc983aeef4f1493d",
         "_artifacts/skill_spec.md": "534036cd078bd6cdf75cecb533adc4da91b094927faee087007e6f3c873af40e",
         "_artifacts/skill_tree.yaml": "ddebc502808442efe697e15a0e0480bb4f3342b4a4c13032277a27f393f14b72",
@@ -28,11 +28,11 @@
         "apps/web/src/markdown/links.ts": "ea7cdcf4320f867df572f352f97ed9ff7fb231b592a95e0cb74c27195595e5cd",
         "skills/using-design-system/SKILL.md": "0dbca6e0cbb21e467d7cf9b76b33131ce67f2287d90d10542fe827e236eab98c"
       },
-      "head": "ed5c46f1c257e37625c30ca39f5be032869c0a91",
+      "head": "327645f49bd63965dee74a265791703b45c80c62",
       "outcome": "no-change",
-      "reason": "apps/web/src/markdown/index.ts changed only the import path of popoverCardDescription; page paths, install and update guidance and docs locations are unchanged.",
+      "reason": "README.md only changes the tabs row of the component list; using-design-system covers install, update and where the docs are, and none of that changed.",
       "evidence": [
-        "Changed: apps/web/src/markdown/index.ts at ed5c46f1c257e37625c30ca39f5be032869c0a91"
+        "Changed: README.md at 327645f49bd63965dee74a265791703b45c80c62"
       ]
     },
     "source:.github/workflows/ci.yml": {

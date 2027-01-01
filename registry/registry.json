@@ -252,10 +252,12 @@
           "transition-duration-hold": "1200ms",
           "transition-duration-progress": "1400ms",
           "transition-duration-quick": "150ms",
+          "transition-duration-slide": "300ms",
           "transition-duration-streak": "700ms",
           "transition-delay-trail": "60ms",
           "ease-in-out": "cubic-bezier(0.4, 0, 0.2, 1)",
           "ease-out": "cubic-bezier(0, 0, 0.2, 1)",
+          "ease-spring": "linear(0, 0.2348, 0.6075, 0.8763, 1.0076, 1.0451, 1.0389, 1.0217, 1.0079, 1.0006, 0.9981, 0.9981, 0.9988, 0.9995, 1)",
           "z-index-popover": "50",
           "z-index-raised": "1",
           "z-index-toast": "60",
@@ -465,6 +467,62 @@
       "docs": "Import artPalette or artCover from @/lib/generated-art and pass a seed: a stable id where one exists, otherwise a username or email. Spread the returned style on an element marked data-art, then fill its parts with the art-* colour tokens, such as bg-art-surface and fill-art-tone-1. Playground: https://design-system.wpei.me/playground/lib/generated-art",
       "meta": {
         "critiqued": "2026-12-19"
+      }
+    },
+    {
+      "name": "press-feedback",
+      "type": "registry:lib",
+      "title": "Press feedback",
+      "description": "Draws a press on a control: an inset shadow that deepens towards the pointer and a disk that grows from it.",
+      "registryDependencies": [
+        "draekien/design-system/tokens"
+      ],
+      "files": [
+        {
+          "path": "lib/press-feedback.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "css": {
+        "@keyframes press-disk": {
+          "from": {
+            "scale": "0.1"
+          }
+        },
+        "@layer components": {
+          "[data-press][data-pressed]": {
+            "box-shadow": "inset 0 1px 2px var(--color-press-shadow), inset calc(var(--press-x) * -2px) calc(var(--press-y) * -1.5px) 3px var(--color-press-shadow)"
+          },
+          "[data-slot=\"press-layer\"]": {
+            "position": "absolute",
+            "inset": "-1px",
+            "z-index": "-1",
+            "overflow": "hidden",
+            "pointer-events": "none",
+            "border-radius": "inherit"
+          },
+          "[data-slot=\"press-disk\"]": {
+            "position": "absolute",
+            "background": "var(--press-disk, currentColor)",
+            "border-radius": "50%",
+            "opacity": "var(--press-disk-opacity, 0.08)",
+            "translate": "-50% -50%",
+            "transition": "opacity var(--transition-duration-disk) var(--ease-out)",
+            "animation": "press-disk var(--transition-duration-disk) var(--ease-out) both"
+          },
+          "[data-press]:not([data-pressed]) > [data-slot=\"press-layer\"] > [data-slot=\"press-disk\"][data-grown]": {
+            "opacity": "0"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "[data-slot=\"press-disk\"]": {
+              "display": "none"
+            }
+          }
+        }
+      },
+      "docs": "Import pressFeedback from @/lib/press-feedback and spread it on a control, merged with your own handlers through Base UI's mergeProps. Put a span with data-slot press-layer and aria-hidden first inside the control, and give the control the relative and isolate classes. Button and Tabs already include it. Playground: https://design-system.wpei.me/playground/lib/press-feedback",
+      "meta": {
+        "critiqued": null
       }
     },
     {
@@ -1338,6 +1396,247 @@
       }
     },
     {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Views of one subject in one place, one open at a time, in a row or a column, each tab a button or a link.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "draekien/design-system/tokens",
+        "draekien/design-system/cn",
+        "draekien/design-system/tooltip",
+        "draekien/design-system/press-feedback"
+      ],
+      "files": [
+        {
+          "path": "components/tabs.tsx",
+          "type": "registry:ui",
+          "target": "@components/tabs.tsx"
+        }
+      ],
+      "css": {
+        "@keyframes tabs-fade": {
+          "from": {
+            "opacity": "0"
+          },
+          "to": {
+            "opacity": "1"
+          }
+        },
+        "@layer components": {
+          "[data-slot=\"tab-group\"][data-track]": {
+            "box-shadow": "inset 0 -1px 0 var(--color-border)"
+          },
+          "[data-slot=\"tab-group\"][data-track][data-orientation=\"vertical\"]": {
+            "box-shadow": "inset 1px 0 0 var(--color-border)"
+          },
+          "[data-slot=\"tabs-track\"]": {
+            "flex": "none",
+            "min-width": "100%",
+            "padding-bottom": "var(--tabs-bar-space)"
+          },
+          "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"]": {
+            "flex": "1",
+            "flex-direction": "column",
+            "align-self": "flex-start",
+            "min-width": "0",
+            "padding-bottom": "0",
+            "padding-left": "var(--tabs-bar-space)"
+          },
+          "[data-slot=\"tab-item\"]": {
+            "justify-content": "center",
+            "white-space": "nowrap"
+          },
+          "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tab-item\"]": {
+            "justify-content": "start",
+            "padding-block": "var(--spacing)",
+            "text-align": "start",
+            "white-space": "normal"
+          },
+          "[data-orientation=\"horizontal\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tab-item\"][data-active]": {
+            "scroll-initial-target": "nearest"
+          },
+          "[data-slot=\"tab-addon\"]": {
+            "margin-inline-start": "var(--spacing)"
+          },
+          "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tab-item\"] > [data-slot=\"tab-addon\"]": {
+            "padding-inline-start": "var(--spacing)",
+            "margin-inline-start": "auto"
+          },
+          "[data-slot=\"tab-item\"]::before": {
+            "position": "absolute",
+            "inset": "-1px",
+            "z-index": "-1",
+            "pointer-events": "none",
+            "content": "\"\"",
+            "background": "var(--color-state-hover)",
+            "border-radius": "inherit",
+            "opacity": "0",
+            "transition": "opacity var(--transition-duration-quick) var(--ease-out)"
+          },
+          "@media (hover: hover)": {
+            "[data-slot=\"tab-item\"]:not([data-disabled], [data-active]):hover::before": {
+              "opacity": "1"
+            }
+          },
+          "[data-slot=\"tab-item\"][data-pressed]:not([data-active])::before": {
+            "opacity": "1"
+          },
+          "[data-slot=\"tab-item\"][data-pressed][data-active]": {
+            "box-shadow": "none"
+          },
+          "[data-slot=\"tab-item\"][data-pressed][data-active] > [data-slot=\"press-layer\"]": {
+            "display": "none"
+          },
+          "[data-slot=\"tabs-indicator\"]": {
+            "position": "absolute",
+            "inset": "0",
+            "z-index": "-1",
+            "pointer-events": "none"
+          },
+          "[data-slot=\"tabs-fill\"], [data-slot=\"tabs-bar\"]": {
+            "position": "absolute",
+            "inset": "0",
+            "overflow": "hidden"
+          },
+          "[data-slot=\"tabs-fill\"]": {
+            "bottom": "var(--tabs-bar-space)",
+            "border-radius": "var(--radius-sm)"
+          },
+          "[data-slot=\"tabs-bar\"]": {
+            "top": "auto",
+            "height": "var(--tabs-bar-size)",
+            "border-radius": "var(--radius-sm) var(--radius-sm) 0 0"
+          },
+          "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tabs-indicator\"] > [data-slot=\"tabs-fill\"]": {
+            "bottom": "0",
+            "left": "var(--tabs-bar-space)"
+          },
+          "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tabs-indicator\"] > [data-slot=\"tabs-bar\"]": {
+            "top": "0",
+            "right": "auto",
+            "width": "var(--tabs-bar-size)",
+            "height": "auto",
+            "border-radius": "0 var(--radius-sm) var(--radius-sm) 0"
+          },
+          "[data-slot=\"tabs-clip\"], [data-slot=\"tabs-clip\"]::before": {
+            "position": "absolute",
+            "inset": "0",
+            "border-radius": "inherit",
+            "transition-timing-function": "var(--ease-spring)",
+            "transition-duration": "var(--tabs-slide, var(--transition-duration-slide))",
+            "transition-property": "translate"
+          },
+          "[data-slot=\"tabs-clip\"]": {
+            "overflow": "hidden",
+            "translate": "calc(var(--active-tab-left) + var(--active-tab-width) - 100%) 0"
+          },
+          "[data-slot=\"tabs-clip\"]::before": {
+            "content": "\"\"",
+            "translate": "calc(100% - var(--active-tab-width)) 0"
+          },
+          "[data-slot=\"tabs-fill\"] > [data-slot=\"tabs-clip\"]::before, [data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tab-item\"][data-active]": {
+            "background": "linear-gradient(to bottom, var(--color-lit-sheen), transparent 55%) border-box var(--color-secondary)",
+            "box-shadow": "inset 0 1px 0 var(--color-lit-edge-top), inset 0 -1px 0 var(--color-lit-edge-bottom)"
+          },
+          "[data-slot=\"tabs-bar\"] > [data-slot=\"tabs-clip\"]::before, [data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tab-item\"][data-active]::after": {
+            "background": "var(--color-ring)"
+          },
+          "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tabs-indicator\"] [data-slot=\"tabs-clip\"]": {
+            "translate": "0 calc(var(--active-tab-top) + var(--active-tab-height) - 100%)"
+          },
+          "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tabs-indicator\"] [data-slot=\"tabs-clip\"]::before": {
+            "translate": "0 calc(100% - var(--active-tab-height))"
+          },
+          "[data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tab-item\"][data-active]::after": {
+            "position": "absolute",
+            "right": "-1px",
+            "bottom": "calc(-1px - var(--tabs-bar-space))",
+            "left": "-1px",
+            "height": "var(--tabs-bar-size)",
+            "content": "\"\"",
+            "border-radius": "var(--radius-sm) var(--radius-sm) 0 0"
+          },
+          "[data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tab-item\"][data-active]::after": {
+            "top": "-1px",
+            "right": "auto",
+            "bottom": "-1px",
+            "left": "calc(-1px - var(--tabs-bar-space))",
+            "width": "var(--tabs-bar-size)",
+            "height": "auto",
+            "border-radius": "0 var(--radius-sm) var(--radius-sm) 0"
+          },
+          "[data-slot=\"tabs-indicator\"][data-activation-direction=\"none\"], [data-orientation=\"horizontal\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tabs-indicator\"]:is( [data-activation-direction=\"up\"], [data-activation-direction=\"down\"] ), [data-orientation=\"vertical\"] > [data-slot=\"tabs-track\"] > [data-slot=\"tabs-indicator\"]:is( [data-activation-direction=\"left\"], [data-activation-direction=\"right\"] )": {
+            "--tabs-slide": "0s"
+          },
+          "@supports not (transition-timing-function: linear(0, 1))": {
+            "[data-slot=\"tabs-clip\"], [data-slot=\"tabs-clip\"]::before": {
+              "transition-timing-function": "var(--ease-out)"
+            }
+          },
+          "@supports (animation-timeline: scroll())": {
+            "[data-orientation=\"horizontal\"][data-slot=\"tab-group\"]::before, [data-orientation=\"horizontal\"][data-slot=\"tab-group\"]::after": {
+              "position": "sticky",
+              "z-index": "1",
+              "flex": "none",
+              "width": "calc(var(--spacing) * 8)",
+              "margin-bottom": "1px",
+              "pointer-events": "none",
+              "content": "\"\"",
+              "opacity": "0",
+              "animation": "tabs-fade linear both",
+              "animation-timeline": "scroll(nearest inline)"
+            },
+            "[data-orientation=\"horizontal\"][data-slot=\"tab-group\"]::before": {
+              "inset-inline-start": "0",
+              "margin-inline-end": "calc(var(--spacing) * -8)",
+              "background": "linear-gradient( to right, var(--tabs-surface, var(--color-background)), transparent )",
+              "animation-range": "0 calc(var(--spacing) * 8)"
+            },
+            "[data-orientation=\"horizontal\"][data-slot=\"tab-group\"]::after": {
+              "inset-inline-end": "0",
+              "margin-inline-start": "calc(var(--spacing) * -8)",
+              "background": "linear-gradient( to left, var(--tabs-surface, var(--color-background)), transparent )",
+              "animation-range": "calc(100% - var(--spacing) * 8) 100%",
+              "animation-direction": "reverse"
+            },
+            "[dir=\"rtl\"] [data-orientation=\"horizontal\"][data-slot=\"tab-group\"]::before": {
+              "background": "linear-gradient( to left, var(--tabs-surface, var(--color-background)), transparent )"
+            },
+            "[dir=\"rtl\"] [data-orientation=\"horizontal\"][data-slot=\"tab-group\"]::after": {
+              "background": "linear-gradient( to right, var(--tabs-surface, var(--color-background)), transparent )"
+            }
+          },
+          "@media (forced-colors: active)": {
+            "[data-slot=\"tabs-bar\"] > [data-slot=\"tabs-clip\"]::before, [data-slot=\"tabs-track\"]:has(> [data-slot=\"tabs-indicator\"][hidden]) [data-slot=\"tab-item\"][data-active]::after": {
+              "background": "Highlight"
+            }
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "[data-slot=\"tab-item\"][data-pressed]:not([data-active])::before": {
+              "background": "var(--color-state-active)"
+            },
+            "[data-slot=\"tab-item\"]::before, [data-slot=\"tabs-clip\"], [data-slot=\"tabs-clip\"]::before": {
+              "transition-duration": "0s"
+            }
+          }
+        },
+        "@layer utilities": {
+          "@media (forced-colors: active)": {
+            "[data-slot=\"tab-group\"] [data-slot=\"tab-item\"][data-disabled]": {
+              "color": "GrayText"
+            }
+          }
+        }
+      },
+      "docs": "Install tokens first. Replaces shadcn/ui's Tabs: TabsList is TabGroup, TabsTrigger is TabItem, and TabsContent is TabContent. Name TabGroup with aria-label or aria-labelledby. Give each tab content no other tab repeats; filter or redraw part of one view with a segmented control instead. Put text in TabLabel, an icon before it in TabMedia, and a count after it in TabAddon. Pass label to a TabItem that holds only a TabMedia, which names it and draws its tooltip. Arrow keys open each tab they reach; set activateOnFocus={false} on TabGroup when a view takes time to load. To keep the open view in the address, as a path or a query string, pass a link to each TabItem through render, such as <a href=\"?view=files\" /> or a router's link, and set value on Tabs from the address. A plain <a> loads the page again, so set activateOnFocus={false} with it. Playground: https://design-system.wpei.me/playground/components/tabs",
+      "meta": {
+        "critiqued": "2027-01-01"
+      }
+    },
+    {
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
@@ -1400,7 +1699,8 @@
       "registryDependencies": [
         "draekien/design-system/tokens",
         "draekien/design-system/cn",
-        "draekien/design-system/tooltip"
+        "draekien/design-system/tooltip",
+        "draekien/design-system/press-feedback"
       ],
       "files": [
         {
@@ -1416,11 +1716,6 @@
           },
           "to": {
             "translate": "250% 0"
-          }
-        },
-        "@keyframes button-disk": {
-          "from": {
-            "scale": "0.1"
           }
         },
         "@layer components": {
@@ -1543,9 +1838,6 @@
             }
           },
           "@media (prefers-reduced-motion: reduce)": {
-            "[data-slot=\"button-disk\"]": {
-              "display": "none"
-            },
             "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"][data-pressed]:not( [data-disabled] )::before": {
               "opacity": "0.3"
             },
@@ -1557,34 +1849,11 @@
               "animation": "none"
             }
           },
-          "[data-slot=\"button\"][data-pressed]": {
-            "box-shadow": "inset 0 1px 2px var(--color-press-shadow), inset calc(var(--button-press-x) * -2px) calc(var(--button-press-y) * -1.5px) 3px var(--color-press-shadow)"
-          },
-          "[data-slot=\"button-press\"]": {
-            "position": "absolute",
-            "inset": "-1px",
-            "z-index": "-1",
-            "overflow": "hidden",
-            "pointer-events": "none",
-            "border-radius": "inherit"
-          },
-          "[data-slot=\"button-disk\"]": {
-            "position": "absolute",
-            "background": "var(--button-disk, currentColor)",
-            "border-radius": "50%",
-            "opacity": "var(--button-disk-opacity, 0.08)",
-            "translate": "-50% -50%",
-            "transition": "opacity var(--transition-duration-disk) var(--ease-out)",
-            "animation": "button-disk var(--transition-duration-disk) var(--ease-out) both"
-          },
-          "[data-slot=\"button\"]:not([data-pressed]) [data-slot=\"button-disk\"][data-grown]": {
-            "opacity": "0"
-          },
           "[data-slot=\"button\"][data-variant=\"ghost\"][data-color=\"destructive\"]": {
-            "--button-disk-opacity": "0.12"
+            "--press-disk-opacity": "0.12"
           },
           "@media (prefers-reduced-motion: no-preference)": {
-            "[data-slot=\"button\"][data-pressed]:has(> [data-slot=\"button-press\"]):not( [data-popup-open] )::before": {
+            "[data-slot=\"button\"][data-pressed]:has(> [data-slot=\"press-layer\"]):not( [data-popup-open] )::before": {
               "opacity": "0.04"
             }
           },
@@ -1597,7 +1866,7 @@
           "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"]:not([data-disabled]):is( [aria-expanded=\"true\"], [data-holding], [data-asking] )::before": {
             "opacity": "0.3"
           },
-          "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"]:not( [data-disabled], :has(> [data-slot=\"button-press\"]) ):is(:hover:active, :focus-visible:active)::before": {
+          "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"]:not( [data-disabled], :has(> [data-slot=\"press-layer\"]) ):is(:hover:active, :focus-visible:active)::before": {
             "opacity": "0.3"
           },
           "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"][data-popup-open]:not( [data-disabled], [aria-expanded=\"true\"], [data-holding], [data-asking] )::before": {
@@ -1608,8 +1877,8 @@
           },
           "@supports (color: oklch(from currentColor l c h))": {
             "[data-slot=\"button\"][data-variant].button-disk-light": {
-              "--button-disk": "oklch(from currentColor clamp(0, (0.6 - l) * 1000, 1) 0 0)",
-              "--button-disk-opacity": "0.24"
+              "--press-disk": "oklch(from currentColor clamp(0, (0.6 - l) * 1000, 1) 0 0)",
+              "--press-disk-opacity": "0.24"
             }
           },
           "[data-slot=\"button\"][data-variant=\"filled\"][data-color=\"destructive\"] > [data-slot=\"hold-button-fill\"]": {

@@ -28,6 +28,7 @@ export default defineConfig({
         pages: [
           { path: "/playground/lockups/people-panel" },
           { path: "/playground/lockups/details-panel" },
+          { path: "/playground/lockups/tabbed-page" },
           { path: "/playground/lockups/record-labels" },
           { path: "/playground/lockups/record-card" },
           { path: "/playground/lockups/summary-card" },
@@ -41,6 +42,7 @@ export default defineConfig({
           { path: "/playground/changelog" },
           { path: "/canvas/lockups/people-panel" },
           { path: "/canvas/lockups/details-panel" },
+          { path: "/canvas/lockups/tabbed-page" },
           { path: "/canvas/lockups/record-labels" },
           { path: "/canvas/lockups/record-card" },
           { path: "/canvas/lockups/summary-card" },

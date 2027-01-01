@@ -7,12 +7,6 @@
   }
 }
 
-@keyframes button-disk {
-  from {
-    scale: 0.1;
-  }
-}
-
 @layer components {
   [data-slot="button"]:not([data-variant="inline"])::before {
     position: absolute;
@@ -144,9 +138,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    [data-slot="button-disk"] {
-      display: none;
-    }
     [data-slot="button"][data-variant="filled"][data-color="destructive"][data-pressed]:not(
         [data-disabled]
       )::before {
@@ -160,37 +151,11 @@
       animation: none;
     }
   }
-  [data-slot="button"][data-pressed] {
-    box-shadow:
-      inset 0 1px 2px var(--color-press-shadow),
-      inset calc(var(--button-press-x) * -2px) calc(var(--button-press-y) * -1.5px) 3px
-      var(--color-press-shadow);
-  }
-  [data-slot="button-press"] {
-    position: absolute;
-    inset: -1px;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-    border-radius: inherit;
-  }
-  [data-slot="button-disk"] {
-    position: absolute;
-    background: var(--button-disk, currentColor);
-    border-radius: 50%;
-    opacity: var(--button-disk-opacity, 0.08);
-    translate: -50% -50%;
-    transition: opacity var(--transition-duration-disk) var(--ease-out);
-    animation: button-disk var(--transition-duration-disk) var(--ease-out) both;
-  }
-  [data-slot="button"]:not([data-pressed]) [data-slot="button-disk"][data-grown] {
-    opacity: 0;
-  }
   [data-slot="button"][data-variant="ghost"][data-color="destructive"] {
-    --button-disk-opacity: 0.12;
+    --press-disk-opacity: 0.12;
   }
   @media (prefers-reduced-motion: no-preference) {
-    [data-slot="button"][data-pressed]:has(> [data-slot="button-press"]):not(
+    [data-slot="button"][data-pressed]:has(> [data-slot="press-layer"]):not(
         [data-popup-open]
       )::before {
       opacity: 0.04;
@@ -213,7 +178,7 @@
   }
   [data-slot="button"][data-variant="filled"][data-color="destructive"]:not(
     [data-disabled],
-    :has(> [data-slot="button-press"])
+    :has(> [data-slot="press-layer"])
   ):is(:hover:active, :focus-visible:active)::before {
     opacity: 0.3;
   }
@@ -230,8 +195,8 @@
   }
   @supports (color: oklch(from currentColor l c h)) {
     [data-slot="button"][data-variant].button-disk-light {
-      --button-disk: oklch(from currentColor clamp(0, (0.6 - l) * 1000, 1) 0 0);
-      --button-disk-opacity: 0.24;
+      --press-disk: oklch(from currentColor clamp(0, (0.6 - l) * 1000, 1) 0 0);
+      --press-disk-opacity: 0.24;
     }
   }
   [data-slot="button"][data-variant="filled"][data-color="destructive"]

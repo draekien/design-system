@@ -54,6 +54,7 @@
   --streak: oklch(1 0 0 / 28%);
   --success: oklch(0.95 0.045 155);
   --success-foreground: oklch(0.46 0.09 155);
+  /* A spring of 0.2s visual duration and 0.3 bounce, which a cubic bezier cannot draw; $value is the nearest curve without the overshoot. */
   --warning: oklch(0.955 0.055 88);
   --warning-foreground: oklch(0.49 0.095 68);
 }
@@ -102,6 +103,7 @@
   --streak: oklch(1 0 0 / 28%);
   --success: oklch(0.29 0.045 155);
   --success-foreground: oklch(0.85 0.09 155);
+  /* A spring of 0.2s visual duration and 0.3 bounce, which a cubic bezier cannot draw; $value is the nearest curve without the overshoot. */
   --warning: oklch(0.3 0.045 80);
   --warning-foreground: oklch(0.87 0.09 85);
 }

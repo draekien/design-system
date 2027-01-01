@@ -13,6 +13,7 @@ import { kbdDocs } from "./kbd/kbd.docs.ts"
 import { listDocs } from "./list/list.docs.ts"
 import { meterDocs } from "./meter/meter.docs.ts"
 import { popoverDocs } from "./popover/popover.docs.ts"
+import { pressFeedbackDocs } from "./press-feedback/press-feedback.docs.ts"
 import { previewCardDocs } from "./preview-card/preview-card.docs.ts"
 import { relativeTimeDocs } from "./relative-time/relative-time.docs.ts"
 import { selectionBarDocs } from "./selection-bar/selection-bar.docs.ts"
@@ -20,6 +21,7 @@ import { spinnerDocs } from "./spinner/spinner.docs.ts"
 import { statusDocs } from "./status/status.docs.ts"
 import { switchDocs } from "./switch/switch.docs.ts"
 import { tableDocs } from "./table/table.docs.ts"
+import { tabsDocs } from "./tabs/tabs.docs.ts"
 import { toastDocs } from "./toast/toast.docs.ts"
 import { tooltipDocs } from "./tooltip/tooltip.docs.ts"
 import { useConfirmActionDocs } from "./use-confirm-action/use-confirm-action.docs.ts"
@@ -49,6 +51,8 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   figure: figureDocs,
   "generated-art": generatedArtDocs,
   kbd: kbdDocs,
+  tabs: tabsDocs,
+  "press-feedback": pressFeedbackDocs,
   meter: meterDocs,
   popover: popoverDocs,
   "preview-card": previewCardDocs,

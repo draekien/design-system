@@ -103,10 +103,13 @@
   --transition-duration-hold: 1200ms;
   --transition-duration-progress: 1400ms;
   --transition-duration-quick: 150ms;
+  --transition-duration-slide: 300ms;
   --transition-duration-streak: 700ms;
   --transition-delay-trail: 60ms;
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  /* A spring of 0.2s visual duration and 0.3 bounce, which a cubic bezier cannot draw; $value is the nearest curve without the overshoot. */
+  --ease-spring: linear(0, 0.2348, 0.6075, 0.8763, 1.0076, 1.0451, 1.0389, 1.0217, 1.0079, 1.0006, 0.9981, 0.9981, 0.9988, 0.9995, 1);
   --z-index-popover: 50;
   --z-index-raised: 1;
   --z-index-toast: 60;

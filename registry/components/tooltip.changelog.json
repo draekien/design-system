@@ -1,6 +1,11 @@
 [
   {
     "date": "2027-01-01",
+    "types": ["fixed:behaviour"],
+    "description": "Fixed: a component passed to a trigger's `render`, such as an icon-only `TabItem`, keeps its own button type, so pressing it submits no form."
+  },
+  {
+    "date": "2027-01-01",
     "types": ["changed:visual", "changed:dependencies"],
     "description": "Changed: `TooltipShortcut` draws its keys as `Kbd` caps in place of text, with keys pressed together in one `KbdGroup` and no plus sign. It installs the `kbd` item."
   },
