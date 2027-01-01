@@ -486,7 +486,7 @@
       "refersTo": "separator",
       "description": "A 1px Hairline between two groups that spacing alone does not tell apart, across its container or 16px tall, with no margin.",
       "html": "<div class=\"ds-separator\" role=\"separator\"></div>",
-      "css": ".ds-separator{width:100%;border-top:1px solid oklch(0.925 0.003 286)}"
+      "css": ".ds-separator{width:-webkit-fill-available;border-top:1px solid oklch(0.925 0.003 286)}"
     },
     {
       "name": "Label",

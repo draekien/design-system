@@ -1415,7 +1415,7 @@
       ],
       "docs": "Install tokens first. Replaces shadcn/ui's Separator; unlike it, this one is announced to screen readers, so pass aria-hidden where the groups are already named. It has no margin: set the space with the container's gap. Playground: https://design-system.wpei.me/playground/components/separator",
       "meta": {
-        "critiqued": "2027-01-01"
+        "critiqued": "2027-01-02"
       }
     },
     {

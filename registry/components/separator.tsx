@@ -10,7 +10,7 @@ export type SeparatorProps = Omit<BaseSeparator.Props, "className"> & {
 /**
  * A 1px line between two groups that spacing alone does not tell apart, announced as a separator.
  * Pass `aria-hidden` when the groups are already named. It has no margin: the container sets the
- * space around it.
+ * space around it. A side margin on a horizontal one insets or widens the line.
  */
 export function Separator({
   orientation = "horizontal",
@@ -23,7 +23,9 @@ export function Separator({
       orientation={orientation}
       className={cn(
         "shrink-0 border-border",
-        orientation === "vertical" ? "h-4 self-center border-l" : "w-full border-t",
+        orientation === "vertical"
+          ? "h-4 self-center border-l"
+          : "[--separator-across:-webkit-fill-available] w-(--separator-across) border-t",
         className
       )}
       {...props}
