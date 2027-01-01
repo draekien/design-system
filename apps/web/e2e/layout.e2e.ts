@@ -1611,7 +1611,7 @@ it("deepens a filled destructive button's fill on hover and while it is pressed"
   await button.hover()
   await expect.poll(layer).toBe("0.15")
   await page.mouse.down()
-  await expect(button).toHaveAttribute("data-pressed", "")
+  await expect(button).toHaveAttribute("data-pressing", "")
   await expect.poll(layer).toBe("0.15")
 })
 

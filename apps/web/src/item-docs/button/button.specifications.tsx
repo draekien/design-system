@@ -193,8 +193,8 @@ export const buttonStates = [
   {
     name: "Pressed",
     change: "An inset shadow and a disk from the pointer; no disk under reduced motion",
-    from: ["data-pressed", "press-disk", "opacity: 0.07;"],
-    Specimen: () => <Looks ref={drawSettledDisk} data-pressed="" style={pressedNearEnd} />,
+    from: ["data-pressing", "press-disk", "opacity: 0.07;"],
+    Specimen: () => <Looks ref={drawSettledDisk} data-pressing="" style={pressedNearEnd} />,
   },
   {
     name: "Focus",

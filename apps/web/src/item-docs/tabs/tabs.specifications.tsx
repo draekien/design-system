@@ -50,12 +50,12 @@ export const tabsStates = [
   {
     name: "Pressed",
     change: "A closed tab takes Button's inset shadow and disk; an open tab takes neither",
-    from: ["data-pressed:text-foreground"],
+    from: ["data-pressing:text-foreground"],
     Specimen: () => (
       <Pair
         closed={{
           ref: drawSettledDisk,
-          "data-pressed": "",
+          "data-pressing": "",
           style: pressedNearEnd,
           className: hovered,
         }}

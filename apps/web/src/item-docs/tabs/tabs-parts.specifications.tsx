@@ -20,7 +20,7 @@ export function Strip({
   )
 }
 
-type TabLook = Partial<React.ComponentProps<typeof TabItem>> & { "data-pressed"?: "" }
+type TabLook = Partial<React.ComponentProps<typeof TabItem>> & { "data-pressing"?: "" }
 
 /** An open tab beside a closed one, which takes `closed`. */
 export function Pair({
