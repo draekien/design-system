@@ -44,7 +44,7 @@ export const tokensConfig = {
       variableName: (token) =>
         token.id === "radius.base"
           ? "--radius"
-          : `--${token.id.replace(/^(semantic\.color|component)\./, "").replaceAll(".", "-")}`,
+          : `--${token.id.replace(/^(semantic\.(color|opacity)|component)\./, "").replaceAll(".", "-")}`,
       transform(token) {
         if (token.$type === "color" && !token.id.startsWith("theme.")) {
           return oklch(token.$value)

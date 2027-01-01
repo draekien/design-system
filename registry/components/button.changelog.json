@@ -1,6 +1,11 @@
 [
   {
     "date": "2027-01-02",
+    "types": ["changed:visual"],
+    "description": "Changed: in the dark theme, a button's pressed and menu-open layer is 12%, not 7%; ghost destructive stays at 7% so its label keeps 4.5:1 on a card. Update tokens with button, which reads --state-pressed-opacity."
+  },
+  {
+    "date": "2027-01-02",
     "types": ["changed:api"],
     "description": "Changed: a held button carries data-pressing, not data-pressed. Rename any data-pressed selector that styles the press. Update button, tabs and press-feedback together, and delete the old data-pressed press rules from your CSS if they remain.",
     "breaking": true
