@@ -51,7 +51,7 @@ describe("button specifications", () => {
         ],
       ],
       ["Color", ['color="primary"', 'color="secondary"', 'color="destructive"', 'color="neutral"']],
-      ["Size", ['size="sm"', 'size="md"', 'size="lg"', "Icon only"]],
+      ["Size", ['size="sm"', 'size="md"', 'size="lg"']],
       ["Content", ["Label", "Icon before", "Icon after", "Addon", "Icon and addon", "Icon only"]],
     ])
   })

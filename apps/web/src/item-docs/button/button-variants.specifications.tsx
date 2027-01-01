@@ -10,6 +10,7 @@ import { Button, ButtonAddon, ButtonLabel, ButtonMedia } from "@/components/butt
 import { Figure } from "@/components/figure.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import type { Specification } from "../specification.ts"
+import { IconButton } from "./button-parts.guidelines.tsx"
 
 const downloadIcon = (
   <ButtonMedia>
@@ -31,16 +32,19 @@ const starCount = (
   </ButtonAddon>
 )
 
-function showActions(size: "sm" | "md"): React.ReactElement {
+function showSize(size: "sm" | "md" | "lg"): React.ReactElement {
   return (
-    <Tooltip>
-      <TooltipTrigger render={<Button variant="ghost" size={size} aria-label="Show actions" />}>
-        <ButtonMedia>
-          <HugeiconsIcon icon={MoreHorizontalIcon} />
-        </ButtonMedia>
-      </TooltipTrigger>
-      <TooltipContent>Show actions</TooltipContent>
-    </Tooltip>
+    <>
+      <Button color="secondary" size={size}>
+        Export
+      </Button>
+      <Tooltip>
+        <TooltipTrigger render={<Button color="secondary" size={size} aria-label="Export" />}>
+          {downloadIcon}
+        </TooltipTrigger>
+        <TooltipContent>Export</TooltipContent>
+      </Tooltip>
+    </>
   )
 }
 
@@ -67,7 +71,7 @@ export const buttonVariantTables = [
         name: 'variant="hero"',
         use: "Once, on a page that asks the reader to start",
         Specimen: () => (
-          <Button variant="hero" size="lg">
+          <Button variant="hero">
             <ButtonLabel>Create a workspace</ButtonLabel>
             {arrowIcon}
           </Button>
@@ -89,9 +93,7 @@ export const buttonVariantTables = [
         Specimen: () => (
           <>
             <Button>Send invoice</Button>
-            <Button variant="hero" size="lg">
-              Create a workspace
-            </Button>
+            <Button variant="hero">Create a workspace</Button>
           </>
         ),
       },
@@ -130,36 +132,18 @@ export const buttonVariantTables = [
     rows: [
       {
         name: 'size="sm"',
-        use: "The header of a panel or card",
-        Specimen: () => (
-          <Button color="secondary" size="sm">
-            Export
-          </Button>
-        ),
+        use: "The header of a panel or card, or a row's one action",
+        Specimen: () => showSize("sm"),
       },
       {
         name: 'size="md"',
         use: "Pages, forms and dialogs; the default",
-        Specimen: () => <Button color="secondary">Export</Button>,
+        Specimen: () => showSize("md"),
       },
       {
         name: 'size="lg"',
         use: "The main action of a landing page",
-        Specimen: () => (
-          <Button color="secondary" size="lg">
-            Export
-          </Button>
-        ),
-      },
-      {
-        name: "Icon only",
-        use: "A row's one action takes sm; beside md buttons, md",
-        Specimen: () => (
-          <>
-            {showActions("sm")}
-            {showActions("md")}
-          </>
-        ),
+        Specimen: () => showSize("lg"),
       },
     ],
   },
@@ -220,7 +204,7 @@ export const buttonVariantTables = [
       {
         name: "Icon only",
         use: "Where the icon is enough; a tooltip names it",
-        Specimen: () => showActions("md"),
+        Specimen: () => <IconButton label="Show actions" icon={MoreHorizontalIcon} />,
       },
     ],
   },
