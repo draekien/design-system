@@ -1,7 +1,6 @@
 import type { Toggle as BaseToggle } from "@base-ui/react/toggle"
-import type { Toggle } from "@/components/toggle.tsx"
+import type { Toggle, ToggleLabel, ToggleMedia } from "@/components/toggle.tsx"
 import { type ApiTable, type ComponentDocs, requireSource } from "../item-docs.ts"
-import { ToggleFilter } from "./toggle.filter.example.tsx"
 import { ToggleStates } from "./toggle.states.example.tsx"
 import { ToggleToolbar } from "./toggle.toolbar.example.tsx"
 
@@ -14,25 +13,27 @@ export const toggleSources = import.meta.glob<string>("./*.example.tsx", {
 export const toggleDocs: ComponentDocs = {
   kind: "component",
   summary: [
-    { term: "Stays on or off", detail: "for a toolbar action or a view choice" },
+    { term: "Stays on or off", detail: "for a toolbar action, a behaviour or a setting" },
     { term: "Two variants", detail: "outline (the default) and ghost" },
     { term: "Two sizes", detail: "sm and md (the default); an icon alone is square" },
     { term: "On", detail: "a tint and an inner shadow; outline also darkens its edge" },
     { term: "Name", detail: "the same on and off; an icon alone takes an aria-label" },
   ],
   usage: {
-    imports: `import { Toggle } from "@/components/toggle"
-import { ButtonLabel, ButtonMedia } from "@/components/button"`,
-    code: `<Toggle pressed={showArchived} onPressedChange={setShowArchived}>
-  Show archived
+    imports: `import { Toggle, ToggleLabel, ToggleMedia } from "@/components/toggle"`,
+    code: `<Toggle pressed={wrapLines} onPressedChange={setWrapLines}>
+  Wrap lines
 </Toggle>`,
     description:
-      "Use for a view choice or action that stays on or off. Keep its name the same in both states. Put an icon in ButtonMedia, its text in ButtonLabel, and give an icon alone a Tooltip. Use a Switch for a setting that saves when pressed.",
+      "Use for a behaviour or setting, never to change which content a view shows. Keep its name the same in both states. Put an icon in ToggleMedia, text in ToggleLabel, and give an icon alone a Tooltip. Use a Switch for a setting that saves when pressed.",
   },
   composition: {
     name: "Toggle",
     item: null,
-    children: [],
+    children: [
+      { name: "ToggleMedia", item: null, children: [] },
+      { name: "ToggleLabel", item: null, children: [] },
+    ],
   },
   examples: [
     {
@@ -41,13 +42,6 @@ import { ButtonLabel, ButtonMedia } from "@/components/button"`,
       description: "Use ghost icon toggles with tooltips for formatting actions in a toolbar.",
       Preview: ToggleToolbar,
       source: requireSource(toggleSources, "./toggle.toolbar.example.tsx"),
-    },
-    {
-      name: "toggle-filter",
-      title: "View filter",
-      description: "Use an outline toggle for a choice that changes what a list shows.",
-      Preview: ToggleFilter,
-      source: requireSource(toggleSources, "./toggle.filter.example.tsx"),
     },
     {
       name: "toggle-states",
@@ -82,6 +76,22 @@ import { ButtonLabel, ButtonMedia } from "@/components/button"`,
           default: null,
         },
       } satisfies ApiTable<typeof Toggle, typeof BaseToggle>,
+    },
+    {
+      kind: "part",
+      name: "ToggleMedia",
+      spreads: { label: "<span>", href: null },
+      props: {
+        render: { type: "ReactElement | function", required: false, default: null },
+      } satisfies ApiTable<typeof ToggleMedia, "span">,
+    },
+    {
+      kind: "part",
+      name: "ToggleLabel",
+      spreads: { label: "<span>", href: null },
+      props: {
+        render: { type: "ReactElement | function", required: false, default: null },
+      } satisfies ApiTable<typeof ToggleLabel, "span">,
     },
   ],
 }

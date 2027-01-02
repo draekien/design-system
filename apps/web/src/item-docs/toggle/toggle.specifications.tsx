@@ -1,8 +1,8 @@
 import { PinIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type * as React from "react"
-import { ButtonLabel, ButtonMedia, buttonClass } from "@/components/button.tsx"
-import type { ToggleProps } from "@/components/toggle.tsx"
+import { buttonClass } from "@/components/button.tsx"
+import { ToggleLabel, ToggleMedia, type ToggleProps } from "@/components/toggle.tsx"
 import { cn } from "@/lib/cn.ts"
 import { AnatomyContainer, AnatomyPart } from "../../playground/anatomy.tsx"
 import { buttonMeasurements } from "../button/button.specifications.tsx"
@@ -85,7 +85,7 @@ const iconDetails = [
     value: "10px",
     from: "[&:has([data-slot=button-media]~:is([data-slot=button-label],[data-slot=button-addon]))]:ps-2.5",
   },
-  { label: "Part", value: "ButtonMedia", from: null },
+  { label: "Part", value: "ToggleMedia", from: null },
 ] as const
 
 const labelDetails = [
@@ -106,12 +106,12 @@ function ToggleAnatomy(): React.ReactElement {
         )}
       >
         <AnatomyPart n={2} side="up">
-          <ButtonMedia>
+          <ToggleMedia>
             <HugeiconsIcon icon={PinIcon} aria-hidden="true" />
-          </ButtonMedia>
+          </ToggleMedia>
         </AnatomyPart>
         <AnatomyPart n={3} side="down">
-          <ButtonLabel>Pin</ButtonLabel>
+          <ToggleLabel>Pin</ToggleLabel>
         </AnatomyPart>
       </div>
     </AnatomyContainer>

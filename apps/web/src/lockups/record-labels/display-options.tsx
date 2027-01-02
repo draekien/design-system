@@ -1,17 +1,20 @@
-import { Toggle } from "@base-ui/react/toggle"
-import { ToggleGroup } from "@base-ui/react/toggle-group"
 import { SlidersHorizontalIcon, ViewIcon, ViewOffSlashIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
 import { Button, ButtonLabel, ButtonMedia } from "@/components/button.tsx"
-import { Chip, ChipMedia, ChipName } from "@/components/chip.tsx"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/popover.tsx"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+  ToggleGroupItemLabel,
+  ToggleGroupItemMedia,
+} from "@/components/toggle-group.tsx"
 import { cn } from "@/lib/cn.ts"
 import { cardSurface } from "../shared/lockup.styles.ts"
 import { type RowProperty, rowProperties } from "./row-properties.ts"
 
-/** One property's toggle chip: an eye while rows show it, a struck-through eye while they do not. */
-export function DisplayChip({
+/** One property's toggle: an eye while rows show it, a struck-through eye while they do not. */
+function DisplayItem({
   value,
   name,
   pressed,
@@ -23,23 +26,23 @@ export function DisplayChip({
   className?: string
 }): React.ReactElement {
   return (
-    <Chip shape="badge" render={<Toggle value={value} pressed={pressed} />} className={className}>
-      <ChipMedia>
+    <ToggleGroupItem value={value} className={className}>
+      <ToggleGroupItemMedia>
         <HugeiconsIcon icon={pressed ? ViewIcon : ViewOffSlashIcon} strokeWidth={1.75} />
-      </ChipMedia>
-      <ChipName>{name}</ChipName>
-    </Chip>
+      </ToggleGroupItemMedia>
+      <ToggleGroupItemLabel>{name}</ToggleGroupItemLabel>
+    </ToggleGroupItem>
   )
 }
 
-function DisplayChips({
+function DisplayItems({
   shown,
   onShownChange,
-  chipClassName,
+  itemClassName,
 }: {
   shown: ReadonlyArray<RowProperty>
   onShownChange: (shown: ReadonlyArray<RowProperty>) => void
-  chipClassName?: Partial<Record<RowProperty, string>>
+  itemClassName?: Partial<Record<RowProperty, string>>
 }): React.ReactElement {
   const titleId = React.useId()
   return (
@@ -47,24 +50,39 @@ function DisplayChips({
       <p id={titleId} className="font-medium text-muted-foreground text-xs">
         Properties
       </p>
-      <ToggleGroup
+      <ToggleGroup<RowProperty>
         multiple
+        size="sm"
         value={shown}
         onValueChange={onShownChange}
         aria-labelledby={titleId}
-        className="flex flex-wrap items-center gap-related pointer-coarse:gap-y-hit-coarse-gap"
       >
         {rowProperties.map(({ value, name }) => (
-          <DisplayChip
+          <DisplayItem
             key={value}
             value={value}
             name={name}
             pressed={shown.includes(value)}
-            className={chipClassName?.[value]}
+            className={itemClassName?.[value]}
           />
         ))}
       </ToggleGroup>
     </>
+  )
+}
+
+/** One property's toggle on its own, on, for the constellation. */
+export function DisplayItemSpecimen({
+  value,
+  name,
+}: {
+  value: RowProperty
+  name: string
+}): React.ReactElement {
+  return (
+    <ToggleGroup size="sm" aria-label="Properties" value={[value]}>
+      <DisplayItem value={value} name={name} pressed />
+    </ToggleGroup>
   )
 }
 
@@ -87,23 +105,23 @@ export function DisplayOptions({
         <ButtonLabel>Display</ButtonLabel>
       </PopoverTrigger>
       <PopoverContent align="end" aria-label="Display" className="w-auto">
-        <DisplayChips shown={shown} onShownChange={onShownChange} />
+        <DisplayItems shown={shown} onShownChange={onShownChange} />
       </PopoverContent>
     </Popover>
   )
 }
 
-/** The popover drawn open in place, for a specimen; `chipClassName` draws a state on one chip. */
+/** The popover drawn open in place, for a specimen; `itemClassName` draws a state on one toggle. */
 export function DisplaySpecimen({
   shown,
-  chipClassName,
+  itemClassName,
 }: {
   shown: ReadonlyArray<RowProperty>
-  chipClassName?: Partial<Record<RowProperty, string>>
+  itemClassName?: Partial<Record<RowProperty, string>>
 }): React.ReactElement {
   return (
     <div className={displaySpecimen}>
-      <DisplayChips shown={shown} onShownChange={() => undefined} chipClassName={chipClassName} />
+      <DisplayItems shown={shown} onShownChange={() => undefined} itemClassName={itemClassName} />
     </div>
   )
 }

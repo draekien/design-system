@@ -1,8 +1,8 @@
 import { PinIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type * as React from "react"
-import { ButtonMedia } from "@/components/button.tsx"
-import { Toggle, type ToggleProps } from "@/components/toggle.tsx"
+
+import { Toggle, ToggleMedia, type ToggleProps } from "@/components/toggle.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 
 const variants = ["outline", "ghost"] as const
@@ -40,9 +40,9 @@ export function ToggleStates(): React.ReactElement {
                   <TooltipTrigger
                     render={<Toggle variant={variant} size={size} aria-label="Pin" {...props} />}
                   >
-                    <ButtonMedia>
+                    <ToggleMedia>
                       <HugeiconsIcon icon={PinIcon} />
-                    </ButtonMedia>
+                    </ToggleMedia>
                   </TooltipTrigger>
                   <TooltipContent>Pin</TooltipContent>
                 </Tooltip>

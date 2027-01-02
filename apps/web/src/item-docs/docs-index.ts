@@ -25,6 +25,7 @@ import { tableDocs } from "./table/table.docs.ts"
 import { tabsDocs } from "./tabs/tabs.docs.ts"
 import { toastDocs } from "./toast/toast.docs.ts"
 import { toggleDocs } from "./toggle/toggle.docs.ts"
+import { toggleGroupDocs } from "./toggle-group/toggle-group.docs.ts"
 import { tooltipDocs } from "./tooltip/tooltip.docs.ts"
 import { useConfirmActionDocs } from "./use-confirm-action/use-confirm-action.docs.ts"
 import { useControllableStateDocs } from "./use-controllable-state/use-controllable-state.docs.ts"
@@ -56,6 +57,7 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   label: labelDocs,
   separator: separatorDocs,
   toggle: toggleDocs,
+  "toggle-group": toggleGroupDocs,
   tabs: tabsDocs,
   "press-feedback": pressFeedbackDocs,
   meter: meterDocs,

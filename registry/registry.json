@@ -1386,7 +1386,7 @@
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
-      "description": "A button that stays on or off, outlined or ghost, for a toolbar action or a view choice.",
+      "description": "A button that stays on or off, outlined or ghost, for a toolbar action or a setting.",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -1445,6 +1445,42 @@
         }
       },
       "docs": "Install tokens first. Replaces shadcn/ui's Toggle. Keep its name the same in both states. Give an icon-only toggle an aria-label and a Tooltip with the same words. Use Switch for a setting that saves as soon as it is pressed. Playground: https://design-system.wpei.me/playground/components/toggle",
+      "meta": {
+        "critiqued": "2027-01-02"
+      }
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Related toggles that change behaviour or a setting, one or several on at a time, spaced or joined.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "draekien/design-system/tokens",
+        "draekien/design-system/cn",
+        "draekien/design-system/toggle",
+        "draekien/design-system/separator"
+      ],
+      "files": [
+        {
+          "path": "components/toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "@components/toggle-group.tsx"
+        }
+      ],
+      "css": {
+        "@media (forced-colors: active)": {
+          "[data-toggle-group][data-layout=\"joined\"][data-orientation=\"horizontal\"] > [data-toggle][aria-pressed=\"true\"] + [data-toggle][aria-pressed=\"true\"]": {
+            "border-inline-start-color": "Canvas"
+          },
+          "[data-toggle-group][data-layout=\"joined\"][data-orientation=\"vertical\"] > [data-toggle][aria-pressed=\"true\"] + [data-toggle][aria-pressed=\"true\"]": {
+            "border-block-start-color": "Canvas"
+          }
+        }
+      },
+      "docs": "Install tokens first. Replaces shadcn/ui's ToggleGroup. Use it for behaviour or settings, never to change which content a view shows. Name every group, nested ones included, with aria-label or aria-labelledby. Playground: https://design-system.wpei.me/playground/components/toggle-group",
       "meta": {
         "critiqued": "2027-01-02"
       }

@@ -123,8 +123,8 @@ export const chipAccessibility: Accessibility = {
       { role: "button", name: "Remove Security", Specimen: () => <RemovableChip /> },
       {
         role: "button",
-        name: "Show archived",
-        Specimen: () => <ToggleChip name="Show archived" />,
+        name: "Mute notifications",
+        Specimen: () => <ToggleChip name="Mute notifications" />,
       },
       {
         role: "group",

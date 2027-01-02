@@ -8,12 +8,12 @@ const toggle = (name: string) => screen.getByRole("button", { name })
 describe("Toggle", () => {
   it("turns on and off by pointer, Space and Enter, and reports each change", async () => {
     const onPressedChange = vi.fn()
-    render(<Toggle onPressedChange={onPressedChange}>Show archived</Toggle>)
+    render(<Toggle onPressedChange={onPressedChange}>Wrap lines</Toggle>)
 
-    await userEvent.click(toggle("Show archived"))
-    expect(toggle("Show archived").getAttribute("aria-pressed")).toBe("true")
+    await userEvent.click(toggle("Wrap lines"))
+    expect(toggle("Wrap lines").getAttribute("aria-pressed")).toBe("true")
     await userEvent.keyboard(" ")
-    expect(toggle("Show archived").getAttribute("aria-pressed")).toBe("false")
+    expect(toggle("Wrap lines").getAttribute("aria-pressed")).toBe("false")
     await userEvent.keyboard("{Enter}")
 
     expect(onPressedChange.mock.calls.map(([pressed]) => pressed)).toEqual([true, false, true])
@@ -58,9 +58,9 @@ describe("Toggle", () => {
   })
 
   it("keeps a data-slot the consumer passes", () => {
-    render(<Toggle {...{ "data-slot": "filter-toggle" }}>Filter</Toggle>)
+    render(<Toggle {...{ "data-slot": "wrap-toggle" }}>Mute</Toggle>)
 
-    expect(toggle("Filter").dataset.slot).toBe("filter-toggle")
+    expect(toggle("Mute").dataset.slot).toBe("wrap-toggle")
   })
 
   it("runs the consumer's pointer handler beside the press", async () => {

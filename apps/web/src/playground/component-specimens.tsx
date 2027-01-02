@@ -50,6 +50,8 @@ import { toastSources } from "../item-docs/toast/toast.docs.ts"
 import { ToastTypes } from "../item-docs/toast/toast-types.tsx"
 import { toggleSources } from "../item-docs/toggle/toggle.docs.ts"
 import { ToggleToolbar } from "../item-docs/toggle/toggle.toolbar.example.tsx"
+import { toggleGroupSources } from "../item-docs/toggle-group/toggle-group.docs.ts"
+import { ToggleGroupFormatting } from "../item-docs/toggle-group/toggle-group.formatting.example.tsx"
 import { tooltipSources } from "../item-docs/tooltip/tooltip.docs.ts"
 import { TooltipShortcutExample } from "../item-docs/tooltip/tooltip.shortcut.example.tsx"
 import { ListPreview } from "./list-preview.tsx"
@@ -369,6 +371,13 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
     fileName: "toggle-example.tsx",
     code: consumerSource(requireSource(toggleSources, "./toggle.toolbar.example.tsx")),
     Preview: ToggleToolbar,
+  },
+  "toggle-group": {
+    fileName: "toggle-group-example.tsx",
+    code: consumerSource(
+      requireSource(toggleGroupSources, "./toggle-group.formatting.example.tsx")
+    ),
+    Preview: ToggleGroupFormatting,
   },
   toast: {
     title: "Types",

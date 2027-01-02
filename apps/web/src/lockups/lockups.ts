@@ -77,9 +77,16 @@ export const recordLabelsLockup: Lockup = {
   group: null,
   description: "For each record's labels in a list the user narrows by label or person.",
   page: "/playground/lockups/record-labels",
-  components: ["popover", "chip", "list", "entity", "card", "preview-card", "button"].map(
-    requireRegistryItem
-  ),
+  components: [
+    "popover",
+    "chip",
+    "list",
+    "entity",
+    "card",
+    "preview-card",
+    "button",
+    "toggle-group",
+  ].map(requireRegistryItem),
 }
 
 export const labelPickerLockup: Lockup = {

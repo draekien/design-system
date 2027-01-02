@@ -53,18 +53,18 @@ export const recordLabelsRules: ReadonlyArray<Rule> = [
       "Design rules: an icon button names its action in a tooltip; Fitts's Law test: no two hit areas overlap at the narrowest width with a coarse pointer",
   },
   {
-    rule: "A Display button opens one toggle chip per row property, in row order with the labels last, to show or hide it on every row.",
+    rule: "A Display button opens one toggle per row property, in row order with the labels last, to show or hide it on every row.",
     detail:
-      "A Display button above the list opens one badge toggle chip per row property, ID, Owner and Labels, in the order the row draws them, under the title Properties; each press shows or hides that property on every row at once. The owner sits before the labels, so the labels stay last.",
+      "A Display button above the list opens a toggle group with one toggle per row property, ID, Owner and Labels, in the order the row draws them, under the title Properties; each press shows or hides that property on every row at once. The owner sits before the labels, so the labels stay last.",
     source:
       "Linear Display options (a toggle chip per row property, filled while shown); Design rules: the fact the purpose looks for sits last",
   },
   {
-    rule: "A toggle chip shows whether its property is shown by its icon and weight, never by colour alone, and the chips form one keyboard group.",
+    rule: "A toggle shows whether its property is shown by its icon and its on state, never by colour alone, and the toggles form one keyboard group.",
     detail:
-      "A shown property's chip draws an eye with an Ink edge and word; a hidden one draws a struck-through eye with a 3:1 edge and Muted Ink, so the state is never colour alone. The chips sit in one group: Tab reaches it once, the arrow keys move between chips and Space presses one; each has a 24px hit area, 44px on a touch screen, with wrapped rows 20px apart.",
+      "A shown property's toggle draws an eye, a tint, an inner shadow and an Ink edge; a hidden one draws a struck-through eye with a 3:1 edge, so the state is never colour alone. The toggles sit in one group: Tab reaches it once, the arrow keys move between them and Space presses one; each has a 24px hit area, 44px on a touch screen, 20px apart.",
     source:
-      "Design rules: a state is never colour alone; every mouse interaction has a keyboard route; every hit area is at least 24×24px. The eye is this design system's own decision; Linear fills the chip",
+      "Design rules: a state is never colour alone; every mouse interaction has a keyboard route; every hit area is at least 24×24px. The eye is this design system's own decision; Linear fills the control",
   },
   {
     rule: "When labels fail to load or the caller may not see them, the slot says so and the rest of the row stays readable.",

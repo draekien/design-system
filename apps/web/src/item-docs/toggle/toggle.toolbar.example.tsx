@@ -1,8 +1,8 @@
 import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 import type * as React from "react"
-import { ButtonMedia } from "@/components/button.tsx"
-import { Toggle } from "@/components/toggle.tsx"
+
+import { Toggle, ToggleMedia } from "@/components/toggle.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 
 const actions: ReadonlyArray<Readonly<{ label: string; icon: IconSvgElement; on: boolean }>> = [
@@ -19,9 +19,9 @@ export function ToggleToolbar(): React.ReactElement {
           <TooltipTrigger
             render={<Toggle variant="ghost" aria-label={label} defaultPressed={on} />}
           >
-            <ButtonMedia>
+            <ToggleMedia>
               <HugeiconsIcon icon={icon} />
-            </ButtonMedia>
+            </ToggleMedia>
           </TooltipTrigger>
           <TooltipContent>{label}</TooltipContent>
         </Tooltip>

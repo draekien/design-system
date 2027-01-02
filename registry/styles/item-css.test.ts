@@ -54,47 +54,56 @@ function transitioned(block: CssObject): ReadonlyArray<string> {
   })
 }
 
-describe.each(["button", "card", "checkbox", "kbd", "press-feedback", "switch", "tabs", "toggle"])(
-  "%s.css",
-  (name) => {
-    const source = readFileSync(join(import.meta.dirname, `${name}.css`), "utf8")
-    const [stylesheet] = parseBlock(source.replace(/\/\*.*?\*\//gs, ""), 0)
+describe.each([
+  "button",
+  "card",
+  "checkbox",
+  "kbd",
+  "press-feedback",
+  "switch",
+  "tabs",
+  "toggle",
+  "toggle-group",
+])("%s.css", (name) => {
+  const source = readFileSync(join(import.meta.dirname, `${name}.css`), "utf8")
+  const [stylesheet] = parseBlock(source.replace(/\/\*.*?\*\//gs, ""), 0)
 
-    it("repeats no selector in a block, which the registry's JSON keys would drop", () => {
-      expect(repeated).toEqual([])
-    })
+  it("repeats no selector in a block, which the registry's JSON keys would drop", () => {
+    expect(repeated).toEqual([])
+  })
 
-    it("matches the css the item installs", () => {
-      const item = registry.items.find((entry) => entry.name === name)
+  it("matches the css the item installs", () => {
+    const item = registry.items.find((entry) => entry.name === name)
 
-      expect(item?.css).toEqual(stylesheet)
-    })
+    expect(item?.css).toEqual(stylesheet)
+  })
 
-    it("installs the rules in the order the stylesheet cascades them", () => {
-      const item = registry.items.find((entry) => entry.name === name)
+  it("installs the rules in the order the stylesheet cascades them", () => {
+    const item = registry.items.find((entry) => entry.name === name)
 
-      expect(JSON.stringify(item?.css)).toBe(JSON.stringify(stylesheet))
-    })
+    expect(JSON.stringify(item?.css)).toBe(JSON.stringify(stylesheet))
+  })
 
-    it("never clips a background to text, which also paints visually hidden text", () => {
-      expect(JSON.stringify(stylesheet)).not.toContain("background-clip")
-    })
+  it("never clips a background to text, which also paints visually hidden text", () => {
+    expect(JSON.stringify(stylesheet)).not.toContain("background-clip")
+  })
 
-    it("animates and transitions only properties the compositor runs without layout or paint", () => {
-      const animated = Object.entries(stylesheet)
-        .filter(([selector]) => selector.startsWith("@keyframes"))
-        .flatMap(([, frames]) => Object.values(frames))
-        .flatMap((frame) => (typeof frame === "string" ? [] : Object.keys(frame)))
+  it("animates and transitions only properties the compositor runs without layout or paint", () => {
+    const animated = Object.entries(stylesheet)
+      .filter(([selector]) => selector.startsWith("@keyframes"))
+      .flatMap(([, frames]) => Object.values(frames))
+      .flatMap((frame) => (typeof frame === "string" ? [] : Object.keys(frame)))
 
-      expect(animated.length > 0).toBe(!["checkbox", "switch", "toggle"].includes(name))
-      expect(
-        [...animated, ...transitioned(stylesheet)].filter(
-          (property) => !["translate", "transform", "scale", "opacity"].includes(property)
-        )
-      ).toEqual([])
-    })
-  }
-)
+    expect(animated.length > 0).toBe(
+      !["checkbox", "switch", "toggle", "toggle-group"].includes(name)
+    )
+    expect(
+      [...animated, ...transitioned(stylesheet)].filter(
+        (property) => !["translate", "transform", "scale", "opacity"].includes(property)
+      )
+    ).toEqual([])
+  })
+})
 
 describe("button.css", () => {
   const [stylesheet] = parseBlock(readFileSync(join(import.meta.dirname, "button.css"), "utf8"), 0)

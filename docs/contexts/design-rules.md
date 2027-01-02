@@ -16,6 +16,8 @@ Encode a behaviour rule, such as a key binding, as the default of a hook in `reg
 
 Every part that holds content the consumer supplies is its own exported component that accepts `render`; no part takes another part or an icon through a prop. A string prop is not a part, and a control's own drawing, such as a check mark or a switch's track, is not content.
 
+A component never depends on another component's part unless that component's container is rendered, as itself or through a `render` prop. `ButtonMedia` goes inside a `Button` or an element that renders one; a `Toggle` takes its own `ToggleMedia`. This is this design system's own decision.
+
 Every rule applies at every scale: the parts inside one component follow it as the components inside a lockup do, and every specimen, example and page on the docs site follows it as a lockup does. This is this design system's own decision.
 
 Ship a component's usage guidance in its registry item's `docs` field and on the GitHub Pages site.
@@ -262,6 +264,8 @@ The press effect ends when the pointer leaves the button, and starts again if th
 ## Toggles
 
 A toggle that is on draws a tint, 7% in the light theme and 12% in the dark, and an inset shadow. An outline toggle also draws an Ink edge; a ghost toggle draws no edge. This is this design system's own decision.
+
+A toggle changes behaviour or a setting, never which content a view shows. A segmented control switches part of a view. This is this design system's own decision.
 
 ## Keycaps
 

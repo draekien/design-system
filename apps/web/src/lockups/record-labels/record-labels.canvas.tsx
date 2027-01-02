@@ -14,7 +14,7 @@ import type { CanvasOptions } from "../../playground/playground-search.ts"
 import { StatesSection } from "../../playground/states-section.tsx"
 import { clipSpecimen } from "../shared/clip-specimen.tsx"
 import { previewCardSpecimen } from "../shared/lockup.styles.ts"
-import { DisplayChip, DisplaySpecimen } from "./display-options.tsx"
+import { DisplayItemSpecimen, DisplaySpecimen } from "./display-options.tsx"
 import { LabelChips, LabelList, LabelListError, LabelListLockup } from "./record-labels.tsx"
 import { defaultShown } from "./row-properties.ts"
 
@@ -162,19 +162,19 @@ function StatesView({ state }: { state: FixtureState }) {
               <Specimen label="Default: ID and Labels shown, Owner hidden">
                 <DisplaySpecimen shown={defaultShown} />
               </Specimen>
-              <Specimen label="Owner hovered: its word turns dark on a 7% tint">
+              <Specimen label="Owner hovered: a 4% layer">
                 <DisplaySpecimen
                   shown={defaultShown}
-                  chipClassName={{ owner: "bg-foreground/7 aria-[pressed=false]:text-foreground" }}
+                  itemClassName={{ owner: "before:opacity-4" }}
                 />
               </Specimen>
-              <Specimen label="ID hovered: pressed, on the same 7% tint">
-                <DisplaySpecimen shown={defaultShown} chipClassName={{ id: "bg-foreground/7" }} />
+              <Specimen label="ID hovered: on, with the 4% layer over its tint">
+                <DisplaySpecimen shown={defaultShown} itemClassName={{ id: "before:opacity-4" }} />
               </Specimen>
               <Specimen label="Labels focused from the keyboard">
                 <DisplaySpecimen
                   shown={defaultShown}
-                  chipClassName={{ labels: "outline-2 outline-offset-2 outline-ring" }}
+                  itemClassName={{ labels: "outline-2 outline-offset-2 outline-ring" }}
                 />
               </Specimen>
               <Specimen
@@ -346,15 +346,15 @@ function listDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
       n: 8,
       name: "Popover",
       depth: 1,
-      note: "Properties: one badge toggle chip per property",
+      note: "Properties: one toggle per property, in a group",
       specimen: <DisplaySpecimen shown={defaultShown} />,
     },
     {
       n: 9,
-      name: "Chip (Toggle)",
+      name: "ToggleGroupItem",
       depth: 2,
-      note: "Pressed while rows show the property: an eye and a dark edge; otherwise a struck-through eye in muted text with a 3:1 edge; 24px hit area, 44px on touch, wrapped rows 20px apart",
-      specimen: <DisplayChip value="owner" name="Owner" pressed />,
+      note: "On while rows show the property: an eye, a tint and a dark edge; otherwise a struck-through eye with a 3:1 edge; 24px hit area, 44px on touch",
+      specimen: <DisplayItemSpecimen value="owner" name="Owner" />,
     },
     ...(state === "loaded"
       ? []
@@ -396,7 +396,8 @@ function listDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
     {
       title: "Arrange",
       rank: null,
-      summary: "Chooses which properties every row shows; the rows change as each chip is pressed",
+      summary:
+        "Chooses which properties every row shows; the rows change as each toggle is pressed",
       reveal: "revealed",
       gesture: "Press, Enter or Space",
       links: [
