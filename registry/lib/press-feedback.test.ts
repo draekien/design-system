@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import * as React from "react"
 import { describe, expect, it } from "vitest"
@@ -36,6 +36,18 @@ describe("pressFeedback", () => {
     expect(isPressed(control)).toBe(true)
     expect(disk(control)?.style.left).toBe("90px")
     expect(Number(control.style.getPropertyValue("--press-x"))).toBeGreaterThan(0)
+
+    await user.pointer({ keys: "[/MouseLeft]", target: document.body })
+    expect(isPressed(control)).toBe(false)
+  })
+
+  it("stays pressed while the pointer is held, though focus moves to what the press opened", async () => {
+    const control = renderControl("button")
+    const user = userEvent.setup()
+
+    await user.pointer({ keys: "[MouseLeft>]", target: control })
+    fireEvent.blur(control)
+    expect(isPressed(control)).toBe(true)
 
     await user.pointer({ keys: "[/MouseLeft]", target: document.body })
     expect(isPressed(control)).toBe(false)

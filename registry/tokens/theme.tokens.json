@@ -175,6 +175,10 @@
       }
     },
     "radius": {
+      "hint": {
+        "$type": "number",
+        "$value": 0.4
+      },
       "checkbox": {
         "$type": "number",
         "$value": 0.5
@@ -358,6 +362,22 @@
           },
           "fontWeight": 500,
           "lineHeight": 1.4,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "rem"
+          }
+        }
+      },
+      "hint": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{theme.font.sans}",
+          "fontSize": {
+            "value": 0.6875,
+            "unit": "rem"
+          },
+          "fontWeight": 500,
+          "lineHeight": 1.27,
           "letterSpacing": {
             "value": 0,
             "unit": "rem"

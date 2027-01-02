@@ -207,6 +207,10 @@
         "displayName": "Label",
         "purpose": "Buttons, column headers, footers and key hints."
       },
+      "hint": {
+        "displayName": "Hint",
+        "purpose": "A key shortcut or a similar cue beside a control's name; never running text."
+      },
       "micro": {
         "displayName": "Micro",
         "purpose": "Initials inside a person mark and the smallest button's label; never running text."
@@ -295,6 +299,13 @@
       "description": "Related toggles under one variant and size. Separated items sit 8px apart, with a divider around a nested group; joined items touch and share an edge, with only the ends of a run rounded.",
       "html": "<div class=\"ds-toggle-group\" role=\"group\" aria-label=\"Text formatting\"><button aria-pressed=\"true\">Bold</button><button aria-pressed=\"false\">Italic</button></div>",
       "css": ".ds-toggle-group { display: flex; } .ds-toggle-group button { height: 32px; padding: 0 12px; border: 1px solid var(--control-border); border-radius: 0; background: transparent; color: var(--foreground); font: 500 0.875rem/1 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-toggle-group button + button { margin-left: -1px; } .ds-toggle-group button:first-child { border-radius: calc(var(--radius) * 0.6) 0 0 calc(var(--radius) * 0.6); } .ds-toggle-group button:last-child { border-radius: 0 calc(var(--radius) * 0.6) calc(var(--radius) * 0.6) 0; } .ds-toggle-group button[aria-pressed=\"true\"] { position: relative; border-color: var(--foreground); background: color-mix(in oklab, currentColor 7%, transparent); box-shadow: inset 0 2px 3px var(--press-shadow); }"
+    },
+    {
+      "name": "Menu",
+      "kind": "custom",
+      "description": "Actions or choices opened by a button: a Sheet surface 12rem to 20rem wide with one-line 32px items, Quiet Grey highlight, end ticks, group headers and submenus; its surface unfurls open and closed, and the items fade at an edge with more beyond it.",
+      "html": "<div class=\"ds-menu\" role=\"menu\"><div role=\"menuitem\">Duplicate</div><div role=\"menuitem\">Archive</div></div>",
+      "css": ".ds-menu { display: flex; flex-direction: column; min-width: 12rem; max-width: 20rem; max-height: 24rem; padding: 4px; overflow-y: auto; border-radius: var(--radius); background: var(--popover); color: var(--popover-foreground); box-shadow: inset 0 0 0 1px var(--border), var(--shadow-popover); font: 400 0.875rem/1.25rem \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-menu [role=menuitem] { min-height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: calc(var(--radius) * 0.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-menu [role=menuitem]:hover { background: var(--muted); }"
     },
     {
       "name": "Primary Button",
@@ -444,7 +455,7 @@
       "name": "Tooltip",
       "kind": "custom",
       "refersTo": "tooltip",
-      "description": "Names an icon-only control's action, and its key when it has one: Ink fill, Paper text at 12px, 6px radius, 2px by 6px padding, 4px above the control on the tooltip layer (z-index 70), opening 300ms after hover, or at once on keyboard focus, with no motion. The key follows the words in a kbd in Paper at 70%, 6px after them, with no separator, drawn as a symbol where one exists (→, Esc). The control's aria-label and aria-keyshortcuts hold the same words and key.",
+      "description": "Names an icon-only control's action, and its key when it has one: Ink fill, Paper text at 12px, 6px radius, 2px by 6px padding, 4px above the control on the tooltip layer (z-index 70), opening 300ms after hover, or at once on keyboard focus, with no motion. The key follows the words in a kbd in Paper at 70%, 6px after them, with no separator, drawn as a symbol where one exists (→, Esc). The control's aria-label and aria-keyshortcuts hold the same words and key. It opens beside a truncated menu item to show the label in full.",
       "html": "<span class=\"ds-tooltip\" role=\"presentation\">Peek<kbd class=\"ds-tooltip-key\">Space</kbd></span>",
       "css": ".ds-tooltip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 6px; border-radius: 6px; background: var(--foreground); color: var(--background); font: 400 0.75rem/1rem \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-tooltip-key { font: inherit; color: color-mix(in srgb, var(--background) 70%, transparent); }"
     },

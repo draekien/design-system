@@ -1,0 +1,7 @@
+[
+  {
+    "date": "2027-01-02",
+    "types": ["added:api"],
+    "description": "Added Menu, a list of actions or choices opened by a button, with groups, header labels, ticked and chosen items, links and submenus."
+  }
+]

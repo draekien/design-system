@@ -243,8 +243,8 @@ export const tooltipSpecification: Specification = {
     { setting: "Disabled", values: "On, off", unavailable: null },
     {
       setting: "Side",
-      values: "`top` (default), `bottom`, `left`, `right`",
-      unavailable: "`Tooltip`",
+      values: "`top` (default), `bottom`, `left`, `right`, `inline-start`, `inline-end`",
+      unavailable: null,
     },
     { setting: "Align", values: "`start`, `center` (default), `end`", unavailable: "`Tooltip`" },
     { setting: "Open on hover", values: "On (default), off", unavailable: "`Tooltip`" },

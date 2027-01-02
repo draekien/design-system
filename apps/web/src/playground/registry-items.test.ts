@@ -20,6 +20,7 @@ describe("componentItems", () => {
       "inline-item",
       "entity",
       "figure",
+      "menu",
       "meter",
       "relative-time",
       "popover",

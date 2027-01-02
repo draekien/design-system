@@ -219,6 +219,8 @@ Text and icons that always show in `CardAside` take at most a third of the card'
 
 Text in `CardAside` truncates to one line and shows in full in a hover card. An icon shown alone names its meaning to screen readers and in a hover card. An icon button names its action in a tooltip. Menus and hover cards open 4px below their trigger, aligned to its start edge, or to its end edge when the window has no room. The placement is this design system's own decision.
 
+A truncated menu item label shows in full in a tooltip beside the item, not a hover card. A submenu trigger shows it only on keyboard focus, while its submenu is closed. This is this design system's own decision.
+
 A metric card leads with its figure at the top left, in the 24px semibold display type. Its change against the previous period sits in `CardAside`. The title and description follow below. This is this design system's own decision.
 
 Cards in a grid are 8px apart (`gap-related`). Bordered cards with no gap would draw doubled borders. This is this design system's own decision.
@@ -272,6 +274,8 @@ A toggle changes behaviour or a setting, never which content a view shows. A seg
 ## Keycaps
 
 A key the caller can press is drawn as a `Kbd`, whose neutral fill and 2px bottom edge show at rest, the second exception to Quiet after a button's lit surface. Its squircle corner takes 8px, above a leaf control's `--radius-sm`, because a squircle at 6px reads as square. It casts no shadow. This is this design system's own decision.
+
+A menu item shows its keys in `MenuItemShortcut`, not a `Kbd`: one flat box with no bottom edge. This is this design system's own decision.
 
 Keys pressed together are one `KbdGroup`: one cap split into a segment for each key, 1px apart, with no plus sign. A `KbdGroup` of groups draws no cap and spaces them `gap-related`. This is this design system's own decision.
 

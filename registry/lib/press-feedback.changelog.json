@@ -1,6 +1,11 @@
 [
   {
     "date": "2027-01-02",
+    "types": ["fixed:behaviour"],
+    "description": "Fixed: a press stays drawn while the pointer is held, when what it opens takes focus, as a menu does. Update press-feedback."
+  },
+  {
+    "date": "2027-01-02",
     "types": ["changed:api"],
     "description": "Changed: pressFeedback marks a held control with data-pressing, not data-pressed, which Base UI Toggle uses for its on state. Rename any data-pressed selector that styles the press. Update button, tabs and press-feedback together, and delete the old data-pressed press rules from your CSS if they remain.",
     "breaking": true

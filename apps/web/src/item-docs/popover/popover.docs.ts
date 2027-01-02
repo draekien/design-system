@@ -39,7 +39,7 @@ export const popoverDocs: ComponentDocs = {
 } from "@/components/popover"
 import { Button } from "@/components/button"`,
     code: `<Popover>
-  <PopoverTrigger render={<Button variant="outline" size="sm" />}>
+  <PopoverTrigger render={<Button variant="filled" color="secondary" size="sm" />}>
     2 watchers
   </PopoverTrigger>
   <PopoverContent>

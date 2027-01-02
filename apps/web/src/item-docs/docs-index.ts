@@ -12,6 +12,7 @@ import type { ItemDocs } from "./item-docs.ts"
 import { kbdDocs } from "./kbd/kbd.docs.ts"
 import { labelDocs } from "./label/label.docs.ts"
 import { listDocs } from "./list/list.docs.ts"
+import { menuDocs } from "./menu/menu.docs.ts"
 import { meterDocs } from "./meter/meter.docs.ts"
 import { popoverDocs } from "./popover/popover.docs.ts"
 import { pressFeedbackDocs } from "./press-feedback/press-feedback.docs.ts"
@@ -41,6 +42,7 @@ import { useSelectionDocs } from "./use-selection/use-selection.docs.ts"
 import { useSortDocs } from "./use-sort/use-sort.docs.ts"
 import { useStoreDocs } from "./use-store/use-store.docs.ts"
 import { useTreegridDocs } from "./use-treegrid/use-treegrid.docs.ts"
+import { useTruncatedTooltipDocs } from "./use-truncated-tooltip/use-truncated-tooltip.docs.ts"
 
 export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   avatar: avatarDocs,
@@ -60,6 +62,7 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   "toggle-group": toggleGroupDocs,
   tabs: tabsDocs,
   "press-feedback": pressFeedbackDocs,
+  menu: menuDocs,
   meter: meterDocs,
   popover: popoverDocs,
   "preview-card": previewCardDocs,
@@ -74,6 +77,7 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   "use-confirm-action": useConfirmActionDocs,
   "use-hold-action": useHoldActionDocs,
   "use-rich-tooltip": useRichTooltipDocs,
+  "use-truncated-tooltip": useTruncatedTooltipDocs,
   "use-key-bindings": useKeyBindingsDocs,
   "use-key-press": useKeyPressDocs,
   "use-list": useListDocs,

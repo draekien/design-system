@@ -102,7 +102,9 @@ export function OpenRichTooltip({
             </ButtonMedia>
           </RichTooltipTrigger>
         ) : (
-          <RichTooltipTrigger render={<Button variant="outline" />}>{trigger}</RichTooltipTrigger>
+          <RichTooltipTrigger render={<Button variant="filled" color="secondary" />}>
+            {trigger}
+          </RichTooltipTrigger>
         )}
         <InPlace>
           <RichTooltipContent initialFocus={false} finalFocus={false} inert={inert}>

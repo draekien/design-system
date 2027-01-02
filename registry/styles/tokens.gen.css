@@ -35,6 +35,7 @@
   --lit-edge-bottom: oklch(0 0 0 / 5%);
   --lit-edge-top: oklch(1 0 0 / 22%);
   --lit-sheen: oklch(1 0 0 / 9%);
+  --menu-unfurl-width: 0.4;
   --meter-value-min: 5ch;
   --muted: oklch(0.967 0.001 286.375);
   --muted-foreground: oklch(0.49 0.012 286);
