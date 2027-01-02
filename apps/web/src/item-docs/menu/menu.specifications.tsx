@@ -108,7 +108,7 @@ function MenuAnatomy(): React.ReactElement {
         <AnatomyRow>
           <IconRow icon={Mail01Icon} label="Email" />
           <AnatomyPart n={6} side="down" className="ms-auto h-4 sm:h-4">
-            <MenuItemAddon>2</MenuItemAddon>
+            <MenuItemAddon className="max-w-none">2</MenuItemAddon>
           </AnatomyPart>
         </AnatomyRow>
       </div>
