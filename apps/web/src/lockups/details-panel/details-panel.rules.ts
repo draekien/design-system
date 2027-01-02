@@ -44,7 +44,7 @@ export const detailsPanelRules: ReadonlyArray<Rule> = [
   {
     rule: "An inline item opens a popup by rendering as its trigger; one that opens nothing is drawn the same.",
     detail:
-      "An inline item opens a popup by rendering as its trigger: Menu.Trigger for Priority's picker, PopoverTrigger for Reviewers, PreviewCardTrigger rendered as the workspace link for Workspace, and a link for Policy. Due will open a date picker; until it does, Due opens nothing and is drawn the same.",
+      "An inline item opens a popup by rendering as its trigger: MenuTrigger for Priority's picker, PopoverTrigger for Reviewers, PreviewCardTrigger rendered as the workspace link for Workspace, and a link for Policy. Due will open a date picker; until it does, Due opens nothing and is drawn the same.",
     source: "Linear issue list (screenshots, 2026-10-08): pressing a property opens a picker",
   },
   {

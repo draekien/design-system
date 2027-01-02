@@ -1,5 +1,5 @@
 import { cardDocs } from "../../item-docs/card/card.docs.ts"
-import { type LockupDocs, requireSource } from "../../item-docs/item-docs.ts"
+import { type CompositionNode, type LockupDocs, requireSource } from "../../item-docs/item-docs.ts"
 import { RecordCardEmpty } from "./record-card.empty.example.tsx"
 import { RecordCardNarrow } from "./record-card.narrow.example.tsx"
 import { RecordCardPictures } from "./record-card.pictures.example.tsx"
@@ -9,6 +9,22 @@ const sources = import.meta.glob<string>("./record-card.{pictures,narrow,empty}.
   import: "default",
   eager: true,
 })
+
+const actionsMenu: CompositionNode = {
+  name: "Menu",
+  item: "menu",
+  children: [
+    { name: "MenuTrigger", item: null, children: [] },
+    {
+      name: "MenuContent",
+      item: null,
+      children: [
+        { name: "MenuItem", item: null, children: [] },
+        { name: "Separator", item: "separator", children: [] },
+      ],
+    },
+  ],
+}
 
 export const recordCardDocs: LockupDocs = {
   kind: "lockup",
@@ -58,7 +74,15 @@ import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inlin
   composition: {
     name: "Records",
     item: null,
-    children: [{ ...cardDocs.composition, item: "card" }],
+    children: [
+      {
+        ...cardDocs.composition,
+        item: "card",
+        children: cardDocs.composition.children.map((part) =>
+          part.name === "CardAside" ? { ...part, children: [...part.children, actionsMenu] } : part
+        ),
+      },
+    ],
   },
   examples: [
     {

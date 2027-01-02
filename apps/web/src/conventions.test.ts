@@ -21,6 +21,20 @@ describe("routes", () => {
   })
 })
 
+describe("menus", () => {
+  it("are composed from the menu item, never from Base UI", () => {
+    const importsBaseMenu = /import(?!\s+type\b)[^"]*?from "@base-ui\/react\/menu"/
+    const handBuilt = files.filter(
+      (file) =>
+        /\.tsx?$/.test(file) &&
+        !/\.test\.tsx?$/.test(file) &&
+        importsBaseMenu.test(readFileSync(join(source, file), "utf8"))
+    )
+
+    expect(handBuilt).toEqual(["item-docs/selection-bar/selection-bar-parts.specifications.tsx"])
+  })
+})
+
 describe("trigger labels", () => {
   const sources = [
     ...files

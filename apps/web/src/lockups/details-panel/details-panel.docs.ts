@@ -11,20 +11,34 @@ const sources = import.meta.glob<string>("./details-panel.{details,readonly}.exa
 export const detailsPanelLockupDocs: LockupDocs = {
   kind: "lockup",
   usage: {
-    imports: `import { Menu } from "@base-ui/react/menu"
-import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item"`,
+    imports: `import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item"
+import {
+  Menu,
+  MenuContent,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuTrigger,
+} from "@/components/menu"`,
     code: `<dl>
   <dt>Priority</dt>
   <dd>
-    <Menu.Root>
-      <InlineItem size="md" render={<Menu.Trigger aria-label={\`Change priority, now \${priority}\`} />}>
+    <Menu>
+      <InlineItem size="md" render={<MenuTrigger aria-label={\`Change priority, now \${priority}\`} />}>
         <InlineItemMedia>
           <FlagIcon />
         </InlineItemMedia>
         <InlineItemLabel>{priority}</InlineItemLabel>
       </InlineItem>
-      <Menu.Portal>…the priorities, the current one ticked…</Menu.Portal>
-    </Menu.Root>
+      <MenuContent>
+        <MenuRadioGroup aria-label="Priority" value={priority} onValueChange={setPriority}>
+          {priorities.map((option) => (
+            <MenuRadioItem key={option} value={option} closeOnClick>
+              {option}
+            </MenuRadioItem>
+          ))}
+        </MenuRadioGroup>
+      </MenuContent>
+    </Menu>
   </dd>
 </dl>`,
     description:
@@ -43,6 +57,7 @@ import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inlin
           { name: "InlineItemLabel", item: null, children: [] },
         ],
       },
+      { name: "Menu", item: "menu", children: [] },
       { name: "PreviewCard", item: "preview-card", children: [] },
     ],
   },

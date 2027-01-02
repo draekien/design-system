@@ -1,5 +1,3 @@
-import { Menu } from "@base-ui/react/menu"
-import { Tooltip } from "@base-ui/react/tooltip"
 import {
   Briefcase01Icon,
   MoreVerticalIcon,
@@ -7,7 +5,7 @@ import {
   UserGroupIcon,
 } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
-import type * as React from "react"
+import * as React from "react"
 import {
   Card,
   CardAction,
@@ -20,12 +18,12 @@ import {
   CardSubject,
 } from "@/components/card.tsx"
 import { Entity, EntityMedia, EntityName } from "@/components/entity.tsx"
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/menu.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
-
-const menuItem =
-  "flex min-h-8 w-full cursor-default items-center rounded-sm px-2 text-left text-sm outline-hidden data-highlighted:bg-muted pointer-coarse:min-h-11"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 
 export function CardAsideActions(): React.ReactElement {
+  const [open, setOpen] = React.useState(false)
   return (
     <div className="w-full max-w-xs">
       <Card>
@@ -38,37 +36,32 @@ export function CardAsideActions(): React.ReactElement {
         <CardAside
           actions={
             <>
-              <Tooltip.Root>
-                <Tooltip.Trigger delay={300} render={<CardAction aria-label="Pin" />}>
+              <Tooltip>
+                <TooltipTrigger render={<CardAction aria-label="Pin" />}>
                   <HugeiconsIcon icon={PinIcon} size={16} strokeWidth={1.75} aria-hidden="true" />
-                </Tooltip.Trigger>
-                <Tooltip.Portal>
-                  <Tooltip.Positioner side="top" sideOffset={4} className="z-popover">
-                    <Tooltip.Popup className="rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
-                      Pin
-                    </Tooltip.Popup>
-                  </Tooltip.Positioner>
-                </Tooltip.Portal>
-              </Tooltip.Root>
-              <Menu.Root>
-                <Menu.Trigger aria-label="Show actions" render={<CardAction />}>
-                  <HugeiconsIcon
-                    icon={MoreVerticalIcon}
-                    size={16}
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                </Menu.Trigger>
-                <Menu.Portal>
-                  <Menu.Positioner side="bottom" align="start" sideOffset={4} className="z-popover">
-                    <Menu.Popup className="flex w-48 flex-col gap-run rounded-lg border bg-background p-1 shadow-popover outline-hidden">
-                      <Menu.Item className={menuItem}>Edit</Menu.Item>
-                      <Menu.Item className={menuItem}>Duplicate</Menu.Item>
-                      <Menu.Item className={menuItem}>Archive</Menu.Item>
-                    </Menu.Popup>
-                  </Menu.Positioner>
-                </Menu.Portal>
-              </Menu.Root>
+                </TooltipTrigger>
+                <TooltipContent>Pin</TooltipContent>
+              </Tooltip>
+              <Menu open={open} onOpenChange={setOpen}>
+                <Tooltip disabled={open}>
+                  <TooltipTrigger
+                    render={<MenuTrigger aria-label="Show actions" render={<CardAction />} />}
+                  >
+                    <HugeiconsIcon
+                      icon={MoreVerticalIcon}
+                      size={16}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                  </TooltipTrigger>
+                  <TooltipContent>Show actions</TooltipContent>
+                </Tooltip>
+                <MenuContent>
+                  <MenuItem>Edit</MenuItem>
+                  <MenuItem>Duplicate</MenuItem>
+                  <MenuItem>Archive</MenuItem>
+                </MenuContent>
+              </Menu>
             </>
           }
         >

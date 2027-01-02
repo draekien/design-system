@@ -21,13 +21,28 @@ const inFlow =
 
 export function OpenMenu({
   label = "Actions",
+  triggerHidden = false,
   children,
-}: Readonly<{ label?: string; children: React.ReactNode }>): React.ReactElement {
+}: Readonly<{
+  label?: string
+  triggerHidden?: boolean
+  children: React.ReactNode
+}>): React.ReactElement {
   const [node, setNode] = React.useState<HTMLDivElement | null>(null)
   return (
     <div inert ref={setNode} className={inFlow}>
       <Menu open={true} modal={false}>
-        <MenuTrigger render={<Button variant="filled" color="secondary" />}>{label}</MenuTrigger>
+        <MenuTrigger
+          render={
+            triggerHidden ? (
+              <button type="button" className="sr-only" />
+            ) : (
+              <Button variant="filled" color="secondary" />
+            )
+          }
+        >
+          {label}
+        </MenuTrigger>
         {node === null ? null : <MenuContent container={node}>{children}</MenuContent>}
       </Menu>
     </div>

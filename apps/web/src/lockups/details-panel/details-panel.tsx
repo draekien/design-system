@@ -1,4 +1,3 @@
-import { Menu } from "@base-ui/react/menu"
 import {
   Alert02Icon,
   ArrowUpRight01Icon,
@@ -8,7 +7,6 @@ import {
   Flag03Icon,
   Folder01Icon,
   SquareLock02Icon,
-  Tick02Icon,
   UserGroupIcon,
 } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
@@ -27,13 +25,19 @@ import {
 } from "@workspace/registry/components/preview-card.tsx"
 import * as React from "react"
 import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item.tsx"
+import {
+  Menu,
+  MenuContent,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuTrigger,
+} from "@/components/menu.tsx"
 import { Popover, PopoverTrigger } from "@/components/popover.tsx"
 import { cn } from "@/lib/cn.ts"
 import { retryClass } from "../shared/card.styles.ts"
 import { EntityChip } from "../shared/entity-people.tsx"
 import { PeopleGroup, PeoplePopup } from "../shared/people.tsx"
 import { ownerProfile } from "../shared/profile-people.ts"
-import { menuItem, menuSurface } from "../shared/table.styles.ts"
 import { Bar, ErrorMessage, RetryLink } from "../shared/wireframe-parts.tsx"
 
 const record = detailsRecord()
@@ -275,46 +279,33 @@ function PriorityItem({ canEdit }: { canEdit: boolean }) {
 
   return (
     <span className="flex min-w-0 items-center gap-related">
-      <Menu.Root>
+      <Menu>
         <InlineItem
           size="md"
-          render={<Menu.Trigger aria-label={`Change priority, now ${priority}`} />}
+          render={<MenuTrigger aria-label={`Change priority, now ${priority}`} />}
         >
           <PriorityContent priority={priority} />
         </InlineItem>
-        <Menu.Portal>
-          <Menu.Positioner side="bottom" align="start" sideOffset={4} className="z-popover">
-            <Menu.Popup className={menuSurface}>
-              <Menu.RadioGroup
-                value={priority}
-                onValueChange={(value) => {
-                  const next = recordPriorities.find((option) => option === value)
-                  if (next !== undefined) {
-                    setPriority(next)
-                    setChanged(true)
-                  }
-                }}
-              >
-                {recordPriorities.map((option) => (
-                  <Menu.RadioItem
-                    key={option}
-                    value={option}
-                    closeOnClick
-                    className={cn(menuItem, "gap-related")}
-                  >
-                    <span className="flex size-4 items-center justify-center">
-                      <Menu.RadioItemIndicator>
-                        <HugeiconsIcon icon={Tick02Icon} className="size-4" />
-                      </Menu.RadioItemIndicator>
-                    </span>
-                    {option}
-                  </Menu.RadioItem>
-                ))}
-              </Menu.RadioGroup>
-            </Menu.Popup>
-          </Menu.Positioner>
-        </Menu.Portal>
-      </Menu.Root>
+        <MenuContent>
+          <MenuRadioGroup
+            aria-label="Priority"
+            value={priority}
+            onValueChange={(value) => {
+              const next = recordPriorities.find((option) => option === value)
+              if (next !== undefined) {
+                setPriority(next)
+                setChanged(true)
+              }
+            }}
+          >
+            {recordPriorities.map((option) => (
+              <MenuRadioItem key={option} value={option} closeOnClick>
+                {option}
+              </MenuRadioItem>
+            ))}
+          </MenuRadioGroup>
+        </MenuContent>
+      </Menu>
       <span role="status" className="shrink-0 text-muted-foreground text-xs">
         {changed ? `Priority set to ${priority}` : null}
       </span>

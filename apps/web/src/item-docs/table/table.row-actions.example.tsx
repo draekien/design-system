@@ -1,8 +1,8 @@
-import { Menu } from "@base-ui/react/menu"
 import { MoreHorizontalIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
 import { Figure } from "@/components/figure.tsx"
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/menu.tsx"
 import {
   Table,
   TableBody,
@@ -28,9 +28,6 @@ const invoices = [
   { id: "INV-2042", customer: "Northside Logistics", amount: 3_215 },
   { id: "INV-2043", customer: "Lumen Studio", amount: 8_400 },
 ] as const
-
-const itemClass =
-  "flex min-h-8 w-full cursor-default items-center rounded-sm px-2 text-left text-sm outline-hidden data-highlighted:bg-muted pointer-coarse:min-h-hit-coarse"
 
 type Result = { kind: "pinned" | "unpinned" | "copied" | "copy-failed"; id: string }
 
@@ -76,27 +73,21 @@ function InvoiceRow({
         />
       </TableCell>
       <TableCell className="w-0 px-1">
-        <Menu.Root>
-          <Menu.Trigger
+        <Menu>
+          <MenuTrigger
             render={
               <TableRowAction label="Show actions">
                 <HugeiconsIcon icon={MoreHorizontalIcon} />
               </TableRowAction>
             }
           />
-          <Menu.Portal>
-            <Menu.Positioner side="bottom" align="end" sideOffset={4} className="z-popover">
-              <Menu.Popup className="flex w-44 flex-col gap-run rounded-lg border bg-background p-1 shadow-popover outline-hidden">
-                <Menu.Item className={itemClass} onClick={() => onPin(invoice.id)}>
-                  {isPinned ? "Unpin invoice" : "Pin invoice"}
-                </Menu.Item>
-                <Menu.Item className={itemClass} onClick={() => onCopy(invoice.id)}>
-                  Copy link
-                </Menu.Item>
-              </Menu.Popup>
-            </Menu.Positioner>
-          </Menu.Portal>
-        </Menu.Root>
+          <MenuContent align="end">
+            <MenuItem onClick={() => onPin(invoice.id)}>
+              {isPinned ? "Unpin invoice" : "Pin invoice"}
+            </MenuItem>
+            <MenuItem onClick={() => onCopy(invoice.id)}>Copy link</MenuItem>
+          </MenuContent>
+        </Menu>
       </TableCell>
     </TableRow>
   )

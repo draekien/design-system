@@ -58,3 +58,14 @@ describe.each(examples)("$name", ({ Example, owner, role, team }) => {
     expect(stops.filter((text) => text.includes(owner))).toEqual([])
   })
 })
+
+describe("the card's actions menu", () => {
+  it("names its icon-only trigger in a tooltip", async () => {
+    const user = userEvent.setup()
+    render(<CardAsideActions />)
+
+    await user.hover(screen.getByRole("button", { name: "Show actions" }))
+
+    expect(await screen.findByText("Show actions")).toBeDefined()
+  })
+})
