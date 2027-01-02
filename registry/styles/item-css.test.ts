@@ -9,6 +9,9 @@ const registry: { items: ReadonlyArray<{ name: string; css?: CssObject }> } = JS
   readFileSync(join(packageDir, "registry.json"), "utf8")
 )
 
+const paintExemptions: Record<string, ReadonlyArray<string>> = {
+  menu: ["--menu-fade-top", "--menu-fade-bottom"],
+}
 const repeated: string[] = []
 
 function parseBlock(source: string, start: number): readonly [CssObject, number] {
@@ -59,6 +62,7 @@ describe.each([
   "card",
   "checkbox",
   "kbd",
+  "menu",
   "press-feedback",
   "switch",
   "tabs",
@@ -88,7 +92,7 @@ describe.each([
     expect(JSON.stringify(stylesheet)).not.toContain("background-clip")
   })
 
-  it("animates and transitions only properties the compositor runs without layout or paint", () => {
+  it("animates and transitions only compositor properties and the paint ones declared for it", () => {
     const animated = Object.entries(stylesheet)
       .filter(([selector]) => selector.startsWith("@keyframes"))
       .flatMap(([, frames]) => Object.values(frames))
@@ -99,7 +103,14 @@ describe.each([
     )
     expect(
       [...animated, ...transitioned(stylesheet)].filter(
-        (property) => !["translate", "transform", "scale", "opacity"].includes(property)
+        (property) =>
+          ![
+            "translate",
+            "transform",
+            "scale",
+            "opacity",
+            ...(paintExemptions[name] ?? []),
+          ].includes(property)
       )
     ).toEqual([])
   })

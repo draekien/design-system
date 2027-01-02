@@ -33,6 +33,9 @@ import { labelSpecification } from "../item-docs/label/label.specifications.tsx"
 import { listAccessibility } from "../item-docs/list/list.accessibility.tsx"
 import { listGuidelines } from "../item-docs/list/list.guidelines.tsx"
 import { listSpecification } from "../item-docs/list/list.specifications.tsx"
+import { menuAccessibility } from "../item-docs/menu/menu.accessibility.tsx"
+import { menuGuidelines } from "../item-docs/menu/menu.guidelines.tsx"
+import { menuSpecification } from "../item-docs/menu/menu.specifications.tsx"
 import { meterAccessibility } from "../item-docs/meter/meter.accessibility.tsx"
 import { meterGuidelines } from "../item-docs/meter/meter.guidelines.tsx"
 import { meterSpecification } from "../item-docs/meter/meter.specifications.tsx"
@@ -199,6 +202,11 @@ export const sectionContent: Readonly<
     specifications: toggleSpecification,
     guidelines: toggleGuidelines,
     accessibility: toggleAccessibility,
+  },
+  menu: {
+    specifications: menuSpecification,
+    guidelines: menuGuidelines,
+    accessibility: menuAccessibility,
   },
   "toggle-group": {
     specifications: toggleGroupSpecification,

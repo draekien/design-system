@@ -25,6 +25,12 @@
         }
       }
     },
+    "menu": {
+      "unfurl-width": {
+        "$type": "number",
+        "$value": 0.4
+      }
+    },
     "preview-card": {
       "enter-scale": {
         "$type": "number",

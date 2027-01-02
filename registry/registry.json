@@ -203,6 +203,7 @@
           "radius-3xl": "calc(var(--radius) * 2.2)",
           "radius-4xl": "calc(var(--radius) * 2.6)",
           "radius-checkbox": "calc(var(--radius) * 0.5)",
+          "radius-hint": "calc(var(--radius) * 0.4)",
           "radius-lg": "var(--radius)",
           "radius-md": "calc(var(--radius) * 0.8)",
           "radius-panel": "calc(var(--radius) * 3.4)",
@@ -235,6 +236,10 @@
           "text-display--font-weight": "600",
           "text-display--line-height": "1.33",
           "text-display--letter-spacing": "0rem",
+          "text-hint": "0.6875rem",
+          "text-hint--font-weight": "500",
+          "text-hint--line-height": "1.27",
+          "text-hint--letter-spacing": "0rem",
           "text-label": "0.75rem",
           "text-label--font-weight": "500",
           "text-label--line-height": "1.33",
@@ -274,6 +279,7 @@
           "card-aside-max": "33cqw",
           "card-media-height": "56.25cqw",
           "card-media-width": "100cqw",
+          "menu-unfurl-width": "0.4",
           "meter-value-min": "5ch",
           "preview-card-enter-scale": "0.97",
           "status-media-ring": "1.5px",
@@ -949,6 +955,101 @@
       "docs": "Install tokens first. Pass locale so server and browser render the same text. In an abbreviated ListRowFact it switches to compact notation. Playground: https://design-system.wpei.me/playground/components/figure",
       "meta": {
         "critiqued": "2026-10-18"
+      }
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "A list of actions or choices opened by a button, with groups, ticked items, links and submenus.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "draekien/design-system/tokens",
+        "draekien/design-system/cn",
+        "draekien/design-system/separator"
+      ],
+      "files": [
+        {
+          "path": "components/menu.tsx",
+          "type": "registry:ui",
+          "target": "@components/menu.tsx"
+        }
+      ],
+      "css": {
+        "@property --menu-fade-top": {
+          "syntax": "\"<length-percentage>\"",
+          "inherits": "false",
+          "initial-value": "0px"
+        },
+        "@property --menu-fade-bottom": {
+          "syntax": "\"<length-percentage>\"",
+          "inherits": "false",
+          "initial-value": "0px"
+        },
+        "@keyframes menu-fade-top": {
+          "from": {
+            "--menu-fade-top": "0px"
+          },
+          "to": {
+            "--menu-fade-top": "min(12%, calc(var(--spacing) * 10))"
+          }
+        },
+        "@keyframes menu-fade-bottom": {
+          "from": {
+            "--menu-fade-bottom": "min(12%, calc(var(--spacing) * 10))"
+          },
+          "to": {
+            "--menu-fade-bottom": "0px"
+          }
+        },
+        "@keyframes menu-slide": {
+          "from": {
+            "translate": "var(--menu-slide-x) var(--menu-slide-y)"
+          }
+        },
+        "@layer components": {
+          "[data-slot=\"menu-content\"][data-handoff]": {
+            "animation": "menu-slide var(--transition-duration-slide) var(--ease-spring)"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "[data-slot=\"menu-content\"][data-handoff]": {
+              "animation-duration": "0.01ms"
+            }
+          },
+          "@supports (animation-timeline: scroll())": {
+            "[data-slot=\"menu-list\"]": {
+              "mask-image": "linear-gradient( to bottom, transparent, black var(--menu-fade-top), black calc(100% - var(--menu-fade-bottom)), transparent ), linear-gradient(black, black)",
+              "mask-position": "left, right",
+              "mask-size": "100% 100%, calc(var(--spacing) * 4) 100%",
+              "mask-repeat": "no-repeat",
+              "animation": "menu-fade-top linear both, menu-fade-bottom linear both",
+              "animation-timeline": "scroll(self), scroll(self)",
+              "animation-range": "0 calc(var(--spacing) * 24), calc(100% - var(--spacing) * 24) 100%"
+            },
+            "[dir=\"rtl\"] [data-slot=\"menu-list\"]": {
+              "mask-position": "left, left"
+            }
+          }
+        },
+        "[data-slot=\"menu-content\"][data-handoff]:not([data-ending-style]) > [data-slot=\"menu-surface\"]": {
+          "inset": "0",
+          "opacity": "1",
+          "transition-duration": "0s"
+        },
+        "[data-slot=\"menu-content\"][data-handoff]:not([data-ending-style]) > [data-slot=\"menu-list\"]": {
+          "opacity": "1",
+          "clip-path": "inset(0 round var(--radius-lg))",
+          "transition-duration": "0s"
+        },
+        "body:has([data-slot=\"menu-content\"][data-handoff]:not([data-ending-style])) [data-slot=\"menu-content\"][data-submenu][data-ending-style]": {
+          "visibility": "hidden"
+        }
+      },
+      "docs": "Install tokens first. Replaces shadcn/ui's DropdownMenu. Pass your button to MenuTrigger through render, and divide sets of items with Separator. Playground: https://design-system.wpei.me/playground/components/menu",
+      "meta": {
+        "critiqued": null
       }
     },
     {

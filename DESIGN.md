@@ -57,12 +57,18 @@ typography:
     fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: 1.33
+  hint:
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.6875rem"
+    fontWeight: 500
+    lineHeight: 1.27
   micro:
     fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.625rem"
     fontWeight: 500
     lineHeight: 1.4
 rounded:
+  hint: "4px"
   checkbox: "5px"
   sm: "6px"
   lg: "10px"
@@ -366,6 +372,7 @@ A person with no picture gets one generated from a seed string, such as their id
 - **Title** (600, 0.875rem): section headings.
 - **Body** (400–500, 0.875rem): row values; a row's name is 500.
 - **Label** (500, 0.75rem): buttons, column headers, footers and key hints.
+- **Hint** (500, 0.6875rem): a key shortcut or a similar cue beside a control's name; never running text.
 - **Micro** (500, 0.625rem): initials inside a person mark and the smallest button's label; never running text.
 
 ### Named Rules
@@ -560,6 +567,15 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 - **Closed:** a disabled control opens no tooltip, and a control whose menu, popover or dialog is open keeps its tooltip closed.
 - **Rich:** for a title, supporting text and at most one link or action, `RichTooltip` draws a `{colors.sheet}` surface with the 1px inset Hairline ring, `--shadow-popover`, `{rounded.lg}`, 12px padding, 15rem wide and capped to the available width, 4px above its trigger on the `--z-index-tooltip` layer, with no motion. The title is 14px medium, everything else 12px with the description in Muted Ink, the parts `{spacing.related}` apart. Its trigger has no action of its own, since a press or tap opens it; it also opens 300ms after hover and, with `useRichTooltip`, on keyboard focus. Tab moves into it and Esc closes it; while keyboard focus opened it, neither a press nor the pointer leaving closes it. An icon-only trigger's `aria-label` matches the title. A link or action inside a surface opened by hover and focus is this design system's own decision.
 
+### Menu
+- **Surface:** `{colors.sheet}` fill, the 1px inset Hairline ring, `--shadow-popover`, `{rounded.lg}` (10px) and 4px padding on the `--z-index-popover` layer, 4px below the start of its trigger; above it and end-aligned when the trigger is in a bar at the bottom of the screen.
+- **Size:** 12rem to 20rem wide and at most 24rem high, less where the screen has less room, then it scrolls. The content fades out over up to 40px at an edge with more beyond it, and the scrollbar does not fade. A group's header stays at the top, full width, while its items scroll, and fades with them at the top edge. A browser without scroll-driven animations draws no fade.
+- **Items:** one line each, 32px high (44px on a coarse pointer), 8px side padding, `{rounded.sm}`, 14px Ink; 8px between an icon, the label and what follows. A label or header too long for the width ends in an ellipsis, and an addon takes at most half the item before it does. The highlighted item, and a submenu's trigger while it is open, take a Quiet Grey fill; keyboard focus adds a 2px inset ring. Disabled draws at 50% opacity, except its addon's text, which may say why. A destructive item's icon and label are the destructive colour.
+- **Marks:** a checked item has a 16px tick at its end, after any count or key, and an unchecked one keeps the space; a submenu trigger has a chevron at its end; a count or a reason is 12px Muted Ink. A key shortcut is one box for all its keys, 18px high and at least 18px wide, Ink at 6% fill, no border, 4px side padding and a 4px corner (`--radius-hint`), its text in the 11px hint type in Muted Ink and `⌘ ⇧ ⌥ ⌃ ⌫ ↵` drawn as 9px icons. A coarse pointer shows no key.
+- **Groups:** a header in the 12px label type in Muted Ink; `Separator` lines run the full width of the surface with 4px above and below.
+- **Submenu:** the same surface beside its trigger, its first item level with it. The pointer can cross other items on the way into it without closing it; pausing or moving very slowly over one switches to it. With no room beside, it opens below its trigger, indented 12px.
+- **Motion:** a menu and a submenu unfurl from their trigger over `--transition-duration-quick` (150ms) with `--ease-out`, and close back over the same time with `ease-in`. The edges of the surface move and the items stay where they are. The height grows from nothing and, unless the menu is centred on its trigger, the width grows from `--menu-unfurl-width` (40%). The surface and items fade in over 75ms and out over the whole close; no motion under reduced motion. A submenu opens on hover with no delay. While one is open, a sibling submenu does not unfurl: it moves from the first one's position over `--transition-duration-slide` with `--ease-spring`, and the first disappears at once. A submenu with no room beside its item opens below or above it, indented. Opening on hover with no delay, the slide between submenus and the menu staying open on a tick are this design system's own decisions.
+
 ### Popover
 - **Surface:** `{colors.sheet}` fill, the 1px inset Hairline ring, `--shadow-popover`, `{rounded.lg}` (10px) and 12px padding, 15rem wide and capped to the available width and height, scrolling when its content is taller, 4px below the start of its trigger on the `--z-index-popover` layer. A popover holding a card drops its own padding and ring, which the card draws.
 - **Content:** an optional title in 14px medium, an optional description in 12px Muted Ink, then the content at 12px, the parts `{spacing.related}` apart.
@@ -568,7 +584,7 @@ Every radius derives from `--radius`, so `--radius: 0` makes every radius 0 and 
 
 ### Separator
 - **Line:** a 1px Hairline, across its container or 16px tall and centred in its row.
-- **Spacing:** no margin; the container's gap sets it. A menu's divider stays `SelectionBarMenuSeparator`.
+- **Spacing:** no margin; the container's gap sets it. A `Menu` divides its items with it; the selection bar's menu keeps `SelectionBarMenuSeparator`.
 
 ### Label
 - **Text:** 14px medium, in the colour of the text around it.

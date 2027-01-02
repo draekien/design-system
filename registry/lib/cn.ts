@@ -9,6 +9,7 @@ export const cn = createCn({
         "3xl",
         "4xl",
         "checkbox",
+        "hint",
         "lg",
         "md",
         "panel",
@@ -39,6 +40,7 @@ export const cn = createCn({
       "text": [
         "body",
         "display",
+        "hint",
         "label",
         "micro",
         "title"

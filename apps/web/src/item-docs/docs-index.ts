@@ -12,6 +12,7 @@ import type { ItemDocs } from "./item-docs.ts"
 import { kbdDocs } from "./kbd/kbd.docs.ts"
 import { labelDocs } from "./label/label.docs.ts"
 import { listDocs } from "./list/list.docs.ts"
+import { menuDocs } from "./menu/menu.docs.ts"
 import { meterDocs } from "./meter/meter.docs.ts"
 import { popoverDocs } from "./popover/popover.docs.ts"
 import { pressFeedbackDocs } from "./press-feedback/press-feedback.docs.ts"
@@ -60,6 +61,7 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   "toggle-group": toggleGroupDocs,
   tabs: tabsDocs,
   "press-feedback": pressFeedbackDocs,
+  menu: menuDocs,
   meter: meterDocs,
   popover: popoverDocs,
   "preview-card": previewCardDocs,

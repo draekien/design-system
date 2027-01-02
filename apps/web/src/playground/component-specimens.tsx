@@ -32,6 +32,8 @@ import { kbdSources } from "../item-docs/kbd/kbd.docs.ts"
 import { KbdKeys } from "../item-docs/kbd/kbd.keys.example.tsx"
 import { labelSources } from "../item-docs/label/label.docs.ts"
 import { LabelField } from "../item-docs/label/label.field.example.tsx"
+import { menuSources } from "../item-docs/menu/menu.docs.ts"
+import { MenuRecordActions } from "../item-docs/menu/menu.record-actions.example.tsx"
 import { popoverSources } from "../item-docs/popover/popover.docs.ts"
 import { PopoverList } from "../item-docs/popover/popover.list.example.tsx"
 import { selectionBarSources } from "../item-docs/selection-bar/selection-bar.docs.ts"
@@ -371,6 +373,11 @@ export const componentSpecimens: Readonly<Record<string, ComponentSpecimen>> = {
     fileName: "toggle-example.tsx",
     code: consumerSource(requireSource(toggleSources, "./toggle.toolbar.example.tsx")),
     Preview: ToggleToolbar,
+  },
+  menu: {
+    fileName: "menu-example.tsx",
+    code: consumerSource(requireSource(menuSources, "./menu.record-actions.example.tsx")),
+    Preview: MenuRecordActions,
   },
   "toggle-group": {
     fileName: "toggle-group-example.tsx",
