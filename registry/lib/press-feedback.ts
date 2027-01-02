@@ -128,5 +128,9 @@ export const pressFeedback = {
   onPointerUp: endPress,
   onPointerLeave: endPress,
   onPointerCancel: endPress,
-  onBlur: endPress,
+  onBlur({ currentTarget }: { currentTarget: HTMLElement }): void {
+    if (currentTarget.dataset.held === undefined) {
+      endPress({ currentTarget })
+    }
+  },
 }
