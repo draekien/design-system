@@ -1,4 +1,3 @@
-import { Menu } from "@base-ui/react/menu"
 import {
   ArrowLeft01Icon,
   File02Icon,
@@ -26,18 +25,19 @@ import {
 import { InlineItem, InlineItemLabel } from "@workspace/registry/components/inline-item.tsx"
 import * as React from "react"
 import { flushSync } from "react-dom"
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/menu.tsx"
 import {
   Popover,
   PopoverContent,
   type PopoverContentProps,
   PopoverTrigger,
 } from "@/components/popover.tsx"
+import { Separator } from "@/components/separator.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
 import { type ActionResult, ActionResultLine } from "../lockups/shared/action-result.tsx"
 import { keepUndoable } from "../lockups/shared/keep-undoable.ts"
 import { PersonAvatar } from "../lockups/shared/people.tsx"
-import { menuDivider, menuItem, menuSurface } from "../lockups/shared/table.styles.ts"
 import { Bar, ErrorMessage } from "../lockups/shared/wireframe-parts.tsx"
 import { people } from "./popover-card.data.ts"
 
@@ -193,10 +193,8 @@ export function CardMenuView({
   )
 }
 
-const menuItemClass = cn(
-  menuItem,
-  "hover:bg-foreground/7 focus-visible:bg-foreground/7 data-highlighted:bg-foreground/7 data-[destructive]:text-destructive"
-)
+const inCardItemClass =
+  "flex min-h-8 w-full cursor-default items-center rounded-sm px-2 text-left text-sm outline-hidden pointer-coarse:min-h-11 hover:bg-muted focus-visible:bg-muted focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
 
 /** Props for {@link CardMenu}. */
 export type CardMenuProps = {
@@ -237,23 +235,19 @@ export function CardMenu({ label, children }: CardMenuProps): React.ReactElement
     )
   }
   return (
-    <Menu.Root open={open} onOpenChange={setOpen}>
+    <Menu open={open} onOpenChange={setOpen}>
       <Tooltip disabled={open}>
         <TooltipTrigger
           render={
-            <Menu.Trigger aria-label={label} render={<CardAction />}>
+            <MenuTrigger aria-label={label} render={<CardAction />}>
               {icon}
-            </Menu.Trigger>
+            </MenuTrigger>
           }
         />
         <TooltipContent>{label}</TooltipContent>
       </Tooltip>
-      <Menu.Portal>
-        <Menu.Positioner side="bottom" align="start" sideOffset={4} className="z-popover">
-          <Menu.Popup className={menuSurface}>{children}</Menu.Popup>
-        </Menu.Positioner>
-      </Menu.Portal>
-    </Menu.Root>
+      <MenuContent>{children}</MenuContent>
+    </Menu>
   )
 }
 
@@ -274,13 +268,11 @@ export function CardMenuItem({
 }: CardMenuItemProps): React.ReactElement {
   const inCard = React.use(InCardMenuContext)
   const card = React.use(PopoverCardContext)
-  const marker = destructive ? "" : undefined
   if (inCard) {
     return (
       <button
         type="button"
-        data-destructive={marker}
-        className={menuItemClass}
+        className={cn(inCardItemClass, destructive && "text-destructive")}
         onClick={() => {
           onClick?.()
           card?.close()
@@ -291,20 +283,15 @@ export function CardMenuItem({
     )
   }
   return (
-    <Menu.Item data-destructive={marker} className={menuItemClass} onClick={onClick}>
+    <MenuItem color={destructive ? "destructive" : "neutral"} onClick={onClick}>
       {children}
-    </Menu.Item>
+    </MenuItem>
   )
 }
 
 /** The line before a menu's destructive items. */
 export function CardMenuSeparator(): React.ReactElement {
-  const inCard = React.use(InCardMenuContext)
-  return inCard ? (
-    <hr className={cn(menuDivider, "mx-1 border-0")} />
-  ) : (
-    <Menu.Separator className={menuDivider} />
-  )
+  return <Separator className="mx-1 my-1" />
 }
 
 /** The parts of one person's popover card, as the lockup draws them. */

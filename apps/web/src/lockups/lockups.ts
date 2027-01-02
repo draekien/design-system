@@ -68,6 +68,7 @@ export const detailsPanelLockup: Lockup = {
     "chip",
     "entity",
     "tooltip",
+    "menu",
   ].map(requireRegistryItem),
 }
 
@@ -113,9 +114,16 @@ export const recordCardLockup: Lockup = {
   group: "Cards",
   description: "For records the user compares side by side to pick one.",
   page: "/playground/lockups/record-card",
-  components: ["card", "inline-item", "entity", "relative-time", "preview-card", "tooltip"].map(
-    requireRegistryItem
-  ),
+  components: [
+    "card",
+    "inline-item",
+    "entity",
+    "relative-time",
+    "preview-card",
+    "tooltip",
+    "menu",
+    "separator",
+  ].map(requireRegistryItem),
 }
 
 export const summaryCardLockup: Lockup = {

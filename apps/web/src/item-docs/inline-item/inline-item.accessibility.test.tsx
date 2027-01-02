@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest"
 import { InlineItem, InlineItemLabel } from "@/components/inline-item.tsx"
 import { AccessibilitySections } from "../../playground/accessibility-sections.tsx"
 import { inlineItemAccessibility } from "./inline-item.accessibility.tsx"
+import { InlineItemAsTrigger } from "./inline-item.as-trigger.example.tsx"
 import { DotRow, Due, NewTabLink, Reviewers, State } from "./inline-item-parts.specifications.tsx"
 
 function dotsOf(container: HTMLElement): ReadonlyArray<Element> {
@@ -106,5 +107,16 @@ describe("what the inline item accessibility tab states", () => {
     await userEvent.keyboard(key)
 
     expect(trigger.getAttribute("aria-expanded")).toBe("true")
+  })
+})
+
+describe("the inline item that opens a picker", () => {
+  it("names its choices", async () => {
+    const user = userEvent.setup()
+    render(<InlineItemAsTrigger />)
+
+    await user.click(screen.getByRole("button", { name: /^Change priority/ }))
+
+    expect(await screen.findByRole("group", { name: "Priority" })).toBeDefined()
   })
 })

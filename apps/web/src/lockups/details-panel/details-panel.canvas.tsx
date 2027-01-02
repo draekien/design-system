@@ -1,11 +1,13 @@
-import { Flag03Icon, Tick02Icon } from "@hugeicons/core-free-icons"
+import { Flag03Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { recordPriorities, sampleRecordDetails } from "@workspace/fixtures/record-details.ts"
 import type { FixtureState } from "@workspace/fixtures/state.ts"
 import { Card } from "@workspace/registry/components/card.tsx"
 import * as React from "react"
 import { InlineItem, InlineItemLabel, InlineItemMedia } from "@/components/inline-item.tsx"
+import { MenuRadioGroup, MenuRadioItem } from "@/components/menu.tsx"
 import { cn } from "@/lib/cn.ts"
+import { OpenMenu } from "../../item-docs/menu/menu-samples.tsx"
 import {
   Constellation,
   type ConstellationGroup,
@@ -18,7 +20,6 @@ import { ChipProfileCard, EntityChip } from "../shared/entity-people.tsx"
 import { cardSurface, previewCardSpecimen } from "../shared/lockup.styles.ts"
 import { PeopleGroup, PeopleList } from "../shared/people.tsx"
 import { ownerProfile } from "../shared/profile-people.ts"
-import { menuItem, menuSurface } from "../shared/table.styles.ts"
 import {
   DetailsError,
   DetailsLoading,
@@ -265,18 +266,15 @@ function panelDrawing(state: "loaded" | "partial" | "no-permission"): Drawing {
             depth: 2,
             note: "Priority's picker; the current value is ticked",
             specimen: (
-              <div className={menuSurface}>
-                {recordPriorities.map((option) => (
-                  <div key={option} className={cn(menuItem, "gap-related")}>
-                    <span className="flex size-4 items-center justify-center">
-                      {option === sampleRecordDetails.priority ? (
-                        <HugeiconsIcon icon={Tick02Icon} className="size-4" />
-                      ) : null}
-                    </span>
-                    {option}
-                  </div>
-                ))}
-              </div>
+              <OpenMenu label="Priority" triggerHidden>
+                <MenuRadioGroup value={sampleRecordDetails.priority} aria-label="Priority">
+                  {recordPriorities.map((option) => (
+                    <MenuRadioItem key={option} value={option}>
+                      {option}
+                    </MenuRadioItem>
+                  ))}
+                </MenuRadioGroup>
+              </OpenMenu>
             ),
           },
         ]

@@ -1,4 +1,3 @@
-import { Menu } from "@base-ui/react/menu"
 import type { useRender } from "@base-ui/react/use-render"
 import {
   LockIcon,
@@ -25,8 +24,10 @@ import {
   CardName,
   CardSubject,
 } from "@/components/card.tsx"
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/menu.tsx"
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components/preview-card.tsx"
 import { RelativeTime } from "@/components/relative-time.tsx"
+import { Separator } from "@/components/separator.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
 import { type ActionResult, ActionResultLine } from "../shared/action-result.tsx"
@@ -35,7 +36,6 @@ import { worstRecords } from "../shared/card.worst-cases.ts"
 import { ConsequenceDialog } from "../shared/consequence-dialog.tsx"
 import { ownerEntity, recordStatus } from "../shared/datasets.tsx"
 import { Note } from "../shared/note.tsx"
-import { menuDivider, menuItem, menuSurface } from "../shared/table.styles.ts"
 import { Bar, ErrorMessage, RetryLink } from "../shared/wireframe-parts.tsx"
 
 const loadingMedia =
@@ -330,38 +330,32 @@ function MoreActions({
 }) {
   const [open, setOpen] = React.useState(false)
   return (
-    <Menu.Root open={open} onOpenChange={setOpen}>
+    <Menu open={open} onOpenChange={setOpen}>
       <Tooltip disabled={open}>
         <TooltipTrigger
           render={
-            <Menu.Trigger aria-label="Show actions" render={<CardAction />}>
+            <MenuTrigger aria-label="Show actions" render={<CardAction />}>
               <HugeiconsIcon
                 icon={MoreVerticalIcon}
                 size={16}
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
-            </Menu.Trigger>
+            </MenuTrigger>
           }
         />
         <TooltipContent>Show actions</TooltipContent>
       </Tooltip>
-      <Menu.Portal>
-        <Menu.Positioner {...belowTrigger} className="z-popover">
-          <Menu.Popup className={menuSurface}>
-            {actions.map((action) => (
-              <Menu.Item key={action} className={menuItem}>
-                {action}
-              </Menu.Item>
-            ))}
-            <Menu.Separator className={menuDivider} />
-            <Menu.Item className={cn(menuItem, "text-destructive")} onClick={onDelete}>
-              Delete
-            </Menu.Item>
-          </Menu.Popup>
-        </Menu.Positioner>
-      </Menu.Portal>
-    </Menu.Root>
+      <MenuContent>
+        {actions.map((action) => (
+          <MenuItem key={action}>{action}</MenuItem>
+        ))}
+        <Separator />
+        <MenuItem color="destructive" onClick={onDelete}>
+          Delete
+        </MenuItem>
+      </MenuContent>
+    </Menu>
   )
 }
 

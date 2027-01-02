@@ -1,10 +1,17 @@
-import { Menu } from "@base-ui/react/menu"
-import { Tick02Icon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import * as React from "react"
 import { flushSync } from "react-dom"
 import { Button } from "@/components/button.tsx"
 import { Chip, ChipAction, ChipName, ChipSegment } from "@/components/chip.tsx"
+import {
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuItemLabel,
+  MenuItemMedia,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuTrigger,
+} from "@/components/menu.tsx"
 
 const operators = [
   { name: "includes any of", path: "M3 2.5V6a3 3 0 0 0 6 0V2.5" },
@@ -29,25 +36,6 @@ function OperatorSymbol({ path }: { path: string }) {
 }
 const labels = ["Security", "Audit", "Identity", "Compliance"] as const
 const initialValues = ["Security", "Audit"] as const
-
-const popup =
-  "flex w-48 flex-col gap-run rounded-lg border bg-background p-1 shadow-popover outline-hidden"
-const item =
-  "flex min-h-8 w-full cursor-default items-center gap-related rounded-sm px-2 text-left text-sm outline-hidden data-highlighted:bg-muted pointer-coarse:min-h-hit-coarse"
-
-function Tick({
-  indicator: Indicator,
-}: {
-  indicator: React.ComponentType<{ children: React.ReactNode }>
-}) {
-  return (
-    <span className="flex size-4 items-center justify-center">
-      <Indicator>
-        <HugeiconsIcon icon={Tick02Icon} className="size-4" />
-      </Indicator>
-    </span>
-  )
-}
 
 export function ChipFilter(): React.ReactElement {
   const [operator, setOperator] = React.useState<(typeof operators)[number]>(operators[0])
@@ -100,30 +88,29 @@ export function ChipFilter(): React.ReactElement {
       ) : (
         <Chip shape="badge" role="group" aria-label="Label filter">
           <ChipName>Label</ChipName>
-          <Menu.Root>
-            <Menu.Trigger render={<ChipSegment label={operator.name} />}>
+          <Menu>
+            <MenuTrigger render={<ChipSegment label={operator.name} />}>
               <OperatorSymbol path={operator.path} />
-            </Menu.Trigger>
-            <Menu.Portal>
-              <Menu.Positioner side="bottom" align="start" sideOffset={4} className="z-popover">
-                <Menu.Popup aria-label="Operator" className={popup}>
-                  <Menu.RadioGroup value={operator.name} onValueChange={handleOperatorChange}>
-                    {operators.map(({ name, path }) => (
-                      <Menu.RadioItem key={name} value={name} closeOnClick className={item}>
-                        <Tick indicator={Menu.RadioItemIndicator} />
-                        <span className="flex size-4 items-center justify-center text-muted-foreground">
-                          <OperatorSymbol path={path} />
-                        </span>
-                        {name}
-                      </Menu.RadioItem>
-                    ))}
-                  </Menu.RadioGroup>
-                </Menu.Popup>
-              </Menu.Positioner>
-            </Menu.Portal>
-          </Menu.Root>
-          <Menu.Root>
-            <Menu.Trigger render={<ChipSegment />}>
+            </MenuTrigger>
+            <MenuContent aria-label="Operator">
+              <MenuRadioGroup
+                aria-label="Operator"
+                value={operator.name}
+                onValueChange={handleOperatorChange}
+              >
+                {operators.map(({ name, path }) => (
+                  <MenuRadioItem key={name} value={name} closeOnClick>
+                    <MenuItemMedia className="text-muted-foreground [&_svg]:size-3.5">
+                      <OperatorSymbol path={path} />
+                    </MenuItemMedia>
+                    <MenuItemLabel>{name}</MenuItemLabel>
+                  </MenuRadioItem>
+                ))}
+              </MenuRadioGroup>
+            </MenuContent>
+          </Menu>
+          <Menu>
+            <MenuTrigger render={<ChipSegment />}>
               <ChipName>
                 {values.length === 1 ? (
                   values[0]
@@ -134,26 +121,19 @@ export function ChipFilter(): React.ReactElement {
                   </>
                 )}
               </ChipName>
-            </Menu.Trigger>
-            <Menu.Portal>
-              <Menu.Positioner side="bottom" align="start" sideOffset={4} className="z-popover">
-                <Menu.Popup aria-label="Labels" className={popup}>
-                  {labels.map((label) => (
-                    <Menu.CheckboxItem
-                      key={label}
-                      checked={values.includes(label)}
-                      onCheckedChange={(checked) => handleToggle(label, checked)}
-                      closeOnClick={false}
-                      className={item}
-                    >
-                      <Tick indicator={Menu.CheckboxItemIndicator} />
-                      {label}
-                    </Menu.CheckboxItem>
-                  ))}
-                </Menu.Popup>
-              </Menu.Positioner>
-            </Menu.Portal>
-          </Menu.Root>
+            </MenuTrigger>
+            <MenuContent aria-label="Labels">
+              {labels.map((label) => (
+                <MenuCheckboxItem
+                  key={label}
+                  checked={values.includes(label)}
+                  onCheckedChange={(checked) => handleToggle(label, checked)}
+                >
+                  {label}
+                </MenuCheckboxItem>
+              ))}
+            </MenuContent>
+          </Menu>
           <ChipAction label="Clear filter" onClick={handleClear} />
         </Chip>
       )}

@@ -9,6 +9,17 @@ const cases = [
   ["details panel", () => <DetailsPanel state="no-permission" />],
 ] as const
 
+describe("the priority picker", () => {
+  it("names its choices", async () => {
+    const user = userEvent.setup()
+    render(<DetailsPanel state="loaded" />)
+
+    await user.click(screen.getByRole("button", { name: /^Change priority/ }))
+
+    expect(await screen.findByRole("group", { name: "Priority" })).toBeDefined()
+  })
+})
+
 describe("the sentence saying who can change the priority", () => {
   it.each(cases)("draws the owner as a button, not a link, in the %s", (_, Sentence) => {
     render(<Sentence />)

@@ -1,4 +1,3 @@
-import { Menu } from "@base-ui/react/menu"
 import {
   AlertCircleIcon,
   ArrowDown01Icon,
@@ -9,9 +8,9 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { useLocation } from "@tanstack/react-router"
 import * as React from "react"
 import { Button, ButtonLabel, ButtonMedia } from "@/components/button.tsx"
+import { Menu, MenuContent, MenuLinkItem, MenuTrigger } from "@/components/menu.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { cn } from "@/lib/cn.ts"
-import { menuItem, menuSurface } from "../lockups/shared/table.styles.ts"
 import { markdownHref } from "../markdown/links.ts"
 import { type CopyStatus, useCopyStatus } from "./use-copy-status.ts"
 
@@ -106,13 +105,11 @@ function Actions({ href }: { href: string }): React.ReactElement {
           ))}
         </ButtonLabel>
       </Button>
-      <Menu.Root open={open} onOpenChange={setOpen}>
+      <Menu open={open} onOpenChange={setOpen}>
         <Tooltip disabled={open}>
           <TooltipTrigger
             render={
-              <Menu.Trigger
-                render={<Button variant="ghost" aria-label="More Markdown actions" />}
-              />
+              <MenuTrigger render={<Button variant="ghost" aria-label="More Markdown actions" />} />
             }
           >
             <ButtonMedia>
@@ -121,16 +118,10 @@ function Actions({ href }: { href: string }): React.ReactElement {
           </TooltipTrigger>
           <TooltipContent>More Markdown actions</TooltipContent>
         </Tooltip>
-        <Menu.Portal>
-          <Menu.Positioner side="bottom" align="end" sideOffset={4} className="z-popover">
-            <Menu.Popup className={menuSurface}>
-              <Menu.LinkItem href={href} closeOnClick className={menuItem}>
-                View Markdown
-              </Menu.LinkItem>
-            </Menu.Popup>
-          </Menu.Positioner>
-        </Menu.Portal>
-      </Menu.Root>
+        <MenuContent align="end">
+          <MenuLinkItem href={href}>View Markdown</MenuLinkItem>
+        </MenuContent>
+      </Menu>
       <p
         role="status"
         className={
