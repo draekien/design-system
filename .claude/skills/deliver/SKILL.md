@@ -1,13 +1,13 @@
 ---
 name: deliver
-description: "Delivers one issue or task from understanding to a merged, cleaned-up PR, pausing for approval before implementation (or, with --auto, only for decisions reserved for the user) and critiquing every UI change."
+description: "Delivers one issue or task from understanding to a merged, cleaned-up PR, pausing for approval before implementation (or, with --auto, only for decisions reserved for the user) and hardening and critiquing every UI change."
 argument-hint: "[--auto] [issue-number-or-task]"
 disable-model-invocation: true
 ---
 
 # Deliver
 
-Take one issue or task through Understand, Design, Implement, Critique, Performance, Simplify, Review, Prove, Babysit and Clean up, in that order. Each phase ends on its completion criterion; do not start the next phase until it holds.
+Take one issue or task through Understand, Design, Implement, Harden, Critique, Performance, Simplify, Review, Prove, Babysit and Clean up, in that order. Each phase ends on its completion criterion; do not start the next phase until it holds.
 
 Ask the user only at these points:
 
@@ -75,6 +75,26 @@ Done when:
 - the new test fails on the old code;
 - every changed registry item has its changelog entry.
 
+## Harden
+
+Run this phase for every change that alters what a surface renders. Skip it for a change with no visible effect, and state the skip in the PR's Checks.
+
+Run `/impeccable harden` on each changed surface. Do not run `/impeccable polish` when harden hands off to it; Critique comes next.
+
+Besides harden's own inputs, try each of these in the browser with the `playwright-cli` repository skill:
+
+- a label, an addon and a list longer than their space;
+- a child passed in each form the type accepts, such as one string and an array of strings;
+- a 320px window, and a coarse pointer;
+- dark theme and reduced motion;
+- keyboard then pointer on the same control, and closing what opened then opening it again.
+
+Record each result and screenshot each finding. Mark an input the surface cannot receive as not applicable, with the reason. Remove temporary harness code before Critique.
+
+Triage the findings; each fix gets a test that fails without it.
+
+Done when every input, harden's and these, has a result or a not-applicable reason, every finding is fixed or skipped with a reason, and the verification commands pass.
+
 ## Critique
 
 Run this phase for every change that alters what a surface renders: a component, lockup, experiment or docs page. Skip it for a change with no visible effect.
@@ -107,7 +127,7 @@ Done when every traced interaction shows no finding, the before and after counts
 
 ## Triage
 
-Performance, Simplify and Review each end in a triage of their findings. Every finding is either fixed, or skipped with a stated reason. Skip a finding when it:
+Harden, Performance, Simplify and Review each end in a triage of their findings. Every finding is either fixed, or skipped with a stated reason. Skip a finding when it:
 
 - needs a decision `AGENTS.md` reserves for the user, such as a published API change: offer it to the user as a follow-up, and apply it only after they agree;
 - contradicts a repository rule or the approved design;
@@ -151,7 +171,7 @@ Closes #<number>.
 <each kept trade-off and its cause>
 
 ## Checks
-<each verification command with its counts; what the captures compared; each trace's Paint, Layout and UpdateLayoutTree counts before and after>
+<each verification command with its counts; what harden found, and the inputs that were not applicable or untested; what the captures compared; each trace's Paint, Layout and UpdateLayoutTree counts before and after>
 ```
 
 Write the body to `.shots/body.md`. Attach one after capture for each surface and state whose rendering changed, referenced in the body by the same repository-root path passed to `--attach`, and run `gh` from the repository root:
@@ -170,7 +190,7 @@ Handle each event on the open PR as it arrives:
 
 - **CI fails**: read the job log, fix the cause on the branch, run the verification commands, and push.
 - **A review comment arrives**: fix it and reply with the commit, or reply with the reason for not changing it.
-- **The user asks for more work on this PR**: run Implement, Critique, Performance, Simplify, Review and Prove again on the same branch. Then update the PR title and body to cover all of the work.
+- **The user asks for more work on this PR**: run Implement through Prove again on the same branch. Then update the PR title and body to cover all of the work.
 
 After a push that changes what a surface renders, retake only that surface's captures. Save the current body with `gh pr view <number> --json body --jq .body > .shots/body.md`, replace the outdated image URLs with the new paths, and run `gh pr edit <number> --body-file .shots/body.md` with one `--attach` for each new capture.
 
