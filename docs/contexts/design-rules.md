@@ -18,6 +18,8 @@ Every part that holds content the consumer supplies is its own exported componen
 
 A component never depends on another component's part unless that component's container is rendered, as itself or through a `render` prop. `ButtonMedia` goes inside a `Button` or an element that renders one; a `Toggle` takes its own `ToggleMedia`. This is this design system's own decision.
 
+A behaviour that Base UI ships as a primitive is its own registry item. Another item may compose that item for its own context, and never implements the behaviour itself or documents it as its own. This is this design system's own decision.
+
 Every rule applies at every scale: the parts inside one component follow it as the components inside a lockup do, and every specimen, example and page on the docs site follows it as a lockup does. This is this design system's own decision.
 
 Ship a component's usage guidance in its registry item's `docs` field and on the GitHub Pages site.
