@@ -100,11 +100,12 @@ Implemented on `23b5766`. Each of the 12 uncaught violations now fails a check, 
 | Palette colour, colour literal, `text-center` in `Table` | `registry/components/arbitrary-values.test.ts` |
 | `useState` or `useEffect` in a registry component | `.biome/no-component-state.grit` |
 | Registry source or item stylesheet changed without a changelog entry | `scripts/check-changelogs.ts` |
-| Test file under `src/routes`, unregistered lockup, label ending in `…` | `apps/web/src/conventions.test.ts` |
+| Test file under `src/routes`, label ending in `…` | `apps/web/src/conventions.test.ts` |
+| Lockup directory not listed in `lockups.ts` | `apps/web/src/lockups/lockups.test.ts` |
 
 The unstable tests were timeouts at Vitest's 5000 ms default, reproduced under CPU load; `testTimeout` is now 30000 ms.
 
-The new checks have these gaps: the ellipsis test reads only literal text before a closing `Button`, `Trigger`, `Action` or `MenuItem` tag and skips `*.guidelines.tsx`; the changelog check skips `cn.ts`, `tokens` and `theme-presets`, and does not verify that the changelog edit is a new entry.
+The new checks have these gaps: the ellipsis test reads only literal text before a closing `Button`, `Trigger`, `Action` or `MenuItem` tag and skips `*.guidelines.tsx`; the changelog check skips `cn.ts`, `tokens` and `theme-presets`, does not see changes made only in `registry.json`, and does not verify that the changelog edit is a new entry. The changelog and lockup registration sentences therefore stay in their `AGENTS.md` files.
 
 ## Limits
 

@@ -15,8 +15,9 @@ const layoutUtility = /^(col|row|grid-cols|grid-rows|transition)-\[|^bg-\[linear
 const scaleUtility = /(?<![\w-])(z|duration|delay)-[1-9]|(?<![\w-])@?(max|min)-\[/g
 
 const paletteUtility =
-  /(?<![\w-])(text|bg|border|ring|fill|stroke|outline|shadow|from|via|to|divide|decoration|accent|caret|placeholder)-((slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}|white|black)(?![\w-])/g
-const colourLiteral = /#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{3,4})\b|\b(?:rgba?|hsla?|oklch|oklab)\(/gi
+  /(?<![\w-])(text|bg|border(?:-[trblxyse])?|ring-offset|inset-ring|inset-shadow|drop-shadow|ring|fill|stroke|outline|shadow|from|via|to|divide|decoration|accent|caret|placeholder)-((slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}|white|black)(?![\w-])/g
+const colourLiteral =
+  /(?<!href=["'])#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{3,4})\b|\b(?:rgba?|hsla?|oklch|oklab)\(/gi
 
 function untokenisedValues(source: string): ReadonlyArray<string> {
   return source.split("\n").flatMap((line, index) => [
@@ -40,6 +41,9 @@ describe("untokenisedValues", () => {
     "duration-150",
     "text-red-500",
     "dark:bg-white",
+    "border-t-red-500",
+    "ring-offset-white",
+    "inset-shadow-black",
     "#ff0000",
     "oklch(0.5 0.1 20)",
   ])("finds %s", (className) => {
@@ -58,7 +62,7 @@ describe("untokenisedValues", () => {
     "parts[0]",
     "text-muted-foreground",
     "bg-transparent",
-    "href=#section",
+    'href="#add"',
   ])("allows %s", (className) => {
     expect(untokenisedValues(`<span className="${className}" />`)).toEqual([])
   })

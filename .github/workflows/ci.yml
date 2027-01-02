@@ -16,6 +16,8 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      BASE_REF: ${{ github.base_ref || 'main' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -34,11 +36,7 @@ jobs:
           key: ${{ runner.os }}-node${{ steps.node.outputs.node-version }}-turbo-${{ github.job }}-${{ strategy.job-index }}-${{ github.sha }}
           restore-keys: ${{ runner.os }}-node${{ steps.node.outputs.node-version }}-turbo-${{ github.job }}-${{ strategy.job-index }}-
       - run: pnpm exec intent maintainer check --base "origin/$BASE_REF" --github-summary
-        env:
-          BASE_REF: ${{ github.base_ref || 'main' }}
       - run: pnpm check
-        env:
-          BASE_REF: ${{ github.base_ref || 'main' }}
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build

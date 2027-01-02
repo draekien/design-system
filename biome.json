@@ -53,7 +53,7 @@
             },
             "patterns": [
               {
-                "group": ["@radix-ui/*", "@radix-ui/**"],
+                "group": ["radix-ui", "radix-ui/**", "@radix-ui/*", "@radix-ui/**"],
                 "message": "This design system builds on Base UI only. Use the @base-ui/react primitive."
               }
             ]
@@ -245,7 +245,7 @@
                 },
                 "patterns": [
                   {
-                    "group": ["@radix-ui/*", "@radix-ui/**"],
+                    "group": ["radix-ui", "radix-ui/**", "@radix-ui/*", "@radix-ui/**"],
                     "message": "This design system builds on Base UI only. Use the @base-ui/react primitive."
                   },
                   {
@@ -281,7 +281,7 @@
                 },
                 "patterns": [
                   {
-                    "group": ["@radix-ui/*", "@radix-ui/**"],
+                    "group": ["radix-ui", "radix-ui/**", "@radix-ui/*", "@radix-ui/**"],
                     "message": "This design system builds on Base UI only. Use the @base-ui/react primitive."
                   },
                   {

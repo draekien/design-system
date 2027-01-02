@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process"
 import { readFileSync } from "node:fs"
 
 const dependencyFields = ["dependencies", "devDependencies", "optionalDependencies"] as const
-const exact = /^(workspace:\*|catalog:.*|\d+\.\d+\.\d+(-[\w.-]+)?)$/
+const exact = /^(workspace:\*|\d+\.\d+\.\d+(-[\w.-]+)?)$/
 
 const manifests = execFileSync(
   "git",
@@ -18,7 +18,7 @@ const failures = manifests.flatMap((file) => {
   > = JSON.parse(readFileSync(file, "utf8"))
   return dependencyFields.flatMap((field) =>
     Object.entries(manifest[field] ?? {}).flatMap(([name, version]) => [
-      ...(name.startsWith("@radix-ui/")
+      ...(name === "radix-ui" || name.startsWith("@radix-ui/")
         ? [`${file}: ${name} is a Radix package; build on @base-ui/react instead`]
         : []),
       ...(exact.test(version)
