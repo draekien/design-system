@@ -62,13 +62,16 @@ export const rankingRules: ReadonlyArray<string> = [
   "A row is selectable only when it draws a selection checkbox.",
 ]
 
+export const encodingRules: ReadonlyArray<string> = [
+  "A rule is encoded through component composition and Base UI, so the layout the rule forbids cannot be composed from the parts.",
+  "A component never depends on another component's part unless that component's container is rendered, as itself or through a render prop.",
+  "A behaviour that Base UI ships as a primitive is its own registry item. Another item may compose that item for its own context, and never implements the behaviour itself or documents it as its own.",
+]
+
 export const sourceRules: ReadonlyArray<string> = [
   "Linear is followed first. Primer, Carbon, Geist, Stripe Apps and Saga are consulted only where Linear has no answer.",
   "Every rule a component encodes cites its source; a rule with no source is marked as this design system's own decision.",
   "Hover cards may hold links, following Linear over Primer; every hover card still has a keyboard route.",
-  "A rule is encoded through component composition and Base UI, so the layout the rule forbids cannot be composed from the parts.",
-  "A component never depends on another component's part unless that component's container is rendered, as itself or through a render prop.",
-  "A behaviour that Base UI ships as a primitive is its own registry item. Another item may compose that item for its own context, and never implements the behaviour itself or documents it as its own.",
 ]
 
 export const generalRules: ReadonlyArray<string> = [

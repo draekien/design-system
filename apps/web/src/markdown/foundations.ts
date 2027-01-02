@@ -1,5 +1,6 @@
 import { lockups } from "../lockups/lockups.ts"
 import {
+  encodingRules,
   generalRules,
   rankingRules,
   ranks,
@@ -60,6 +61,8 @@ export function rules(): string {
       ])
     ),
     list(rankingRules),
+    "## Encoding a rule",
+    list(encodingRules),
     "## Where the rules come from",
     list(sourceRules),
     "## Rules for every surface",
