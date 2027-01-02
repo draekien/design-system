@@ -37,6 +37,8 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref || 'main' }}
       - run: pnpm check
+        env:
+          BASE_REF: ${{ github.base_ref || 'main' }}
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build

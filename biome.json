@@ -50,7 +50,13 @@
                 "allowImportNames": ["*"],
                 "message": "Import React as a namespace: import * as React from \"react\". Biome's noUnresolvedImports cannot resolve named React imports such as Suspense."
               }
-            }
+            },
+            "patterns": [
+              {
+                "group": ["@radix-ui/*", "@radix-ui/**"],
+                "message": "This design system builds on Base UI only. Use the @base-ui/react primitive."
+              }
+            ]
           }
         },
         "useComponentExportOnlyModules": "error",
@@ -167,6 +173,10 @@
       "includes": ["**/*.tsx"]
     },
     ".biome/catch-binding-unknown.grit",
+    {
+      "path": ".biome/no-component-state.grit",
+      "includes": ["**/registry/components/**/*.tsx", "!**/*.test.tsx"]
+    },
     ".biome/use-assert-never.grit",
     {
       "path": ".biome/no-direct-component-call.grit",
@@ -235,8 +245,52 @@
                 },
                 "patterns": [
                   {
+                    "group": ["@radix-ui/*", "@radix-ui/**"],
+                    "message": "This design system builds on Base UI only. Use the @base-ui/react primitive."
+                  },
+                  {
                     "group": ["@workspace/registry", "@workspace/registry/**"],
                     "message": "Inside registry/, import registry files as @/components/…, @/hooks/… or @/lib/…. shadcn add rewrites only @/ imports, so an @workspace/registry import breaks the installed file."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "registry/components/**",
+        "registry/hooks/**",
+        "registry/lib/**",
+        "!**/*.test.ts",
+        "!**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "react": {
+                    "allowImportNames": ["*"],
+                    "message": "Import React as a namespace: import * as React from \"react\". Biome's noUnresolvedImports cannot resolve named React imports such as Suspense."
+                  }
+                },
+                "patterns": [
+                  {
+                    "group": ["@radix-ui/*", "@radix-ui/**"],
+                    "message": "This design system builds on Base UI only. Use the @base-ui/react primitive."
+                  },
+                  {
+                    "group": ["@workspace/registry", "@workspace/registry/**"],
+                    "message": "Inside registry/, import registry files as @/components/…, @/hooks/… or @/lib/…. shadcn add rewrites only @/ imports, so an @workspace/registry import breaks the installed file."
+                  },
+                  {
+                    "group": [".", "..", "./**", "../**"],
+                    "message": "Import registry files as @/components/…, @/hooks/… or @/lib/…. shadcn add rewrites only @/ imports, so a relative import breaks the installed file."
                   }
                 ]
               }

@@ -14,12 +14,18 @@ const bracketUtility = /(?<![\w-])[\w-]+-\[[^\]]*\](?!:)/g
 const layoutUtility = /^(col|row|grid-cols|grid-rows|transition)-\[|^bg-\[linear-gradient\(/
 const scaleUtility = /(?<![\w-])(z|duration|delay)-[1-9]|(?<![\w-])@?(max|min)-\[/g
 
+const paletteUtility =
+  /(?<![\w-])(text|bg|border|ring|fill|stroke|outline|shadow|from|via|to|divide|decoration|accent|caret|placeholder)-((slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}|white|black)(?![\w-])/g
+const colourLiteral = /#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{3,4})\b|\b(?:rgba?|hsla?|oklch|oklab)\(/gi
+
 function untokenisedValues(source: string): ReadonlyArray<string> {
   return source.split("\n").flatMap((line, index) => [
     ...Array.from(line.matchAll(bracketUtility), ([utility]) => utility)
       .filter((utility) => !layoutUtility.test(utility))
       .map((utility) => `${index + 1}: ${utility}`),
-    ...Array.from(line.matchAll(scaleUtility), ([utility]) => `${index + 1}: ${utility}`),
+    ...[scaleUtility, paletteUtility, colourLiteral].flatMap((pattern) =>
+      Array.from(line.matchAll(pattern), ([value]) => `${index + 1}: ${value}`)
+    ),
   ])
 }
 
@@ -32,6 +38,10 @@ describe("untokenisedValues", () => {
     "-mt-[1px]",
     "z-50",
     "duration-150",
+    "text-red-500",
+    "dark:bg-white",
+    "#ff0000",
+    "oklch(0.5 0.1 20)",
   ])("finds %s", (className) => {
     expect(untokenisedValues(`<span className="${className}" />`)).toHaveLength(1)
   })
@@ -46,12 +56,21 @@ describe("untokenisedValues", () => {
     "duration-0",
     "min-w-(--meter-value-min)",
     "parts[0]",
+    "text-muted-foreground",
+    "bg-transparent",
+    "href=#section",
   ])("allows %s", (className) => {
     expect(untokenisedValues(`<span className="${className}" />`)).toEqual([])
   })
 })
 
 describe("registry source", () => {
+  it("centres no text in a table or its states", () => {
+    expect(readFileSync(join(packageDir, "components/table.tsx"), "utf8")).not.toMatch(
+      /(?<![\w-])text-center(?![\w-])|textAlign:\s*["']center/
+    )
+  })
+
   it.each(sources)("%s takes its values from tokens", (path) => {
     expect(untokenisedValues(readFileSync(join(packageDir, path), "utf8"))).toEqual([])
   })

@@ -3,6 +3,8 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { parse } from "@babel/parser"
 
 const directive = /^(\/|\s*biome-ignore|\s*@ts-)/
+const suppressedDependencies =
+  /biome-ignore(-all|-start)?\s+lint(\/correctness(\/useExhaustiveDependencies)?)?\s*:/
 const scopeRoots = ["apps/", "packages/", "registry/"]
 const ignoredDirs = new Set(["node_modules", "dist", ".output", ".nitro", ".tanstack", ".turbo"])
 const generated = /(^|\/)[^/]*\.gen\.tsx?$/
@@ -46,14 +48,15 @@ const files = (requested.length > 0 ? requested : listFiles())
   .map((file) => file.replaceAll("\\", "/"))
   .filter(inScope)
 
+const allComments = (file: string, source: string) =>
+  parse(source, {
+    sourceType: "module",
+    errorRecovery: true,
+    plugins: file.endsWith(".tsx") ? ["typescript", "jsx"] : ["typescript"],
+  }).comments ?? []
+
 const lineComments = (file: string, source: string) =>
-  (
-    parse(source, {
-      sourceType: "module",
-      errorRecovery: true,
-      plugins: file.endsWith(".tsx") ? ["typescript", "jsx"] : ["typescript"],
-    }).comments ?? []
-  ).flatMap(({ type, value, start, end, loc }) =>
+  allComments(file, source).flatMap(({ type, value, start, end, loc }) =>
     type === "CommentLine" && !directive.test(value) && start != null && end != null && loc
       ? [{ start, end, line: loc.start.line, column: loc.start.column }]
       : []
@@ -70,9 +73,17 @@ const removeComment = (source: string, start: number, end: number) => {
 }
 
 let violations = 0
+let suppressions = 0
 
 for (const file of files) {
   const source = readFileSync(file, "utf8")
+  for (const { value, loc } of allComments(file, source)) {
+    if (!suppressedDependencies.test(value)) continue
+    suppressions += 1
+    console.log(
+      `${file}:${loc?.start.line} suppresses useExhaustiveDependencies; fix the dependency list instead`
+    )
+  }
   const comments = lineComments(file, source)
   if (comments.length === 0) continue
   violations += comments.length
@@ -93,6 +104,8 @@ for (const file of files) {
     )
   }
 }
+
+if (suppressions > 0) process.exitCode = 1
 
 if (!fix && violations > 0) {
   console.error(`\n${violations} line comment(s). Run \`pnpm lint:comments --fix\` to remove them.`)

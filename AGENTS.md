@@ -22,7 +22,7 @@ It is not affiliated with any employer.
 
 ## Constraints
 
-Build on Base UI primitives only; never add or import Radix (`@radix-ui/*`).
+Build on Base UI primitives only.
 
 ## Decisions
 
@@ -89,10 +89,7 @@ Before editing files for a substantial task:
 - Run tasks from the repo root: `pnpm build`, `pnpm check`, `pnpm typecheck`, `pnpm test`, `pnpm dev`.
 - Run `pnpm typecheck`, never a global `tsc`.
 - Use `pnpm exec` and `pnpm dlx`, never `npx`.
-- Dependency versions are exact. Never use `^`, `~` or `latest`.
-- Never suppress `useExhaustiveDependencies`; fix the dependency list.
 - Write comments only to document a public API surface.
-- `pnpm check` and the pre-commit hook fail on every `//` comment except `///`, `biome-ignore` and `@ts-` directives; `pnpm lint:comments --fix` deletes them.
 - Path-scoped TypeScript and React rules live in `.claude/rules/` and load for matching files; do not restate them here.
 
 ## Where files go
