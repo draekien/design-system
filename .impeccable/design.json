@@ -303,7 +303,7 @@
     {
       "name": "Menu",
       "kind": "custom",
-      "description": "Actions or choices opened by a button: a Sheet surface 12rem to 20rem wide with one-line 32px items, Quiet Grey highlight, end ticks, group headers and submenus; its surface unfurls open and closed, and the items fade at an edge with more beyond it.",
+      "description": "Actions or choices opened by a button: a Sheet surface 12rem to 20rem wide with one-line 32px items, Quiet Grey highlight, end ticks, group headers and submenus; its surface unfurls open and closed, the items fade at an edge with more beyond it, and it opens scrolled to a checked radio item.",
       "html": "<div class=\"ds-menu\" role=\"menu\"><div role=\"menuitem\">Duplicate</div><div role=\"menuitem\">Archive</div></div>",
       "css": ".ds-menu { display: flex; flex-direction: column; min-width: 12rem; max-width: 20rem; max-height: 24rem; padding: 4px; overflow-y: auto; border-radius: var(--radius); background: var(--popover); color: var(--popover-foreground); box-shadow: inset 0 0 0 1px var(--border), var(--shadow-popover); font: 400 0.875rem/1.25rem \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-menu [role=menuitem] { min-height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: calc(var(--radius) * 0.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-menu [role=menuitem]:hover { background: var(--muted); }"
     },

@@ -6,6 +6,42 @@ import { cn } from "@/lib/cn"
 
 const DepthContext = React.createContext(0)
 
+function openAtCheckedChoice(list: HTMLDivElement | null): (() => void) | undefined {
+  const popup = list?.parentElement
+  if (!(list && popup)) {
+    return undefined
+  }
+  let frame = 0
+  const stop = () => {
+    cancelAnimationFrame(frame)
+    popup.removeEventListener("keydown", stop)
+    popup.removeEventListener("pointermove", stop)
+    popup.removeEventListener("focusin", showNextFrame)
+  }
+  const show = () => {
+    const choice = list.querySelector<HTMLElement>('[role="menuitemradio"][aria-checked="true"]')
+    if (!choice) {
+      stop()
+      return
+    }
+    list.scrollTop = choice.offsetTop - (list.clientHeight - choice.offsetHeight) / 2
+    if (popup.contains(popup.ownerDocument.activeElement)) {
+      stop()
+      choice.focus({ preventScroll: true })
+    } else {
+      popup.addEventListener("focusin", showNextFrame)
+    }
+  }
+  const showNextFrame = () => {
+    popup.removeEventListener("focusin", showNextFrame)
+    frame = requestAnimationFrame(show)
+  }
+  popup.addEventListener("keydown", stop)
+  popup.addEventListener("pointermove", stop)
+  frame = requestAnimationFrame(showNextFrame)
+  return stop
+}
+
 function lastClosedSibling(popup: HTMLElement): HTMLElement | undefined {
   const closing = popup.ownerDocument.querySelectorAll<HTMLElement>(
     `[data-slot="menu-content"][data-submenu="${popup.dataset.submenu}"][data-ending-style]`
@@ -59,7 +95,8 @@ function slideFromClosingSubmenu(node: HTMLSpanElement | null): (() => void) | u
 
 /**
  * A list of actions or choices, opened by pressing its `MenuTrigger`. Controls that stay on screen
- * are not a menu. Draw a line between two sets of items with `Separator`.
+ * are not a menu. Draw a line between two sets of items with `Separator`. A menu with a checked
+ * `MenuRadioItem` opens scrolled to it, with that item highlighted.
  */
 export function Menu<Payload>(props: BaseMenu.Root.Props<Payload>): React.ReactElement {
   return (
@@ -156,7 +193,7 @@ export function MenuContent({
             data-slot="menu-surface"
             className={surfaceClass}
           />
-          <div data-slot="menu-list" className={listClass}>
+          <div ref={openAtCheckedChoice} data-slot="menu-list" className={listClass}>
             {children}
           </div>
         </BaseMenu.Popup>
@@ -350,7 +387,10 @@ export type MenuRadioItemProps = Omit<BaseMenu.RadioItem.Props, "className" | "c
   className?: string | undefined
 }
 
-/** One choice in a `MenuRadioGroup`. Pressing it leaves the menu open. */
+/**
+ * One choice in a `MenuRadioGroup`. Pressing it leaves the menu open. When choosing one value
+ * finishes the task, such as a priority, pass `closeOnClick`.
+ */
 export function MenuRadioItem({
   className,
   children,

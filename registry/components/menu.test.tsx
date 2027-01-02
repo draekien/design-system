@@ -141,11 +141,101 @@ describe("Menu", () => {
     render(<Actions />)
 
     await open()
-    ;(await screen.findByRole("menuitem", { name: "Move to" })).focus()
-    await userEvent.keyboard("{ArrowRight}")
+    const checked = screen.getByRole("menuitemradio", { name: "Newest" })
+    await waitFor(() => expect(document.activeElement).toBe(checked))
+    await userEvent.keyboard("{End}{ArrowRight}")
     expect(await screen.findByRole("menuitem", { name: "Backlog" })).toBeTruthy()
 
     await userEvent.keyboard("{ArrowLeft}")
     await waitFor(() => expect(screen.queryByRole("menuitem", { name: "Backlog" })).toBeNull())
+  })
+})
+
+function Priorities(): React.ReactElement {
+  return (
+    <Menu>
+      <MenuTrigger>Priority</MenuTrigger>
+      <MenuContent>
+        <MenuRadioGroup aria-label="Priority" defaultValue="medium">
+          <MenuRadioItem value="high">High</MenuRadioItem>
+          <MenuRadioItem value="medium">Medium</MenuRadioItem>
+          <MenuRadioItem value="low">Low</MenuRadioItem>
+        </MenuRadioGroup>
+      </MenuContent>
+    </Menu>
+  )
+}
+
+const choice = (name: string) => screen.getByRole("menuitemradio", { name })
+
+describe("Menu with a checked choice", () => {
+  it.each(["pointer", "Enter", "ArrowUp"])(
+    "opens at it by %s, and arrows go on from there",
+    async (by) => {
+      render(<Priorities />)
+      const trigger = screen.getByRole("button", { name: "Priority" })
+
+      if (by === "pointer") {
+        await userEvent.click(trigger)
+      } else {
+        trigger.focus()
+        await userEvent.keyboard(`{${by}}`)
+      }
+
+      await waitFor(() => expect(document.activeElement).toBe(choice("Medium")))
+      await userEvent.keyboard("{ArrowDown}")
+      await waitFor(() => expect(document.activeElement).toBe(choice("Low")))
+    }
+  )
+
+  it("opens a submenu at it", async () => {
+    render(
+      <Menu>
+        <MenuTrigger>Actions</MenuTrigger>
+        <MenuContent>
+          <MenuSubmenu>
+            <MenuSubmenuTrigger>Sort by</MenuSubmenuTrigger>
+            <MenuContent>
+              <MenuRadioGroup aria-label="Sort by" defaultValue="oldest">
+                <MenuRadioItem value="newest">Newest</MenuRadioItem>
+                <MenuRadioItem value="oldest">Oldest</MenuRadioItem>
+              </MenuRadioGroup>
+            </MenuContent>
+          </MenuSubmenu>
+        </MenuContent>
+      </Menu>
+    )
+
+    await open()
+    await userEvent.keyboard("{ArrowDown}{ArrowRight}")
+
+    await waitFor(() => expect(document.activeElement).toBe(choice("Oldest")))
+  })
+
+  it("keeps it for the arrow keys after a submenu opens by hover", async () => {
+    render(
+      <Menu>
+        <MenuTrigger>Actions</MenuTrigger>
+        <MenuContent>
+          <MenuSubmenu>
+            <MenuSubmenuTrigger>Sort by</MenuSubmenuTrigger>
+            <MenuContent>
+              <MenuRadioGroup aria-label="Sort by" defaultValue="oldest">
+                <MenuRadioItem value="newest">Newest</MenuRadioItem>
+                <MenuRadioItem value="oldest">Oldest</MenuRadioItem>
+              </MenuRadioGroup>
+            </MenuContent>
+          </MenuSubmenu>
+        </MenuContent>
+      </Menu>
+    )
+
+    await open()
+    await userEvent.hover(screen.getByRole("menuitem", { name: "Sort by" }))
+    await screen.findByRole("menuitemradio", { name: "Oldest" })
+    await new Promise((resolve) => setTimeout(resolve, 100))
+    await userEvent.keyboard("{ArrowRight}")
+
+    await waitFor(() => expect(document.activeElement).toBe(choice("Oldest")))
   })
 })
