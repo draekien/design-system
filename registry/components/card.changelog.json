@@ -1,6 +1,11 @@
 [
   {
     "date": "2027-01-02",
+    "types": ["changed:docs"],
+    "description": "CardMedia and CardDescription carry lint suppression comments with their reasons. Behaviour is unchanged."
+  },
+  {
+    "date": "2027-01-02",
     "types": ["changed:visual"],
     "description": "Controls that are not links no longer set the pointer cursor; the Getting started page gives the CSS that restores it."
   },

@@ -3,6 +3,8 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { parse } from "@babel/parser"
 
 const directive = /^(\/|\s*biome-ignore|\s*@ts-)/
+const suppressedDependencies =
+  /biome-ignore(-all|-start)?\s+([^:]*\blint\/correctness\/useExhaustiveDependencies\b|lint(\/correctness)?\s*:)/
 const scopeRoots = ["apps/", "packages/", "registry/"]
 const ignoredDirs = new Set(["node_modules", "dist", ".output", ".nitro", ".tanstack", ".turbo"])
 const generated = /(^|\/)[^/]*\.gen\.tsx?$/
@@ -46,14 +48,15 @@ const files = (requested.length > 0 ? requested : listFiles())
   .map((file) => file.replaceAll("\\", "/"))
   .filter(inScope)
 
-const lineComments = (file: string, source: string) =>
-  (
-    parse(source, {
-      sourceType: "module",
-      errorRecovery: true,
-      plugins: file.endsWith(".tsx") ? ["typescript", "jsx"] : ["typescript"],
-    }).comments ?? []
-  ).flatMap(({ type, value, start, end, loc }) =>
+const allComments = (file: string, source: string) =>
+  parse(source, {
+    sourceType: "module",
+    errorRecovery: true,
+    plugins: file.endsWith(".tsx") ? ["typescript", "jsx"] : ["typescript"],
+  }).comments ?? []
+
+const lineComments = (comments: ReturnType<typeof allComments>) =>
+  comments.flatMap(({ type, value, start, end, loc }) =>
     type === "CommentLine" && !directive.test(value) && start != null && end != null && loc
       ? [{ start, end, line: loc.start.line, column: loc.start.column }]
       : []
@@ -73,7 +76,15 @@ let violations = 0
 
 for (const file of files) {
   const source = readFileSync(file, "utf8")
-  const comments = lineComments(file, source)
+  const parsed = allComments(file, source)
+  for (const { value, loc } of parsed) {
+    if (!suppressedDependencies.test(value)) continue
+    process.exitCode = 1
+    console.log(
+      `${file}:${loc?.start.line} suppresses useExhaustiveDependencies; fix the dependency list instead`
+    )
+  }
+  const comments = lineComments(parsed)
   if (comments.length === 0) continue
   violations += comments.length
 

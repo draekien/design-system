@@ -16,4 +16,4 @@
 - Type every API table with `ApiTable`, so `pnpm typecheck` fails when a part's props change.
 - An experiment page shows its rules and loads its canvas through `canvas-frame.tsx`; `view` selects lockup or constellation.
 - Routes live in `apps/web/src/routes`. `routeTree.gen.ts` is generated; never edit it.
-- Test files sit beside their source. Never put one under `src/routes/` except inside a `-`-prefixed folder.
+- Test files sit beside their source.

@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import { requireRegistryItem } from "../playground/registry-items.ts"
 import { lockups, recordListLockup, usedIn } from "./lockups.ts"
@@ -30,5 +31,15 @@ describe("usedIn", () => {
 
   it("names no lockup for an item no lockup is built from", () => {
     expect(usedIn(requireRegistryItem("cn"))).toEqual([])
+  })
+})
+
+describe("lockups", () => {
+  it("lists every lockup directory", () => {
+    const directories = readdirSync(import.meta.dirname, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && entry.name !== "shared")
+      .map((entry) => entry.name)
+
+    expect(new Set(lockups.map(({ name }) => name))).toEqual(new Set(directories))
   })
 })

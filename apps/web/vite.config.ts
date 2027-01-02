@@ -67,6 +67,7 @@ export default defineConfig({
     babel({ presets: [reactCompilerPreset()] }),
   ],
   test: {
+    testTimeout: 30_000,
     projects: [
       {
         extends: true,

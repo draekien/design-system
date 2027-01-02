@@ -1,0 +1,10 @@
+language js
+
+JsCallExpression(callee = $callee) as $call where {
+    $callee <: r"(?:React[.])?use(?:State|Reducer|Effect|LayoutEffect|InsertionEffect|SyncExternalStore|Optimistic|ActionState|Transition|ImperativeHandle)",
+    register_diagnostic(
+        span = $call,
+        message = "Registry components hold no state or effects (ADR 0008): move the behaviour into a hook in registry/hooks and let the consumer wire it to the component.",
+        severity = "error"
+    )
+}

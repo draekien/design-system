@@ -472,6 +472,7 @@ function GeneratedCover({
  * under reduced motion.
  */
 export function CardMedia(props: CardMediaProps): React.ReactElement {
+  // biome-ignore lint/plugin/no-component-state: ADR 0008 exception, the part draws its own image failure
   const [failedSrc, setFailedSrc] = React.useState<string | null>(null)
   if (props.kind === "generated") {
     const { kind, icon, ...attrs } = props
@@ -588,6 +589,7 @@ function DescriptionWithMore({
   ...props
 }: CardDescriptionProps): React.ReactElement {
   useRefuseInHoverCard("CardDescription's more")
+  // biome-ignore lint/plugin/no-component-state: predates the rule, the part owns whether its popover is open
   const [open, setOpen] = React.useState(false)
   const nameId = React.use(NameIdContext)
   const description = useRender({

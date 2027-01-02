@@ -23,6 +23,13 @@
         "!**/dist/**"
       ]
     },
+    "//#lint:manifests": {
+      "inputs": ["**/package.json", "scripts/check-manifests.ts", "!**/node_modules/**"]
+    },
+    "//#lint:changelogs": {
+      "env": ["BASE_REF"],
+      "cache": false
+    },
     "typecheck": {
       "dependsOn": ["^typecheck"]
     },

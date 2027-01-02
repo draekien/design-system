@@ -8,12 +8,14 @@
   },
   "scripts": {
     "build": "turbo run build",
-    "check": "turbo run check lint:comments lint:biome",
+    "check": "turbo run check lint:comments lint:biome lint:manifests lint:changelogs",
     "lint:comments": "node scripts/check-comments.ts",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "dev": "turbo run dev",
-    "lint:biome": "biome check"
+    "lint:biome": "biome check",
+    "lint:manifests": "node scripts/check-manifests.ts",
+    "lint:changelogs": "node scripts/check-changelogs.ts"
   },
   "intent": {
     "skills": [
