@@ -78,11 +78,13 @@ describe("what the menu accessibility tab states", () => {
     )
   })
 
-  it("keeps the menu open while a choice changes", async () => {
+  it("opens on the checked choice, and stays open while a choice changes", async () => {
     render(<MenuViewOptions />)
 
     await openWith("{Enter}")
-    await userEvent.keyboard(" ")
+    const checked = screen.getByRole("menuitemradio", { name: "Due date" })
+    await waitFor(() => expect(document.activeElement).toBe(checked))
+    await userEvent.keyboard("{Home} ")
 
     expect(screen.getByRole("menuitemcheckbox", { name: "ID" }).ariaChecked).toBe("false")
     expect(screen.getByRole("menu")).toBeTruthy()

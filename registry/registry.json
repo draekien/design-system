@@ -1068,7 +1068,7 @@
       },
       "docs": "Install tokens first. Replaces shadcn/ui's DropdownMenu. Pass your button to MenuTrigger through render, and divide sets of items with Separator. Playground: https://design-system.wpei.me/playground/components/menu",
       "meta": {
-        "critiqued": "2027-01-02"
+        "critiqued": "2027-01-03"
       }
     },
     {
@@ -1293,7 +1293,7 @@
       },
       "docs": "Install tokens first. Put the link in CardName as a CardLink. Put every button or link in CardAside; CardFooter throws on one. Pass CardMedia on every card in a run or none. On a person card with no cover picture, pass CardMedia kind=\"generated\" with the Avatar's seed. Use layout bullets, with an icon on each CardFact, or labelled on CardFacts. Name an icon-only CardAction with aria-label and a tooltip. Playground: https://design-system.wpei.me/playground/components/card",
       "meta": {
-        "critiqued": "2026-12-20"
+        "critiqued": "2027-01-03"
       }
     },
     {

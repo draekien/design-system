@@ -128,6 +128,7 @@ export const menuAccessibility: Accessibility = {
       { keys: "Esc", action: "Close the menu or submenu that has focus" },
     ],
     notes: [
+      "A menu with a checked radio item opens on that item.",
       "A checkbox or radio item leaves the menu open; an action or a link closes it.",
       "A key shown in an item is not bound by the menu.",
       "A letter bound as a shortcut runs its item instead of moving to one.",

@@ -1,5 +1,10 @@
 [
   {
+    "date": "2027-01-03",
+    "types": ["changed:behaviour"],
+    "description": "A menu with a checked radio item opens scrolled to it, with that item highlighted, in place of its first item. The MenuRadioItem JSDoc says when to pass closeOnClick."
+  },
+  {
     "date": "2027-01-02",
     "types": ["added:api"],
     "description": "Added Menu, a list of actions or choices opened by a button, with groups, header labels, ticked and chosen items, links and submenus."

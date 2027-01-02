@@ -188,7 +188,7 @@ export function CardAction({
       {
         type,
         className: cn(
-          "relative inline-flex h-hit-min min-w-hit-min shrink-0 items-center justify-center rounded-sm px-1.5 font-medium text-muted-foreground text-xs hover:bg-state-active hover:text-foreground has-[>svg:only-child]:px-0 [&>svg]:size-4",
+          "relative inline-flex h-hit-min min-w-hit-min shrink-0 items-center justify-center rounded-sm px-1.5 font-medium text-muted-foreground text-xs hover:bg-state-active hover:text-foreground aria-expanded:bg-state-active aria-expanded:text-foreground has-[>svg:only-child]:px-0 [&>svg]:size-4",
           "focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
           "pointer-coarse:after:absolute pointer-coarse:after:-inset-hit-outset",
           className

@@ -306,12 +306,24 @@ export function RecordCardStates({ state }: { state: FixtureState }): React.Reac
   )
 }
 
-function IconAction({ label, icon }: { label: string; icon: typeof PinIcon }) {
+type RecordAction = "Edit" | "Share" | "Pin" | "Duplicate" | "Archive"
+
+type ActionHandlers = { onRun: (action: RecordAction) => void; onDelete: () => void }
+
+function IconAction({
+  label,
+  icon,
+  onClick,
+}: {
+  label: string
+  icon: typeof PinIcon
+  onClick: () => void
+}) {
   return (
     <Tooltip>
       <TooltipTrigger
         render={
-          <CardAction aria-label={label}>
+          <CardAction aria-label={label} onClick={onClick}>
             <HugeiconsIcon icon={icon} size={16} strokeWidth={1.75} aria-hidden="true" />
           </CardAction>
         }
@@ -323,11 +335,9 @@ function IconAction({ label, icon }: { label: string; icon: typeof PinIcon }) {
 
 function MoreActions({
   actions,
+  onRun,
   onDelete,
-}: {
-  actions: ReadonlyArray<string>
-  onDelete: () => void
-}) {
+}: ActionHandlers & { actions: ReadonlyArray<RecordAction> }) {
   const [open, setOpen] = React.useState(false)
   return (
     <Menu open={open} onOpenChange={setOpen}>
@@ -348,7 +358,9 @@ function MoreActions({
       </Tooltip>
       <MenuContent>
         {actions.map((action) => (
-          <MenuItem key={action}>{action}</MenuItem>
+          <MenuItem key={action} onClick={() => onRun(action)}>
+            {action}
+          </MenuItem>
         ))}
         <Separator />
         <MenuItem color="destructive" onClick={onDelete}>
@@ -379,6 +391,26 @@ function AsideText({ children, detail }: { children: string; detail: string }) {
 
 const asideRecord = firstWorstRecord()
 
+const actionResults: Readonly<Record<RecordAction, ActionResult>> = {
+  Edit: { kind: "final", message: `Editing ${asideRecord.id}` },
+  Share: { kind: "final", message: `Shared ${asideRecord.id}` },
+  Pin: {
+    kind: "undoable",
+    message: `Pinned ${asideRecord.id}`,
+    undone: `Unpinned ${asideRecord.id}`,
+  },
+  Duplicate: {
+    kind: "undoable",
+    message: `Duplicated ${asideRecord.id}`,
+    undone: `Removed the duplicate of ${asideRecord.id}`,
+  },
+  Archive: {
+    kind: "undoable",
+    message: `Archived ${asideRecord.id}`,
+    undone: `Restored ${asideRecord.id}`,
+  },
+}
+
 function firstWorstRecord() {
   const found = worstRecords[0]
   if (found === undefined) {
@@ -392,33 +424,41 @@ type AsideSpecimenData = {
   media: React.ComponentProps<typeof CardMedia>
 } & (
   | { kind: "static"; aside: React.ReactElement }
-  | { kind: "deletable"; aside: (onDelete: () => void) => React.ReactElement }
+  | { kind: "actionable"; aside: (handlers: ActionHandlers) => React.ReactElement }
 )
 
 const asideSpecimens: ReadonlyArray<AsideSpecimenData> = [
   {
     label: "One text action",
-    kind: "static",
+    kind: "actionable",
     media: { kind: "picture", src: `${pictureBase}rec-104.svg` },
-    aside: <CardAside actions={<CardAction>Edit</CardAction>} />,
+    aside: ({ onRun }) => (
+      <CardAside actions={<CardAction onClick={() => onRun("Edit")}>Edit</CardAction>} />
+    ),
   },
   {
     label: "One icon action",
-    kind: "static",
+    kind: "actionable",
     media: { kind: "picture", src: `${pictureBase}panorama.svg` },
-    aside: <CardAside actions={<IconAction label="Pin" icon={PinIcon} />} />,
+    aside: ({ onRun }) => (
+      <CardAside actions={<IconAction label="Pin" icon={PinIcon} onClick={() => onRun("Pin")} />} />
+    ),
   },
   {
     label: "Two actions, then a menu holding the rest",
-    kind: "deletable",
+    kind: "actionable",
     media: { kind: "picture", src: `${pictureBase}portrait.svg` },
-    aside: (onDelete) => (
+    aside: (handlers) => (
       <CardAside
         actions={
           <>
-            <IconAction label="Edit" icon={PencilEdit01Icon} />
-            <IconAction label="Share" icon={Share08Icon} />
-            <MoreActions actions={["Duplicate", "Pin", "Archive"]} onDelete={onDelete} />
+            <IconAction
+              label="Edit"
+              icon={PencilEdit01Icon}
+              onClick={() => handlers.onRun("Edit")}
+            />
+            <IconAction label="Share" icon={Share08Icon} onClick={() => handlers.onRun("Share")} />
+            <MoreActions actions={["Duplicate", "Pin", "Archive"]} {...handlers} />
           </>
         }
       />
@@ -459,10 +499,10 @@ const asideSpecimens: ReadonlyArray<AsideSpecimenData> = [
   },
   {
     label: "Text and a menu",
-    kind: "deletable",
+    kind: "actionable",
     media: { kind: "missing", reason: "Hidden" },
-    aside: (onDelete) => (
-      <CardAside actions={<MoreActions actions={["Edit", "Share"]} onDelete={onDelete} />}>
+    aside: (handlers) => (
+      <CardAside actions={<MoreActions actions={["Edit", "Share"]} {...handlers} />}>
         <AsideText detail="Not shared with anyone yet.">Draft</AsideText>
       </CardAside>
     ),
@@ -484,14 +524,17 @@ function AsideSpecimen({ specimen, media }: { specimen: AsideSpecimenData; media
           </CardName>
           <CardDescription>{asideRecord.team}</CardDescription>
         </CardSubject>
-        {specimen.kind === "deletable"
-          ? specimen.aside(() => setIsDeleteOpen(true))
+        {specimen.kind === "actionable"
+          ? specimen.aside({
+              onRun: (action) => setResult(actionResults[action]),
+              onDelete: () => setIsDeleteOpen(true),
+            })
           : specimen.aside}
         <CardFacts>
           <CardFact label="Status">{recordStatus(asideRecord)}</CardFact>
         </CardFacts>
       </Card>
-      {specimen.kind === "deletable" ? (
+      {specimen.kind === "actionable" ? (
         <>
           <ActionResultLine
             result={result}

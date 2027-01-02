@@ -31,3 +31,41 @@ describe("RecordCardStates", () => {
     await waitFor(() => expect(document.activeElement).toBe(trigger))
   })
 })
+
+describe("the record card's other actions", () => {
+  it.each([
+    ["Duplicate", "Duplicated REC-100004231", "Removed the duplicate of REC-100004231"],
+    ["Pin", "Pinned REC-100004231", "Unpinned REC-100004231"],
+    ["Archive", "Archived REC-100004231", "Restored REC-100004231"],
+  ])("states what %s did on its card and undoes it", async (action, done, undone) => {
+    const user = userEvent.setup()
+    render(<RecordCardStates state="loaded" />)
+    const [trigger] = screen.getAllByRole("button", { name: "Show actions" })
+    if (trigger === undefined) {
+      throw new Error("No actions menu.")
+    }
+
+    await user.click(trigger)
+    await user.click(await screen.findByRole("menuitem", { name: action }))
+
+    expect(trigger.closest("li")?.contains(await screen.findByText(done))).toBe(true)
+    await user.click(screen.getByRole("button", { name: "Undo" }))
+    expect(await screen.findByText(undone)).toBeDefined()
+  })
+
+  it.each([
+    ["Edit", "Editing REC-100004231"],
+    ["Share", "Shared REC-100004231"],
+  ])("states what the %s button did", async (action, done) => {
+    const user = userEvent.setup()
+    render(<RecordCardStates state="loaded" />)
+    const [button] = screen.getAllByRole("button", { name: action })
+    if (button === undefined) {
+      throw new Error(`No ${action} button.`)
+    }
+
+    await user.click(button)
+
+    expect(button.closest("li")?.contains(await screen.findByText(done))).toBe(true)
+  })
+})

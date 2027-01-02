@@ -42,6 +42,7 @@ export function ChipFilter(): React.ReactElement {
   const [values, setValues] = React.useState<ReadonlyArray<string>>(initialValues)
   const [active, setActive] = React.useState(true)
   const barRef = React.useRef<HTMLDivElement>(null)
+  const lastUnticked = React.useRef<string>(initialValues[0])
 
   function focusFirst(selector: string) {
     barRef.current?.querySelector<HTMLElement>(selector)?.focus()
@@ -55,10 +56,16 @@ export function ChipFilter(): React.ReactElement {
   function handleToggle(label: string, checked: boolean) {
     const next = checked ? [...values, label] : values.filter((value) => value !== label)
     if (next.length === 0) {
-      handleClear()
-      return
+      lastUnticked.current = label
     }
     setValues(next)
+  }
+
+  function handleLabelsOpenChange(open: boolean) {
+    if (!open && values.length === 0) {
+      setValues([lastUnticked.current])
+      handleClear()
+    }
   }
 
   function handleOperatorChange(value: unknown) {
@@ -109,11 +116,11 @@ export function ChipFilter(): React.ReactElement {
               </MenuRadioGroup>
             </MenuContent>
           </Menu>
-          <Menu>
+          <Menu onOpenChange={handleLabelsOpenChange}>
             <MenuTrigger render={<ChipSegment />}>
               <ChipName>
-                {values.length === 1 ? (
-                  values[0]
+                {values.length < 2 ? (
+                  (values[0] ?? "No labels")
                 ) : (
                   <>
                     {values.length} labels
