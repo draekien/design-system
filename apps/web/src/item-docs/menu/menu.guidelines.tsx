@@ -151,7 +151,7 @@ export const menuGuidelines: Guidelines = [
   {
     id: "labels",
     title: "Labels",
-    body: "Label an action with one verb and at most one noun, with no ellipsis. Long labels truncate, so keep the difference between items at the start. When a name is longer than the menu at its widest, shorten it or use a different control.",
+    body: "Label an action with one verb and at most one noun, with no ellipsis. Long labels truncate, so keep the difference between items at the start, and give an item that can truncate a tooltip with useTruncatedTooltip. Keep submenu names short, because a pointer cannot read a truncated one. A touch screen shows no tooltip, so shorten the name or use another control there.",
     options: [],
     examples: [
       {

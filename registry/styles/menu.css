@@ -83,3 +83,7 @@ body:has([data-slot="menu-content"][data-handoff]:not([data-ending-style]))
   [data-slot="menu-content"][data-submenu][data-ending-style] {
   visibility: hidden;
 }
+body:has([role="menuitem"][aria-haspopup="menu"][aria-expanded="true"]:hover)
+  [data-slot="tooltip-content"] {
+  visibility: hidden;
+}

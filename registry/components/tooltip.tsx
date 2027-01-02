@@ -14,7 +14,8 @@ import {
 import { cn } from "@/lib/cn"
 
 /**
- * Names an icon-only control's action, and its key when it has one, 300ms after the pointer enters
+ * Names an icon-only control's action, and its key when it has one, or shows a truncated menu
+ * item's label in full with `useTruncatedTooltip`. Opens 300ms after the pointer enters
  * the control, or at once when it takes keyboard focus; set another hover `delay` on `TooltipTrigger`. Set `disabled` to keep it
  * closed, such as while the control's own menu is open.
  */
@@ -69,16 +70,19 @@ export function TooltipTrigger({
 /** Props for {@link TooltipContent}. */
 export type TooltipContentProps = BaseTooltip.Popup.Props &
   Readonly<{
+    /** The side of the trigger it opens on, `top` by default; it moves to the opposite side, or above or below, when there is no room. */
+    side?: BaseTooltip.Positioner.Props["side"] | undefined
     /** The control's key in `aria-keyshortcuts` syntax, drawn as a `TooltipShortcut` after the children; pass the same string to the trigger's `aria-keyshortcuts`. */
     shortcut?: string | undefined
   }>
 
 /**
- * The tooltip's text, 4px above its trigger on the tooltip layer, which sits above menus, hover
+ * The tooltip's text, 4px from its trigger on the tooltip layer, which sits above menus, hover
  * cards and toasts. Hold the action in words, and pass `shortcut` when the control has a key, or
  * compose a `TooltipShortcut` yourself.
  */
 export function TooltipContent({
+  side = "top",
   shortcut,
   className,
   children,
@@ -86,7 +90,7 @@ export function TooltipContent({
 }: TooltipContentProps): React.ReactElement {
   return (
     <BaseTooltip.Portal>
-      <BaseTooltip.Positioner side="top" sideOffset={4} className="z-tooltip">
+      <BaseTooltip.Positioner side={side} sideOffset={4} className="z-tooltip">
         <BaseTooltip.Popup
           data-slot="tooltip-content"
           className={cn(

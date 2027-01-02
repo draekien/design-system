@@ -149,7 +149,7 @@ import { Separator } from "@/components/separator"`,
       name: "menu-long-list",
       title: "Long list",
       description:
-        "Long names truncate, and a list taller than the room beside its button scrolls.",
+        "Use for names that come from data, which can be too long or too many for the menu.",
       Preview: MenuLongList,
       source: requireSource(menuSources, "./menu.long-list.example.tsx"),
     },

@@ -1,5 +1,10 @@
 [
   {
+    "date": "2027-01-02",
+    "types": ["added:api"],
+    "description": "Added: `TooltipContent` takes `side`, so a tooltip can open beside its trigger; it still opens above by default."
+  },
+  {
     "date": "2027-01-01",
     "types": ["fixed:behaviour"],
     "description": "Fixed: a component passed to a trigger's `render`, such as an icon-only `TabItem`, keeps its own button type, so pressing it submits no form."

@@ -55,7 +55,7 @@ export const tooltipDocs: ComponentDocs = {
     { term: "Key", detail: "shortcut draws the control's key after the words" },
     { term: "Touch", detail: "a tap opens a rich tooltip, never a plain one" },
     { term: "Keyboard focus", detail: "a rich tooltip needs useRichTooltip to open on it" },
-    { term: "Position", detail: "4px from its trigger, above it unless there is no room" },
+    { term: "Position", detail: "4px from its trigger, above it by default" },
   ],
   usage: {
     imports: `import { Button, ButtonMedia } from "@/components/button"
@@ -151,6 +151,11 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip"`,
       name: "TooltipContent",
       spreads: { label: "Base UI Tooltip.Popup", href: reference },
       props: {
+        side: {
+          type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end"',
+          required: false,
+          default: '"top"',
+        },
         shortcut: shortcutProp,
       } satisfies ApiTable<typeof TooltipContent, typeof BaseTooltip.Popup>,
     },

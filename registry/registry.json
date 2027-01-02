@@ -755,6 +755,22 @@
       }
     },
     {
+      "name": "use-truncated-tooltip",
+      "type": "registry:hook",
+      "title": "useTruncatedTooltip",
+      "description": "Opens a tooltip only when its trigger's text is truncated, such as a long menu item label.",
+      "files": [
+        {
+          "path": "hooks/use-truncated-tooltip.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Import useTruncatedTooltip from @/hooks/use-truncated-tooltip and spread root on Tooltip from the tooltip item. Playground: https://design-system.wpei.me/playground/hooks/use-truncated-tooltip",
+      "meta": {
+        "critiqued": null
+      }
+    },
+    {
       "name": "use-list",
       "type": "registry:hook",
       "title": "useList",
@@ -1045,11 +1061,14 @@
         },
         "body:has([data-slot=\"menu-content\"][data-handoff]:not([data-ending-style])) [data-slot=\"menu-content\"][data-submenu][data-ending-style]": {
           "visibility": "hidden"
+        },
+        "body:has([role=\"menuitem\"][aria-haspopup=\"menu\"][aria-expanded=\"true\"]:hover) [data-slot=\"tooltip-content\"]": {
+          "visibility": "hidden"
         }
       },
       "docs": "Install tokens first. Replaces shadcn/ui's DropdownMenu. Pass your button to MenuTrigger through render, and divide sets of items with Separator. Playground: https://design-system.wpei.me/playground/components/menu",
       "meta": {
-        "critiqued": null
+        "critiqued": "2027-01-02"
       }
     },
     {
@@ -1171,7 +1190,7 @@
       ],
       "docs": "Install tokens first, and use-rich-tooltip for RichTooltip. Compose Tooltip, TooltipTrigger around the control, then TooltipContent holding the action, with shortcut when the control has a key. Give the trigger an aria-label matching the text and aria-keyshortcuts matching the key. For a title, text and a link or action, compose RichTooltip on a trigger with no action of its own, and spread useRichTooltip on its parts so keyboard focus opens it. Playground: https://design-system.wpei.me/playground/components/tooltip",
       "meta": {
-        "critiqued": "2026-12-30"
+        "critiqued": "2027-01-02"
       }
     },
     {

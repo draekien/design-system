@@ -9,6 +9,8 @@ import {
   MenuItem,
   MenuTrigger,
 } from "@/components/menu.tsx"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
+import { useTruncatedTooltip } from "@/hooks/use-truncated-tooltip.ts"
 
 const long = [
   "Quarterly access review for contractors and external auditors",
@@ -25,6 +27,7 @@ const projects = [
 
 export function MenuLongList(): React.ReactElement {
   const [result, setResult] = React.useState("")
+  const truncated = useTruncatedTooltip()
 
   return (
     <div className="flex flex-col items-start gap-related text-body">
@@ -34,9 +37,16 @@ export function MenuLongList(): React.ReactElement {
           <MenuGroup>
             <MenuGroupLabel>Projects</MenuGroupLabel>
             {projects.map((project) => (
-              <MenuItem key={project} onClick={() => setResult(`Moved to ${project}`)}>
-                {project}
-              </MenuItem>
+              <Tooltip key={project} {...truncated.root}>
+                <TooltipTrigger
+                  render={
+                    <MenuItem onClick={() => setResult(`Moved to ${project}`)}>{project}</MenuItem>
+                  }
+                />
+                <TooltipContent side="inline-end" className="max-w-64">
+                  {project}
+                </TooltipContent>
+              </Tooltip>
             ))}
           </MenuGroup>
         </MenuContent>

@@ -42,6 +42,7 @@ import { useSelectionDocs } from "./use-selection/use-selection.docs.ts"
 import { useSortDocs } from "./use-sort/use-sort.docs.ts"
 import { useStoreDocs } from "./use-store/use-store.docs.ts"
 import { useTreegridDocs } from "./use-treegrid/use-treegrid.docs.ts"
+import { useTruncatedTooltipDocs } from "./use-truncated-tooltip/use-truncated-tooltip.docs.ts"
 
 export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   avatar: avatarDocs,
@@ -76,6 +77,7 @@ export const itemDocs: Readonly<Record<string, ItemDocs>> = {
   "use-confirm-action": useConfirmActionDocs,
   "use-hold-action": useHoldActionDocs,
   "use-rich-tooltip": useRichTooltipDocs,
+  "use-truncated-tooltip": useTruncatedTooltipDocs,
   "use-key-bindings": useKeyBindingsDocs,
   "use-key-press": useKeyPressDocs,
   "use-list": useListDocs,

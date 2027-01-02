@@ -25,7 +25,7 @@ export const tooltipGuidelines: Guidelines = [
   {
     id: "when-to-use",
     title: "When to use",
-    body: "Use Tooltip to name the action of an icon-only control. Use RichTooltip for a title, text and one link on a control with no action.",
+    body: "Use Tooltip to name the action of an icon-only control, or with useTruncatedTooltip to show a truncated menu item label in full. Use RichTooltip for a title, text and one link on a control with no action.",
     options: [],
     examples: [
       {
@@ -35,7 +35,8 @@ export const tooltipGuidelines: Guidelines = [
       },
       {
         verdict: "dont",
-        caption: "A tooltip that repeats a visible label adds nothing and covers what is above.",
+        caption:
+          "A tooltip that repeats a label shown in full adds nothing and covers what is above.",
         Specimen: () => (
           <div className="flex justify-center py-7">
             <Tooltip open>
