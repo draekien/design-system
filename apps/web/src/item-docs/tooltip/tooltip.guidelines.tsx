@@ -39,7 +39,9 @@ export const tooltipGuidelines: Guidelines = [
         Specimen: () => (
           <div className="flex justify-center py-7">
             <Tooltip open>
-              <TooltipTrigger render={<Button variant="outline" />}>Send invoice</TooltipTrigger>
+              <TooltipTrigger render={<Button variant="filled" color="secondary" />}>
+                Send invoice
+              </TooltipTrigger>
               <InPlace>
                 <TooltipContent>Send invoice</TooltipContent>
               </InPlace>

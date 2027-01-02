@@ -17,7 +17,9 @@ const watchers = [
 export function PopoverList(): React.ReactElement {
   return (
     <Popover>
-      <PopoverTrigger render={<Button variant="outline" size="sm" />}>2 watchers</PopoverTrigger>
+      <PopoverTrigger render={<Button variant="filled" color="secondary" size="sm" />}>
+        2 watchers
+      </PopoverTrigger>
       <PopoverContent>
         <PopoverTitle>Watchers · 2</PopoverTitle>
         <PopoverDescription>Told when the record changes.</PopoverDescription>
