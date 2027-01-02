@@ -62,17 +62,23 @@ export const rankingRules: ReadonlyArray<string> = [
   "A row is selectable only when it draws a selection checkbox.",
 ]
 
+export const encodingRules: ReadonlyArray<string> = [
+  "A rule is encoded through component composition and Base UI, so the layout the rule forbids cannot be composed from the parts.",
+  "A component never depends on another component's part unless that component's container is rendered, as itself or through a render prop.",
+  "A behaviour that Base UI ships as a primitive is its own registry item. Another item may compose that item for its own context, and never implements the behaviour itself or documents it as its own.",
+]
+
 export const sourceRules: ReadonlyArray<string> = [
   "Linear is followed first. Primer, Carbon, Geist, Stripe Apps and Saga are consulted only where Linear has no answer.",
   "Every rule a component encodes cites its source; a rule with no source is marked as this design system's own decision.",
   "Hover cards may hold links, following Linear over Primer; every hover card still has a keyboard route.",
-  "A rule is encoded through component composition and Base UI, so the layout the rule forbids cannot be composed from the parts.",
 ]
 
 export const generalRules: ReadonlyArray<string> = [
   "Every error or refusal states what went wrong, then how the caller fixes it; it apologises only when the product itself failed.",
   "Surfaces are drawn monochrome plus one accent colour; the accent marks only what can be acted on and the bar that marks the open tab.",
   "Tabs open views whose content no other tab repeats; a segmented control filters or redraws part of one view.",
+  "A toggle changes behaviour or a setting, never which content a view shows. A segmented control switches part of a view.",
   "Four status colours, info, success, warning and error, mark the state of a message or verdict, always beside its symbol and word; they never mark what can be acted on.",
   "Every mouse interaction has a keyboard route, and every control keeps the minimum hit area.",
   "Components show the pointer cursor only on a link, or on a row that follows its link when clicked; an app may turn it on for its other controls in its own CSS.",

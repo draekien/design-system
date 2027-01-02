@@ -13,7 +13,14 @@ import {
 import * as React from "react"
 import { lockups } from "../lockups/lockups.ts"
 import { factProps, recordsDataset } from "../lockups/shared/datasets.tsx"
-import { generalRules, rankingRules, ranks, rulesIntro, sourceRules } from "./design-rules.ts"
+import {
+  encodingRules,
+  generalRules,
+  rankingRules,
+  ranks,
+  rulesIntro,
+  sourceRules,
+} from "./design-rules.ts"
 import { PageTitle } from "./page-title.tsx"
 import { textLink } from "./playground-styles.ts"
 
@@ -21,6 +28,7 @@ const exampleRecord = sampleRecords[0]
 
 export function RulesPage(): React.ReactElement {
   const rankingId = React.useId()
+  const encodingId = React.useId()
   const sourcesId = React.useId()
   const generalId = React.useId()
   const lockupsId = React.useId()
@@ -66,6 +74,13 @@ export function RulesPage(): React.ReactElement {
         </ol>
 
         <RuleList rules={rankingRules} />
+      </section>
+
+      <section aria-labelledby={encodingId} className="flex max-w-2xl flex-col gap-3">
+        <h2 id={encodingId} className="font-semibold text-xl tracking-[-0.02em]">
+          Encoding a rule
+        </h2>
+        <RuleList rules={encodingRules} />
       </section>
 
       <section aria-labelledby={sourcesId} className="flex max-w-2xl flex-col gap-3">
