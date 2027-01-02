@@ -2,8 +2,8 @@ import { PinIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 // biome-ignore lint/correctness/noUnresolvedImports: Vite resolves the ?raw suffix to the file as a string
 import tokenCss from "@workspace/registry/styles/tokens.gen.css?raw"
-import { ButtonMedia } from "@/components/button.tsx"
-import { Toggle } from "@/components/toggle.tsx"
+
+import { Toggle, ToggleMedia } from "@/components/toggle.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import { readThemes, tintedContrastRatio } from "@/tokens/contrast.ts"
 import type { Accessibility } from "../accessibility.ts"
@@ -43,9 +43,9 @@ function PinToggle(): React.ReactElement {
   return (
     <Tooltip>
       <TooltipTrigger render={<Toggle variant="ghost" aria-label="Pin note" />}>
-        <ButtonMedia>
+        <ToggleMedia>
           <HugeiconsIcon icon={PinIcon} />
-        </ButtonMedia>
+        </ToggleMedia>
       </TooltipTrigger>
       <TooltipContent>Pin note</TooltipContent>
     </Tooltip>
@@ -64,7 +64,7 @@ export const toggleAccessibility: Accessibility = {
       body: "Text needs 4.5:1 and the outline edge 3:1. A ghost toggle's tint and inner shadow are under 3:1, so use outline where the on state must be unmistakable.",
       examples: [
         {
-          Specimen: () => <Toggle>Show archived</Toggle>,
+          Specimen: () => <Toggle>Wrap lines</Toggle>,
           text: "Off",
           measures: [
             { term: "Label", foreground: "foreground", background: "background" },
@@ -72,14 +72,14 @@ export const toggleAccessibility: Accessibility = {
           ],
         },
         {
-          Specimen: () => <Toggle defaultPressed>Show archived</Toggle>,
+          Specimen: () => <Toggle defaultPressed>Wrap lines</Toggle>,
           text: `On. ${labelOnTint}`,
           measures: [{ term: "Edge", foreground: "foreground", background: "background" }],
         },
         {
           Specimen: () => (
             <Toggle variant="ghost" defaultPressed>
-              Show archived
+              Wrap lines
             </Toggle>
           ),
           text: `Ghost, on. ${labelOnTint}`,
@@ -92,7 +92,7 @@ export const toggleAccessibility: Accessibility = {
       body: "Focus draws a 2px ring outside the toggle. Its hit area is at least 24px high, and 44px on a touch screen.",
       examples: [
         {
-          Specimen: () => <Toggle className={forcedFocus}>Show archived</Toggle>,
+          Specimen: () => <Toggle className={forcedFocus}>Wrap lines</Toggle>,
           text: "Focused",
           measures: [{ term: "Ring", foreground: "ring", background: "background" }],
         },
@@ -126,8 +126,8 @@ export const toggleAccessibility: Accessibility = {
     examples: [
       {
         role: "button",
-        name: "Show archived",
-        Specimen: () => <Toggle>Show archived</Toggle>,
+        name: "Wrap lines",
+        Specimen: () => <Toggle>Wrap lines</Toggle>,
       },
       { role: "button", name: "Pin note", Specimen: PinToggle },
     ],

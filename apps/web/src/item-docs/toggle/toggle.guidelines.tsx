@@ -1,8 +1,8 @@
 import { PinIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Button, ButtonMedia } from "@/components/button.tsx"
+import { Button } from "@/components/button.tsx"
 import { Switch } from "@/components/switch.tsx"
-import { Toggle } from "@/components/toggle.tsx"
+import { Toggle, ToggleMedia } from "@/components/toggle.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip.tsx"
 import type { Guidelines } from "../guideline.ts"
 import { InPlace } from "../tooltip/tooltip-open.specifications.tsx"
@@ -11,17 +11,17 @@ export const toggleGuidelines: Guidelines = [
   {
     id: "when-to-use",
     title: "When to use",
-    body: "Use a toggle for a toolbar action, a view choice or a row's single small icon action that stays on or off. A setting that saves as soon as it is pressed takes a switch.",
+    body: "Use a toggle for a toolbar action, a behaviour or a row's single small icon action that stays on or off. It never changes which content a view shows. A setting that saves as soon as it is pressed takes a switch.",
     options: [],
     examples: [
       {
         verdict: "do",
-        caption: "The choice changes the view and stays on until pressed again.",
-        Specimen: () => <Toggle defaultPressed>Show archived</Toggle>,
+        caption: "The choice changes behaviour and stays on until pressed again.",
+        Specimen: () => <Toggle defaultPressed>Wrap lines</Toggle>,
       },
       {
         verdict: "dont",
-        caption: "A saved setting drawn as a toggle reads as a view choice.",
+        caption: "A saved setting drawn as a toggle does not read as saved.",
         Specimen: () => <Toggle defaultPressed>Email reminders</Toggle>,
       },
       {
@@ -51,12 +51,12 @@ export const toggleGuidelines: Guidelines = [
       {
         verdict: "do",
         caption: "The name reads the same on and off.",
-        Specimen: () => <Toggle defaultPressed>Show archived</Toggle>,
+        Specimen: () => <Toggle defaultPressed>Mute notifications</Toggle>,
       },
       {
         verdict: "dont",
         caption: "A name that flips leaves the reader unsure what on means.",
-        Specimen: () => <Toggle defaultPressed>Hide archived</Toggle>,
+        Specimen: () => <Toggle defaultPressed>Unmute notifications</Toggle>,
       },
     ],
   },
@@ -67,8 +67,8 @@ export const toggleGuidelines: Guidelines = [
     options: [
       {
         name: "Outline",
-        use: "A filter above a list, or any on state that must be unmistakable, since ghost draws no edge.",
-        Specimen: () => <Toggle>Show archived</Toggle>,
+        use: "A toggle on its own, or any on state that must be unmistakable, since ghost draws no edge.",
+        Specimen: () => <Toggle>Wrap lines</Toggle>,
       },
       {
         name: "Ghost",
@@ -100,9 +100,9 @@ export const toggleGuidelines: Guidelines = [
           <div className="flex justify-center px-10 py-7">
             <Tooltip open>
               <TooltipTrigger render={<Toggle variant="ghost" aria-label="Pin note" />}>
-                <ButtonMedia>
+                <ToggleMedia>
                   <HugeiconsIcon icon={PinIcon} />
-                </ButtonMedia>
+                </ToggleMedia>
               </TooltipTrigger>
               <InPlace>
                 <TooltipContent>Pin note</TooltipContent>
@@ -116,9 +116,9 @@ export const toggleGuidelines: Guidelines = [
         caption: "Without a tooltip, a sighted reader has to guess what the icon does.",
         Specimen: () => (
           <Toggle variant="ghost" aria-label="Pin note">
-            <ButtonMedia>
+            <ToggleMedia>
               <HugeiconsIcon icon={PinIcon} />
-            </ButtonMedia>
+            </ToggleMedia>
           </Toggle>
         ),
       },

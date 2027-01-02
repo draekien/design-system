@@ -2,6 +2,16 @@
   {
     "date": "2027-01-02",
     "types": ["added:api"],
+    "description": "Added ToggleMedia and ToggleLabel. Use them in place of ButtonMedia and ButtonLabel inside a Toggle."
+  },
+  {
+    "date": "2027-01-02",
+    "types": ["changed:docs"],
+    "description": "Changed: a toggle is for behaviour or a setting, not for choosing which content a view shows."
+  },
+  {
+    "date": "2027-01-02",
+    "types": ["added:api"],
     "description": "Added Toggle, a button that stays on or off, in outline and ghost variants."
   }
 ]

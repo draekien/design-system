@@ -70,6 +70,9 @@ import { toastSpecification } from "../item-docs/toast/toast.specifications.tsx"
 import { toggleAccessibility } from "../item-docs/toggle/toggle.accessibility.tsx"
 import { toggleGuidelines } from "../item-docs/toggle/toggle.guidelines.tsx"
 import { toggleSpecification } from "../item-docs/toggle/toggle.specifications.tsx"
+import { toggleGroupAccessibility } from "../item-docs/toggle-group/toggle-group.accessibility.tsx"
+import { toggleGroupGuidelines } from "../item-docs/toggle-group/toggle-group.guidelines.tsx"
+import { toggleGroupSpecification } from "../item-docs/toggle-group/toggle-group.specifications.tsx"
 import { tooltipAccessibility } from "../item-docs/tooltip/tooltip.accessibility.tsx"
 import { tooltipGuidelines } from "../item-docs/tooltip/tooltip.guidelines.tsx"
 import { tooltipSpecification } from "../item-docs/tooltip/tooltip.specifications.tsx"
@@ -196,6 +199,11 @@ export const sectionContent: Readonly<
     specifications: toggleSpecification,
     guidelines: toggleGuidelines,
     accessibility: toggleAccessibility,
+  },
+  "toggle-group": {
+    specifications: toggleGroupSpecification,
+    guidelines: toggleGroupGuidelines,
+    accessibility: toggleGroupAccessibility,
   },
   toast: {
     specifications: toastSpecification,

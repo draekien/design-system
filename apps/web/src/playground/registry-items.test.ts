@@ -32,6 +32,7 @@ describe("componentItems", () => {
       "kbd",
       "label",
       "toggle",
+      "toggle-group",
       "separator",
       "switch",
       "tabs",

@@ -285,8 +285,16 @@
       "kind": "button",
       "refersTo": "button-outline",
       "description": "A button that stays on or off. On, the text colour lays over it at 7% with an inset shadow, and the outline edge turns Ink; the ghost variant draws no edge.",
-      "html": "<button class=\"ds-toggle\" aria-pressed=\"true\">Show archived</button>",
+      "html": "<button class=\"ds-toggle\" aria-pressed=\"true\">Wrap lines</button>",
       "css": ".ds-toggle { height: 32px; padding: 0 12px; border: 1px solid var(--control-border); border-radius: calc(var(--radius) * 0.6); background: transparent; color: var(--foreground); font: 500 0.875rem/1 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-toggle[aria-pressed=\"true\"] { border-color: var(--foreground); background: color-mix(in oklab, currentColor 7%, transparent); box-shadow: inset 0 2px 3px var(--press-shadow); } .ds-toggle:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }"
+    },
+    {
+      "name": "Toggle group",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Related toggles under one variant and size. Separated items sit 8px apart, with a divider around a nested group; joined items touch and share an edge, with only the ends of a run rounded.",
+      "html": "<div class=\"ds-toggle-group\" role=\"group\" aria-label=\"Text formatting\"><button aria-pressed=\"true\">Bold</button><button aria-pressed=\"false\">Italic</button></div>",
+      "css": ".ds-toggle-group { display: flex; } .ds-toggle-group button { height: 32px; padding: 0 12px; border: 1px solid var(--control-border); border-radius: 0; background: transparent; color: var(--foreground); font: 500 0.875rem/1 \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-toggle-group button + button { margin-left: -1px; } .ds-toggle-group button:first-child { border-radius: calc(var(--radius) * 0.6) 0 0 calc(var(--radius) * 0.6); } .ds-toggle-group button:last-child { border-radius: 0 calc(var(--radius) * 0.6) calc(var(--radius) * 0.6) 0; } .ds-toggle-group button[aria-pressed=\"true\"] { position: relative; border-color: var(--foreground); background: color-mix(in oklab, currentColor 7%, transparent); box-shadow: inset 0 2px 3px var(--press-shadow); }"
     },
     {
       "name": "Primary Button",
