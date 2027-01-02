@@ -1,4 +1,5 @@
 import { createHighlighter } from "@tanstack/highlight/core"
+import { css } from "@tanstack/highlight/languages/css"
 import { tsx } from "@tanstack/highlight/languages/tsx"
 import { createThemeCss } from "@tanstack/highlight/theme"
 import { githubDarkTheme } from "@tanstack/highlight/themes/github-dark"
@@ -7,7 +8,7 @@ import type * as React from "react"
 import { cn } from "@/lib/cn.ts"
 import { CopyButton } from "./playground-controls.tsx"
 
-const highlighter = createHighlighter({ languages: [tsx] })
+const highlighter = createHighlighter({ languages: [tsx, css] })
 
 const themeCss = createThemeCss({
   light: githubLightTheme,
@@ -25,7 +26,7 @@ export function CodeBlock({
   fileName: string
   className?: string
 }): React.ReactElement {
-  const { html } = highlighter.highlight(code, { lang: "tsx" })
+  const { html } = highlighter.highlight(code, { lang: fileName.endsWith(".css") ? "css" : "tsx" })
   return (
     <div className={cn("flex min-h-0 flex-col bg-card", className)}>
       {/* biome-ignore lint/suspicious/noUnknownAttribute: React 19 hoists and dedupes a style with href and precedence */}

@@ -48,7 +48,7 @@ function FailingSetting(): React.ReactElement {
         className={
           pending
             ? "flex min-h-row cursor-progress items-center justify-between gap-related"
-            : "flex min-h-row cursor-pointer items-center justify-between gap-related"
+            : "flex min-h-row items-center justify-between gap-related"
         }
       >
         {label}

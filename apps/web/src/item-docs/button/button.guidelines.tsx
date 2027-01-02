@@ -115,7 +115,8 @@ export const buttonGuidelines: Guidelines = [
   {
     id: "when-to-use",
     title: "When to use",
-    body: "Use a button to run an action on the current page. To go to another page, use a link, or ButtonLink where it should look like a button.",
+    body: "Use a button to run an action on the current page. To go to another page, use a link, or ButtonLink where it should look like a button. A button keeps the default cursor. To change that for your app, see",
+    link: { label: "Getting started", to: "/playground/getting-started" },
     options: [],
     examples: [
       {

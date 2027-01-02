@@ -1,5 +1,6 @@
 import { Alert02Icon, Cancel01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
+import { Link } from "@tanstack/react-router"
 import type * as React from "react"
 import { cn } from "@/lib/cn.ts"
 import {
@@ -9,6 +10,7 @@ import {
   verdictWord,
 } from "../item-docs/guideline.ts"
 import { PageSection } from "./playground-controls.tsx"
+import { textLink } from "./playground-styles.ts"
 
 const verdicts: Readonly<Record<Verdict, { icon: IconSvgElement; frame: string; chip: string }>> = {
   do: {
@@ -66,8 +68,25 @@ function Example({ verdict, caption, Specimen }: GuidelineExample): React.ReactE
 export function GuidelineSections({ guidelines }: { guidelines: Guidelines }): React.ReactElement {
   return (
     <>
-      {guidelines.map(({ id, title, body, options, examples }) => (
-        <PageSection key={id} id={id} title={title} description={body ?? undefined}>
+      {guidelines.map(({ id, title, body, link, options, examples }) => (
+        <PageSection
+          key={id}
+          id={id}
+          title={title}
+          description={
+            link === undefined ? (
+              (body ?? undefined)
+            ) : (
+              <>
+                {body}{" "}
+                <Link to={link.to} className={textLink}>
+                  {link.label}
+                </Link>
+                .
+              </>
+            )
+          }
+        >
           {options.length === 0 ? null : (
             <ul className="flex flex-col gap-section py-3">
               {options.map(({ name, use, Specimen }) => (

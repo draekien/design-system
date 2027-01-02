@@ -96,7 +96,7 @@ export function SettingRow({
         <Field.Label
           className={cn(
             labelClass,
-            state.readOnly ? "cursor-default" : "cursor-pointer data-disabled:cursor-not-allowed",
+            state.readOnly ? "cursor-default" : "data-disabled:cursor-not-allowed",
             state.pending && "cursor-progress"
           )}
         >

@@ -186,9 +186,9 @@ function guidelines(item: RegistryItem): ReadonlyArray<string | null> {
   if (topics === undefined) {
     throw new Error(`${item.name} has no guidelines.`)
   }
-  return topics.flatMap(({ title, body, options, examples }) => [
+  return topics.flatMap(({ title, body, link, options, examples }) => [
     `## ${title}`,
-    body,
+    link === undefined ? body : `${body} [${link.label}](${markdownHref(link.to)}).`,
     list(options.map(({ name, use }) => `${name}: ${use}`)),
     list(examples.map(({ verdict, caption }) => `${verdictWord[verdict]}: ${caption}`)),
   ])

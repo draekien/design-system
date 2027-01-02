@@ -64,7 +64,7 @@ function Callout({
         aria-label={`${n}, ${name}`}
         title={name}
         className={cn(
-          "absolute left-1/2 z-raised flex size-7 -translate-x-1/2 cursor-pointer items-center justify-center rounded-full bg-foreground font-sans font-semibold text-background text-xs tabular-nums",
+          "absolute left-1/2 z-raised flex size-7 -translate-x-1/2 items-center justify-center rounded-full bg-foreground font-sans font-semibold text-background text-xs tabular-nums",
           side === "up" ? "bottom-[calc(100%+3.625rem)]" : "top-[calc(100%+3.625rem)]",
           focusRing,
           isSelected && "ring-2 ring-foreground ring-offset-2 ring-offset-card"
@@ -162,7 +162,7 @@ export function Anatomy({
               data-part={index + 1}
               data-side="bottom"
               className={cn(
-                "flex min-h-7 cursor-pointer items-center gap-2 rounded-md px-1.5 text-sm hover:bg-muted",
+                "flex min-h-7 items-center gap-2 rounded-md px-1.5 text-sm hover:bg-muted",
                 selected === index + 1 && "bg-muted",
                 focusRing
               )}

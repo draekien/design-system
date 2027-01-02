@@ -6,7 +6,7 @@ import { ProfileCard } from "../profile-card/profile-card.tsx"
 import type { ProfilePerson } from "./profile-people.ts"
 
 const sentenceChip =
-  "relative -my-0.5 h-auto min-h-0 cursor-pointer items-baseline text-foreground hover:bg-state-active data-popup-open:bg-state-active align-baseline pl-px pe-1.5 leading-4.5 has-data-[slot=avatar]:pl-px before:absolute before:inset-x-0 before:top-1/2 before:h-hit-min before:-translate-y-1/2 before:content-[''] pointer-coarse:before:h-hit-coarse"
+  "relative -my-0.5 h-auto min-h-0 items-baseline text-foreground hover:bg-state-active data-popup-open:bg-state-active align-baseline pl-px pe-1.5 leading-4.5 has-data-[slot=avatar]:pl-px before:absolute before:inset-x-0 before:top-1/2 before:h-hit-min before:-translate-y-1/2 before:content-[''] pointer-coarse:before:h-hit-coarse"
 
 /** The profile card a person's chip opens: generated art and initials, whatever pictures the profile holds. */
 export function ChipProfileCard({ profile }: { profile: ProfilePerson }): React.ReactElement {

@@ -24,7 +24,7 @@ import { ToastProvider, Toast, useToastManager } from "@/components/toast"`,
     <fieldset>
       <legend>Email me when</legend>
       <Field.Root>
-        <Field.Label className="flex min-h-row cursor-pointer items-center justify-between gap-related">
+        <Field.Label className="flex min-h-row items-center justify-between gap-related">
           Someone comments
           <Switch checked={checked} pending={saving} onCheckedChange={save} />
         </Field.Label>

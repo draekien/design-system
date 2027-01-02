@@ -234,7 +234,7 @@ export function ListRowPeek({
             "aria-labelledby": `${labelId} ${row.nameId}`,
             className: cn(
               peekClass,
-              "invisible cursor-pointer text-muted-foreground outline-none transition-colors hover:bg-state-active hover:text-foreground aria-expanded:visible aria-expanded:text-foreground pointer-coarse:visible group-hover/list-row:visible group-has-[[data-slot=list-row-link]:focus-visible]/list-row:visible group-has-[[data-list-row-action]:focus-visible]/list-row:visible",
+              "invisible text-muted-foreground outline-none transition-colors hover:bg-state-active hover:text-foreground aria-expanded:visible aria-expanded:text-foreground pointer-coarse:visible group-hover/list-row:visible group-has-[[data-slot=list-row-link]:focus-visible]/list-row:visible group-has-[[data-list-row-action]:focus-visible]/list-row:visible",
               className
             ),
           },
@@ -698,7 +698,7 @@ export function ListGroupTrigger({
               type: "button",
               className: cn(
                 linkClass,
-                "cursor-pointer text-start outline-none [&>svg]:text-muted-foreground",
+                "text-start outline-none [&>svg]:text-muted-foreground",
                 className
               ),
 
@@ -826,7 +826,7 @@ export function ListGroupAdd({
             "aria-keyshortcuts": shortcut,
             className: cn(
               peekClass,
-              "cursor-pointer text-muted-foreground opacity-0 outline-none transition-colors hover:bg-state-active hover:text-foreground outline-ring focus-visible:opacity-100 focus-visible:outline-solid focus-visible:outline-2 pointer-coarse:opacity-100 group-hover/list-row:opacity-100 group-has-[[data-slot=list-group-trigger]:focus-visible]/list-row:opacity-100",
+              "text-muted-foreground opacity-0 outline-none transition-colors hover:bg-state-active hover:text-foreground outline-ring focus-visible:opacity-100 focus-visible:outline-solid focus-visible:outline-2 pointer-coarse:opacity-100 group-hover/list-row:opacity-100 group-has-[[data-slot=list-group-trigger]:focus-visible]/list-row:opacity-100",
               className
             ),
           },

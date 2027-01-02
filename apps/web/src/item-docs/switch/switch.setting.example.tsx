@@ -11,7 +11,7 @@ export function SwitchSetting(): React.ReactElement {
   return (
     <div className="flex w-full max-w-md flex-col text-body">
       <Field.Root className="flex flex-col">
-        <Field.Label className={cn(labelClass, "cursor-pointer")}>
+        <Field.Label className={labelClass}>
           Email me when a record is assigned to me
           <Switch name="assigned" defaultChecked />
         </Field.Label>
